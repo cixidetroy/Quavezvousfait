@@ -1,0 +1,524 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le bureau carbone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Caveat:wght@500;700&family=Patrick+Hand&family=Special+Elite&family=Bangers&family=Comic+Neue:wght@400;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: a fixed 1280x720 game stage scaled to the window, with a thin test toolbar under it. Each era restyles the same stage through tokens. Single deliberate look (dark frame around the game). */
+:root {
+  color-scheme: dark;
+  --frame: #141417; --frame-ink: #D9D7D0; --frame-muted: #9A9890;
+  --ink: #141414; --paper: #FFFFFF; --soft: #EDEDED; --muted: #555555; --accent: #141414; --accent-ink: #FFFFFF;
+  --sea: #E6E6E6; --land: #FFFFFF; --stroke: 1.6;
+  --f-title: "IM Fell English", Georgia, serif; --f-ui: "IM Fell English", Georgia, serif; --f-letter: "Caveat", "Segoe Print", cursive;
+  --letter-size: 25px; --radius: 3px; --shadow: 6px 6px 0 var(--ink);
+}
+html, body { height: 100%; }
+body { background: var(--frame); color: var(--frame-ink); font: 14px/1.4 "Inter", system-ui, sans-serif; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.frame { width: 100%; max-width: 1280px; position: relative; }
+.stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--f-ui); user-select: none; }
+.stage button { font: inherit; color: inherit; cursor: pointer; }
+.stage :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.screen { position: absolute; inset: 0; }
+
+/* era tokens */
+.era-1840 { --ink: #141414; --paper: #FFFFFF; --soft: #EDEDED; --muted: #4A4A4A; --accent: #141414; --accent-ink: #FFFFFF; --sea: #E8E8E8; --land: #FFFFFF; --stroke: 1.6;
+  --f-title: "IM Fell English", Georgia, serif; --f-ui: "IM Fell English", Georgia, serif; --f-letter: "Caveat", cursive; --letter-size: 25px; --radius: 3px; }
+.era-1960 { --ink: #1C1C1C; --paper: #FBF5E6; --soft: #EFE4C9; --muted: #5A5246; --accent: #C9372C; --accent-ink: #FFFFFF; --sea: #9FD0EE; --land: #F3E2B3; --stroke: 2;
+  --f-title: "Patrick Hand", "Comic Sans MS", sans-serif; --f-ui: "Patrick Hand", "Comic Sans MS", sans-serif; --f-letter: "Special Elite", "Courier New", monospace; --letter-size: 19px; --radius: 8px; }
+.era-2020 { --ink: #111111; --paper: #FFFFFF; --soft: #FFF3A0; --muted: #333333; --accent: #E6007E; --accent-ink: #FFFFFF; --sea: #7FD3EF; --land: #FFF3A0; --stroke: 3;
+  --f-title: "Bangers", Impact, sans-serif; --f-ui: "Comic Neue", "Comic Sans MS", sans-serif; --f-letter: "Comic Neue", "Comic Sans MS", sans-serif; --letter-size: 19px; --radius: 6px; }
+.era-2100 { --ink: #EDEAE2; --paper: #1A1D22; --soft: #262A31; --muted: #A7A49B; --accent: #E6B450; --accent-ink: #1A1D22; --sea: #2B3A46; --land: #3A3A36; --stroke: 1.6;
+  --f-title: "IM Fell English", Georgia, serif; --f-ui: "Inter", system-ui, sans-serif; --f-letter: "Caveat", cursive; --letter-size: 24px; --radius: 4px; }
+.era-2020.stage { background-image: radial-gradient(#E9E9E9 1.3px, transparent 1.7px); background-size: 10px 10px; }
+
+/* shared pieces */
+.title { font-family: var(--f-title); }
+.btn { border: 3px solid var(--ink); background: var(--accent); color: var(--accent-ink) !important; padding: 10px 22px; border-radius: var(--radius); font-size: 20px; box-shadow: 4px 4px 0 var(--ink); }
+.btn.ghost { background: var(--paper); color: var(--ink) !important; }
+.panel { border: 3px solid var(--ink); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+
+/* title screens */
+.card-screen { display: flex; align-items: center; justify-content: center; }
+.card-box { width: 760px; padding: 40px 48px; display: flex; flex-direction: column; gap: 18px; }
+.card-box .big { font-family: var(--f-title); font-size: 64px; line-height: 1; }
+.card-box .kicker { font-size: 18px; color: var(--muted); letter-spacing: 0.04em; }
+.card-box p { margin: 0; font-size: 21px; line-height: 1.45; max-width: 60ch; }
+.card-box .letterish { font-family: var(--f-letter); font-size: var(--letter-size); line-height: 1.35; }
+
+/* desk */
+.top { position: absolute; left: 0; right: 0; top: 0; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 3px solid var(--ink); background: var(--paper); }
+.era-1960 .top { background: #2E5FA8; color: #FFFFFF; } .era-2020 .top { background: #FFE600; }
+.top .agency { font-family: var(--f-title); font-size: 28px; letter-spacing: 0.04em; }
+.top .date { font-size: 15px; opacity: 0.85; }
+.money { display: flex; align-items: baseline; gap: 8px; font-family: var(--f-title); }
+.money .lab { font-size: 15px; opacity: 0.8; }
+.money .val { font-size: 34px; font-variant-numeric: tabular-nums; }
+.money .delta { font-size: 18px; color: var(--accent); }
+.era-1960 .money .delta { color: #FFE08A; }
+.clock { display: flex; align-items: center; gap: 10px; font-family: var(--f-title); font-size: 30px; font-variant-numeric: tabular-nums; }
+.clock svg { width: 36px; height: 36px; }
+.left { position: absolute; left: 22px; top: 74px; width: 760px; bottom: 18px; display: flex; flex-direction: column; gap: 12px; }
+.window { height: 108px; position: relative; display: flex; gap: 14px; }
+.sky { width: 300px; height: 108px; border: 3px solid var(--ink); border-radius: var(--radius); overflow: hidden; position: relative; transition: background 1.2s; }
+.sky svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 70%; }
+.patron { flex: 1; display: flex; align-items: center; gap: 12px; }
+.patron .sil { width: 76px; height: 100px; flex: none; }
+.bubble { position: relative; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); padding: 10px 14px; font-size: 17px; line-height: 1.3; max-width: 360px; min-height: 22px; transition: opacity .3s; }
+.bubble.off { opacity: 0; }
+.pile { display: flex; gap: 10px; height: 54px; }
+.tab { flex: 1; border: 2.5px solid var(--ink); border-radius: var(--radius) var(--radius) 0 0; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; font-size: 15px; overflow: hidden; background: var(--paper); }
+.tab small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab.done { background: var(--soft); }
+.tab.cur { background: var(--ink); color: var(--paper); } .tab.cur small { color: var(--paper); opacity: .8; }
+.tab.wait { border-style: dashed; color: var(--muted); }
+.tab b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.letter { flex: 1; position: relative; min-height: 0; overflow: hidden; padding: 16px 22px; display: flex; flex-direction: column; gap: 8px; }
+.letter .kind { font-size: 15px; letter-spacing: 0.08em; color: var(--muted); display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; }
+.letter .ltitle { font-family: var(--f-title); font-size: 27px; line-height: 1.1; }
+.letter .lbody { font-family: var(--f-letter); font-size: var(--letter-size); line-height: 1.35; white-space: pre-line; transition: filter .8s, text-shadow .8s; }
+.letter .waiting { margin: auto; text-align: center; font-family: var(--f-title); font-size: 30px; color: var(--muted); }
+.blots { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s; }
+.stampmark { position: absolute; right: 40px; top: 70px; transform: rotate(-12deg) scale(1); border: 5px double var(--accent); color: var(--accent); padding: 6px 16px; font-family: var(--f-title); font-size: 34px; letter-spacing: 2px; background: color-mix(in srgb, var(--paper) 80%, transparent); pointer-events: none; }
+.stampmark.ghost { opacity: .35; }
+.stampmark .tchak { display: block; font-family: "Bangers", Impact, sans-serif; font-size: 52px; color: #E6007E; letter-spacing: 3px; }
+.stamps { display: flex; gap: 12px; min-height: 92px; }
+.stamp { flex: 1; border: 3px solid var(--ink); border-radius: calc(var(--radius) * 2); background: var(--paper); padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 19px; line-height: 1.2; box-shadow: 4px 4px 0 var(--ink); }
+.stamp:hover { background: var(--soft); }
+.stamp:disabled { opacity: .5; cursor: default; box-shadow: none; }
+.timer { font-size: 14px; color: var(--muted); }
+.timer.hot { color: var(--accent); font-weight: 700; }
+
+.mapwrap { position: absolute; right: 22px; top: 74px; width: 452px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+.maphead { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; }
+.maphead .title { font-size: 22px; }
+.map { position: relative; flex: 1; overflow: hidden; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fog { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 70% 35%, rgba(80,80,80,.55), rgba(40,40,40,.85)); opacity: 0; transition: opacity 1.5s; }
+.mapnote { position: absolute; left: 12px; right: 12px; bottom: 12px; text-align: center; font-size: 16px; padding: 6px 10px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+.flash { position: absolute; left: 12px; right: 12px; top: 12px; background: #E6007E; color: #FFFFFF; border: 3px solid var(--ink); padding: 6px 12px; font-size: 16px; transform: rotate(-1deg); }
+.flash b { font-family: "Bangers", Impact, sans-serif; font-size: 22px; letter-spacing: 1px; color: #FFE600; display: block; }
+
+/* report */
+.report { position: absolute; inset: 30px 120px; padding: 26px 34px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+.report h2 { margin: 0; font-family: var(--f-title); font-size: 40px; font-weight: 400; }
+.rline { border-bottom: 1.5px dashed var(--muted); padding-bottom: 8px; display: flex; flex-direction: column; gap: 2px; }
+.rline .who { font-size: 18px; font-weight: 600; }
+.rline .who span { font-weight: 400; color: var(--muted); }
+.rline .what { font-family: var(--f-letter); font-size: calc(var(--letter-size) * 0.85); line-height: 1.3; }
+.kids { border: 2.5px solid var(--ink); border-radius: var(--radius); padding: 10px 14px; background: var(--soft); }
+.kids .lab { font-size: 14px; color: var(--muted); }
+.kids .txt { font-family: var(--f-letter); font-size: var(--letter-size); }
+.rfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px; }
+
+/* final */
+.final { display: grid; grid-template-columns: 560px 1fr; gap: 34px; padding: 40px 50px; position: absolute; inset: 0; }
+.final .map { height: 640px; flex: none; }
+.final .txt { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.final .ftitle { font-family: var(--f-title); font-size: 54px; line-height: 1.05; }
+.final p { margin: 0; font-size: 20px; line-height: 1.5; }
+.final .path { font-size: 14px; color: var(--muted); max-height: 170px; overflow: auto; }
+
+/* degradation */
+.deg-1 .letter { background: #F6EEDC; } .deg-1.era-2100 .letter { background: var(--paper); }
+.deg-2 .letter { background: #EFE3C4; } .deg-2 .lbody { filter: blur(0.45px); text-shadow: 0 0 2px currentColor; } .deg-2 .blots { opacity: .55; }
+.deg-3 .letter { background: #E3D3AC; } .deg-3 .lbody { filter: blur(0.9px); text-shadow: 0 0 3px currentColor, 1px 1px 0 rgba(0,0,0,.3); } .deg-3 .blots { opacity: .9; }
+.era-1840.deg-1 .letter, .era-1840.deg-2 .letter, .era-1840.deg-3 .letter { filter: grayscale(.4); }
+.nocursor, .nocursor * { cursor: none !important; }
+.fakecursor { position: absolute; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 50%; background: color-mix(in srgb, var(--accent) 40%, transparent); pointer-events: none; z-index: 50; margin: -9px 0 0 -9px; }
+
+/* test toolbar */
+.tools { width: 100%; max-width: 1280px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; color: var(--frame-muted); }
+.tools button { border: 1px solid #3A3A40; background: #1F1F24; color: var(--frame-ink); border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+.tools .gauges { font-family: ui-monospace, Consolas, monospace; color: var(--frame-ink); }
+@media (prefers-reduced-motion: reduce) { .sky, .fog, .lbody, .blots { transition: none; } }
+</style>
+
+<div class="frame" id="frame"><div class="stage era-2100" id="stage"></div></div>
+<div class="tools" aria-label="Outils de test">
+  <span>Maquette pour le développement · contenu : arbre des dossiers (instantané du 10 novembre)</span>
+  <button type="button" id="t-gauges">Afficher les jauges cachées</button>
+  <button type="button" id="t-skip">Fermer le bureau maintenant</button>
+  <button type="button" id="t-restart">Recommencer</button>
+  <span class="gauges" id="t-out" hidden></span>
+</div>
+
+<script>
+var DATA = {"config": {"argent": 0, "enfants": 5, "monde": 0, "max": 4}, "dossiers": [{"cond": "", "era": "1840", "from": "H. Delcourt, filateur", "options": [{"argent": 6, "enfants": 0, "flags": "delcourt_riche", "label": "Train et bateau à vapeur", "monde": 4, "result": "Livré en trois jours. Le patron te verse une prime."}, {"argent": 2, "enfants": 0, "flags": "delcourt_modeste", "label": "Train et voilier", "monde": 0, "result": "Livré à temps, sans prime. Delcourt reste un petit filateur."}], "order": 3, "text": "Dix tonnes de draps pour notre client de Londres, avant le 17 mars.\nCe client compte beaucoup pour nous, et pour votre directeur.", "title": "Les draps de M. Delcourt", "id": "1840-draps"}, {"cond": "", "era": "1840", "from": "Le collège de Gand", "options": [{"argent": -4, "enfants": 2, "flags": "paul_instruit", "label": "Payer avec tes économies", "monde": 0, "result": "Paul part avec une malle trop grande pour lui. Il t'écrit chaque semaine."}, {"argent": 2, "enfants": -1, "flags": "paul_coursier", "label": "Le garder comme coursier à l'agence", "monde": 0, "result": "Paul court dans Bruxelles toute la journée. Il apprend vite, mais il ne lit plus."}], "order": 7, "text": "Votre fils Paul, 10 ans, est admis au collège. Les frais de pension sont lourds.", "title": "L'école de Paul", "id": "1840-ecole"}, {"cond": "argent >= 8", "era": "1840", "from": "Émile Lambert, savant (client confié par le patron)", "options": [{"argent": 3, "enfants": 0, "flags": "lambert_gloire", "label": "Montgolfière", "monde": 0, "result": "Lambert atterrit couvert de boue, mais à l'heure. L'Académie l'écoute."}, {"argent": 1, "enfants": 0, "flags": "lambert_oublie", "label": "Diligence", "monde": 0, "result": "Son rival présente la découverte la veille. On oubliera Lambert."}], "order": 6, "text": "Mon rival de Lyon présentera la même découverte que moi à l'Académie des sciences dans quatre jours. Il n'y a pas de chemin de fer vers Paris. Je suis prêt à monter dans un ballon.", "title": "Émile Lambert", "id": "1840-lambert"}, {"cond": "flag:delcourt_riche", "era": "1840", "from": "M. Delcourt", "options": [{"argent": 6, "enfants": -1, "flags": "ligne_charbon", "label": "Investir", "monde": 5, "result": "Tu deviens actionnaire. Le soir, tu fais des comptes au lieu de jouer avec tes enfants."}, {"argent": 0, "enfants": 0, "flags": "", "label": "Refuser", "monde": 0, "result": "Delcourt hausse les épaules. Il trouvera d'autres actionnaires."}], "order": 4, "text": "Votre agence m'a porté chance. J'ouvre une ligne de chemin de fer pour mon charbon. Investissez les économies de votre famille : vos parts doubleront en dix ans.", "title": "La ligne de charbon", "id": "1840-ligne"}, {"cond": "", "era": "1840", "from": "Marie Vandenberghe, couturière", "options": [{"argent": 3, "enfants": 0, "flags": "jan_adieu", "label": "Train pour Anvers", "monde": 2, "result": "Marie arrive à l'aube et serre Jan dans ses bras sur le quai."}, {"argent": 1, "enfants": 0, "flags": "jan_sans_adieu", "label": "Diligence", "monde": 0, "result": "Le bateau était parti. Jan ne saura jamais qu'elle est venue."}], "order": 1, "text": "Mon fils Jan embarque pour l'Amérique après-demain, depuis le port d'Anvers. Je ne le reverrai jamais.\nJe vous en supplie, faites que je puisse l'embrasser une dernière fois.", "title": "L'adieu de Marie", "id": "1840-marie"}, {"cond": "", "era": "1840", "from": "Docteur Peeters", "options": [{"argent": 3, "enfants": 0, "flags": "martens_sauve", "label": "Train", "monde": 2, "result": "Le remède arrive à temps. Le petit Martens est sauvé."}, {"argent": 2, "enfants": 0, "flags": "martens_fragile", "label": "Cavalier", "monde": 0, "result": "Le remède arrive de justesse. L'enfant survit, mais restera fragile."}, {"argent": 0, "enfants": -2, "flags": "martens_sauve", "label": "Le porter toi-même, de nuit", "monde": 0, "result": "Tu rentres à l'aube. Tes enfants ont dîné seuls et ne te parlent pas au petit déjeuner."}], "order": 2, "text": "L'enfant des Martens est au plus mal. Le remède que je joins à ce pli doit être à Gand demain, sans faute.", "title": "Le remède du docteur Peeters", "id": "1840-remede"}, {"cond": "enfants <= 4", "era": "1840", "from": "Ta fille Rose, 8 ans", "options": [{"argent": -2, "enfants": 3, "flags": "rose_proche", "label": "Fermer le bureau plus tôt", "monde": 0, "result": "Rose chante en te cherchant des yeux. Elle te trouve."}, {"argent": 2, "enfants": -2, "flags": "rose_distante", "label": "Rester, la pile déborde", "monde": 0, "result": "Rose ne t'en reparle plus jamais."}], "order": 5, "text": "C'est la fête de l'école dimanche. Je chante au premier rang. Tu viendras, cette fois ?", "title": "La fête de Rose", "id": "1840-rose"}, {"cond": "flag:delcourt_modeste", "era": "1960", "from": "Atelier Delcourt, Anderlecht", "options": [{"argent": 2, "enfants": 0, "flags": "atelier_sauve", "label": "Camion", "monde": 2, "result": "L'atelier tient encore une génération."}, {"argent": 0, "enfants": -2, "flags": "atelier_sauve", "label": "La livrer toi-même le week-end", "monde": 1, "result": "L'atelier est sauvé. Tes enfants passent le week-end seuls."}], "order": 6, "text": "Notre petit atelier survit depuis 1840. Une dernière grosse commande pour Lyon pourrait nous sauver.", "title": "L'atelier Delcourt", "id": "1960-atelier"}, {"cond": "flag:martens_sauve", "era": "1960", "from": "Dr Paul Martens, clinique Martens, Gand", "options": [{"argent": 3, "enfants": 0, "flags": "clinique_ouverte", "label": "Avion", "monde": 3, "result": "Lise est opérée à temps."}, {"argent": 1, "enfants": 0, "flags": "clinique_ouverte", "label": "Train rapide", "monde": 1, "result": "Lise arrive épuisée. L'opération réussit de justesse."}], "order": 3, "text": "Ma clinique existe parce qu'un remède est arrivé à temps en 1840.\nAujourd'hui, la petite Lise doit être opérée demain matin à Paris.", "title": "La clinique Martens", "id": "1960-clinique"}, {"cond": "flag:delcourt_riche", "era": "1960", "from": "J.-P. Delcourt, directeur", "options": [{"argent": 6, "enfants": 0, "flags": "delcourt_empire", "label": "Avion cargo", "monde": 5, "result": "Delcourt signe toute l'Italie. Ses cheminées fument jour et nuit."}, {"argent": 2, "enfants": 0, "flags": "delcourt_declin", "label": "Train de marchandises", "monde": 1, "result": "Livré à temps, sans éclat. Les usines commencent à décliner."}], "order": 5, "text": "Nos tissus doivent être à Milan pour l'ouverture du salon, lundi. Nos concurrents livrent en avion.", "title": "Les usines Delcourt", "id": "1960-delcourt"}, {"cond": "flag:martens_fragile", "era": "1960", "from": "La famille Martens, Gand", "options": [{"argent": 3, "enfants": 0, "flags": "", "label": "Avion", "monde": 3, "result": "Il est soigné. La famille Martens garde sa santé de verre."}, {"argent": 1, "enfants": 0, "flags": "", "label": "Train", "monde": 1, "result": "Il est soigné, après un long voyage."}], "order": 4, "text": "Dans notre famille, on naît fragile depuis 1840. Notre fils doit être soigné à Paris cette semaine.", "title": "La famille fragile", "id": "1960-fragile"}, {"cond": "flag:lambert_gloire", "era": "1960", "from": "Faculté des sciences, amphithéâtre Émile-Lambert", "options": [{"argent": 3, "enfants": 0, "flags": "faculte_lambert", "label": "Avion", "monde": 3, "result": "Claire présente ses travaux. On parle d'une bourse à son nom."}, {"argent": 1, "enfants": 0, "flags": "faculte_lambert", "label": "Train de nuit", "monde": 1, "result": "Claire arrive à l'heure. On parle d'une bourse à son nom."}], "order": 9, "text": "Le professeur Claire Lambert, arrière-petite-nièce d'Émile, doit présenter ses travaux à Rome dans trois jours. La faculté paie l'avion.", "title": "La faculté Lambert", "id": "1960-lambert"}, {"cond": "", "era": "1960", "from": "Rose-Marie, petite-fille de Rose", "options": [{"argent": 0, "enfants": 1, "flags": "mariage_vu", "label": "Avion offert", "monde": 3, "result": "Tu es au premier rang."}, {"argent": 0, "enfants": 1, "flags": "mariage_vu", "label": "Train de nuit", "monde": 1, "result": "Tu arrives fripée, mais à l'heure."}, {"argent": 3, "enfants": -2, "flags": "mariage_rate", "label": "Rester travailler", "monde": 0, "result": "Rose-Marie t'envoie une photo. Tu n'y es pas."}], "order": 10, "text": "Je me marie samedi, à Nice ! Grand-mère Rose parlait tellement de ta famille. Papa propose de te payer l'avion.", "title": "Le mariage de Rose-Marie", "id": "1960-mariage"}, {"cond": "flag:jan_sans_adieu", "era": "1960", "from": "Mary Vandenberghe, Chicago (télégramme)", "options": [{"argent": 3, "enfants": 0, "flags": "maison_vue, mary_pardon", "label": "Avion à réaction", "monde": 4, "result": "Tu lui montres le registre de 1840. Elle pleure, puis te remercie."}, {"argent": 1, "enfants": 0, "flags": "maison_demolie", "label": "Paquebot et train", "monde": 1, "result": "Elle arrive trop tard. La maison et le registre ont disparu."}], "order": 2, "text": "Jan est parti en 1840 sans revoir sa mère. Il en a voulu toute sa vie à une agence de Bruxelles. La vôtre, je crois.\nJe viens chercher des réponses avant la démolition de la maison, dans dix jours.", "title": "Mary cherche des réponses", "id": "1960-mary-colere"}, {"cond": "flag:jan_adieu", "era": "1960", "from": "Mary Vandenberghe, Chicago (télégramme)", "options": [{"argent": 3, "enfants": 0, "flags": "maison_vue", "label": "Avion à réaction", "monde": 4, "result": "Mary entre dans la maison avant les bulldozers. Elle emporte une brique."}, {"argent": 1, "enfants": 0, "flags": "maison_demolie", "label": "Paquebot et train", "monde": 1, "result": "Mary arrive le jour de la démolition. Elle voit tomber la façade."}], "order": 1, "text": "Mon arrière-grand-père Jan parlait toujours du baiser de sa mère sur le quai d'Anvers.\nLa maison familiale de la rue Haute sera démolie dans dix jours. Je veux la voir une fois.", "title": "La maison de la rue Haute", "id": "1960-mary"}, {"cond": "argent >= 25", "era": "1960", "from": "Le directeur", "options": [{"argent": 6, "enfants": -2, "flags": "agence_aeroport", "label": "Accepter", "monde": 4, "result": "Ton bureau donne sur les pistes. Tu rentres tard."}, {"argent": 0, "enfants": 1, "flags": "", "label": "Refuser", "monde": 0, "result": "Tu restes au vieux bureau. Le soir, tu es à la maison."}], "order": 7, "text": "La nouvelle agence de l'aéroport a besoin d'un responsable. Le poste est pour vous.", "title": "La promotion", "id": "1960-promotion"}, {"cond": "enfants <= 4", "era": "1960", "from": "Un mot de tes enfants", "options": [{"argent": -3, "enfants": 3, "flags": "", "label": "Partir en voiture", "monde": 3, "result": "Trois semaines de soleil, de disputes et de fous rires."}, {"argent": -2, "enfants": 2, "flags": "", "label": "Train de nuit et camping", "monde": 1, "result": "Ils se souviendront longtemps du train de nuit."}, {"argent": 2, "enfants": -2, "flags": "", "label": "Non, l'agence a besoin de toi", "monde": 0, "result": "Ils passent l'été chez leur grand-mère."}], "order": 8, "text": "Cette année, tous nos copains partent en Espagne. Et nous ?", "title": "Les vacances", "id": "1960-vacances"}, {"cond": "flag:faculte_lambert", "era": "2020", "from": "Dr Amina Diallo, lauréate de la bourse Claire-Lambert", "options": [{"argent": 2, "enfants": 0, "flags": "amina_ecoutee", "label": "Avion", "monde": 6, "result": "Une de ses phrases fait le tour des journaux."}, {"argent": 0, "enfants": 0, "flags": "", "label": "Visio", "monde": 0, "result": "La connexion coupe deux fois. Certains l'écoutent."}], "order": 7, "text": "Je dois présenter nos travaux sur la montée des eaux à New York, demain. Je sais ce que coûte ce vol, c'est mon métier de le calculer.", "title": "Amina à New York", "id": "2020-amina"}, {"cond": "flag:clinique_ouverte", "era": "2020", "from": "Dr Lise Martens, clinique Martens (appel urgent)", "options": [{"argent": 3, "enfants": 0, "flags": "yanis_sauve", "label": "Hélicoptère", "monde": 3, "result": "Le petit Yanis se réveille avec un rein neuf."}, {"argent": 1, "enfants": 0, "flags": "yanis_attente", "label": "Train et taxi", "monde": 0, "result": "Grève surprise : le greffon arrive trop tard. Yanis reste sur la liste d'attente."}], "order": 2, "text": "Un greffon de rein part de Paris pour un garçon de 9 ans. Il doit être à Gand avant 13 h 30.", "title": "Le greffon", "id": "2020-greffon"}, {"cond": "argent >= 35", "era": "2020", "from": "Le notaire de la famille", "options": [{"argent": 10, "enfants": 0, "flags": "fortune", "label": "Placer la fortune", "monde": 6, "result": "Ta famille n'aura plus jamais de soucis d'argent."}, {"argent": -8, "enfants": 1, "flags": "don", "label": "La donner au potager et à la clinique", "monde": -3, "result": "Ton nom est gravé sur une plaque, rue Haute."}], "order": 5, "text": "La fortune bâtie par ta famille depuis 1840 peut être placée dans une compagnie aérienne qui promet 12 % par an.", "title": "L'héritage", "id": "2020-heritage"}, {"cond": "flag:delcourt_empire", "era": "2020", "from": "Groupe Delcourt (appel VIP)", "options": [{"argent": 8, "enfants": 0, "flags": "prime_jet", "label": "Jet privé", "monde": 8, "result": "Prime énorme. Le patron t'appelle « la meilleure »."}, {"argent": 3, "enfants": 0, "flags": "", "label": "Avion de ligne", "monde": 3, "result": "Il arrive à l'heure, vexé."}, {"argent": -2, "enfants": 0, "flags": "", "label": "TGV", "monde": 1, "result": "Il arrive en retard et change d'agence."}], "order": 3, "text": "Notre PDG doit signer à Nice à 15 h. Il attend votre jet. Votre directeur est au courant.", "title": "Le jet du groupe Delcourt", "id": "2020-jet"}, {"cond": "enfants >= 8", "era": "2020", "from": "Ton fils Théo", "options": [{"argent": -1, "enfants": 2, "flags": "marche", "label": "Y aller en train avec lui", "monde": 1, "result": "Il te tient la main dans la foule, comme quand il avait six ans."}, {"argent": 2, "enfants": -2, "flags": "", "label": "Travailler", "monde": 0, "result": "Il y va seul."}], "order": 6, "text": "Tu viens avec moi à la marche pour le climat, samedi à Paris ?", "title": "La marche", "id": "2020-marche"}, {"cond": "", "era": "2020", "from": "Noah, petit-fils de Rose-Marie (SMS)", "options": [{"argent": 1, "enfants": 0, "flags": "", "label": "L'avion à 19 €", "monde": 3, "result": "Noah arrive à temps. Il t'envoie un selfie devant le Tage."}, {"argent": 0, "enfants": 2, "flags": "", "label": "Le train, en l'appelant à chaque étape", "monde": 1, "result": "Vingt-huit heures de train et quatre coups de fil. Il dit que c'était le plus beau voyage de sa vie."}, {"argent": 1, "enfants": -1, "flags": "", "label": "Le laisser se débrouiller", "monde": 3, "result": "Il prend l'avion sans te demander."}], "order": 1, "text": "Je pars en Erasmus à Lisbonne. La journée d'accueil, c'est demain midi.\nLe vol est à 19 € (!!). Tu me conseilles quoi ?", "title": "Noah à Lisbonne", "id": "2020-noah"}, {"cond": "flag:atelier_sauve ou flag:delcourt_declin", "era": "2020", "from": "Potager de la friche Delcourt (mail)", "options": [{"argent": 0, "enfants": 1, "flags": "potager", "label": "Vélo-cargo et train", "monde": 0, "result": "Tes enfants t'aident à charger le vélo-cargo."}, {"argent": 1, "enfants": 0, "flags": "", "label": "Colis express par avion", "monde": 2, "result": "Les semences arrivent. Le potager te remercie poliment."}], "order": 4, "text": "Nous envoyons 30 kg de semences anciennes à une banque de graines de Milan. Petit budget, grandes convictions !", "title": "Les semences du potager", "id": "2020-potager"}, {"cond": "", "era": "2020", "from": "La direction (mail interne)", "options": [{"argent": 3, "enfants": -1, "flags": "carriere", "label": "Avion offert", "monde": 3, "result": "Le directeur te présente comme « notre étoile montante »."}, {"argent": 1, "enfants": 0, "flags": "", "label": "Train de nuit", "monde": 1, "result": "Tu arrives fripée, à l'heure."}, {"argent": -2, "enfants": 3, "flags": "", "label": "Visio, et rester avec ton fils malade", "monde": 0, "result": "Ton fils dort contre toi pendant la visio."}], "order": 8, "text": "L'agence vous invite au séminaire annuel à Barcelone, demain 9 h. Le billet d'avion est offert.", "title": "Ton séminaire", "id": "2020-seminaire"}], "fins": [{"cond": "flag:jan_adieu et flag:yanis_sauve et flag:rose_proche", "order": 1, "text": "En 2100, une Vandenberghe, un Martens et tes propres descendants se croisent à l'agence. Ils ne savent pas pourquoi, mais tous connaissent ton nom.", "title": "La chaîne des adieux", "id": "fin-chaine"}, {"cond": "", "order": 6, "text": "Ni riche, ni ruinée, ni tout à fait coupable. Le dossier de 2100 montre un monde abîmé, mais encore habitable.", "title": "Le compromis", "id": "fin-compromis"}, {"cond": "argent >= 30 et monde >= 25", "order": 2, "text": "Ta famille vit en hauteur, derrière des murs climatisés. Le dossier de 2100 montre une Bruxelles sous l'eau.", "title": "La forteresse", "id": "fin-forteresse"}, {"cond": "monde <= 18 et enfants >= 7", "order": 4, "text": "Ta famille n'est pas riche. En 2100, la rue Haute a toujours ses arbres, et tes arrière-petits-enfants y jouent.", "title": "Le monde respire", "id": "fin-respire"}, {"cond": "monde >= 25", "order": 5, "text": "Tu as fait ton travail. Le dossier de 2100 montre une carte que tu ne reconnais pas.", "title": "Ce qu'il en reste", "id": "fin-reste"}, {"cond": "argent >= 25 et enfants <= 3", "order": 3, "text": "Tu as tout. Tes enfants ne t'écrivent plus.", "title": "Seule au sommet", "id": "fin-sommet"}]};
+(function () {
+  var ERAS = {
+    '1840': { date: 'Lundi 2 mars 1840', month: 'Mars 1840', intro: "Le chemin de fer vient d'arriver en Belgique. Il va vite, et il brûle du charbon. Ta famille compte sur ta paie.", map: 'close', unit: 'jour', report: 'Fin du mois de mars 1840', next: 'Passer en 1960', kind: 'LETTRE' },
+    '1960': { date: 'Lundi 7 mars 1960', month: 'Mars 1960', intro: "Cent vingt ans plus tard, l'agence existe toujours. Les noms de la pile te disent quelque chose.", map: 'step', unit: 'jour', report: 'Fin du mois de mars 1960', next: 'Passer en 2020', kind: 'TÉLÉGRAMME · LETTRE' },
+    '2020': { date: 'Lundi 10 février 2020', month: '10 février 2020', intro: "Les voyages se comptent en heures. Les dossiers tombent toute la journée, et la carte vit en direct.", map: 'live', unit: 'heure', report: 'Fin de la journée du 10 février 2020', next: 'Voir 2100', kind: 'SMS · MAIL' }
+  };
+  var ORDER = ['1840', '1960', '2020'];
+  var C = { bru: [346, 214], anv: [354, 197], gan: [331, 207], ost: [318, 200], lon: [306, 188], par: [326, 252], lyo: [352, 296], nic: [380, 342], mil: [402, 303], rom: [450, 386], bar: [305, 370], lis: [250, 368], chi: [32, 188], nyc: [80, 214] };
+  var NAMES = { bru: 'Bruxelles', anv: 'Anvers', gan: 'Gand', ost: 'Ostende', lon: 'Londres', par: 'Paris', lyo: 'Lyon', nic: 'Nice', mil: 'Milan', rom: 'Rome', bar: 'Barcelone', lis: 'Lisbonne', chi: 'Chicago', nyc: 'New York' };
+  var ROUTES = { '1840-marie': ['bru', 'anv'], '1840-remede': ['bru', 'gan'], '1840-draps': ['bru', 'lon'], '1840-lambert': ['bru', 'par'],
+    '1960-mary': ['chi', 'bru'], '1960-mary-colere': ['chi', 'bru'], '1960-clinique': ['gan', 'par'], '1960-fragile': ['gan', 'par'], '1960-delcourt': ['bru', 'mil'], '1960-atelier': ['bru', 'lyo'], '1960-vacances': ['bru', 'bar'], '1960-lambert': ['bru', 'rom'], '1960-mariage': ['bru', 'nic'],
+    '2020-noah': ['bru', 'lis'], '2020-greffon': ['par', 'gan'], '2020-jet': ['bru', 'nic'], '2020-potager': ['bru', 'mil'], '2020-marche': ['bru', 'par'], '2020-amina': ['bru', 'nyc'], '2020-seminaire': ['bru', 'bar'] };
+  var KIDS = {
+    '1840': ["Rose ne t'a pas attendue pour dîner. Elle a laissé un mot : « Bonne nuit quand même. »", "Paul demande si tu rentreras tôt dimanche.", "Rose et Paul t'ont fait un dessin : toi au bureau, avec un grand sourire."],
+    '1960': ["Ils sont sortis. Personne n'a laissé de mot.", "Un mot sur la table : « Le dîner est dans le four. »", "Une carte postale collée sur le frigo : « Pour la meilleure. »"],
+    '2020': ["Vu à 19 h 42. Pas de réponse.", "Un SMS : « Tu rentres à quelle heure ? »", "Un message vocal de Théo : « On t'attend pour la pizza ! »"]
+  };
+  var PATRON = {
+    '1840': { morning: "La pile est pleine. Le chemin de fer, c'est l'avenir : servez-vous-en.", wait: "Hm hm. Le client attend, vous savez." },
+    '1960': { morning: "On est en 1960, plus en 1840. Les clients veulent de la vitesse.", wait: "Alors, ce dossier ? Il y a un avion qui part à midi." },
+    '2020': { morning: "Grosse journée. Le groupe Delcourt est un client prioritaire.", wait: "Allô ? Ils relancent. Tu réponds ?" }
+  };
+  var S;
+  var stage = document.getElementById('stage'), frame = document.getElementById('frame');
+  var showGauges = false;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function flagsOf(s) { return String(s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // ---- conditions (same grammar as the tree editor) ----
+  function parseCond(str) {
+    str = String(str || '').trim(); if (!str) return null;
+    return str.split(/\s+ou\s+/i).map(function (p) { return p.split(/\s+et\s+/i).map(function (a) { return a.trim(); }); });
+  }
+  function atom(a, st) {
+    var m = a.match(/^(!|non\s+)?flag:([A-Za-z0-9_\-]+)$/i);
+    if (m) { var h = st.flags.indexOf(m[2]) >= 0; return m[1] ? !h : h; }
+    m = a.match(/^(argent|enfants|monde)\s*(>=|<=|!=|==|=|>|<)\s*(-?\d+(?:\.\d+)?)$/i);
+    if (!m) return false;
+    var x = st[m[1].toLowerCase()], n = Number(m[3]);
+    return { '>=': x >= n, '<=': x <= n, '>': x > n, '<': x < n, '!=': x !== n, '==': x === n, '=': x === n }[m[2]];
+  }
+  function evalCond(c, st) { var p = parseCond(c); return !p || p.some(function (cl) { return cl.every(function (a) { return atom(a, st); }); }); }
+
+  // ---- transport & trips ----
+  function tType(label) {
+    var l = String(label || '').toLowerCase();
+    if (/visio/.test(l)) return null;
+    if (/jet|hélico|helico|avion|montgolfi/.test(l)) return 'air';
+    if (/paquebot|vapeur|voilier/.test(l)) return 'sea';
+    if (/train|tgv/.test(l)) return 'rail';
+    if (/vélo|velo/.test(l)) return 'bike';
+    if (/diligence|cavalier|camion|voiture|ambulance|covoiturage|bus|scooter|porter|livrer|à pied/.test(l)) return 'road';
+    return null;
+  }
+  function tDur(era, type, label, did) {
+    var l = String(label || '').toLowerCase();
+    if (era === '2020') { // heures
+      if (/jet/.test(l)) return 1.6; if (/hélico/.test(l)) return 1.5;
+      if (type === 'air') return did === '2020-amina' ? 9 : 3;
+      if (type === 'rail') return did === '2020-noah' ? 28 : (/nuit/.test(l) ? 12 : (did === '2020-greffon' ? 2.6 : 6));
+      if (type === 'bike') return did === '2020-potager' ? 20 : 1;
+      return did === '2020-noah' ? 32 : 8;
+    }
+    if (era === '1960') { if (type === 'air') return 1; if (type === 'sea') return 9; if (type === 'rail') return /nuit|rapide/.test(l) ? 1 : 3; return 3; }
+    if (type === 'air') return 2; if (type === 'sea') return /voilier/.test(l) ? 12 : 4; if (type === 'rail') return 1; return /cavalier|porter/.test(l) ? 1 : 3;
+  }
+  function curve(a, b, type) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    var k = type === 'air' ? 0.28 : (type === 'sea' ? 0.14 : 0.05);
+    return { a: a, b: b, c: [(a[0] + b[0]) / 2 - dy / len * len * k, (a[1] + b[1]) / 2 + dx / len * len * k - (type === 'air' ? len * 0.1 : 0)] };
+  }
+  function qpt(q, t) { var u = 1 - t; return [u * u * q.a[0] + 2 * u * t * q.c[0] + t * t * q.b[0], u * u * q.a[1] + 2 * u * t * q.c[1] + t * t * q.b[1]]; }
+
+  // ---- state ----
+  function reset() {
+    S = { st: { argent: num(DATA.config.argent), enfants: num(DATA.config.enfants), monde: num(DATA.config.monde), flags: [] },
+      eraIdx: -1, era: null, seen: {}, history: [], stains: [], trips: [], count: 0, cur: null, curOpenedAt: 0, clock: 0, mapT: 0,
+      phase: 'intro', eraLog: [], eraStartMoney: 0, lastDelta: 0, busy: false, flash: null, bubble: '', timers: [] };
+  }
+  function palier() { var m = S.st.monde; return m >= 30 ? 3 : (m >= 18 ? 2 : (m >= 8 ? 1 : 0)); }
+  function clearTimers() { S.timers.forEach(function (t) { clearTimeout(t); }); S.timers = []; }
+  function later(fn, ms) { S.timers.push(setTimeout(fn, ms)); }
+
+  function nextDossier() {
+    if (S.count >= num(DATA.config.max || 4)) return null;
+    var st = S.st, era = S.era;
+    var cand = DATA.dossiers.filter(function (d) { return String(d.era) === era && !S.seen[d.id] && evalCond(d.cond, st); })
+      .sort(function (a, b) { return num(a.order) - num(b.order); });
+    return cand[0] || null;
+  }
+  function pickFin() {
+    var fs = DATA.fins.slice().sort(function (a, b) { return num(a.order) - num(b.order); });
+    for (var i = 0; i < fs.length; i++) if (evalCond(fs[i].cond, S.st)) return fs[i];
+    return { title: 'Le compromis', text: '' };
+  }
+  function apply(d, oi, auto) {
+    var o = d.options[oi];
+    S.st.argent += num(o.argent); S.st.enfants += num(o.enfants); S.st.monde += num(o.monde);
+    flagsOf(o.flags).forEach(function (f) { if (S.st.flags.indexOf(f) < 0) S.st.flags.push(f); });
+    S.seen[d.id] = true; S.count++; S.lastDelta = num(o.argent);
+    S.history.push(S.era + ' · ' + d.title + ' → ' + o.label + (auto ? ' (sans réponse)' : ''));
+    S.eraLog.push({ title: d.title, from: d.from, label: o.label, result: o.result, auto: !!auto });
+    var type = tType(o.label), r = ROUTES[d.id];
+    if (type && r) S.trips.push({ did: d.id, label: d.title, from: r[0], to: r[1], type: type, dur: tDur(S.era, type, o.label, d.id), sent: S.era === '2020' ? S.clock / 60 : S.mapT, monde: num(o.monde), arrived: false, stained: false });
+  }
+  function worstOption(d) { var best = 0; d.options.forEach(function (o, i) { if (num(o.monde) > num(d.options[best].monde)) best = i; }); return best; }
+
+  // ---- flow ----
+  function startEra(i) {
+    clearTimers(); S.eraIdx = i; S.era = ORDER[i]; S.count = 0; S.cur = null; S.clock = 0; S.mapT = 0; S.trips = []; S.eraLog = []; S.eraStartMoney = S.st.argent; S.lastDelta = 0; S.flash = null;
+    S.phase = 'eracard'; render();
+  }
+  function openDesk() {
+    S.phase = 'desk'; S.bubble = PATRON[S.era].morning; render();
+    later(function () { S.bubble = ''; renderBubble(); }, 5000);
+    later(arrive, 1400);
+    tickStart();
+  }
+  function arrive() {
+    if (S.phase !== 'desk') return;
+    var d = nextDossier();
+    if (!d) { closeDesk(); return; }
+    S.cur = d; S.curOpenedAt = Date.now(); S.curAt = S.clock; S.stamped = null; render();
+  }
+  function choose(oi, auto) {
+    if (!S.cur || S.busy || S.phase !== 'desk') return;
+    var d = S.cur, p = palier();
+    S.busy = true;
+    var finish = function () {
+      apply(d, oi, auto);
+      S.stamped = { label: d.options[oi].label, auto: !!auto };
+      renderDesk();
+      if (S.era === '1960') animateMap(S.mapT, S.mapT + 3, 900);
+      later(function () { S.busy = false; S.cur = null; S.stamped = null; renderDesk(); later(arrive, 900); }, auto ? 1800 : 1100);
+    };
+    if (p >= 2 && !auto) { S.stamped = { label: '…', ghost: true }; renderDesk(); later(finish, 750); } else finish();
+  }
+  function closeDesk() {
+    if (S.phase !== 'desk') return;
+    if (S.cur && (!S.stamped || S.stamped.ghost)) {
+      if (S.era === '2020') { apply(S.cur, worstOption(S.cur), true); }
+      else { S.eraLog.push({ title: S.cur.title, from: S.cur.from, label: 'Reporté', result: 'Le bureau a fermé avant ta réponse.', lost: true }); S.seen[S.cur.id] = true; }
+    }
+    S.cur = null; S.busy = false; clearTimers(); S.phase = 'closing'; S.bubble = ''; render();
+    var end;
+    if (S.era === '2020') { end = Math.max(10, S.trips.reduce(function (m, t) { return Math.max(m, t.sent + t.dur); }, 0)); animateMap(S.mapT, end, 3200, toReport); }
+    else { end = Math.max(30, S.trips.reduce(function (m, t) { return Math.max(m, t.sent + t.dur); }, 0)); animateMap(S.mapT, end, S.era === '1840' ? 4200 : 2600, toReport); }
+  }
+  function toReport() { S.phase = 'report'; render(); }
+  function nextEra() { if (S.eraIdx < 2) startEra(S.eraIdx + 1); else { S.phase = 'final'; S.fin = pickFin(); render(); } }
+
+  // ---- timing ----
+  var raf = null, lastTs = 0;
+  function tickStart() { lastTs = performance.now(); if (!raf) raf = requestAnimationFrame(tick); }
+  function tick(ts) {
+    raf = null;
+    if (S.phase !== 'desk') return;
+    var dt = Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;
+    var speed = S.era === '2020' ? 3 : 4; // minutes de jeu par seconde réelle
+    if (palier() >= 3 && Math.sin(ts / 1700) > 0.82) speed *= 4; // l'horloge s'emballe
+    S.clock = Math.min(600, S.clock + dt * speed);
+    if (S.era === '2020') S.mapT = S.clock / 60;
+    // flash infos 2020
+    if (S.era === '2020') {
+      if (!S.f1 && S.clock >= 210) { S.f1 = true; S.flash = { t: 'FLASH INFO !', x: 'Grève surprise des trains en France : +2 h sur les trajets en train.' }; S.trips.forEach(function (t) { if (t.type === 'rail' && !t.arrived) t.dur += 2; }); later(function () { S.flash = null; renderMap(); }, 9000); }
+      if (!S.f2 && S.clock >= 390) { S.f2 = true; S.flash = { t: 'ALERTE TEMPÊTE !', x: 'Vents violents sur la Manche : +1 h 30 sur les vols.' }; S.trips.forEach(function (t) { if (t.type === 'air' && !t.arrived) t.dur += 1.5; }); later(function () { S.flash = null; renderMap(); }, 9000); }
+      if (S.cur && !S.stamped && !S.busy) {
+        var left = 100 - (S.clock - S.curAt);
+        if (left <= 25 && S.relance !== S.cur.id) { S.relance = S.cur.id; S.bubble = PATRON['2020'].wait; renderBubble(); }
+        if (left <= 0) { var d = S.cur; S.relance = null; S.bubble = ''; renderBubble(); choose(worstOption(d), true); }
+      }
+    } else if (S.cur && !S.stamped && Date.now() - S.curOpenedAt > 14000 && S.bubble !== PATRON[S.era].wait) { S.bubble = PATRON[S.era].wait; renderBubble(); }
+    renderClock(); renderTimer();
+    if (S.era === '2020') renderMap();
+    if (S.clock >= 600) { closeDesk(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function animateMap(from, to, ms, done) {
+    var t0 = performance.now();
+    function step(ts) {
+      var k = Math.min(1, (ts - t0) / ms);
+      S.mapT = from + (to - from) * k; renderMap();
+      if (k < 1) requestAnimationFrame(step); else if (done) done();
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---- rendering ----
+  function setClasses() {
+    var era = S.phase === 'intro' || S.phase === 'final' ? '2100' : S.era;
+    stage.className = 'stage era-' + era + ' deg-' + palier() + (palier() >= 3 && S.phase === 'desk' ? ' nocursor' : '');
+  }
+  function render() {
+    setClasses();
+    if (S.phase === 'intro') stage.innerHTML = introHtml();
+    else if (S.phase === 'eracard') stage.innerHTML = eraCardHtml();
+    else if (S.phase === 'desk' || S.phase === 'closing') { stage.innerHTML = deskHtml(); renderDesk(); renderMap(); renderClock(); }
+    else if (S.phase === 'report') stage.innerHTML = reportHtml();
+    else if (S.phase === 'final') { stage.innerHTML = finalHtml(); renderMap(); }
+    stage.insertAdjacentHTML('beforeend', '<div class="fakecursor" id="fc" hidden></div>');
+    renderTools();
+  }
+  function introHtml() {
+    return '<div class="screen card-screen"><div class="card-box panel"><span class="kicker">AGENCE VANDERMEULEN · BRUXELLES · 2100</span><span class="big">Une dernière chance</span>' +
+      '<p class="letterish">L’eau arrive jusqu’aux marches de l’agence. La directrice pose un dossier jaune sur ton bureau.\n« On peut encore corriger ça. Retourne en 1840. »</p>' +
+      '<div><button type="button" class="btn" data-act="begin">Ouvrir le dossier</button></div></div></div>';
+  }
+  function eraCardHtml() {
+    var e = ERAS[S.era];
+    return '<div class="screen card-screen"><div class="card-box panel"><span class="kicker">AGENCE VANDERMEULEN · BRUXELLES</span><span class="big">' + S.era + '</span><span class="kicker">' + esc(e.date) + '</span><p>' + esc(e.intro) + '</p><div><button type="button" class="btn" data-act="desk">Ouvrir le bureau</button></div></div></div>';
+  }
+  function skySvg() {
+    var era = S.era, b = '';
+    if (era === '1840') b = '<path d="M0 70 V40 h30 v-12 h20 v12 h26 V26 l10 -14 10 14 V70 h18 V36 h40 v34 h22 V30 l14 -20 14 20 V70 h40 V44 h44 V70 Z"/>';
+    else if (era === '1960') b = '<path d="M0 70 V38 h40 v-10 h30 v42 h20 V18 h22 V70 h24 V34 h36 V70 h20 V10 h14 V70 h40 V40 h54 V70 Z"/>';
+    else b = '<path d="M0 70 V30 h34 V8 h26 V70 h18 V22 h30 V70 h20 V2 h24 V70 h28 V26 h40 V70 h20 V14 h28 V70 h32 Z"/>';
+    return '<svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><g fill="var(--ink)">' + b + '</g></svg>';
+  }
+  function skyBg() {
+    var p = palier();
+    if (S.era === '1840') return ['#FFFFFF', '#E2E2E2', '#B8B8B8', '#6E6E6E'][p];
+    if (S.era === '1960') return ['linear-gradient(#8FC9F0,#DDEFFA)', 'linear-gradient(#A8C2D2,#E2E8EA)', 'linear-gradient(#9AA0A3,#C9C9C2)', 'linear-gradient(#4E4E4C,#8A857A)'][p];
+    return ['linear-gradient(#5CC8F0,#C8F0FF)', 'linear-gradient(#9DB8C2,#E5E5DA)', 'linear-gradient(#8C8C86,#BDB59C)', 'linear-gradient(#3B3632,#7A6650)'][p];
+  }
+  function patronSvg() {
+    return '<svg class="sil" viewBox="0 0 76 100" aria-hidden="true"><g fill="var(--ink)"><circle cx="38" cy="22" r="16"/><path d="M8 100 C10 60 22 44 38 44 C54 44 66 60 68 100 Z"/>' + (S.era === '1840' ? '<rect x="22" y="2" width="32" height="10" rx="2"/><rect x="16" y="11" width="44" height="4" rx="2"/>' : '') + '</g></svg>';
+  }
+  function deskHtml() {
+    var e = ERAS[S.era];
+    return '<div class="screen">' +
+      '<div class="top"><div><div class="agency">AGENCE VANDERMEULEN</div><div class="date">' + esc(e.date) + ' · Bruxelles</div></div>' +
+      '<div class="money"><span class="lab">Argent de la famille</span><span class="val" id="money"></span><span class="delta" id="delta"></span></div>' +
+      '<div class="clock"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><line id="hh" x1="17" y1="17" x2="17" y2="9" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><line id="mm" x1="17" y1="17" x2="17" y2="5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></svg><span id="clocktxt"></span></div></div>' +
+      '<div class="left"><div class="window"><div class="sky" id="sky">' + skySvg() + '</div><div class="patron">' + patronSvg() + '<div class="bubble off" id="bubble"></div></div></div>' +
+      '<div class="pile" id="pile"></div><div class="letter panel" id="letter"></div><div class="stamps" id="stamps"></div></div>' +
+      '<div class="mapwrap"><div class="maphead"><span class="title">Carte des voyages</span><span id="maptime"></span></div><div class="map panel" id="map"></div></div></div>';
+  }
+  function renderDesk() {
+    if (S.phase !== 'desk' && S.phase !== 'closing') return;
+    setClasses();
+    var m = document.getElementById('money'); if (m) m.textContent = S.st.argent;
+    var dl = document.getElementById('delta'); if (dl) dl.textContent = S.lastDelta ? (S.lastDelta > 0 ? '+' + S.lastDelta : '−' + Math.abs(S.lastDelta)) : '';
+    var sky = document.getElementById('sky'); if (sky) sky.style.background = skyBg();
+    renderBubble();
+    // pile
+    var max = num(DATA.config.max || 4), tabs = '';
+    S.eraLog.forEach(function (l) { tabs += '<div class="tab done"><b>' + esc(l.title) + '</b><small>' + esc(l.lost ? 'Reporté' : (l.auto ? 'Le client a choisi' : 'Expédié · ' + l.label)) + '</small></div>'; });
+    if (S.cur) tabs += '<div class="tab cur"><b>' + esc(S.cur.title) + '</b><small>' + esc(S.cur.from) + '</small></div>';
+    var shown = S.eraLog.length + (S.cur ? 1 : 0);
+    for (var i = shown; i < max; i++) tabs += '<div class="tab wait"><b>…</b><small>Dossier à venir</small></div>';
+    document.getElementById('pile').innerHTML = tabs;
+    // letter
+    var L = document.getElementById('letter'), h = '';
+    if (S.phase === 'closing') h = '<div class="waiting">Le bureau est fermé.</div>';
+    else if (!S.cur) h = '<div class="waiting">' + (S.eraLog.length ? 'Un dossier arrive…' : 'Le facteur arrive…') + '</div>';
+    else {
+      h = '<div class="kind"><span>' + esc(ERAS[S.era].kind) + '</span><span id="timer" class="timer"></span></div><div class="ltitle">' + esc(S.cur.title) + '</div><div class="lfrom" style="font-size:15px;color:var(--muted)">De : ' + esc(S.cur.from) + '</div><div class="lbody">' + esc(S.cur.text) + '</div>' +
+        '<svg class="blots" viewBox="0 0 760 330" preserveAspectRatio="none" aria-hidden="true"><g fill="#3A2A1A" opacity=".5"><ellipse cx="610" cy="250" rx="46" ry="30"/><ellipse cx="660" cy="270" rx="18" ry="12"/><ellipse cx="140" cy="300" rx="34" ry="16"/><ellipse cx="420" cy="140" rx="22" ry="14"/><circle cx="455" cy="160" r="7"/></g></svg>';
+      if (S.stamped) h += '<div class="stampmark' + (S.stamped.ghost ? ' ghost' : '') + '">' + (S.era === '2020' && !S.stamped.ghost ? '<span class="tchak">TCHAK !</span>' : '') + esc(S.stamped.auto ? 'SANS RÉPONSE · ' + S.stamped.label.toUpperCase() : S.stamped.label.toUpperCase()) + '</div>';
+    }
+    L.innerHTML = h;
+    // stamps
+    var st = '';
+    if (S.cur && S.phase === 'desk') S.cur.options.forEach(function (o, i) { st += '<button type="button" class="stamp" data-opt="' + i + '"' + (S.stamped || S.busy ? ' disabled' : '') + '>' + esc(o.label) + '</button>'; });
+    document.getElementById('stamps').innerHTML = st;
+    renderTimer(); renderTools();
+  }
+  function renderBubble() { var b = document.getElementById('bubble'); if (!b) return; b.textContent = S.bubble; b.className = 'bubble' + (S.bubble ? '' : ' off'); }
+  function renderTimer() {
+    var t = document.getElementById('timer'); if (!t || !S.cur) return;
+    if (S.era !== '2020' || S.stamped) { t.textContent = ''; return; }
+    var left = Math.max(0, Math.round(100 - (S.clock - S.curAt)));
+    t.textContent = 'Réponse attendue dans ' + left + ' min'; t.className = 'timer' + (left <= 25 ? ' hot' : '');
+  }
+  function renderClock() {
+    var tot = 480 + Math.floor(S.clock), h = Math.floor(tot / 60), m = tot % 60;
+    var el = document.getElementById('clocktxt'); if (el) el.textContent = pad(h) + ':' + pad(m);
+    var aH = ((h % 12) + m / 60) / 12 * 2 * Math.PI, aM = m / 60 * 2 * Math.PI;
+    var hh = document.getElementById('hh'), mm = document.getElementById('mm');
+    if (hh) { hh.setAttribute('x2', 17 + 8 * Math.sin(aH)); hh.setAttribute('y2', 17 - 8 * Math.cos(aH)); }
+    if (mm) { mm.setAttribute('x2', 17 + 12 * Math.sin(aM)); mm.setAttribute('y2', 17 - 12 * Math.cos(aM)); }
+  }
+  var MAPBASE = '<path d="M0 110 L58 104 L92 150 L84 200 L82 228 L50 262 L0 276 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="var(--stroke)" stroke-linejoin="round"/>' +
+    '<path d="M318 230 L328 205 L345 120 L520 95 L520 430 L478 412 L468 438 L446 425 L456 400 L432 368 L414 338 L398 332 L388 348 L372 352 L352 350 L334 372 L304 384 L272 404 L246 386 L252 334 L288 322 L300 292 L284 262 L304 244 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="var(--stroke)" stroke-linejoin="round"/>' +
+    '<path d="M286 135 L312 138 L320 172 L312 198 L292 204 L298 182 L284 160 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="var(--stroke)" stroke-linejoin="round"/>' +
+    '<path d="M258 158 L278 155 L281 180 L262 186 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="var(--stroke)" stroke-linejoin="round"/>' +
+    '<path d="M232 478 L330 466 L408 484 L440 540 L420 620 L232 620 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="var(--stroke)" stroke-linejoin="round"/>';
+  var STROKE = { air: 'stroke-dasharray="4 5"', sea: 'stroke-dasharray="8 5"', rail: '', road: '', bike: 'stroke-dasharray="2 4"' };
+  function renderMap() {
+    var box = document.getElementById('map'); if (!box) return;
+    var era = S.era, live = S.phase === 'desk' || S.phase === 'closing';
+    var html = '<svg viewBox="150 60 340 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="520" height="620" fill="var(--sea)"/>' + MAPBASE;
+    if (S.phase === 'final' || S.trips.some(function (t) { return t.from === 'chi' || t.to === 'nyc'; })) html = html.replace('viewBox="150 60 340 380"', 'viewBox="0 40 520 460"');
+    var fin = S.phase === 'final';
+    S.stains.forEach(function (s) { html += '<circle cx="' + s.x + '" cy="' + s.y + '" r="' + (fin ? s.r * 1.3 : s.r) + '" fill="' + (fin ? '#B08A5C' : (s.era === '1840' ? '#141414' : '#4A4A4A')) + '" opacity="' + (fin ? 0.7 : (s.era === '1840' ? 0.28 : 0.35)) + '"/>'; });
+    var labels = { bru: true };
+    if (live) S.trips.forEach(function (t) {
+      var q = curve(C[t.from], C[t.to], t.type), k = Math.max(0, Math.min(1, (S.mapT - t.sent) / t.dur));
+      if (!t.arrived && k >= 1) { t.arrived = true; if (t.monde >= 3 && !t.stained) { t.stained = true; S.stains.push({ x: C[t.to][0] + (Math.random() * 10 - 5), y: C[t.to][1] + (Math.random() * 10 - 5), r: 5 + t.monde * 1.3, era: era }); } }
+      html += '<path d="M' + q.a.join(' ') + ' Q' + q.c.join(' ') + ' ' + q.b.join(' ') + '" fill="none" stroke="' + (t.type === 'air' && era !== '1840' ? 'var(--accent)' : 'var(--ink)') + '" stroke-width="' + (t.type === 'rail' ? 2.6 : 2) + '" ' + STROKE[t.type] + ' opacity="' + (t.arrived ? 0.45 : 1) + '"/>';
+      var p = qpt(q, k);
+      html += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.5" fill="' + (t.arrived ? 'var(--ink)' : 'var(--paper)') + '" stroke="var(--ink)" stroke-width="2"/>';
+      labels[t.from] = true; labels[t.to] = true;
+    });
+    Object.keys(labels).forEach(function (k) {
+      var p = C[k]; html += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (k === 'bru' ? 4.5 : 3) + '" fill="var(--ink)"/><text x="' + (p[0] + 6) + '" y="' + (p[1] - 6) + '" font-size="' + (k === 'bru' ? 12 : 10.5) + '" font-family="Inter, sans-serif" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">' + NAMES[k] + '</text>';
+    });
+    html += '</svg><div class="fog" style="opacity:' + [0, 0.18, 0.36, 0.55][palier()] + '"></div>';
+    if (S.flash && S.phase === 'desk') html += '<div class="flash"><b>' + esc(S.flash.t) + '</b>' + esc(S.flash.x) + '</div>';
+    if (S.phase === 'desk' && era === '1840') html += '<div class="mapnote">Les voyages partiront à la fermeture du bureau.</div>';
+    if (S.phase === 'closing') html += '<div class="mapnote">' + (era === '2020' ? 'La nuit passe…' : 'Le mois passe…') + '</div>';
+    box.innerHTML = html;
+    var mt = document.getElementById('maptime');
+    if (mt) {
+      if (era === '2020') { var tot = 480 + Math.floor(S.mapT * 60), d = Math.floor(tot / 1440), w = tot % 1440; mt.textContent = (d ? 'Le ' + (10 + d) + ' février' : '10 février') + ' · ' + pad(Math.floor(w / 60)) + ':' + pad(w % 60); }
+      else mt.textContent = ERAS[era].month + ' · jour ' + Math.min(31, Math.floor((era === '1840' ? 2 : 7) + S.mapT));
+    }
+  }
+  function kidsLine() { var e = S.st.enfants; return KIDS[S.era][e >= 7 ? 2 : (e >= 4 ? 1 : 0)]; }
+  function reportHtml() {
+    var e = ERAS[S.era], gained = S.st.argent - S.eraStartMoney, lines = '';
+    S.eraLog.forEach(function (l) { lines += '<div class="rline"><span class="who">' + esc(l.title) + ' <span>· ' + esc(l.auto ? 'sans réponse, le client a choisi : ' + l.label : l.label) + '</span></span><span class="what">' + esc(l.result) + '</span></div>'; });
+    if (!S.eraLog.length) lines = '<div class="rline"><span class="what">Aucun dossier traité.</span></div>';
+    return '<div class="report panel"><h2>' + esc(e.report) + '</h2>' + lines +
+      '<div class="kids"><div class="lab">Un mot de tes enfants</div><div class="txt">' + esc(kidsLine()) + '</div></div>' +
+      '<div class="rfoot"><span style="font-size:20px">Argent de la famille : <b>' + S.st.argent + '</b> (' + (gained >= 0 ? '+' : '−') + Math.abs(gained) + ' ce mois-ci)</span><button type="button" class="btn" data-act="next">' + esc(e.next) + '</button></div></div>';
+  }
+  function finalHtml() {
+    var f = S.fin || pickFin();
+    return '<div class="final"><div class="map panel" id="map"></div><div class="txt"><span class="kicker" style="font-size:16px;color:var(--muted);letter-spacing:.06em">10 FÉVRIER 2100 · UN DERNIER DOSSIER</span>' +
+      '<p style="font-family:var(--f-letter);font-size:26px">À l’intérieur, une carte du monde. Celle que tu as dessinée.</p><div class="ftitle">' + esc(f.title) + '</div><p>' + esc(f.text) + '</p>' +
+      '<p style="font-size:17px;color:var(--muted)">Fortune de la famille : ' + S.st.argent + '</p><div class="path">' + S.history.map(esc).join('<br>') + '</div>' +
+      '<div><button type="button" class="btn" data-act="restart">Rejouer</button></div></div></div>';
+  }
+  function renderTools() {
+    var out = document.getElementById('t-out'); out.hidden = !showGauges;
+    out.textContent = 'enfants ' + S.st.enfants + ' · monde ' + S.st.monde + ' · palier ' + palier() + ' · flags : ' + (S.st.flags.join(', ') || 'aucun');
+    document.getElementById('t-gauges').textContent = showGauges ? 'Masquer les jauges cachées' : 'Afficher les jauges cachées';
+  }
+
+  // ---- input ----
+  stage.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.opt !== undefined) { choose(Number(b.dataset.opt), false); return; }
+    var a = b.dataset.act;
+    if (a === 'begin') startEra(0); else if (a === 'desk') openDesk(); else if (a === 'next') nextEra(); else if (a === 'restart') boot();
+  });
+  var cx = 0, cy = 0, fx = 0, fy = 0;
+  stage.addEventListener('pointermove', function (ev) { var r = stage.getBoundingClientRect(), s = r.width / 1280; cx = (ev.clientX - r.left) / s; cy = (ev.clientY - r.top) / s; });
+  (function lag() {
+    var fc = document.getElementById('fc');
+    if (fc) {
+      var on = palier() >= 3 && S.phase === 'desk';
+      fc.hidden = !on;
+      if (on) { fx += (cx - fx) * 0.08; fy += (cy - fy) * 0.08; fc.style.left = fx + 'px'; fc.style.top = fy + 'px'; } else { fx = cx; fy = cy; }
+    }
+    requestAnimationFrame(lag);
+  })();
+  document.getElementById('t-gauges').addEventListener('click', function () { showGauges = !showGauges; renderTools(); });
+  document.getElementById('t-skip').addEventListener('click', function () { if (S.phase === 'desk') closeDesk(); });
+  document.getElementById('t-restart').addEventListener('click', boot);
+
+  function fit() {
+    var w = frame.clientWidth, s = Math.min(w / 1280, Math.max(0.2, (window.innerHeight - 70) / 720));
+    stage.style.transform = 'scale(' + s + ')'; frame.style.height = (720 * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  function boot() { clearTimersSafe(); reset(); render(); fit(); }
+  function clearTimersSafe() { if (S) clearTimers(); }
+  boot();
+})();
+</script>
+
+</body></html>
