@@ -17,6 +17,15 @@ namespace BureauCarbone
         public string Era;
     }
 
+    // L'état du monde à la fin d'une époque (mini-cartes de la transition et de la fin).
+    public class EraSnapshot
+    {
+        public string Era;
+        public int Monde;
+        public int Palier;
+        public List<Stain> Stains;
+    }
+
     // Les règles d'une partie, sans Unity : testable seule.
     public class GameSession
     {
@@ -29,6 +38,7 @@ namespace BureauCarbone
         public readonly List<LogEntry> EraLog = new List<LogEntry>();
         public readonly List<Trip> Trips = new List<Trip>();
         public readonly List<Stain> Stains = new List<Stain>(); // traces qui s'accumulent d'une époque à l'autre
+        public readonly List<EraSnapshot> Snapshots = new List<EraSnapshot>();
         public int Processed;
         public int EraStartMoney;
         public int LastDelta;
@@ -144,6 +154,13 @@ namespace BureauCarbone
                 }
             }
         }
+
+        public void TakeSnapshot()
+        {
+            Snapshots.Add(new EraSnapshot { Era = Era, Monde = State.monde, Palier = Palier, Stains = new List<Stain>(Stains) });
+        }
+
+        public EraSnapshot LastSnapshot => Snapshots.Count > 0 ? Snapshots[Snapshots.Count - 1] : null;
 
         public float LastArrival => Trips.Count == 0 ? 0 : Trips.Max(t => t.ArrivalTime);
 

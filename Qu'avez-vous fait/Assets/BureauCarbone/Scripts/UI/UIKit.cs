@@ -138,6 +138,17 @@ namespace BureauCarbone
             return btn;
         }
 
+        // Case de récitatif façon BD : fond de couleur, bord d'encre, largeur ajustée au texte.
+        public static RectTransform Recit(Transform parent, string text, float x, float y, EraTheme th, int size = 15)
+        {
+            var box = MakeBox(parent, "Récitatif", x, y, 10, size + 11, th.RecitBg, th.Ink, 2, 0, th.Ink);
+            var t = Label(box.Content, text, th.TitleFont, size, th.RecitInk, TextAnchor.MiddleLeft);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            Stretch(t.rectTransform, 10, 0, 6, 0);
+            box.Root.sizeDelta = new Vector2(FitWidth(t) + 24, size + 11);
+            return box.Root;
+        }
+
         public static void Clear(Transform t)
         {
             for (int i = t.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(t.GetChild(i).gameObject);

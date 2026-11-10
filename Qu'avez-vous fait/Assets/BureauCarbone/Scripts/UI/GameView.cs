@@ -46,8 +46,7 @@ namespace BureauCarbone
 
         // Références du bureau
         Text moneyVal, moneyDelta, clockTxt, mapTime, timerTxt, bubbleTxt;
-        ShapeGraphic clockFace;
-        Image skyImg;
+        ShapeGraphic clockFace, windowScene;
         UIKit.Box bubbleBox, letterBox;
         RectTransform pile, letter, stamps;
         MapView map;
@@ -114,33 +113,37 @@ namespace BureauCarbone
         {
             SetTheme("2100");
             UIKit.Clear(screen);
-            Card("AGENCE VANDERMEULEN · BRUXELLES · 2100", "Une dernière chance", null,
+            Card("AGENCE VANDERMEULEN · BRUXELLES · 2100", false, "Une dernière chance", null,
                 "L’eau arrive jusqu’aux marches de l’agence. La directrice pose un dossier jaune sur ton bureau.\n« On peut encore corriger ça. Retourne en 1840. »",
-                true, "Ouvrir le dossier", ctl.Begin);
+                true, "Ouvrir le dossier", ctl.Begin, null);
         }
 
+        // À partir de 1960, la carte de l'époque précédente accompagne la carte d'époque.
         public void ShowEraCard(GameSession s)
         {
             SetTheme(s.Era);
             UIKit.Clear(screen);
-            Card("AGENCE VANDERMEULEN · BRUXELLES", s.Era, s.Info.Date, s.Info.Intro, false, "Ouvrir le bureau", ctl.OpenDesk);
+            Card("Agence Vandermeulen · Bruxelles", true, s.Era, s.Info.Date, s.Info.Intro, false, "Ouvrir le bureau", ctl.OpenDesk, s.LastSnapshot);
         }
 
         public void ShowError(string message)
         {
             SetTheme("2100");
             UIKit.Clear(screen);
-            Card("ERREUR DE CHARGEMENT", "Le bureau est vide", null, message, false, null, null);
+            Card("ERREUR DE CHARGEMENT", false, "Le bureau est vide", null, message, false, null, null, null);
         }
 
-        void Card(string kicker, string big, string sub, string body, bool letterFont, string button, Action onClick)
+        void Card(string kicker, bool kickerAsRecit, string big, string sub, string body, bool letterFont, string button, Action onClick, EraSnapshot previous)
         {
-            const float bw = 760, pad = 48;
+            const float side = 330, gap = 26;
+            float bw = previous != null ? 700 : 760, pad = 48;
             float iw = bw - 6 - pad * 2;
-            var box = UIKit.MakeBox(screen, "Carte", (W - bw) / 2, 0, bw, 100, th.Paper, th.Ink, 3, 6, th.Ink);
+            float total = previous != null ? bw + gap + side : bw, x0 = (W - total) / 2;
+            var box = UIKit.MakeBox(screen, "Carte", x0, 0, bw, 100, th.Paper, th.Ink, 3, 6, th.Ink);
             var c = box.Content;
             float y = 36;
-            y += Stack(UIKit.Label(c, kicker, th.UiFont, 18, th.Muted), pad, y, iw) + 14;
+            if (kickerAsRecit) y += UIKit.Recit(c, kicker, pad, y, th).sizeDelta.y + 14;
+            else y += Stack(UIKit.Label(c, kicker, th.UiFont, 18, th.Muted), pad, y, iw) + 14;
             y += Stack(UIKit.Label(c, big, th.TitleFont, 64, th.Ink), pad, y, iw) + 10;
             if (!string.IsNullOrEmpty(sub)) y += Stack(UIKit.Label(c, sub, th.UiFont, 18, th.Muted), pad, y, iw) + 14;
             var bodyTxt = UIKit.Label(c, body, letterFont ? th.LetterFont : th.UiFont, letterFont ? th.LetterSize : 21, th.Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.1f);
@@ -151,8 +154,25 @@ namespace BureauCarbone
                 y += 52;
             }
             y += 40;
-            UIKit.Place(box.Root, (W - bw) / 2, (H - y) / 2, bw, y);
+            float top = (H - y) / 2;
+            UIKit.Place(box.Root, x0, top, bw, y);
+
+            if (previous != null)
+            {
+                const float capH = 44;
+                float mapTop = (H - side - 8 - capH) / 2;
+                var pth = EraTheme.For(previous.Era);
+                var mini = new MapView(screen, x0 + bw + gap, mapTop, side, side, pth);
+                mini.Refresh(SnapshotSpec(previous));
+                UIKit.LabelAt(screen, "Le monde que tu laisses derrière toi, en " + previous.Era + ".", th.UiFont, 16, th.Muted,
+                    x0 + bw + gap, mapTop + side + 8, side, capH);
+            }
         }
+
+        static MapSpec SnapshotSpec(EraSnapshot sn, string caption = null) => new MapSpec
+        {
+            Era = sn.Era, Monde = sn.Monde, Palier = sn.Palier, Stains = sn.Stains, Wide = false, Caption = caption
+        };
 
         static float Stack(Text t, float x, float y, float w)
         {
@@ -182,21 +202,23 @@ namespace BureauCarbone
             clockTxt = UIKit.LabelAt(screen, "08:00", th.TitleFont, 30, th.TopInk, 1142, 8, 120, 42, TextAnchor.MiddleLeft);
 
             // Fenêtre, patron, bulle
-            var sky = UIKit.MakeBox(screen, "Fenêtre", 22, 74, 300, 108, th.Sky[0], th.Ink, 3, 0, th.Ink);
-            skyImg = sky.Fill;
-            var town = UIKit.Shape(sky.Content, "Ville", 0, 102 * 0.3f, 294, 102 * 0.7f, new Rect(0, 0, 300, 70));
-            town.Path(SkylinePath(s.Era), th.Ink, th.Ink, 0);
+            var sky = UIKit.MakeBox(screen, "Fenêtre", 22, 74, 300, 108, th.Paper, th.Ink, 3, 0, th.Ink);
+            sky.Content.gameObject.AddComponent<RectMask2D>();
+            windowScene = UIKit.Stretch(UIKit.Node("Rue", sky.Content)).gameObject.AddComponent<ShapeGraphic>();
+            windowScene.viewBox = new Rect(0, 0, 300, 108);
+            windowScene.fit = ShapeGraphic.FitMode.Slice;
+            UIKit.Recit(screen, Recits.TryGetValue(s.Era, out var r) ? r : "Bruxelles", 30, 80, th);
+
             var patron = UIKit.Shape(screen, "Patron", 336, 78, 76, 100, new Rect(0, 0, 76, 100));
-            patron.Circle(new Vector2(38, 22), 16, th.Ink);
-            patron.Path("M8 100 C10 60 22 44 38 44 C54 44 66 60 68 100 Z", th.Ink, th.Ink, 0);
-            if (s.Era == "1840")
-            {
-                patron.Path("M22 2 H54 V12 H22 Z", th.Ink, th.Ink, 0);
-                patron.Path("M16 11 H60 V15 H16 Z", th.Ink, th.Ink, 0);
-            }
+            Illustrations.Patron(patron, th, s.Era);
+
             bubbleBox = UIKit.MakeBox(screen, "Bulle du patron", 424, 84, 358, 88, th.Paper, th.Ink, 3, 0, th.Ink);
             bubbleTxt = UIKit.Label(bubbleBox.Content, "", th.UiFont, 17, th.Ink, TextAnchor.MiddleLeft);
             UIKit.Stretch(bubbleTxt.rectTransform, 14, 6, 14, 6);
+            // Pointe de la bulle, vers le patron
+            var tail = UIKit.Shape(bubbleBox.Root, "Pointe", -20, 0, 30, 88, new Rect(-20, 0, 30, 88));
+            tail.Polygon(new[] { new Vector2(3, 19), new Vector2(3, 39), new Vector2(-14, 29) }, th.Ink);
+            tail.Polygon(new[] { new Vector2(4, 23), new Vector2(4, 35), new Vector2(-8, 29) }, th.Paper);
 
             // Pile, lettre, tampons
             pile = UIKit.Place(UIKit.Node("Pile", screen), 22, 194, 760, 54);
@@ -214,15 +236,10 @@ namespace BureauCarbone
             UpdateClock(0);
         }
 
-        static string SkylinePath(string era)
+        static readonly System.Collections.Generic.Dictionary<string, string> Recits = new System.Collections.Generic.Dictionary<string, string>
         {
-            switch (era)
-            {
-                case "1840": return "M0 70 V40 h30 v-12 h20 v12 h26 V26 l10 -14 10 14 V70 h18 V36 h40 v34 h22 V30 l14 -20 14 20 V70 h40 V44 h44 V70 Z";
-                case "1960": return "M0 70 V38 h40 v-10 h30 v42 h20 V18 h22 V70 h24 V34 h36 V70 h20 V10 h14 V70 h40 V40 h54 V70 Z";
-                default: return "M0 70 V30 h34 V8 h26 V70 h18 V22 h30 V70 h20 V2 h24 V70 h28 V26 h40 V70 h20 V14 h28 V70 h32 Z";
-            }
-        }
+            ["1840"] = "Bruxelles, mars 1840", ["1960"] = "Bruxelles, mars 1960", ["2020"] = "Bruxelles, 10 février 2020"
+        };
 
         public void RefreshDesk(GameSession s, DeskModel desk)
         {
@@ -232,7 +249,7 @@ namespace BureauCarbone
 
             moneyVal.text = s.State.argent.ToString();
             moneyDelta.text = s.LastDelta == 0 ? "" : s.LastDelta > 0 ? "+" + s.LastDelta : "−" + Mathf.Abs(s.LastDelta);
-            skyImg.color = th.Sky[Mathf.Clamp(palier, 0, 3)];
+            Illustrations.Window(windowScene, th, s.Era, palier, s.State.monde, s.State.flags.Contains("ligne_charbon"));
             SetBubble(desk.Bubble);
 
             // Pile : dossiers traités, dossier ouvert, dossiers à venir
@@ -387,7 +404,12 @@ namespace BureauCarbone
             string note = null;
             if (desk.Closing) note = s.Info.Live ? "La nuit passe…" : "Le mois passe…";
             else if (s.Era == "1840") note = "Les voyages partiront à la fermeture du bureau.";
-            map.Refresh(s, true, false, note, desk.Closing ? null : desk.Flash);
+            s.UpdateTrips();
+            map.Refresh(new MapSpec
+            {
+                Era = s.Era, Monde = s.State.monde, Palier = s.Palier, Stains = s.Stains, Trips = s.Trips, MapT = s.MapT,
+                Wide = s.WideMap, Note = note, Flash = desk.Closing ? null : desk.Flash
+            });
 
             if (s.Info.Live)
             {
@@ -444,23 +466,39 @@ namespace BureauCarbone
         {
             SetTheme("2100");
             UIKit.Clear(screen);
-            var finalMap = new MapView(screen, 50, 40, 560, 640, th);
-            finalMap.Refresh(s, false, true, null, null);
 
-            const float x = 646, w = 590;
-            float y = 70;
-            y += Stack(UIKit.Label(screen, "10 FÉVRIER 2100 · UN DERNIER DOSSIER", th.UiFont, 16, th.Muted), x, y, w) + 16;
-            y += Stack(UIKit.Label(screen, "À l’intérieur, une carte du monde. Celle que tu as dessinée.", th.LetterFont, 26, th.Ink), x, y, w) + 16;
-            y += Stack(UIKit.Label(screen, fin.title, th.TitleFont, 54, th.Ink), x, y, w) + 16;
+            // À gauche : la carte de 2100 (le monde a encore empiré), puis les trois époques.
+            const float left = 40, top = 24, mapW = 540, bigH = 500, gap = 10, miniH = 150;
+            var big = new MapView(screen, left, top, mapW, bigH, th);
+            big.Refresh(new MapSpec
+            {
+                Era = "2100", Monde = Mathf.RoundToInt(s.State.monde * 1.35f), Palier = Mathf.Min(3, s.Palier + 1),
+                Stains = s.Stains, Wide = true, Labels = new System.Collections.Generic.HashSet<string> { "bru", "par", "lon" }
+            });
+            float miniW = (mapW - 2 * gap) / 3f;
+            for (int i = 0; i < s.Snapshots.Count && i < 3; i++)
+            {
+                var sn = s.Snapshots[i];
+                var mini = new MapView(screen, left + i * (miniW + gap), top + bigH + gap, miniW, miniH, EraTheme.For(sn.Era));
+                mini.Refresh(SnapshotSpec(sn, sn.Era));
+            }
+
+            // À droite : le dernier dossier, la fin, l'épilogue.
+            const float x = left + mapW + 30, w = W - x - 40;
+            var col = UIKit.Place(UIKit.Node("Texte de fin", screen), x, 0, w, H);
+            float y = 0;
+            y += UIKit.Recit(col, "10 février 2100 · un dernier dossier", 0, y, th).sizeDelta.y + 12;
+            y += Stack(UIKit.Label(col, "À l’intérieur, une carte du monde. Celle que tu as dessinée.", th.LetterFont, 24, th.Ink), 0, y, w) + 12;
+            y += Stack(UIKit.Label(col, fin.title, th.TitleFont, 48, th.Ink), 0, y, w) + 12;
             if (!string.IsNullOrEmpty(fin.text))
-                y += Stack(UIKit.Label(screen, fin.text, th.UiFont, 20, th.Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.15f), x, y, w) + 16;
-            y += Stack(UIKit.Label(screen, "Fortune de la famille : " + s.State.argent, th.UiFont, 17, th.Muted), x, y, w) + 12;
-            var path = UIKit.Label(screen, string.Join("\n", s.History), th.UiFont, 14, th.Muted);
-            path.verticalOverflow = VerticalWrapMode.Truncate;
-            float ph = Mathf.Min(190, UIKit.FitHeight(path, w));
-            UIKit.Place(path.rectTransform, x, y, w, ph);
-            y += ph + 20;
-            UIKit.MakeButton(screen, "Rejouer", x, Mathf.Min(y, H - 40 - 52), 200, 52, th, ctl.Boot);
+                y += Stack(UIKit.Label(col, fin.text, th.UiFont, 20, th.Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.15f), 0, y, w) + 12;
+            foreach (var line in Epilogue.For(s.State))
+                y += Stack(UIKit.Label(col, "•  " + line, th.UiFont, 17, th.Ink), 20, y, w - 20) + 5;
+            y += 7;
+            y += Stack(UIKit.Label(col, "Fortune de la famille : " + s.State.argent, th.UiFont, 16, th.Muted), 0, y, w) + 12;
+            UIKit.MakeButton(col, "Rejouer", 0, y, 200, 52, th, ctl.Boot);
+            y += 52 + 6;
+            col.anchoredPosition = new Vector2(x, -Mathf.Max(16, (H - y) / 2));
         }
 
         void ForgetDesk()

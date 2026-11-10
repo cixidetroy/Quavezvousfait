@@ -9,7 +9,7 @@ namespace BureauCarbone
         public float Stroke;
         public Font TitleFont, UiFont, LetterFont;
         public int LetterSize;
-        public Color[] Sky; // par palier de dégradation 0..3
+        public Color Tree, RecitBg, RecitInk; // arbres de la carte, cases de récitatif
 
         public static Color Hex(string hex)
         {
@@ -29,17 +29,17 @@ namespace BureauCarbone
                         TopBg = Hex("#FFFFFF"), TopInk = Hex("#141414"), Delta = Hex("#141414"), Stroke = 1.6f,
                         TitleFont = FontLib.Get(FontLib.IMFell), UiFont = FontLib.Get(FontLib.IMFell),
                         LetterFont = FontLib.Get(FontLib.Caveat), LetterSize = 25,
-                        Sky = new[] { Hex("#FFFFFF"), Hex("#E2E2E2"), Hex("#B8B8B8"), Hex("#6E6E6E") }
+                        Tree = Hex("#FFFFFF"), RecitBg = Hex("#FFFFFF"), RecitInk = Hex("#141414")
                     };
                 case "1960":
                     return new EraTheme
                     {
                         Ink = Hex("#1C1C1C"), Paper = Hex("#FBF5E6"), Soft = Hex("#EFE4C9"), Muted = Hex("#5A5246"),
-                        Accent = Hex("#C9372C"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#9FD0EE"), Land = Hex("#F3E2B3"),
+                        Accent = Hex("#D8312C"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#8CC4E8"), Land = Hex("#F2DFA7"),
                         TopBg = Hex("#2E5FA8"), TopInk = Hex("#FFFFFF"), Delta = Hex("#FFE08A"), Stroke = 2f,
-                        TitleFont = FontLib.Get(FontLib.PatrickHand), UiFont = FontLib.Get(FontLib.PatrickHand),
+                        TitleFont = FontLib.Get(FontLib.PatrickHandSC), UiFont = FontLib.Get(FontLib.PatrickHandSC),
                         LetterFont = FontLib.Get(FontLib.SpecialElite), LetterSize = 19,
-                        Sky = new[] { Hex("#8FC9F0"), Hex("#A8C2D2"), Hex("#9AA0A3"), Hex("#4E4E4C") }
+                        Tree = Hex("#5BA44B"), RecitBg = Hex("#F5D33B"), RecitInk = Hex("#1C1C1C")
                     };
                 case "2020":
                     return new EraTheme
@@ -49,7 +49,7 @@ namespace BureauCarbone
                         TopBg = Hex("#FFE600"), TopInk = Hex("#111111"), Delta = Hex("#E6007E"), Stroke = 3f,
                         TitleFont = FontLib.Get(FontLib.Bangers), UiFont = FontLib.Get(FontLib.ComicNeue),
                         LetterFont = FontLib.Get(FontLib.ComicNeue), LetterSize = 19,
-                        Sky = new[] { Hex("#5CC8F0"), Hex("#9DB8C2"), Hex("#8C8C86"), Hex("#3B3632") }
+                        Tree = Hex("#3BB54A"), RecitBg = Hex("#FFE600"), RecitInk = Hex("#111111")
                     };
                 default: // 2100 : prologue et fin
                     return new EraTheme
@@ -59,7 +59,7 @@ namespace BureauCarbone
                         TopBg = Hex("#1A1D22"), TopInk = Hex("#EDEAE2"), Delta = Hex("#E6B450"), Stroke = 1.6f,
                         TitleFont = FontLib.Get(FontLib.IMFell), UiFont = FontLib.Get(FontLib.Inter),
                         LetterFont = FontLib.Get(FontLib.Caveat), LetterSize = 24,
-                        Sky = new[] { Hex("#2B3A46"), Hex("#2B3A46"), Hex("#2B3A46"), Hex("#2B3A46") }
+                        Tree = Hex("#55704A"), RecitBg = Hex("#E6B450"), RecitInk = Hex("#1A1D22")
                     };
             }
         }
@@ -85,6 +85,7 @@ namespace BureauCarbone
         public const string IMFell = "IMFellEnglish-Regular";
         public const string Caveat = "Caveat-Regular";
         public const string PatrickHand = "PatrickHand-Regular";
+        public const string PatrickHandSC = "PatrickHandSC-Regular";
         public const string SpecialElite = "SpecialElite-Regular";
         public const string Bangers = "Bangers-Regular";
         public const string ComicNeue = "ComicNeue-Regular";
@@ -93,10 +94,15 @@ namespace BureauCarbone
         static Font builtin;
         static readonly System.Collections.Generic.Dictionary<string, Font> cache = new System.Collections.Generic.Dictionary<string, Font>();
 
+        // Patrick Hand SC retombe sur Patrick Hand s'il manque, comme dans la maquette.
+        static readonly System.Collections.Generic.Dictionary<string, string> fallbacks =
+            new System.Collections.Generic.Dictionary<string, string> { [PatrickHandSC] = PatrickHand };
+
         public static Font Get(string name)
         {
             if (cache.TryGetValue(name, out var f) && f != null) return f;
             f = Resources.Load<Font>("Fonts/" + name);
+            if (f == null && fallbacks.TryGetValue(name, out var alt)) f = Get(alt);
             if (f == null)
             {
                 if (builtin == null) builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

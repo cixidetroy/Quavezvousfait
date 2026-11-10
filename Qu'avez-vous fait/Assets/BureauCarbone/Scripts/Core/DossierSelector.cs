@@ -25,7 +25,7 @@ namespace BureauCarbone
         public static FinData PickFin(TreeData data, PlayerState st)
         {
             var fin = data.fins.OrderBy(f => f.order).FirstOrDefault(f => ConditionParser.Evaluate(f.cond, st));
-            return fin ?? new FinData { id = "fin-defaut", title = "Le compromis", text = "" };
+            return fin ?? new FinData { id = "fin-defaut", title = "Comme tout le monde", text = "" };
         }
     }
 }

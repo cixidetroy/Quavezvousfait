@@ -61,15 +61,43 @@ namespace BureauCarbone
             SetVerticesDirty();
         }
 
-        // Remplit et/ou contoure un chemin SVG (commandes M L H V C Z).
-        public void Path(string d, Color fill, Color stroke, float strokeWidth)
+        // Remplit et/ou contoure un chemin SVG (commandes M L H V C Q Z). Comme en SVG,
+        // le remplissage ferme toujours la forme, le contour seulement si le chemin finit par Z.
+        public void Path(string d, Color fill, Color stroke, float strokeWidth, float dash = 0, float gap = 0)
         {
             foreach (var sub in SvgPath.Parse(d))
             {
-                if (fill.a > 0) Polygon(sub, fill);
-                if (strokeWidth > 0 && stroke.a > 0) Polyline(sub, strokeWidth, stroke, 0, 0, true);
+                if (fill.a > 0 && sub.Count >= 3) Polygon(sub, fill);
+                if (strokeWidth > 0 && stroke.a > 0 && sub.Count >= 2) Polyline(sub, strokeWidth, stroke, dash, gap, sub.Closed);
             }
         }
+
+        public void Box(float x, float y, float w, float h, Color fill, Color stroke, float strokeWidth)
+        {
+            var pts = new[] { new Vector2(x, y), new Vector2(x + w, y), new Vector2(x + w, y + h), new Vector2(x, y + h) };
+            if (fill.a > 0) Polygon(pts, fill);
+            if (strokeWidth > 0 && stroke.a > 0) Polyline(pts, strokeWidth, stroke, 0, 0, true);
+        }
+
+        public void Disc(Vector2 c, float r, Color fill, Color stroke, float strokeWidth)
+        {
+            if (strokeWidth > 0 && stroke.a > 0) Circle(c, r + strokeWidth / 2f, stroke);
+            if (fill.a > 0) Circle(c, Mathf.Max(0, r - strokeWidth / 2f), fill);
+        }
+
+        public void Ellipse(Vector2 c, float rx, float ry, Color fill, Color stroke, float strokeWidth)
+        {
+            var pts = new List<Vector2>(32);
+            for (int k = 0; k < 32; k++)
+            {
+                float a = k / 32f * Mathf.PI * 2f;
+                pts.Add(c + new Vector2(Mathf.Cos(a) * rx, Mathf.Sin(a) * ry));
+            }
+            if (fill.a > 0) Polygon(pts, fill);
+            if (strokeWidth > 0 && stroke.a > 0) Polyline(pts, strokeWidth, stroke, 0, 0, true);
+        }
+
+        public void Line(Vector2 a, Vector2 b, float width, Color c) => Polyline(new[] { a, b }, width, c);
 
         public float Scale
         {
@@ -232,17 +260,22 @@ namespace BureauCarbone
         }
     }
 
-    // Lecteur minimal de chemins SVG : M m L l H h V v C c Z z.
+    public class SubPath : List<Vector2>
+    {
+        public bool Closed;
+    }
+
+    // Lecteur minimal de chemins SVG : M L H V C Q Z (absolus et relatifs).
     public static class SvgPath
     {
-        static readonly Regex Token = new Regex(@"[MmLlHhVvCcZz]|-?\d*\.?\d+(?:[eE]-?\d+)?");
+        static readonly Regex Token = new Regex(@"[MmLlHhVvCcQqZz]|-?\d*\.?\d+(?:[eE]-?\d+)?");
 
-        public static List<List<Vector2>> Parse(string d)
+        public static List<SubPath> Parse(string d)
         {
-            var result = new List<List<Vector2>>();
+            var result = new List<SubPath>();
             var tokens = new List<string>();
             foreach (Match m in Token.Matches(d)) tokens.Add(m.Value);
-            List<Vector2> cur = null;
+            SubPath cur = null;
             Vector2 pos = Vector2.zero, start = Vector2.zero;
             char cmd = 'M';
             int i = 0;
@@ -261,7 +294,7 @@ namespace BureauCarbone
                         var p = new Vector2(Num(), Num());
                         pos = rel ? pos + p : p;
                         start = pos;
-                        cur = new List<Vector2> { pos };
+                        cur = new SubPath { pos };
                         result.Add(cur);
                         cmd = rel ? 'l' : 'L'; // paires suivantes = lignes
                         break;
@@ -301,7 +334,17 @@ namespace BureauCarbone
                         pos = e;
                         break;
                     }
+                    case 'Q':
+                    {
+                        var c1 = new Vector2(Num(), Num());
+                        var e = new Vector2(Num(), Num());
+                        if (rel) { c1 += pos; e += pos; }
+                        for (int k = 1; k <= 8; k++) cur?.Add(QuadPoint(pos, c1, e, k / 8f));
+                        pos = e;
+                        break;
+                    }
                     case 'Z':
+                        if (cur != null) cur.Closed = true;
                         pos = start;
                         break;
                     default:

@@ -220,6 +220,7 @@ namespace BureauCarbone
             float duration = live ? 3.2f : s.Era == "1840" ? 4.2f : 2.6f;
             AnimateMap(s.MapT, end, duration, () =>
             {
+                s.TakeSnapshot(); // le monde tel que tu le laisses
                 phase = Phase.Report;
                 view.ShowReport(s);
             });
