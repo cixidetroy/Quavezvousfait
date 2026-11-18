@@ -56,6 +56,7 @@ namespace BureauCarbone
             if (kb == null || view == null) return;
             if (kb.f5Key.wasPressedThisFrame) view.Restart();
             if (kb.escapeKey.wasPressedThisFrame) view.Escape();
+            if (kb.f8Key.wasPressedThisFrame) view.CheatEra(kb.shiftKey.isPressed ? -1 : 1); // triche : époque suivante / précédente
         }
     }
 

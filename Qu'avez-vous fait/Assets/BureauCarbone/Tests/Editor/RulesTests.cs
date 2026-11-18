@@ -470,9 +470,14 @@ namespace BureauCarbone.Tests
                 Assert.IsTrue(e.cas.All(c => !string.IsNullOrEmpty(c.qui) && c.prime >= 0), e.id + " : chaque cas a son nom et sa prime");
                 for (int day = 1; day <= d.parametres.journees; day++)
                     Assert.GreaterOrEqual(e.cas.Count(c => c.jour == day && c.Present(all)), 2, e.id + " jour " + day + " : 2 ou 3 cas");
-                if (e.id != "1840") Assert.IsTrue(e.decks.Count > 0 && e.decks.All(x => x.provisoire), e.id + " : les packs restent des decks provisoires");
+                Assert.IsTrue(e.decks.Count == 3 && e.decks.All(x => !x.provisoire && x.cartes.Count == 8), e.id + " : 3 decks de 8 cartes");
+                Assert.IsFalse(e.actions.Any(a => a.effet == "plant"), e.id + " : Plantation retirée");
+                Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), e.id + " : rareté sur chaque carte");
+                Assert.IsTrue(e.actions.Where(a => a.effet == "calm").All(a => a.texte.Contains("ne perdent pas de prime")), e.id + " : nouveau Porte-voix");
+                Assert.IsTrue(e.decks.All(dk => dk.cartes.All(k => DayFlow.CardName(e, k) != null)), e.id + " : decks sans carte retirée");
             }
-            Assert.AreEqual(18, d.epoques.Sum(e => e.cas.Count(c => c.texteOk == "à écrire" && c.texteKo == "à écrire")), "1960 et 2020 : 18 cas nouveaux, textes à écrire");
+            Assert.AreEqual(0, d.epoques.Sum(e => e.cas.Count(c => c.texteOk == "à écrire" || c.texteKo == "à écrire")), "tous les cas ont leurs textes");
+            Assert.AreEqual(0, d.Epoque("2020").cas.First(c => c.cle == "theo").prime, "Théo rapporte 0 F, comme Paul");
             Assert.AreEqual(5, d.Epoque("1840").cas.First(c => c.qui.StartsWith("Émile")).delai, "délai de Lambert repris du tableau");
             Assert.AreEqual(8, d.parametres.tailleDeck);
             Assert.AreEqual("prime", d.parametres.effetPorteVoix);

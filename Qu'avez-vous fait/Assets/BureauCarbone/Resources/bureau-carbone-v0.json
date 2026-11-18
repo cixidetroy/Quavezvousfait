@@ -1,5 +1,5 @@
 {
-    "version":  "proto jouable 1840 du 18 novembre 2026",
+    "version":  "proto jouable du 18 novembre 2026 (1840, étendu à 1960 et 2020)",
     "parametres":  {
                        "journees":  6,
                        "argentMatin":  6,
@@ -1659,7 +1659,8 @@
                                                "places":  2,
                                                "cout":  2,
                                                "fumee":  1,
-                                               "comptoir":  5
+                                               "comptoir":  5,
+                                               "rarete":  "commune"
                                            },
                                            {
                                                "cle":  "autocar",
@@ -1669,7 +1670,8 @@
                                                "places":  6,
                                                "cout":  2,
                                                "fumee":  1,
-                                               "comptoir":  5
+                                               "comptoir":  5,
+                                               "rarete":  "commune"
                                            },
                                            {
                                                "cle":  "avion",
@@ -1679,7 +1681,8 @@
                                                "places":  4,
                                                "cout":  4,
                                                "fumee":  3,
-                                               "comptoir":  7
+                                               "comptoir":  7,
+                                               "rarete":  "rare"
                                            },
                                            {
                                                "cle":  "trainelec",
@@ -1689,7 +1692,8 @@
                                                "places":  3,
                                                "cout":  4,
                                                "fumee":  0,
-                                               "comptoir":  7
+                                               "comptoir":  7,
+                                               "rarete":  "peu commune"
                                            },
                                            {
                                                "cle":  "trainnuit",
@@ -1699,7 +1703,8 @@
                                                "places":  6,
                                                "cout":  3,
                                                "fumee":  0,
-                                               "comptoir":  6
+                                               "comptoir":  6,
+                                               "rarete":  "commune"
                                            },
                                            {
                                                "cle":  "ferry",
@@ -1709,7 +1714,8 @@
                                                "places":  6,
                                                "cout":  2,
                                                "fumee":  2,
-                                               "comptoir":  5
+                                               "comptoir":  5,
+                                               "rarete":  "peu commune"
                                            }
                                        ],
                         "actions":  [
@@ -1719,23 +1725,17 @@
                                             "effet":  "draw",
                                             "texte":  "Pioche 2 cartes.",
                                             "cout":  0,
-                                            "comptoir":  3
-                                        },
-                                        {
-                                            "cle":  "plantation",
-                                            "nom":  "Plantation",
-                                            "effet":  "plant",
-                                            "texte":  "Retire jusqu’à 2 Suie de ta main, pour toujours.",
-                                            "cout":  3,
-                                            "comptoir":  5
+                                            "comptoir":  3,
+                                            "rarete":  "commune"
                                         },
                                         {
                                             "cle":  "portevoix",
                                             "nom":  "Haut-parleur",
                                             "effet":  "calm",
-                                            "texte":  "La foule patiente un jour de plus.",
+                                            "texte":  "Cette nuit, les personnes sur le banc ne perdent pas de prime.",
                                             "cout":  2,
-                                            "comptoir":  4
+                                            "comptoir":  4,
+                                            "rarete":  "peu commune"
                                         },
                                         {
                                             "cle":  "express",
@@ -1743,7 +1743,8 @@
                                             "effet":  "express",
                                             "texte":  "Ton prochain tronçon : vitesse +1.",
                                             "cout":  0,
-                                            "comptoir":  3
+                                            "comptoir":  3,
+                                            "rarete":  "peu commune"
                                         }
                                     ],
                         "service":  {
@@ -1795,9 +1796,9 @@
                                         "delai":  3,
                                         "prime":  7,
                                         "replique":  "Nos premières vacances à la mer, sans les parents !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Les sœurs Peeters se baignent dans la mer du Nord.",
+                                        "texteKo":  "Les vacances se passent sur le balcon, à Bruxelles.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "clinique-martens-ok",
@@ -1843,9 +1844,9 @@
                                         "delai":  3,
                                         "prime":  9,
                                         "replique":  "Mon salon commence mercredi à Cologne.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "M. Janssens signe trois contrats au salon de Cologne.",
+                                        "texteKo":  "Le salon de Cologne ferme sans lui.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "delcourt-fils-ok",
@@ -1907,9 +1908,9 @@
                                         "delai":  4,
                                         "prime":  13,
                                         "replique":  "Je dois rejoindre mon équipage à Genève demain soir.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Arlette rejoint son équipage à Genève.",
+                                        "texteKo":  "L\u0027équipage d\u0027Arlette décolle sans elle.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "le-choeur-de-sainte-gudule",
@@ -1923,9 +1924,9 @@
                                         "delai":  6,
                                         "prime":  18,
                                         "replique":  "Chanter à Rome pour Pâques !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Le chœur de Sainte-Gudule chante à Rome pour Pâques.",
+                                        "texteKo":  "Le chœur chante Pâques à Bruxelles, comme chaque année.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "mme-willems-et-ses-deux-enfants",
@@ -1939,9 +1940,9 @@
                                         "delai":  6,
                                         "prime":  9,
                                         "replique":  "Les enfants veulent voir les tulipes.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Les enfants Willems courent dans les champs de tulipes.",
+                                        "texteKo":  "Les tulipes resteront sur les cartes postales.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "marc",
@@ -1955,9 +1956,9 @@
                                         "delai":  5,
                                         "prime":  10,
                                         "replique":  "Mon concours à la Sorbonne, c\u0027est ce soir !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Marc passe son concours à la Sorbonne.",
+                                        "texteKo":  "Marc arrive à la Sorbonne quand les copies sont ramassées.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "josiane",
@@ -1971,9 +1972,9 @@
                                         "delai":  6,
                                         "prime":  6,
                                         "replique":  "C\u0027est moi qui coiffe la mariée, samedi !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Josiane coiffe la mariée à Lille.",
+                                        "texteKo":  "La mariée se coiffe seule.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "maurice",
@@ -1987,9 +1988,9 @@
                                         "delai":  6,
                                         "prime":  10,
                                         "replique":  "Mon premier jour dans les cuisines d\u0027un grand restaurant !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Maurice enfile sa première veste de cuisinier.",
+                                        "texteKo":  "Le restaurant a pris un autre apprenti.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "mme-dubois",
@@ -2003,9 +2004,9 @@
                                         "delai":  6,
                                         "prime":  5,
                                         "replique":  "Pâques chez mes petits-enfants.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Mme Dubois fête Pâques avec ses petits-enfants.",
+                                        "texteKo":  "Mme Dubois passe Pâques seule.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "trois-scouts-de-la-12e-bruxelles",
@@ -2019,9 +2020,9 @@
                                         "delai":  6,
                                         "prime":  5,
                                         "replique":  "Un camp de Pâques près d\u0027Anvers !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Les trois scouts plantent leur tente près d\u0027Anvers.",
+                                        "texteKo":  "Le camp commence sans eux.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     }
                                 ],
                         "familles":  [
@@ -2213,42 +2214,48 @@
                                    ],
                         "decks":  [
                                       {
-                                          "nom":  "Le moteur",
-                                          "description":  "Rapide partout, mais ça fume.",
-                                          "provisoire":  true,
-                                          "cartes":  [
-                                                         "voiture",
-                                                         "autocar",
-                                                         "autocar",
-                                                         "voiture",
-                                                         "avion",
-                                                         "telephone"
-                                                     ]
-                                      },
-                                      {
                                           "nom":  "Les rails",
                                           "description":  "Propre et beaucoup de places, mais lent.",
-                                          "provisoire":  true,
+                                          "provisoire":  false,
                                           "cartes":  [
+                                                         "autocar",
+                                                         "autocar",
                                                          "voiture",
-                                                         "autocar",
-                                                         "autocar",
-                                                         "autocar",
                                                          "trainnuit",
-                                                         "plantation"
+                                                         "trainnuit",
+                                                         "trainelec",
+                                                         "telephone",
+                                                         "express"
                                                      ]
                                       },
                                       {
-                                          "nom":  "L’export",
-                                          "description":  "Loin et vite, pour les clients pressés.",
-                                          "provisoire":  true,
+                                          "nom":  "Le moteur",
+                                          "description":  "La route partout, un peu de fumée.",
+                                          "provisoire":  false,
                                           "cartes":  [
+                                                         "autocar",
+                                                         "autocar",
+                                                         "autocar",
                                                          "voiture",
+                                                         "voiture",
+                                                         "ferry",
+                                                         "telephone",
+                                                         "portevoix"
+                                                     ]
+                                      },
+                                      {
+                                          "nom":  "L\u0027export",
+                                          "description":  "Loin et vite avec l\u0027avion, mais ça fume beaucoup.",
+                                          "provisoire":  false,
+                                          "cartes":  [
                                                          "autocar",
                                                          "autocar",
+                                                         "voiture",
                                                          "avion",
                                                          "trainelec",
-                                                         "express"
+                                                         "ferry",
+                                                         "express",
+                                                         "portevoix"
                                                      ]
                                       }
                                   ]
@@ -3320,7 +3327,8 @@
                                                "places":  3,
                                                "cout":  4,
                                                "fumee":  0,
-                                               "comptoir":  7
+                                               "comptoir":  7,
+                                               "rarete":  "peu commune"
                                            },
                                            {
                                                "cle":  "trainnuit",
@@ -3330,7 +3338,8 @@
                                                "places":  6,
                                                "cout":  3,
                                                "fumee":  0,
-                                               "comptoir":  6
+                                               "comptoir":  6,
+                                               "rarete":  "commune"
                                            },
                                            {
                                                "cle":  "lowcost",
@@ -3340,7 +3349,8 @@
                                                "places":  6,
                                                "cout":  1,
                                                "fumee":  3,
-                                               "comptoir":  4
+                                               "comptoir":  4,
+                                               "rarete":  "peu commune"
                                            },
                                            {
                                                "cle":  "jet",
@@ -3350,7 +3360,8 @@
                                                "places":  1,
                                                "cout":  6,
                                                "fumee":  4,
-                                               "comptoir":  8
+                                               "comptoir":  8,
+                                               "rarete":  "rare"
                                            },
                                            {
                                                "cle":  "covoit",
@@ -3360,7 +3371,8 @@
                                                "places":  4,
                                                "cout":  1,
                                                "fumee":  1,
-                                               "comptoir":  4
+                                               "comptoir":  4,
+                                               "rarete":  "commune"
                                            },
                                            {
                                                "cle":  "velo",
@@ -3370,7 +3382,8 @@
                                                "places":  2,
                                                "cout":  1,
                                                "fumee":  0,
-                                               "comptoir":  3
+                                               "comptoir":  3,
+                                               "rarete":  "commune"
                                            }
                                        ],
                         "actions":  [
@@ -3380,23 +3393,17 @@
                                             "effet":  "draw",
                                             "texte":  "Pioche 2 cartes.",
                                             "cout":  0,
-                                            "comptoir":  3
-                                        },
-                                        {
-                                            "cle":  "plantation",
-                                            "nom":  "Plantation",
-                                            "effet":  "plant",
-                                            "texte":  "Retire jusqu’à 2 Suie de ta main, pour toujours.",
-                                            "cout":  3,
-                                            "comptoir":  5
+                                            "comptoir":  3,
+                                            "rarete":  "commune"
                                         },
                                         {
                                             "cle":  "portevoix",
                                             "nom":  "Notification",
                                             "effet":  "calm",
-                                            "texte":  "La foule patiente un jour de plus.",
+                                            "texte":  "Cette nuit, les personnes sur le banc ne perdent pas de prime.",
                                             "cout":  2,
-                                            "comptoir":  4
+                                            "comptoir":  4,
+                                            "rarete":  "peu commune"
                                         },
                                         {
                                             "cle":  "express",
@@ -3404,7 +3411,8 @@
                                             "effet":  "express",
                                             "texte":  "Ton prochain tronçon : vitesse +1.",
                                             "cout":  0,
-                                            "comptoir":  3
+                                            "comptoir":  3,
+                                            "rarete":  "peu commune"
                                         }
                                     ],
                         "service":  {
@@ -3456,9 +3464,9 @@
                                         "delai":  2,
                                         "prime":  7,
                                         "replique":  "Un concert à Amsterdam demain soir !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Léa et Tom chantent au premier rang à Amsterdam.",
+                                        "texteKo":  "Le concert est fini quand ils arrivent.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "clinique-martens-ok",
@@ -3504,9 +3512,9 @@
                                         "delai":  2,
                                         "prime":  9,
                                         "replique":  "Réunion à Londres demain 9 h.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "M. Verbeke est à l\u0027heure à sa réunion de Londres.",
+                                        "texteKo":  "La réunion se fait sans M. Verbeke.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "groupe-delcourt-ok",
@@ -3552,9 +3560,9 @@
                                         "delai":  6,
                                         "prime":  15,
                                         "replique":  "On va voir Noah à Lisbonne ce week-end.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Les parents de Noah passent le week-end avec lui à Lisbonne.",
+                                        "texteKo":  "Ils verront Noah en photo.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "yasmine",
@@ -3568,9 +3576,9 @@
                                         "delai":  5,
                                         "prime":  13,
                                         "replique":  "Mon atelier à Barcelone commence vendredi.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Yasmine commence son atelier à Barcelone.",
+                                        "texteKo":  "Yasmine rate le premier jour de l\u0027atelier.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "dr-amina-diallo-ok",
@@ -3598,11 +3606,11 @@
                                         "jour":  4,
                                         "places":  1,
                                         "delai":  6,
-                                        "prime":  7,
+                                        "prime":  0,
                                         "replique":  "Tu viens avec moi à la marche, samedi ?",
                                         "texteOk":  "Vous marchez ensemble à Paris.",
                                         "texteKo":  "Théo part seul à la marche.",
-                                        "provisoire":  "textes de réussite et d\u0027échec écrits par le développeur, à relire ; prime à définir (ancienne prime de la ville)"
+                                        "provisoire":  "prime 0 F comme Paul (proposition : c\u0027est ton fils) ; textes à relire"
                                     },
                                     {
                                         "cle":  "potager-de-la-friche-delcourt",
@@ -3632,9 +3640,9 @@
                                         "delai":  6,
                                         "prime":  7,
                                         "replique":  "Un match à Paris samedi !",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Kevin et ses copains chantent dans le stade, à Paris.",
+                                        "texteKo":  "Ils regardent le match à la télé.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "mme-lemaire-et-son-mari",
@@ -3648,9 +3656,9 @@
                                         "delai":  6,
                                         "prime":  12,
                                         "replique":  "Un bal à Vienne, on y va depuis cinquante ans.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Les Lemaire ouvrent le bal à Vienne, comme depuis cinquante ans.",
+                                        "texteKo":  "Pour la première fois en cinquante ans, ils manquent le bal.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "hugo",
@@ -3664,9 +3672,9 @@
                                         "delai":  6,
                                         "prime":  4,
                                         "replique":  "Mon premier jour de stage au port d\u0027Anvers.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Hugo commence son stage au port d\u0027Anvers.",
+                                        "texteKo":  "Hugo commence son stage avec un jour de retard.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     },
                                     {
                                         "cle":  "les-mertens",
@@ -3680,9 +3688,9 @@
                                         "delai":  6,
                                         "prime":  7,
                                         "replique":  "Toute notre vie dans trois valises.",
-                                        "texteOk":  "à écrire",
-                                        "texteKo":  "à écrire",
-                                        "provisoire":  "cas nouveau (proposition du 17 nov.), à relire ; textes à écrire"
+                                        "texteOk":  "Les Mertens posent leurs trois valises à Amsterdam.",
+                                        "texteKo":  "Les Mertens dorment à l\u0027hôtel en attendant leurs valises.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
                                     }
                                 ],
                         "familles":  [
@@ -3867,42 +3875,48 @@
                                    ],
                         "decks":  [
                                       {
-                                          "nom":  "Le ciel",
-                                          "description":  "Partout en un jour, pour presque rien. Ça fume énormément.",
-                                          "provisoire":  true,
+                                          "nom":  "Le rail",
+                                          "description":  "Propre et rapide en Europe, mais cher.",
+                                          "provisoire":  false,
                                           "cartes":  [
-                                                         "tgv",
                                                          "covoit",
                                                          "covoit",
+                                                         "velo",
                                                          "tgv",
-                                                         "lowcost",
-                                                         "smartphone"
+                                                         "tgv",
+                                                         "trainnuit",
+                                                         "smartphone",
+                                                         "express"
                                                      ]
                                       },
                                       {
                                           "nom":  "La route douce",
                                           "description":  "Propre ou presque, mais lent.",
-                                          "provisoire":  true,
+                                          "provisoire":  false,
                                           "cartes":  [
-                                                         "tgv",
                                                          "covoit",
                                                          "covoit",
                                                          "covoit",
                                                          "velo",
-                                                         "plantation"
+                                                         "velo",
+                                                         "trainnuit",
+                                                         "smartphone",
+                                                         "portevoix"
                                                      ]
                                       },
                                       {
-                                          "nom":  "Le rail",
-                                          "description":  "Propre, rapide en Europe, mais cher.",
-                                          "provisoire":  true,
+                                          "nom":  "Le ciel",
+                                          "description":  "Partout en un jour, pour presque rien. Ça fume énormément.",
+                                          "provisoire":  false,
                                           "cartes":  [
-                                                         "tgv",
                                                          "covoit",
                                                          "covoit",
+                                                         "velo",
                                                          "tgv",
-                                                         "trainnuit",
-                                                         "express"
+                                                         "lowcost",
+                                                         "smartphone",
+                                                         "express",
+                                                         "portevoix"
                                                      ]
                                       }
                                   ]

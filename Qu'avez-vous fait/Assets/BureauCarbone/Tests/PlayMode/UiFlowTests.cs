@@ -55,6 +55,40 @@ namespace BureauCarbone.Tests
             }
         }
 
+        // Triche F8 / Maj+F8 : passer d'une époque à l'autre ; le sort des familles décide de leur variante.
+        [UnityTest]
+        public IEnumerator CheatCodeChangesEra()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Choose("1840", "Le vent");
+            v.StartGame();
+            yield return null;
+            v.State.Fates["vdb"] = new Fate { Ok = true };
+            v.State.Fates["mar"] = new Fate { Ok = false };
+            v.CheatEra(1);
+            yield return null;
+            Assert.AreEqual("1960", v.State.Era.id);
+            Assert.AreEqual(1, v.State.Day);
+            Assert.AreEqual("ok", v.State.Variants["vdb"], "Marie à l'heure en 1840 : Mary « ok » en 1960");
+            Assert.AreEqual("ko", v.State.Variants["mar"]);
+            Assert.AreEqual(v.State.Era.decks[1].nom, v.State.DeckName, "le deck garde sa place dans la liste");
+            Shot("triche-1960");
+            v.CheatEra(1);
+            yield return null;
+            Assert.AreEqual("2020", v.State.Era.id);
+            Shot("triche-2020");
+            v.CheatEra(1);
+            yield return null;
+            Assert.AreEqual("1840", v.State.Era.id, "après 2020, retour à 1840");
+            v.CheatEra(-1);
+            yield return null;
+            Assert.AreEqual("2020", v.State.Era.id, "Maj+F8 : époque précédente");
+        }
+
         // Comme un joueur : pour chaque voyageur, une carte posée au clic sur un tronçon depuis Bruxelles, puis le voyageur au clic sur le trajet.
         static void PlayDay(GameView v, GameState s)
         {

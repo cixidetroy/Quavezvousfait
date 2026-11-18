@@ -169,7 +169,7 @@ namespace BureauCarbone
             }
 
             UIKit.MakeButton(screen, "Ouvrir l’agence", 1000, 640, 220, 54, th, StartGame, false, 22);
-            UIKit.LabelAt(screen, "F5 : revenir ici · Échap : lâcher la carte ou la personne tenue", Ui, 12, th.Muted, 62, 668, 700, 20);
+            UIKit.LabelAt(screen, "F5 : revenir ici · Échap : lâcher la carte ou la personne tenue · F8 : époque suivante (triche), Maj+F8 : précédente", Ui, 12, th.Muted, 62, 668, 900, 20);
         }
 
         // Familles dont la version dépend de l'époque d'avant (variante « ok » ou « ko »), ou qui conditionnent un cas.
@@ -227,6 +227,24 @@ namespace BureauCarbone
         }
 
         public void Restart() => ShowWelcome();
+
+        // Triche (F8, Maj+F8 pour revenir) : passer à l'époque suivante sans repasser par l'accueil.
+        // Le sort des familles dans l'époque jouée décide de leur variante dans la suivante ; le deck garde sa place dans la liste.
+        public void CheatEra(int dir)
+        {
+            if (hold.Anim >= 0 || data.epoques.Count == 0) return;
+            if (ghost != null) EndDrag();
+            int i = Mathf.Max(0, data.epoques.FindIndex(e => e.id == (s != null ? s.Era.id : wEra)));
+            var cur = data.epoques[i];
+            int deckIndex = cur.decks.FindIndex(dk => dk.nom == (s != null ? s.DeckName : wDeck));
+            var next = data.epoques[((i + dir) % data.epoques.Count + data.epoques.Count) % data.epoques.Count];
+            if (s != null) foreach (var f in s.Fates) wVariants[next.id + f.Key] = f.Value.Ok ? "ok" : "ko";
+            foreach (var f in VariantFamilies(next)) if (!wVariants.ContainsKey(next.id + f)) wVariants[next.id + f] = rnd.Next(2) == 0 ? "ok" : "ko";
+            wEra = next.id;
+            wDeck = next.decks.Count > 0 ? next.decks[Mathf.Clamp(deckIndex, 0, next.decks.Count - 1)].nom : null;
+            StartGame();
+            Toast("Triche : " + next.id + " · " + Cap(next.Date(1)));
+        }
 
         // ================================================================ écran de jeu
 
