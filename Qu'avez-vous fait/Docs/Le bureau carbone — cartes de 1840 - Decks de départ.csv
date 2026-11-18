@@ -1,0 +1,20 @@
+﻿"Proposition du 18 nov. : 3 decks de 8 cartes au choix à l'accueil. Résultats : robot simple, 1 000 parties par deck.",,,
+,,,
+Carte,La poste,Le vent,La vapeur
+Diligence,3,3,3
+Cavalier,2,1,1
+Malle-poste,1,1,0
+Messager,1,1,0
+Voilier,0,1,0
+Train à vapeur,0,0,1
+Bateau à vapeur,0,0,1
+Télégraphe,1,0,1
+Express,0,1,0
+Porte-voix,0,0,1
+Total,8,8,8
+,,,
+Résultats du robot (sans Ramonage),La poste,Le vent,La vapeur
+Cas servis à l'heure (sur 14),"8,3","8,2","7,7"
+Familles à l'heure (sur 3),"1,8","1,8","2,2"
+Argent final (F),30,29,35
+Suie ajoutées au deck,"0,7","0,5","4,3"

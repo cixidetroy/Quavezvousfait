@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace BureauCarbone
+{
+    // Lit le JSON des données et signale les erreurs probables (ville inconnue, tronçon sans carte possible…).
+    public static class GameDataLoader
+    {
+        static readonly string[] Types = { "road", "rail", "sea", "air" };
+        static readonly string[] Effects = { "draw", "clean", "plant", "calm", "express" };
+
+        // vide = pas encore donnée (comptée comme commune)
+        static bool Rarete(string r) => string.IsNullOrEmpty(r) || r == "commune" || r == "peu commune" || r == "rare";
+
+        public static GameData Parse(string json, out List<string> warnings)
+        {
+            var d = JsonUtility.FromJson<GameData>(json);
+            if (d == null || d.epoques == null || d.epoques.Count == 0) throw new Exception("aucune époque dans le fichier.");
+            if (d.parametres == null) d.parametres = new Parametres();
+            warnings = Validate(d);
+            return d;
+        }
+
+        public static List<string> Validate(GameData d)
+        {
+            var w = new List<string>();
+            var pv = d.parametres.effetPorteVoix;
+            if (pv != "prime" && pv != "salle" && pv != "banc") w.Add("réglage effetPorteVoix : « " + pv + " » inconnu (prime, salle ou banc).");
+            foreach (var e in d.epoques)
+            {
+                string p = e.id + " : ";
+                if (e.Ville("bru") == null) w.Add(p + "pas de Bruxelles, d'où partent tous les trajets.");
+                if (e.dates.Count < d.parametres.journees) w.Add(p + e.dates.Count + " dates pour " + d.parametres.journees + " journées.");
+                foreach (var t in e.troncons)
+                {
+                    if (e.Ville(t.a) == null || e.Ville(t.b) == null) w.Add(p + "tronçon " + t.cle + " : ville inconnue.");
+                    if (Array.IndexOf(Types, t.type) < 0) w.Add(p + "tronçon " + t.cle + " : type inconnu « " + t.type + " ».");
+                    if (t.longueur <= 0) w.Add(p + "tronçon " + t.cle + " : longueur nulle.");
+                }
+                foreach (var c in e.transports)
+                {
+                    if (Array.IndexOf(Types, c.type) < 0) w.Add(p + c.nom + " : type inconnu « " + c.type + " ».");
+                    if (!e.troncons.Any(t => t.type == c.type)) w.Add(p + c.nom + " : aucun tronçon de type " + c.type + " sur la carte.");
+                    if (!Rarete(c.rarete)) w.Add(p + c.nom + " : rareté inconnue « " + c.rarete + " ».");
+                }
+                foreach (var a in e.actions)
+                {
+                    if (Array.IndexOf(Effects, a.effet) < 0) w.Add(p + a.nom + " : effet inconnu « " + a.effet + " ».");
+                    if (!Rarete(a.rarete)) w.Add(p + a.nom + " : rareté inconnue « " + a.rarete + " ».");
+                }
+                if (e.decks.Count == 0) w.Add(p + "aucun deck de départ.");
+                foreach (var dk in e.decks)
+                {
+                    foreach (var k in dk.cartes)
+                        if (DayFlow.CardName(e, k) == null) w.Add(p + "deck « " + dk.nom + " » : carte inconnue « " + k + " ».");
+                    // un deck provisoire (les anciens packs) peut ne pas avoir la bonne taille
+                    if (!dk.provisoire && dk.cartes.Count != d.parametres.tailleDeck)
+                        w.Add(p + "deck « " + dk.nom + " » : " + dk.cartes.Count + " cartes au lieu de " + d.parametres.tailleDeck + ".");
+                }
+                foreach (var c in e.cas)
+                {
+                    if (e.Ville(c.ville) == null) w.Add(p + c.qui + " : ville inconnue « " + c.ville + " ».");
+                    if (c.jour < 1 || c.jour > d.parametres.journees) w.Add(p + c.qui + " : jour " + c.jour + " hors de l'époque.");
+                    if (c.delai < c.jour) w.Add(p + c.qui + " : délai avant son jour d'arrivée.");
+                }
+            }
+            return w;
+        }
+    }
+}

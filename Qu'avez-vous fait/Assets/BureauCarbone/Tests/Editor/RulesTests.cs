@@ -1,0 +1,573 @@
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace BureauCarbone.Tests
+{
+    // Tests prioritaires du GDD : durée d'un trajet sur plusieurs tronçons, places sur chaque tronçon,
+    // ordre du soir, remélange de la défausse. Plus une partie automatique sur les vraies données.
+    public class RulesTests
+    {
+        // Petite époque de test : Bruxelles – Gand – Ostende par la route, Bruxelles – Anvers par le rail.
+        static GameData TestData()
+        {
+            var e = new EpoqueData
+            {
+                id = "test", dates = new List<string> { "j1", "j2", "j3", "j4", "j5", "j6" },
+                villes = new List<VilleData>
+                {
+                    new VilleData { cle = "bru", nom = "Bruxelles" }, new VilleData { cle = "gan", nom = "Gand", x = 100 },
+                    new VilleData { cle = "ost", nom = "Ostende", x = 200 }, new VilleData { cle = "anv", nom = "Anvers", y = 100 }
+                },
+                troncons = new List<TronconData>
+                {
+                    new TronconData { cle = "bru-gan-r", a = "bru", b = "gan", type = "road", longueur = 2 },
+                    new TronconData { cle = "gan-ost-r", a = "gan", b = "ost", type = "road", longueur = 3 },
+                    new TronconData { cle = "bru-anv-t", a = "bru", b = "anv", type = "rail", longueur = 2 },
+                    new TronconData { cle = "bru-ost-t", a = "bru", b = "ost", type = "rail", longueur = 3, amelioration = 8 }
+                },
+                transports = new List<TransportData>
+                {
+                    new TransportData { cle = "diligence", nom = "Diligence", type = "road", vitesse = 1, places = 3, cout = 2, comptoir = 4 },
+                    new TransportData { cle = "train", nom = "Train", type = "rail", vitesse = 3, places = 6, cout = 2, fumee = 2, comptoir = 5 }
+                },
+                actions = new List<ActionData>
+                {
+                    new ActionData { cle = "tele", nom = "Télégraphe", effet = "draw", cout = 0, comptoir = 3 },
+                    new ActionData { cle = "voix", nom = "Porte-voix", effet = "calm", cout = 2, comptoir = 4 }
+                },
+                decks = new List<DeckData>
+                {
+                    new DeckData { nom = "Vapeur", cartes = new List<string> { "diligence", "diligence", "train", "tele" } },
+                    new DeckData { nom = "Huit", cartes = new List<string> { "diligence", "diligence", "diligence", "train", "train", "tele", "tele", "voix" } }
+                },
+                service = new ServiceData { nom = "Ramonage", prix = 5 },
+                cas = new List<CasData>
+                {
+                    new CasData { cle = "marie", qui = "Marie", fil = "vdb", ville = "gan", jour = 1, places = 1, delai = 2, prime = 10, texteOk = "ok", texteKo = "ko" },
+                    new CasData { cle = "del", qui = "Delcourt", fil = "del", ville = "ost", jour = 1, places = 2, delai = 5, prime = 20 },
+                    new CasData { cle = "paul", qui = "Paul", ville = "anv", jour = 1, places = 1, delai = 1, prime = 5 },
+                    new CasData { cle = "mary-ok", qui = "Mary", fil = "mar", variante = "ok", ville = "gan", jour = 2, places = 1, delai = 3, prime = 12 },
+                    new CasData { cle = "mary-ko", qui = "Mme Mary", fil = "mar", variante = "ko", ville = "gan", jour = 2, places = 1, delai = 3, prime = 5 }
+                }
+            };
+            return new GameData { parametres = new Parametres(), epoques = new List<EpoqueData> { e } };
+        }
+
+        static GameState NewTest(string deck = "Vapeur", string marVariant = "ok", GameData data = null) =>
+            DayFlow.NewGame(data ?? TestData(), "test", deck, new Dictionary<string, string> { ["mar"] = marVariant }, 42);
+
+        static Card InHandOrGive(GameState s, string key)
+        {
+            var c = s.Hand.FirstOrDefault(x => x.Kind == CardKind.Transport && x.T.cle == key && !s.CardUsed(x));
+            if (c != null) return c;
+            c = DayFlow.MakeCard(s, key);
+            s.Deck.Add(c); s.Hand.Add(c);
+            return c;
+        }
+
+        static Traveler Waiting(GameState s, string cle) => s.Waiting.First(t => t.Cas.cle == cle);
+
+        [Test]
+        public void LegDaysRoundsUp()
+        {
+            Assert.AreEqual(3, RouteBuilder.LegDays(5, 2));
+            Assert.AreEqual(1, RouteBuilder.LegDays(2, 3));
+            Assert.AreEqual(4, RouteBuilder.LegDays(4, 0), "vitesse 1 au minimum");
+        }
+
+        [Test]
+        public void DeckComesFromTheChosenDeck()
+        {
+            var s = NewTest();
+            Assert.AreEqual(4, s.Deck.Count, "2 diligences + train + télégraphe");
+            Assert.AreEqual(4, s.Hand.Count);
+            Assert.AreEqual(6, s.Money);
+            var h = NewTest("Huit");
+            Assert.AreEqual(8, h.Deck.Count);
+            Assert.AreEqual(3, h.Deck.Count(c => c.Kind == CardKind.Transport && c.T.cle == "diligence"));
+            Assert.AreEqual("Vapeur", NewTest("inconnu").DeckName, "deck inconnu : le premier de la liste");
+        }
+
+        [Test]
+        public void DeckSizeIsCheckedExceptForProvisionalDecks()
+        {
+            var d = TestData();
+            var w = GameDataLoader.Validate(d);
+            Assert.IsTrue(w.Any(x => x.Contains("« Vapeur »") && x.Contains("4 cartes au lieu de 8")), string.Join("\n", w));
+            Assert.IsFalse(w.Any(x => x.Contains("« Huit »")));
+            d.epoques[0].Deck("Vapeur").provisoire = true;
+            Assert.IsFalse(GameDataLoader.Validate(d).Any(x => x.Contains("cartes au lieu de")));
+        }
+
+        [Test]
+        public void DeadlineKeepsRunningOnTheBench()
+        {
+            var s = NewTest();
+            var marie = Waiting(s, "marie"); // Gand, avant le soir du jour 2
+            Assert.IsTrue(WaitingRoom.ToBench(s, marie).Ok);
+            DayFlow.Evening(s);
+            DayFlow.Night(s);
+            Assert.AreEqual(2, marie.Delai, "le délai ne bouge pas");
+            Assert.AreEqual(9, marie.Prime);
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r"));
+            var fit = RouteBuilder.CheckPax(s, marie, s.Routes[0]);
+            Assert.AreEqual(3, fit.Arrival, "partie le jour 2, 2 jours de route");
+            Assert.IsFalse(fit.OnTime, "la nuit sur le banc l'a mise en retard");
+        }
+
+        [Test]
+        public void DepartedTripCannotBeCancelled()
+        {
+            var s = NewTest();
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r"));
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r"));
+            var r = s.Routes[0];
+            var marie = Waiting(s, "marie");
+            RouteBuilder.Board(s, marie, r);
+            DayFlow.Evening(s);
+            Assert.AreEqual(0, s.Routes.Count);
+            Assert.AreEqual(1, s.Trips.Count);
+            Assert.IsFalse(RouteBuilder.Cut(s, r, 0).Ok);
+            Assert.IsFalse(RouteBuilder.Unboard(s, r, marie).Ok);
+            Assert.AreEqual(2, r.Legs.Count, "le trajet parti est intact");
+            Assert.AreEqual(1, s.Trips.Count);
+            Assert.IsFalse(s.Waiting.Contains(marie));
+            DayFlow.Night(s);
+            Assert.IsFalse(RouteBuilder.Board(s, Waiting(s, "mary-ok"), r).Ok, "on ne monte pas dans un trajet parti");
+        }
+
+        [Test]
+        public void CounterAndQueue()
+        {
+            var s = NewTest();
+            // file du lundi, dans l'ordre des données : Marie, Delcourt, Paul
+            Assert.AreEqual("marie", WaitingRoom.Counter(s).Cas.cle, "au guichet : la première de la file");
+            Assert.IsTrue(WaitingRoom.Wait(s, Waiting(s, "marie")).Ok, "« Attendez un peu »");
+            Assert.AreEqual("del", WaitingRoom.Counter(s).Cas.cle);
+            Assert.AreEqual("marie", s.Waiting.Last().Cas.cle, "Marie retourne au bout de la file");
+            WaitingRoom.Call(s, Waiting(s, "paul"));
+            Assert.AreEqual("paul", WaitingRoom.Counter(s).Cas.cle, "une bulle cliquée passe au guichet");
+            Assert.IsTrue(WaitingRoom.ToBench(s, Waiting(s, "del")).Ok, "« Revenez demain »");
+            Assert.AreEqual("paul", WaitingRoom.Counter(s).Cas.cle, "le banc ne passe pas au guichet");
+            RouteBuilder.Place(s, InHandOrGive(s, "train"), s.Era.Troncon("bru-anv-t"));
+            RouteBuilder.Board(s, Waiting(s, "paul"), s.Routes[0]);
+            Assert.AreEqual("marie", WaitingRoom.Counter(s).Cas.cle);
+            Assert.IsFalse(WaitingRoom.Wait(s, Waiting(s, "marie")).Ok, "seule dans la file : elle ne peut pas attendre son tour");
+            DayFlow.Evening(s);
+            DayFlow.Night(s);
+            Assert.AreEqual("del", WaitingRoom.Counter(s).Cas.cle, "le lendemain, Delcourt (depuis hier) passe avant les nouveaux");
+            Assert.AreEqual(1, Waiting(s, "del").NightsOnBench);
+        }
+
+        [Test]
+        public void PorteVoixEffectIsASetting()
+        {
+            // réglage par défaut « prime » (proposition du 18 nov.) : cette nuit, le banc ne perd rien
+            var s = NewTest("Huit");
+            var del = Waiting(s, "del");
+            WaitingRoom.ToBench(s, del);
+            Assert.IsTrue(DayFlow.PlayAction(s, InHandOrGiveAction(s, "voix")).Ok);
+            DayFlow.Evening(s);
+            Assert.AreEqual(20, del.Prime, "réglage « prime » : pas de perte cette nuit");
+            DayFlow.Night(s);
+            WaitingRoom.ToBench(s, del);
+            DayFlow.Evening(s);
+            Assert.AreEqual(19, del.Prime, "la nuit suivante, sans Porte-voix, −1 F");
+
+            var d = TestData();
+            d.parametres.effetPorteVoix = "salle";
+            s = NewTest("Huit", data: d);
+            Assert.IsTrue(DayFlow.PlayAction(s, InHandOrGiveAction(s, "voix")).Ok);
+            DayFlow.Evening(s);
+            Assert.AreEqual(3, s.Waiting.Count, "réglage « salle » : personne ne part ce soir");
+
+            d = TestData();
+            d.parametres.effetPorteVoix = "banc";
+            d.parametres.placesBanc = 2;
+            d.epoques[0].cas.Add(new CasData { cle = "x0", qui = "X0", ville = "ost", jour = 1, places = 1, delai = 6, prime = 3 });
+            d.epoques[0].cas.Add(new CasData { cle = "x1", qui = "X1", ville = "ost", jour = 1, places = 1, delai = 6, prime = 3 });
+            s = NewTest("Huit", data: d);
+            Assert.AreEqual(2, s.BenchSize);
+            DayFlow.PlayAction(s, InHandOrGiveAction(s, "voix"));
+            Assert.AreEqual(3, s.BenchSize, "réglage « banc » : une place de plus ce soir");
+            var cands = s.Waiting.Where(t => t.Delai > s.Day).ToList();
+            Assert.AreEqual(4, cands.Count);
+            for (int i = 0; i < 3; i++) Assert.IsTrue(WaitingRoom.ToBench(s, cands[i]).Ok);
+            Assert.IsFalse(WaitingRoom.ToBench(s, cands[3]).Ok, "banc plein à 3");
+            DayFlow.Evening(s);
+            DayFlow.Night(s);
+            Assert.AreEqual(2, s.BenchSize, "le lendemain, le banc revient à 2 places");
+        }
+
+        static Card InHandOrGiveAction(GameState s, string key)
+        {
+            var c = s.Hand.FirstOrDefault(x => x.Kind == CardKind.Action && x.A.cle == key);
+            if (c != null) return c;
+            c = DayFlow.MakeCard(s, key);
+            s.Deck.Add(c); s.Hand.Add(c);
+            return c;
+        }
+
+        [Test]
+        public void MultiLegDurationAndArrivalDay()
+        {
+            var s = NewTest();
+            var a = InHandOrGive(s, "diligence");
+            Assert.IsTrue(RouteBuilder.Place(s, a, s.Era.Troncon("bru-gan-r")).Ok);
+            var b = InHandOrGive(s, "diligence");
+            Assert.IsTrue(RouteBuilder.Place(s, b, s.Era.Troncon("gan-ost-r")).Ok, "prolonge le trajet depuis Gand");
+            var r = s.Routes.Single();
+            Assert.AreEqual(2, r.Legs[0].Days);
+            Assert.AreEqual(3, r.Legs[1].Days);
+            Assert.AreEqual(3, r.Legs[1].Dep, "le 2e tronçon part quand le 1er arrive");
+            Assert.AreEqual(2, RouteBuilder.Arrival(s, r, "gan"), "parti le jour 1, 2 jours : soir du jour 2");
+            Assert.AreEqual(5, RouteBuilder.Arrival(s, r, "ost"));
+        }
+
+        [Test]
+        public void CardRules()
+        {
+            var s = NewTest();
+            var d = InHandOrGive(s, "diligence");
+            Assert.IsFalse(RouteBuilder.Check(s, d, s.Era.Troncon("bru-anv-t")).Ok, "mauvais type");
+            Assert.IsFalse(RouteBuilder.Check(s, d, s.Era.Troncon("gan-ost-r")).Ok, "ne touche ni Bruxelles ni un bout de trajet");
+            var t = InHandOrGive(s, "train");
+            Assert.IsFalse(RouteBuilder.Check(s, t, s.Era.Troncon("bru-ost-t")).Ok, "ligne à acheter");
+            s.Upgrades.Add("bru-ost-t");
+            Assert.IsTrue(RouteBuilder.Check(s, t, s.Era.Troncon("bru-ost-t")).Ok);
+            s.Money = 1;
+            Assert.IsFalse(RouteBuilder.Check(s, t, s.Era.Troncon("bru-anv-t")).Ok, "pas assez d'argent");
+        }
+
+        [Test]
+        public void SeatsOnEachLeg()
+        {
+            var s = NewTest();
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r"));
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r"));
+            var r = s.Routes.Single();
+            Assert.IsTrue(RouteBuilder.Board(s, Waiting(s, "del"), r).Ok, "Delcourt : 2 places jusqu'à Ostende");
+            Assert.IsTrue(RouteBuilder.Board(s, Waiting(s, "marie"), r).Ok, "Marie : 1 place jusqu'à Gand");
+            Assert.AreEqual(3, RouteBuilder.Seats(r, 0));
+            Assert.AreEqual(2, RouteBuilder.Seats(r, 1));
+            var extra = new Traveler { Uid = 99, Cas = new CasData { cle = "x", qui = "X", ville = "gan", jour = 1, places = 1, delai = 6, prime = 1 } };
+            s.Waiting.Add(extra);
+            Assert.IsFalse(RouteBuilder.Board(s, extra, r).Ok, "la diligence est pleine jusqu'à Gand");
+            Assert.IsFalse(RouteBuilder.Board(s, Waiting(s, "paul"), r).Ok, "le trajet ne passe pas par Anvers");
+
+            // retirer le 2e tronçon renvoie Delcourt dans la salle d'attente
+            RouteBuilder.Cut(s, r, 1);
+            Assert.AreEqual(1, r.Legs.Count);
+            Assert.IsTrue(s.Waiting.Any(t => t.Cas.cle == "del"));
+        }
+
+        [Test]
+        public void EveningOrder()
+        {
+            var s = NewTest();
+            int suieBefore = s.SuieCount;
+            // trajet 1 : train vers Anvers avec Paul (2 j de rail ÷ vitesse 3 = 1 jour : arrive ce soir)
+            var train = InHandOrGive(s, "train");
+            RouteBuilder.Place(s, train, s.Era.Troncon("bru-anv-t"));
+            RouteBuilder.Board(s, Waiting(s, "paul"), s.Routes[0]);
+            // trajet 2 : diligence vers Gand, sans personne : annulé sans payer
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r"));
+            // Delcourt passe la nuit sur le banc, Marie (famille) n'est pas servie
+            Assert.IsTrue(WaitingRoom.ToBench(s, Waiting(s, "del")).Ok);
+            int money = s.Money;
+
+            DayFlow.Evening(s);
+
+            Assert.AreEqual(Phase.Evening, s.Phase);
+            Assert.AreEqual(money - 2 + 5, s.Money, "on paie le train (2 F), Paul arrive à l'heure (+5 F), le trajet vide ne coûte rien");
+            Assert.AreEqual(suieBefore + 2, s.SuieCount, "fumée 2 : deux Suie");
+            Assert.AreEqual(0, s.Trips.Count, "arrivé le soir même");
+            Assert.AreEqual(0, s.Hand.Count, "la main part à la défausse");
+            Assert.IsTrue(s.Discard.Contains(train));
+            Assert.AreEqual(1, s.Waiting.Count, "seul le banc reste");
+            Assert.AreEqual(19, s.Waiting[0].Prime, "1 F de moins par nuit sur le banc");
+            Assert.IsFalse(s.Fates["vdb"].Ok, "une famille qui s'en va compte comme échouée");
+            Assert.AreEqual(3, s.Shop.Count, "le comptoir propose 3 cartes");
+
+            DayFlow.Night(s);
+            Assert.AreEqual(2, s.Day);
+            Assert.AreEqual(Phase.Day, s.Phase);
+            Assert.IsTrue(s.Waiting.Any(t => t.Cas.cle == "del"), "Delcourt est toujours là");
+            Assert.IsTrue(s.Waiting.Any(t => t.Cas.cle == "mary-ok") && !s.Waiting.Any(t => t.Cas.cle == "mary-ko"), "variante ok seulement");
+            Assert.IsTrue(WaitingRoom.CanBench(s, Waiting(s, "del"), out _), "plusieurs nuits sur le banc, tant que le délai le permet");
+        }
+
+        [Test]
+        public void FamilyOnTimePaysOnlyMoneyUnlessPrimeCardIsOn()
+        {
+            foreach (var withCard in new[] { false, true })
+            {
+                var d = TestData();
+                d.parametres.cartePrime = withCard;
+                var s = NewTest(data: d);
+                RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r"));
+                RouteBuilder.Board(s, Waiting(s, "marie"), s.Routes[0]);
+                DayFlow.Evening(s);
+                Assert.AreEqual(1, s.Trips.Count);
+                Assert.AreEqual(2, s.Trips[0].ArrivalDay);
+                DayFlow.Night(s);
+                int money = s.Money;
+                DayFlow.Evening(s);
+                Assert.IsTrue(s.Fates["vdb"].Ok);
+                Assert.AreEqual(money + 10, s.Money, "la famille rapporte sa prime en argent");
+                Assert.AreEqual(withCard ? 1 : 0, s.Deck.Count(c => c.Kind == CardKind.Prime), "carte Prime : réglage cartePrime");
+            }
+        }
+
+        [Test]
+        public void BenchHasNoLimitButTheDeadline()
+        {
+            var d = TestData();
+            for (int i = 0; i < 5; i++)
+                d.epoques[0].cas.Add(new CasData { cle = "x" + i, qui = "X" + i, ville = "ost", jour = 1, places = 1, delai = 6, prime = 3 });
+            var s = NewTest(data: d);
+            foreach (var t in s.Waiting.Where(t => t.Cas.cle != "paul").ToList())
+                Assert.IsTrue(WaitingRoom.ToBench(s, t).Ok, t.Who + " : pas de limite de places");
+            Assert.IsFalse(WaitingRoom.ToBench(s, Waiting(s, "paul")).Ok, "Paul doit arriver ce soir : il ne peut pas attendre demain");
+
+            // plusieurs nuits : X0 (délai samedi) reste sur le banc jusqu'à vendredi soir, sa prime ne descend pas sous 0 F
+            var x0 = Waiting(s, "x0");
+            for (int day = 1; day < 6; day++)
+            {
+                WaitingRoom.ToBench(s, x0);
+                DayFlow.Evening(s);
+                DayFlow.Night(s);
+            }
+            Assert.AreEqual(6, s.Day);
+            Assert.AreEqual(5, x0.NightsOnBench);
+            Assert.AreEqual(0, x0.Prime, "3 F − 5 nuits, plancher 0 F");
+            Assert.IsFalse(WaitingRoom.CanBench(s, x0, out _), "samedi : plus de lendemain avant le délai");
+        }
+
+        [Test]
+        public void SootPerSmokeIsASetting()
+        {
+            var d = TestData();
+            d.parametres.suieParFumee = 2;
+            var s = NewTest(data: d);
+            RouteBuilder.Place(s, InHandOrGive(s, "train"), s.Era.Troncon("bru-anv-t"));
+            RouteBuilder.Board(s, Waiting(s, "paul"), s.Routes[0]);
+            DayFlow.Evening(s);
+            Assert.AreEqual(4, s.SuieCount, "fumée 2 × 2 Suie par point");
+        }
+
+        [Test]
+        public void ShopDrawsDifferentCardsByRarity()
+        {
+            var d = TestData();
+            d.epoques[0].transports[0].rarete = "commune";  // diligence
+            d.epoques[0].transports[1].rarete = "rare";     // train
+            d.epoques[0].actions[0].rarete = "commune";     // télégraphe
+            d.epoques[0].actions[1].rarete = "peu commune"; // porte-voix
+            d.parametres.cartesComptoir = 1;
+            var counts = new Dictionary<string, int>();
+            for (int seed = 1; seed <= 2000; seed++)
+            {
+                var s = DayFlow.NewGame(d, "test", "Vapeur", null, seed);
+                DayFlow.Evening(s);
+                var k = s.Shop.Single().Card.Kind == CardKind.Transport ? s.Shop[0].Card.T.cle : s.Shop[0].Card.A.cle;
+                counts[k] = (counts.TryGetValue(k, out var n) ? n : 0) + 1;
+            }
+            // poids 6 / 1 / 6 / 3 sur 16
+            Assert.That(counts["diligence"], Is.InRange(600, 900));
+            Assert.That(counts["train"], Is.InRange(60, 200));
+            Assert.That(counts["voix"], Is.InRange(260, 500));
+
+            d.parametres.cartesComptoir = 3;
+            var s3 = DayFlow.NewGame(d, "test", "Vapeur", null, 3);
+            DayFlow.Evening(s3);
+            Assert.AreEqual(3, s3.Shop.Select(o => o.Card.Name).Distinct().Count(), "3 cartes différentes");
+        }
+
+        [Test]
+        public void DeadlineIsShownAsAWeekday()
+        {
+            var d = RealData();
+            var e = d.Epoque("1840");
+            Assert.AreEqual("au plus tard mardi", e.Deadline(2));
+            Assert.AreEqual("samedi", e.Weekday(6));
+        }
+
+        [Test]
+        public void DiscardIsReshuffledWhenDrawIsEmpty()
+        {
+            var s = NewTest();
+            Assert.AreEqual(0, s.Draw.Count, "4 cartes, toutes piochées");
+            DayFlow.Evening(s);
+            Assert.AreEqual(4, s.Discard.Count);
+            DayFlow.Night(s);
+            Assert.AreEqual(4, s.Hand.Count, "la défausse est remélangée pour piocher");
+            Assert.AreEqual(0, s.Discard.Count);
+        }
+
+        [Test]
+        public void ShopAndService()
+        {
+            var s = NewTest();
+            s.Gain(s.MakeSuie());
+            DayFlow.Evening(s);
+            s.Money = 20;
+            Assert.IsTrue(DayFlow.Service(s).Ok);
+            Assert.AreEqual(0, s.SuieCount);
+            Assert.IsFalse(DayFlow.Service(s).Ok, "une fois par soir");
+            var up = s.Era.Troncon("bru-ost-t");
+            Assert.IsTrue(DayFlow.BuyUpgrade(s, up).Ok);
+            Assert.IsTrue(s.EdgeOpen(up));
+            Assert.AreEqual(20 - 5 - 8, s.Money);
+        }
+
+        [Test]
+        public void GameEndsAfterLastEvening()
+        {
+            var s = NewTest();
+            for (int d = 1; d < s.Days; d++) { DayFlow.Evening(s); DayFlow.Night(s); }
+            DayFlow.Evening(s);
+            Assert.AreEqual(Phase.End, s.Phase);
+            Assert.IsTrue(s.Fates.Values.All(f => !f.Ok), "personne n'a été servi");
+        }
+
+        // ---------------------------------------------------------------- vraies données
+
+        static GameData RealData()
+        {
+            var asset = Resources.Load<TextAsset>("bureau-carbone-v0");
+            Assert.IsNotNull(asset, "Resources/bureau-carbone-v0.json");
+            var d = GameDataLoader.Parse(asset.text, out var warnings);
+            Assert.IsEmpty(warnings, string.Join("\n", warnings));
+            return d;
+        }
+
+        [Test]
+        public void RealDataMatchesTheGdd()
+        {
+            var d = RealData();
+            Assert.AreEqual(3, d.epoques.Count);
+            Assert.AreEqual(18, d.Epoque("1840").troncons.Count);
+            Assert.AreEqual(29, d.Epoque("1960").troncons.Count);
+            Assert.AreEqual(28, d.Epoque("2020").troncons.Count);
+            Assert.AreEqual(9, d.Epoque("1840").villes.Count);
+            Assert.AreEqual(6, d.Epoque("2020").transports.Count);
+            Assert.IsTrue(d.Epoque("1840").Date(1).Contains("2 mars 1840"));
+            Assert.Greater(d.Epoque("1840").Troncon("bru-lie-t").amelioration, 0, "la ligne de Liège s'achète");
+        }
+
+        // Les 14 cas par époque du tableau « Les personnages » de la version 0 ; plus aucun cas général.
+        [Test]
+        public void FourteenCasesPerEra()
+        {
+            var d = RealData();
+            var all = new Dictionary<string, string> { ["vdb"] = "ok", ["mar"] = "ok", ["del"] = "ko", ["lam"] = "ok" };
+            foreach (var e in d.epoques)
+            {
+                Assert.AreEqual(14, e.cas.Count(c => c.Present(all)), e.id + " : 14 cas (avec les conditions vraies)");
+                Assert.IsTrue(e.cas.All(c => !string.IsNullOrEmpty(c.qui) && c.prime >= 0), e.id + " : chaque cas a son nom et sa prime");
+                for (int day = 1; day <= d.parametres.journees; day++)
+                    Assert.GreaterOrEqual(e.cas.Count(c => c.jour == day && c.Present(all)), 2, e.id + " jour " + day + " : 2 ou 3 cas");
+                if (e.id != "1840") Assert.IsTrue(e.decks.Count > 0 && e.decks.All(x => x.provisoire), e.id + " : les packs restent des decks provisoires");
+            }
+            Assert.AreEqual(18, d.epoques.Sum(e => e.cas.Count(c => c.texteOk == "à écrire" && c.texteKo == "à écrire")), "1960 et 2020 : 18 cas nouveaux, textes à écrire");
+            Assert.AreEqual(5, d.Epoque("1840").cas.First(c => c.qui.StartsWith("Émile")).delai, "délai de Lambert repris du tableau");
+            Assert.AreEqual(8, d.parametres.tailleDeck);
+            Assert.AreEqual("prime", d.parametres.effetPorteVoix);
+        }
+
+        // Proto jouable 1840 (18 nov.) : decks, textes, paramètres.
+        [Test]
+        public void Proto1840()
+        {
+            var d = RealData();
+            var e = d.Epoque("1840");
+            CollectionAssert.AreEqual(new[] { "La poste", "Le vent", "La vapeur" }, e.decks.Select(x => x.nom).ToArray());
+            foreach (var dk in e.decks)
+            {
+                Assert.AreEqual(8, dk.cartes.Count, dk.nom);
+                Assert.IsFalse(dk.provisoire, dk.nom);
+                Assert.AreEqual(3, dk.cartes.Count(k => k == "diligence"), dk.nom);
+            }
+            CollectionAssert.AreEquivalent(new[] { "diligence", "diligence", "diligence", "cavalier", "train", "vapeur", "telegraphe", "portevoix" }, e.Deck("La vapeur").cartes);
+            Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), "rareté sur chaque carte");
+            Assert.AreEqual("rare", e.transports.First(c => c.cle == "train").rarete);
+            Assert.IsFalse(e.actions.Any(a => a.effet == "plant"), "pas de Plantation en 1840");
+            Assert.AreEqual(14, e.cas.Count);
+            Assert.IsFalse(e.cas.Any(c => c.texteOk == "à écrire" || c.texteKo == "à écrire"), "les 14 cas ont leurs textes");
+            Assert.AreEqual(0, e.cas.First(c => c.cle == "paul").prime, "Paul rapporte 0 F");
+            Assert.AreEqual("Agathe arrive à temps pour les vêpres du béguinage.", e.cas.First(c => c.cle == "soeur-agathe").texteOk);
+            var p = d.parametres;
+            Assert.AreEqual(0, p.argentDepart);
+            Assert.AreEqual(6, p.argentMatin);
+            Assert.AreEqual(4, p.pioche);
+            Assert.AreEqual(0, p.placesBanc, "banc sans limite");
+            Assert.AreEqual(0, p.nuitsMaxBanc, "nuits sans limite");
+            Assert.AreEqual(1, p.pertePrimeBanc);
+            Assert.AreEqual(1, p.suieParFumee);
+            Assert.IsFalse(p.cartePrime, "carte Prime retirée");
+            Assert.AreEqual(6, p.poidsRarete.commune);
+            Assert.AreEqual(3, p.poidsRarete.peuCommune);
+            Assert.AreEqual(1, p.poidsRarete.rare);
+            Assert.AreEqual(8, e.Troncon("bru-lie-t").amelioration);
+            Assert.AreEqual(5, e.service.prix);
+        }
+
+        // Partie automatique : un robot simple joue chaque époque, avec chaque deck et chaque variante.
+        // Il sert à vérifier qu'aucune partie ne plante ; il servira ensuite à l'équilibrage.
+        [Test]
+        public void RobotPlaysEveryEra()
+        {
+            var d = RealData();
+            foreach (var era in d.epoques)
+                foreach (var deck in era.decks)
+                    foreach (var v in new[] { "ok", "ko" })
+                    {
+                        var variants = era.familles.ToDictionary(f => f.cle, f => v);
+                        var s = DayFlow.NewGame(d, era.id, deck.nom, variants, 7);
+                        Robot.Play(s);
+                        Assert.AreEqual(Phase.End, s.Phase, era.id + " " + deck.nom);
+                        TestContext.WriteLine(era.id + " · " + deck.nom + " · " + v + " : " + s.Money + " F, " + s.Delivered + " à l'heure, " + s.Late + " en retard, " + s.Lost + " repartis, " + s.SuieCount + " Suie");
+                    }
+        }
+    }
+
+    // Robot glouton : pour chaque voyageur, essaie un trajet direct depuis Bruxelles avec la carte la plus rapide de la main.
+    public static class Robot
+    {
+        public static void Play(GameState s)
+        {
+            int guard = 0;
+            while (s.Phase != Phase.End && guard++ < 100)
+            {
+                if (s.Phase == Phase.Day)
+                {
+                    foreach (var a in s.Hand.Where(c => c.Kind == CardKind.Action && c.A.effet == "draw").ToList()) DayFlow.PlayAction(s, a);
+                    foreach (var t in s.Waiting.OrderByDescending(x => x.Prime).ToList())
+                    {
+                        var r = s.Routes.FirstOrDefault(x => RouteBuilder.CheckPax(s, t, x).Ok);
+                        if (r == null)
+                        {
+                            var edge = s.Era.troncons.FirstOrDefault(e => e.Touche("bru") && e.Autre("bru") == t.Ville &&
+                                s.Hand.Any(c => RouteBuilder.Check(s, c, e).Ok));
+                            if (edge == null) { WaitingRoom.ToBench(s, t); continue; }
+                            var card = s.Hand.Where(c => RouteBuilder.Check(s, c, edge).Ok).OrderByDescending(c => c.T.vitesse).First();
+                            RouteBuilder.Place(s, card, edge);
+                            r = s.Routes.Last();
+                        }
+                        RouteBuilder.Board(s, t, r);
+                    }
+                    DayFlow.Evening(s);
+                }
+                else if (s.Phase == Phase.Evening)
+                {
+                    var o = s.Shop.Where(x => x.Price <= s.Money - 4).OrderBy(x => x.Price).FirstOrDefault();
+                    if (o != null) DayFlow.Buy(s, o);
+                    DayFlow.Night(s);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,119 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace BureauCarbone.Tests
+{
+    // Joue chaque époque par l'interface (clics simulés) : vérifie qu'aucune erreur n'apparaît,
+    // et enregistre des captures d'écran si la variable d'environnement BC_SHOTS donne un dossier.
+    public class UiFlowTests
+    {
+        public static string ShotDir => Environment.GetEnvironmentVariable("BC_SHOTS");
+
+        [UnityTest]
+        public IEnumerator PlaysEveryEraThroughTheInterface()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            Assert.IsNotNull(v, "l'interface est créée");
+
+            foreach (var era in new[] { "1840", "1960", "2020" })
+            {
+                v.Choose(era, null);
+                yield return null;
+                Shot(era + "-0-accueil");
+                v.StartGame();
+                yield return null;
+                var s = v.State;
+                Assert.AreEqual(1, s.Day);
+
+                for (int day = 1; day <= s.Days; day++)
+                {
+                    PlayDay(v, s);
+                    yield return null;
+                    if (day <= 2) Shot(era + "-" + day + "-journee");
+                    v.EndDay();
+                    yield return null;
+                    if (s.Phase == Phase.End) break;
+                    Assert.AreEqual(Phase.Evening, s.Phase);
+                    if (day == 1) Shot(era + "-" + day + "-soir");
+                    v.GoToBed();
+                    while (v.Busy) yield return null;
+                    yield return null;
+                    Assert.AreEqual(day + 1, s.Day);
+                }
+                Assert.AreEqual(Phase.End, s.Phase);
+                yield return null;
+                Shot(era + "-9-fin");
+            }
+        }
+
+        // Comme un joueur : pour chaque voyageur, une carte posée au clic sur un tronçon depuis Bruxelles, puis le voyageur au clic sur le trajet.
+        static void PlayDay(GameView v, GameState s)
+        {
+            foreach (var t in s.Waiting.ToList())
+            {
+                var route = s.Routes.FirstOrDefault(r => RouteBuilder.CheckPax(s, t, r).Ok);
+                if (route == null)
+                {
+                    foreach (var e in s.Era.troncons.Where(x => x.Touche("bru") && x.Autre("bru") == t.Ville))
+                    {
+                        var card = s.Hand.FirstOrDefault(c => RouteBuilder.Check(s, c, e).Ok);
+                        if (card == null) continue;
+                        v.ClickCard(card);
+                        v.ClickMapAt(MapView.Along(MapView.EdgePts(s.Era, e), 0.6f));
+                        route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Edge == e));
+                        break;
+                    }
+                }
+                if (route == null)
+                {
+                    v.ClickPerson(t);
+                    v.ClickBench();
+                    continue;
+                }
+                var leg = route.Legs[0];
+                v.ClickPerson(t);
+                v.ClickMapAt(MapView.Along(MapView.EdgePts(s.Era, leg.Edge), 0.6f));
+            }
+        }
+
+        // Rend le canevas dans une texture (en mode batch, il n'y a pas d'écran).
+        public static void Shot(string name)
+        {
+            var dir = ShotDir;
+            if (string.IsNullOrEmpty(dir)) return;
+            Directory.CreateDirectory(dir);
+            var canvas = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None).First(c => c.isRootCanvas);
+            var rt = new RenderTexture(1280, 720, 24);
+            var camGo = new GameObject("Capture");
+            var cam = camGo.AddComponent<Camera>();
+            cam.targetTexture = rt;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = Color.black;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = cam;
+            canvas.planeDistance = 1;
+            Canvas.ForceUpdateCanvases();
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            File.WriteAllBytes(Path.Combine(dir, name + ".png"), tex.EncodeToPNG());
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.worldCamera = null;
+            UnityEngine.Object.DestroyImmediate(camGo);
+            UnityEngine.Object.DestroyImmediate(tex);
+            rt.Release();
+        }
+    }
+}
