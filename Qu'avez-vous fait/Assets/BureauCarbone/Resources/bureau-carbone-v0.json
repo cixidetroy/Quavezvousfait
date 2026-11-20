@@ -1,12 +1,12 @@
 {
-    "version":  "proto jouable du 18 novembre 2026 (1840, étendu à 1960 et 2020)",
+    "version":  "proto 1840 version 2 du 20 novembre 2026 (20 cas, billet + bonus ; 1960 et 2020 inchangÃ©s)",
     "parametres":  {
                        "journees":  6,
                        "argentMatin":  6,
                        "pioche":  4,
                        "placesBanc":  0,
                        "pertePrimeBanc":  1,
-                       "primeRetard":  1,
+                       "primeRetard":  0,
                        "cartesComptoir":  3,
                        "primePiochee":  2,
                        "zoneMorteDepart":  30,
@@ -20,7 +20,9 @@
                                            "commune":  6,
                                            "peuCommune":  3,
                                            "rare":  1
-                                       }
+                                       },
+                       "seuilPollution":  4,
+                       "seuilEtranger":  3
                    },
     "epoques":  [
                     {
@@ -501,7 +503,9 @@
                                         "replique":  "Mon fils Jan embarque à Anvers demain soir !",
                                         "texteOk":  "Marie a serré Jan dans ses bras sur le quai d\u0027Anvers.",
                                         "texteKo":  "Le bateau de Jan était parti. Marie ne l\u0027a jamais revu.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "billet":  2,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "soeur-agathe",
@@ -517,7 +521,27 @@
                                         "replique":  "On m\u0027attend au béguinage de Gand.",
                                         "texteOk":  "Agathe arrive à temps pour les vêpres du béguinage.",
                                         "texteKo":  "Le béguinage a fermé ses portes. Agathe dort à l\u0027auberge.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  2,
+                                        "etranger":  false
+                                    },
+                                    {
+                                        "cle":  "comediens-verhaegen",
+                                        "qui":  "Deux comÃ©diens de la troupe Verhaegen",
+                                        "fil":  "",
+                                        "variante":  "",
+                                        "requiert":  "",
+                                        "ville":  "par",
+                                        "jour":  1,
+                                        "places":  2,
+                                        "delai":  6,
+                                        "prime":  18,
+                                        "replique":  "Notre premiÃ¨re Ã  Paris, c\u0027est samedi !",
+                                        "texteOk":  "Les comÃ©diens jouent leur premiÃ¨re Ã  Paris.",
+                                        "texteKo":  "La troupe joue sans eux.",
+                                        "provisoire":  "nouveau cas (proposition) ; rÃ©plique Ã©crite par Claude, Ã  relire",
+                                        "billet":  16,
+                                        "etranger":  true
                                     },
                                     {
                                         "cle":  "dr-peeters",
@@ -533,7 +557,9 @@
                                         "replique":  "Un remède pour le petit Martens, ce soir !",
                                         "texteOk":  "Le petit Martens est sauvé. Il deviendra médecin.",
                                         "texteKo":  "Le remède est arrivé trop tard. L\u0027enfant Martens restera fragile.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "billet":  2,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "emile-lambert",
@@ -549,7 +575,27 @@
                                         "replique":  "Mon rival présente ma découverte à l\u0027Académie dans quatre jours !",
                                         "texteOk":  "Émile présente sa découverte à l\u0027Académie. Son nom restera.",
                                         "texteKo":  "Son rival présente la découverte à sa place.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  8,
+                                        "etranger":  true
+                                    },
+                                    {
+                                        "cle":  "m-halleux",
+                                        "qui":  "M. Halleux, huissier",
+                                        "fil":  "",
+                                        "variante":  "",
+                                        "requiert":  "",
+                                        "ville":  "lie",
+                                        "jour":  2,
+                                        "places":  1,
+                                        "delai":  3,
+                                        "prime":  18,
+                                        "replique":  "Je dois saisir la ferme des Dumont, Ã  LiÃ¨ge, avant qu\u0027ils ne la vendent. Je paie double.",
+                                        "texteOk":  "L\u0027huissier saisit la ferme des Dumont. La famille part sur les routes.",
+                                        "texteKo":  "Les Dumont vendent leur ferme Ã  temps et gardent de quoi vivre.",
+                                        "provisoire":  "nouveau cas (proposition, choix moral)",
+                                        "billet":  4,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "m-delcourt",
@@ -565,7 +611,9 @@
                                         "replique":  "Dix tonnes de draps pour Londres !",
                                         "texteOk":  "Delcourt est ravi. Sa fabrique va grandir.",
                                         "texteKo":  "Delcourt confie ses draps à un concurrent.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "billet":  15,
+                                        "etranger":  true
                                     },
                                     {
                                         "cle":  "les-dewitte",
@@ -581,7 +629,9 @@
                                         "replique":  "Notre voyage de noces : voir la mer !",
                                         "texteOk":  "Les Dewitte voient la mer pour la première fois.",
                                         "texteKo":  "Le voyage de noces se fera à la maison.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  8,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "joseph-lenoir",
@@ -597,7 +647,27 @@
                                         "replique":  "Un journal de Lille m\u0027embauche jeudi.",
                                         "texteOk":  "Joseph compose sa première page pour le journal de Lille.",
                                         "texteKo":  "Le journal a pris un autre typographe.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  3,
+                                        "etranger":  true
+                                    },
+                                    {
+                                        "cle":  "les-janssens",
+                                        "qui":  "Les Janssens, Ã©migrants",
+                                        "fil":  "",
+                                        "variante":  "",
+                                        "requiert":  "",
+                                        "ville":  "lon",
+                                        "jour":  3,
+                                        "places":  4,
+                                        "delai":  6,
+                                        "prime":  12,
+                                        "replique":  "Toute la famille embarque pour l\u0027AmÃ©rique. Le navire part de Londres samedi !",
+                                        "texteOk":  "Les Janssens embarquent pour l\u0027AmÃ©rique.",
+                                        "texteKo":  "Le navire part sans les Janssens.",
+                                        "provisoire":  "nouveau cas (proposition) ; rÃ©plique Ã©crite par Claude, Ã  relire",
+                                        "billet":  20,
+                                        "etranger":  true
                                     },
                                     {
                                         "cle":  "paul",
@@ -613,7 +683,9 @@
                                         "replique":  "Admis au collège de Gand.",
                                         "texteOk":  "Paul entre au collège de Gand.",
                                         "texteKo":  "Paul fera sa rentrée avec un mois de retard.",
-                                        "provisoire":  "prime 0 F (proposition : c\u0027est ton fils, le voyage est un choix) ; textes à relire"
+                                        "provisoire":  "prime 0 F (proposition : c\u0027est ton fils, le voyage est un choix) ; textes à relire",
+                                        "billet":  0,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "mme-wouters",
@@ -629,7 +701,27 @@
                                         "replique":  "Monsieur Lambert a oublié ses carnets !",
                                         "texteOk":  "Les carnets d\u0027Émile arrivent avant son discours.",
                                         "texteKo":  "Les carnets restent dans la malle de Mme Wouters.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  8,
+                                        "etranger":  true
+                                    },
+                                    {
+                                        "cle":  "mr-hargreaves",
+                                        "qui":  "Mr Hargreaves, banquier anglais",
+                                        "fil":  "",
+                                        "variante":  "",
+                                        "requiert":  "",
+                                        "ville":  "lon",
+                                        "jour":  4,
+                                        "places":  1,
+                                        "delai":  6,
+                                        "prime":  16,
+                                        "replique":  "Je dois signer un prÃªt Ã  Londres samedi. Mon banquier n\u0027attendra pas.",
+                                        "texteOk":  "Le banquier signe un prÃªt pour une filature belge.",
+                                        "texteKo":  "Le prÃªt part Ã  une banque de Lille.",
+                                        "provisoire":  "nouveau cas (proposition) ; rÃ©plique Ã©crite par Claude, Ã  relire",
+                                        "billet":  5,
+                                        "etranger":  true
                                     },
                                     {
                                         "cle":  "sergent-maes-et-une-recrue",
@@ -642,10 +734,12 @@
                                         "places":  2,
                                         "delai":  6,
                                         "prime":  8,
-                                        "replique":  "La caserne de Liège nous attend samedi.",
-                                        "texteOk":  "La recrue prête serment à la caserne de Liège.",
-                                        "texteKo":  "Le sergent Maes est puni pour son retard.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "replique":  "Cette recrue ne veut pas partir. Il faut la conduire Ã  la caserne de LiÃ¨ge.",
+                                        "texteOk":  "La recrue prÃªte serment Ã  la caserne de LiÃ¨ge. Elle ne voulait pas partir.",
+                                        "texteKo":  "Le sergent Maes est puni pour son retard. La recrue rentre chez sa mÃ¨re.",
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  8,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "helene",
@@ -661,7 +755,9 @@
                                         "replique":  "Ma sœur a besoin de moi auprès du petit.",
                                         "texteOk":  "Hélène veille le petit Martens.",
                                         "texteKo":  "Hélène arrive quand le petit dort déjà.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  2,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "pieter",
@@ -677,7 +773,27 @@
                                         "replique":  "Mon bateau part d\u0027Ostende samedi, sans moi s\u0027il le faut.",
                                         "texteOk":  "Pieter embarque comme mousse à Ostende.",
                                         "texteKo":  "Le bateau est parti sans Pieter.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  4,
+                                        "etranger":  false
+                                    },
+                                    {
+                                        "cle":  "fileuses-delcourt",
+                                        "qui":  "Les fileuses de la filature Delcourt",
+                                        "fil":  "",
+                                        "variante":  "",
+                                        "requiert":  "",
+                                        "ville":  "gan",
+                                        "jour":  5,
+                                        "places":  6,
+                                        "delai":  6,
+                                        "prime":  6,
+                                        "replique":  "Six fileuses pour remplacer les grÃ©vistes de la filature Delcourt, Ã  Gand.",
+                                        "texteOk":  "Les fileuses remplacent les grÃ©vistes de Gand. La grÃ¨ve est brisÃ©e.",
+                                        "texteKo":  "Les grÃ©vistes de Gand obtiennent une hausse de salaire.",
+                                        "provisoire":  "nouveau cas (proposition, choix moral)",
+                                        "billet":  12,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "maitre-van-damme",
@@ -693,7 +809,9 @@
                                         "replique":  "Un testament à faire signer à Anvers, ce soir.",
                                         "texteOk":  "Le testament est signé à temps.",
                                         "texteKo":  "Le testament n\u0027est pas signé. La famille se dispute l\u0027héritage.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  2,
+                                        "etranger":  false
                                     },
                                     {
                                         "cle":  "mme-claes-et-deux-ecoliers",
@@ -709,7 +827,27 @@
                                         "replique":  "Les enfants veulent voir le chemin de fer !",
                                         "texteOk":  "Les écoliers ont vu le chemin de fer !",
                                         "texteKo":  "Les enfants rentrent déçus.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "billet":  6,
+                                        "etranger":  false
+                                    },
+                                    {
+                                        "cle":  "baron-vanderlinden",
+                                        "qui":  "Le baron Vanderlinden, chasseur",
+                                        "fil":  "",
+                                        "variante":  "",
+                                        "requiert":  "",
+                                        "ville":  "nam",
+                                        "jour":  6,
+                                        "places":  1,
+                                        "delai":  6,
+                                        "prime":  12,
+                                        "replique":  "Une partie de chasse Ã  Namur, aujourd\u0027hui. Le pourboire sera gÃ©nÃ©reux.",
+                                        "texteOk":  "Le baron tire trois cerfs et paie royalement.",
+                                        "texteKo":  "Le baron chasse un autre jour et se plaint de l\u0027agence.",
+                                        "provisoire":  "nouveau cas (proposition, choix moral)",
+                                        "billet":  3,
+                                        "etranger":  false
                                     }
                                 ],
                         "familles":  [

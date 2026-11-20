@@ -25,22 +25,55 @@ namespace BureauCarbone
         public readonly RectTransform Root, Inner;
         readonly ShapeGraphic baseG, edgeG, routeG, cityG, tripG;
         readonly RectTransform labels;
-        readonly Image border;
+        readonly Image border, fog;
 
         public Action<PointerEventData> Clicked;
         public Action<Route, int> Cut;
         public Action<Route, Traveler> Unboard;
+        public Action<Route, Traveler> SeatClick;  // rond d'une place : voyageur assis, ou null si la place est libre
+        public Func<Traveler, Art> FaceOf;         // visage du voyageur dans son rond
 
         GameState s;
         EraTheme th;
 
-        public MapView(Transform parent, float x, float y)
+        // Dessin de la carte par Melissa (map.png) : il remplace les terres, les villes et leurs noms dessinés en code.
+        readonly Art art;
+        readonly float frameW, frameH, k, offX, offY;
+        public bool Drawn => art != null;
+
+        // Centre des villes dans map.png (fichier 1920 x 1080 de Melissa).
+        static readonly Dictionary<string, Vector2> ArtCities = new Dictionary<string, Vector2>
         {
-            Root = UIKit.Place(UIKit.Node("Carte", parent), x, y, W + 6, H + 6);
+            ["lon"] = new Vector2(192, 77), ["anv"] = new Vector2(821, 81), ["ost"] = new Vector2(545, 192),
+            ["lie"] = new Vector2(1041, 208), ["gan"] = new Vector2(695, 284), ["bru"] = new Vector2(884, 375),
+            ["lil"] = new Vector2(565, 415), ["nam"] = new Vector2(1003, 531), ["par"] = new Vector2(515, 635)
+        };
+
+        public MapView(Transform parent, float x, float y) : this(parent, x, y, W + 6, H + 6, null) { }
+
+        // Le plateau garde son repère 838 x 488 ; il est agrandi pour remplir le cadre (w x h).
+        public MapView(Transform parent, float x, float y, float w, float h, Art drawing, Art legend = null)
+        {
+            art = drawing;
+            frameW = w; frameH = h;
+            Root = UIKit.Place(UIKit.Node("Carte", parent), x, y, w, h);
             border = UIKit.Rect(Root, "Bord", Color.black);
             UIKit.Stretch(border.rectTransform);
-            Inner = UIKit.Place(UIKit.Node("Plateau", Root), 3, 3, W, H);
+            if (art != null)
+            {
+                border.color = Color.clear;
+                UIKit.Stretch(MelissaArt.Image(Root, art, 0, 0, w, h, "Dessin de Melissa").rectTransform);
+            }
+            fog = UIKit.Rect(Root, "Fumée", Color.clear);
+            UIKit.Stretch(fog.rectTransform, 6, 6, 6, 6);
+            float pad = art != null ? 0 : 3;
+            k = Mathf.Min((w - 2 * pad) / W, (h - 2 * pad) / H);
+            offX = (w - W * k) / 2;
+            offY = (h - H * k) / 2;
+            Inner = UIKit.Place(UIKit.Node("Plateau", Root), offX, offY, W, H);
+            Inner.localScale = new Vector3(k, k, 1);
             Inner.gameObject.AddComponent<RectMask2D>();
+            if (art != null) Legend(Root, 16, h - 122 - 16);
             var hit = UIKit.Rect(Inner, "Zone de clic", new Color(0, 0, 0, 0), true);
             UIKit.Stretch(hit.rectTransform);
             Pointer.On(hit.gameObject).Click = e => Clicked?.Invoke(e);
@@ -51,6 +84,20 @@ namespace BureauCarbone
             cityG = UIKit.Shape(Inner, "Villes", 0, 0, W, H, vb);
             tripG = UIKit.Shape(Inner, "Véhicules", 0, 0, W, H, vb);
             labels = UIKit.Stretch(UIKit.Node("Étiquettes", Inner));
+        }
+
+        // Avec le dessin de Melissa, les villes prennent sa place sur le dessin, et les tronçons y vont tout droit.
+        public void FitCitiesToDrawing(EpoqueData era)
+        {
+            if (art == null) return;
+            foreach (var v in era.villes)
+            {
+                if (!ArtCities.TryGetValue(v.cle, out var src)) continue;
+                var f = MelissaArt.Map(art, src, 0, 0, frameW, frameH);
+                v.x = (f.x - offX) / k;
+                v.y = (f.y - offY) / k;
+            }
+            foreach (var e in era.troncons) e.points = new List<PointData>();
         }
 
         // ---------------------------------------------------------------- géométrie
@@ -158,30 +205,33 @@ namespace BureauCarbone
             var era = s.Era;
             foreach (var g in new[] { baseG, edgeG, routeG, cityG, tripG }) g.Clear();
             UIKit.Clear(labels);
-            border.color = th.Ink;
-
-            // fond : mer, terres, frontières, noms des pays
-            baseG.Box(0, 0, W, H, th.Sea, Color.clear, 0);
-            foreach (var d in era.terres) baseG.Path(d, th.Land, th.Ink, 2);
-            foreach (var d in era.frontieres) baseG.Path(d, Color.clear, new Color(th.Ink.r, th.Ink.g, th.Ink.b, 0.5f), 1.3f, 6, 5);
-            foreach (var l in era.etiquettes)
-            {
-                var t = UIKit.LabelAt(labels, l.texte, th.TitleFont, Mathf.RoundToInt(l.taille), th.Label, l.x, l.y - l.taille, 400, l.taille + 8,
-                    TextAnchor.UpperLeft, l.italique ? FontStyle.Italic : FontStyle.Normal);
-                t.horizontalOverflow = HorizontalWrapMode.Overflow;
-            }
-
-            // la pollution se voit : arbres qui disparaissent, fumées, carte qui s'assombrit
+            border.color = art != null ? Color.clear : th.Ink;
             int su = s.SuieCount;
-            int keep = Mathf.Max(0, era.arbres.Count - Mathf.RoundToInt(su * 1.6f));
-            foreach (var a in era.arbres.Take(keep))
+            if (art == null)
             {
-                var tri = new[] { new Vector2(a.x, a.y - 8), new Vector2(a.x + 6, a.y + 3), new Vector2(a.x - 6, a.y + 3) };
-                baseG.Polygon(tri, th.Tree);
-                baseG.Polyline(tri, 1.3f, th.Ink, 0, 0, true);
-                baseG.Line(new Vector2(a.x, a.y + 3), new Vector2(a.x, a.y + 7), 1.3f, th.Ink);
+                // fond : mer, terres, frontières, noms des pays
+                baseG.Box(0, 0, W, H, th.Sea, Color.clear, 0);
+                foreach (var d in era.terres) baseG.Path(d, th.Land, th.Ink, 2);
+                foreach (var d in era.frontieres) baseG.Path(d, Color.clear, new Color(th.Ink.r, th.Ink.g, th.Ink.b, 0.5f), 1.3f, 6, 5);
+                foreach (var l in era.etiquettes)
+                {
+                    var t = UIKit.LabelAt(labels, l.texte, th.TitleFont, Mathf.RoundToInt(l.taille), th.Label, l.x, l.y - l.taille, 400, l.taille + 8,
+                        TextAnchor.UpperLeft, l.italique ? FontStyle.Italic : FontStyle.Normal);
+                    t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                }
+
+                // la pollution se voit : arbres qui disparaissent, fumées, carte qui s'assombrit
+                int keep = Mathf.Max(0, era.arbres.Count - Mathf.RoundToInt(su * 1.6f));
+                foreach (var a in era.arbres.Take(keep))
+                {
+                    var tri = new[] { new Vector2(a.x, a.y - 8), new Vector2(a.x + 6, a.y + 3), new Vector2(a.x - 6, a.y + 3) };
+                    baseG.Polygon(tri, th.Tree);
+                    baseG.Polyline(tri, 1.3f, th.Ink, 0, 0, true);
+                    baseG.Line(new Vector2(a.x, a.y + 3), new Vector2(a.x, a.y + 7), 1.3f, th.Ink);
+                }
             }
-            if (su > 0) baseG.Box(0, 0, W, H, new Color(0.08f, 0.08f, 0.08f, Mathf.Min(0.35f, su * 0.025f)), Color.clear, 0);
+            // sur le dessin, la fumée assombrit tout le cadre
+            fog.color = new Color(0.08f, 0.08f, 0.08f, su > 0 ? Mathf.Min(0.35f, su * 0.025f) : 0);
             foreach (var kv in s.Smoke)
             {
                 var c = City(era, kv.Key);
@@ -231,10 +281,11 @@ namespace BureauCarbone
                         j++;
                     }
                 }
+                Seats(r, col, dim);
                 if (fit != null && fit.Ok)
                 {
                     var m0 = Along(EdgePts(era, r.Legs[0].Edge), 0.5f);
-                    Badge(m0.x, m0.y + 20, "Ici : " + era.NomVille(h.Pax.Ville) + ", " + era.Weekday(fit.Arrival) + " soir" + (fit.OnTime ? " · à l’heure" : " · en retard"),
+                    Badge(m0.x, m0.y + 50,"Ici : " + era.NomVille(h.Pax.Ville) + ", " + era.Weekday(fit.Arrival) + " soir" + (fit.OnTime ? " · à l’heure" : " · en retard"),
                         Color.white, fit.OnTime ? col : th.Bad, null);
                 }
             }
@@ -257,6 +308,13 @@ namespace BureauCarbone
                 var c = new Vector2(v.x, v.y);
                 bool big = v.cle == "bru", isEnd = h.Pax != null && h.Pax.Ville == v.cle;
                 if (isEnd) cityG.Disc(c, 20, Color.clear, th.Hi, 4);
+                if (art != null)
+                {
+                    // le dessin a déjà les villes et leurs noms
+                    if (big && (h.Card != null || h.Pax != null)) Badge(v.x, v.y - 26, "DÉPART", th.Ink, Color.white, null);
+                    if (isEnd) Badge(v.x, v.y - 34, "ARRIVÉE", th.Hi, Color.white, null);
+                    continue;
+                }
                 cityG.Disc(c, big ? 10 : 7, big ? th.Bru : th.Paper, th.Ink, 2.5f);
                 float lx = v.etiquetteAGauche ? v.x - 12 - 220 : v.x + 12;
                 var t = UIKit.LabelAt(labels, v.nom, th.TitleFont, big ? 21 : 17, th.Ink, lx, v.y - 10 + v.decalageEtiquette - 22, 220, 26,
@@ -282,26 +340,123 @@ namespace BureauCarbone
         void DrawEdge(TronconData e, float alpha, bool locked)
         {
             var pts = EdgePts(s.Era, e);
-            switch (e.type)
-            {
-                case "road":
-                    edgeG.Polyline(pts, 3, Fade(th.Road, alpha), locked ? 6 : 0, locked ? 6 : 0);
-                    break;
-                case "rail":
-                    edgeG.Polyline(pts, 5, Fade(th.Rail, alpha), locked ? 4 : 0, locked ? 7 : 0);
-                    edgeG.Polyline(pts, 2, Fade(th.RailInner, alpha), 5, 5);
-                    break;
-                case "sea":
-                    edgeG.Polyline(pts, 2.5f, Fade(th.SeaLine, alpha), 2, 6);
-                    break;
-                default:
-                    edgeG.Polyline(pts, 2, Fade(th.Air, alpha), 7, 5);
-                    break;
-            }
+            // les tronçons sont en couleur à toutes les époques (consignes du 20 nov.)
+            DrawEdgeAsLegend(pts, e.type, alpha, locked);
             if (locked)
             {
                 var mid = Along(pts, 0.5f);
                 Badge(mid.x, mid.y - 16, "à acheter · " + e.amelioration + " F", Color.white, th.Muted, null);
+            }
+        }
+
+        // Les places du trajet : un rond par place, sous le premier tronçon (tout le monde monte à Bruxelles).
+        // Rond libre : clic = faire monter la personne. Rond pris : son visage, sa phrase au survol, clic = descendre.
+        void Seats(Route r, Color col, bool dim)
+        {
+            var mid = Along(EdgePts(s.Era, r.Legs[0].Edge), 0.5f);
+            var owners = new List<Traveler>();
+            foreach (var p in r.Pax) for (int k = 0; k < p.Places; k++) owners.Add(p);
+            int n = Mathf.Max(r.Legs[0].Card.T.places, owners.Count);
+            const float D = 24, gap = 4;
+            float x0 = mid.x - (n * D + (n - 1) * gap) / 2;
+            for (int i = 0; i < n; i++) Seat(r, i < owners.Count ? owners[i] : null, x0 + i * (D + gap), mid.y + 12, D, col, dim);
+        }
+
+        void Seat(Route r, Traveler t, float x, float y, float d, Color col, bool dim)
+        {
+            var rt = UIKit.Node(t != null ? "Place de " + t.Who : "Place libre", labels);
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(x + d / 2, -(y + d / 2));
+            rt.sizeDelta = new Vector2(d, d);
+            var ring = UIKit.Stretch(UIKit.Node("Rond", rt)).gameObject.AddComponent<ShapeGraphic>();
+            ring.viewBox = new Rect(0, 0, d, d);
+            ring.Disc(new Vector2(d / 2, d / 2), d / 2 - 1.5f, t != null ? Color.white : new Color(1, 1, 1, 0.8f), col, 2.5f);
+            ring.raycastTarget = true;
+
+            var face = t != null ? FaceOf?.Invoke(t) : null;
+            if (face != null)
+            {
+                float m = d - 5;
+                var mask = UIKit.Stretch(UIKit.Node("Masque", rt), 2.5f, 2.5f, 2.5f, 2.5f);
+                var mg = mask.gameObject.AddComponent<ShapeGraphic>();
+                mg.viewBox = new Rect(0, 0, m, m);
+                mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
+                mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                float iw = m * 1.5f, ih = iw * face.Src.height / face.Src.width;
+                MelissaArt.Image(mask, face, (m - iw) / 2, -m * 0.12f, iw, ih, "Visage");
+            }
+
+            var hv = Hover.On(rt);
+            hv.scale = 1.3f;
+            hv.toFront = true;
+            hv.tip = SeatTip(rt, t != null ? t.Who + " : « " + t.Cas.replique + " »\nclic : descendre du trajet" : "Place libre · clic : faire monter la personne du guichet", d);
+            Pointer.On(rt.gameObject).Click = _ => SeatClick?.Invoke(r, t);
+            if (dim) rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.5f;
+        }
+
+        GameObject SeatTip(RectTransform parent, string text, float d)
+        {
+            var font = FontLib.Get(FontLib.Caveat);
+            var t = UIKit.Label(parent, text, font, 18, th.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            float w = Mathf.Min(320, UIKit.FitWidth(t) + 4);
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            float h = UIKit.FitHeight(t, w);
+            var box = UIKit.MakeBox(parent, "Phrase", d / 2 - (w + 20) / 2, -h - 18, w + 20, h + 12, Color.white, th.Ink, 1.5f, 0, th.Ink);
+            t.transform.SetParent(box.Content, false);
+            UIKit.Stretch(t.rectTransform, 9, 4, 9, 4);
+            foreach (var g in box.Root.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+            Hover.AboveAll(box.Root.gameObject);
+            box.Root.gameObject.SetActive(false);
+            return box.Root.gameObject;
+        }
+
+        // Une couleur par terrain, la même que le cadre des tickets (proto 1840 v2) : route verte, rail rouge, eau bleue.
+        // Le rouge et le vert ont la même clarté : le rail a des tirets blancs et l'eau des points, pour les daltoniens.
+        public static readonly Color LegendRoad = EraTheme.Hex("#648F3C"), LegendRail = EraTheme.Hex("#FD2731"), LegendSea = EraTheme.Hex("#3C7C8F");
+
+        // Légende dans le coin en bas à gauche, au format de celle de Melissa, aux couleurs des terrains.
+        static void Legend(Transform parent, float x, float y)
+        {
+            var ink = EraTheme.Hex("#111111");
+            var g = UIKit.Shape(parent, "Légende", x, y, 192, 122, new Rect(0, 0, 192, 122));
+            var box = new List<Vector2>();
+            foreach (var (cx, cy, a0) in new[] { (174f, 18f, 270f), (174f, 104f, 0f), (18f, 104f, 90f), (18f, 18f, 180f) })
+                for (int k = 0; k <= 6; k++) { float a = (a0 + k * 15f) * Mathf.Deg2Rad; box.Add(new Vector2(cx + Mathf.Cos(a) * 16, cy + Mathf.Sin(a) * 16)); }
+            g.Polygon(box, Color.white);
+            g.Polyline(box, 3.5f, ink, 0, 0, true);
+            g.Line(new Vector2(22, 28), new Vector2(84, 28), 7, LegendRoad);
+            g.Line(new Vector2(22, 62), new Vector2(84, 62), 7, LegendRail);
+            g.Polyline(new[] { new Vector2(22, 62), new Vector2(84, 62) }, 2.5f, Color.white, 5, 4);
+            for (float d = 0; d <= 62; d += 12) g.Circle(new Vector2(24 + d, 96), 4, LegendSea);
+            var font = FontLib.Get(FontLib.Inter);
+            UIKit.LabelAt(parent, "Route", font, 20, ink, x + 98, y + 14, 90, 28, TextAnchor.MiddleLeft);
+            UIKit.LabelAt(parent, "Rail", font, 20, ink, x + 98, y + 48, 90, 28, TextAnchor.MiddleLeft);
+            UIKit.LabelAt(parent, "Eau", font, 20, ink, x + 98, y + 82, 90, 28, TextAnchor.MiddleLeft);
+        }
+
+        void DrawEdgeAsLegend(List<Vector2> pts, string type, float alpha, bool locked)
+        {
+            switch (type)
+            {
+                case "road":
+                    edgeG.Polyline(pts, 4.5f, Fade(LegendRoad, alpha), locked ? 6 : 0, locked ? 6 : 0);
+                    break;
+                case "rail":
+                    edgeG.Polyline(pts, 5.5f, Fade(LegendRail, alpha), locked ? 4 : 0, locked ? 7 : 0);
+                    edgeG.Polyline(pts, 2f, Fade(Color.white, alpha), 5, 4);
+                    break;
+                case "sea":
+                    for (int i = 1; i < pts.Count; i++)
+                    {
+                        float len = Vector2.Distance(pts[i - 1], pts[i]);
+                        for (float d = 0; d <= len; d += 10) edgeG.Circle(Vector2.Lerp(pts[i - 1], pts[i], d / len), 3f, Fade(LegendSea, alpha));
+                    }
+                    break;
+                default:
+                    edgeG.Polyline(pts, 2, Fade(th.Air, alpha), 7, 5);
+                    break;
             }
         }
 

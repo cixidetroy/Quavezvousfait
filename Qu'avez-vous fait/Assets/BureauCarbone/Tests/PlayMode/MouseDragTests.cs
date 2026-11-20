@@ -38,6 +38,17 @@ namespace BureauCarbone.Tests
             yield return null;
         }
 
+        IEnumerator Click(Vector2 at)
+        {
+            Move(mouse.position, at);
+            yield return null;
+            Press(mouse.leftButton);
+            yield return null;
+            Release(mouse.leftButton);
+            yield return null;
+            yield return null;
+        }
+
         [UnityTest]
         public IEnumerator DragCardTravelerAndBenchWithTheMouse()
         {
@@ -78,8 +89,12 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.Routes[0].Pax.Contains(marie), "Marie est montée");
             Assert.IsFalse(s.Waiting.Contains(marie));
 
-            // 3. l'autre voyageur, vers le banc « Depuis hier »
-            yield return Drag(GameView.ScreenCenter(v.FindByName(other.Who)), GameView.ScreenCenter(v.FindByName("Banc")), "souris-3-banc");
+            // 3. l'autre voyageur, au guichet, va sur le banc avec le bouton « Revenez demain » (le X)
+            WaitingRoom.Call(s, other);
+            v.Refresh();
+            yield return null;
+            yield return Click(GameView.ScreenCenter(v.FindByName("Revenez demain")));
+            UiFlowTests.Shot("souris-3-banc");
             Assert.IsTrue(other.OnBench, other.Who + " est sur le banc");
 
             // 4. une carte lâchée hors de la carte ne fait rien

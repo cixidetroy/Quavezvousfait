@@ -54,7 +54,7 @@ namespace BureauCarbone
         {
             if (!CanBench(s, t, out var why)) return Result.No(why);
             t.OnBench = true;
-            return Result.Yes(t.Who + " reviendra demain (prime −" + s.P.pertePrimeBanc + " F par nuit, le délai continue de courir).");
+            return Result.Yes(t.Who + " reviendra demain (bonus −" + s.P.pertePrimeBanc + " F par nuit, le délai continue de courir).");
         }
 
         public static Result FromBench(GameState s, Traveler t)
@@ -79,6 +79,7 @@ namespace BureauCarbone
                 s.Waiting.Remove(t);
                 s.Lost++;
                 s.Settle(t, false);
+                s.Record(t, "parti");
                 s.Night.Add(t.Who + " est reparti" + (t.Family ? " : la famille compte comme échouée." : "."));
             }
             s.CalmTonight = false;

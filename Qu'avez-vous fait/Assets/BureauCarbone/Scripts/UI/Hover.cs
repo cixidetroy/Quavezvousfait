@@ -1,0 +1,65 @@
+using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace BureauCarbone
+{
+    // Survol animé (avance, grossit, penche, étiquette, ombre) et clic, pour l'écran de jeu de novembre.
+    public class Hover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+    {
+        public RectTransform target;     // ce qui bouge (par défaut, l'élément lui-même)
+        public Vector2 basePos, offset;  // offset en unités Unity : y vers le haut
+        public float scale = 1f, angle;
+        public float baseScale = 1f;     // taille au repos (tickets rétrécis quand la main est pleine)
+        public bool toFront;
+        public GameObject tip;           // étiquette montrée au survol
+        public Graphic shadow;           // ombre qui apparaît au survol
+        public Action onClick;
+        public bool hold;                // pendant un glisser, le survol ne touche plus à la position
+        bool over;
+        float k;
+
+        // Une étiquette de survol passe devant tout le reste de l'écran (tickets, autres personnages).
+        public static void AboveAll(GameObject tip)
+        {
+            var c = tip.AddComponent<Canvas>();
+            c.overrideSorting = true;
+            c.sortingOrder = 100;
+        }
+
+        public static Hover On(RectTransform rt)
+        {
+            var h = rt.gameObject.AddComponent<Hover>();
+            h.target = rt;
+            h.basePos = rt.anchoredPosition;
+            h.baseScale = rt.localScale.x;
+            return h;
+        }
+
+        public void OnPointerEnter(PointerEventData e)
+        {
+            over = true;
+            if (toFront) transform.SetAsLastSibling();
+        }
+
+        public void OnPointerExit(PointerEventData e) => over = false;
+
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (!e.dragging) onClick?.Invoke();
+        }
+
+        void Update()
+        {
+            if (target == null) return;
+            k = Mathf.MoveTowards(k, over && !hold ? 1f : 0f, Time.unscaledDeltaTime / 0.18f);
+            float s = k * k * (3f - 2f * k);
+            if (!hold) target.anchoredPosition = basePos + offset * s;
+            target.localScale = Vector3.one * baseScale * Mathf.Lerp(1f, scale, s);
+            target.localEulerAngles = new Vector3(0, 0, angle * s);
+            if (tip != null) tip.SetActive(over && !hold);
+            if (shadow != null) shadow.color = new Color(0, 0, 0, 0.25f * s);
+        }
+    }
+}

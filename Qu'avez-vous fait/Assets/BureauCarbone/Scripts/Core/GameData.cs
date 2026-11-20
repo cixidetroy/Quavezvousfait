@@ -37,6 +37,10 @@ namespace BureauCarbone
         // Porte-voix : "prime" = cette nuit, le banc ne perd pas de prime (proposition du 18 nov.) ;
         // "salle" = personne ne quitte la salle ce soir ; "banc" = +1 place sur le banc ce soir
         public string effetPorteVoix = "prime";
+        // Fin de 1840 (proto v2, 20 nov.) : le monde de 1960. Pollution si la Suie du deck atteint seuilPollution,
+        // sinon Étranger si les voyageurs partis vers l'étranger atteignent seuilEtranger, sinon « sinon ». 0 = pas de choix.
+        public int seuilPollution = 4;
+        public int seuilEtranger = 3;
     }
 
     [Serializable]
@@ -158,7 +162,10 @@ namespace BureauCarbone
         public string variante;    // "ok" / "ko" : n'apparaît que si l'ancêtre a réussi / raté
         public string requiert;    // "fil:variante" : condition supplémentaire
         public string ville;
-        public int jour, places, delai, prime;
+        public int jour, places, delai;
+        public int prime;          // le bonus, versé si la personne arrive à l'heure (proto v2 : l'ancienne prime)
+        public int billet;         // payé au guichet, encaissé le soir au départ du trajet, toutes places comprises
+        public bool etranger;      // Paris, Lille, Londres : compte pour le monde « Étranger » de 1960
         public string replique, texteOk, texteKo;
         public string provisoire;  // ce qui reste à décider pour ce cas
 

@@ -134,15 +134,18 @@ namespace BureauCarbone
             OpenShop(s);
         }
 
-        // 1. Les trajets qui ont au moins un passager partent : on paie leurs cartes, chaque point de fumée ajoute une Suie.
-        //    Les trajets vides sont annulés sans rien payer.
+        // 1. Les trajets qui ont au moins un passager partent : on encaisse le billet de chaque passager, on paie leurs cartes,
+        //    chaque point de fumée ajoute une Suie. Les trajets vides sont annulés sans rien payer.
         public static void Dispatch(GameState s)
         {
             int empty = 0;
             foreach (var r in s.Routes)
             {
                 if (r.Pax.Count == 0) { empty++; continue; }
-                s.Money -= r.Cost;
+                int tickets = r.Pax.Sum(p => p.Cas.billet);
+                s.Money += tickets - r.Cost;
+                if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
+                s.ForeignServed += r.Pax.Count(p => p.Cas.etranger);
                 foreach (var l in r.Legs)
                 {
                     if (s.Hand.Remove(l.Card)) s.Discard.Add(l.Card);
@@ -163,8 +166,8 @@ namespace BureauCarbone
             s.Routes.Clear();
         }
 
-        // 2. Les voyageurs dont le trajet se termine ce soir arrivent : prime pleine à l'heure, 1 F en retard.
-        //    Une famille à l'heure ajoute une carte Prime au deck.
+        // 2. Les voyageurs dont le trajet se termine ce soir arrivent : le bonus s'ils sont à l'heure, sinon primeRetard
+        //    (0 F depuis le proto v2 : le billet reste acquis). Une famille à l'heure ajoute une carte Prime au deck (réglage).
         public static void Arrivals(GameState s)
         {
             foreach (var tr in s.Trips.ToList())
@@ -177,8 +180,9 @@ namespace BureauCarbone
                 s.Money += pay;
                 if (onTime) s.Delivered++; else s.Late++;
                 s.Settle(p, onTime);
+                s.Record(p, onTime ? "à l’heure" : "en retard");
                 if (onTime && p.Family && s.P.cartePrime) s.Gain(s.MakePrime(p.Who)); // carte Prime retirée le 18 nov. (réglage)
-                s.Night.Add(p.Who + (onTime ? " : à l’heure, +" + pay + " F" : " : en retard, +" + pay + " F"));
+                s.Night.Add(p.Who + (onTime ? " : à l’heure, bonus +" + pay + " F" : " : en retard" + (pay > 0 ? ", +" + pay + " F" : ", pas de bonus")));
             }
         }
 
@@ -253,9 +257,19 @@ namespace BureauCarbone
         // Après le soir du 6e jour : les familles encore en route ou en attente comptent comme échouées.
         public static void Finish(GameState s)
         {
-            foreach (var tr in s.Trips) s.Settle(tr.P, false);
-            foreach (var t in s.Waiting) s.Settle(t, false);
+            foreach (var tr in s.Trips) { s.Settle(tr.P, false); s.Record(tr.P, "en route"); }
+            foreach (var t in s.Waiting) { s.Settle(t, false); s.Record(t, "parti"); }
+            s.World = ChooseWorld(s);
             s.Phase = Phase.End;
+        }
+
+        // Le monde de 1960, par une cascade de deux questions : la première réponse « oui » décide.
+        public static string ChooseWorld(GameState s)
+        {
+            if (s.P.seuilPollution <= 0 && s.P.seuilEtranger <= 0) return null;
+            if (s.P.seuilPollution > 0 && s.SuieCount >= s.P.seuilPollution) return "pollution";
+            if (s.P.seuilEtranger > 0 && s.ForeignServed >= s.P.seuilEtranger) return "etranger";
+            return "sinon";
         }
 
         // Familles (et lignée Lambert) présentes dans cette partie, pour l'écran de fin.

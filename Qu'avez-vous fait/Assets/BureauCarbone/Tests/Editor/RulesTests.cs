@@ -458,7 +458,7 @@ namespace BureauCarbone.Tests
             Assert.Greater(d.Epoque("1840").Troncon("bru-lie-t").amelioration, 0, "la ligne de Liège s'achète");
         }
 
-        // Les 14 cas par époque du tableau « Les personnages » de la version 0 ; plus aucun cas général.
+        // Les 14 cas par époque du tableau « Les personnages » de la version 0 (20 en 1840 depuis le proto v2) ; plus aucun cas général.
         [Test]
         public void FourteenCasesPerEra()
         {
@@ -466,7 +466,8 @@ namespace BureauCarbone.Tests
             var all = new Dictionary<string, string> { ["vdb"] = "ok", ["mar"] = "ok", ["del"] = "ko", ["lam"] = "ok" };
             foreach (var e in d.epoques)
             {
-                Assert.AreEqual(14, e.cas.Count(c => c.Present(all)), e.id + " : 14 cas (avec les conditions vraies)");
+                int expected = e.id == "1840" ? 20 : 14;
+                Assert.AreEqual(expected, e.cas.Count(c => c.Present(all)), e.id + " : " + expected + " cas (avec les conditions vraies)");
                 Assert.IsTrue(e.cas.All(c => !string.IsNullOrEmpty(c.qui) && c.prime >= 0), e.id + " : chaque cas a son nom et sa prime");
                 for (int day = 1; day <= d.parametres.journees; day++)
                     Assert.GreaterOrEqual(e.cas.Count(c => c.jour == day && c.Present(all)), 2, e.id + " jour " + day + " : 2 ou 3 cas");
@@ -500,8 +501,8 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), "rareté sur chaque carte");
             Assert.AreEqual("rare", e.transports.First(c => c.cle == "train").rarete);
             Assert.IsFalse(e.actions.Any(a => a.effet == "plant"), "pas de Plantation en 1840");
-            Assert.AreEqual(14, e.cas.Count);
-            Assert.IsFalse(e.cas.Any(c => c.texteOk == "à écrire" || c.texteKo == "à écrire"), "les 14 cas ont leurs textes");
+            Assert.AreEqual(20, e.cas.Count, "proto v2 : 20 cas");
+            Assert.IsFalse(e.cas.Any(c => c.texteOk == "à écrire" || c.texteKo == "à écrire"), "les 20 cas ont leurs textes");
             Assert.AreEqual(0, e.cas.First(c => c.cle == "paul").prime, "Paul rapporte 0 F");
             Assert.AreEqual("Agathe arrive à temps pour les vêpres du béguinage.", e.cas.First(c => c.cle == "soeur-agathe").texteOk);
             var p = d.parametres;
@@ -518,6 +519,60 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, p.poidsRarete.rare);
             Assert.AreEqual(8, e.Troncon("bru-lie-t").amelioration);
             Assert.AreEqual(5, e.service.prix);
+        }
+
+        // Proto 1840 v2 (20 nov.) : billet et bonus du tableau « les 20 cas de 1840 », étranger, seuils de la fin.
+        [Test]
+        public void Proto1840Version2Data()
+        {
+            var d = RealData();
+            var e = d.Epoque("1840");
+            var janssens = e.cas.First(c => c.cle == "les-janssens");
+            Assert.AreEqual(20, janssens.billet, "Janssens : 4 places × 5 étapes");
+            Assert.AreEqual(12, janssens.prime, "bonus à l'heure");
+            Assert.IsTrue(janssens.etranger);
+            Assert.AreEqual(0, e.cas.First(c => c.cle == "paul").billet, "Paul ne paie pas");
+            Assert.AreEqual(15, e.cas.First(c => c.cle == "m-delcourt").billet);
+            Assert.IsFalse(e.cas.First(c => c.cle == "m-halleux").etranger, "Liège n'est pas à l'étranger");
+            CollectionAssert.AreEquivalent(new[] { "par", "lil", "lon" }, e.cas.Where(c => c.etranger).Select(c => c.ville).Distinct().ToArray());
+            for (int day = 1; day <= 6; day++)
+                Assert.That(e.cas.Count(c => c.jour == day), Is.InRange(3, 4), "3 ou 4 cas le jour " + day);
+            Assert.AreEqual(0, d.parametres.primeRetard, "en retard : pas de bonus, le billet reste acquis");
+            Assert.AreEqual(4, d.parametres.seuilPollution);
+            Assert.AreEqual(3, d.parametres.seuilEtranger);
+        }
+
+        // Le billet est encaissé le soir au départ ; le bonus à l'arrivée si la personne est à l'heure.
+        [Test]
+        public void TicketPaidAtDepartureBonusOnArrival()
+        {
+            var d = TestData();
+            d.parametres.primeRetard = 0;
+            d.epoques[0].cas.First(c => c.cle == "paul").billet = 4;
+            var s = NewTest(data: d);
+            var train = InHandOrGive(s, "train");
+            Assert.IsTrue(RouteBuilder.Place(s, train, s.Era.Troncon("bru-anv-t")).Ok);
+            Assert.IsTrue(RouteBuilder.Board(s, Waiting(s, "paul"), s.Routes[0]).Ok);
+            int money = s.Money;
+            DayFlow.Evening(s);
+            Assert.AreEqual(money + 4 - 2 + 5, s.Money, "billet +4, train −2, Paul à l'heure ce soir : bonus +5");
+            Assert.AreEqual("à l’heure", s.Outcomes["paul"]);
+            Assert.AreEqual("parti", s.Outcomes["marie"], "pas servie, repartie le soir");
+        }
+
+        // Fin de 1840 : Pollution d'abord, puis Étranger, sinon « sinon ».
+        [Test]
+        public void WorldOf1960Cascade()
+        {
+            var d = TestData();
+            d.parametres.seuilPollution = 2;
+            d.parametres.seuilEtranger = 1;
+            var s = NewTest(data: d);
+            Assert.AreEqual("sinon", DayFlow.ChooseWorld(s));
+            s.ForeignServed = 1;
+            Assert.AreEqual("etranger", DayFlow.ChooseWorld(s));
+            s.Gain(s.MakeSuie()); s.Gain(s.MakeSuie());
+            Assert.AreEqual("pollution", DayFlow.ChooseWorld(s), "la Pollution est regardée en premier");
         }
 
         // Partie automatique : un robot simple joue chaque époque, avec chaque deck et chaque variante.

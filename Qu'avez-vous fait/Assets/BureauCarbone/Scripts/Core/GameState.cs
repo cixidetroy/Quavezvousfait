@@ -147,6 +147,16 @@ namespace BureauCarbone
         public int Delivered, Late, Lost;
         int uid;
 
+        // À enregistrer pour le niveau 2 (proto v2) : ce qui est arrivé à chaque cas, les départs vers l'étranger, le monde de 1960.
+        public readonly Dictionary<string, string> Outcomes = new Dictionary<string, string>(); // clé du cas → à l'heure, en retard, parti, en route
+        public int ForeignServed;
+        public string World;   // pollution, etranger, sinon (null : pas encore choisi)
+
+        public void Record(Traveler t, string outcome)
+        {
+            if (!Outcomes.ContainsKey(t.Cas.cle)) Outcomes[t.Cas.cle] = outcome;
+        }
+
         public int NextUid() => ++uid;
         public int Days => P.journees;
         public int PlannedCost => Routes.Sum(r => r.Cost);

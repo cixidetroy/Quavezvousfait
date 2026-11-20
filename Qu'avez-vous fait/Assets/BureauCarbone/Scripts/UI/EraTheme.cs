@@ -10,6 +10,9 @@ namespace BureauCarbone
         public Color Road, Rail, RailInner, Air, SeaLine, Label, Bru;
         public Color[] RouteColors;
         public Color[] Bodies; // vêtements des personnages de la salle d'attente
+        // Écran de jeu (consignes du 20 nov., « Les couleurs par époque ») : fond, trame, bulle, personnages.
+        public Color Screen, Dots, BubbleBg;
+        public string Portraits; // dessins de Melissa : "NB" (encre) ou "C" (couleur)
         public float Stroke, Radius;
         public Font TitleFont, UiFont, TextFont;
 
@@ -47,7 +50,8 @@ namespace BureauCarbone
                     return new EraTheme
                     {
                         Ink = Hex("#1C1C1C"), Paper = Hex("#FBF5E6"), Soft = Hex("#F1E6C8"), Muted = Hex("#5A5246"),
-                        Accent = Hex("#D8312C"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#8CC4E8"), Land = Hex("#F2DFA7"),
+                        Accent = Hex("#D8312C"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#7EBEDE"), Land = Hex("#EEE2B2"),
+                        Screen = Hex("#CDE8DC"), Dots = Color.clear, BubbleBg = Color.white, Portraits = "C",
                         TopBg = Hex("#2E5FA8"), TopInk = Hex("#FFFFFF"), Hi = Hex("#D8312C"), Gold = Hex("#B8860B"),
                         Good = Hex("#2F7A3E"), Bad = Hex("#B42318"), Panel = Hex("#FFFDF6"), ActionBg = Hex("#FCE6DA"),
                         Tree = Hex("#5BA44B"), RecitBg = Hex("#F5D33B"), RecitInk = Hex("#1C1C1C"),
@@ -62,7 +66,8 @@ namespace BureauCarbone
                     return new EraTheme
                     {
                         Ink = Hex("#111111"), Paper = Hex("#FFFFFF"), Soft = Hex("#FFF3A0"), Muted = Hex("#333333"),
-                        Accent = Hex("#E6007E"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#7FD3EF"), Land = Hex("#FFF3A0"),
+                        Accent = Hex("#E6007E"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#00BEFF"), Land = Hex("#96EB3C"),
+                        Screen = Hex("#FFDE28"), Dots = Hex("#FF9628"), BubbleBg = Color.white, Portraits = "C",
                         TopBg = Hex("#FFE600"), TopInk = Hex("#111111"), Hi = Hex("#E6007E"), Gold = Hex("#C08A00"),
                         Good = Hex("#2F9E44"), Bad = Hex("#D7263D"), Panel = Hex("#FFFFFF"), ActionBg = Hex("#FFE3F1"),
                         Tree = Hex("#3FBF4A"), RecitBg = Hex("#FFE600"), RecitInk = Hex("#111111"),
@@ -77,7 +82,8 @@ namespace BureauCarbone
                     return new EraTheme
                     {
                         Ink = Hex("#141414"), Paper = Hex("#FFFFFF"), Soft = Hex("#ECECEC"), Muted = Hex("#4A4A4A"),
-                        Accent = Hex("#141414"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#DDE1E4"), Land = Hex("#FFFFFF"),
+                        Accent = Hex("#141414"), AccentInk = Hex("#FFFFFF"), Sea = Hex("#B4B4B0"), Land = Hex("#D8D0BD"),
+                        Screen = Hex("#D8D0BD"), Dots = Color.clear, BubbleBg = Hex("#D8D0BD"), Portraits = "NB",
                         TopBg = Hex("#FFFFFF"), TopInk = Hex("#141414"), Hi = Hex("#C2410C"), Gold = Hex("#8A6A1E"),
                         Good = Hex("#2F7A3E"), Bad = Hex("#B42318"), Panel = Hex("#FFFFFF"), ActionBg = Hex("#FBF1EC"),
                         Tree = Hex("#FFFFFF"), RecitBg = Hex("#FFFFFF"), RecitInk = Hex("#141414"),
