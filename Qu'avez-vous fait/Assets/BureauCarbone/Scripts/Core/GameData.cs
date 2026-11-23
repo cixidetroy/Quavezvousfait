@@ -248,7 +248,8 @@ namespace BureauCarbone
     public class CasData
     {
         public string cle, qui;
-        public string fil;         // famille ou lignée (vdb, mar, del, lam) ; vide pour les autres
+        public string metier;      // écrit sur la lettre après le nom (« Thomas Régnier, mineur ») ; vide = le nom seul
+        public string fil;        // famille ou lignée (vdb, mar, del, lam) ; vide pour les autres
         public string variante;    // "ok" / "ko" : n'apparaît que si l'ancêtre a réussi / raté
         public string requiert;    // "fil:variante" : condition supplémentaire
         public string ville;

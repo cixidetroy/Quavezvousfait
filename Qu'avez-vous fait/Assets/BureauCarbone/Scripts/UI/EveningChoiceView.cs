@@ -129,7 +129,7 @@ namespace BureauCarbone
             g.Circle(c, d / 2 - 1, dark);
             g.Circle(c + new Vector2(-1f, -1f), d / 2 - 2.5f, mid);
             g.Circle(c + new Vector2(-3f, -3.5f), 5.5f, shine);
-            g.Disc(c, d / 2 - 1, Color.clear, edge, 2);
+            g.Ring(c, d / 2 - 1, edge, 2);
         }
 
         // Bouton du deck : une icône de cartes et le nombre de cartes ; il ouvre la liste du deck.

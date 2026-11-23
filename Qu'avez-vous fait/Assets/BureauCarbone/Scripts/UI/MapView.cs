@@ -14,6 +14,7 @@ namespace BureauCarbone
         public Traveler Pax;
         public string HoverEdge;
         public Route HoverRoute;
+        public string Focus;    // la ville du voyageur au guichet : cercle bleu, nom surligné en bleu
         public float Anim = -1; // 0..1 pendant la nuit
     }
 
@@ -312,7 +313,7 @@ namespace BureauCarbone
                         foreach (var l in kv.Value.Route.Legs) edgeG.Polyline(EdgePts(era, l.Edge), 26, Fade(th.Hi, 0.55f));
                     edgeG.Polyline(pts, 26, Fade(th.Hi, 0.55f));
                     routeG.Polyline(pts, 12, th.Hi);
-                    cityG.Disc(City(era, kv.Value.To), 16, Color.clear, th.Hi, 5);
+                    cityG.Ring(City(era, kv.Value.To), 16, th.Hi, 5);
                 }
                 else routeG.Polyline(pts, 8, Fade(th.Hi, 0.45f));
                 var mid = Along(pts, 0.55f);
@@ -339,9 +340,17 @@ namespace BureauCarbone
             {
                 var c = new Vector2(v.x, v.y);
                 bool big = v.cle == "bru", isEnd = h.Pax != null && h.Pax.Ville == v.cle;
-                if (isEnd) cityG.Disc(c, 20, Color.clear, th.Hi, 4);
+                if (isEnd) cityG.Ring(c, 20, th.Hi, 4);
+                bool focus = h.Focus == v.cle && !isEnd;
+                if (focus)
+                {
+                    // la destination du voyageur au guichet : un cercle bleu (pas de date sur la carte)
+                    cityG.Circle(c, 19, new Color(FocusBlue.r, FocusBlue.g, FocusBlue.b, 0.18f));
+                    cityG.Ring(c, 19, FocusBlue, 4);
+                }
                 if (art != null)
                 {
+                    if (focus) FocusName(v.nom, v.x, v.y + FocusNameDy, 20);
                     // le dessin a déjà les villes et leurs noms
                     if (big && (h.Card != null || h.Pax != null)) Badge(v.x, v.y - 26, "DÉPART", th.Ink, Color.white, null);
                     if (isEnd) Badge(v.x, v.y - 34, "ARRIVÉE", th.Hi, Color.white, null);
@@ -353,6 +362,15 @@ namespace BureauCarbone
                     v.etiquetteAGauche ? TextAnchor.LowerRight : TextAnchor.LowerLeft);
                 var o = t.gameObject.AddComponent<Outline>();
                 o.effectColor = th.Paper; o.effectDistance = new Vector2(1.5f, -1.5f);
+                if (focus)
+                {
+                    // le nom surligné en bleu clair, derrière le texte
+                    t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    float tw = UIKit.FitWidth(t) + 8;
+                    var mark = UIKit.Rect(labels, "Surligné", FocusMark);
+                    UIKit.Place(mark.rectTransform, v.etiquetteAGauche ? lx + 220 - tw + 4 : lx - 4, v.y - 10 + v.decalageEtiquette - 20, tw, 24);
+                    mark.transform.SetSiblingIndex(t.transform.GetSiblingIndex());
+                }
                 if (big && (h.Card != null || h.Pax != null)) Badge(v.x, v.y + 24, "DÉPART", th.Ink, Color.white, null);
                 if (isEnd) Badge(v.x, v.y - 34, "ARRIVÉE", th.Hi, Color.white, null);
             }
@@ -499,6 +517,24 @@ namespace BureauCarbone
         }
 
         static Color Fade(Color c, float a) => new Color(c.r, c.g, c.b, c.a * a);
+
+        // Bleu = où (23 nov.) : le cercle et le surlignage de la ville du voyageur au guichet.
+        static readonly Color FocusBlue = EraTheme.Hex("#3C7FC8"), FocusMark = EraTheme.Hex("#A0C3CE");
+        // Sur le dessin de Melissa, le nom est sous le rond de la ville : on le récrit, surligné, au même endroit.
+        const float FocusNameDy = 23;
+
+        void FocusName(string name, float x, float y, int size)
+        {
+            var font = FontLib.Get(FontLib.Inter);
+            var probe = UIKit.Label(labels, name, font, size, th.Ink, TextAnchor.MiddleCenter);
+            probe.horizontalOverflow = HorizontalWrapMode.Overflow;
+            float w = UIKit.FitWidth(probe) + 16;
+            UnityEngine.Object.Destroy(probe.gameObject);
+            var mark = UIKit.Rect(labels, "Ville surlignée", FocusMark);
+            UIKit.Place(mark.rectTransform, x - w / 2, y - 13, w, 26);
+            var t = UIKit.LabelAt(labels, name, font, size, EraTheme.Hex("#111111"), x - w / 2, y - 13, w, 26, TextAnchor.MiddleCenter);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        }
 
         // Petite étiquette centrée sur (x, y) ; cliquable si onClick n'est pas nul.
         void Badge(float x, float y, string text, Color fill, Color ink, Action onClick)

@@ -35,7 +35,7 @@ namespace BureauCarbone
         // écran de jeu
         MapView map;
         readonly MapHold hold = new MapHold();
-        RectTransform top, room, hand, cash, endTurn, overlay, msgBox, modal;
+        RectTransform top, room, hand, cash, endTurn, overlay, msgBox, modal, letterLayer;
         Text msgText, hintText;
         Card selCard;
         Traveler selPax;
@@ -294,6 +294,7 @@ namespace BureauCarbone
             s = DayFlow.NewGame(data, wEra, wDeck, v);
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
+            lettersRead.Clear(); lastFront = null; letterOpen = false;
             BuildBoard();
             Say("Glisse un ticket sur un tronçon qui part de Bruxelles, puis glisse des voyageurs dessus.");
             Toast(Cap(era.Date(s.Day)));
@@ -353,6 +354,7 @@ namespace BureauCarbone
             UIKit.Place(UIKit.Rect(board, "Comptoir", Ink).rectTransform, 0, 894, 1120, 3);
             endTurn = UIKit.Stretch(UIKit.Node("Fin de journée", board));
             hand = UIKit.Stretch(UIKit.Node("Main", board));
+            letterLayer = UIKit.Stretch(UIKit.Node("Lettre", board));
             overlay = UIKit.Stretch(UIKit.Node("Soir", screen));
             RenderAll();
         }
@@ -373,6 +375,8 @@ namespace BureauCarbone
         void RenderMap()
         {
             if (ghost == null) { hold.Card = selCard; hold.Pax = selPax; }
+            // la ville du voyageur au guichet, entourée en bleu (23 nov.)
+            hold.Focus = s.Phase == Phase.Day ? WaitingRoom.Counter(s)?.Ville : null;
             map.Render(s, th, hold);
         }
 
@@ -457,6 +461,8 @@ namespace BureauCarbone
         void RenderRoom()
         {
             UIKit.Clear(room);
+            TrackCounter();
+            RenderLetter();
             if (s.Phase == Phase.End) return;
             var front = WaitingRoom.Counter(s);
             var queue = s.Waiting.Where(t => !t.OnBench).ToList();
@@ -493,152 +499,197 @@ namespace BureauCarbone
             Draggable(rt, t);
         }
 
-        // couleurs de la bulle (maquette de Melissa) : surlignages et petites étiquettes
-        static readonly Color CityMark = EraTheme.Hex("#A0C3CE"), DelayMark = EraTheme.Hex("#FD979A");
-        static readonly Color SeatsTag = EraTheme.Hex("#B3C9A0"), PriceTag = EraTheme.Hex("#F4E09A"), NameTab = EraTheme.Hex("#CCCCCC");
+        // Les couleurs de l'information (23 nov.) : bleu = où, rouge = quand. Le reste est à l'encre.
+        static readonly Color CityMark = EraTheme.Hex("#A0C3CE"), CityRing = EraTheme.Hex("#3C7FC8"), DueRed = EraTheme.Hex("#A8322D");
+        static readonly Color LetterPaper = EraTheme.Hex("#FAF0DC"), SlipPaper = EraTheme.Hex("#FAF7EF"), LetterInk = EraTheme.Hex("#5A3A14");
 
-        // Le délai tel qu'il est écrit dans la réplique (« demain soir », « samedi », « dans quatre jours »…).
-        static readonly System.Text.RegularExpressions.Regex DelayWords = new System.Text.RegularExpressions.Regex(
-            @"(?i)\b(après-demain|demain(?: soir| matin| \d+ ?h)?|ce soir|ce week-end|aujourd['’]hui|dans (?:deux|trois|quatre|cinq|six) jours|avant (?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)|(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?: soir| matin)?|pour Pâques)\b");
+        Font Serif => FontLib.Get(FontLib.IMFell);
 
-        // Au guichet : tout est dans la bulle. Le nom dans l'onglet, puis la réplique avec la destination
-        // surlignée en bleu clair et le délai en rose, puis les places (vert) et le prix (jaune).
-        // l'histoire de la personne est repliée par défaut ; ouverte, elle le reste pour les suivantes
-        bool storyOpen;
+        // ---- la lettre : elle s'ouvre seule la première fois qu'un voyageur arrive au guichet ; un clic n'importe où la replie
+        // en enveloppe, posée sur le coin du bordereau ; un clic sur l'enveloppe la rouvre.
+        bool letterOpen;
+        Traveler lastFront;
+        readonly HashSet<Traveler> lettersRead = new HashSet<Traveler>();
+        GameObject envelope;
 
+        void TrackCounter()
+        {
+            var f = s != null && s.Phase == Phase.Day ? WaitingRoom.Counter(s) : null;
+            if (f == lastFront) return;
+            lastFront = f;
+            letterOpen = f != null && lettersRead.Add(f);
+        }
+
+        public bool LetterOpen => letterOpen;
+
+        // Appelé à chaque pression de la souris (GameController) : la lettre ouverte se replie, et le clic sert quand même
+        // à ce qu'il y a dessous (prendre un ticket, un voyageur…).
+        public void PointerPressed()
+        {
+            if (letterOpen) CloseLetter();
+        }
+
+        void CloseLetter()
+        {
+            if (!letterOpen) return;
+            letterOpen = false;
+            RectTransform node = letterLayer != null && letterLayer.childCount > 0 ? (RectTransform)letterLayer.GetChild(0) : null;
+            if (envelope != null) envelope.SetActive(true);
+            if (node == null) return;
+            node.SetParent(dragLayer, true);
+            node.gameObject.AddComponent<FoldAway>().target = envelope != null ? envelope.transform.position : node.position;
+        }
+
+        void OpenLetter()
+        {
+            if (!Playing || WaitingRoom.Counter(s) == null) return;
+            letterOpen = true;
+            if (envelope != null) envelope.SetActive(false);
+            RenderLetter();
+        }
+
+        // Une feuille crème, un peu penchée, par-dessus la carte : le nom (et le métier s'il est écrit), une croix, le texte en grand.
+        void RenderLetter()
+        {
+            if (letterLayer == null) return;
+            UIKit.Clear(letterLayer);
+            var t = s != null ? WaitingRoom.Counter(s) : null;
+            if (!letterOpen || t == null || s.Phase != Phase.Day) return;
+
+            const float w = 720, pad = 30;
+            var text = UIKit.Label(letterLayer, t.Cas.replique ?? "", Serif, 30, Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.05f);
+            float th2 = 0;
+            for (int size = 30; size >= 18; size -= 2)
+            {
+                text.fontSize = size;
+                th2 = UIKit.FitHeight(text, w - 2 * pad);
+                if (th2 <= 380) break;
+            }
+            float h = 22 + 26 + 16 + th2 + 30;
+
+            var root = UIKit.Node("Lettre de " + t.Who, letterLayer);
+            root.anchorMin = root.anchorMax = new Vector2(0, 1);
+            root.pivot = new Vector2(0.5f, 0.5f);
+            root.sizeDelta = new Vector2(w, h);
+            root.anchoredPosition = new Vector2(MapX + MapW / 2, -(MapY + 40 + h / 2));
+            root.localEulerAngles = new Vector3(0, 0, 1.5f);
+            var shadow = UIKit.Rect(root, "Ombre", new Color(0, 0, 0, 0.18f));
+            UIKit.Stretch(shadow.rectTransform, 6, 8, -6, -8);
+            UIKit.Stretch(UIKit.Rect(root, "Bord", Ink).rectTransform);
+            UIKit.Stretch(UIKit.Rect(root, "Papier", LetterPaper).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+            string who = t.Who + (string.IsNullOrEmpty(t.Cas.metier) ? "" : ", " + t.Cas.metier);
+            UIKit.LabelAt(root, who, Ui, 18, LetterInk, pad, 22, w - 2 * pad - 40, 26, TextAnchor.MiddleLeft);
+            text.transform.SetParent(root, false);
+            UIKit.Place(text.rectTransform, pad, 22 + 26 + 16, w - 2 * pad, th2);
+
+            var cross = UIKit.Place(UIKit.Node("Fermer la lettre", root), w - 52, 14, 36, 36);
+            UIKit.Stretch(UIKit.Rect(cross, "Zone", Color.clear, true).rectTransform);
+            UIKit.Stretch(UIKit.Label(cross, "×", Ui, 30, LetterInk, TextAnchor.MiddleCenter).rectTransform);
+            cross.gameObject.AddComponent<TitleHover>().click = CloseLetter;
+        }
+
+        // ---- le bordereau (à la place de la bulle, même position) : en-tête, Pour / Avant / Places, le prix au tampon rouge
         void Guichet(Traveler t)
         {
-            var box = UIKit.Place(UIKit.Node("Bulle du guichet", room), BubbleX, BubbleY, BubbleW, BubbleH);
-            const float bodyTop = 12, bodyBottom = BubbleH - 30;
-            var g = UIKit.Stretch(UIKit.Node("Bulle", box)).gameObject.AddComponent<ShapeGraphic>();
-            g.viewBox = new Rect(0, 0, BubbleW, BubbleH);
-            var fill = selPax == t ? Color.Lerp(th.BubbleBg, th.Hi, 0.2f) : th.BubbleBg;
-            RoundBox(g, 2, bodyTop, BubbleW - 4, bodyBottom - bodyTop, 18, fill, 3);
-            // pointe vers la personne, en bas à droite
-            Vector2 a = new Vector2(BubbleW - 58, bodyBottom - 2), b = new Vector2(BubbleW - 6, BubbleH - 2), c = new Vector2(BubbleW - 28, bodyBottom - 2);
-            g.Polygon(new[] { a, b, c }, fill);
-            g.Polyline(new[] { a + new Vector2(0, 1.5f), b, c + new Vector2(0, 1.5f) }, 3, Ink);
-            RoundBox(g, 18, 0, 172, 28, 9, NameTab, 3);
-            g.raycastTarget = true;
+            var box = UIKit.Place(UIKit.Node("Bordereau", room), BubbleX, BubbleY, BubbleW, BubbleH);
+            UIKit.Stretch(UIKit.Rect(box, "Bord", Ink, true).rectTransform);
+            var paper = s.Era.id == "1840" ? SlipPaper : Color.white;
+            if (selPax == t) paper = Color.Lerp(paper, th.Hi, 0.18f);
+            UIKit.Stretch(UIKit.Rect(box, "Papier", paper).rectTransform, 3, 3, 3, 3);
 
-            var fam = t.Family ? EraTheme.Family(t.Cas.fil) : Ink;
-            var name = UIKit.LabelAt(box, t.Who, Hand, 20, fam, 24, 0, 160, 28, TextAnchor.MiddleCenter, FontStyle.Bold);
-            name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20;
+            const float x0 = 16, lw = BubbleW - 32;
+            var fam = t.Family ? EraTheme.Family(t.Cas.fil) : EraTheme.Hex("#333333");
+            var head = UIKit.LabelAt(box, "BORDEREAU N° " + SlipNumber(t) + " · " + t.Who, Ui, 14, fam, x0, 10, lw, 24, TextAnchor.MiddleLeft);
+            // sur une ligne : le texte rapetisse pour les noms longs (« Maître Armand Van Damme »)
+            head.horizontalOverflow = HorizontalWrapMode.Overflow;
+            while (head.fontSize > 9 && UIKit.FitWidth(head) > lw) head.fontSize--;
+            UIKit.Place(UIKit.Rect(box, "Trait", Ink).rectTransform, x0, 36, lw, 2);
 
-            const float tx = 16, ty = 34, tw = BubbleW - 32, pillH = 26, toggleH = 28;
+            var lines = UIKit.Shape(box, "Pointillés", 0, 0, BubbleW, BubbleH, new Rect(0, 0, BubbleW, BubbleH));
             string city = s.Era.NomVille(t.Ville);
-            float py;
-            if (!storyOpen)
+            string[] labels = { "Pour", "Avant", "Places" };
+            string[] values = { city, DayAndDate(t.Delai), t.Places.ToString() };
+            for (int i = 0; i < 3; i++)
             {
-                // bulle courte (23 nov.) : où, quand, combien ; l'histoire derrière le « + »
-                var dest = UIKit.LabelAt(box, "→ " + city, Hand, 30, Ink, tx, ty, tw, 38, TextAnchor.MiddleLeft, FontStyle.Bold);
-                dest.resizeTextForBestFit = true; dest.resizeTextMinSize = 16; dest.resizeTextMaxSize = 30;
-                var when = UIKit.LabelAt(box, s.Era.Deadline(t.Delai), Hand, 24, Ink, tx, ty + 40, tw, 32, TextAnchor.MiddleLeft, FontStyle.Bold);
-                when.resizeTextForBestFit = true; when.resizeTextMinSize = 14; when.resizeTextMaxSize = 24;
-                var cm = UIKit.Place(UIKit.Node("Surlignage", box), tx, ty, tw, 38);
-                cm.SetAsFirstSibling();
-                var dm2 = UIKit.Place(UIKit.Node("Surlignage", box), tx, ty + 40, tw, 32);
-                dm2.SetAsFirstSibling();
-                Highlight(cm, dest, 2, city.Length, CityMark);
-                Highlight(dm2, when, 0, when.text.Length, DelayMark);
-                // le fond de la bulle reste derrière les surlignages
-                g.transform.SetAsFirstSibling();
-                py = ty + 80;
+                float y = 44 + i * 38;
+                UIKit.LabelAt(box, labels[i], Ui, 14, EraTheme.Hex("#333333"), x0, y, 70, 32, TextAnchor.MiddleLeft);
+                var v = UIKit.LabelAt(box, values[i], Serif, 23, Ink, x0 + 60, y, lw - 60, 32, TextAnchor.MiddleRight);
+                v.resizeTextForBestFit = true; v.resizeTextMinSize = 14; v.resizeTextMaxSize = 23;
+                if (i == 0)
+                {
+                    // la ville surlignée en bleu clair
+                    v.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    float vw = Mathf.Min(lw - 60, UIKit.FitWidth(v)) + 10;
+                    var mark = UIKit.Rect(box, "Surligné", CityMark);
+                    UIKit.Place(mark.rectTransform, x0 + lw - vw + 4, y + 3, vw, 27);
+                    mark.transform.SetSiblingIndex(v.transform.GetSiblingIndex());
+                }
+                lines.Polyline(new[] { new Vector2(x0, y + 35), new Vector2(x0 + lw, y + 35) }, 1.2f, EraTheme.Hex("#555555"), 2, 2.5f);
             }
-            else py = StoryText(box, t, city, tx, ty, tw, bodyBottom - 10 - 20 - pillH - 8 - toggleH - 4 - ty);
 
-            // places et prix (le billet) : deux petites étiquettes ; le bonus en dessous
-            Pill(box, RouteBuilder.Places(t.Places), tx, py, 96, pillH, SeatsTag);
-            Pill(box, t.Cas.billet + " F", tx + 104, py, 70, pillH, PriceTag);
-            var bonus = UIKit.LabelAt(box, t.Prime > 0 ? "+ bonus " + t.Prime + " F s’il arrive à l’heure" : "pas de bonus", Hand, 18, th.Good,
-                tx, py + pillH + 2, tw, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
-            bonus.resizeTextForBestFit = true; bonus.resizeTextMinSize = 10; bonus.resizeTextMaxSize = 18;
-            bonus.horizontalOverflow = HorizontalWrapMode.Wrap; bonus.verticalOverflow = VerticalWrapMode.Truncate;
-            TextButton(box, storyOpen ? "− refermer" : "+ son histoire", tx, bodyBottom - toggleH - 8, 130, toggleH, 18,
-                () => { storyOpen = !storyOpen; RenderRoom(); });
+            // le prix : un tampon rond rouge, un peu penché, le billet et le bonus en petit dessous
+            var stamp = UIKit.Node("Tampon du prix", box);
+            stamp.anchorMin = stamp.anchorMax = new Vector2(0, 1);
+            stamp.pivot = new Vector2(0.5f, 0.5f);
+            stamp.sizeDelta = new Vector2(70, 70);
+            stamp.anchoredPosition = new Vector2(BubbleW - 54, -(BubbleH - 50));
+            stamp.localEulerAngles = new Vector3(0, 0, 8);
+            var ring = UIKit.Stretch(UIKit.Node("Cercle", stamp)).gameObject.AddComponent<ShapeGraphic>();
+            ring.viewBox = new Rect(0, 0, 70, 70);
+            ring.Ring(new Vector2(35, 35), 32, DueRed, 2.5f);
+            UIKit.LabelAt(stamp, t.Cas.billet + " F", Serif, 24, DueRed, 0, t.Prime > 0 ? 10 : 18, 70, 30, TextAnchor.MiddleCenter);
+            if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Serif, 16, DueRed, 0, 38, 70, 20, TextAnchor.MiddleCenter);
 
-            if (t.NightsOnBench > 0) DepuisHier(box, BubbleW - 84, 6);
+            if (t.NightsOnBench > 0) DepuisHier(box, x0, BubbleH - 32);
             Draggable(box, t);
+
+            // l'enveloppe, sur le coin en haut à droite (cachée tant que la lettre est ouverte)
+            var env = UIKit.Node("Enveloppe", box);
+            env.anchorMin = env.anchorMax = new Vector2(0, 1);
+            env.pivot = new Vector2(0.5f, 0.5f);
+            env.sizeDelta = new Vector2(52, 36);
+            env.anchoredPosition = new Vector2(BubbleW - 14, -2);
+            env.localEulerAngles = new Vector3(0, 0, 12);
+            UIKit.Stretch(UIKit.Rect(env, "Zone", Color.clear, true).rectTransform);
+            var eg = UIKit.Stretch(UIKit.Node("Dessin", env)).gameObject.AddComponent<ShapeGraphic>();
+            eg.viewBox = new Rect(0, 0, 52, 36);
+            eg.Box(2, 2, 48, 32, LetterPaper, Ink, 2.5f);
+            eg.Polyline(new[] { new Vector2(3, 4), new Vector2(26, 21), new Vector2(49, 4) }, 2.5f, Ink);
+            var ev = env.gameObject.AddComponent<TitleHover>();
+            ev.enter = () => env.localScale = Vector3.one * 1.12f;
+            ev.exit = () => env.localScale = Vector3.one;
+            ev.click = OpenLetter;
+            envelope = env.gameObject;
+            envelope.SetActive(!letterOpen);
+
             CounterButtons(t);
         }
 
-        // La réplique entière, la destination surlignée en bleu clair et le délai en rose ; renvoie le bas du texte.
-        float StoryText(RectTransform box, Traveler t, string city, float tx, float ty, float tw, float maxH)
+        // « 014 » pour le dossier D14 du GDD ; sinon le numéro du voyageur.
+        static string SlipNumber(Traveler t)
         {
-            // si la ville ou le délai n'y sont pas écrits, on les ajoute à la fin
-            string line = t.Cas.replique ?? "";
-            int cityAt = line.IndexOf(city, StringComparison.OrdinalIgnoreCase);
-            var dm = DelayWords.Match(line);
-            int delayAt = dm.Success ? dm.Index : -1, delayLen = dm.Success ? dm.Length : 0;
-            bool cityAdded = cityAt < 0;
-            if (cityAdded) { line += "\n→ "; cityAt = line.Length; line += city; }
-            if (delayAt < 0) { line += cityAdded ? " · " : "\n"; delayAt = line.Length; line += s.Era.Deadline(t.Delai); delayLen = line.Length - delayAt; }
+            var digits = new string((t.Cas.id ?? "").Where(char.IsDigit).ToArray());
+            int n = digits.Length > 0 ? int.Parse(digits) : t.Uid;
+            return n.ToString("000");
+        }
 
-            var marks = UIKit.Node("Surlignage", box);
-            var text = UIKit.Label(box, line, Hand, 22, Ink, TextAnchor.UpperLeft, FontStyle.Normal, 0.95f);
-            float th2 = 0;
-            for (int size = 22; size >= 13; size--)
-            {
-                text.fontSize = size;
-                th2 = UIKit.FitHeight(text, tw);
-                if (th2 <= maxH) break;
-            }
-            th2 = Mathf.Min(th2, maxH);
-            UIKit.Place(text.rectTransform, tx, ty, tw, th2);
-            UIKit.Place(marks, tx, ty, tw, th2);
-            Highlight(marks, text, cityAt, city.Length, CityMark);
-            Highlight(marks, text, delayAt, delayLen, DelayMark);
-            return ty + th2 + 8;
+        // « mardi 3 » : le jour et son numéro, à l'encre.
+        string DayAndDate(int day)
+        {
+            var parts = s.Era.Date(day).Split(' ');
+            return parts.Length >= 2 ? parts[0] + " " + parts[1] : s.Era.Weekday(day);
         }
 
         void CounterButtons(Traveler t)
         {
-            // Flèche, X et sens interdit, posés sur la première personne de la file. Le X (« Revenez demain ») ne veut pas dire
-            // « refuser » : c'est le sens interdit qui ferme le dossier (GDD 1840 v6).
+            // Flèche et X, posés sur la première personne de la file. Le X (« Revenez demain ») ne veut pas dire « refuser » :
+            // le bouton Refuser a été retiré (23 nov.) ; ceux qui attendent encore le dernier soir sont refusés.
             bool canWait = s.Waiting.Count(o => !o.OnBench) > 1;
-            IconButton("Attendez un peu", 606, 826, 0, MelissaArt.Get("attendezupeu"), null, canWait,
+            IconButton("Attendez un peu", 636, 826, 0, MelissaArt.Get("attendezupeu"), null, canWait,
                 () => { if (Playing) Apply(WaitingRoom.Wait(s, t)); });
-            IconButton("Revenez demain", 666, 826, 1, MelissaArt.Get("revenirdemain"),
+            IconButton("Revenez demain", 696, 826, 1, MelissaArt.Get("revenirdemain"),
                 s.LastTurn ? "Dernier jour : ce soir, refusé(e)" : "Revenez " + WaitingRoom.ComeBack(s) + " (−" + s.P.pertePrimeBanc + " F par nuit)",
                 WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); });
-            IconButton("Refuser", 726, 826, 2, null, "Refuser : dossier fermé, billet 0 F, bonus 0 F", true,
-                () => { if (Playing) Apply(WaitingRoom.Refuse(s, t)); });
-        }
-
-        void Pill(Transform parent, string text, float x, float y, float w, float h, Color fill)
-        {
-            var g = UIKit.Shape(parent, "Étiquette " + text, x, y, w, h, new Rect(0, 0, w, h));
-            RoundBox(g, 1.5f, 1.5f, w - 3, h - 3, 8, fill, 2.5f);
-            UIKit.LabelAt(parent, text, Hand, 20, Ink, x, y, w, h, TextAnchor.MiddleCenter, FontStyle.Bold);
-        }
-
-        // Surligne les caractères [start, start + len) du texte, ligne par ligne, dans « layer » (placé exactement sur le texte, dessous).
-        static void Highlight(RectTransform layer, Text t, int start, int len, Color c)
-        {
-            if (start < 0 || len <= 0) return;
-            var gen = new TextGenerator(t.text.Length);
-            gen.Populate(t.text, t.GetGenerationSettings(t.rectTransform.rect.size));
-            var chars = gen.characters;
-            var lines = gen.lines;
-            float ppu = t.pixelsPerUnit;
-            int end = Mathf.Min(start + len, chars.Count);
-            for (int i = start; i < end;)
-            {
-                int li = 0;
-                while (li + 1 < lines.Count && lines[li + 1].startCharIdx <= i) li++;
-                int lineEnd = li + 1 < lines.Count ? lines[li + 1].startCharIdx : chars.Count;
-                int j = Mathf.Min(end, lineEnd);
-                float x0 = chars[i].cursorPos.x / ppu, x1 = (chars[j - 1].cursorPos.x + chars[j - 1].charWidth) / ppu;
-                if (x1 > x0)
-                {
-                    var img = UIKit.Rect(layer, "Surligné", c);
-                    var rt = img.rectTransform;
-                    rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0, 1);
-                    rt.anchoredPosition = new Vector2(x0 - 2, lines[li].topY / ppu);
-                    rt.sizeDelta = new Vector2(x1 - x0 + 4, lines[li].height / ppu);
-                }
-                i = j;
-            }
         }
 
         // icon : 0 = flèche (attendre), 1 = X (revenez demain), 2 = sens interdit (refuser).
@@ -1034,28 +1085,76 @@ namespace BureauCarbone
             var img = MelissaArt.Image(cash, a, 0, 0, PanelW, PanelH, "Panneau");
             if (a == null) img.color = EraTheme.Hex("#85B9D0");
             PanelText(a, "Le bureau carbone\n" + s.Era.id, 24, Color.white, new Rect(24, 744, 332, 78), 0.85f);
-            PanelText(a, Cap(s.Era.Date(s.Day)), 30, Ink, new Rect(24, 822, 332, 88), 1f);
-            PanelText(a, "Jour " + s.Turn + " sur " + s.Turns, 24, Color.white, new Rect(24, 910, 332, 48), 1f);
             PanelText(a, "Caisse : " + s.Money + " F", 30, Ink, new Rect(24, 995, 332, 66), 1f);
 
-            // un point par jour ouvert, un écart entre les semaines (pause)
-            var dots = UIKit.Shape(cash, "Jours", 0, 0, PanelW, PanelH, new Rect(0, 0, PanelW, PanelH));
-            var c = a != null ? MelissaArt.Map(a, new Vector2(190, 974), 0, 0, PanelW, PanelH) : new Vector2(PanelW / 2, 166);
-            float step = s.Turns > 6 ? 18 : 22, gap = 10;
-            var xs = new List<float>();
-            float x0 = 0;
-            for (int i = 0; i < s.Turns; i++)
+            // le calendrier (23 nov.), à la place de la date, de « Jour 1 sur 9 » et des ronds
+            Rect cr;
+            if (a != null)
             {
-                if (i > 0) x0 += step + (s.OpenDays[i] > s.OpenDays[i - 1] + 1 ? gap : 0);
-                xs.Add(x0);
+                var p0 = MelissaArt.Map(a, new Vector2(30, 826), 0, 0, PanelW, PanelH);
+                var p1 = MelissaArt.Map(a, new Vector2(350, 990), 0, 0, PanelW, PanelH);
+                cr = new Rect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
             }
-            for (int i = 0; i < s.Turns; i++)
-                dots.Disc(new Vector2(c.x - x0 / 2 + xs[i], c.y), 6f, s.OpenDays[i] <= s.Day ? Color.white : EraTheme.Hex("#36677E"), Color.white, 2);
+            else cr = new Rect(12, 58, PanelW - 24, 116);
+            Calendar(cr);
 
             // sous le panneau : ce qui partira ce soir, la Suie
             int planned = s.PlannedCost;
             UIKit.LabelAt(cash, (planned > 0 ? "Ce soir : −" + planned + " F (libre : " + s.FreeMoney + " F)" : "Rien de prévu ce soir") + " · Suie : " + s.SuieCount,
                 Hand, 22, planned > 0 ? th.Hi : th.Muted, 0, PanelH + 2, 300, 30, TextAnchor.MiddleLeft, FontStyle.Bold).horizontalOverflow = HorizontalWrapMode.Overflow;
+        }
+
+        // Le mois en lignes de semaine (L à D). Jours de guichet en noir, les autres en gris ; aujourd'hui entouré ;
+        // l'échéance du voyageur au guichet barrée d'une croix rouge (elle change avec le voyageur).
+        void Calendar(Rect r)
+        {
+            var cal = UIKit.Place(UIKit.Node("Calendrier", cash), r.x, r.y, r.width, r.height);
+            UIKit.Stretch(UIKit.Rect(cal, "Fond", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform);
+            var era = s.Era;
+            var front = s.Phase == Phase.Day ? WaitingRoom.Counter(s) : null;
+            int due = front != null ? front.Delai : -1;
+            int last = s.OpenDays.Count > 0 ? s.OpenDays.Max() : s.Day;
+            string[] names = { "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche" };
+            int offset = Mathf.Max(0, Array.IndexOf(names, era.Weekday(1).ToLowerInvariant()));
+            int cells = Mathf.Min(era.dates.Count, Mathf.Max(last, Mathf.Max(due, s.Day))) + offset;
+            int rows = Mathf.Max(1, Mathf.CeilToInt(cells / 7f));
+
+            var first = era.Date(1).Split(' ');
+            string month = first.Length >= 4 ? Cap(first[2]) + " " + first[3] : "";
+            const float titleH = 16, headH = 12, padX = 3;
+            float cw = (r.width - 2 * padX) / 7f, rh = Mathf.Max(10, (r.height - 4 - titleH - headH) / rows);
+            UIKit.LabelAt(cal, month, Serif, 15, Ink, 0, 1, r.width, titleH, TextAnchor.MiddleCenter);
+            string[] letters = { "L", "M", "M", "J", "V", "S", "D" };
+            for (int i = 0; i < 7; i++)
+                UIKit.LabelAt(cal, letters[i], Serif, 13, EraTheme.Hex("#555555"), padX + i * cw, titleH, cw, headH, TextAnchor.MiddleCenter);
+
+            var marks = UIKit.Shape(cal, "Marques", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
+            int size = Mathf.Clamp(Mathf.RoundToInt(rh * 0.75f), 10, 19);
+            for (int d = 1; d <= era.dates.Count && d + offset - 1 < rows * 7; d++)
+            {
+                int cell = d + offset - 1;
+                float x = padX + (cell % 7) * cw, y = titleH + headH + (cell / 7) * rh;
+                var parts = era.Date(d).Split(' ');
+                string num = parts.Length >= 2 ? parts[1] : d.ToString();
+                bool open = s.IsOpen(d);
+                UIKit.LabelAt(cal, num, Serif, size, open ? Ink : EraTheme.Hex("#A0A0A0"), x, y, cw, rh, TextAnchor.MiddleCenter);
+                var c = new Vector2(x + cw / 2, y + rh / 2);
+                if (d == s.Day)
+                {
+                    // aujourd'hui : un ovale à l'encre
+                    var ring = new List<Vector2>();
+                    for (int k = 0; k < 24; k++) { float an = k * Mathf.PI * 2 / 24; ring.Add(c + new Vector2(Mathf.Cos(an) * cw * 0.48f, Mathf.Sin(an) * rh * 0.46f)); }
+                    marks.Polyline(ring, 1.5f, Ink, 0, 0, true);
+                }
+                if (d == due)
+                {
+                    float hx = Mathf.Min(cw, rh) * 0.36f;
+                    marks.Line(c + new Vector2(-hx, -hx), c + new Vector2(hx, hx), 2.2f, DueRed);
+                    marks.Line(c + new Vector2(hx, -hx), c + new Vector2(-hx, hx), 2.2f, DueRed);
+                }
+            }
+            // les marques passent devant les chiffres
+            marks.transform.SetAsLastSibling();
         }
 
         void PanelText(Art a, string text, int size, Color color, Rect src, float spacing)
@@ -1622,6 +1721,7 @@ namespace BureauCarbone
         public void Escape()
         {
             if (modal != null) { CloseModal(); return; }
+            if (letterOpen) { CloseLetter(); return; }
             if (s == null || !Playing) return;
             selCard = null; selPax = null; hold.Card = null; armed = null;
             Say(null);

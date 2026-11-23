@@ -79,6 +79,14 @@ namespace BureauCarbone
             if (strokeWidth > 0 && stroke.a > 0) Polyline(pts, strokeWidth, stroke, 0, 0, true);
         }
 
+        // Un cercle vide : seulement le trait (Disc avec un fond transparent donnerait un disque plein de la couleur du trait).
+        public void Ring(Vector2 c, float r, Color stroke, float strokeWidth)
+        {
+            var pts = new List<Vector2>(48);
+            for (int k = 0; k < 48; k++) { float a = k * Mathf.PI * 2f / 48; pts.Add(c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r); }
+            Polyline(pts, strokeWidth, stroke, 0, 0, true);
+        }
+
         public void Disc(Vector2 c, float r, Color fill, Color stroke, float strokeWidth)
         {
             if (strokeWidth > 0 && stroke.a > 0) Circle(c, r + strokeWidth / 2f, stroke);

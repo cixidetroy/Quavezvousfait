@@ -62,4 +62,31 @@ namespace BureauCarbone
             if (shadow != null) shadow.color = new Color(0, 0, 0, 0.25f * s);
         }
     }
+
+    // La lettre qui se replie : elle file vers l'enveloppe en rapetissant (0,25 s), puis disparaît.
+    public class FoldAway : MonoBehaviour
+    {
+        public Vector3 target;
+        Vector3 from, scale0;
+        float t;
+        CanvasGroup cg;
+
+        void Start()
+        {
+            from = transform.position;
+            scale0 = transform.localScale;
+            cg = gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+        }
+
+        void Update()
+        {
+            t = Mathf.Min(1, t + Time.unscaledDeltaTime / 0.25f);
+            float s = t * t * (3f - 2f * t);
+            transform.position = Vector3.Lerp(from, target, s);
+            transform.localScale = scale0 * Mathf.Lerp(1f, 0.07f, s);
+            cg.alpha = Mathf.Lerp(1f, 0.4f, s);
+            if (t >= 1) Destroy(gameObject);
+        }
+    }
 }

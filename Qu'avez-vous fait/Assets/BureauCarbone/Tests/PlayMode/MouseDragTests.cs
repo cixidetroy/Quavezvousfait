@@ -40,8 +40,8 @@ namespace BureauCarbone.Tests
 
         IEnumerator Click(Vector2 at)
         {
-            Move(mouse.position, at);
-            yield return null;
+            // la souris simulée perd parfois un déplacement : on recommence jusqu'à ce qu'elle soit au bon endroit
+            for (int i = 0; i < 10 && (mouse.position.ReadValue() - at).sqrMagnitude >= 1; i++) { Move(mouse.position, at); yield return null; yield return null; }
             Press(mouse.leftButton);
             yield return null;
             Release(mouse.leftButton);
@@ -83,8 +83,14 @@ namespace BureauCarbone.Tests
             }
             // au guichet, quelqu'un qui ne va pas à Anvers : sinon il monterait tout seul à la pose du ticket
             var other = s.Waiting.First(t => t != marie && t.Ville != "anv");
+            // Marie juste derrière lui : la file n'affiche que 3 personnes
+            WaitingRoom.Call(s, marie);
             WaitingRoom.Call(s, other);
             v.Refresh();
+            yield return null;
+            // la lettre du voyageur au guichet s'ouvre toute seule ; le premier clic (le glisser du ticket) la replie
+            Assert.IsTrue(v.LetterOpen, "la lettre s'ouvre quand un nouveau voyageur arrive au guichet");
+            UiFlowTests.Shot("souris-0-lettre");
             yield return null;
             var edge = s.Era.Troncon("bru-anv-r");
             var mid = MapView.Along(MapView.EdgePts(s.Era, edge), 0.6f);
@@ -120,16 +126,21 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, s.Routes[0].Legs.Count);
             UiFlowTests.Shot("souris-4-fin");
 
-            // 5. la bulle du guichet est courte ; le « + » déplie l'histoire
+            // 5. la lettre (23 nov.) : déjà lue, elle attend en enveloppe sur le bordereau ; un clic la rouvre, un autre la replie
             other.OnBench = false;
             WaitingRoom.Call(s, other);
             v.Refresh();
             yield return null;
-            var plus = v.FindByName("Bouton + son histoire");
-            Assert.IsNotNull(plus, "bulle courte par défaut");
-            yield return Click(GameView.ScreenCenter(plus));
-            UiFlowTests.Shot("souris-5-histoire");
-            Assert.IsNotNull(v.FindByName("Bouton − refermer"), "l'histoire est dépliée");
+            Assert.IsFalse(v.LetterOpen, "une lettre déjà lue ne se rouvre pas toute seule");
+            var env = v.FindByName("Enveloppe");
+            Assert.IsNotNull(env, "l'enveloppe est sur le bordereau");
+            yield return Click(GameView.ScreenCenter(env));
+            Assert.IsTrue(v.LetterOpen, "un clic sur l'enveloppe rouvre la lettre");
+            Assert.IsNotNull(v.FindByName("Lettre de " + other.Who));
+            UiFlowTests.Shot("souris-5-lettre");
+            yield return null;
+            yield return Click(GameView.ScreenCenter(v.FindByName("Caisse")));
+            Assert.IsFalse(v.LetterOpen, "un clic ailleurs la replie");
         }
     }
 }

@@ -52,6 +52,9 @@ namespace BureauCarbone
 
         void Update()
         {
+            // la lettre ouverte se replie au premier clic, où qu'il soit (le clic sert aussi à ce qu'il y a dessous)
+            var mouse = Mouse.current;
+            if (view != null && mouse != null && mouse.leftButton.wasPressedThisFrame) view.PointerPressed();
             var kb = Keyboard.current;
             if (kb == null || view == null) return;
             if (kb.f5Key.wasPressedThisFrame) view.Restart();
