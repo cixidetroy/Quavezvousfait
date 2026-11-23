@@ -279,7 +279,7 @@ namespace BureauCarbone
                     {
                         var pax = p;
                         bool wrong = !RouteBuilder.Serves(r, p);
-                        Badge(c.x + 64, c.y + 14 + (ri * 2 + j) * 20, Short(p) + (wrong ? " · mauvaise ville" : " · " + era.Weekday(p.Delai)) + "  ×",
+                        Badge(c.x + 64, c.y + 14 + (ri * 2 + j) * 20, Short(p) + (wrong ? " · correspondance" : " · " + era.Weekday(p.Delai)) + "  ×",
                             Color.white, wrong ? th.Bad : col, () => Unboard?.Invoke(r, pax));
                         j++;
                     }
@@ -289,7 +289,7 @@ namespace BureauCarbone
                 {
                     var m0 = Along(EdgePts(era, r.Legs[0].Edge), 0.5f);
                     string line = fit.WrongCity
-                        ? "Mauvaise ville : descend à " + era.NomVille(fit.Dest) + ", " + era.Weekday(fit.Arrival) + " soir · billet gardé, pas de bonus"
+                        ? "Correspondance : descend à " + era.NomVille(fit.Dest) + ", " + era.Weekday(fit.Arrival) + " soir, puis attend un autre trajet"
                         : "Ici : " + era.NomVille(h.Pax.Ville) + ", " + era.Weekday(fit.Arrival) + " soir" + (fit.OnTime ? " · à l’heure" : " · en retard");
                     Badge(m0.x, m0.y + 50, line, Color.white, fit.OnTime ? col : th.Bad, null);
                 }
@@ -303,8 +303,22 @@ namespace BureauCarbone
                 bool over = h.HoverEdge == kv.Key;
                 routeG.Polyline(pts, over ? 12 : 8, Fade(th.Hi, over ? 0.85f : 0.45f));
                 var mid = Along(pts, 0.55f);
-                Badge(mid.x, mid.y + 18, (kv.Value.Route != null ? "suite du trajet" : "nouveau trajet") + " · " + kv.Value.Days + " j",
+                Badge(mid.x, mid.y + 18, (kv.Value.Route != null ? "suite du trajet" : kv.Value.Transfer ? "correspondance" : "nouveau trajet") + " · " + kv.Value.Days + " j",
                     over ? th.Hi : Color.white, over ? Color.white : th.Ink, null);
+            }
+
+            // correspondances : qui attend (ou va arriver) dans quelle ville, en attendant un nouveau trajet qui en part
+            foreach (var g in s.Transfers.GroupBy(t => t.At))
+            {
+                var c = City(era, g.Key);
+                int j = 0;
+                foreach (var p in g)
+                {
+                    string when = p.Ready > s.Day ? "arrive " + era.Weekday(p.Ready) : "attend";
+                    Badge(c.x, c.y - 30 - j * 20, Short(p) + " " + when + " · → " + era.NomVille(p.Ville), th.Hi, Color.white, null);
+                    j++;
+                }
+                if (h.Card != null) Badge(c.x, c.y + 24, "DÉPART", th.Ink, Color.white, null);
             }
 
             // villes

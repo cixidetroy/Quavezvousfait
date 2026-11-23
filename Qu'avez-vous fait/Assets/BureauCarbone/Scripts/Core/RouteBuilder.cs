@@ -10,6 +10,7 @@ namespace BureauCarbone
         public Route Route;   // trajet prolongé, ou null pour un nouveau trajet
         public string From, To;
         public int Dep, Days;
+        public bool Transfer;  // nouveau trajet depuis une correspondance (pas depuis Bruxelles)
     }
 
     public class PaxFit
@@ -43,11 +44,12 @@ namespace BureauCarbone
                 var o = e.Autre(r.End);
                 if (o != null && !r.Cities().Contains(o)) { route = r; break; }
             }
-            string from = route != null ? route.End : (e.Touche("bru") ? "bru" : null);
-            if (from == null) return new CardFit { Why = "Un trajet part de Bruxelles : pose d’abord une carte sur un tronçon qui touche Bruxelles, ou au bout d’un trajet." };
+            // sinon : un nouveau trajet depuis Bruxelles, ou depuis une ville où quelqu'un attend sa correspondance
+            string from = route != null ? route.End : e.Touche("bru") ? "bru" : TransferCities(s).FirstOrDefault(e.Touche);
+            if (from == null) return new CardFit { Why = "Un trajet part de Bruxelles, ou d’une ville où un voyageur attend sa correspondance : pose d’abord une carte sur un tronçon qui en part, ou au bout d’un trajet." };
 
             // pas de limite de date : un trajet parti va toujours jusqu'au bout, même après le dernier jour (GDD 1840 v6)
-            int dep = route != null ? NextDeparture(s, route) : s.Day;
+            int dep = route != null ? NextDeparture(s, route) : StartDay(s, from);
             if (s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
             if (route != null)
             {
@@ -58,11 +60,34 @@ namespace BureauCarbone
             }
 
             int speed = card.T.vitesse + (s.ExpressNext ? 1 : 0);
-            return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = LegDays(e.longueur, speed) };
+            return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = LegDays(e.longueur, speed), Transfer = route == null && from != "bru" };
         }
 
         // Un tronçon qui prolonge un trajet part quand le précédent arrive.
-        public static int NextDeparture(GameState s, Route r) => s.Day + r.Legs.Sum(l => l.Days);
+        public static int NextDeparture(GameState s, Route r) => r.StartDay + r.Legs.Sum(l => l.Days);
+
+        // ---------------------------------------------------------------- correspondances
+
+        // Les villes où quelqu'un attend (ou va attendre) sa correspondance, sans être déjà sur un nouveau trajet.
+        public static System.Collections.Generic.IEnumerable<string> TransferCities(GameState s) => s.Transfers.Select(t => t.At).Distinct();
+
+        public static System.Collections.Generic.IEnumerable<Traveler> WaitingAt(GameState s, string city) => s.Transfers.Where(t => t.At == city);
+
+        // Départ d'un nouveau trajet : ce soir depuis Bruxelles ; depuis une correspondance, le soir qui suit l'arrivée
+        // du premier voyageur qui y attend (comme un tronçon qui en prolonge un autre), et jamais avant ce soir.
+        public static int StartDay(GameState s, string city)
+        {
+            if (city == "bru") return s.Day;
+            var here = WaitingAt(s, city).ToList();
+            return here.Count == 0 ? s.Day : Math.Max(s.Day, here.Min(t => t.Ready) + 1);
+        }
+
+        // Remet un voyageur là d'où il est monté : sa correspondance, ou la salle d'attente.
+        static void SendBack(GameState s, Traveler p)
+        {
+            if (p.At != null) { if (!s.Transfers.Contains(p)) s.Transfers.Add(p); }
+            else s.Waiting.Add(p);
+        }
 
         public static Result Place(GameState s, Card card, TronconData e)
         {
@@ -71,13 +96,20 @@ namespace BureauCarbone
             var route = f.Route;
             if (route == null)
             {
-                route = new Route { Id = s.NextUid(), Color = FreeColor(s) };
+                route = new Route { Id = s.NextUid(), Color = FreeColor(s), Start = f.From, StartDay = f.Dep };
                 s.Routes.Add(route);
             }
             route.Legs.Add(new Leg { Edge = e, From = f.From, To = f.To, Card = card, Days = f.Days, Dep = f.Dep, Cost = card.Cost });
             s.ExpressNext = false;
-            return Result.Yes(card.Name + " : " + s.Era.NomVille(f.From) + " → " + s.Era.NomVille(f.To) + ", " + Jours(f.Days)
-                + ". Glisse maintenant des voyageurs sur ce trajet.");
+            string head = card.Name + " : " + s.Era.NomVille(f.From) + " → " + s.Era.NomVille(f.To) + ", " + Jours(f.Days);
+            if (!f.Transfer) return Result.Yes(head + ". Glisse maintenant des voyageurs sur ce trajet.");
+
+            // une correspondance : ceux qui attendent dans cette ville montent, tant qu'il y a de la place
+            var boarded = new System.Collections.Generic.List<string>();
+            foreach (var t in WaitingAt(s, f.From).ToList())
+                if (CheckPax(s, t, route).Ok) { s.Transfers.Remove(t); route.Pax.Add(t); boarded.Add(t.Who); }
+            return Result.Yes(head + ", départ " + s.Era.Weekday(f.Dep) + " soir. Correspondance : "
+                + (boarded.Count > 0 ? string.Join(", ", boarded) + " monte" + (boarded.Count > 1 ? "nt." : ".") : "personne ne tient dans " + card.Name + "."));
         }
 
         static int FreeColor(GameState s)
@@ -109,12 +141,18 @@ namespace BureauCarbone
             return ArrivalAt(s, r, idx);
         }
 
-        static int ArrivalAt(GameState s, Route r, int idx) => s.Day + r.Legs.Take(idx).Sum(l => l.Days) - 1;
+        static int ArrivalAt(GameState s, Route r, int idx) => r.StartDay + r.Legs.Take(idx).Sum(l => l.Days) - 1;
 
-        // Un trajet qui ne passe pas par la ville est accepté (GDD v6, mauvaise ville) : la personne va jusqu'au terminus,
-        // le billet est encaissé au départ et gardé, pas de bonus.
+        // Un trajet qui ne passe pas par sa ville est accepté : la personne descend au terminus et y attend une correspondance.
+        // Si personne ne vient la chercher avant la fin, c'est la « mauvaise ville » du GDD v6 (billet gardé, pas de bonus).
+        // On ne monte que là où l'on est : à Bruxelles depuis la salle d'attente, ou dans la ville de sa correspondance.
         public static PaxFit CheckPax(GameState s, Traveler t, Route r)
         {
+            string here = t.At ?? "bru";
+            if (here != r.Start)
+                return new PaxFit { Why = t.At != null
+                    ? t.Who + " attend sa correspondance à " + s.Era.NomVille(t.At) + " : pose un ticket sur un tronçon qui part de " + s.Era.NomVille(t.At) + "."
+                    : "Ce trajet part de " + s.Era.NomVille(r.Start) + " : seuls ceux qui y attendent leur correspondance peuvent y monter." };
             int idx = Stop(r, t);
             for (int i = 0; i < idx; i++)
             {
@@ -129,16 +167,17 @@ namespace BureauCarbone
 
         public static Result Board(GameState s, Traveler t, Route r)
         {
-            if (!s.Waiting.Contains(t)) return Result.No("Cette personne n’est plus dans la salle d’attente.");
+            if (!s.Waiting.Contains(t) && !s.Transfers.Contains(t)) return Result.No("Cette personne n’est plus dans la salle d’attente.");
             if (!s.Routes.Contains(r)) return Result.No("Un trajet parti ne peut plus être annulé.");
             var k = CheckPax(s, t, r);
             if (!k.Ok) return Result.No(k.Why);
             s.Waiting.Remove(t);
+            s.Transfers.Remove(t);
             t.OnBench = false;
             r.Pax.Add(t);
             if (k.WrongCity)
-                return Result.Yes("MAUVAISE VILLE : ce trajet ne passe pas par " + s.Era.NomVille(t.Ville) + ". " + t.Who + " descendra à " + s.Era.NomVille(k.Dest)
-                    + ", " + s.Era.Weekday(k.Arrival) + " soir : billet gardé, pas de bonus.");
+                return Result.Yes("CORRESPONDANCE : ce trajet ne va pas jusqu’à " + s.Era.NomVille(t.Ville) + ". " + t.Who + " descendra à " + s.Era.NomVille(k.Dest)
+                    + ", " + s.Era.Weekday(k.Arrival) + " soir, et y attendra un autre trajet.");
             return Result.Yes(t.Who + " monte : " + s.Era.NomVille(t.Ville) + ", " + s.Era.Weekday(k.Arrival) + " soir" + (k.OnTime ? ", à l’heure." : ", EN RETARD."));
         }
 
@@ -147,8 +186,8 @@ namespace BureauCarbone
         {
             if (!s.Routes.Contains(r)) return Result.No("Un trajet parti ne peut plus être annulé.");
             if (!r.Pax.Remove(t)) return Result.No(null);
-            s.Waiting.Add(t);
-            return Result.Yes(t.Who + " retourne dans la salle d’attente.");
+            SendBack(s, t);
+            return Result.Yes(t.At != null ? t.Who + " attend de nouveau à " + s.Era.NomVille(t.At) + "." : t.Who + " retourne dans la salle d’attente.");
         }
 
         // Cliquer l'étiquette d'un tronçon le retire, avec tous ceux qui le suivent.
@@ -160,9 +199,9 @@ namespace BureauCarbone
             var served = r.Pax.Where(p => Serves(r, p)).ToList();
             r.Legs.RemoveRange(legIndex, r.Legs.Count - legIndex);
             var back = r.Legs.Count == 0 ? r.Pax.ToList() : served.Where(p => !Serves(r, p)).ToList();
-            foreach (var p in back) { r.Pax.Remove(p); s.Waiting.Add(p); }
+            foreach (var p in back) { r.Pax.Remove(p); SendBack(s, p); }
             if (r.Legs.Count == 0) s.Routes.Remove(r);
-            return Result.Yes(back.Count > 0 ? back.Count + (back.Count > 1 ? " voyageurs retournent" : " voyageur retourne") + " dans la salle d’attente." : "Tronçon retiré.");
+            return Result.Yes(back.Count > 0 ? back.Count + (back.Count > 1 ? " voyageurs retournent" : " voyageur retourne") + (r.FromBrussels ? " dans la salle d’attente." : " attendre leur correspondance.") : "Tronçon retiré.");
         }
 
         public static string Jours(int n) => n + " jour" + (n > 1 ? "s" : "");

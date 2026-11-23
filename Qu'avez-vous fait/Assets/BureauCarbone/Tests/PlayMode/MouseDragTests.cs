@@ -71,8 +71,17 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
 
-            var marie = s.Waiting.First(t => t.Cas.fil == "vdb");   // Anvers
-            var other = s.Waiting.First(t => t != marie);            // Sœur Agathe, Gand
+            // Marie (Anvers) : les cas du lundi sont tirés au hasard, on la fait venir si elle n'est pas là
+            var marie = s.Waiting.FirstOrDefault(t => t.Cas.id == "D12");
+            if (marie == null)
+            {
+                var c = s.Era.cas.First(x => x.id == "D12");
+                marie = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = c.Echeance(s.Day) };
+                s.Waiting.Add(marie);
+                v.Refresh();
+                yield return null;
+            }
+            var other = s.Waiting.First(t => t != marie);
             var edge = s.Era.Troncon("bru-anv-r");
             var mid = MapView.Along(MapView.EdgePts(s.Era, edge), 0.6f);
 

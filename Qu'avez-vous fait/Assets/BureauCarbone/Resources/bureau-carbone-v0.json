@@ -23,7 +23,30 @@
                                        },
                        "seuilPollution":  4,
                        "seuilEtranger":  3,
-                       "fileLeSoir":  "reste"
+                       "fileLeSoir":  "reste",
+                       "visages":  {
+                                       "f":  [
+                                                 1,
+                                                 2,
+                                                 3,
+                                                 5,
+                                                 10
+                                             ],
+                                       "m":  [
+                                                 4,
+                                                 8,
+                                                 9,
+                                                 11,
+                                                 12
+                                             ],
+                                       "fille":  [
+                                                     6
+                                                 ],
+                                       "garcon":  [
+                                                      7
+                                                  ],
+                                       "nombre":  12
+                                   }
                    },
     "epoques":  [
                     {
@@ -522,6 +545,9 @@
                                         "requiert":  "",
                                         "ville":  "gan",
                                         "jour":  1,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  1,
                                         "delai":  0,
@@ -536,7 +562,8 @@
                                         "texteRefus":  "Henri quitte le bureau pour trouver un autre moyen de rejoindre Gand.",
                                         "texteBanc":  "Henri guette les nouvelles de l’enfant, puis se tait quand elles arrivent.",
                                         "echo1960":  "Peeters arrivé à temps : le petit Martens a grandi avec le souvenir du médecin et a choisi la médecine. Dans tous les autres cas (retard, mauvaise ville, refus, banc, fin du jour 9) : il a grandi avec des poumons fragiles et a suivi une autre voie.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D02",
@@ -548,6 +575,9 @@
                                         "requiert":  "",
                                         "ville":  "gan",
                                         "jour":  1,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -562,7 +592,8 @@
                                         "texteRefus":  "Agathe accepte calmement le refus et cherche un autre bureau.",
                                         "texteBanc":  "Agathe continue d’attendre sans se plaindre, même quand sa mission devient urgente.",
                                         "echo1960":  "Son aide apparaît dans les souvenirs familiaux plutôt que dans les archives officielles. Elle incarne la part invisible des soins collectifs.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D12",
@@ -574,6 +605,9 @@
                                         "requiert":  "",
                                         "ville":  "anv",
                                         "jour":  1,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -588,7 +622,8 @@
                                         "texteRefus":  "Marie cherche une autre place avant le départ du navire.",
                                         "texteBanc":  "Marie hésite à rejoindre Jan, de peur de lui faire regretter son départ.",
                                         "echo1960":  "Une correspondance fraternelle, plus ou moins apaisée, illustre l’expérience intime des départs internationaux.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D13",
@@ -600,6 +635,9 @@
                                         "requiert":  "",
                                         "ville":  "par",
                                         "jour":  1,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  2,
                                         "fenetre":  6,
                                         "delai":  0,
@@ -614,7 +652,8 @@
                                         "texteRefus":  "Les Verhaegen cherchent une autre compagnie avant leur première.",
                                         "texteBanc":  "Élise s’impatiente, tandis que Mathieu commence à imaginer un théâtre à Bruxelles.",
                                         "echo1960":  "Une affiche peut évoquer une carrière parisienne, un duo séparé ou une petite compagnie bruxelloise.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "D03",
@@ -626,6 +665,9 @@
                                         "requiert":  "",
                                         "ville":  "gan",
                                         "jour":  2,
+                                        "apres":  "D01",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -640,7 +682,8 @@
                                         "texteRefus":  "Hélène cherche aussitôt une autre liaison pour tenir sa promesse.",
                                         "texteBanc":  "Hélène attend en silence, craignant de décevoir encore sa sœur.",
                                         "echo1960":  "Hélène arrivée à temps : les deux sœurs se sont reparlé et la famille s’en souvient. Sinon : elles sont restées éloignées.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D04",
@@ -652,6 +695,9 @@
                                         "requiert":  "",
                                         "ville":  "lon",
                                         "jour":  2,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  3,
                                         "fenetre":  3,
                                         "delai":  0,
@@ -666,7 +712,8 @@
                                         "texteRefus":  "Delcourt se tourne vers un concurrent pour atteindre Londres.",
                                         "texteBanc":  "Delcourt rappelle que des ouvriers dépendent de son entreprise.",
                                         "echo1960":  "Son nom survit dans l’histoire industrielle de Gand : grand employeur, entreprise endettée, filature transformée ou disparue. Le contexte dépend aussi d’Hargreaves et des fileuses.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D07",
@@ -678,6 +725,9 @@
                                         "requiert":  "",
                                         "ville":  "lil",
                                         "jour":  2,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -692,7 +742,8 @@
                                         "texteRefus":  "Joseph essaie sa chance auprès d’un autre transporteur.",
                                         "texteBanc":  "Joseph se demande si une occasion manquée rétrécit toujours le monde.",
                                         "echo1960":  "Ses journaux peuvent contredire les archives de la filature et rappeler que l’histoire officielle est aussi une histoire imprimée.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D14",
@@ -704,6 +755,9 @@
                                         "requiert":  "",
                                         "ville":  "ost",
                                         "jour":  2,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  2,
                                         "fenetre":  3,
                                         "delai":  0,
@@ -718,7 +772,8 @@
                                         "texteRefus":  "Les Dewitte repartent déçus et cherchent à reporter leur voyage.",
                                         "texteBanc":  "Clara plaisante en disant qu’elle dessinera la mer avant de la voir.",
                                         "echo1960":  "Pas de grand destin transgénérationnel imposé. Leur cas montre que les petits plaisirs comptent et que les transports polluants servent aussi les voyageurs ordinaires.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D05",
@@ -730,6 +785,9 @@
                                         "requiert":  "",
                                         "ville":  "lon",
                                         "jour":  3,
+                                        "apres":  "D04|D06",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  3,
                                         "delai":  0,
@@ -744,7 +802,8 @@
                                         "texteRefus":  "Hargreaves cherche un autre transport sans garantir le crédit.",
                                         "texteBanc":  "Hargreaves voit chaque heure perdue comme une occasion offerte aux autres.",
                                         "echo1960":  "Un prêt autrefois célébré comme une réussite peut être relu comme le début d’une dépendance financière durable.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D08",
@@ -756,6 +815,9 @@
                                         "requiert":  "",
                                         "ville":  "par",
                                         "jour":  3,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  4,
                                         "delai":  0,
@@ -770,7 +832,8 @@
                                         "texteRefus":  "Émile quitte le guichet, indigné, pour rejoindre Paris autrement.",
                                         "texteBanc":  "Émile remplit son carnet en craignant qu’un autre ait la même idée.",
                                         "echo1960":  "Un procédé plus économe peut aussi avoir favorisé la diffusion des machines. Les archives peuvent présenter Émile comme seul inventeur, malgré le rôle d’Adèle.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D10",
@@ -782,6 +845,9 @@
                                         "requiert":  "",
                                         "ville":  "gan",
                                         "jour":  3,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  3,
                                         "fenetre":  1,
                                         "delai":  0,
@@ -796,7 +862,8 @@
                                         "texteRefus":  "Mme Claes renonce à confier ses élèves à cette agence.",
                                         "texteBanc":  "Les enfants posent de plus en plus de questions sur les promesses des adultes.",
                                         "echo1960":  "Leurs questions préfigurent la génération qui, en 1960, reçoit les machines en héritage et cherche comment en corriger les effets.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D20",
@@ -808,6 +875,9 @@
                                         "requiert":  "",
                                         "ville":  "nam",
                                         "jour":  3,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  true,
                                         "places":  1,
                                         "fenetre":  1,
                                         "delai":  0,
@@ -822,7 +892,8 @@
                                         "texteRefus":  "Le baron repart vexé, avec les moyens de voyager autrement.",
                                         "texteBanc":  "Le baron admet qu’attendre pourrait lui apprendre la patience.",
                                         "echo1960":  "Pas d’héritage majeur. Sa présence mesure, par contraste avec les autres, la capacité de l’argent à rendre une demande visible.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D06",
@@ -834,6 +905,9 @@
                                         "requiert":  "",
                                         "ville":  "gan",
                                         "jour":  4,
+                                        "apres":  "D04|D05",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  6,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -848,7 +922,8 @@
                                         "texteRefus":  "Louise emmène les cinq autres chercher six places ailleurs.",
                                         "texteBanc":  "Les fileuses se demandent si leur futur poste sera encore disponible.",
                                         "echo1960":  "Des descendants peuvent conserver deux mémoires opposées : celle de travailleuses qui ont enfin gagné un salaire, et celle d’une grève affaiblie par leur arrivée.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D09",
@@ -860,6 +935,9 @@
                                         "requiert":  "",
                                         "ville":  "par",
                                         "jour":  4,
+                                        "apres":  "D08",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  3,
                                         "delai":  0,
@@ -874,7 +952,8 @@
                                         "texteRefus":  "Adèle repart avec les documents qu’elle devait transmettre.",
                                         "texteBanc":  "Adèle craint qu’Émile ne lui fasse porter la faute de son oubli.",
                                         "echo1960":  "La publication officielle peut citer Émile seul alors que les carnets portent les corrections d’Adèle. Une réussite de transport n’efface pas une injustice de reconnaissance.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D11",
@@ -886,6 +965,9 @@
                                         "requiert":  "",
                                         "ville":  "gan",
                                         "jour":  4,
+                                        "apres":  "",
+                                        "semaine":  2,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  3,
                                         "delai":  0,
@@ -900,7 +982,8 @@
                                         "texteRefus":  "Paul rentre à la maison : la promesse de son parent est rompue.",
                                         "texteBanc":  "Paul prétend que rester au bureau n’est pas si grave.",
                                         "echo1960":  "Ses carnets et ses lettres sont la mémoire intime de l’agence. En 1960, ses descendants héritent de différentes façons de comprendre les obligations familiales et le droit de partir.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "garcon"
                                     },
                                     {
                                         "cle":  "D15",
@@ -912,6 +995,9 @@
                                         "requiert":  "",
                                         "ville":  "lon",
                                         "jour":  5,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  4,
                                         "fenetre":  4,
                                         "delai":  0,
@@ -926,7 +1012,8 @@
                                         "texteRefus":  "La famille cherche une autre solution avec ses bagages et sans logement.",
                                         "texteBanc":  "Rosa savoure le répit, tandis que ses parents s’inquiètent de leur avenir.",
                                         "echo1960":  "Des lettres et descendants témoignent d’une famille installée en Amérique, restée à Londres ou revenue en Belgique.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "D21",
@@ -938,6 +1025,9 @@
                                         "requiert":  "",
                                         "ville":  "lie",
                                         "jour":  5,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -952,7 +1042,8 @@
                                         "texteRefus":  "Charlotte cherche un autre trajet avant l’arrivée de l’huissier.",
                                         "texteBanc":  "Charlotte compte les parcelles qu’elle accepterait de vendre.",
                                         "echo1960":  "Registre foncier ou lettre sur la terre cédée.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D23",
@@ -964,6 +1055,9 @@
                                         "requiert":  "",
                                         "ville":  "lil",
                                         "jour":  5,
+                                        "apres":  "D04|D05|D06",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -978,7 +1072,8 @@
                                         "texteRefus":  "Catherine cherche un autre transport pour défendre la grève.",
                                         "texteBanc":  "Catherine apprend que certaines collègues ne peuvent plus attendre.",
                                         "echo1960":  "Deux souvenirs ouvriers incompatibles, aucun n’efface l’autre.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D17",
@@ -990,6 +1085,9 @@
                                         "requiert":  "",
                                         "ville":  "lie",
                                         "jour":  6,
+                                        "apres":  "D21",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1004,7 +1102,8 @@
                                         "texteRefus":  "Halleux cherche un autre transport pour faire appliquer la décision.",
                                         "texteBanc":  "Halleux rappelle que son attente touche aussi la famille et la créancière.",
                                         "echo1960":  "Une trace de dossier dans les archives rappelle que légalité, justice et bienveillance ne se recouvrent pas toujours.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D22",
@@ -1016,6 +1115,9 @@
                                         "requiert":  "",
                                         "ville":  "lie",
                                         "jour":  6,
+                                        "apres":  "D21",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1030,7 +1132,8 @@
                                         "texteRefus":  "Marguerite cherche un autre moyen de parler à la famille débitrice.",
                                         "texteBanc":  "Marguerite s’inquiète du peu d’argent qu’il lui reste.",
                                         "echo1960":  "Deux versions du remboursement, dans des archives différentes.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D24",
@@ -1042,6 +1145,9 @@
                                         "requiert":  "",
                                         "ville":  "nam",
                                         "jour":  6,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1056,7 +1162,8 @@
                                         "texteRefus":  "Thomas cherche un autre moyen de rejoindre son rendez-vous.",
                                         "texteBanc":  "Thomas hésite après avoir reçu des nouvelles inquiétantes de la mine.",
                                         "echo1960":  "Un registre de mine complète les archives de la vapeur.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D16",
@@ -1068,6 +1175,9 @@
                                         "requiert":  "",
                                         "ville":  "ost",
                                         "jour":  7,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1082,7 +1192,8 @@
                                         "texteRefus":  "Pieter cherche un autre départ, malgré les craintes de son père.",
                                         "texteBanc":  "Pieter découvre qu’attendre est parfois plus pénible que partir.",
                                         "echo1960":  "Un registre maritime ou une carte postale évoque sa voie, à bord ou à terre.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "garcon"
                                     },
                                     {
                                         "cle":  "D18",
@@ -1094,6 +1205,9 @@
                                         "requiert":  "",
                                         "ville":  "lie",
                                         "jour":  7,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  2,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1108,7 +1222,8 @@
                                         "texteRefus":  "Maes et Adrien cherchent un autre transport, toujours soumis à l’ordre reçu.",
                                         "texteBanc":  "Adrien espère tout bas que l’armée finira par l’oublier.",
                                         "echo1960":  "Leur histoire fait écho aux futurs conflits entre obligations collectives et libertés individuelles.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D19",
@@ -1120,6 +1235,9 @@
                                         "requiert":  "",
                                         "ville":  "anv",
                                         "jour":  7,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  1,
                                         "delai":  0,
@@ -1134,7 +1252,8 @@
                                         "texteRefus":  "Armand Van Damme cherche une autre liaison avant qu’il ne soit trop tard.",
                                         "texteBanc":  "Le notaire répète qu’un acte légal n’est pas toujours un acte juste.",
                                         "echo1960":  "L’affaire peut survivre en archive secondaire, sans modifier une branche entière de 1960.",
-                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D25",
@@ -1146,6 +1265,9 @@
                                         "requiert":  "",
                                         "ville":  "anv",
                                         "jour":  8,
+                                        "apres":  "D19",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  1,
                                         "delai":  0,
@@ -1160,7 +1282,8 @@
                                         "texteRefus":  "Madeleine cherche une autre liaison, décidée à ne pas se taire.",
                                         "texteBanc":  "Madeleine hésite entre se battre pour l’héritage et renoncer.",
                                         "echo1960":  "Une lettre contredit la version des héritiers.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D26",
@@ -1172,6 +1295,9 @@
                                         "requiert":  "",
                                         "ville":  "lie",
                                         "jour":  8,
+                                        "apres":  "D18",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1186,7 +1312,8 @@
                                         "texteRefus":  "Anne cherche une autre voie pour défendre son fils.",
                                         "texteBanc":  "Anne se demande si protéger Adrien ferait peser le service sur un autre.",
                                         "echo1960":  "Lettre d’Adrien avec un récit non triomphal.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D29",
@@ -1198,6 +1325,9 @@
                                         "requiert":  "",
                                         "ville":  "lil",
                                         "jour":  8,
+                                        "apres":  "D04|D05|D06|D07",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1212,7 +1342,8 @@
                                         "texteRefus":  "Clémence tente une autre rédaction sans garantie de publication.",
                                         "texteBanc":  "Clémence relit les signatures et mesure le risque qu’elles représentent.",
                                         "echo1960":  "Coupure de presse contradictoire avec les archives officielles.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D27",
@@ -1224,6 +1355,9 @@
                                         "requiert":  "",
                                         "ville":  "anv",
                                         "jour":  9,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1238,7 +1372,8 @@
                                         "texteRefus":  "Lucie cherche de l’aide auprès d’une autre agence.",
                                         "texteBanc":  "Lucie propose son aide au bureau pour pouvoir patienter.",
                                         "echo1960":  "Message bref ; pas d’héritage majeur obligatoire.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "D28",
@@ -1250,6 +1385,9 @@
                                         "requiert":  "",
                                         "ville":  "ost",
                                         "jour":  9,
+                                        "apres":  "",
+                                        "semaine":  0,
+                                        "avecUrgence":  false,
                                         "places":  1,
                                         "fenetre":  2,
                                         "delai":  0,
@@ -1264,7 +1402,8 @@
                                         "texteRefus":  "Oscar cherche une autre liaison, sans avoir réglé ses dettes.",
                                         "texteBanc":  "Oscar reçoit une proposition de remboursement qu’il ne sait pas accepter.",
                                         "echo1960":  "Trace discrète d’un remboursement partiel ou d’un litige.",
-                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé"
+                                        "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
+                                        "visage":  "m"
                                     }
                                 ],
                         "familles":  [
@@ -1458,7 +1597,11 @@
                                         15,
                                         16,
                                         17
-                                    ]
+                                    ],
+                        "tirage":  {
+                                       "min":  2,
+                                       "max":  4
+                                   }
                     },
                     {
                         "id":  "1960",
@@ -2332,7 +2475,8 @@
                                         "replique":  "Mon avion pour Chicago part de Londres demain soir !",
                                         "texteOk":  "Mary rentre à Chicago avec une photo de la maison de Marie.",
                                         "texteKo":  "Mary rate son avion pour Chicago.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "mary-vandenberghe-ko",
@@ -2348,7 +2492,8 @@
                                         "replique":  "On dit que ma famille venait d\u0027Anvers…",
                                         "texteOk":  "Mary retrouve le nom de Marie dans un vieux registre.",
                                         "texteKo":  "Mary repart sans rien savoir de sa famille.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "les-soeurs-peeters",
@@ -2364,7 +2509,8 @@
                                         "replique":  "Nos premières vacances à la mer, sans les parents !",
                                         "texteOk":  "Les sœurs Peeters se baignent dans la mer du Nord.",
                                         "texteKo":  "Les vacances se passent sur le balcon, à Bruxelles.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "clinique-martens-ok",
@@ -2380,7 +2526,8 @@
                                         "replique":  "La petite Lise doit être opérée à Paris demain !",
                                         "texteOk":  "Lise est opérée à temps.",
                                         "texteKo":  "Lise est opérée trop tard. Elle s\u0027en remet mal.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "mme-martens-ko",
@@ -2396,7 +2543,8 @@
                                         "replique":  "Ma fille Lise est malade. On n\u0027a pas d\u0027argent.",
                                         "texteOk":  "Lise est soignée à temps.",
                                         "texteKo":  "Lise est soignée trop tard.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "m-janssens",
@@ -2412,7 +2560,8 @@
                                         "replique":  "Mon salon commence mercredi à Cologne.",
                                         "texteOk":  "M. Janssens signe trois contrats au salon de Cologne.",
                                         "texteKo":  "Le salon de Cologne ferme sans lui.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "delcourt-fils-ok",
@@ -2428,7 +2577,8 @@
                                         "replique":  "Nos échantillons doivent être à Milan avant vendredi !",
                                         "texteOk":  "Delcourt \u0026 Fils signe avec Milan. L\u0027usine double.",
                                         "texteKo":  "Delcourt \u0026 Fils perd le marché de Milan.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "mme-delcourt-ko",
@@ -2444,7 +2594,8 @@
                                         "replique":  "Une robe pour un mariage à Lille !",
                                         "texteOk":  "La robe arrive à temps pour le mariage.",
                                         "texteKo":  "La robe arrive après le mariage.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "pr-claire-lambert-ok",
@@ -2460,7 +2611,8 @@
                                         "replique":  "Je présente mes travaux à Rome dans trois jours.",
                                         "texteOk":  "Claire présente ses travaux à Rome.",
                                         "texteKo":  "Claire arrive à Rome après son exposé.",
-                                        "provisoire":  "textes de réussite et d\u0027échec écrits par le développeur, à relire"
+                                        "provisoire":  "textes de réussite et d\u0027échec écrits par le développeur, à relire",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "arlette",
@@ -2476,7 +2628,8 @@
                                         "replique":  "Je dois rejoindre mon équipage à Genève demain soir.",
                                         "texteOk":  "Arlette rejoint son équipage à Genève.",
                                         "texteKo":  "L\u0027équipage d\u0027Arlette décolle sans elle.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "le-choeur-de-sainte-gudule",
@@ -2492,7 +2645,8 @@
                                         "replique":  "Chanter à Rome pour Pâques !",
                                         "texteOk":  "Le chœur de Sainte-Gudule chante à Rome pour Pâques.",
                                         "texteKo":  "Le chœur chante Pâques à Bruxelles, comme chaque année.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "mme-willems-et-ses-deux-enfants",
@@ -2508,7 +2662,8 @@
                                         "replique":  "Les enfants veulent voir les tulipes.",
                                         "texteOk":  "Les enfants Willems courent dans les champs de tulipes.",
                                         "texteKo":  "Les tulipes resteront sur les cartes postales.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "marc",
@@ -2524,7 +2679,8 @@
                                         "replique":  "Mon concours à la Sorbonne, c\u0027est ce soir !",
                                         "texteOk":  "Marc passe son concours à la Sorbonne.",
                                         "texteKo":  "Marc arrive à la Sorbonne quand les copies sont ramassées.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "josiane",
@@ -2540,7 +2696,8 @@
                                         "replique":  "C\u0027est moi qui coiffe la mariée, samedi !",
                                         "texteOk":  "Josiane coiffe la mariée à Lille.",
                                         "texteKo":  "La mariée se coiffe seule.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "maurice",
@@ -2556,7 +2713,8 @@
                                         "replique":  "Mon premier jour dans les cuisines d\u0027un grand restaurant !",
                                         "texteOk":  "Maurice enfile sa première veste de cuisinier.",
                                         "texteKo":  "Le restaurant a pris un autre apprenti.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "mme-dubois",
@@ -2572,7 +2730,8 @@
                                         "replique":  "Pâques chez mes petits-enfants.",
                                         "texteOk":  "Mme Dubois fête Pâques avec ses petits-enfants.",
                                         "texteKo":  "Mme Dubois passe Pâques seule.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "trois-scouts-de-la-12e-bruxelles",
@@ -2588,7 +2747,8 @@
                                         "replique":  "Un camp de Pâques près d\u0027Anvers !",
                                         "texteOk":  "Les trois scouts plantent leur tente près d\u0027Anvers.",
                                         "texteKo":  "Le camp commence sans eux.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "garcon"
                                     }
                                 ],
                         "familles":  [
@@ -4000,7 +4160,8 @@
                                         "replique":  "Mon Erasmus commence à Lisbonne jeudi !",
                                         "texteOk":  "Noah arrive à Lisbonne. Sa grand-mère Mary lui a tout raconté.",
                                         "texteKo":  "Noah arrive trop tard. Il ne connaît encore personne.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "noah-vandenberghe-ko",
@@ -4016,7 +4177,8 @@
                                         "replique":  "Lisbonne, jeudi. Je pars seul, sans adresse.",
                                         "texteOk":  "Noah arrive à temps à Lisbonne.",
                                         "texteKo":  "Noah arrive trop tard, et seul.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "lea-et-tom",
@@ -4032,7 +4194,8 @@
                                         "replique":  "Un concert à Amsterdam demain soir !",
                                         "texteOk":  "Léa et Tom chantent au premier rang à Amsterdam.",
                                         "texteKo":  "Le concert est fini quand ils arrivent.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "clinique-martens-ok",
@@ -4048,7 +4211,8 @@
                                         "replique":  "Un greffon pour Yanis, 9 ans, opéré à Paris ce soir !",
                                         "texteOk":  "Yanis se réveille avec un rein neuf.",
                                         "texteKo":  "Yanis reste sur la liste d\u0027attente.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "hopital-de-gand-ko",
@@ -4064,7 +4228,8 @@
                                         "replique":  "Un greffon pour Yanis. Il doit être à Paris ce soir.",
                                         "texteOk":  "Yanis se réveille avec un rein neuf.",
                                         "texteKo":  "Yanis reste sur la liste d\u0027attente.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "m-verbeke",
@@ -4080,7 +4245,8 @@
                                         "replique":  "Réunion à Londres demain 9 h.",
                                         "texteOk":  "M. Verbeke est à l\u0027heure à sa réunion de Londres.",
                                         "texteKo":  "La réunion se fait sans M. Verbeke.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "groupe-delcourt-ok",
@@ -4096,7 +4262,8 @@
                                         "replique":  "Le PDG signe à Milan vendredi matin. Un jet ?",
                                         "texteOk":  "Le groupe Delcourt signe. Énorme prime.",
                                         "texteKo":  "Le groupe Delcourt change d\u0027agence.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "atelier-delcourt-ko",
@@ -4112,7 +4279,8 @@
                                         "replique":  "Une petite collection à livrer au salon de Paris.",
                                         "texteOk":  "L\u0027atelier Delcourt vend toute sa collection.",
                                         "texteKo":  "La collection arrive trop tard pour le salon.",
-                                        "provisoire":  ""
+                                        "provisoire":  "",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "les-parents-de-noah",
@@ -4128,7 +4296,8 @@
                                         "replique":  "On va voir Noah à Lisbonne ce week-end.",
                                         "texteOk":  "Les parents de Noah passent le week-end avec lui à Lisbonne.",
                                         "texteKo":  "Ils verront Noah en photo.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "yasmine",
@@ -4144,7 +4313,8 @@
                                         "replique":  "Mon atelier à Barcelone commence vendredi.",
                                         "texteOk":  "Yasmine commence son atelier à Barcelone.",
                                         "texteKo":  "Yasmine rate le premier jour de l\u0027atelier.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "dr-amina-diallo-ok",
@@ -4160,7 +4330,8 @@
                                         "replique":  "Je présente nos travaux sur la montée des eaux à New York, demain.",
                                         "texteOk":  "Amina présente ses travaux à New York.",
                                         "texteKo":  "Amina rate sa conférence à New York.",
-                                        "provisoire":  "textes de réussite et d\u0027échec écrits par le développeur, à relire"
+                                        "provisoire":  "textes de réussite et d\u0027échec écrits par le développeur, à relire",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "theo",
@@ -4176,7 +4347,8 @@
                                         "replique":  "Tu viens avec moi à la marche, samedi ?",
                                         "texteOk":  "Vous marchez ensemble à Paris.",
                                         "texteKo":  "Théo part seul à la marche.",
-                                        "provisoire":  "prime 0 F comme Paul (proposition : c\u0027est ton fils) ; textes à relire"
+                                        "provisoire":  "prime 0 F comme Paul (proposition : c\u0027est ton fils) ; textes à relire",
+                                        "visage":  "garcon"
                                     },
                                     {
                                         "cle":  "potager-de-la-friche-delcourt",
@@ -4192,7 +4364,8 @@
                                         "replique":  "30 kg de semences anciennes. Petit budget, grandes convictions !",
                                         "texteOk":  "Les semences arrivent à la banque de graines.",
                                         "texteKo":  "Les semences arrivent trop tard.",
-                                        "provisoire":  "textes de réussite et d\u0027échec écrits par le développeur, à relire"
+                                        "provisoire":  "textes de réussite et d\u0027échec écrits par le développeur, à relire",
+                                        "visage":  ""
                                     },
                                     {
                                         "cle":  "kevin-et-deux-copains",
@@ -4208,7 +4381,8 @@
                                         "replique":  "Un match à Paris samedi !",
                                         "texteOk":  "Kevin et ses copains chantent dans le stade, à Paris.",
                                         "texteKo":  "Ils regardent le match à la télé.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "mme-lemaire-et-son-mari",
@@ -4224,7 +4398,8 @@
                                         "replique":  "Un bal à Vienne, on y va depuis cinquante ans.",
                                         "texteOk":  "Les Lemaire ouvrent le bal à Vienne, comme depuis cinquante ans.",
                                         "texteKo":  "Pour la première fois en cinquante ans, ils manquent le bal.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "f"
                                     },
                                     {
                                         "cle":  "hugo",
@@ -4240,7 +4415,8 @@
                                         "replique":  "Mon premier jour de stage au port d\u0027Anvers.",
                                         "texteOk":  "Hugo commence son stage au port d\u0027Anvers.",
                                         "texteKo":  "Hugo commence son stage avec un jour de retard.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "les-mertens",
@@ -4256,7 +4432,8 @@
                                         "replique":  "Toute notre vie dans trois valises.",
                                         "texteOk":  "Les Mertens posent leurs trois valises à Amsterdam.",
                                         "texteKo":  "Les Mertens dorment à l\u0027hôtel en attendant leurs valises.",
-                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie"
+                                        "provisoire":  "textes proposés le 18 nov., à relire par Sophie",
+                                        "visage":  ""
                                     }
                                 ],
                         "familles":  [

@@ -651,12 +651,9 @@ namespace BureauCarbone
             }
         }
 
-        // Les dessins des voyageurs (12 visages de Melissa), toujours le même pour un même cas.
-        Art Face(Traveler t)
-        {
-            int i = Mathf.Max(0, s.Era.cas.IndexOf(t.Cas));
-            return MelissaArt.Get("perso/" + (i % 12 + 1) + th.Portraits);
-        }
+        // Les dessins des voyageurs (12 visages de Melissa) : choisi à l'arrivée selon le type du cas (femme, homme, fille,
+        // garçon), jamais deux fois le même dans la salle et sur les trajets du jour (GameState.AssignFace).
+        Art Face(Traveler t) => MelissaArt.Get("perso/" + s.AssignFace(t) + th.Portraits);
 
         void DepuisHier(Transform parent, float x, float y)
         {
@@ -714,7 +711,9 @@ namespace BureauCarbone
         {
             if (!Playing) return;
             if (seated != null) { Apply(RouteBuilder.Unboard(s, r, seated)); return; }
-            var t = selPax ?? WaitingRoom.Counter(s);
+            // un trajet de correspondance ne prend que ceux qui attendent dans sa ville de départ
+            var t = !r.FromBrussels ? RouteBuilder.WaitingAt(s, r.Start).FirstOrDefault() : selPax ?? WaitingRoom.Counter(s);
+            if (t == null && !r.FromBrussels) { Say("Personne n’attend de correspondance à " + s.Era.NomVille(r.Start) + ".", true); RenderMsg(); return; }
             if (t == null) { Say("Personne n’attend au guichet.", true); RenderMsg(); return; }
             selPax = null;
             Apply(RouteBuilder.Board(s, t, r));
@@ -1025,6 +1024,7 @@ namespace BureauCarbone
             string sum = ready == 0 ? "Aucun trajet ne partira" : ready + (ready > 1 ? " trajets partiront" : " trajet partira") + " ce soir";
             if (empty > 0) sum += " · " + empty + " vide" + (empty > 1 ? "s" : "") + " : annulé" + (empty > 1 ? "s" : "");
             if (s.Trips.Count > 0) sum += " · en route : " + s.Trips.Count;
+            if (s.Transfers.Count > 0) sum += " · en correspondance : " + s.Transfers.Count;
             if (s.LastTurn) sum = "Dernier jour : ceux qui attendent seront refusés · " + sum;
             else if (s.NextOpenDay(s.Day) > s.Day + 1) sum = "Fin de la semaine · " + sum;
             hv.tip = Tip(zone, sum, ZoneW / 2, -4, Ink).gameObject;

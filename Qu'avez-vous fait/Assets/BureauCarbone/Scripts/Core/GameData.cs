@@ -45,6 +45,27 @@ namespace BureauCarbone
         // "reste" = ils reviennent le lendemain, sans perte de bonus ; "banc" = ils passent la nuit sur le banc (−pertePrimeBanc par nuit) ;
         // "part" = ils s'en vont (règle du proto v2, toujours utilisée par les époques sans calendrier : 1960, 2020).
         public string fileLeSoir = "reste";
+        // Les 12 visages de Melissa (Resources/Melissa/perso/1NB.png… 12C.png), rangés par type (voir CasData.visage).
+        public VisagesData visages = new VisagesData();
+    }
+
+    [Serializable]
+    public class VisagesData
+    {
+        public List<int> f = new List<int> { 1, 2, 3, 5, 10 };
+        public List<int> m = new List<int> { 4, 8, 9, 11, 12 };
+        public List<int> fille = new List<int> { 6 };
+        public List<int> garcon = new List<int> { 7 };
+        public int nombre = 12;  // visages dessinés, de 1 à nombre
+
+        public List<int> Liste(string type)
+        {
+            switch (type) { case "f": return f; case "m": return m; case "fille": return fille; case "garcon": return garcon; default: return null; }
+        }
+
+        // Faute de visage libre du bon type : un enfant peut prendre un visage d'adulte du même genre, pas l'inverse.
+        public List<int> Proche(string type) => type == "fille" ? f : type == "garcon" ? m : null;
+        public bool Enfant(int n) => fille.Contains(n) || garcon.Contains(n);
     }
 
     [Serializable]
@@ -75,6 +96,10 @@ namespace BureauCarbone
         // ouvert d'une semaine (le jeudi) est le jour du réaménagement du deck ; les autres jours fermés sont la pause.
         // Vide : tous les jours de 1 à parametres.journees sont ouverts, sans pause (1960, 2020).
         public List<int> ouverts = new List<int>();
+        // Tirage des cas (GDD 1840 v5, section 03 « aucun planning imposé ») : chaque jour ouvert, entre min et max nouveaux cas
+        // tirés au hasard parmi ceux qui peuvent venir (voir CasData.apres, semaine, avecUrgence). Absent ou max = 0 :
+        // chaque cas vient le jour ouvert donné par son champ « jour » (1960, 2020, et les tests).
+        public TirageData tirage;
         public List<VilleData> villes = new List<VilleData>();
         public List<TronconData> troncons = new List<TronconData>();
         public List<TransportData> transports = new List<TransportData>();
@@ -106,6 +131,14 @@ namespace BureauCarbone
             for (int d = 1; d <= journees; d++) l.Add(d);
             return l;
         }
+    }
+
+    [Serializable]
+    public class TirageData
+    {
+        public int min = 2, max = 4;   // nouveaux cas par jour ouvert
+
+        public static bool Actif(EpoqueData e) => e.tirage != null && e.tirage.max > 0 && e.ouverts != null && e.ouverts.Count > 0;
     }
 
     [Serializable]
@@ -181,7 +214,13 @@ namespace BureauCarbone
         public string ville;
         public string id;          // identifiant stable du GDD (D01 à D29 en 1840)
         public string arc;         // fil narratif du GDD (martens, filature, dumont…), pour les retours à venir
-        public int jour;           // jour OUVERT où la personne se présente (1 à 9 en 1840 : jour 4 = lundi de la semaine 2)
+        public int jour;           // jour OUVERT où la personne se présente, sans tirage (1 à 9 en 1840 : jour 4 = lundi de la semaine 2)
+        // Avec tirage (GDD 1840 v5, section 03) :
+        public string apres;       // CONDITIONNEL : ids séparés par « | » ; vient seulement après qu'UN d'eux s'est présenté un jour d'avant
+        public int semaine;        // PIVOT : ne vient que cette semaine-là (1, 2, 3), et vient forcément (au plus tard son dernier jour)
+        public bool avecUrgence;   // PIVOT : ne vient qu'un jour où un autre cas doit arriver le jour même (fenêtre 1)
+
+        public string[] Apres => string.IsNullOrEmpty(apres) ? new string[0] : apres.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
         public int places;
         public int fenetre;        // GDD v6 : N jours du calendrier, apparition et pause comprises (J+1 = le jour même)
         public int delai;          // sans fenêtre (1960, 2020) : dernier jour à l'heure, en jour du calendrier
@@ -192,6 +231,8 @@ namespace BureauCarbone
         // issues courtes du GDD v6 (une phrase) ; texteOk = à temps. Vide : texteKo à la place.
         public string texteRetard, texteMauvaiseVille, texteRefus, texteBanc, echo1960;
         public string provisoire;  // ce qui reste à décider pour ce cas
+        // Visage : "f", "m", "fille", "garcon", un numéro de dessin ("7") pour l'imposer, ou vide (n'importe lequel).
+        public string visage;
 
         public bool EstFamille => !string.IsNullOrEmpty(fil);
 

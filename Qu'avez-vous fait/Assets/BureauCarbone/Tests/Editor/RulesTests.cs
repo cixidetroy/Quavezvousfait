@@ -582,11 +582,73 @@ namespace BureauCarbone.Tests
 
         // ---------------------------------------------------------------- GDD 1840 v6
 
+        // Sans tirage : chaque cas vient le jour de son champ « jour » (les tests de règles ont besoin de savoir qui est là).
         static GameState New1840()
         {
-            var s = DayFlow.NewGame(RealData(), "1840", "La poste", new Dictionary<string, string>(), 11);
+            var d = RealData();
+            d.Epoque("1840").tirage = null;
+            var s = DayFlow.NewGame(d, "1840", "La poste", new Dictionary<string, string>(), 11);
             s.Money = 200; // les tests ne dépendent pas de la caisse
             return s;
+        }
+
+        // Visages : jamais deux fois le même dessin dans la salle (tant qu'il y a moins de 12 personnes), et du bon type.
+        [Test]
+        public void FacesAreDistinctAndMatchTheCase()
+        {
+            var d = RealData();
+            var v = d.parametres.visages;
+            Assert.IsTrue(d.Epoque("1840").cas.All(c => c.visage == "" || v.Liste(c.visage) != null), "type de visage connu");
+            Assert.AreEqual("garcon", d.Epoque("1840").cas.First(c => c.id == "D11").visage, "Paul est un garçon");
+            for (int seed = 1; seed <= 200; seed++)
+            {
+                var s = DayFlow.NewGame(d, "1840", "La poste", new Dictionary<string, string>(), seed);
+                foreach (var t in s.Waiting)
+                {
+                    var type = t.Cas.visage;
+                    if (type == "f" || type == "m") CollectionAssert.Contains(v.Liste(type), t.Visage, "graine " + seed + " : " + t.Who);
+                    if (type == "garcon") Assert.IsTrue(v.garcon.Contains(t.Visage) || v.m.Contains(t.Visage), "graine " + seed + " : " + t.Who);
+                }
+                while (s.Phase != Phase.End)
+                {
+                    if (s.Phase == Phase.Day && s.Waiting.Count <= v.nombre)
+                        Assert.AreEqual(s.Waiting.Count, s.Waiting.Select(t => t.Visage).Distinct().Count(), "graine " + seed + ", jour " + s.Day + " : deux fois le même visage");
+                    if (s.Phase == Phase.Day) DayFlow.Evening(s); else DayFlow.Night(s);
+                }
+            }
+        }
+
+        // Tirage (GDD 1840 v5, section 03) : 2 à 4 nouveaux par jour ouvert, au hasard, avec les conditions des cas.
+        [Test]
+        public void DrawTwoToFourCasesPerDayWithConditions()
+        {
+            var d = RealData();
+            var e = d.Epoque("1840");
+            Assert.AreEqual(2, e.tirage.min);
+            Assert.AreEqual(4, e.tirage.max);
+            var firstDays = new HashSet<string>();
+            for (int seed = 1; seed <= 300; seed++)
+            {
+                var s = DayFlow.NewGame(d, "1840", "La poste", new Dictionary<string, string>(), seed);
+                firstDays.Add(string.Join(",", s.Waiting.Select(t => t.Cas.id).OrderBy(x => x)));
+                while (s.Phase != Phase.End)
+                {
+                    if (s.Phase == Phase.Day) DayFlow.Evening(s); else DayFlow.Night(s);
+                }
+                var byTurn = s.Presented.GroupBy(kv => kv.Value).ToDictionary(g => g.Key, g => g.Select(kv => e.cas.First(c => c.cle == kv.Key)).ToList());
+                for (int turn = 1; turn <= 9; turn++)
+                {
+                    var today = byTurn.TryGetValue(turn, out var l) ? l : new List<CasData>();
+                    Assert.That(today.Count, Is.InRange(2, 4), "graine " + seed + ", jour " + turn);
+                    if (today.Any(c => c.avecUrgence))
+                        Assert.IsTrue(today.Any(c => c.fenetre == 1 && !c.avecUrgence), "graine " + seed + " : le baron vient avec une autre urgence");
+                }
+                Assert.IsTrue(s.Presented.TryGetValue("D11", out var paul) && paul >= 4 && paul <= 6, "graine " + seed + " : Paul vient en semaine 2");
+                foreach (var c in e.cas.Where(c => c.Apres.Length > 0 && s.Presented.ContainsKey(c.cle)))
+                    Assert.IsTrue(c.Apres.Any(id => s.Presented.TryGetValue(e.cas.First(o => o.id == id).cle, out var t) && t < s.Presented[c.cle]),
+                        "graine " + seed + " : " + c.qui + " vient après " + c.apres);
+            }
+            Assert.Greater(firstDays.Count, 20, "le premier jour change d'une partie à l'autre");
         }
 
         // Joue les jours sans rien faire jusqu'au jour ouvert « turn ».
@@ -737,10 +799,10 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(WaitingRoom.ToBench(s, marie).Ok, "pas de banc après un refus");
         }
 
-        // Mauvaise ville : billet encaissé au départ et gardé, pas de bonus ; descend au terminus.
-        // Un trajet qui passe par la bonne ville y dépose la personne automatiquement.
+        // Un trajet qui ne passe pas par sa ville : la personne descend au terminus et y attend une correspondance.
+        // Billet encaissé au premier départ ; si personne ne vient la chercher, « mauvaise ville » à la fin (billet gardé, pas de bonus).
         [Test]
-        public void WrongCityKeepsTicketWithoutBonus()
+        public void WrongCityBecomesATransferThenMauvaiseVilleAtTheEnd()
         {
             var s = New1840();
             var agathe = Case(s, "D02");  // Gand
@@ -752,14 +814,67 @@ namespace BureauCarbone.Tests
             Assert.AreEqual("anv", fit.Dest);
             var b = RouteBuilder.Board(s, agathe, r);
             Assert.IsTrue(b.Ok);
-            StringAssert.Contains("MAUVAISE VILLE", b.Message);
+            StringAssert.Contains("CORRESPONDANCE", b.Message);
             Assert.IsFalse(RouteBuilder.Board(s, marie, r).Ok, "le cavalier n'a qu'une place");
             int money = s.Money;
             DayFlow.Evening(s);
-            Assert.AreEqual(money + 2 - 2, s.Money, "billet 2 F gardé, cavalier −2 F, pas de bonus");
-            Assert.AreEqual(Issue.MauvaiseVille, s.Outcomes["D02"]);
+            Assert.AreEqual(money + 2 - 2, s.Money, "billet 2 F, cavalier −2 F, pas de bonus");
+            Assert.IsFalse(s.Outcomes.ContainsKey("D02"), "pas encore d'issue : elle attend à Anvers");
+            CollectionAssert.Contains(s.Transfers, agathe);
+            Assert.AreEqual("anv", agathe.At);
+            Assert.IsTrue(s.Night.Any(l => l.Contains("attend sa correspondance pour Gand")));
+            while (s.Phase != Phase.End) { if (s.Phase == Phase.Day) DayFlow.Evening(s); else DayFlow.Night(s); }
+            Assert.AreEqual(Issue.MauvaiseVille, s.Outcomes["D02"], "jamais repartie : mauvaise ville");
             Assert.AreEqual(1, s.Astray);
-            Assert.IsTrue(s.Night.Any(l => l.Contains("mauvaise ville (Anvers)")));
+        }
+
+        // La correspondance : le lendemain, un ticket posé depuis la ville où elle attend l'emmène ; le billet n'est pas payé deux fois.
+        [Test]
+        public void TransferNextDayReachesTheCityOnTime()
+        {
+            var s = New1840();
+            var agathe = Case(s, "D02");  // Gand, fenêtre 2 : au plus tard mardi (jour 2)
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("bru-anv-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Board(s, agathe, s.Routes[0]).Ok);
+            DayFlow.Evening(s);
+            DayFlow.Night(s);
+            Assert.AreEqual(2, s.Day);
+            s.Money = 200;
+
+            var marie = s.Waiting.FirstOrDefault(t => t.Cas.id == "D12");
+            var card = InHandOrGive(s, "cavalier");
+            var f = RouteBuilder.Check(s, card, s.Era.Troncon("anv-gan-r"));
+            Assert.IsTrue(f.Ok && f.Transfer, f.Why);
+            Assert.AreEqual("anv", f.From);
+            var p = RouteBuilder.Place(s, card, s.Era.Troncon("anv-gan-r"));
+            Assert.IsTrue(p.Ok, p.Message);
+            var r = s.Routes[0];
+            Assert.AreEqual("anv", r.Start);
+            CollectionAssert.Contains(r.Pax, agathe, "elle monte d'elle-même dans sa correspondance");
+            CollectionAssert.DoesNotContain(s.Transfers, agathe);
+            if (marie != null) Assert.IsFalse(RouteBuilder.CheckPax(s, marie, r).Ok, "on ne monte pas à Anvers depuis la salle de Bruxelles");
+
+            int money = s.Money;
+            DayFlow.Evening(s);
+            Assert.AreEqual(money - 2 + 5, s.Money, "pas de second billet, cavalier −2 F, bonus +5 F");
+            Assert.AreEqual(Issue.ATemps, s.Outcomes["D02"]);
+        }
+
+        // On peut préparer la correspondance avant que le premier trajet arrive : elle part le soir qui suit l'arrivée.
+        [Test]
+        public void TransferPlannedBeforeArrivalLeavesAfterIt()
+        {
+            var s = New1840();
+            var agathe = Case(s, "D02");
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-anv-r")).Ok); // 2 jours : arrive mardi
+            Assert.IsTrue(RouteBuilder.Board(s, agathe, s.Routes[0]).Ok);
+            DayFlow.Evening(s);
+            DayFlow.Night(s);
+            Assert.AreEqual(2, agathe.Ready, "arrive à Anvers mardi soir");
+            var f = RouteBuilder.Check(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("anv-gan-r"));
+            Assert.IsTrue(f.Ok, f.Why);
+            Assert.AreEqual(3, f.Dep, "la correspondance part mercredi soir");
+            Assert.IsFalse(RouteBuilder.Check(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("nam-par-r")).Ok, "personne n'attend à Namur");
         }
 
         [Test]

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 
 namespace BureauCarbone
@@ -12,12 +13,62 @@ namespace BureauCarbone
         public static void Morning(GameState s)
         {
             int turn = s.Turn;
-            foreach (var c in s.Era.cas)
+            var today = TirageData.Actif(s.Era) ? Draw(s, turn) : s.Era.cas.Where(c => c.jour == turn && c.Present(s.Variants)).ToList();
+            foreach (var c in today)
             {
-                if (c.jour != turn || !c.Present(s.Variants)) continue;
-                s.Waiting.Add(new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = c.Echeance(s.Day) });
+                s.Presented[c.cle] = turn;
+                var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = c.Echeance(s.Day) };
+                s.Waiting.Add(t);
+                s.AssignFace(t);
             }
         }
+
+        // Le tirage du jour (GDD 1840 v5, section 03) : entre tirage.min et tirage.max nouveaux cas, au hasard parmi ceux qui peuvent
+        // venir. Tous les cas ne viennent pas dans une partie. Conditions :
+        //  - CONDITIONNEL (apres) : un des cas nommés s'est présenté un jour ouvert d'avant (Hélène après Peeters…) ;
+        //  - PIVOT semaine : seulement cette semaine-là, et forcément (le dernier jour de la semaine s'il n'est pas encore venu) ;
+        //  - PIVOT avecUrgence : seulement un jour où un autre cas du jour doit arriver le jour même (le baron).
+        public static List<CasData> Draw(GameState s, int turn)
+        {
+            int week = s.WeekOf(turn);
+            var pool = s.Era.cas.Where(c => !s.Presented.ContainsKey(c.cle) && c.Present(s.Variants)
+                && (c.semaine <= 0 || c.semaine == week)
+                && (c.Apres.Length == 0 || c.Apres.Any(id => s.Era.cas.Any(o => o.id == id && s.Presented.TryGetValue(o.cle, out var t) && t < turn))))
+                .ToList();
+            s.Shuffle(pool);
+
+            int min = System.Math.Max(0, s.Era.tirage.min), max = System.Math.Max(min, s.Era.tirage.max);
+            int n = s.Rng.Next(min, max + 1);
+            // garder au moins « min » cas pour chacun des jours qui restent, en ne comptant que ceux qui pourront venir à coup sûr
+            // (pas les conditionnels dont aucun prérequis n'est venu, pas les pivots d'une semaine passée)
+            int sure = s.Era.cas.Count(c => !s.Presented.ContainsKey(c.cle) && c.Present(s.Variants)
+                && (c.semaine <= 0 || c.semaine >= week) && !c.avecUrgence
+                && (c.Apres.Length == 0 || c.Apres.Any(id => s.Era.cas.Any(o => o.id == id && s.Presented.ContainsKey(o.cle)))));
+            n = System.Math.Min(n, System.Math.Max(min, sure - min * (s.Turns - turn)));
+            var picks = pool.Where(c => c.semaine == week && s.LastTurnOfWeek(turn)).ToList(); // pivots de la semaine pas encore venus
+            bool wantsUrgencyPivot = false;
+            foreach (var c in pool)
+            {
+                if (picks.Count >= n) break;
+                if (picks.Contains(c)) continue;
+                if (c.avecUrgence) { wantsUrgencyPivot = true; continue; } // décidé à la fin, selon les urgences du jour
+                picks.Add(c);
+            }
+            if (wantsUrgencyPivot && picks.Any(Urgent))
+            {
+                var pivot = pool.First(c => c.avecUrgence);
+                if (picks.Count >= max)
+                {
+                    var drop = picks.LastOrDefault(c => !Urgent(c) && !(c.semaine == week && s.LastTurnOfWeek(turn)));
+                    if (drop != null) picks.Remove(drop);
+                }
+                if (picks.Count < max) picks.Add(pivot);
+            }
+            return picks;
+        }
+
+        // Doit arriver le jour même de sa venue (fenêtre 1, J+1).
+        static bool Urgent(CasData c) => c.fenetre == 1 && !c.avecUrgence;
 
         // Au guichet : la première personne de la file qui n'est pas sur le banc.
         public static Traveler Counter(GameState s) => s.Waiting.FirstOrDefault(t => !t.OnBench);

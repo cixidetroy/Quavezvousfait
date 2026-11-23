@@ -149,7 +149,9 @@ namespace BureauCarbone
             foreach (var r in s.Routes)
             {
                 if (r.Pax.Count == 0) { empty++; continue; }
-                int tickets = r.Pax.Sum(p => p.Cas.billet);
+                // le billet est encaissé une seule fois, au premier départ (pas à la correspondance)
+                int tickets = r.Pax.Where(p => !p.TicketPaid).Sum(p => p.Cas.billet);
+                foreach (var p in r.Pax) p.TicketPaid = true;
                 s.Money += tickets - r.Cost;
                 if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
                 s.ForeignServed += r.Pax.Count(p => p.Cas.etranger && RouteBuilder.Serves(r, p));
@@ -163,10 +165,16 @@ namespace BureauCarbone
                 foreach (var p in r.Pax)
                 {
                     var legs = r.Legs.Take(RouteBuilder.Stop(r, p)).ToList();
-                    var trip = new Trip { P = p, Legs = legs, T0 = s.Day, Total = legs.Sum(l => l.Days), Color = r.Color,
-                        Dest = RouteBuilder.StopCity(r, p), WrongCity = !RouteBuilder.Serves(r, p) };
+                    // sa ville n'est pas sur le trajet : il descend au terminus et y attend une correspondance
+                    bool transfer = !RouteBuilder.Serves(r, p);
+                    var trip = new Trip { P = p, Legs = legs, T0 = r.StartDay, Total = legs.Sum(l => l.Days), Color = r.Color,
+                        Dest = RouteBuilder.StopCity(r, p), Transfer = transfer };
                     s.Trips.Add(trip);
-                    if (trip.ArrivalDay > s.Day) s.Night.Add(p.Who + " part pour " + s.Era.NomVille(trip.Dest) + (trip.WrongCity ? " (mauvaise ville)" : "") + ", arrivée " + s.Era.Weekday(trip.ArrivalDay) + " soir.");
+                    if (transfer) { p.At = trip.Dest; p.Ready = trip.ArrivalDay; s.Transfers.Add(p); }
+                    else { p.At = null; }
+                    string when = r.StartDay > s.Day ? "départ " + s.Era.Weekday(r.StartDay) + " soir, " : "";
+                    if (transfer) s.Night.Add(p.Who + " part pour " + s.Era.NomVille(trip.Dest) + " (correspondance pour " + s.Era.NomVille(p.Ville) + "), " + when + "arrivée " + s.Era.Weekday(trip.ArrivalDay) + " soir.");
+                    else if (trip.ArrivalDay > s.Day) s.Night.Add(p.Who + " part pour " + s.Era.NomVille(trip.Dest) + ", " + when + "arrivée " + s.Era.Weekday(trip.ArrivalDay) + " soir.");
                 }
             }
             if (empty > 0) s.Night.Add(empty + (empty > 1 ? " trajets vides annulés" : " trajet vide annulé") + " (rien n’est payé).");
@@ -183,6 +191,12 @@ namespace BureauCarbone
                 if (tr.ArrivalDay > s.Day) continue;
                 s.Trips.Remove(tr);
                 var p = tr.P;
+                if (tr.Transfer)
+                {
+                    if (s.Transfers.Contains(p))
+                        s.Night.Add(p.Who + " arrive à " + s.Era.NomVille(tr.Dest) + " et attend sa correspondance pour " + s.Era.NomVille(p.Ville) + ".");
+                    continue;
+                }
                 string issue = tr.WrongCity ? Issue.MauvaiseVille : tr.ArrivalDay <= p.Delai ? Issue.ATemps : Issue.EnRetard;
                 int pay = issue == Issue.ATemps ? p.Prime : issue == Issue.EnRetard ? s.P.primeRetard : 0;
                 s.Money += pay;
@@ -299,6 +313,8 @@ namespace BureauCarbone
         {
             while (s.Trips.Count > 0) { s.Day = s.Trips.Min(t => t.ArrivalDay); Arrivals(s); }
             foreach (var t in s.Waiting.ToList()) { s.Waiting.Remove(t); s.Settle(t, Issue.Refuse); s.Record(t, Issue.Refuse); s.Refused++; }
+            // ceux qui attendent encore leur correspondance sont restés dans une autre ville : mauvaise ville (billet gardé, pas de bonus)
+            foreach (var t in s.Transfers.ToList()) { s.Transfers.Remove(t); s.Settle(t, Issue.MauvaiseVille); s.Record(t, Issue.MauvaiseVille); s.Astray++; }
             s.World = ChooseWorld(s);
             s.Phase = Phase.End;
         }

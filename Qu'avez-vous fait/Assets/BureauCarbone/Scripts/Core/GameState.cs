@@ -29,6 +29,11 @@ namespace BureauCarbone
         public bool BenchTonight;  // passe la nuit (ou la pause) sur le banc : −pertePrimeBanc par nuit
         public int Arrived;        // jour du calendrier où la personne s'est présentée
         public int Delai;          // dernier jour à l'heure, en jour du calendrier (apparition + fenêtre − 1)
+        public int Visage;         // dessin de Melissa (1 à 12), choisi à l'arrivée ; 0 = pas encore choisi
+        public bool TicketPaid;    // billet encaissé au premier départ (une correspondance ne le paie pas deux fois)
+        // Correspondance : un trajet l'a déposé (ou va le déposer) dans cette ville, qui n'est pas la sienne. Il y attend la suite.
+        public string At;
+        public int Ready;          // jour (soir) où il arrive dans cette ville
 
         public string Ville => Cas.ville;
         public int Places => Math.Max(1, Cas.places);
@@ -52,15 +57,19 @@ namespace BureauCarbone
         public int Color; // indice dans la palette de l'époque
         public readonly List<Leg> Legs = new List<Leg>();
         public readonly List<Traveler> Pax = new List<Traveler>();
+        // Départ : Bruxelles, ou la ville d'une correspondance (on n'y prend que ceux qui y attendent).
+        public string Start = "bru";
+        public int StartDay;   // jour (soir) du départ du premier tronçon
 
         public List<string> Cities()
         {
-            var c = new List<string> { "bru" };
+            var c = new List<string> { Start };
             foreach (var l in Legs) c.Add(l.To);
             return c;
         }
 
-        public string End => Legs.Count > 0 ? Legs[Legs.Count - 1].To : "bru";
+        public bool FromBrussels => Start == "bru";
+        public string End => Legs.Count > 0 ? Legs[Legs.Count - 1].To : Start;
         public int Cost => Legs.Sum(l => l.Cost);
     }
 
@@ -73,6 +82,7 @@ namespace BureauCarbone
         public int Color;  // couleur du trajet d'origine, pour la carte
         public string Dest;     // ville où la personne descend : la sienne, ou le terminus si le trajet n'y passe pas
         public bool WrongCity;  // le trajet ne passait pas par sa ville : billet gardé, pas de bonus
+        public bool Transfer;   // il descend avant sa ville et y attend une correspondance (pas encore d'issue)
         // Parti le soir du jour T0 : un trajet d'un jour arrive le soir même (la nuit compte pour ce jour-là),
         // un trajet de n jours arrive le jour T0 + n − 1. Les nuits de pause comptent.
         public int ArrivalDay => T0 + Total - 1;
@@ -138,6 +148,8 @@ namespace BureauCarbone
         public readonly List<Traveler> Waiting = new List<Traveler>(); // salle d'attente, banc compris
         public readonly List<Route> Routes = new List<Route>();         // trajets en préparation
         public readonly List<Trip> Trips = new List<Trip>();            // voyages en route
+        // En correspondance (arrivés ou en route vers une ville qui n'est pas la leur), pas encore sur un nouveau trajet.
+        public readonly List<Traveler> Transfers = new List<Traveler>();
         public readonly Dictionary<string, Fate> Fates = new Dictionary<string, Fate>();
         public readonly HashSet<string> Upgrades = new HashSet<string>(); // lignes achetées
         public readonly Dictionary<string, int> Smoke = new Dictionary<string, int>(); // fumée par ville de départ
@@ -159,6 +171,8 @@ namespace BureauCarbone
         // À enregistrer pour le niveau 2 (proto v2) : ce qui est arrivé à chaque cas, les départs vers l'étranger, le monde de 1960.
         public readonly Dictionary<string, string> Outcomes = new Dictionary<string, string>(); // clé du cas → une des Issue
         public int ForeignServed;
+        // Les cas déjà venus au guichet dans cette partie : clé du cas → jour ouvert de sa venue (1 à 9 en 1840).
+        public readonly Dictionary<string, int> Presented = new Dictionary<string, int>();
         public string World;   // pollution, etranger, sinon (null : pas encore choisi)
 
         public void Record(Traveler t, string outcome)
@@ -179,6 +193,14 @@ namespace BureauCarbone
         // Le jeudi : le lendemain du dernier jour ouvert d'une semaine, s'il est fermé. Seulement avec un calendrier.
         public bool IsDeckDay(int day) => Era.ouverts != null && Era.ouverts.Count > 0 && !IsOpen(day) && IsOpen(day - 1);
         public int NextOpenDay(int after) { foreach (var d in OpenDays) if (d > after) return d; return -1; }
+        // Semaines : suites de jours ouverts qui se suivent (1840 : jours ouverts 1-3 = semaine 1, 4-6 = semaine 2, 7-9 = semaine 3).
+        public int WeekOf(int turn)
+        {
+            int w = 1;
+            for (int i = 1; i < turn && i < OpenDays.Count; i++) if (OpenDays[i] - OpenDays[i - 1] > 1) w++;
+            return w;
+        }
+        public bool LastTurnOfWeek(int turn) => turn >= OpenDays.Count || OpenDays[turn] - OpenDays[turn - 1] > 1;
         public int PlannedCost => Routes.Sum(r => r.Cost);
         public int FreeMoney => Money - PlannedCost;
         public int SuieCount => Deck.Count(c => c.Kind == CardKind.Suie);
@@ -234,6 +256,30 @@ namespace BureauCarbone
         {
             if (!t.Family || Fates.ContainsKey(t.Cas.fil)) return;
             Fates[t.Cas.fil] = new Fate { Ok = issue == Issue.ATemps, Text = t.Cas.Texte(issue), Who = t.Who };
+        }
+
+        // Choisit le visage d'une personne qui arrive : un dessin de son type (femme, homme, fille, garçon) que personne d'autre
+        // dans la salle, sur le banc ou sur un trajet du jour n'a déjà. Faute de mieux : un visage proche, puis n'importe lequel de libre.
+        public int AssignFace(Traveler t)
+        {
+            if (t.Visage > 0) return t.Visage;
+            var v = P.visages ?? new VisagesData();
+            string type = t.Cas.visage ?? "";
+            if (int.TryParse(type, out var fixedFace) && fixedFace >= 1) return t.Visage = fixedFace;
+            var used = new HashSet<int>(Waiting.Concat(Transfers).Concat(Routes.SelectMany(r => r.Pax)).Where(o => o != t).Select(o => o.Visage));
+            var all = Enumerable.Range(1, Math.Max(1, v.nombre)).ToList();
+            var tries = new List<IEnumerable<int>>();
+            if (v.Liste(type) != null) tries.Add(v.Liste(type));
+            if (v.Proche(type) != null) tries.Add(v.Proche(type));
+            if (v.Liste(type) == null) tries.Add(all.Where(n => !v.Enfant(n))); // sans type : plutôt un adulte
+            tries.Add(all);
+            foreach (var pool in tries)
+            {
+                var free = pool.Where(n => n >= 1 && n <= v.nombre && !used.Contains(n)).ToList();
+                if (free.Count > 0) return t.Visage = free[Rng.Next(free.Count)];
+            }
+            var own = v.Liste(type) ?? all; // tout est pris : on accepte un double
+            return t.Visage = own[Rng.Next(own.Count)];
         }
 
         public bool EdgeOpen(TronconData e) => e.amelioration <= 0 || Upgrades.Contains(e.cle);
