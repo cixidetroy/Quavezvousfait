@@ -112,7 +112,40 @@ namespace BureauCarbone
             UIKit.LabelAt(screen, message, Ui, 18, th.Bad, 80, 280, 1120, 200);
         }
 
-        // ================================================================ menu
+        // ================================================================ accueil de Melissa (23 nov.)
+
+        // « Ouvrir le guichet » lance directement 1840 avec le deck « Le bureau » ; F5 ouvre l'écran de choix (dev).
+        public void ShowTitle()
+        {
+            s = null;
+            SetTheme("1840");
+            stageBg.color = TitleScreen.Paper;
+            TitleScreen.Build(board, SW, () =>
+            {
+                wEra = "1840";
+                var era = data.Epoque(wEra);
+                wDeck = era != null && era.decks.Any(dk => dk.nom == "Le bureau") ? "Le bureau" : era?.decks.FirstOrDefault()?.nom;
+                if (era != null) foreach (var f in VariantFamilies(era)) if (!wVariants.ContainsKey(wEra + f)) wVariants[wEra + f] = rnd.Next(2) == 0 ? "ok" : "ko";
+                StartGame();
+            }, ShowCredits);
+        }
+
+        // Le panneau des crédits : texte « credits » du fichier de données (à écrire), et un bouton pour fermer.
+        void ShowCredits()
+        {
+            CloseModal();
+            const float bw = 760, bh = 520;
+            modal = UIKit.Stretch(UIKit.Node("Fenêtre des crédits", modalLayer));
+            var veil = UIKit.Rect(modal, "Voile", new Color(0.08f, 0.08f, 0.08f, 0.45f), true);
+            UIKit.Stretch(veil.rectTransform);
+            Hover.On(veil.rectTransform).onClick = CloseModal;
+            var box = RoundPanel(modal, "Crédits", (SW - bw) / 2, (SH - bh) / 2, bw, bh, Color.white);
+            UIKit.LabelAt(box, "Crédits", Hand, 48, Ink, 32, 20, 500, 56, TextAnchor.MiddleLeft, FontStyle.Bold);
+            TextButton(box, "Fermer", bw - 32 - 130, 26, 130, 46, 28, CloseModal);
+            UIKit.LabelAt(box, data.credits ?? "", Hand, 26, Ink, 32, 96, bw - 64, bh - 128);
+        }
+
+        // ================================================================ menu (ancien, plus affiché au lancement)
 
         public void ShowMenu()
         {
@@ -207,7 +240,7 @@ namespace BureauCarbone
             }
 
             UIKit.MakeButton(screen, "Ouvrir l’agence", 1000, 640, 220, 54, th, StartGame, false, 22);
-            UIKit.MakeButton(screen, "Menu", 860, 640, 120, 54, th, ShowMenu, true, 18);
+            UIKit.MakeButton(screen, "Menu", 860, 640, 120, 54, th, ShowTitle, true, 18);
             UIKit.LabelAt(screen, "F5 : revenir ici · Échap : lâcher la carte ou la personne tenue · F8 : époque suivante (triche), Maj+F8 : précédente", Ui, 12, th.Muted, 62, 668, 780, 36);
         }
 
@@ -1093,8 +1126,12 @@ namespace BureauCarbone
         public void OpenDiscard()
         {
             if (s == null || s.Phase != Phase.Day || hold.Anim >= 0) return;
+            CardsWindow("Fenêtre de la défausse", "Défausse", s.Discard.ToList(), "Les cartes jouées les jours précédents. Elles reviennent dans la pioche quand elle est vide.");
+        }
+
+        void CardsWindow(string windowName, string title, List<Card> cards, string footer)
+        {
             CloseModal();
-            var cards = s.Discard.ToList();
             int n = cards.Count;
             int cols = n <= 2 ? Mathf.Max(1, n) : Mathf.Min(n, 4);
             float cw = n <= 2 ? 370 : (776 - 24 * (cols - 1)) / (float)cols, ch = cw * TicketH / TicketW;
@@ -1102,12 +1139,12 @@ namespace BureauCarbone
             float gridH = n == 0 ? 40 : rows * ch + (rows - 1) * 16;
             float dh = Mathf.Min(SH - 40, 24 + 48 + 18 + gridH + 18 + 30 + 24);
 
-            modal = UIKit.Stretch(UIKit.Node("Fenêtre de la défausse", modalLayer));
+            modal = UIKit.Stretch(UIKit.Node(windowName, modalLayer));
             var veil = UIKit.Rect(modal, "Voile", new Color(0.08f, 0.08f, 0.08f, 0.45f), true);
             UIKit.Stretch(veil.rectTransform);
             Hover.On(veil.rectTransform).onClick = CloseModal;
-            var box = RoundPanel(modal, "Défausse", 380, (SH - dh) / 2, 840, dh, Color.white);
-            UIKit.LabelAt(box, "Défausse · " + n + " carte" + (n > 1 ? "s" : ""), Hand, 40, Ink, 32, 24, 700, 48, TextAnchor.MiddleLeft, FontStyle.Bold);
+            var box = RoundPanel(modal, title, 380, (SH - dh) / 2, 840, dh, Color.white);
+            UIKit.LabelAt(box, title + " · " + n + " carte" + (n > 1 ? "s" : ""), Hand, 40, Ink, 32, 24, 700, 48, TextAnchor.MiddleLeft, FontStyle.Bold);
             var close = PlaceC(UIKit.Node("Fermer", box), 840 - 32 - 44, 26, 44, 44);
             UIKit.Stretch(UIKit.Rect(close, "Zone", Color.clear, true).rectTransform);
             var g = UIKit.Stretch(UIKit.Node("Icône", close)).gameObject.AddComponent<ShapeGraphic>();
@@ -1119,15 +1156,97 @@ namespace BureauCarbone
             ch2.scale = 1.12f;
             ch2.onClick = CloseModal;
 
-            if (n == 0) UIKit.LabelAt(box, "La défausse est vide.", Hand, 28, Ink, 32, 90, 776, 40, TextAnchor.MiddleLeft);
+            if (n == 0) UIKit.LabelAt(box, "Aucune carte.", Hand, 28, Ink, 32, 90, 776, 40, TextAnchor.MiddleLeft);
             for (int i = 0; i < n; i++)
             {
                 var t = Ticket(box, cards[i], 32 + (i % cols) * (cw + 24), 90 + (i / cols) * (ch + 16), TicketW, TicketH, false, null);
                 t.localScale = Vector3.one * (cw / TicketW);
                 t.anchoredPosition = new Vector2(32 + (i % cols) * (cw + 24) + cw / 2, -(90 + (i / cols) * (ch + 16) + ch / 2));
             }
-            UIKit.LabelAt(box, "Les cartes jouées les jours précédents. Elles reviennent dans la pioche quand elle est vide.",
+            UIKit.LabelAt(box, footer,
                 Hand, 22, EraTheme.Hex("#555555"), 32, dh - 54, 776, 30, TextAnchor.MiddleLeft);
+        }
+
+        // ---------------------------------------------------------------- le billet du soir (maquette D, 24 nov.)
+
+        Texture2D eveningShot;
+
+        // Photo de l'écran de jeu (640 x 360), réduite et adoucie (213 x 120) : agrandie, elle donne le fond flouté de la maquette.
+        // Rendue opaque : l'interface laisse de la transparence dans la photo, et l'écran net se verrait au travers.
+        void CaptureBackdrop()
+        {
+            const int bw = 640, bh = 360, k = 3, w = bw / k, h = bh / k;
+            var canvas = stage.GetComponentInParent<Canvas>().rootCanvas;
+            var rt = new RenderTexture(bw, bh, 24);
+            var camGo = new GameObject("Photo du soir");
+            var cam = camGo.AddComponent<Camera>();
+            cam.targetTexture = rt;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = th.Screen;
+            var mode = canvas.renderMode;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = cam;
+            canvas.planeDistance = 1;
+            Canvas.ForceUpdateCanvases();
+            cam.Render();
+            var prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var big = new Texture2D(bw, bh, TextureFormat.RGB24, false);
+            big.ReadPixels(new Rect(0, 0, bw, bh), 0, 0);
+            RenderTexture.active = prev;
+            canvas.renderMode = mode;
+            canvas.worldCamera = null;
+            UnityEngine.Object.DestroyImmediate(camGo);
+            rt.Release();
+            UnityEngine.Object.Destroy(rt);
+
+            // réduction par blocs de 3 x 3, puis un flou 3 x 3
+            var src = big.GetPixels32();
+            UnityEngine.Object.Destroy(big);
+            var small = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    int r = 0, g = 0, b = 0;
+                    for (int dy = 0; dy < k; dy++)
+                        for (int dx = 0; dx < k; dx++) { var p = src[(y * k + dy) * bw + x * k + dx]; r += p.r; g += p.g; b += p.b; }
+                    small[y * w + x] = new Color32((byte)(r / (k * k)), (byte)(g / (k * k)), (byte)(b / (k * k)), 255);
+                }
+            var soft = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    int r = 0, g = 0, b = 0, n = 0;
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            int xx = Mathf.Clamp(x + dx, 0, w - 1), yy = Mathf.Clamp(y + dy, 0, h - 1);
+                            var p = small[yy * w + xx]; r += p.r; g += p.g; b += p.b; n++;
+                        }
+                    soft[y * w + x] = new Color32((byte)(r / n), (byte)(g / n), (byte)(b / n), 255);
+                }
+            if (eveningShot == null) eveningShot = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "Écran de jeu flouté" };
+            eveningShot.SetPixels32(soft);
+            eveningShot.Apply(false);
+        }
+
+        void EveningChoicePanel()
+        {
+            UIKit.Clear(toastLayer); // la date du matin ne doit pas cacher le titre du soir
+            var root = UIKit.Place(UIKit.Node("Choix du soir", overlay), 0, 0, SW, SH);
+            root.localScale = Vector3.one * (W / SW);
+            EveningChoiceView.Build(root, eveningShot, Cap(s.Era.Date(s.Day)) + ", le soir", s.EveningPicks,
+                (p, c) => Ticket(p, c, 0, 0, TicketW, TicketH, false, null), s.Deck.Count,
+                c => Apply(DayFlow.ChooseEvening(s, c)),
+                () => Apply(DayFlow.ChooseEvening(s, null)),
+                OpenDeck);
+        }
+
+        // Le deck entier, dans la même fenêtre que la défausse.
+        public void OpenDeck()
+        {
+            if (s == null || hold.Anim >= 0) return;
+            CardsWindow("Fenêtre du deck", "Ton deck", s.Deck.ToList(), "Toutes tes cartes : pioche, main et défausse.");
         }
 
         void CloseModal()
@@ -1140,6 +1259,8 @@ namespace BureauCarbone
         {
             if (!Playing) return;
             selCard = null; selPax = null; hold.Card = null; hold.Pax = null;
+            // le choix du soir se fait sur l'écran de jeu flouté : on le photographie avant que la journée se termine
+            if (DayFlow.HasCalendar(s) && !s.LastTurn) { RenderAll(); CaptureBackdrop(); }
             DayFlow.Evening(s);
             Say(null);
             RenderAll();
@@ -1285,6 +1406,8 @@ namespace BureauCarbone
         // Le soir d'un jour ouvert (ce qui s'est passé), ou le jeudi : réaménagement du deck (comptoir, Suie, lignes).
         void Evening()
         {
+            // d'abord le billet du soir (1840), puis le récit de la soirée
+            if (s.Phase == Phase.Evening && s.EveningPicks.Count > 0) { EveningChoicePanel(); return; }
             bool deck = s.Phase == Phase.Deck, shop = deck || s.Shop.Count > 0;
             var veil = UIKit.Rect(overlay, "Voile", new Color(th.Paper.r, th.Paper.g, th.Paper.b, 0.85f), true);
             UIKit.Stretch(veil.rectTransform);

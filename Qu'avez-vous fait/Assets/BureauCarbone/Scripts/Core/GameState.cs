@@ -189,6 +189,7 @@ namespace BureauCarbone
         public Workshop Atelier;   // le jeudi d'une époque à calendrier ; null sinon
         // Télégraphe de 1840 (effet "peek") : les 2 cartes regardées, dont on garde une ; vide sinon.
         public readonly List<Card> Peek = new List<Card>();
+        public readonly List<Card> EveningPicks = new List<Card>(); // le soir d'un jour ouvert (1840) : un billet parmi 3, ou passer
         public readonly List<string> Night = new List<string>(); // ce qui s'est passé ce soir
 
         public int Delivered, Late, Astray, Refused, Lost; // à l'heure, en retard, mauvaise ville, refusés, repartis seuls

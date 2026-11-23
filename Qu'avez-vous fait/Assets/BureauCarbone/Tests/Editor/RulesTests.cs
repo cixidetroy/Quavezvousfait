@@ -628,6 +628,63 @@ namespace BureauCarbone.Tests
             return s;
         }
 
+        // 24 nov. : chaque soir de jour ouvert, un billet parmi 3 (2 rares, 1 commune, tous différents), ou passer
+        [Test]
+        public void EveningOffersOneTicketAmongThreeOrPass()
+        {
+            var s = New1840();
+            DayFlow.Evening(s);
+            Assert.AreEqual(3, s.EveningPicks.Count);
+            Assert.IsTrue(s.EveningPicks.All(c => c.Kind == CardKind.Transport), "pas d'action pour l'instant");
+            Assert.AreEqual(2, s.EveningPicks.Count(c => c.T.rarete == "rare"));
+            Assert.AreEqual(1, s.EveningPicks.Count(c => c.T.rarete != "rare"));
+            Assert.AreEqual(3, s.EveningPicks.Select(c => c.T.cle).Distinct().Count());
+
+            int deck = s.Deck.Count;
+            var pick = s.EveningPicks[0];
+            Assert.IsFalse(DayFlow.ChooseEvening(s, DayFlow.MakeCard(s, "cavalier")).Ok, "seulement un des 3 billets");
+            Assert.IsTrue(DayFlow.ChooseEvening(s, pick).Ok);
+            Assert.AreEqual(deck + 1, s.Deck.Count);
+            Assert.IsTrue(s.Discard.Contains(pick), "le billet rejoint le deck par la défausse");
+            Assert.AreEqual(0, s.EveningPicks.Count);
+            Assert.IsFalse(DayFlow.ChooseEvening(s, null).Ok, "un seul choix par soir");
+
+            // le lendemain soir : passer ne change rien au deck
+            DayFlow.Night(s);
+            DayFlow.Evening(s);
+            Assert.AreEqual(3, s.EveningPicks.Count);
+            deck = s.Deck.Count;
+            Assert.IsTrue(DayFlow.ChooseEvening(s, null).Ok);
+            Assert.AreEqual(deck, s.Deck.Count);
+
+            // aller au lit sans choisir, c'est passer
+            DayFlow.Night(s);
+            DayFlow.Evening(s);
+            deck = s.Deck.Count;
+            DayFlow.Night(s);
+            Assert.AreEqual(0, s.EveningPicks.Count);
+            Assert.AreEqual(deck, s.Deck.Count);
+        }
+
+        [Test]
+        public void NoEveningTicketOnTheLastDayNorWithoutCalendar()
+        {
+            var s = New1840();
+            while (!s.LastTurn)
+            {
+                DayFlow.Evening(s);
+                DayFlow.Night(s);
+                if (s.Phase == Phase.Deck) DayFlow.Night(s);
+            }
+            DayFlow.Evening(s);
+            Assert.AreEqual(0, s.EveningPicks.Count, "le soir du dernier jour n'est pas encore décidé");
+
+            var d = RealData();
+            var s60 = DayFlow.NewGame(d, "1960", d.Epoque("1960").decks[0].nom, new Dictionary<string, string>(), 3);
+            DayFlow.Evening(s60);
+            Assert.AreEqual(0, s60.EveningPicks.Count, "1960 garde le comptoir du soir");
+        }
+
         // Visages : jamais deux fois le même dessin dans la salle (tant qu'il y a moins de 12 personnes), et du bon type.
         [Test]
         public void FacesAreDistinctAndMatchTheCase()

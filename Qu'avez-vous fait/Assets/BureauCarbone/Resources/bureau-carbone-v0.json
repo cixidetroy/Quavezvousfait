@@ -1,5 +1,6 @@
 {
     "version":  "proto 1840 version 3 du 22 novembre 2026 (GDD v6 : 29 cas, 9 jours ouverts sur 3 semaines ; 1960 et 2020 inchangés)",
+    "credits":  "",
     "parametres":  {
                        "journees":  6,
                        "argentMatin":  6,
@@ -49,7 +50,9 @@
                                    },
                        "emplacementsAmelioration":  2,
                        "choixJeudi":  3,
-                       "raresJeudi":  2
+                       "raresJeudi":  2,
+                       "choixSoir":  3,
+                       "raresSoir":  2
                    },
     "epoques":  [
                     {

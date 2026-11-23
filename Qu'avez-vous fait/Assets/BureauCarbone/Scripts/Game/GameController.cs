@@ -24,7 +24,7 @@ namespace BureauCarbone
                 return;
             }
             view = new GameView(this, data);
-            view.ShowMenu();
+            view.ShowTitle();
         }
 
         GameData Load(out string error)

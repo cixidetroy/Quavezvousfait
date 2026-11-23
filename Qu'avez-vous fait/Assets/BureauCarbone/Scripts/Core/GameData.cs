@@ -10,6 +10,7 @@ namespace BureauCarbone
     public class GameData
     {
         public string version;
+        public string credits = "";   // texte du panneau « Crédits » de l'accueil (à écrire)
         public Parametres parametres;
         public List<EpoqueData> epoques = new List<EpoqueData>();
 
@@ -51,6 +52,8 @@ namespace BureauCarbone
         public int emplacementsAmelioration = 2; // améliorations par carte (le même effet peut être pris 2 fois)
         public int choixJeudi = 3;               // cartes proposées le jeudi (on en prend une, gratuitement)
         public int raresJeudi = 2;               // dont rares ; les autres sont communes
+        public int choixSoir = 3;                // le soir d'un jour ouvert (24 nov.) : billets proposés
+        public int raresSoir = 2;                // dont rares ; les autres sont communes
     }
 
     [Serializable]

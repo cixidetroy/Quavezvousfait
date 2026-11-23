@@ -200,6 +200,48 @@ namespace BureauCarbone
             s.ShopOpen = false;
             s.Shop.Clear();
             if (!HasCalendar(s) && !s.LastTurn) OpenShop(s);
+            // 1840 : chaque soir de jour ouvert, un billet parmi 3 (24 nov.) ; pas encore le soir du dernier jour
+            if (HasCalendar(s) && !s.LastTurn) OpenEveningChoice(s);
+        }
+
+        // ---------------------------------------------------------------- le billet du soir (24 nov.)
+
+        // 3 transports différents : 2 rares et 1 commune (réglages choixSoir, raresSoir). Pas d'action pour l'instant.
+        public static void OpenEveningChoice(GameState s)
+        {
+            s.EveningPicks.Clear();
+            s.EveningPicks.AddRange(DrawPicks(s, s.P.choixSoir, s.P.raresSoir));
+        }
+
+        // Le joueur prend un billet (gratuit, il rejoint le deck par la défausse) ou passe (card = null).
+        public static Result ChooseEvening(GameState s, Card card)
+        {
+            if (s.Phase != Phase.Evening || s.EveningPicks.Count == 0) return Result.No(null);
+            if (card != null && !s.EveningPicks.Contains(card)) return Result.No(null);
+            s.EveningPicks.Clear();
+            if (card == null) return Result.Yes("Aucun billet ce soir.");
+            s.Gain(card);
+            return Result.Yes(card.Name + " rejoint ton deck.");
+        }
+
+        // n transports différents, dont « rares » rares et le reste parmi les autres ; s'il en manque, n'importe lesquels.
+        static List<Card> DrawPicks(GameState s, int n, int rares)
+        {
+            var picks = new List<Card>();
+            var used = new HashSet<string>();
+            string Rar(TransportData t) => string.IsNullOrEmpty(t.rarete) ? "commune" : t.rarete;
+            void Take(Func<TransportData, bool> ok, int k)
+            {
+                var pool = s.Era.transports.Where(t => ok(t) && !used.Contains(t.cle)).ToList();
+                s.Shuffle(pool);
+                foreach (var t in pool.Take(Math.Max(0, k))) { used.Add(t.cle); picks.Add(s.MakeTransport(t)); }
+            }
+            Take(t => Rar(t) == "rare", Math.Min(rares, n));
+            Take(t => Rar(t) != "rare", n - picks.Count);
+            Take(t => true, n - picks.Count);
+            // l'ordre à l'écran ne trahit pas la rareté
+            s.Shuffle(picks);
+            return picks;
         }
 
         public static bool HasCalendar(GameState s) => s.Era.ouverts != null && s.Era.ouverts.Count > 0;
@@ -426,6 +468,7 @@ namespace BureauCarbone
             int target = NightTarget(s);
             s.ShopOpen = false;
             s.Atelier = null;
+            s.EveningPicks.Clear(); // aller au lit sans choisir, c'est passer
             bool ending = s.NextOpenDay(s.Day) < 0 && !(s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1));
             s.Shop.Clear();
             s.Night.Clear();
