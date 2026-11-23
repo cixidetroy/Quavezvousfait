@@ -19,7 +19,7 @@ namespace BureauCarbone
     [Serializable]
     public class Parametres
     {
-        public int journees = 6;          // journées par époque
+        public int journees = 6;          // journées par époque, pour une époque sans calendrier (voir EpoqueData.ouverts)
         public int argentDepart = 0;      // F dans la caisse au début de la partie
         public int argentMatin = 6;       // F reçus chaque matin
         public int pioche = 4;            // cartes piochées chaque matin
@@ -41,6 +41,10 @@ namespace BureauCarbone
         // sinon Étranger si les voyageurs partis vers l'étranger atteignent seuilEtranger, sinon « sinon ». 0 = pas de choix.
         public int seuilPollution = 4;
         public int seuilEtranger = 3;
+        // Ceux qui sont encore dans la file le soir (ni servis, ni refusés, ni sur le banc), GDD 1840 v6 :
+        // "reste" = ils reviennent le lendemain, sans perte de bonus ; "banc" = ils passent la nuit sur le banc (−pertePrimeBanc par nuit) ;
+        // "part" = ils s'en vont (règle du proto v2, toujours utilisée par les époques sans calendrier : 1960, 2020).
+        public string fileLeSoir = "reste";
     }
 
     [Serializable]
@@ -66,7 +70,11 @@ namespace BureauCarbone
         public string titre;
         public string style;
         public string intro;
-        public List<string> dates = new List<string>();
+        public List<string> dates = new List<string>();     // une date par jour du calendrier (jour 1 = dates[0]), pause comprise
+        // Calendrier (GDD 1840 v6) : les jours du calendrier où le guichet est ouvert, dans l'ordre. Le lendemain du dernier jour
+        // ouvert d'une semaine (le jeudi) est le jour du réaménagement du deck ; les autres jours fermés sont la pause.
+        // Vide : tous les jours de 1 à parametres.journees sont ouverts, sans pause (1960, 2020).
+        public List<int> ouverts = new List<int>();
         public List<VilleData> villes = new List<VilleData>();
         public List<TronconData> troncons = new List<TronconData>();
         public List<TransportData> transports = new List<TransportData>();
@@ -89,6 +97,15 @@ namespace BureauCarbone
         // « mardi » : le jour de la semaine, premier mot de la date
         public string Weekday(int jour) { var d = Date(jour); int i = d.IndexOf(' '); return i > 0 ? d.Substring(0, i) : "jour " + jour; }
         public string Deadline(int jour) => "au plus tard " + Weekday(jour);
+
+        // Les jours ouverts, en jours du calendrier.
+        public List<int> JoursOuverts(int journees)
+        {
+            if (ouverts != null && ouverts.Count > 0) return new List<int>(ouverts);
+            var l = new List<int>();
+            for (int d = 1; d <= journees; d++) l.Add(d);
+            return l;
+        }
     }
 
     [Serializable]
@@ -162,14 +179,38 @@ namespace BureauCarbone
         public string variante;    // "ok" / "ko" : n'apparaît que si l'ancêtre a réussi / raté
         public string requiert;    // "fil:variante" : condition supplémentaire
         public string ville;
-        public int jour, places, delai;
+        public string id;          // identifiant stable du GDD (D01 à D29 en 1840)
+        public string arc;         // fil narratif du GDD (martens, filature, dumont…), pour les retours à venir
+        public int jour;           // jour OUVERT où la personne se présente (1 à 9 en 1840 : jour 4 = lundi de la semaine 2)
+        public int places;
+        public int fenetre;        // GDD v6 : N jours du calendrier, apparition et pause comprises (J+1 = le jour même)
+        public int delai;          // sans fenêtre (1960, 2020) : dernier jour à l'heure, en jour du calendrier
         public int prime;          // le bonus, versé si la personne arrive à l'heure (proto v2 : l'ancienne prime)
         public int billet;         // payé au guichet, encaissé le soir au départ du trajet, toutes places comprises
         public bool etranger;      // Paris, Lille, Londres : compte pour le monde « Étranger » de 1960
         public string replique, texteOk, texteKo;
+        // issues courtes du GDD v6 (une phrase) ; texteOk = à temps. Vide : texteKo à la place.
+        public string texteRetard, texteMauvaiseVille, texteRefus, texteBanc, echo1960;
         public string provisoire;  // ce qui reste à décider pour ce cas
 
         public bool EstFamille => !string.IsNullOrEmpty(fil);
+
+        // Dernier jour à l'heure, pour une personne arrivée le jour « apparition » du calendrier :
+        // apparition + fenêtre − 1 (la pause compte). Sans fenêtre : le délai du JSON.
+        public int Echeance(int apparition) => fenetre > 0 ? apparition + fenetre - 1 : delai;
+
+        public string Texte(string issue)
+        {
+            string t = null;
+            switch (issue)
+            {
+                case Issue.ATemps: t = texteOk; break;
+                case Issue.EnRetard: t = texteRetard; break;
+                case Issue.MauvaiseVille: t = texteMauvaiseVille; break;
+                case Issue.Refuse: t = texteRefus; break;
+            }
+            return !string.IsNullOrEmpty(t) ? t : issue == Issue.ATemps ? texteOk : texteKo;
+        }
 
         public bool Present(IDictionary<string, string> variantes)
         {
@@ -198,6 +239,16 @@ namespace BureauCarbone
         public string texte;
         public float x, y, taille;
         public bool italique;
+    }
+
+    // Les issues d'un dossier (GDD 1840 v6), telles qu'elles sont enregistrées dans le bilan.
+    public static class Issue
+    {
+        public const string ATemps = "à l’heure";
+        public const string EnRetard = "en retard";
+        public const string MauvaiseVille = "mauvaise ville";
+        public const string Refuse = "refusé";             // « Refuser », ou encore là à la fin du dernier jour
+        public const string Parti = "parti";               // réglage fileLeSoir = "part" : reparti seul le soir
     }
 
     public static class TypeNames

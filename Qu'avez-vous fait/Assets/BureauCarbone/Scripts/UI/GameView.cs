@@ -141,7 +141,7 @@ namespace BureauCarbone
             foreach (var f in VariantFamilies(era)) if (!wVariants.ContainsKey(wEra + f)) wVariants[wEra + f] = rnd.Next(2) == 0 ? "ok" : "ko";
 
             UIKit.LabelAt(screen, "Le bureau carbone", th.TitleFont, 46, th.Ink, 60, 26, 800, 60);
-            UIKit.LabelAt(screen, "Version 0 · " + (data.version ?? "") + " · une époque = " + data.parametres.journees + " journées", Ui, 13, th.Muted, 62, 84, 900, 20);
+            UIKit.LabelAt(screen, "Version 0 · " + (data.version ?? "") + " · " + era.id + " : " + era.JoursOuverts(data.parametres.journees).Count + " jours ouverts", Ui, 13, th.Muted, 62, 84, 900, 20);
 
             // les trois époques
             for (int i = 0; i < data.epoques.Count; i++)
@@ -517,18 +517,24 @@ namespace BureauCarbone
             float py = ty + th2 + 8;
             Pill(box, RouteBuilder.Places(t.Places), tx, py, 96, pillH, SeatsTag);
             Pill(box, t.Cas.billet + " F", tx + 104, py, 70, pillH, PriceTag);
-            UIKit.LabelAt(box, t.Prime > 0 ? "+ bonus " + t.Prime + " F s’il arrive à l’heure" : "pas de bonus", Hand, 18, th.Good,
-                tx, py + pillH + 2, tw, 20, TextAnchor.MiddleLeft, FontStyle.Bold).resizeTextForBestFit = true;
+            var bonus = UIKit.LabelAt(box, t.Prime > 0 ? "+ bonus " + t.Prime + " F s’il arrive à l’heure" : "pas de bonus", Hand, 18, th.Good,
+                tx, py + pillH + 2, tw, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
+            bonus.resizeTextForBestFit = true; bonus.resizeTextMinSize = 10; bonus.resizeTextMaxSize = 18;
+            bonus.horizontalOverflow = HorizontalWrapMode.Wrap; bonus.verticalOverflow = VerticalWrapMode.Truncate;
 
             if (t.NightsOnBench > 0) DepuisHier(box, BubbleW - 84, 6);
             Draggable(box, t);
 
-            // Flèche et X, posés sur la première personne de la file. Le X ne veut pas dire « refuser ».
+            // Flèche, X et sens interdit, posés sur la première personne de la file. Le X (« Revenez demain ») ne veut pas dire
+            // « refuser » : c'est le sens interdit qui ferme le dossier (GDD 1840 v6).
             bool canWait = s.Waiting.Count(o => !o.OnBench) > 1;
-            IconButton("Attendez un peu", 636, 826, false, MelissaArt.Get("attendezupeu"), canWait,
+            IconButton("Attendez un peu", 606, 826, 0, MelissaArt.Get("attendezupeu"), null, canWait,
                 () => { if (Playing) Apply(WaitingRoom.Wait(s, t)); });
-            IconButton("Revenez demain", 696, 826, true, MelissaArt.Get("revenirdemain"), WaitingRoom.CanBench(s, t, out _),
-                () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); });
+            IconButton("Revenez demain", 666, 826, 1, MelissaArt.Get("revenirdemain"),
+                s.LastTurn ? "Dernier jour : ce soir, refusé(e)" : "Revenez " + WaitingRoom.ComeBack(s) + " (−" + s.P.pertePrimeBanc + " F par nuit)",
+                WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); });
+            IconButton("Refuser", 726, 826, 2, null, "Refuser : dossier fermé, billet 0 F, bonus 0 F", true,
+                () => { if (Playing) Apply(WaitingRoom.Refuse(s, t)); });
         }
 
         void Pill(Transform parent, string text, float x, float y, float w, float h, Color fill)
@@ -567,19 +573,26 @@ namespace BureauCarbone
             }
         }
 
-        void IconButton(string label, float x, float y, bool cross, Art pill, bool enabled, Action onClick)
+        // icon : 0 = flèche (attendre), 1 = X (revenez demain), 2 = sens interdit (refuser).
+        // Étiquette au survol : le dessin de Melissa, sinon le texte donné.
+        void IconButton(string label, float x, float y, int icon, Art pill, string tipText, bool enabled, Action onClick)
         {
             var rt = PlaceC(UIKit.Node(label, room), x, y, 50, 50);
             UIKit.Stretch(UIKit.Rect(rt, "Zone", Color.clear, true).rectTransform);
             var g = UIKit.Stretch(UIKit.Node("Icône", rt)).gameObject.AddComponent<ShapeGraphic>();
             g.viewBox = new Rect(0, 0, 50, 50);
-            g.Disc(new Vector2(25, 25), 22, Color.white, Ink, 3);
-            if (cross)
+            if (icon == 2)
+            {
+                g.Disc(new Vector2(25, 25), 22, EraTheme.Hex("#FD979A"), Ink, 3);
+                g.Box(13, 21, 24, 8, Color.white, Ink, 2.5f);
+            }
+            else g.Disc(new Vector2(25, 25), 22, Color.white, Ink, 3);
+            if (icon == 1)
             {
                 g.Line(new Vector2(17, 17), new Vector2(33, 33), 3.5f, Ink);
                 g.Line(new Vector2(33, 17), new Vector2(17, 33), 3.5f, Ink);
             }
-            else
+            else if (icon == 0)
             {
                 g.Path("M34 31 C34 24 29 20 22 20 L16 20", Color.clear, Ink, 3.5f);
                 g.Polyline(new[] { new Vector2(20, 14), new Vector2(14, 20), new Vector2(20, 26) }, 3.5f, Ink);
@@ -587,11 +600,17 @@ namespace BureauCarbone
             var hv = Hover.On(rt);
             hv.scale = 1.12f;
             // l'étiquette au survol est importante pour éviter la confusion
-            float ph = 32, pw = pill != null ? pill.Src.width * ph / pill.Src.height : 180;
-            var tip = MelissaArt.Image(rt, pill, (50 - pw) / 2, -ph - 8, pw, ph, "Étiquette");
-            Hover.AboveAll(tip.gameObject);
-            tip.gameObject.SetActive(false);
-            hv.tip = tip.gameObject;
+            GameObject tipGo;
+            if (tipText != null) tipGo = Tip(rt, tipText, 25, -6, Ink).gameObject;
+            else
+            {
+                float ph = 32, pw = pill != null ? pill.Src.width * ph / pill.Src.height : 180;
+                var tip = MelissaArt.Image(rt, pill, (50 - pw) / 2, -ph - 8, pw, ph, "Étiquette");
+                Hover.AboveAll(tip.gameObject);
+                tip.gameObject.SetActive(false);
+                tipGo = tip.gameObject;
+            }
+            hv.tip = tipGo;
             if (enabled) hv.onClick = onClick;
             else rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.35f;
         }
@@ -610,7 +629,7 @@ namespace BureauCarbone
             g.Line(new Vector2(14, 54), new Vector2(14, 74), 3, Ink);
             g.Line(new Vector2(142, 54), new Vector2(142, 74), 3, Ink);
             var hv = Hover.On(bench);
-            hv.tip = Tip(bench, "Le banc · revient demain · −" + s.P.pertePrimeBanc + " F par nuit · " + benched.Count, 78, -6, Ink).gameObject;
+            hv.tip = Tip(bench, "Le banc · retour " + WaitingRoom.ComeBack(s) + " · −" + s.P.pertePrimeBanc + " F par nuit · " + benched.Count, 78, -6, Ink).gameObject;
 
             for (int i = 0; i < benched.Count; i++)
             {
@@ -940,13 +959,22 @@ namespace BureauCarbone
             if (a == null) img.color = EraTheme.Hex("#85B9D0");
             PanelText(a, "Le bureau carbone\n" + s.Era.id, 24, Color.white, new Rect(24, 744, 332, 78), 0.85f);
             PanelText(a, Cap(s.Era.Date(s.Day)), 30, Ink, new Rect(24, 822, 332, 88), 1f);
-            PanelText(a, "Jour " + s.Day + " sur " + s.Days, 24, Color.white, new Rect(24, 910, 332, 48), 1f);
+            PanelText(a, "Jour " + s.Turn + " sur " + s.Turns, 24, Color.white, new Rect(24, 910, 332, 48), 1f);
             PanelText(a, "Caisse : " + s.Money + " F", 30, Ink, new Rect(24, 995, 332, 66), 1f);
 
+            // un point par jour ouvert, un écart entre les semaines (pause)
             var dots = UIKit.Shape(cash, "Jours", 0, 0, PanelW, PanelH, new Rect(0, 0, PanelW, PanelH));
             var c = a != null ? MelissaArt.Map(a, new Vector2(190, 974), 0, 0, PanelW, PanelH) : new Vector2(PanelW / 2, 166);
-            for (int d = 1; d <= s.Days; d++)
-                dots.Disc(new Vector2(c.x + (d - (s.Days + 1) / 2f) * 22, c.y), 6.5f, d <= s.Day ? Color.white : EraTheme.Hex("#36677E"), Color.white, 2);
+            float step = s.Turns > 6 ? 18 : 22, gap = 10;
+            var xs = new List<float>();
+            float x0 = 0;
+            for (int i = 0; i < s.Turns; i++)
+            {
+                if (i > 0) x0 += step + (s.OpenDays[i] > s.OpenDays[i - 1] + 1 ? gap : 0);
+                xs.Add(x0);
+            }
+            for (int i = 0; i < s.Turns; i++)
+                dots.Disc(new Vector2(c.x - x0 / 2 + xs[i], c.y), 6f, s.OpenDays[i] <= s.Day ? Color.white : EraTheme.Hex("#36677E"), Color.white, 2);
 
             // sous le panneau : ce qui partira ce soir, la Suie
             int planned = s.PlannedCost;
@@ -971,7 +999,7 @@ namespace BureauCarbone
             // Café + « Finir la journée » : un seul bouton, l'étiquette sous la tasse, entre les tickets et la défausse ;
             // la tasse penche au survol
             const float ZoneW = 240, ZoneH = 144, CupW = 88, CupH = 104;
-            var zone = UIKit.Place(UIKit.Node(s.Day >= s.Days ? "Fin de l’époque" : "Fin de la journée", endTurn), 1196, 752, ZoneW, ZoneH);
+            var zone = UIKit.Place(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), 1196, 752, ZoneW, ZoneH);
             UIKit.Stretch(UIKit.Rect(zone, "Zone", Color.clear, true).rectTransform);
             var cup = UIKit.Shape(zone, "Tasse", 0, 0, CupW, CupH, new Rect(0, 0, 110, 130));
             var crt = cup.rectTransform;
@@ -997,7 +1025,8 @@ namespace BureauCarbone
             string sum = ready == 0 ? "Aucun trajet ne partira" : ready + (ready > 1 ? " trajets partiront" : " trajet partira") + " ce soir";
             if (empty > 0) sum += " · " + empty + " vide" + (empty > 1 ? "s" : "") + " : annulé" + (empty > 1 ? "s" : "");
             if (s.Trips.Count > 0) sum += " · en route : " + s.Trips.Count;
-            if (s.Day >= s.Days) sum = "Dernier jour · " + sum;
+            if (s.LastTurn) sum = "Dernier jour : ceux qui attendent seront refusés · " + sum;
+            else if (s.NextOpenDay(s.Day) > s.Day + 1) sum = "Fin de la semaine · " + sum;
             hv.tip = Tip(zone, sum, ZoneW / 2, -4, Ink).gameObject;
             hv.onClick = EndDay;
 
@@ -1068,13 +1097,15 @@ namespace BureauCarbone
             if (!Playing) return;
             selCard = null; selPax = null; hold.Card = null; hold.Pax = null;
             DayFlow.Evening(s);
-            if (s.Phase == Phase.End)
-            {
-                bilan = Bilan.From(s);
-                bilanPath = bilan.Save();
-            }
             Say(null);
             RenderAll();
+        }
+
+        void SaveBilan()
+        {
+            if (s.Phase != Phase.End || bilan != null) return;
+            bilan = Bilan.From(s);
+            bilanPath = bilan.Save();
         }
 
         public void GoToBed() => ctl.StartCoroutine(Night());
@@ -1084,22 +1115,45 @@ namespace BureauCarbone
         void RenderOverlay()
         {
             UIKit.Clear(overlay);
-            if (s.Phase == Phase.Evening && hold.Anim < 0) Evening();
+            if ((s.Phase == Phase.Evening || s.Phase == Phase.Deck) && hold.Anim < 0) Evening();
             else if (s.Phase == Phase.End) End();
         }
 
+        // Ce que fera le bouton du soir ou du jeudi.
+        string NightButton()
+        {
+            int target = DayFlow.NightTarget(s);
+            if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return "Vers jeudi";
+            if (s.IsOpen(target)) return target == s.Day + 1 ? "Au lit" : "Pause · lundi";
+            return "Fin de l’époque";
+        }
+
+        // Le soir d'un jour ouvert (ce qui s'est passé), ou le jeudi : réaménagement du deck (comptoir, Suie, lignes).
         void Evening()
         {
+            bool deck = s.Phase == Phase.Deck, shop = deck || s.Shop.Count > 0;
             var veil = UIKit.Rect(overlay, "Voile", new Color(th.Paper.r, th.Paper.g, th.Paper.b, 0.85f), true);
             UIKit.Stretch(veil.rectTransform);
             var box = UIKit.MakeBox(overlay, "Comptoir", 200, 54, 880, 612, th.Panel, th.Ink, 3, 8, th.Ink);
             var c = box.Content;
-            var rc = UIKit.Recit(c, "Le soir, au comptoir · " + s.Era.Date(s.Day), 24, 16, th);
-            int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard"));
-            UIKit.LabelAt(c, arrived == 0 ? "Personne n’est arrivé ce soir" : arrived + (arrived > 1 ? " voyageurs arrivés ce soir" : " voyageur arrivé ce soir"), th.TitleFont, 30, th.Ink, 24, 50, 820, 38);
-            var log = UIKit.LabelAt(c, s.Night.Count > 0 ? string.Join("\n", s.Night) : "Rien de neuf.", Ui, 14, th.Ink, 24, 92, 820, 110);
+            UIKit.Recit(c, (deck ? "Réaménagement du deck · " : "Le soir · ") + s.Era.Date(s.Day), 24, 16, th);
+            int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard") || l.Contains(" : mauvaise ville"));
+            string when = deck ? "cette nuit" : "ce soir";
+            UIKit.LabelAt(c, arrived == 0 ? "Personne n’est arrivé " + when : arrived + (arrived > 1 ? " voyageurs arrivés " : " voyageur arrivé ") + when, th.TitleFont, 30, th.Ink, 24, 50, 820, 38);
+            var log = UIKit.LabelAt(c, s.Night.Count > 0 ? string.Join("\n", s.Night) : "Rien de neuf.", Ui, 14, th.Ink, 24, 92, 820, shop ? 110 : 430);
+            log.resizeTextForBestFit = true; log.resizeTextMinSize = 10; log.resizeTextMaxSize = 14;
             log.verticalOverflow = VerticalWrapMode.Truncate;
-            UIKit.LabelAt(c, "Caisse : " + s.Money + " F. Tu peux acheter des cartes pour ton deck ; ce que tu dépenses ici est perdu pour le score.", Ui, 14, th.Ink, 24, 206, 820, 22, TextAnchor.UpperLeft, FontStyle.Bold);
+            if (!shop)
+            {
+                string next = s.LastTurn ? "C’était le dernier jour. Les trajets en route vont jusqu’au bout ; leurs bonus arrivent s’ils sont à l’heure."
+                    : s.IsDeckDay(s.Day + 1) ? "Demain jeudi, l’agence est fermée : on retravaille le deck. Puis pause jusqu’à lundi : les délais courent, les véhicules avancent."
+                    : "Caisse : " + s.Money + " F.";
+                UIKit.LabelAt(c, next, Ui, 14, th.Ink, 24, 530, 640, 50, TextAnchor.UpperLeft, FontStyle.Bold);
+                UIKit.MakeButton(c, NightButton(), 680, 540, 170, 50, th, GoToBed, false, 20);
+                return;
+            }
+            UIKit.LabelAt(c, "Caisse : " + s.Money + " F. Tu peux acheter des cartes pour ton deck ; ce que tu dépenses ici est perdu pour le score."
+                + (deck ? " (Prix et récompenses à régler en jouant.)" : ""), Ui, 14, th.Ink, 24, 206, 820, 22, TextAnchor.UpperLeft, FontStyle.Bold);
 
             // les cartes à vendre : les tickets de Melissa, empilés, avec le bouton d'achat à côté
             const float shopK = 0.62f, shopGap = 12;
@@ -1141,27 +1195,35 @@ namespace BureauCarbone
             }
             foreach (var k in s.Upgrades) { var e = s.Era.Troncon(k); UIKit.LabelAt(c, "Ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " ouverte.", Ui, 13, th.Good, sx, uy, 300, 20, TextAnchor.UpperLeft, FontStyle.Bold); uy += 24; }
 
-            UIKit.MakeButton(c, "Au lit", 680, 540, 170, 50, th, GoToBed, false, 22);
+            UIKit.MakeButton(c, NightButton(), 680, 540, 170, 50, th, GoToBed, false, 20);
         }
 
+        // La nuit : les véhicules avancent sur la carte, un jour par nuit, plusieurs pendant la pause ou après le dernier jour.
         IEnumerator Night()
         {
-            if (s.Phase != Phase.Evening || hold.Anim >= 0) yield break;
+            if ((s.Phase != Phase.Evening && s.Phase != Phase.Deck) || hold.Anim >= 0) yield break;
+            int days = DayFlow.NightLength(s);
+            int money = s.Money;
             hold.Anim = 0;
             RenderOverlay();
-            float t0 = Time.time, dur = 1.1f;
-            while (true)
+            float t0 = Time.time, dur = days <= 1 ? 1.1f : 0.9f + 0.45f * days;
+            while (days > 0)
             {
-                hold.Anim = Mathf.Clamp01((Time.time - t0) / dur);
+                hold.Anim = Mathf.Clamp01((Time.time - t0) / dur) * days;
                 map.Render(s, th, hold);
-                if (hold.Anim >= 1) break;
+                if (hold.Anim >= days) break;
                 yield return null;
             }
             hold.Anim = -1;
+            int from = s.Day;
             DayFlow.Night(s);
-            Say(null);
+            SaveBilan();
+            int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard") || l.Contains(" : mauvaise ville"));
+            if (s.Phase == Phase.Day && s.Day > from + 1)
+                Say("Pendant la pause : " + (arrived == 0 ? "personne n’est arrivé." : arrived + " arrivée" + (arrived > 1 ? "s" : "") + ", bonus +" + (s.Money - money - s.P.argentMatin) + " F."));
+            else Say(null);
             RenderAll();
-            Toast(Cap(s.Era.Date(s.Day)));
+            Toast(Cap(s.Era.Date(s.Day)) + (s.Phase == Phase.Deck ? " · réaménagement du deck" : ""));
         }
 
         // La fin de l'époque, dans la colonne des tickets (vide à ce moment-là).
@@ -1169,7 +1231,7 @@ namespace BureauCarbone
         {
             var box = UIKit.MakeBox(overlay, "Fin", 872, 30, 394, 676, th.Panel, th.Ink, 3, 6, th.Ink);
             var c = box.Content;
-            UIKit.Recit(c, "Fin de l’époque · " + s.Era.Date(s.Days), 16, 14, th);
+            UIKit.Recit(c, "Fin de l’époque · " + s.Era.Date(s.Day), 16, 14, th);
             UIKit.LabelAt(c, s.Money + " F", th.TitleFont, 52, th.Ink, 16, 46, 360, 60);
             UIKit.LabelAt(c, "dans la caisse de l’agence", Ui, 13, th.Muted, 16, 104, 360, 20);
             float y = 136;
@@ -1189,7 +1251,8 @@ namespace BureauCarbone
                 var tx = UIKit.LabelAt(c, f?.Text ?? "", th.TextFont, 15, th.Ink, 46, y + 16, 320, 44);
                 y += 26 + Mathf.Max(20, UIKit.FitHeight(tx, 320));
             }
-            UIKit.LabelAt(c, "À l’heure : " + s.Delivered + " · en retard : " + s.Late + " · repartis : " + s.Lost + "\nSuie dans le deck : " + s.SuieCount + " · arbres restants sur la carte : " + Mathf.Max(0, s.Era.arbres.Count - Mathf.RoundToInt(s.SuieCount * 1.6f)),
+            UIKit.LabelAt(c, "À l’heure : " + s.Delivered + " · en retard : " + s.Late + " · mauvaise ville : " + s.Astray + " · refusés : " + s.Refused
+                + (s.Lost > 0 ? " · repartis : " + s.Lost : "") + "\nSuie dans le deck : " + s.SuieCount + " · arbres restants sur la carte : " + Mathf.Max(0, s.Era.arbres.Count - Mathf.RoundToInt(s.SuieCount * 1.6f)),
                 Ui, 12, th.Muted, 16, y + 6, 360, 40);
             UIKit.LabelAt(c, "La carte reste telle que tu l’as laissée.", Ui, 12, th.Muted, 16, 500, 360, 20);
             if (bilan != null) UIKit.MakeButton(c, "Bilan pour 1960 (tests)", 16, 528, 354, 40, th, OpenBilan, true, 15, 2);
@@ -1253,8 +1316,11 @@ namespace BureauCarbone
             msgText.text = msg ?? "";
             msgText.color = warn ? th.Bad : th.Ink;
             float w = Mathf.Min(MapW - 36, UIKit.FitWidth(msgText) + 20);
-            msgBox.sizeDelta = new Vector2(Mathf.Max(80, w), 30);
             msgText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            // les messages longs (texte du GDD + règle) passent sur plusieurs lignes
+            var gen = msgText.GetGenerationSettings(new Vector2(Mathf.Max(80, w) - 16, 0));
+            float h = Mathf.Max(30, msgText.cachedTextGeneratorForLayout.GetPreferredHeight(msgText.text, gen) / msgText.pixelsPerUnit + 10);
+            msgBox.sizeDelta = new Vector2(Mathf.Max(80, w), h);
             if (hintText != null) { hintText.text = Hint(); hintText.transform.parent.parent.gameObject.SetActive(hintText.text.Length > 0); }
         }
 

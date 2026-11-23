@@ -32,7 +32,9 @@ namespace BureauCarbone
             foreach (var k in deck.cartes) { var c = MakeCard(s, k); if (c != null) s.Deck.Add(c); }
             s.Draw.AddRange(s.Deck);
             s.Shuffle(s.Draw);
-            s.Day = 1;
+            s.OpenDays.AddRange(era.JoursOuverts(s.P.journees));
+            if (s.OpenDays.Count == 0) s.OpenDays.Add(1);
+            s.Day = s.OpenDays[0];
             s.Money = s.P.argentDepart;
             Morning(s);
             return s;
@@ -46,7 +48,7 @@ namespace BureauCarbone
             s.ExpressNext = false;
             s.CalmTonight = false;
             s.BenchBonus = 0;
-            s.BenchKeepsPrime = false;
+            WaitingRoom.Wake(s);
             for (int i = 0; i < s.P.pioche; i++) s.DrawOne();
             WaitingRoom.Morning(s);
         }
@@ -119,7 +121,8 @@ namespace BureauCarbone
 
         // ---------------------------------------------------------------- le soir
 
-        // Fin de la journée : les quatre premiers temps du soir, puis le comptoir (ou la fin au 6e jour).
+        // Fin de la journée : départs, arrivées du jour, salle d'attente (le dernier jour : ceux qui attendent sont refusés), défausse.
+        // Sans calendrier (1960, 2020), le comptoir ouvre chaque soir ; avec un calendrier (1840), seulement le jeudi.
         public static void Evening(GameState s)
         {
             if (s.Phase != Phase.Day) return;
@@ -129,10 +132,14 @@ namespace BureauCarbone
             WaitingRoom.Evening(s);
             s.Discard.AddRange(s.Hand);
             s.Hand.Clear();
-            if (s.Day >= s.Days) { Finish(s); return; }
             s.Phase = Phase.Evening;
-            OpenShop(s);
+            s.ShopOpen = false;
+            s.Shop.Clear();
+            if (!HasCalendar(s) && !s.LastTurn) OpenShop(s);
         }
+
+        public static bool HasCalendar(GameState s) => s.Era.ouverts != null && s.Era.ouverts.Count > 0;
+        static bool InShop(GameState s) => s.ShopOpen && (s.Phase == Phase.Deck || s.Phase == Phase.Evening);
 
         // 1. Les trajets qui ont au moins un passager partent : on encaisse le billet de chaque passager, on paie leurs cartes,
         //    chaque point de fumée ajoute une Suie. Les trajets vides sont annulés sans rien payer.
@@ -145,7 +152,7 @@ namespace BureauCarbone
                 int tickets = r.Pax.Sum(p => p.Cas.billet);
                 s.Money += tickets - r.Cost;
                 if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
-                s.ForeignServed += r.Pax.Count(p => p.Cas.etranger);
+                s.ForeignServed += r.Pax.Count(p => p.Cas.etranger && RouteBuilder.Serves(r, p));
                 foreach (var l in r.Legs)
                 {
                     if (s.Hand.Remove(l.Card)) s.Discard.Add(l.Card);
@@ -153,21 +160,22 @@ namespace BureauCarbone
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
                 }
-                var c = r.Cities();
                 foreach (var p in r.Pax)
                 {
-                    var legs = r.Legs.Take(c.IndexOf(p.Ville)).ToList();
-                    var trip = new Trip { P = p, Legs = legs, T0 = s.Day, Total = legs.Sum(l => l.Days), Color = r.Color };
+                    var legs = r.Legs.Take(RouteBuilder.Stop(r, p)).ToList();
+                    var trip = new Trip { P = p, Legs = legs, T0 = s.Day, Total = legs.Sum(l => l.Days), Color = r.Color,
+                        Dest = RouteBuilder.StopCity(r, p), WrongCity = !RouteBuilder.Serves(r, p) };
                     s.Trips.Add(trip);
-                    if (trip.ArrivalDay > s.Day) s.Night.Add(p.Who + " part pour " + s.Era.NomVille(p.Ville) + ", arrivée " + s.Era.Weekday(trip.ArrivalDay) + " soir.");
+                    if (trip.ArrivalDay > s.Day) s.Night.Add(p.Who + " part pour " + s.Era.NomVille(trip.Dest) + (trip.WrongCity ? " (mauvaise ville)" : "") + ", arrivée " + s.Era.Weekday(trip.ArrivalDay) + " soir.");
                 }
             }
             if (empty > 0) s.Night.Add(empty + (empty > 1 ? " trajets vides annulés" : " trajet vide annulé") + " (rien n’est payé).");
             s.Routes.Clear();
         }
 
-        // 2. Les voyageurs dont le trajet se termine ce soir arrivent : le bonus s'ils sont à l'heure, sinon primeRetard
-        //    (0 F depuis le proto v2 : le billet reste acquis). Une famille à l'heure ajoute une carte Prime au deck (réglage).
+        // 2. Les voyageurs dont le trajet se termine ce jour-là arrivent : le bonus s'ils sont à l'heure (jour réel d'arrivée
+        //    ≤ dernier jour de leur fenêtre), sinon primeRetard (0 F depuis le proto v2 : le billet reste acquis).
+        //    Mauvaise ville : le billet reste acquis, pas de bonus. Une famille à l'heure ajoute une carte Prime au deck (réglage).
         public static void Arrivals(GameState s)
         {
             foreach (var tr in s.Trips.ToList())
@@ -175,14 +183,18 @@ namespace BureauCarbone
                 if (tr.ArrivalDay > s.Day) continue;
                 s.Trips.Remove(tr);
                 var p = tr.P;
-                bool onTime = tr.ArrivalDay <= p.Delai;
-                int pay = onTime ? p.Prime : s.P.primeRetard;
+                string issue = tr.WrongCity ? Issue.MauvaiseVille : tr.ArrivalDay <= p.Delai ? Issue.ATemps : Issue.EnRetard;
+                int pay = issue == Issue.ATemps ? p.Prime : issue == Issue.EnRetard ? s.P.primeRetard : 0;
                 s.Money += pay;
-                if (onTime) s.Delivered++; else s.Late++;
-                s.Settle(p, onTime);
-                s.Record(p, onTime ? "à l’heure" : "en retard");
-                if (onTime && p.Family && s.P.cartePrime) s.Gain(s.MakePrime(p.Who)); // carte Prime retirée le 18 nov. (réglage)
-                s.Night.Add(p.Who + (onTime ? " : à l’heure, bonus +" + pay + " F" : " : en retard" + (pay > 0 ? ", +" + pay + " F" : ", pas de bonus")));
+                if (issue == Issue.ATemps) s.Delivered++; else if (issue == Issue.EnRetard) s.Late++; else s.Astray++;
+                s.Settle(p, issue);
+                s.Record(p, issue);
+                if (issue == Issue.ATemps && p.Family && s.P.cartePrime) s.Gain(s.MakePrime(p.Who)); // carte Prime retirée le 18 nov. (réglage)
+                string head = issue == Issue.ATemps ? " : à l’heure, bonus +" + pay + " F"
+                    : issue == Issue.EnRetard ? " : en retard" + (pay > 0 ? ", +" + pay + " F" : ", pas de bonus")
+                    : " : mauvaise ville (" + s.Era.NomVille(tr.Dest) + "), billet gardé, pas de bonus";
+                var text = p.Cas.Texte(issue);
+                s.Night.Add(p.Who + head + (string.IsNullOrEmpty(text) ? "." : ". " + text));
             }
         }
 
@@ -192,6 +204,7 @@ namespace BureauCarbone
         {
             s.Shop.Clear();
             s.ServiceUsed = false;
+            s.ShopOpen = true;
             // 3 cartes différentes, tirées selon leur rareté (commune ×6, peu commune ×3, rare ×1)
             var pool = new List<(string key, int price, int weight)>();
             var w = s.P.poidsRarete ?? new PoidsRarete();
@@ -209,7 +222,7 @@ namespace BureauCarbone
 
         public static Result Buy(GameState s, Offer o)
         {
-            if (s.Phase != Phase.Evening || o == null || o.Sold) return Result.No(null);
+            if (!InShop(s) || o == null || o.Sold) return Result.No(null);
             if (s.Money < o.Price) return Result.No("Pas assez d’argent.");
             s.Money -= o.Price;
             o.Sold = true;
@@ -220,7 +233,7 @@ namespace BureauCarbone
         // Le service du comptoir (Ramonage, Replanter, Compenser) retire une Suie du deck.
         public static Result Service(GameState s)
         {
-            if (s.Phase != Phase.Evening || s.ServiceUsed) return Result.No(null);
+            if (!InShop(s) || s.ServiceUsed) return Result.No(null);
             var su = s.Deck.FirstOrDefault(c => c.Kind == CardKind.Suie);
             if (su == null) return Result.No("Aucune Suie dans ton deck.");
             int price = s.Era.service != null ? s.Era.service.prix : 5;
@@ -236,7 +249,7 @@ namespace BureauCarbone
 
         public static Result BuyUpgrade(GameState s, TronconData e)
         {
-            if (s.Phase != Phase.Evening || e == null || e.amelioration <= 0 || s.Upgrades.Contains(e.cle)) return Result.No(null);
+            if (!InShop(s) || e == null || e.amelioration <= 0 || s.Upgrades.Contains(e.cle)) return Result.No(null);
             if (s.Money < e.amelioration) return Result.No("Pas assez d’argent.");
             s.Money -= e.amelioration;
             s.Upgrades.Add(e.cle);
@@ -245,20 +258,47 @@ namespace BureauCarbone
 
         // ---------------------------------------------------------------- la nuit, la fin
 
-        // Au lit : les véhicules avancent d'un jour (leur position se calcule à partir du jour), puis le matin suivant.
-        public static void Night(GameState s)
+        // Jusqu'où va la prochaine nuit : le jeudi (réaménagement du deck), sinon le prochain jour ouvert ;
+        // après le dernier jour, jusqu'à l'arrivée du dernier trajet en route (la fin de l'époque).
+        public static int NightTarget(GameState s)
         {
-            if (s.Phase != Phase.Evening) return;
-            s.Shop.Clear();
-            s.Day++;
-            Morning(s);
+            if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return s.Day + 1;
+            int next = s.NextOpenDay(s.Day);
+            if (next > 0) return next;
+            return Math.Max(s.Day, s.Trips.Count > 0 ? s.Trips.Max(t => t.ArrivalDay) : s.Day);
         }
 
-        // Après le soir du 6e jour : les familles encore en route ou en attente comptent comme échouées.
+        // Nombre de jours que la nuit fait passer (pour l'animation des véhicules) : 1 en semaine, plus pendant la pause.
+        public static int NightLength(GameState s) => NightTarget(s) - s.Day;
+
+        // Au lit (depuis le soir ou le jeudi) : les jours passent un par un jusqu'au prochain arrêt. Chaque nuit, le banc perd
+        // sa prime ; chaque jour fermé, les trajets qui arrivent ce jour-là arrivent (bonus s'ils sont à l'heure).
+        // Puis : le matin d'un jour ouvert, le jeudi du deck, ou la fin de l'époque. s.Night garde ce qui s'est passé.
+        public static void Night(GameState s)
+        {
+            if (s.Phase != Phase.Evening && s.Phase != Phase.Deck) return;
+            int target = NightTarget(s);
+            s.ShopOpen = false;
+            bool ending = s.NextOpenDay(s.Day) < 0 && !(s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1));
+            s.Shop.Clear();
+            s.Night.Clear();
+            while (s.Day < target)
+            {
+                WaitingRoom.Night(s);
+                s.Day++;
+                if (!s.IsOpen(s.Day)) Arrivals(s);
+            }
+            if (ending) { Finish(s); return; }
+            if (s.IsOpen(s.Day)) { Morning(s); return; }
+            s.Phase = Phase.Deck; // le jeudi : réaménagement du deck (prix et récompenses à régler en jouant)
+            OpenShop(s);
+        }
+
+        // Après le dernier jour et l'arrivée de tous les trajets. Par sécurité, ce qui resterait est clos.
         public static void Finish(GameState s)
         {
-            foreach (var tr in s.Trips) { s.Settle(tr.P, false); s.Record(tr.P, "en route"); }
-            foreach (var t in s.Waiting) { s.Settle(t, false); s.Record(t, "parti"); }
+            while (s.Trips.Count > 0) { s.Day = s.Trips.Min(t => t.ArrivalDay); Arrivals(s); }
+            foreach (var t in s.Waiting.ToList()) { s.Waiting.Remove(t); s.Settle(t, Issue.Refuse); s.Record(t, Issue.Refuse); s.Refused++; }
             s.World = ChooseWorld(s);
             s.Phase = Phase.End;
         }

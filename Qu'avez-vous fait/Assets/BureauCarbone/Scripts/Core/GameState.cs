@@ -26,9 +26,11 @@ namespace BureauCarbone
         public int Prime;          // baisse d'1 F par nuit passée sur le banc
         public bool OnBench;       // posé sur le banc « Depuis hier » aujourd'hui
         public int NightsOnBench;  // nuits déjà passées sur le banc
+        public bool BenchTonight;  // passe la nuit (ou la pause) sur le banc : −pertePrimeBanc par nuit
+        public int Arrived;        // jour du calendrier où la personne s'est présentée
+        public int Delai;          // dernier jour à l'heure, en jour du calendrier (apparition + fenêtre − 1)
 
         public string Ville => Cas.ville;
-        public int Delai => Cas.delai;
         public int Places => Math.Max(1, Cas.places);
         public bool Family => Cas.EstFamille;
         public string Who => Cas.qui;
@@ -69,6 +71,10 @@ namespace BureauCarbone
         public int T0;     // jour de départ
         public int Total;  // jours de trajet
         public int Color;  // couleur du trajet d'origine, pour la carte
+        public string Dest;     // ville où la personne descend : la sienne, ou le terminus si le trajet n'y passe pas
+        public bool WrongCity;  // le trajet ne passait pas par sa ville : billet gardé, pas de bonus
+        // Parti le soir du jour T0 : un trajet d'un jour arrive le soir même (la nuit compte pour ce jour-là),
+        // un trajet de n jours arrive le jour T0 + n − 1. Les nuits de pause comptent.
         public int ArrivalDay => T0 + Total - 1;
 
         // Tronçon en cours et avancée (0..1) après « elapsed » jours de route.
@@ -98,7 +104,8 @@ namespace BureauCarbone
         public bool Sold;
     }
 
-    public enum Phase { Day, Evening, End }
+    // Day : guichet ouvert ; Evening : le soir d'un jour ouvert ; Deck : le jeudi, réaménagement du deck ; End : fin de l'époque.
+    public enum Phase { Day, Evening, Deck, End }
 
     public class Result
     {
@@ -117,7 +124,8 @@ namespace BureauCarbone
         public Random Rng;
 
         public Phase Phase;
-        public int Day = 1;
+        public int Day = 1;        // jour du calendrier (1 = lundi 2 mars 1840), pause comprise
+        public readonly List<int> OpenDays = new List<int>(); // jours du calendrier où le guichet est ouvert
         public int Money;
         public string DeckName;
         public Dictionary<string, string> Variants = new Dictionary<string, string>();
@@ -141,14 +149,15 @@ namespace BureauCarbone
         public int BenchSize => P.placesBanc <= 0 ? int.MaxValue : P.placesBanc + BenchBonus;
         public bool BenchUnlimited => P.placesBanc <= 0;
         public bool ServiceUsed;   // service anti-Suie du comptoir, une fois par soir
+        public bool ShopOpen;      // le comptoir est ouvert (le soir sans calendrier, le jeudi avec)
         public readonly List<Offer> Shop = new List<Offer>();
         public readonly List<string> Night = new List<string>(); // ce qui s'est passé ce soir
 
-        public int Delivered, Late, Lost;
+        public int Delivered, Late, Astray, Refused, Lost; // à l'heure, en retard, mauvaise ville, refusés, repartis seuls
         int uid;
 
         // À enregistrer pour le niveau 2 (proto v2) : ce qui est arrivé à chaque cas, les départs vers l'étranger, le monde de 1960.
-        public readonly Dictionary<string, string> Outcomes = new Dictionary<string, string>(); // clé du cas → à l'heure, en retard, parti, en route
+        public readonly Dictionary<string, string> Outcomes = new Dictionary<string, string>(); // clé du cas → une des Issue
         public int ForeignServed;
         public string World;   // pollution, etranger, sinon (null : pas encore choisi)
 
@@ -158,7 +167,18 @@ namespace BureauCarbone
         }
 
         public int NextUid() => ++uid;
-        public int Days => P.journees;
+
+        // ---- le calendrier
+        public int Turns => OpenDays.Count;                         // jours ouverts dans l'époque (9 en 1840)
+        public int Days => Turns;                                   // ancien nom
+        public int LastDay => OpenDays.Count > 0 ? OpenDays[OpenDays.Count - 1] : Day;
+        public bool IsOpen(int day) => OpenDays.Contains(day);
+        // jours ouverts déjà commencés : le jour ouvert en cours, ou le dernier passé pendant la pause
+        public int Turn => OpenDays.Count(d => d <= Day);
+        public bool LastTurn => Day >= LastDay;
+        // Le jeudi : le lendemain du dernier jour ouvert d'une semaine, s'il est fermé. Seulement avec un calendrier.
+        public bool IsDeckDay(int day) => Era.ouverts != null && Era.ouverts.Count > 0 && !IsOpen(day) && IsOpen(day - 1);
+        public int NextOpenDay(int after) { foreach (var d in OpenDays) if (d > after) return d; return -1; }
         public int PlannedCost => Routes.Sum(r => r.Cost);
         public int FreeMoney => Money - PlannedCost;
         public int SuieCount => Deck.Count(c => c.Kind == CardKind.Suie);
@@ -209,10 +229,11 @@ namespace BureauCarbone
             return c;
         }
 
-        public void Settle(Traveler t, bool ok)
+        // Le sort d'une famille (ou lignée) pour l'époque suivante : réussi seulement si la personne est arrivée à l'heure.
+        public void Settle(Traveler t, string issue)
         {
             if (!t.Family || Fates.ContainsKey(t.Cas.fil)) return;
-            Fates[t.Cas.fil] = new Fate { Ok = ok, Text = ok ? t.Cas.texteOk : t.Cas.texteKo, Who = t.Who };
+            Fates[t.Cas.fil] = new Fate { Ok = issue == Issue.ATemps, Text = t.Cas.Texte(issue), Who = t.Who };
         }
 
         public bool EdgeOpen(TronconData e) => e.amelioration <= 0 || Upgrades.Contains(e.cle);

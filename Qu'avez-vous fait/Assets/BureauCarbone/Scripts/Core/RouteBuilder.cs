@@ -18,6 +18,8 @@ namespace BureauCarbone
         public string Why;
         public int Arrival;
         public bool OnTime;
+        public bool WrongCity;  // le trajet ne passe pas par sa ville : elle descendra au terminus
+        public string Dest;
     }
 
     // Pose des cartes sur la carte et montée des voyageurs. Un trajet part toujours de Bruxelles.
@@ -44,9 +46,16 @@ namespace BureauCarbone
             string from = route != null ? route.End : (e.Touche("bru") ? "bru" : null);
             if (from == null) return new CardFit { Why = "Un trajet part de Bruxelles : pose d’abord une carte sur un tronçon qui touche Bruxelles, ou au bout d’un trajet." };
 
+            // pas de limite de date : un trajet parti va toujours jusqu'au bout, même après le dernier jour (GDD 1840 v6)
             int dep = route != null ? NextDeparture(s, route) : s.Day;
-            if (dep > s.Days) return new CardFit { Why = "L’époque se termine avant ce départ." };
             if (s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
+            if (route != null)
+            {
+                // ceux dont la ville n'est pas sur le trajet vont jusqu'au terminus : ils continuent sur le nouveau tronçon
+                int through = route.Pax.Where(p => Stop(route, p) == route.Legs.Count).Sum(p => p.Places);
+                if (through > card.T.places)
+                    return new CardFit { Why = card.Name + " n’a que " + Places(card.T.places) + " : " + through + " voyageurs vont jusqu’au bout du trajet." };
+            }
 
             int speed = card.T.vitesse + (s.ExpressNext ? 1 : 0);
             return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = LegDays(e.longueur, speed) };
@@ -77,33 +86,45 @@ namespace BureauCarbone
             return 0;
         }
 
-        // Places occupées sur le tronçon i : chaque voyageur occupe une place sur chaque tronçon jusqu'à sa ville.
-        public static int Seats(Route r, int legIndex)
+        // Où descend un voyageur : à sa ville si le trajet y passe (indice dans Cities()), sinon au terminus.
+        public static int Stop(Route r, Traveler p)
         {
-            var c = r.Cities();
-            return r.Pax.Where(p => c.IndexOf(p.Ville) > legIndex).Sum(p => p.Places);
+            int idx = r.Cities().IndexOf(p.Ville);
+            return idx >= 1 ? idx : r.Legs.Count;
         }
 
-        // Jour d'arrivée : parti le jour J, arrivé le soir du jour J + (somme des jours des tronçons) − 1.
+        public static string StopCity(Route r, Traveler p) => r.Cities()[Stop(r, p)];
+        public static bool Serves(Route r, Traveler p) => r.Cities().IndexOf(p.Ville) >= 1;
+
+        // Places occupées sur le tronçon i : chaque voyageur occupe une place sur chaque tronçon jusqu'à là où il descend.
+        // Un groupe occupe toutes ses places : il part entier ou pas du tout.
+        public static int Seats(Route r, int legIndex) => r.Pax.Where(p => Stop(r, p) > legIndex).Sum(p => p.Places);
+
+        // Jour d'arrivée : parti le soir du jour J, arrivé le jour J + (somme des jours des tronçons) − 1.
+        // Un trajet d'un jour arrive donc le soir même ; les nuits de pause comptent.
         public static int Arrival(GameState s, Route r, string city)
         {
             int idx = r.Cities().IndexOf(city);
             if (idx < 1) return -1;
-            return s.Day + r.Legs.Take(idx).Sum(l => l.Days) - 1;
+            return ArrivalAt(s, r, idx);
         }
 
+        static int ArrivalAt(GameState s, Route r, int idx) => s.Day + r.Legs.Take(idx).Sum(l => l.Days) - 1;
+
+        // Un trajet qui ne passe pas par la ville est accepté (GDD v6, mauvaise ville) : la personne va jusqu'au terminus,
+        // le billet est encaissé au départ et gardé, pas de bonus.
         public static PaxFit CheckPax(GameState s, Traveler t, Route r)
         {
-            int idx = r.Cities().IndexOf(t.Ville);
-            if (idx < 1) return new PaxFit { Why = "Ce trajet ne passe pas par " + s.Era.NomVille(t.Ville) + "." };
+            int idx = Stop(r, t);
             for (int i = 0; i < idx; i++)
             {
                 int cap = r.Legs[i].Card.T.places;
                 if (Seats(r, i) + t.Places > cap)
-                    return new PaxFit { Why = r.Legs[i].Card.Name + " est plein (" + Places(cap) + ")" + (t.Places > 1 ? " : il en faut " + t.Places + "." : ".") };
+                    return new PaxFit { Why = r.Legs[i].Card.Name + " est plein (" + Places(cap) + ")" + (t.Places > 1 ? " : il en faut " + t.Places + ", le groupe part entier." : ".") };
             }
-            int a = Arrival(s, r, t.Ville);
-            return new PaxFit { Ok = true, Arrival = a, OnTime = a <= t.Delai };
+            int a = ArrivalAt(s, r, idx);
+            bool wrong = !Serves(r, t);
+            return new PaxFit { Ok = true, Arrival = a, OnTime = !wrong && a <= t.Delai, WrongCity = wrong, Dest = r.Cities()[idx] };
         }
 
         public static Result Board(GameState s, Traveler t, Route r)
@@ -115,6 +136,9 @@ namespace BureauCarbone
             s.Waiting.Remove(t);
             t.OnBench = false;
             r.Pax.Add(t);
+            if (k.WrongCity)
+                return Result.Yes("MAUVAISE VILLE : ce trajet ne passe pas par " + s.Era.NomVille(t.Ville) + ". " + t.Who + " descendra à " + s.Era.NomVille(k.Dest)
+                    + ", " + s.Era.Weekday(k.Arrival) + " soir : billet gardé, pas de bonus.");
             return Result.Yes(t.Who + " monte : " + s.Era.NomVille(t.Ville) + ", " + s.Era.Weekday(k.Arrival) + " soir" + (k.OnTime ? ", à l’heure." : ", EN RETARD."));
         }
 
@@ -132,9 +156,10 @@ namespace BureauCarbone
         {
             if (!s.Routes.Contains(r)) return Result.No("Un trajet parti ne peut plus être annulé.");
             if (legIndex < 0 || legIndex >= r.Legs.Count) return Result.No(null);
+            // ceux dont la ville était sur la partie retirée retournent dans la salle ; ceux qui allaient au terminus restent
+            var served = r.Pax.Where(p => Serves(r, p)).ToList();
             r.Legs.RemoveRange(legIndex, r.Legs.Count - legIndex);
-            var c = r.Cities();
-            var back = r.Pax.Where(p => c.IndexOf(p.Ville) < 1).ToList();
+            var back = r.Legs.Count == 0 ? r.Pax.ToList() : served.Where(p => !Serves(r, p)).ToList();
             foreach (var p in back) { r.Pax.Remove(p); s.Waiting.Add(p); }
             if (r.Legs.Count == 0) s.Routes.Remove(r);
             return Result.Yes(back.Count > 0 ? back.Count + (back.Count > 1 ? " voyageurs retournent" : " voyageur retourne") + " dans la salle d’attente." : "Tronçon retiré.");

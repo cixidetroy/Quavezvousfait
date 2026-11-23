@@ -34,22 +34,33 @@ namespace BureauCarbone.Tests
                 var s = v.State;
                 Assert.AreEqual(1, s.Day);
 
-                for (int day = 1; day <= s.Days; day++)
+                // jours ouverts, soirs, jeudis (1840) et pauses, jusqu'à la fin de l'époque
+                int turns = 0, guard = 0;
+                bool deckShot = false;
+                while (s.Phase != Phase.End && guard++ < 60)
                 {
-                    PlayDay(v, s);
-                    yield return null;
-                    if (day <= 2) Shot(era + "-" + day + "-journee");
-                    v.EndDay();
-                    yield return null;
-                    if (s.Phase == Phase.End) break;
-                    Assert.AreEqual(Phase.Evening, s.Phase);
-                    if (day == 1) Shot(era + "-" + day + "-soir");
+                    if (s.Phase == Phase.Day)
+                    {
+                        Assert.IsTrue(s.IsOpen(s.Day), "le guichet n'ouvre qu'un jour ouvert");
+                        PlayDay(v, s);
+                        yield return null;
+                        turns++;
+                        if (turns <= 2) Shot(era + "-" + turns + "-journee");
+                        v.EndDay();
+                        yield return null;
+                        Assert.AreEqual(Phase.Evening, s.Phase);
+                        if (turns == 1) Shot(era + "-" + turns + "-soir");
+                        continue;
+                    }
+                    if (s.Phase == Phase.Deck && !deckShot) { deckShot = true; Shot(era + "-jeudi"); }
                     v.GoToBed();
                     while (v.Busy) yield return null;
                     yield return null;
-                    Assert.AreEqual(day + 1, s.Day);
                 }
                 Assert.AreEqual(Phase.End, s.Phase);
+                Assert.AreEqual(s.Turns, turns, "tous les jours ouverts joués");
+                Assert.AreEqual(0, s.Waiting.Count, "fin : plus personne n'attend");
+                Assert.AreEqual(0, s.Trips.Count, "fin : tous les trajets sont arrivés");
                 yield return null;
                 Shot(era + "-9-fin");
             }
@@ -94,7 +105,7 @@ namespace BureauCarbone.Tests
         {
             foreach (var t in s.Waiting.ToList())
             {
-                var route = s.Routes.FirstOrDefault(r => RouteBuilder.CheckPax(s, t, r).Ok);
+                var route = s.Routes.FirstOrDefault(r => RouteBuilder.Serves(r, t) && RouteBuilder.CheckPax(s, t, r).Ok);
                 if (route == null)
                 {
                     foreach (var e in s.Era.troncons.Where(x => x.Touche("bru") && x.Autre("bru") == t.Ville))

@@ -32,7 +32,10 @@ namespace BureauCarbone
             {
                 string p = e.id + " : ";
                 if (e.Ville("bru") == null) w.Add(p + "pas de Bruxelles, d'où partent tous les trajets.");
-                if (e.dates.Count < d.parametres.journees) w.Add(p + e.dates.Count + " dates pour " + d.parametres.journees + " journées.");
+                var open = e.JoursOuverts(d.parametres.journees);
+                int turns = open.Count, last = open.Count > 0 ? open.Max() : 0;
+                if (e.dates.Count < last) w.Add(p + e.dates.Count + " dates pour un calendrier de " + last + " jours.");
+                for (int i = 1; i < open.Count; i++) if (open[i] <= open[i - 1]) w.Add(p + "jours ouverts dans le désordre.");
                 foreach (var t in e.troncons)
                 {
                     if (e.Ville(t.a) == null || e.Ville(t.b) == null) w.Add(p + "tronçon " + t.cle + " : ville inconnue.");
@@ -62,8 +65,10 @@ namespace BureauCarbone
                 foreach (var c in e.cas)
                 {
                     if (e.Ville(c.ville) == null) w.Add(p + c.qui + " : ville inconnue « " + c.ville + " ».");
-                    if (c.jour < 1 || c.jour > d.parametres.journees) w.Add(p + c.qui + " : jour " + c.jour + " hors de l'époque.");
-                    if (c.delai < c.jour) w.Add(p + c.qui + " : délai avant son jour d'arrivée.");
+                    if (c.jour < 1 || c.jour > turns) w.Add(p + c.qui + " : jour " + c.jour + " hors de l'époque (" + turns + " jours ouverts).");
+                    else if (c.fenetre <= 0 && c.delai < open[c.jour - 1]) w.Add(p + c.qui + " : délai avant son jour d'arrivée.");
+                    if (c.fenetre < 0) w.Add(p + c.qui + " : fenêtre négative.");
+                    if (c.places > 1 && e.transports.Count > 0 && c.places > e.transports.Max(t => t.places)) w.Add(p + c.qui + " : groupe plus grand que tous les véhicules.");
                 }
             }
             return w;

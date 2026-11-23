@@ -262,14 +262,15 @@ namespace BureauCarbone
                 {
                     var l = r.Legs[i];
                     var pts = EdgePts(era, l.Edge);
-                    if (fit != null && fit.Ok) routeG.Polyline(pts, h.HoverRoute == r ? 20 : 16, Fade(col, h.HoverRoute == r ? 0.45f : 0.25f));
+                    if (fit != null && fit.Ok) routeG.Polyline(pts, h.HoverRoute == r ? 20 : 16, Fade(fit.WrongCity ? th.Bad : col, h.HoverRoute == r ? 0.45f : 0.25f));
                     routeG.Polyline(pts, 6, dim ? Fade(col, 0.35f) : col);
                     var mid = Along(pts, 0.5f);
                     int idx = i;
                     Badge(mid.x, mid.y - 4, l.Card.Name + " · " + l.Days + " j · " + RouteBuilder.Seats(r, i) + "/" + l.Card.T.places + "  ×",
                         dim ? Fade(col, 0.5f) : col, Color.white, () => Cut?.Invoke(r, idx));
                 }
-                var byCity = r.Pax.GroupBy(p => p.Ville);
+                // chaque passager là où il descend : sa ville, ou le terminus (mauvaise ville)
+                var byCity = r.Pax.GroupBy(p => RouteBuilder.StopCity(r, p));
                 foreach (var g in byCity)
                 {
                     var c = City(era, g.Key);
@@ -277,7 +278,9 @@ namespace BureauCarbone
                     foreach (var p in g)
                     {
                         var pax = p;
-                        Badge(c.x + 64, c.y + 14 + (ri * 2 + j) * 20, Short(p) + " · " + era.Weekday(p.Delai) + "  ×", Color.white, col, () => Unboard?.Invoke(r, pax));
+                        bool wrong = !RouteBuilder.Serves(r, p);
+                        Badge(c.x + 64, c.y + 14 + (ri * 2 + j) * 20, Short(p) + (wrong ? " · mauvaise ville" : " · " + era.Weekday(p.Delai)) + "  ×",
+                            Color.white, wrong ? th.Bad : col, () => Unboard?.Invoke(r, pax));
                         j++;
                     }
                 }
@@ -285,8 +288,10 @@ namespace BureauCarbone
                 if (fit != null && fit.Ok)
                 {
                     var m0 = Along(EdgePts(era, r.Legs[0].Edge), 0.5f);
-                    Badge(m0.x, m0.y + 50,"Ici : " + era.NomVille(h.Pax.Ville) + ", " + era.Weekday(fit.Arrival) + " soir" + (fit.OnTime ? " · à l’heure" : " · en retard"),
-                        Color.white, fit.OnTime ? col : th.Bad, null);
+                    string line = fit.WrongCity
+                        ? "Mauvaise ville : descend à " + era.NomVille(fit.Dest) + ", " + era.Weekday(fit.Arrival) + " soir · billet gardé, pas de bonus"
+                        : "Ici : " + era.NomVille(h.Pax.Ville) + ", " + era.Weekday(fit.Arrival) + " soir" + (fit.OnTime ? " · à l’heure" : " · en retard");
+                    Badge(m0.x, m0.y + 50, line, Color.white, fit.OnTime ? col : th.Bad, null);
                 }
             }
 
