@@ -51,9 +51,9 @@ namespace BureauCarbone
                     var icon = UIKit.Shape(root, "Dessin", 18, 40, 62, 34, new Rect(0, 0, 74, 44));
                     Icon(icon, c.T.type, th.Ink);
                     UIKit.LabelAt(root, TypeNames.Nom(c.T.type), ui, 11, ink, 5, 78, 50, 16, TextAnchor.UpperLeft, FontStyle.Bold);
-                    UIKit.LabelAt(root, "vitesse " + c.T.vitesse, ui, 11, ink, 40, 78, 53, 16, TextAnchor.UpperRight, FontStyle.Bold);
-                    UIKit.LabelAt(root, RouteBuilder.Places(c.T.places), ui, 11, ink, 5, 96, 50, 16, TextAnchor.UpperLeft, FontStyle.Bold);
-                    UIKit.LabelAt(root, c.T.fumee > 0 ? "fume " + c.T.fumee : "propre", ui, 11, c.T.fumee > 0 ? sub : th.Good, 40, 96, 53, 16, TextAnchor.UpperRight, FontStyle.Bold);
+                    UIKit.LabelAt(root, "vitesse " + c.Speed, ui, 11, ink, 40, 78, 53, 16, TextAnchor.UpperRight, FontStyle.Bold);
+                    UIKit.LabelAt(root, RouteBuilder.Places(c.Seats), ui, 11, ink, 5, 96, 50, 16, TextAnchor.UpperLeft, FontStyle.Bold);
+                    UIKit.LabelAt(root, c.Smoke > 0 ? "fume " + c.Smoke : "propre", ui, 11, c.Smoke > 0 ? sub : th.Good, 40, 96, 53, 16, TextAnchor.UpperRight, FontStyle.Bold);
                 }
                 else
                 {

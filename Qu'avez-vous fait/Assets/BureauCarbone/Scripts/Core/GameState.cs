@@ -14,9 +14,32 @@ namespace BureauCarbone
         public ActionData A;      // si Action
         public string From;       // Prime : la famille qui l'a donnée
 
+        // Améliorations du jeudi (Mod.Vitesse, Cout, Places, Fumee), 2 au plus ; le même effet peut revenir.
+        public readonly List<string> Mods = new List<string>();
+
         public string Name => Kind == CardKind.Transport ? T.nom : Kind == CardKind.Action ? A.nom : Kind == CardKind.Suie ? "Suie" : "Prime";
-        public int Cost => Kind == CardKind.Transport ? T.cout : Kind == CardKind.Action ? A.cout : 0;
+        int ModCount(string m) => Mods.Count(x => x == m);
+        public int Cost => Kind == CardKind.Transport ? Math.Max(0, T.cout - ModCount(Mod.Cout)) : Kind == CardKind.Action ? A.cout : 0;
+        public int Speed => Kind == CardKind.Transport ? T.vitesse + ModCount(Mod.Vitesse) : 0;
+        public int Seats => Kind == CardKind.Transport ? T.places + ModCount(Mod.Places) : 0;
+        public int Smoke => Kind == CardKind.Transport ? Math.Max(0, T.fumee - ModCount(Mod.Fumee)) : 0;
         public bool Playable => Kind == CardKind.Transport || Kind == CardKind.Action;
+
+        // Les 2 améliorations que propose la carte (vides pour une action ou une Suie).
+        public string[] ModChoices => Kind != CardKind.Transport ? new string[0]
+            : new[] { T.ameliorationA, T.ameliorationB }.Where(m => !string.IsNullOrEmpty(m)).ToArray();
+    }
+
+    // Le jeudi d'une époque à calendrier : épurer OU améliorer, puis ajouter une carte parmi 3.
+    public class Workshop
+    {
+        public string Choice;          // null (pas encore choisi), "epurer" ou "ameliorer"
+        public Card Removed;           // la carte épurée
+        public Card ToUpgrade;         // la carte tirée au hasard pour l'amélioration
+        public string Upgrade;         // l'effet choisi (null tant qu'il n'est pas choisi)
+        public readonly List<Card> Picks = new List<Card>(); // les 3 cartes proposées
+        public Card Added;             // celle qui a été prise
+        public bool RefineDone => Removed != null || Upgrade != null || (Choice == "ameliorer" && ToUpgrade == null);
     }
 
     public class Traveler
@@ -161,8 +184,11 @@ namespace BureauCarbone
         public int BenchSize => P.placesBanc <= 0 ? int.MaxValue : P.placesBanc + BenchBonus;
         public bool BenchUnlimited => P.placesBanc <= 0;
         public bool ServiceUsed;   // service anti-Suie du comptoir, une fois par soir
-        public bool ShopOpen;      // le comptoir est ouvert (le soir sans calendrier, le jeudi avec)
+        public bool ShopOpen;      // le comptoir est ouvert (le soir sans calendrier ; plus le jeudi, voir Atelier)
         public readonly List<Offer> Shop = new List<Offer>();
+        public Workshop Atelier;   // le jeudi d'une époque à calendrier ; null sinon
+        // Télégraphe de 1840 (effet "peek") : les 2 cartes regardées, dont on garde une ; vide sinon.
+        public readonly List<Card> Peek = new List<Card>();
         public readonly List<string> Night = new List<string>(); // ce qui s'est passé ce soir
 
         public int Delivered, Late, Astray, Refused, Lost; // à l'heure, en retard, mauvaise ville, refusés, repartis seuls
@@ -222,7 +248,7 @@ namespace BureauCarbone
         // Retire une carte du deck pour toujours, où qu'elle soit.
         public void Remove(Card c)
         {
-            Deck.Remove(c); Draw.Remove(c); Discard.Remove(c); Hand.Remove(c);
+            Deck.Remove(c); Draw.Remove(c); Discard.Remove(c); Hand.Remove(c); Peek.Remove(c);
         }
 
         public void Shuffle<T>(List<T> list)
@@ -237,6 +263,16 @@ namespace BureauCarbone
         // Pioche une carte ; remélange la défausse quand la pioche est vide.
         public Card DrawOne()
         {
+            var c = TakeTop();
+            if (c == null) return null;
+            Hand.Add(c);
+            if (c.Kind == CardKind.Prime) Money += P.primePiochee;
+            return c;
+        }
+
+        // Prend la carte du dessus de la pioche, sans la mettre en main (remélange la défausse si besoin).
+        public Card TakeTop()
+        {
             if (Draw.Count == 0)
             {
                 if (Discard.Count == 0) return null;
@@ -246,6 +282,11 @@ namespace BureauCarbone
             }
             var c = Draw[Draw.Count - 1];
             Draw.RemoveAt(Draw.Count - 1);
+            return c;
+        }
+
+        public Card AddToHand(Card c)
+        {
             Hand.Add(c);
             if (c.Kind == CardKind.Prime) Money += P.primePiochee;
             return c;

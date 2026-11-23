@@ -29,7 +29,7 @@ namespace BureauCarbone
                 Rng = seed != 0 ? new Random(seed) : new Random()
             };
             if (variants != null) foreach (var kv in variants) s.Variants[kv.Key] = kv.Value;
-            foreach (var k in deck.cartes) { var c = MakeCard(s, k); if (c != null) s.Deck.Add(c); }
+            foreach (var k in deck.cartes) { var c = MakeCard(s, Resolve(s, k)); if (c != null) s.Deck.Add(c); }
             s.Draw.AddRange(s.Deck);
             s.Shuffle(s.Draw);
             s.OpenDays.AddRange(era.JoursOuverts(s.P.journees));
@@ -38,6 +38,33 @@ namespace BureauCarbone
             s.Money = s.P.argentDepart;
             Morning(s);
             return s;
+        }
+
+        // Les cartes possibles pour une clé de deck : la clé elle-même, ou celles d'un tirage ("?rare", "?commune", "?action", "?a|b").
+        public static List<string> Candidates(EpoqueData era, string k)
+        {
+            if (!DeckData.Hasard(k)) return new List<string> { k };
+            var spec = k.Substring(1);
+            if (spec == "action") return era.actions.Select(a => a.cle).ToList();
+            if (spec == "rare" || spec == "commune" || spec == "peu commune")
+                return era.transports.Where(t => (string.IsNullOrEmpty(t.rarete) ? "commune" : t.rarete) == spec).Select(t => t.cle).ToList();
+            return spec.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+        }
+
+        static string Resolve(GameState s, string k)
+        {
+            var c = Candidates(s.Era, k);
+            return c.Count == 0 ? null : c[s.Rng.Next(c.Count)];
+        }
+
+        // Pour l'accueil : « Cavalier », ou « 1 rare au hasard » pour un tirage.
+        public static string DeckEntryName(EpoqueData era, string k)
+        {
+            if (!DeckData.Hasard(k)) return CardName(era, k) ?? k;
+            var spec = k.Substring(1);
+            if (spec == "action") return "une action au hasard";
+            if (spec == "rare" || spec == "commune" || spec == "peu commune") return "une " + spec + " au hasard";
+            return string.Join(" ou ", Candidates(era, k).Select(x => CardName(era, x) ?? x));
         }
 
         // Le matin : +6 F, on pioche 4 cartes, les voyageurs du jour arrivent.
@@ -55,10 +82,18 @@ namespace BureauCarbone
 
         // ---------------------------------------------------------------- cartes action
 
-        public static Result PlayAction(GameState s, Card card)
+        // Une action qui vise quelqu'un (Porte-voix de 1840) : il faut cliquer la personne après la carte.
+        public static bool NeedsTarget(Card c) => c != null && c.Kind == CardKind.Action && c.A.effet == "delay";
+
+        // Ceux qui n'ont pas encore quitté Bruxelles ou leur correspondance : salle d'attente, banc, correspondances, trajets du jour.
+        public static bool NotYetGone(GameState s, Traveler t) =>
+            t != null && (s.Waiting.Contains(t) || s.Transfers.Contains(t) || s.Routes.Any(r => r.Pax.Contains(t)));
+
+        public static Result PlayAction(GameState s, Card card, Traveler target = null)
         {
             if (s.Phase != Phase.Day || card == null || card.Kind != CardKind.Action || !s.Hand.Contains(card)) return Result.No(null);
             if (s.FreeMoney < card.Cost) return Result.No("Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F).");
+            if (s.Peek.Count > 0) return Result.No("Choisis d’abord la carte du Télégraphe.");
             string msg;
             switch (card.A.effet)
             {
@@ -66,12 +101,24 @@ namespace BureauCarbone
                     Spend(s, card);
                     s.DrawOne(); s.DrawOne();
                     return Result.Yes(card.Name + " : tu pioches 2 cartes.");
+                case "peek":
+                {
+                    if (s.Draw.Count + s.Discard.Count == 0) return Result.No("Il n’y a plus de carte à regarder.");
+                    Spend(s, card);
+                    for (int i = 0; i < 2; i++) { var c = s.TakeTop(); if (c != null) s.Peek.Add(c); }
+                    return Result.Yes(card.Name + " : choisis la carte que tu gardes" + (s.Peek.Count > 1 ? " ; l’autre va à la défausse." : "."));
+                }
+                case "delay":
+                    if (!NotYetGone(s, target)) return Result.No(card.Name + " : clique la personne qui peut attendre un jour de plus.");
+                    Spend(s, card);
+                    target.Delai++;
+                    return Result.Yes(card.Name + " : " + target.Who + " peut arriver un jour plus tard, " + s.Era.Deadline(target.Delai) + ".");
                 case "clean":
                 {
-                    var target = s.Hand.FirstOrDefault(c => c.Kind == CardKind.Suie) ?? s.Deck.FirstOrDefault(c => c.Kind == CardKind.Suie);
-                    if (target == null) return Result.No("Il n’y a aucune Suie à retirer.");
+                    var suie = s.Hand.FirstOrDefault(c => c.Kind == CardKind.Suie) ?? s.Deck.FirstOrDefault(c => c.Kind == CardKind.Suie);
+                    if (suie == null) return Result.No("Il n’y a aucune Suie à retirer.");
                     Spend(s, card);
-                    s.Remove(target);
+                    s.Remove(suie);
                     return Result.Yes(card.Name + " : une Suie quitte ton deck pour toujours.");
                 }
                 case "plant":
@@ -119,6 +166,22 @@ namespace BureauCarbone
             s.Discard.Add(card);
         }
 
+        // Télégraphe : la carte gardée va en main, l'autre à la défausse.
+        public static Result ChoosePeek(GameState s, Card card)
+        {
+            if (!s.Peek.Contains(card)) return Result.No(null);
+            foreach (var c in s.Peek) if (c != card) s.Discard.Add(c);
+            s.Peek.Clear();
+            s.AddToHand(card);
+            return Result.Yes(card.Name + " rejoint ta main.");
+        }
+
+        static void DropPeek(GameState s)
+        {
+            s.Discard.AddRange(s.Peek);
+            s.Peek.Clear();
+        }
+
         // ---------------------------------------------------------------- le soir
 
         // Fin de la journée : départs, arrivées du jour, salle d'attente (le dernier jour : ceux qui attendent sont refusés), défausse.
@@ -130,6 +193,7 @@ namespace BureauCarbone
             Dispatch(s);
             Arrivals(s);
             WaitingRoom.Evening(s);
+            DropPeek(s);
             s.Discard.AddRange(s.Hand);
             s.Hand.Clear();
             s.Phase = Phase.Evening;
@@ -158,7 +222,7 @@ namespace BureauCarbone
                 foreach (var l in r.Legs)
                 {
                     if (s.Hand.Remove(l.Card)) s.Discard.Add(l.Card);
-                    int suie = l.Card.T.fumee * s.P.suieParFumee;
+                    int suie = l.Card.Smoke * s.P.suieParFumee;
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
                 }
@@ -261,9 +325,77 @@ namespace BureauCarbone
         // Améliorations : une ligne (Bruxelles–Liège en 1840…) qui n'existe qu'une fois achetée. Prix provisoire.
         public static IEnumerable<TronconData> UpgradesForSale(GameState s) => s.Era.troncons.Where(e => e.amelioration > 0 && !s.Upgrades.Contains(e.cle));
 
+        // ---------------------------------------------------------------- le jeudi : l'atelier du deck (deck de 1840, 23 nov.)
+
+        // 1. Épurer OU améliorer (une seule des deux). 2. Ajouter une carte parmi 3 (2 rares, 1 commune), gratuitement.
+        public static void OpenWorkshop(GameState s)
+        {
+            var w = s.Atelier = new Workshop();
+            var p = s.P;
+            var used = new HashSet<string>();
+            string Rar(TransportData t) => string.IsNullOrEmpty(t.rarete) ? "commune" : t.rarete;
+            void Take(Func<TransportData, bool> ok, int n)
+            {
+                var pool = s.Era.transports.Where(t => ok(t) && !used.Contains(t.cle)).ToList();
+                s.Shuffle(pool);
+                foreach (var t in pool.Take(n)) { used.Add(t.cle); w.Picks.Add(s.MakeTransport(t)); }
+            }
+            int rares = Math.Min(p.raresJeudi, p.choixJeudi);
+            Take(t => Rar(t) == "rare", rares);
+            Take(t => Rar(t) != "rare", p.choixJeudi - w.Picks.Count);
+            Take(t => true, p.choixJeudi - w.Picks.Count); // s'il manque une rareté
+        }
+
+        static bool InWorkshop(GameState s) => s.Phase == Phase.Deck && s.Atelier != null;
+
+        // Les cartes qu'on peut améliorer : les transports du deck qui ont encore un emplacement libre.
+        public static List<Card> Upgradable(GameState s) =>
+            s.Deck.Where(c => c.ModChoices.Length > 0 && c.Mods.Count < s.P.emplacementsAmelioration).ToList();
+
+        public static Result Purge(GameState s, Card c)
+        {
+            if (!InWorkshop(s) || s.Atelier.Choice != null) return Result.No(null);
+            if (c == null || !s.Deck.Contains(c)) return Result.No(null);
+            if (s.Deck.Count <= s.P.pioche) return Result.No("Ton deck n’a plus que " + s.Deck.Count + " cartes : garde de quoi remplir ta main.");
+            s.Atelier.Choice = "epurer";
+            s.Atelier.Removed = c;
+            s.Remove(c);
+            return Result.Yes(c.Name + " quitte ton deck pour toujours.");
+        }
+
+        // Améliorer : une carte du deck est tirée au hasard, puis le joueur choisit l'un de ses 2 effets.
+        public static Result StartUpgrade(GameState s)
+        {
+            if (!InWorkshop(s) || s.Atelier.Choice != null) return Result.No(null);
+            var pool = Upgradable(s);
+            if (pool.Count == 0) return Result.No("Aucune carte de ton deck ne peut encore être améliorée.");
+            s.Atelier.Choice = "ameliorer";
+            s.Atelier.ToUpgrade = pool[s.Rng.Next(pool.Count)];
+            return Result.Yes("Le sort désigne : " + s.Atelier.ToUpgrade.Name + ". Choisis son amélioration.");
+        }
+
+        public static Result ApplyUpgrade(GameState s, string mod)
+        {
+            if (!InWorkshop(s) || s.Atelier.Choice != "ameliorer" || s.Atelier.Upgrade != null) return Result.No(null);
+            var c = s.Atelier.ToUpgrade;
+            if (c == null || !c.ModChoices.Contains(mod)) return Result.No(null);
+            c.Mods.Add(mod);
+            s.Atelier.Upgrade = mod;
+            return Result.Yes(c.Name + " : " + Mod.Nom(mod) + ".");
+        }
+
+        public static Result Pick(GameState s, Card c)
+        {
+            if (!InWorkshop(s) || s.Atelier.Added != null || c == null || !s.Atelier.Picks.Contains(c)) return Result.No(null);
+            s.Atelier.Added = c;
+            s.Gain(c);
+            return Result.Yes(c.Name + " rejoint ton deck.");
+        }
+
         public static Result BuyUpgrade(GameState s, TronconData e)
         {
-            if (!InShop(s) || e == null || e.amelioration <= 0 || s.Upgrades.Contains(e.cle)) return Result.No(null);
+            // les lignes s'achètent au comptoir du soir (sans calendrier) ou le jeudi
+            if ((!InShop(s) && !InWorkshop(s)) || e == null || e.amelioration <= 0 || s.Upgrades.Contains(e.cle)) return Result.No(null);
             if (s.Money < e.amelioration) return Result.No("Pas assez d’argent.");
             s.Money -= e.amelioration;
             s.Upgrades.Add(e.cle);
@@ -293,6 +425,7 @@ namespace BureauCarbone
             if (s.Phase != Phase.Evening && s.Phase != Phase.Deck) return;
             int target = NightTarget(s);
             s.ShopOpen = false;
+            s.Atelier = null;
             bool ending = s.NextOpenDay(s.Day) < 0 && !(s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1));
             s.Shop.Clear();
             s.Night.Clear();
@@ -304,8 +437,8 @@ namespace BureauCarbone
             }
             if (ending) { Finish(s); return; }
             if (s.IsOpen(s.Day)) { Morning(s); return; }
-            s.Phase = Phase.Deck; // le jeudi : réaménagement du deck (prix et récompenses à régler en jouant)
-            OpenShop(s);
+            s.Phase = Phase.Deck; // le jeudi : l'atelier du deck (on n'achète plus de cartes)
+            OpenWorkshop(s);
         }
 
         // Après le dernier jour et l'arrivée de tous les trajets. Par sécurité, ce qui resterait est clos.

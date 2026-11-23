@@ -263,10 +263,14 @@ namespace BureauCarbone
                     var l = r.Legs[i];
                     var pts = EdgePts(era, l.Edge);
                     if (fit != null && fit.Ok) routeG.Polyline(pts, h.HoverRoute == r ? 20 : 16, Fade(fit.WrongCity ? th.Bad : col, h.HoverRoute == r ? 0.45f : 0.25f));
-                    routeG.Polyline(pts, 6, dim ? Fade(col, 0.35f) : col);
+                    // posé : un trait épais cerné d'encre, et le véhicule au départ du tronçon (23 nov. : qu'on voie que c'est fait)
+                    routeG.Polyline(pts, 12, dim ? Fade(th.Ink, 0.35f) : th.Ink);
+                    routeG.Polyline(pts, 8, dim ? Fade(col, 0.35f) : col);
+                    Vehicle(routeG, Along(LegPts(era, l), 0.22f), l.Card.T.type, dim ? Fade(col, 0.5f) : col);
                     var mid = Along(pts, 0.5f);
                     int idx = i;
-                    Badge(mid.x, mid.y - 4, l.Card.Name + " · " + l.Days + " j · " + RouteBuilder.Seats(r, i) + "/" + l.Card.T.places + "  ×",
+                    // le jour d'arrivée au bout du tronçon, à comparer au délai de la bulle (deck de 1840, 23 nov.)
+                    Badge(mid.x, mid.y - 4, l.Card.Name + " · arrive " + era.Weekday(l.Dep + l.Days - 1) + " · " + RouteBuilder.Seats(r, i) + "/" + l.Card.Seats + "  ×",
                         dim ? Fade(col, 0.5f) : col, Color.white, () => Cut?.Invoke(r, idx));
                 }
                 // chaque passager là où il descend : sa ville, ou le terminus (mauvaise ville)
@@ -301,9 +305,18 @@ namespace BureauCarbone
                 var e = era.Troncon(kv.Key);
                 var pts = EdgePts(era, e);
                 bool over = h.HoverEdge == kv.Key;
-                routeG.Polyline(pts, over ? 12 : 8, Fade(th.Hi, over ? 0.85f : 0.45f));
+                if (over)
+                {
+                    // tout le chemin s'allume : le trajet qu'on prolonge et le nouveau tronçon, jusqu'à la ville d'arrivée
+                    if (kv.Value.Route != null)
+                        foreach (var l in kv.Value.Route.Legs) edgeG.Polyline(EdgePts(era, l.Edge), 26, Fade(th.Hi, 0.55f));
+                    edgeG.Polyline(pts, 26, Fade(th.Hi, 0.55f));
+                    routeG.Polyline(pts, 12, th.Hi);
+                    cityG.Disc(City(era, kv.Value.To), 16, Color.clear, th.Hi, 5);
+                }
+                else routeG.Polyline(pts, 8, Fade(th.Hi, 0.45f));
                 var mid = Along(pts, 0.55f);
-                Badge(mid.x, mid.y + 18, (kv.Value.Route != null ? "suite du trajet" : kv.Value.Transfer ? "correspondance" : "nouveau trajet") + " · " + kv.Value.Days + " j",
+                Badge(mid.x, mid.y + 18, (kv.Value.Route != null ? "suite du trajet" : kv.Value.Transfer ? "correspondance" : "nouveau trajet") + " · arrive " + era.Weekday(kv.Value.Dep + kv.Value.Days - 1),
                     over ? th.Hi : Color.white, over ? Color.white : th.Ink, null);
             }
 
@@ -375,7 +388,7 @@ namespace BureauCarbone
             var mid = Along(EdgePts(s.Era, r.Legs[0].Edge), 0.5f);
             var owners = new List<Traveler>();
             foreach (var p in r.Pax) for (int k = 0; k < p.Places; k++) owners.Add(p);
-            int n = Mathf.Max(r.Legs[0].Card.T.places, owners.Count);
+            int n = Mathf.Max(r.Legs[0].Card.Seats, owners.Count);
             const float D = 24, gap = 4;
             float x0 = mid.x - (n * D + (n - 1) * gap) / 2;
             for (int i = 0; i < n; i++) Seat(r, i < owners.Count ? owners[i] : null, x0 + i * (D + gap), mid.y + 12, D, col, dim);

@@ -55,7 +55,9 @@ namespace BureauCarbone
 
         Font Ui => FontLib.Get(FontLib.Inter);
         Font Hand => FontLib.Get(FontLib.Caveat);
-        bool Playing => s != null && s.Phase == Phase.Day && hold.Anim < 0 && modal == null;
+        bool Playing => s != null && s.Phase == Phase.Day && hold.Anim < 0 && modal == null && s.Peek.Count == 0;
+        Card armed;            // une action qui attend sa cible (Porte-voix : clique la personne)
+        Workshop purging;      // le jeudi : la liste du deck est ouverte pour épurer
 
         public GameView(GameController controller, GameData gameData)
         {
@@ -198,7 +200,7 @@ namespace BureauCarbone
                     UIKit.Stretch(UIKit.Label(tag.Content, "provisoire", Ui, 11, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
                 }
                 UIKit.LabelAt(b.Content, dk.description, Ui, 13, th.Muted, 12, 40, pw - 24, 34);
-                var names = dk.cartes.GroupBy(k => k).Select(g => (g.Count() > 1 ? g.Count() + " × " : "") + DayFlow.CardName(era, g.Key));
+                var names = dk.cartes.GroupBy(k => k).Select(g => (g.Count() > 1 ? g.Count() + " × " : "") + DayFlow.DeckEntryName(era, g.Key));
                 UIKit.LabelAt(b.Content, dk.cartes.Count + " cartes : " + string.Join(" · ", names), Ui, 13, th.Ink, 12, 78, pw - 24, 48, TextAnchor.UpperLeft, FontStyle.Bold);
                 var name = dk.nom;
                 Clickable(b, () => { wDeck = name; ShowWelcome(); });
@@ -468,6 +470,9 @@ namespace BureauCarbone
 
         // Au guichet : tout est dans la bulle. Le nom dans l'onglet, puis la réplique avec la destination
         // surlignée en bleu clair et le délai en rose, puis les places (vert) et le prix (jaune).
+        // l'histoire de la personne est repliée par défaut ; ouverte, elle le reste pour les suivantes
+        bool storyOpen;
+
         void Guichet(Traveler t)
         {
             var box = UIKit.Place(UIKit.Node("Bulle du guichet", room), BubbleX, BubbleY, BubbleW, BubbleH);
@@ -487,8 +492,48 @@ namespace BureauCarbone
             var name = UIKit.LabelAt(box, t.Who, Hand, 20, fam, 24, 0, 160, 28, TextAnchor.MiddleCenter, FontStyle.Bold);
             name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20;
 
-            // la réplique ; si la ville ou le délai n'y sont pas écrits, on les ajoute à la fin
-            string line = t.Cas.replique ?? "", city = s.Era.NomVille(t.Ville);
+            const float tx = 16, ty = 34, tw = BubbleW - 32, pillH = 26, toggleH = 28;
+            string city = s.Era.NomVille(t.Ville);
+            float py;
+            if (!storyOpen)
+            {
+                // bulle courte (23 nov.) : où, quand, combien ; l'histoire derrière le « + »
+                var dest = UIKit.LabelAt(box, "→ " + city, Hand, 30, Ink, tx, ty, tw, 38, TextAnchor.MiddleLeft, FontStyle.Bold);
+                dest.resizeTextForBestFit = true; dest.resizeTextMinSize = 16; dest.resizeTextMaxSize = 30;
+                var when = UIKit.LabelAt(box, s.Era.Deadline(t.Delai), Hand, 24, Ink, tx, ty + 40, tw, 32, TextAnchor.MiddleLeft, FontStyle.Bold);
+                when.resizeTextForBestFit = true; when.resizeTextMinSize = 14; when.resizeTextMaxSize = 24;
+                var cm = UIKit.Place(UIKit.Node("Surlignage", box), tx, ty, tw, 38);
+                cm.SetAsFirstSibling();
+                var dm2 = UIKit.Place(UIKit.Node("Surlignage", box), tx, ty + 40, tw, 32);
+                dm2.SetAsFirstSibling();
+                Highlight(cm, dest, 2, city.Length, CityMark);
+                Highlight(dm2, when, 0, when.text.Length, DelayMark);
+                // le fond de la bulle reste derrière les surlignages
+                g.transform.SetAsFirstSibling();
+                py = ty + 80;
+            }
+            else py = StoryText(box, t, city, tx, ty, tw, bodyBottom - 10 - 20 - pillH - 8 - toggleH - 4 - ty);
+
+            // places et prix (le billet) : deux petites étiquettes ; le bonus en dessous
+            Pill(box, RouteBuilder.Places(t.Places), tx, py, 96, pillH, SeatsTag);
+            Pill(box, t.Cas.billet + " F", tx + 104, py, 70, pillH, PriceTag);
+            var bonus = UIKit.LabelAt(box, t.Prime > 0 ? "+ bonus " + t.Prime + " F s’il arrive à l’heure" : "pas de bonus", Hand, 18, th.Good,
+                tx, py + pillH + 2, tw, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
+            bonus.resizeTextForBestFit = true; bonus.resizeTextMinSize = 10; bonus.resizeTextMaxSize = 18;
+            bonus.horizontalOverflow = HorizontalWrapMode.Wrap; bonus.verticalOverflow = VerticalWrapMode.Truncate;
+            TextButton(box, storyOpen ? "− refermer" : "+ son histoire", tx, bodyBottom - toggleH - 8, 130, toggleH, 18,
+                () => { storyOpen = !storyOpen; RenderRoom(); });
+
+            if (t.NightsOnBench > 0) DepuisHier(box, BubbleW - 84, 6);
+            Draggable(box, t);
+            CounterButtons(t);
+        }
+
+        // La réplique entière, la destination surlignée en bleu clair et le délai en rose ; renvoie le bas du texte.
+        float StoryText(RectTransform box, Traveler t, string city, float tx, float ty, float tw, float maxH)
+        {
+            // si la ville ou le délai n'y sont pas écrits, on les ajoute à la fin
+            string line = t.Cas.replique ?? "";
             int cityAt = line.IndexOf(city, StringComparison.OrdinalIgnoreCase);
             var dm = DelayWords.Match(line);
             int delayAt = dm.Success ? dm.Index : -1, delayLen = dm.Success ? dm.Length : 0;
@@ -496,8 +541,6 @@ namespace BureauCarbone
             if (cityAdded) { line += "\n→ "; cityAt = line.Length; line += city; }
             if (delayAt < 0) { line += cityAdded ? " · " : "\n"; delayAt = line.Length; line += s.Era.Deadline(t.Delai); delayLen = line.Length - delayAt; }
 
-            const float tx = 16, ty = 34, tw = BubbleW - 32, pillH = 26;
-            float maxH = bodyBottom - 10 - 20 - pillH - 8 - ty;
             var marks = UIKit.Node("Surlignage", box);
             var text = UIKit.Label(box, line, Hand, 22, Ink, TextAnchor.UpperLeft, FontStyle.Normal, 0.95f);
             float th2 = 0;
@@ -512,19 +555,11 @@ namespace BureauCarbone
             UIKit.Place(marks, tx, ty, tw, th2);
             Highlight(marks, text, cityAt, city.Length, CityMark);
             Highlight(marks, text, delayAt, delayLen, DelayMark);
+            return ty + th2 + 8;
+        }
 
-            // places et prix (le billet) : deux petites étiquettes sous le texte ; le bonus en dessous
-            float py = ty + th2 + 8;
-            Pill(box, RouteBuilder.Places(t.Places), tx, py, 96, pillH, SeatsTag);
-            Pill(box, t.Cas.billet + " F", tx + 104, py, 70, pillH, PriceTag);
-            var bonus = UIKit.LabelAt(box, t.Prime > 0 ? "+ bonus " + t.Prime + " F s’il arrive à l’heure" : "pas de bonus", Hand, 18, th.Good,
-                tx, py + pillH + 2, tw, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
-            bonus.resizeTextForBestFit = true; bonus.resizeTextMinSize = 10; bonus.resizeTextMaxSize = 18;
-            bonus.horizontalOverflow = HorizontalWrapMode.Wrap; bonus.verticalOverflow = VerticalWrapMode.Truncate;
-
-            if (t.NightsOnBench > 0) DepuisHier(box, BubbleW - 84, 6);
-            Draggable(box, t);
-
+        void CounterButtons(Traveler t)
+        {
             // Flèche, X et sens interdit, posés sur la première personne de la file. Le X (« Revenez demain ») ne veut pas dire
             // « refuser » : c'est le sens interdit qui ferme le dossier (GDD 1840 v6).
             bool canWait = s.Waiting.Count(o => !o.OnBench) > 1;
@@ -699,6 +734,7 @@ namespace BureauCarbone
         {
             if (!Playing) return;
             selCard = null; hold.Card = null;
+            if (armed != null) { var a = armed; armed = null; Apply(DayFlow.PlayAction(s, a, t)); return; }
             WaitingRoom.Call(s, t); // une personne de la file cliquée passe au guichet
             selPax = selPax == t ? null : t;
             if (selPax != null) Say(t.Who + " : " + s.Era.NomVille(t.Ville) + " " + s.Era.Deadline(t.Delai) + ". Clique une place libre (un rond) sur un trajet qui passe par là.");
@@ -752,7 +788,7 @@ namespace BureauCarbone
             for (int i = 0; i < n; i++)
             {
                 var c = s.Hand[i];
-                bool used = s.CardUsed(c), sel = selCard == c;
+                bool used = s.CardUsed(c), sel = selCard == c || armed == c;
                 bool poor = c.Playable && !used && s.FreeMoney < c.Cost;
                 float cy = HandY + i * (th2 + gap) + th2 / 2;
                 var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, used || poor, used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
@@ -802,7 +838,7 @@ namespace BureauCarbone
                         if (hold.Card != card) return;
                         var edge = hold.HoverEdge != null ? s.Era.Troncon(hold.HoverEdge) : null;
                         EndDrag();
-                        if (edge != null) Apply(RouteBuilder.Place(s, card, edge));
+                        if (edge != null) Apply(RouteBuilder.PlaceAndBoard(s, card, edge));
                         else { Say(MapView.NearestEdge(s, card, Vector2.zero, float.MaxValue) == null ? WhyNowhere(card) : "Lâche le ticket sur la carte, près d’un tronçon en surbrillance.", true); RenderAll(); }
                     };
                 }
@@ -867,7 +903,7 @@ namespace BureauCarbone
 
             // caractéristiques
             string stats = c.Kind == CardKind.Transport
-                ? c.Name + "\n" + c.Cost + " F · " + RouteBuilder.Places(c.T.places) + "\nvitesse " + c.T.vitesse + "\n" + (c.T.fumee > 0 ? "fume " + c.T.fumee : "propre")
+                ? c.Name + (c.Mods.Count > 0 ? " " + new string('*', c.Mods.Count) : "") + "\n" + c.Cost + " F · " + RouteBuilder.Places(c.Seats) + "\nvitesse " + c.Speed + "\n" + (c.Smoke > 0 ? "fume " + c.Smoke : "propre")
                 : c.Kind == CardKind.Action ? "Action\n" + c.Cost + " F" : "Suie";
             var st = UIKit.LabelAt(rt, stats, Hand, 22, Ink, info.x + 6, info.y + 4, info.width - 12, info.height - 8, TextAnchor.MiddleCenter, FontStyle.Bold);
             st.lineSpacing = 0.9f;
@@ -907,6 +943,14 @@ namespace BureauCarbone
                     break;
                 case CardKind.Action:
                     selCard = null; hold.Card = null;
+                    if (DayFlow.NeedsTarget(c))
+                    {
+                        armed = armed == c ? null : c;
+                        if (armed != null && s.FreeMoney < c.Cost) { armed = null; Say("Pas assez d’argent pour " + c.Name + " (" + c.Cost + " F).", true); }
+                        else Say(armed != null ? c.Name + " : clique la personne qui peut arriver un jour plus tard (dans la salle ou au guichet)." : null);
+                        break;
+                    }
+                    armed = null;
                     Apply(DayFlow.PlayAction(s, c));
                     return;
                 case CardKind.Suie:
@@ -934,7 +978,7 @@ namespace BureauCarbone
                 if (edge == null) { Say("Clique plus près d’un tronçon en surbrillance.", true); RenderMsg(); return; }
                 var c = selCard;
                 selCard = null; hold.Card = null;
-                Apply(RouteBuilder.Place(s, c, edge));
+                Apply(RouteBuilder.PlaceAndBoard(s, c, edge));
             }
             else if (selPax != null)
             {
@@ -1117,6 +1161,116 @@ namespace BureauCarbone
             UIKit.Clear(overlay);
             if ((s.Phase == Phase.Evening || s.Phase == Phase.Deck) && hold.Anim < 0) Evening();
             else if (s.Phase == Phase.End) End();
+            else if (s.Phase == Phase.Day && s.Peek.Count > 0) PeekPanel();
+        }
+
+        // Télégraphe : les 2 cartes regardées ; on clique celle qu'on garde, l'autre va à la défausse.
+        void PeekPanel()
+        {
+            var veil = UIKit.Rect(overlay, "Voile", new Color(th.Paper.r, th.Paper.g, th.Paper.b, 0.7f), true);
+            UIKit.Stretch(veil.rectTransform);
+            var box = UIKit.MakeBox(overlay, "Télégraphe", 300, 200, 680, 300, th.Panel, th.Ink, 3, 8, th.Ink);
+            var c = box.Content;
+            UIKit.LabelAt(c, "Télégraphe : quelle carte gardes-tu ?", th.TitleFont, 26, th.Ink, 24, 16, 630, 36);
+            UIKit.LabelAt(c, "Clique la carte qui va dans ta main. L’autre va à la défausse.", Ui, 14, th.Muted, 24, 54, 630, 22);
+            const float k = 0.66f;
+            float w = TicketW * k, h = TicketH * k;
+            for (int i = 0; i < s.Peek.Count; i++)
+            {
+                var card = s.Peek[i];
+                float x = 24 + i * (w + 24), y = 100;
+                var t = Ticket(c, card, x + w / 2 - TicketW / 2, y + h / 2 - TicketH / 2, TicketW, TicketH, false, null);
+                t.localScale = Vector3.one * k;
+                var hv = Hover.On(t);
+                hv.scale = 1.05f;
+                hv.onClick = () => Apply(DayFlow.ChoosePeek(s, card));
+                UIKit.MakeButton(c, "Garder " + card.Name, x, y + h + 12, w, 36, th, () => Apply(DayFlow.ChoosePeek(s, card)), true, 15, 2);
+            }
+        }
+
+        static string CardLabel(Card c) => c.Name + (c.Mods.Count > 0 ? " (" + string.Join(", ", c.Mods.Select(Mod.Court)) + ")" : "");
+
+        // Le jeudi : 1. épurer OU améliorer, 2. ajouter une carte parmi 3 (gratuite). Les lignes s'achètent toujours ici.
+        void WorkshopPanel(Transform c)
+        {
+            var w = s.Atelier;
+            float y = 206;
+            UIKit.LabelAt(c, "1. Épurer ou améliorer (une seule des deux)", th.TitleFont, 20, th.Ink, 24, y, 820, 28);
+            y += 34;
+            if (w.Choice == null && purging != w)
+            {
+                UIKit.MakeButton(c, "Épurer : je retire une carte", 24, y, 300, 40, th, () => { purging = w; RenderOverlay(); }, true, 15, 2);
+                UIKit.MakeButton(c, "Améliorer : une carte au hasard", 340, y, 300, 40, th, () => Apply(DayFlow.StartUpgrade(s)), true, 15, 2);
+                UIKit.LabelAt(c, "Épurer : tu choisis la carte. Améliorer : le sort choisit la carte, tu choisis l’effet.", Ui, 13, th.Muted, 24, y + 48, 820, 20);
+            }
+            else if (w.Choice == null)
+            {
+                // la liste du deck : un bouton par carte
+                var deck = s.Deck.OrderBy(x => x.Kind).ThenBy(x => x.Name).ToList();
+                const int cols = 4;
+                for (int i = 0; i < deck.Count; i++)
+                {
+                    var card = deck[i];
+                    UIKit.MakeButton(c, CardLabel(card), 24 + (i % cols) * 206, y + (i / cols) * 34, 198, 30, th, () => { purging = null; Apply(DayFlow.Purge(s, card)); }, true, 13, 2);
+                }
+                int rows = (deck.Count + cols - 1) / cols;
+                UIKit.MakeButton(c, "Annuler", 24, y + rows * 34 + 4, 120, 28, th, () => { purging = null; RenderOverlay(); }, true, 13, 2);
+            }
+            else if (w.Choice == "ameliorer" && w.Upgrade == null && w.ToUpgrade != null)
+            {
+                const float k = 0.5f;
+                var t = Ticket(c, w.ToUpgrade, 24 + TicketW * k / 2 - TicketW / 2, y + TicketH * k / 2 - TicketH / 2, TicketW, TicketH, false, null);
+                t.localScale = Vector3.one * k;
+                float bx = 24 + TicketW * k + 20;
+                UIKit.LabelAt(c, "Le sort désigne " + CardLabel(w.ToUpgrade) + ". Choisis son amélioration :", Ui, 14, th.Ink, bx, y, 560, 20, TextAnchor.UpperLeft, FontStyle.Bold);
+                var choices = w.ToUpgrade.ModChoices;
+                for (int i = 0; i < choices.Length; i++)
+                {
+                    var m = choices[i];
+                    UIKit.MakeButton(c, Mod.Nom(m), bx + i * 270, y + 28, 256, 40, th, () => Apply(DayFlow.ApplyUpgrade(s, m)), true, 15, 2);
+                }
+            }
+            else
+            {
+                string done = w.Removed != null ? w.Removed.Name + " a quitté ton deck."
+                    : w.Upgrade != null ? w.ToUpgrade.Name + " : " + Mod.Nom(w.Upgrade) + "."
+                    : "Rien à améliorer.";
+                UIKit.LabelAt(c, done, Ui, 15, th.Good, 24, y, 820, 24, TextAnchor.UpperLeft, FontStyle.Bold);
+            }
+
+            // 2. une carte parmi 3, gratuite
+            y = 392;
+            UIKit.LabelAt(c, "2. Ajoute une carte à ton deck (gratuite)", th.TitleFont, 20, th.Ink, 24, y, 820, 28);
+            y += 34;
+            const float pk = 0.42f;
+            float pw = TicketW * pk, ph = TicketH * pk;
+            for (int i = 0; i < w.Picks.Count; i++)
+            {
+                var card = w.Picks[i];
+                float x = 24 + i * (pw + 24);
+                bool taken = w.Added == card, other = w.Added != null && !taken;
+                var t = Ticket(c, card, x + pw / 2 - TicketW / 2, y + ph / 2 - TicketH / 2, TicketW, TicketH, other, taken ? "dans ton deck" : (card.T != null ? card.T.rarete : null));
+                t.localScale = Vector3.one * pk;
+                if (w.Added == null)
+                {
+                    var hv = Hover.On(t);
+                    hv.scale = 1.05f;
+                    hv.onClick = () => Apply(DayFlow.Pick(s, card));
+                    UIKit.MakeButton(c, "Prendre", x, y + ph + 6, pw, 28, th, () => Apply(DayFlow.Pick(s, card)), true, 13, 2);
+                }
+            }
+
+            // les lignes à ouvrir (Bruxelles–Liège en 1840), comme avant
+            float ux = 24 + 3 * (pw + 24) + 10, uy = y;
+            foreach (var e in DayFlow.UpgradesForSale(s))
+            {
+                var edge = e;
+                var ub = UIKit.MakeButton(c, "Ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " : " + e.amelioration + " F", ux, uy, 180, 34, th, () => Apply(DayFlow.BuyUpgrade(s, edge)), true, 12, 2);
+                ub.interactable = s.Money >= e.amelioration;
+                uy += 40;
+            }
+            foreach (var k in s.Upgrades) { var e = s.Era.Troncon(k); UIKit.LabelAt(c, "Ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " ouverte.", Ui, 12, th.Good, ux, uy, 180, 20, TextAnchor.UpperLeft, FontStyle.Bold); uy += 24; }
+            UIKit.LabelAt(c, "Caisse : " + s.Money + " F · deck : " + s.Deck.Count + " cartes", Ui, 14, th.Ink, 24, 556, 600, 22, TextAnchor.UpperLeft, FontStyle.Bold);
         }
 
         // Ce que fera le bouton du soir ou du jeudi.
@@ -1149,6 +1303,12 @@ namespace BureauCarbone
                     : s.IsDeckDay(s.Day + 1) ? "Demain jeudi, l’agence est fermée : on retravaille le deck. Puis pause jusqu’à lundi : les délais courent, les véhicules avancent."
                     : "Caisse : " + s.Money + " F.";
                 UIKit.LabelAt(c, next, Ui, 14, th.Ink, 24, 530, 640, 50, TextAnchor.UpperLeft, FontStyle.Bold);
+                UIKit.MakeButton(c, NightButton(), 680, 540, 170, 50, th, GoToBed, false, 20);
+                return;
+            }
+            if (deck && s.Atelier != null)
+            {
+                WorkshopPanel(c);
                 UIKit.MakeButton(c, NightButton(), 680, 540, 170, 50, th, GoToBed, false, 20);
                 return;
             }
@@ -1327,6 +1487,8 @@ namespace BureauCarbone
         string Hint()
         {
             if (s.Phase != Phase.Day) return "";
+            if (s.Peek.Count > 0) return "Télégraphe : clique la carte que tu gardes.";
+            if (armed != null) return armed.Name + " : clique une personne. Échap pour annuler.";
             if (selCard != null || hold.Card != null) return "Lâche ou clique le ticket sur un tronçon en surbrillance. Échap pour le reposer.";
             if (selPax != null || hold.Pax != null) return "Sur un trajet qui passe par sa ville : glisse-le dessus, ou clique une place libre.";
             if (s.Routes.Count == 0) return "1. Glisse un ticket sur un tronçon qui part de Bruxelles.";
@@ -1338,7 +1500,7 @@ namespace BureauCarbone
         {
             if (modal != null) { CloseModal(); return; }
             if (s == null || !Playing) return;
-            selCard = null; selPax = null; hold.Card = null;
+            selCard = null; selPax = null; hold.Card = null; armed = null;
             Say(null);
             RenderAll();
         }

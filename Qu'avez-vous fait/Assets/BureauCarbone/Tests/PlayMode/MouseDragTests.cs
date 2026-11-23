@@ -81,7 +81,11 @@ namespace BureauCarbone.Tests
                 v.Refresh();
                 yield return null;
             }
-            var other = s.Waiting.First(t => t != marie);
+            // au guichet, quelqu'un qui ne va pas à Anvers : sinon il monterait tout seul à la pose du ticket
+            var other = s.Waiting.First(t => t != marie && t.Ville != "anv");
+            WaitingRoom.Call(s, other);
+            v.Refresh();
+            yield return null;
             var edge = s.Era.Troncon("bru-anv-r");
             var mid = MapView.Along(MapView.EdgePts(s.Era, edge), 0.6f);
 
@@ -92,6 +96,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, s.Routes.Count, "la carte est posée");
             Assert.AreEqual(edge, s.Routes[0].Legs[0].Edge, "sur le tronçon visé");
             Assert.AreEqual(dil.T.type, "road");
+            Assert.IsFalse(s.Routes[0].Pax.Contains(other), "le trajet ne passe pas par sa ville : il reste au guichet");
 
             // 2. Marie, de la salle d'attente vers le trajet
             yield return Drag(GameView.ScreenCenter(v.FindByName(marie.Who)), v.MapToScreen(mid), "souris-2-voyageur");
@@ -99,7 +104,6 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(s.Waiting.Contains(marie));
 
             // 3. l'autre voyageur, au guichet, va sur le banc avec le bouton « Revenez demain » (le X)
-            WaitingRoom.Call(s, other);
             v.Refresh();
             yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Revenez demain")));
@@ -115,6 +119,17 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, s.Routes.Count);
             Assert.AreEqual(1, s.Routes[0].Legs.Count);
             UiFlowTests.Shot("souris-4-fin");
+
+            // 5. la bulle du guichet est courte ; le « + » déplie l'histoire
+            other.OnBench = false;
+            WaitingRoom.Call(s, other);
+            v.Refresh();
+            yield return null;
+            var plus = v.FindByName("Bouton + son histoire");
+            Assert.IsNotNull(plus, "bulle courte par défaut");
+            yield return Click(GameView.ScreenCenter(plus));
+            UiFlowTests.Shot("souris-5-histoire");
+            Assert.IsNotNull(v.FindByName("Bouton − refermer"), "l'histoire est dépliée");
         }
     }
 }

@@ -9,7 +9,7 @@
                        "primeRetard":  0,
                        "cartesComptoir":  3,
                        "primePiochee":  2,
-                       "zoneMorteDepart":  30,
+                       "zoneMorteDepart":  12,
                        "tailleDeck":  8,
                        "effetPorteVoix":  "prime",
                        "nuitsMaxBanc":  0,
@@ -46,7 +46,10 @@
                                                       7
                                                   ],
                                        "nombre":  12
-                                   }
+                                   },
+                       "emplacementsAmelioration":  2,
+                       "choixJeudi":  3,
+                       "raresJeudi":  2
                    },
     "epoques":  [
                     {
@@ -423,7 +426,9 @@
                                                "cout":  2,
                                                "fumee":  0,
                                                "comptoir":  5,
-                                               "rarete":  "commune"
+                                               "rarete":  "rare",
+                                               "ameliorationA":  "vitesse",
+                                               "ameliorationB":  "places"
                                            },
                                            {
                                                "cle":  "cavalier",
@@ -434,7 +439,9 @@
                                                "cout":  2,
                                                "fumee":  0,
                                                "comptoir":  4,
-                                               "rarete":  "commune"
+                                               "rarete":  "commune",
+                                               "ameliorationA":  "vitesse",
+                                               "ameliorationB":  "cout"
                                            },
                                            {
                                                "cle":  "messager",
@@ -445,7 +452,9 @@
                                                "cout":  4,
                                                "fumee":  0,
                                                "comptoir":  7,
-                                               "rarete":  "rare"
+                                               "rarete":  "commune",
+                                               "ameliorationA":  "places",
+                                               "ameliorationB":  "cout"
                                            },
                                            {
                                                "cle":  "malle",
@@ -456,7 +465,9 @@
                                                "cout":  4,
                                                "fumee":  0,
                                                "comptoir":  7,
-                                               "rarete":  "peu commune"
+                                               "rarete":  "rare",
+                                               "ameliorationA":  "vitesse",
+                                               "ameliorationB":  "cout"
                                            },
                                            {
                                                "cle":  "voilier",
@@ -467,7 +478,9 @@
                                                "cout":  3,
                                                "fumee":  0,
                                                "comptoir":  6,
-                                               "rarete":  "commune"
+                                               "rarete":  "commune",
+                                               "ameliorationA":  "vitesse",
+                                               "ameliorationB":  "cout"
                                            },
                                            {
                                                "cle":  "vapeur",
@@ -478,7 +491,9 @@
                                                "cout":  2,
                                                "fumee":  2,
                                                "comptoir":  5,
-                                               "rarete":  "peu commune"
+                                               "rarete":  "rare",
+                                               "ameliorationA":  "fumee",
+                                               "ameliorationB":  "vitesse"
                                            },
                                            {
                                                "cle":  "train",
@@ -489,15 +504,17 @@
                                                "cout":  2,
                                                "fumee":  2,
                                                "comptoir":  5,
-                                               "rarete":  "rare"
+                                               "rarete":  "rare",
+                                               "ameliorationA":  "fumee",
+                                               "ameliorationB":  "cout"
                                            }
                                        ],
                         "actions":  [
                                         {
                                             "cle":  "telegraphe",
                                             "nom":  "Télégraphe",
-                                            "effet":  "draw",
-                                            "texte":  "Pioche 2 cartes.",
+                                            "effet":  "peek",
+                                            "texte":  "Regarde 2 cartes de ta pioche, garde-en 1.",
                                             "cout":  0,
                                             "comptoir":  3,
                                             "rarete":  "commune"
@@ -514,8 +531,8 @@
                                         {
                                             "cle":  "portevoix",
                                             "nom":  "Porte-voix",
-                                            "effet":  "calm",
-                                            "texte":  "Cette nuit, les personnes sur le banc ne perdent pas de prime.",
+                                            "effet":  "delay",
+                                            "texte":  "Une personne peut arriver un jour plus tard.",
                                             "cout":  2,
                                             "comptoir":  4,
                                             "rarete":  "peu commune"
@@ -524,7 +541,7 @@
                                             "cle":  "express",
                                             "nom":  "Express",
                                             "effet":  "express",
-                                            "texte":  "Ton prochain tronçon : vitesse +1.",
+                                            "texte":  "Le prochain tronçon que tu poses : vitesse +1.",
                                             "cout":  0,
                                             "comptoir":  3,
                                             "rarete":  "peu commune"
@@ -1542,48 +1559,18 @@
                                    ],
                         "decks":  [
                                       {
-                                          "nom":  "La poste",
-                                          "description":  "Route, propre, aucune carte de mer.",
+                                          "nom":  "Le bureau",
+                                          "description":  "Le deck de 1840 (23 nov.) : 2 cavaliers, 2 messagers, 2 voiliers, une rare et une action tirées au hasard.",
                                           "provisoire":  false,
                                           "cartes":  [
-                                                         "diligence",
-                                                         "diligence",
-                                                         "diligence",
                                                          "cavalier",
                                                          "cavalier",
-                                                         "malle",
                                                          "messager",
-                                                         "telegraphe"
-                                                     ]
-                                      },
-                                      {
-                                          "nom":  "Le vent",
-                                          "description":  "Propre, peut aller à Londres.",
-                                          "provisoire":  false,
-                                          "cartes":  [
-                                                         "diligence",
-                                                         "diligence",
-                                                         "diligence",
-                                                         "cavalier",
-                                                         "malle",
                                                          "messager",
                                                          "voilier",
-                                                         "express"
-                                                     ]
-                                      },
-                                      {
-                                          "nom":  "La vapeur",
-                                          "description":  "Rapide et rentable, mais remplit le deck de Suie.",
-                                          "provisoire":  false,
-                                          "cartes":  [
-                                                         "diligence",
-                                                         "diligence",
-                                                         "diligence",
-                                                         "cavalier",
-                                                         "train",
-                                                         "vapeur",
-                                                         "telegraphe",
-                                                         "portevoix"
+                                                         "voilier",
+                                                         "?rare",
+                                                         "?telegraphe|portevoix|express"
                                                      ]
                                       }
                                   ],

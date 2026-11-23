@@ -55,11 +55,11 @@ namespace BureauCarbone
             {
                 // ceux dont la ville n'est pas sur le trajet vont jusqu'au terminus : ils continuent sur le nouveau tronçon
                 int through = route.Pax.Where(p => Stop(route, p) == route.Legs.Count).Sum(p => p.Places);
-                if (through > card.T.places)
-                    return new CardFit { Why = card.Name + " n’a que " + Places(card.T.places) + " : " + through + " voyageurs vont jusqu’au bout du trajet." };
+                if (through > card.Seats)
+                    return new CardFit { Why = card.Name + " n’a que " + Places(card.Seats) + " : " + through + " voyageurs vont jusqu’au bout du trajet." };
             }
 
-            int speed = card.T.vitesse + (s.ExpressNext ? 1 : 0);
+            int speed = card.Speed + (s.ExpressNext ? 1 : 0);
             return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = LegDays(e.longueur, speed), Transfer = route == null && from != "bru" };
         }
 
@@ -101,8 +101,8 @@ namespace BureauCarbone
             }
             route.Legs.Add(new Leg { Edge = e, From = f.From, To = f.To, Card = card, Days = f.Days, Dep = f.Dep, Cost = card.Cost });
             s.ExpressNext = false;
-            string head = card.Name + " : " + s.Era.NomVille(f.From) + " → " + s.Era.NomVille(f.To) + ", " + Jours(f.Days);
-            if (!f.Transfer) return Result.Yes(head + ". Glisse maintenant des voyageurs sur ce trajet.");
+            string head = card.Name + " : " + s.Era.NomVille(f.From) + " → " + s.Era.NomVille(f.To) + ", arrive " + s.Era.Weekday(f.Dep + f.Days - 1) + " soir";
+            if (!f.Transfer) return Result.Yes(head + "." + GlissePax);
 
             // une correspondance : ceux qui attendent dans cette ville montent, tant qu'il y a de la place
             var boarded = new System.Collections.Generic.List<string>();
@@ -110,6 +110,23 @@ namespace BureauCarbone
                 if (CheckPax(s, t, route).Ok) { s.Transfers.Remove(t); route.Pax.Add(t); boarded.Add(t.Who); }
             return Result.Yes(head + ", départ " + s.Era.Weekday(f.Dep) + " soir. Correspondance : "
                 + (boarded.Count > 0 ? string.Join(", ", boarded) + " monte" + (boarded.Count > 1 ? "nt." : ".") : "personne ne tient dans " + card.Name + "."));
+        }
+
+        const string GlissePax = " Glisse maintenant des voyageurs sur ce trajet.";
+
+        // Pose d'un ticket, puis la personne au guichet (ou celle choisie) monte d'elle-même si le trajet part de Bruxelles,
+        // passe par sa ville et a de la place (demande du 23 nov.). Sinon, la pose seule.
+        public static Result PlaceAndBoard(GameState s, Card card, TronconData e, Traveler who = null)
+        {
+            var res = Place(s, card, e);
+            if (!res.Ok) return res;
+            var r = s.Routes.FirstOrDefault(x => x.Legs.Any(l => l.Card == card));
+            var t = who ?? WaitingRoom.Counter(s);
+            if (r == null || !r.FromBrussels || t == null || t.At != null || !s.Waiting.Contains(t)) return res;
+            var k = CheckPax(s, t, r);
+            if (!k.Ok || k.WrongCity) return res;
+            var b = Board(s, t, r);
+            return b.Ok ? Result.Yes(res.Message.Replace(GlissePax, "") + " " + b.Message) : res;
         }
 
         static int FreeColor(GameState s)
@@ -156,7 +173,7 @@ namespace BureauCarbone
             int idx = Stop(r, t);
             for (int i = 0; i < idx; i++)
             {
-                int cap = r.Legs[i].Card.T.places;
+                int cap = r.Legs[i].Card.Seats;
                 if (Seats(r, i) + t.Places > cap)
                     return new PaxFit { Why = r.Legs[i].Card.Name + " est plein (" + Places(cap) + ")" + (t.Places > 1 ? " : il en faut " + t.Places + ", le groupe part entier." : ".") };
             }

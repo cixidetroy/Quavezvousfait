@@ -75,7 +75,7 @@ namespace BureauCarbone.Tests
             if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
             yield return null;
             var v = ctl.View;
-            v.Choose("1840", "Le vent");
+            v.Choose("1840", "Le bureau");
             v.StartGame();
             yield return null;
             v.State.Fates["vdb"] = new Fate { Ok = true };
@@ -86,7 +86,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, v.State.Day);
             Assert.AreEqual("ok", v.State.Variants["vdb"], "Marie à l'heure en 1840 : Mary « ok » en 1960");
             Assert.AreEqual("ko", v.State.Variants["mar"]);
-            Assert.AreEqual(v.State.Era.decks[1].nom, v.State.DeckName, "le deck garde sa place dans la liste");
+            Assert.AreEqual(v.State.Era.decks[0].nom, v.State.DeckName, "le deck garde sa place dans la liste (1840 n'a plus qu'un deck)");
             Shot("triche-1960");
             v.CheatEra(1);
             yield return null;

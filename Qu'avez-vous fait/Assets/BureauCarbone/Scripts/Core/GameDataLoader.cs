@@ -9,7 +9,7 @@ namespace BureauCarbone
     public static class GameDataLoader
     {
         static readonly string[] Types = { "road", "rail", "sea", "air" };
-        static readonly string[] Effects = { "draw", "clean", "plant", "calm", "express" };
+        static readonly string[] Effects = { "draw", "peek", "clean", "plant", "calm", "delay", "express" };
 
         // vide = pas encore donnée (comptée comme commune)
         static bool Rarete(string r) => string.IsNullOrEmpty(r) || r == "commune" || r == "peu commune" || r == "rare";
@@ -48,6 +48,8 @@ namespace BureauCarbone
                     if (Array.IndexOf(Types, c.type) < 0) w.Add(p + c.nom + " : type inconnu « " + c.type + " ».");
                     if (!e.troncons.Any(t => t.type == c.type)) w.Add(p + c.nom + " : aucun tronçon de type " + c.type + " sur la carte.");
                     if (!Rarete(c.rarete)) w.Add(p + c.nom + " : rareté inconnue « " + c.rarete + " ».");
+                    foreach (var m in new[] { c.ameliorationA, c.ameliorationB })
+                        if (!string.IsNullOrEmpty(m) && Array.IndexOf(Mod.All, m) < 0) w.Add(p + c.nom + " : amélioration inconnue « " + m + " ».");
                 }
                 foreach (var a in e.actions)
                 {
@@ -58,7 +60,12 @@ namespace BureauCarbone
                 foreach (var dk in e.decks)
                 {
                     foreach (var k in dk.cartes)
-                        if (DayFlow.CardName(e, k) == null) w.Add(p + "deck « " + dk.nom + " » : carte inconnue « " + k + " ».");
+                    {
+                        var cands = DayFlow.Candidates(e, k);
+                        if (cands.Count == 0) w.Add(p + "deck « " + dk.nom + " » : aucune carte pour le tirage « " + k + " ».");
+                        foreach (var x in cands)
+                            if (DayFlow.CardName(e, x) == null) w.Add(p + "deck « " + dk.nom + " » : carte inconnue « " + x + " ».");
+                    }
                     // un deck provisoire (les anciens packs) peut ne pas avoir la bonne taille
                     if (!dk.provisoire && dk.cartes.Count != d.parametres.tailleDeck)
                         w.Add(p + "deck « " + dk.nom + " » : " + dk.cartes.Count + " cartes au lieu de " + d.parametres.tailleDeck + ".");

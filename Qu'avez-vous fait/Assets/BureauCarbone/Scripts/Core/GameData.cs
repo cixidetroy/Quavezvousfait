@@ -32,7 +32,7 @@ namespace BureauCarbone
         public int primePiochee = 2;      // F gagnés quand on pioche une carte Prime
         public int cartesComptoir = 3;    // cartes proposées au comptoir du soir
         public PoidsRarete poidsRarete = new PoidsRarete(); // tirage des cartes du comptoir selon leur rareté
-        public float zoneMorteDepart = 30; // pixels ignorés autour de la ville de départ pour l'aimantation
+        public float zoneMorteDepart = 12; // pixels ignorés autour de la ville de départ pour l'aimantation
         public int tailleDeck = 8;        // taille d'un deck de départ (les decks provisoires peuvent différer)
         // Porte-voix : "prime" = cette nuit, le banc ne perd pas de prime (proposition du 18 nov.) ;
         // "salle" = personne ne quitte la salle ce soir ; "banc" = +1 place sur le banc ce soir
@@ -47,6 +47,10 @@ namespace BureauCarbone
         public string fileLeSoir = "reste";
         // Les 12 visages de Melissa (Resources/Melissa/perso/1NB.png… 12C.png), rangés par type (voir CasData.visage).
         public VisagesData visages = new VisagesData();
+        // Le jeudi d'une époque à calendrier (deck de 1840, 23 nov.) : l'atelier du deck remplace le comptoir.
+        public int emplacementsAmelioration = 2; // améliorations par carte (le même effet peut être pris 2 fois)
+        public int choixJeudi = 3;               // cartes proposées le jeudi (on en prend une, gratuitement)
+        public int raresJeudi = 2;               // dont rares ; les autres sont communes
     }
 
     [Serializable]
@@ -176,14 +180,43 @@ namespace BureauCarbone
         public string cle, nom, type;
         public int vitesse, places, cout, fumee;
         public int comptoir;       // prix au comptoir (0 = pas en vente)
-        public string rarete;      // commune, peu commune, rare (tirage du comptoir)
+        public string rarete;      // commune, peu commune, rare (tirage du comptoir, et des 3 cartes du jeudi)
+        // Le jeudi (deck de 1840, 23 nov.) : les 2 améliorations possibles de la carte, au choix du joueur.
+        // "vitesse" (+1 vitesse : −1 jour), "cout" (−1 F), "places" (+1 place), "fumee" (−1 fumée). Vide : pas d'amélioration.
+        public string ameliorationA, ameliorationB;
+    }
+
+    // Les améliorations d'une carte (le jeudi) et leur nom à l'écran.
+    public static class Mod
+    {
+        public const string Vitesse = "vitesse", Cout = "cout", Places = "places", Fumee = "fumee";
+        public static readonly string[] All = { Vitesse, Cout, Places, Fumee };
+
+        public static string Nom(string m)
+        {
+            switch (m)
+            {
+                case Vitesse: return "−1 jour (+1 vitesse)";
+                case Cout: return "−1 sou (−1 F)";
+                case Places: return "+1 personne (+1 place)";
+                case Fumee: return "−1 polluant (−1 fumée)";
+                default: return m;
+            }
+        }
+
+        public static string Court(string m)
+        {
+            switch (m) { case Vitesse: return "+1 vitesse"; case Cout: return "−1 F"; case Places: return "+1 place"; case Fumee: return "−1 fumée"; default: return m; }
+        }
     }
 
     [Serializable]
     public class ActionData
     {
         public string cle, nom;
-        public string effet;       // draw, clean, plant, calm, express
+        // draw (pioche 2), peek (regarde 2 cartes, en garde 1), clean, plant, calm (Porte-voix, réglage effetPorteVoix),
+        // delay (Porte-voix de 1840 : une personne gagne un jour de délai), express
+        public string effet;
         public string texte;
         public int cout, comptoir;
         public string rarete;
@@ -194,7 +227,11 @@ namespace BureauCarbone
     {
         public string nom, description;
         public bool provisoire;                       // en attendant les decks de Sophie
-        public List<string> cartes = new List<string>(); // clés des cartes, avec les doublons
+        // Clés des cartes, avec les doublons. Une carte tirée au hasard à chaque partie : "?rare" ou "?commune" (un transport
+        // de cette rareté), "?action" (une action), ou "?clé1|clé2|…" (une de ces cartes).
+        public List<string> cartes = new List<string>();
+
+        public static bool Hasard(string k) => !string.IsNullOrEmpty(k) && k[0] == '?';
     }
 
     [Serializable]
