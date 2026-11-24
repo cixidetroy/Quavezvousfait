@@ -1185,7 +1185,7 @@ namespace BureauCarbone
             for (int k = 0; k < 6; k++) { float a = k * 1.05f + 0.3f; g.Circle(new Vector2(20, 20) + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 18, 2, Ink); }
             hold.Flash = e.cle;
             RenderMap();
-            var cg = blot.GetComponent<CanvasGroup>() ?? blot.gameObject.AddComponent<CanvasGroup>();
+            var cg = Group(blot.gameObject);
             cg.blocksRaycasts = false;
             for (float t = 0; t < 1; )
             {
@@ -1211,7 +1211,7 @@ namespace BureauCarbone
         IEnumerator BoardFxRun(Traveler t, Route r)
         {
             boardFx = true; skipFx = false;
-            var roomCg = room.GetComponent<CanvasGroup>() ?? room.gameObject.AddComponent<CanvasGroup>();
+            var roomCg = Group(room.gameObject);
             roomCg.alpha = 0;   // le suivant n'entre qu'à la fin
             // une copie du bordereau, à sa place
             // (pivot en bas : il se plie vers le comptoir)
@@ -1275,6 +1275,14 @@ namespace BureauCarbone
             }
             roomCg.alpha = 1;
             boardFx = false; skipFx = false;
+        }
+
+        // Le CanvasGroup d'un objet, ajouté s'il manque (pas de « ?? » : Unity renvoie un faux nul que « ?? » ne voit pas).
+        static CanvasGroup Group(GameObject go)
+        {
+            var cg = go.GetComponent<CanvasGroup>();
+            if (cg == null) cg = go.AddComponent<CanvasGroup>();
+            return cg;
         }
 
         // Le début d'un tracé (0..1 de sa longueur).
