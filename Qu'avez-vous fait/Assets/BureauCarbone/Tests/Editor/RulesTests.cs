@@ -154,15 +154,17 @@ namespace BureauCarbone.Tests
         {
             var s = NewTest();
             var dil = InHandOrGive(s, "diligence");
-            var cities = MapView.Targets(s, dil).Select(x => x.City).ToList();
+            var cities = MapView.Targets(s, dil).Select(x => x.City).Distinct().ToList();
             // 24 nov. : n'importe quel tronçon de route : Bruxelles–Gand (vers Gand) et Gand–Ostende (vers Ostende, le bout le plus loin)
             CollectionAssert.AreEquivalent(new[] { "gan", "ost" }, cities, "la diligence (route) va partout où il y a une route");
             Assert.AreEqual("gan", MapView.NearestTarget(s, dil, new Vector2(80, 10), 40).City);
-            Assert.IsNull(MapView.NearestTarget(s, dil, new Vector2(50, 0), 40), "trop loin de Gand : rien n'est accroché");
+            var mid = MapView.NearestTarget(s, dil, new Vector2(50, 0), 40);
+            Assert.IsTrue(mid != null && mid.IsEdge && mid.Edge.cle == "bru-gan-r", "au milieu du tronçon : c'est le tronçon qui est accroché");
+            Assert.IsNull(MapView.NearestTarget(s, dil, new Vector2(50, 70), 40), "loin de tout : rien n'est accroché");
 
             var train = InHandOrGive(s, "train");
             var rail = MapView.Targets(s, train);
-            CollectionAssert.AreEquivalent(new[] { "anv", "ost" }, rail.Select(x => x.City).ToList());
+            CollectionAssert.AreEquivalent(new[] { "anv", "ost" }, rail.Select(x => x.City).Distinct().ToList());
             var ost = rail.First(x => x.City == "ost");
             Assert.IsTrue(ost.Locked, "Bruxelles–Ostende est à acheter : on la voit, on ne la pose pas");
             Assert.IsFalse(RouteBuilder.Place(s, train, ost.Edge).Ok);
@@ -302,6 +304,47 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(3, r.Legs[1].Dep, "le 2e tronçon part quand le 1er arrive");
             Assert.AreEqual(2, RouteBuilder.Arrival(s, r, "gan"), "parti le jour 1, 2 jours : soir du jour 2");
             Assert.AreEqual(5, RouteBuilder.Arrival(s, r, "ost"));
+        }
+
+        // 24 nov. : un ticket va jusqu'à « vitesse » tronçons de son type ; le messager (vitesse 3) atteint depuis Bruxelles
+        // toutes les villes sauf Londres (exemple du document « poser un ticket »)
+        [Test]
+        public void MessengerReachesEveryCityButLondon()
+        {
+            var s = New1840();
+            var m = DayFlow.MakeCard(s, "messager");
+            s.Deck.Add(m); s.Hand.Add(m);
+            var reach = RouteBuilder.CityFits(s, m).Where(f => f.From == "bru").Select(f => f.Target).ToList();
+            var all = s.Era.villes.Select(v => v.cle).Where(c => c != "bru" && c != "lon").ToList();
+            CollectionAssert.IsSubsetOf(all, reach, "toutes les villes sauf Londres");
+            Assert.IsFalse(reach.Contains("lon"), "pas Londres : il faut traverser l'eau");
+            var voilier = DayFlow.MakeCard(s, "voilier");
+            s.Deck.Add(voilier); s.Hand.Add(voilier);
+            Assert.IsFalse(RouteBuilder.CityFits(s, voilier).Any(f => f.From == "bru"), "voilier depuis Bruxelles : pas d'eau, rien ne s'allume");
+        }
+
+        // Un ticket posé sur plusieurs tronçons : un tronçon de trajet par tronçon de carte, payé une fois ; les jours :
+        // longueur totale ÷ vitesse, arrondie au-dessus ; retiré, il part en entier.
+        [Test]
+        public void OneTicketCoversSeveralLegs()
+        {
+            var s = New1840();
+            var m = DayFlow.MakeCard(s, "messager");
+            s.Deck.Add(m); s.Hand.Add(m);
+            var far = RouteBuilder.CityFits(s, m).Where(f => f.From == "bru" && f.Path.Count >= 2).OrderByDescending(f => f.Path.Count).First();
+            int len = far.Path.Sum(e => System.Math.Max(1, e.longueur));
+            Assert.AreEqual((int)System.Math.Ceiling(len / (double)m.Speed), far.Days, "longueur totale ÷ vitesse");
+            Assert.AreEqual(far.Days, far.LegDays.Sum());
+            Assert.IsTrue(RouteBuilder.PlaceFit(s, m, far).Ok);
+            var r = s.Routes[0];
+            Assert.AreEqual(far.Path.Count, r.Legs.Count);
+            Assert.IsTrue(r.Legs.All(l => l.Card == m), "tous du même ticket");
+            Assert.AreEqual(m.Cost, r.Cost, "payé une fois");
+            Assert.AreEqual(far.Target, r.End);
+            Assert.AreEqual(far.Days, RouteBuilder.Arrival(s, r, r.End) - r.StartDay + 1);
+            Assert.IsTrue(RouteBuilder.Cut(s, r, r.Legs.Count - 1).Ok);
+            Assert.AreEqual(0, s.Routes.Count, "retiré, le ticket part en entier");
+            Assert.IsFalse(s.CardUsed(m));
         }
 
         // 24 nov. : on pose les tronçons dans l'ordre qu'on veut ; les morceaux qui se touchent se raccordent

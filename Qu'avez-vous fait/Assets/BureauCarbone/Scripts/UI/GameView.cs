@@ -65,6 +65,8 @@ namespace BureauCarbone
             data = gameData;
             if (UnityEngine.Object.FindFirstObjectByType<EventSystem>() == null)
                 new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            // le glisser commence après 6 px de mouvement ; en dessous, c'est un clic (24 nov.)
+            UnityEngine.Object.FindFirstObjectByType<EventSystem>().pixelDragThreshold = 6;
 
             var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasGo.transform.SetParent(ctl.transform, false);
@@ -459,7 +461,7 @@ namespace BureauCarbone
         {
             UIKit.Clear(top);
             if (s.Phase == Phase.End) return;
-            UIKit.LabelAt(top, "Cartes : " + s.Hand.Count + "        Pioche : " + s.Draw.Count + "        Défausse : " + s.Discard.Count,
+            UIKit.LabelAt(top, "Cartes : " + s.Hand.Count(c => !s.CardUsed(c)) + "        Pioche : " + s.Draw.Count + "        Défausse : " + s.Discard.Count,
                 Hand, 30, Ink, 0, 0, 450, 36, TextAnchor.MiddleLeft, FontStyle.Bold);
             var line = UIKit.Rect(top, "Trait", new Color(Ink.r, Ink.g, Ink.b, 0.35f));
             UIKit.Place(line.rectTransform, 0, 36, 450, 2);
@@ -901,36 +903,36 @@ namespace BureauCarbone
         {
             UIKit.Clear(hand);
             if (s.Phase == Phase.End) return;
-            int n = s.Hand.Count;
+            // 24 nov. : un ticket posé quitte la main (il revient si on le retire du trajet)
+            var shown = s.Hand.Where(x => !s.CardUsed(x)).ToList();
+            int n = shown.Count;
             // 4 tickets tiennent en entier ; au-delà, ils rétrécissent pour rester empilés sans se chevaucher
             float gap = TicketStep - TicketH;
             float k = n <= 4 ? 1f : Mathf.Min(1f, (HandBottom - HandY - gap * (n - 1)) / (n * TicketH));
             float th2 = TicketH * k, cx = HandX + TicketW / 2;
             for (int i = 0; i < n; i++)
             {
-                var c = s.Hand[i];
-                bool used = s.CardUsed(c), sel = selCard == c || armed == c;
+                var c = shown[i];
+                bool used = false, sel = selCard == c || armed == c;
                 bool poor = c.Playable && !used && s.FreeMoney < c.Cost;
                 float cy = HandY + i * (th2 + gap) + th2 / 2;
                 var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, used || poor, used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
                 rt.localScale = Vector3.one * k;
                 if (sel)
                 {
-                    // soulevé (23 nov.) : il sort un peu vers la gauche, avec une lueur
-                    rt.anchoredPosition += new Vector2(-30, 0);
-                    var o = UIKit.Rect(rt, "Lueur", new Color(th.Hi.r, th.Hi.g, th.Hi.b, 0.3f));
-                    UIKit.Stretch(o.rectTransform, -14, -14, -14, -14);
-                    o.transform.SetAsFirstSibling();
-                    var o2 = UIKit.Rect(rt, "Choisie", new Color(th.Hi.r, th.Hi.g, th.Hi.b, 0.75f));
-                    UIKit.Stretch(o2.rectTransform, -6, -6, -6, -6);
-                    o2.transform.SetSiblingIndex(1);
+                    // soulevé (24 nov.) : il sort de 16 px vers la gauche, penche de −2° et prend une ombre douce, sans cadre
+                    rt.anchoredPosition += new Vector2(-16, 0);
+                    var sh = rt.Find("Ombre")?.GetComponent<Graphic>();
+                    if (sh != null) sh.color = new Color(0, 0, 0, 0.3f);
                 }
+                else if (selCard != null) Group(rt.gameObject).alpha = 0.55f;   // les autres tickets pâlissent
                 // survol : le ticket avance de 14 px vers la carte, grossit de 5 %, prend une ombre, passe devant les autres
                 var hv = Hover.On(rt);
                 hv.offset = new Vector2(-14, 0);
                 hv.scale = 1.05f;
                 hv.toFront = true;
-                hv.shadow = rt.Find("Ombre")?.GetComponent<Graphic>();
+                hv.shadow = sel ? null : rt.Find("Ombre")?.GetComponent<Graphic>();
+                if (sel) hv.restAngle = -2;
 
                 var p = Pointer.On(rt.gameObject);
                 var card = c;
@@ -942,6 +944,7 @@ namespace BureauCarbone
                         if (!Playing) return;
                         selPax = null; selCard = null;
                         hold.Card = card;
+                        hold.LiftTime = Time.unscaledTime;
                         hv.hold = true;
                         dragSource = Dim(rt.gameObject);
                         // une petite vignette (son dessin), en haut à droite du curseur : elle ne cache pas la ville visée
@@ -1318,22 +1321,30 @@ namespace BureauCarbone
         bool Hook(Card card, Vector2 screen)
         {
             CityTarget t = null;
-            if (map.ToSvg(screen, out var q)) t = MapView.NearestTarget(s, card, q, s.P.aimantVille / Mathf.Max(0.01f, map.PixelsPerUnit));
-            bool changed = (t?.City != hooked?.City) || (t?.Edge != hooked?.Edge);
+            if (map.ToSvg(screen, out var q)) t = NearestTarget(card, q);
+            bool changed = (t?.City != hooked?.City) || (t?.Edge != hooked?.Edge) || (t?.IsEdge != hooked?.IsEdge);
             hooked = t;
+            hold.Hooked = t;
             hold.HoverCity = t?.City;
-            hold.HoverEdge = t?.Edge.cle;
+            hold.HoverEdge = t?.Edge?.cle;
             return changed;
+        }
+
+        // L'aimant (24 nov.) : une ville à moins de aimantVille px (au-delà de son rond), un tronçon à moins de 25 px.
+        CityTarget NearestTarget(Card card, Vector2 q)
+        {
+            float k = Mathf.Max(0.01f, map.PixelsPerUnit);
+            return MapView.NearestTarget(s, card, q, s.P.aimantVille / k, 25f / k, hold.Card == card ? hold.Targets : null);
         }
 
         Result PlaceOn(Card card, CityTarget t)
         {
             if (t.Locked) return Result.No("La ligne " + s.Era.NomVille(t.Edge.a) + "–" + s.Era.NomVille(t.Edge.b) + " n’existe pas encore : elle s’achète le jeudi (" + t.Edge.amelioration + " F).");
             var front = WaitingRoom.Counter(s);
-            var r = RouteBuilder.PlaceAndBoard(s, card, t.Edge);
+            var r = RouteBuilder.PlaceAndBoard(s, card, t.Fit);
             if (r.Ok)
             {
-                InkTap(t.Edge);
+                foreach (var e in t.Fit.Path) InkTap(e);
                 if (front != null && !s.Waiting.Contains(front)) pendingBoard = front;   // la personne du guichet est montée toute seule
             }
             return r;
@@ -1352,6 +1363,8 @@ namespace BureauCarbone
         // Deux clics : tant qu'un ticket est soulevé, l'aimant suit la souris sur la carte (appelé à chaque image).
         public void Tick()
         {
+            // tant qu'un ticket est tenu, les ronds à la plume se dessinent et les pointillés avancent
+            if (hold.Card != null && map != null && s != null) map.DrawTargets(s, th, hold, Time.unscaledTime);
             if (!Playing || selCard == null || ghost != null || map == null) return;
             var m = UnityEngine.InputSystem.Mouse.current;
             if (m == null) return;
@@ -1372,7 +1385,7 @@ namespace BureauCarbone
             // le dessin occupe la partie droite du ticket (dans le fichier de Melissa : de x = 740 au bord, à 6 % des bords)
             float u0 = Mathf.Clamp01((740 - art.Src.x) / art.Src.width), u1 = 0.97f, v0 = 0.1f, v1 = 0.9f;
             float aspect = (u1 - u0) * art.Src.width / ((v1 - v0) * art.Src.height);
-            const float h = 84;
+            const float h = 30;   // une petite vignette, à peu près 40 x 30 (24 nov.)
             float w = h * aspect;
             var rt = Float(UIKit.Node("Vignette " + c.Name, dragLayer));
             rt.sizeDelta = new Vector2(w + 6, h + 6);
@@ -1406,7 +1419,8 @@ namespace BureauCarbone
                     // un clic soulève le ticket ; un nouveau clic le repose
                     selCard = selCard == c ? null : c;
                     hold.Card = selCard;
-                    hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
+                    hold.LiftTime = Time.unscaledTime;
+                    hooked = null; hold.Hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
                     // pas de consigne à l'écran (23 nov.) : seulement la raison si le ticket ne va nulle part
                     if (selCard != null && MapView.Targets(s, c).Count == 0) Say(WhyNowhere(c), true);
                     else Say(null);
@@ -1445,9 +1459,9 @@ namespace BureauCarbone
             if (selCard != null)
             {
                 // un clic sur une ville possible pose le ticket ; un clic dans le vide le repose dans la main
-                var t = MapView.NearestTarget(s, selCard, q, s.P.aimantVille / Mathf.Max(0.01f, map.PixelsPerUnit));
+                var t = NearestTarget(selCard, q);
                 var c = selCard;
-                selCard = null; hold.Card = null; hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
+                selCard = null; hold.Card = null; hooked = null; hold.Hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
                 if (t == null) { Say(null); RenderAll(); return; }
                 var r = PlaceOn(c, t);
                 if (!r.Ok) { selCard = c; hold.Card = c; }
@@ -2525,7 +2539,7 @@ namespace BureauCarbone
             if (dragSource != null) dragSource.alpha = 1;
             dragSource = null;
             hooked = null;
-            hold.Card = null; hold.Pax = null; hold.HoverEdge = null; hold.HoverRoute = null; hold.HoverCity = null;
+            hold.Card = null; hold.Pax = null; hold.HoverEdge = null; hold.HoverRoute = null; hold.HoverCity = null; hold.Hooked = null;
         }
 
         void Toast(string text)

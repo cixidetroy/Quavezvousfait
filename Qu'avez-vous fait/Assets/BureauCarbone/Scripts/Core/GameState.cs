@@ -117,6 +117,8 @@ namespace BureauCarbone
             float rest = elapsed;
             for (int i = 0; i < Legs.Count; i++)
             {
+                // un tronçon de 0 jour (24 nov. : plusieurs tronçons courts d'un même ticket dans la journée) est déjà fait
+                if (Legs[i].Days <= 0 && i < Legs.Count - 1) continue;
                 var d = System.Math.Max(1, Legs[i].Days);
                 if (rest < d || i == Legs.Count - 1) { progress = System.Math.Max(0f, System.Math.Min(1f, rest / d)); return i; }
                 rest -= d;

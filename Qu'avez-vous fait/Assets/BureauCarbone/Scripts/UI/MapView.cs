@@ -16,6 +16,9 @@ namespace BureauCarbone
         public Route HoverRoute;
         public string Focus;    // la ville du voyageur au guichet : cercle bleu, nom surligné en bleu
         public string HoverCity; // la ville accrochée par l'aimant quand on tient un ticket (son tronçon : HoverEdge)
+        public CityTarget Hooked;            // la cible accrochée (ville ou tronçon)
+        public List<CityTarget> Targets;     // ce qu'on peut viser avec le ticket tenu (calculé au rendu)
+        public float LiftTime;               // quand le ticket a été soulevé : les ronds à la plume se dessinent à partir de là
         public HashSet<string> Glow; // la nuit (23 nov.) : les villes où un trajet vient de se terminer brillent (anneaux dorés)
         public float GlowPhase;      // 0..1, l'anneau qui s'élargit
         // 24 nov. : au survol d'un véhicule ou d'un médaillon, son trajet s'éclaire et le reste de la carte pâlit
@@ -25,12 +28,14 @@ namespace BureauCarbone
         public float Anim = -1; // 0..1 pendant la nuit
     }
 
-    // Une ville où le ticket tenu peut aller (23 nov. : on vise la ville d'arrivée, pas le trait), par un tronçon donné.
+    // Ce qu'on peut viser avec le ticket tenu (24 nov.) : une ville (le plus court chemin jusqu'à elle) ou un tronçon
+    // (le chemin jusqu'à son bout le plus proche, plus lui). City : la ville d'arrivée ; Edge : le dernier tronçon du chemin.
     public class CityTarget
     {
         public string City;
         public TronconData Edge;
         public CardFit Fit;
+        public bool IsEdge;
         public bool Locked => Fit.Locked;   // ligne à acheter : on la montre, on ne pose pas
     }
 
@@ -40,7 +45,7 @@ namespace BureauCarbone
         public const float W = 838, H = 488;
 
         public readonly RectTransform Root, Inner;
-        readonly ShapeGraphic baseG, edgeG, routeG, litG, cityG, tripG;
+        readonly ShapeGraphic baseG, edgeG, routeG, litG, targetG, cityG, tripG;
         readonly RectTransform labels;
         readonly Image border, fog;
 
@@ -105,6 +110,7 @@ namespace BureauCarbone
             edgeG = UIKit.Shape(Inner, "Tronçons", 0, 0, W, H, vb);
             routeG = UIKit.Shape(Inner, "Trajets", 0, 0, W, H, vb);
             litG = UIKit.Shape(Inner, "Trajet survolé", 0, 0, W, H, vb);
+            targetG = UIKit.Shape(Inner, "Ce qu'on peut viser", 0, 0, W, H, vb);
             cityG = UIKit.Shape(Inner, "Villes", 0, 0, W, H, vb);
             tripG = UIKit.Shape(Inner, "Véhicules", 0, 0, W, H, vb);
             labels = UIKit.Stretch(UIKit.Node("Étiquettes", Inner));
@@ -208,35 +214,61 @@ namespace BureauCarbone
         // Pixels de la scène (1600 x 900) par unité du plateau : pour régler l'aimant en pixels d'écran.
         public float PixelsPerUnit => k;
 
-        // Les villes possibles pour le ticket : au bout d'un tronçon qui part du point où en est le trajet.
+        // Ce qu'on peut viser avec ce ticket : les villes atteignables (au plus « vitesse » tronçons de son type) et les tronçons
+        // de son type (pose libre : un tronçon loin de tout se pose à part ; une ligne à acheter se vise pour voir son prix).
         public static List<CityTarget> Targets(GameState s, Card c)
         {
             var list = new List<CityTarget>();
-            if (c == null) return list;
+            if (c == null || c.Kind != CardKind.Transport) return list;
+            foreach (var f in RouteBuilder.CityFits(s, c))
+                list.Add(new CityTarget { City = f.Target, Edge = f.LastEdge, Fit = f });
             foreach (var e in s.Era.troncons)
             {
-                var f = RouteBuilder.Check(s, c, e, ignoreLock: true);
-                if (f.Ok) list.Add(new CityTarget { City = f.Target, Edge = e, Fit = f });
+                if (e.type != c.T.type) continue;
+                var f = RouteBuilder.EdgeFit(s, c, e, ignoreLock: true);
+                if (f.Ok) list.Add(new CityTarget { City = f.Target, Edge = e, Fit = f, IsEdge = true });
             }
             return list;
         }
 
-        // L'aimant : la ville possible la plus proche du pointeur, à moins de « radius » (unités du plateau).
-        // Plusieurs tronçons vers la même ville : celui qui passe le plus près du pointeur (en attendant la décision).
-        public static CityTarget NearestTarget(GameState s, Card c, Vector2 q, float radius)
+        // L'aimant : la cible la plus proche du pointeur, ville (à moins de cityR au-delà de son rond) ou tronçon (à moins de edgeR).
+        public static CityTarget NearestTarget(GameState s, Card c, Vector2 q, float cityR, float edgeR, List<CityTarget> targets = null)
         {
             CityTarget best = null;
-            float bd = radius, be = float.MaxValue;
-            foreach (var t in Targets(s, c))
+            float bd = float.MaxValue;
+            foreach (var t in targets ?? Targets(s, c))
             {
-                float d = Vector2.Distance(City(s.Era, t.City), q);
-                float de = Distance(EdgePts(s.Era, t.Edge), q, Vector2.zero, 0);
-                bool sameCity = best != null && best.City == t.City;
-                if (sameCity ? de < be : d < bd) { best = t; bd = d; be = de; }
+                // un tronçon se vise par son milieu : près d'une ville, c'est la ville qu'on vise (ses tronçons passent tous par elle)
+                float d = t.IsEdge ? EdgeDistance(s, t.Edge, q, 24) : Mathf.Max(0, Vector2.Distance(City(s.Era, t.City), q) - 8);
+                if (d > (t.IsEdge ? edgeR : cityR) || d >= bd) continue;
+                best = t; bd = d;
             }
             return best;
         }
 
+        // Distance au tronçon, sans ses bouts (à moins de « dead » unités de l'une de ses villes).
+        static float EdgeDistance(GameState s, TronconData e, Vector2 q, float dead)
+        {
+            var p = EdgePts(s.Era, e);
+            Vector2 a = City(s.Era, e.a), b = City(s.Era, e.b);
+            float best = float.MaxValue;
+            for (int i = 1; i < p.Count; i++)
+            {
+                int n = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(p[i - 1], p[i]) / 3f));
+                for (int k = 0; k <= n; k++)
+                {
+                    var m = Vector2.Lerp(p[i - 1], p[i], k / (float)n);
+                    if (Vector2.Distance(m, a) < dead || Vector2.Distance(m, b) < dead) continue;
+                    best = Mathf.Min(best, Vector2.Distance(m, q));
+                }
+            }
+            return best;
+        }
+
+        public static CityTarget NearestTarget(GameState s, Card c, Vector2 q, float radius) => NearestTarget(s, c, q, radius, radius * 0.6f);
+
+        // La couleur du type de ticket, comme dans la légende : vert la route, rouge le rail, bleu l'eau.
+        public static Color TypeColor(string type) => type == "rail" ? LegendRail : type == "sea" ? LegendSea : LegendRoad;
         public static Route NearestRoute(GameState s, Traveler t, Vector2 q, float max)
         {
             Route best = null;
@@ -259,7 +291,7 @@ namespace BureauCarbone
         {
             s = state; th = theme;
             var era = s.Era;
-            foreach (var g in new[] { baseG, edgeG, routeG, litG, cityG, tripG }) g.Clear();
+            foreach (var g in new[] { baseG, edgeG, routeG, litG, targetG, cityG, tripG }) g.Clear();
             UIKit.Clear(labels);
             border.color = art != null ? Color.clear : th.Ink;
             int su = s.SuieCount;
@@ -296,16 +328,26 @@ namespace BureauCarbone
                     baseG.Circle(new Vector2(c.x + 10 + i * 9, c.y - 16 - i * 9), 7 + i * 2, new Color(0.54f, 0.54f, 0.54f, 0.55f - i * 0.07f));
             }
 
-            // tronçons : quand on tient un ticket, seuls ceux qui mènent à une ville possible restent nets
+            // tronçons (24 nov.) : quand on tient un ticket, ceux qu'il peut prendre gardent leur couleur, un peu plus épais ;
+            // ceux des autres types s'estompent ; ceux de son type loin de tout (pose à part) restent à demi visibles.
             bool holdingCard = h.Card != null && s.Phase == Phase.Day;
             var targets = holdingCard ? Targets(s, h.Card) : new List<CityTarget>();
-            var aimed = new HashSet<string>(targets.Select(x => x.Edge.cle));
+            h.Targets = targets;
+            var possibleCities = new HashSet<string>(targets.Where(x => !x.IsEdge).Select(x => x.City));
+            var possibleEdges = new HashSet<string>(targets.Where(x => !x.IsEdge || possibleCities.Contains(x.City)).SelectMany(x => x.Fit.Path).Select(e => e.cle));
             var onRoute = new HashSet<string>(s.Routes.SelectMany(r => r.Legs).Select(l => l.Edge.cle));
             foreach (var e in era.troncons)
             {
-                bool faded = (holdingCard && !aimed.Contains(e.cle) && !onRoute.Contains(e.cle)) || (h.Pax != null && !onRoute.Contains(e.cle));
-                // une seule étiquette quand on tient un ticket : celle de la ville accrochée (le prix d'une ligne compris)
-                DrawEdge(e, faded ? 0.3f : (s.EdgeOpen(e) ? 1f : 0.4f), !s.EdgeOpen(e), !holdingCard);
+                float alpha = s.EdgeOpen(e) ? 1f : 0.4f, width = 1f;
+                if (holdingCard)
+                {
+                    if (possibleEdges.Contains(e.cle)) width = 1.45f;
+                    else if (e.type != h.Card.T.type) alpha *= 0.25f;
+                    else if (!onRoute.Contains(e.cle)) alpha *= 0.6f;
+                }
+                else if (h.Pax != null && !onRoute.Contains(e.cle)) alpha = 0.3f;
+                // pas d'étiquette de prix au repos (24 nov.) : seulement sur la cible accrochée
+                DrawEdge(e, alpha, !s.EdgeOpen(e), false, width);
             }
 
             // trajets posés (24 nov.) : un trait fin de la couleur du trajet, sur le tronçon du bon type ; deux trajets sur le même
@@ -329,57 +371,24 @@ namespace BureauCarbone
                     var pts = Offset(EdgePts(era, l.Edge), lanes.TryGetValue(l, out var lane) ? lane : 0);
                     if (fit != null && fit.Ok) routeG.Polyline(pts, h.HoverRoute == r ? 16 : 12, Fade(fit.WrongCity ? th.Bad : col, h.HoverRoute == r ? 0.45f : 0.25f));
                     if (h.Flash == l.Edge.cle) routeG.Polyline(pts, 12, Fade(th.Ink, 0.6f));
-                    routeG.Polyline(pts, 5, dim ? Fade(th.Ink, 0.3f) : th.Ink);
-                    routeG.Polyline(pts, 3, dim ? Fade(col, 0.35f) : col);
+                    // posé (24 nov.) : un tracé en pointillés à l'encre par-dessus le tronçon, jusqu'à la nuit
+                    routeG.Polyline(pts, 2.6f, dim ? Fade(th.Ink, 0.3f) : th.Ink, 6, 4);
                 }
                 Convoy(r.Legs, r.Pax, Along(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), 0.3f),
                     r.Legs[0], col, dim, r, RouteBuilder.Seats(r, 0), r.Legs[0].Card.Seats);
             }
 
 
-            // où peut aller le ticket tenu (23 nov.) : les villes possibles s'allument (rond épaissi, léger halo) avec leurs tronçons ;
-            // la ville accrochée par l'aimant grossit, son tronçon s'épaissit, et elle seule a une étiquette
-            CityTarget hooked = null;
-            foreach (var tg in targets)
+            // le ticket tenu (24 nov.) : les ronds à la plume se dessinent à part (DrawTargets, à chaque image) ;
+            // ici, la seule étiquette, celle de la cible accrochée, sur un petit papier à côté de la ville
+            if (holdingCard && h.Hooked != null)
             {
-                var pts = EdgePts(era, tg.Edge);
-                bool over = h.HoverCity == tg.City && h.HoverEdge == tg.Edge.cle;
-                if (over) hooked = tg;
-                else routeG.Polyline(pts, 7, Fade(tg.Locked ? th.Muted : th.Hi, 0.5f));
+                var c = City(era, h.Hooked.City);
+                string text = h.Hooked.Locked ? "à acheter · " + h.Hooked.Fit.Path.Where(e => !s.EdgeOpen(e)).Sum(e => e.amelioration) + " F"
+                    : "arrive " + era.Weekday(h.Hooked.Fit.Dep + h.Hooked.Fit.Days - 1) + " soir";
+                PaperLabel(text, c, c.x < City(era, "bru").x);
             }
-            foreach (var city in targets.Select(x => x.City).Distinct())
-            {
-                if (hooked != null && hooked.City == city) continue;
-                var c = City(era, city);
-                bool locked = targets.Where(x => x.City == city).All(x => x.Locked);
-                var col = locked ? th.Muted : th.Hi;
-                cityG.Circle(c, 17, Fade(col, 0.22f));
-                cityG.Ring(c, 14, col, 4);
-            }
-            if (hooked != null)
-            {
-                var pts = EdgePts(era, hooked.Edge);
-                var col = hooked.Locked ? th.Muted : th.Hi;
-                // tout le chemin s'allume : le trajet qu'on prolonge et le nouveau tronçon, jusqu'à la ville d'arrivée
-                if (hooked.Fit.Route != null)
-                    foreach (var l in hooked.Fit.Route.Legs) edgeG.Polyline(EdgePts(era, l.Edge), 26, Fade(col, 0.55f));
-                edgeG.Polyline(pts, 26, Fade(col, 0.55f));
-                routeG.Polyline(pts, 12, col);
-                var c = City(era, hooked.City);
-                cityG.Circle(c, 26, Fade(col, 0.3f));
-                cityG.Ring(c, 22, col, 6);
-                if (hooked.Locked)
-                {
-                    // la ligne à acheter (24 nov.) : une petite pièce avec son prix, sur le tronçon accroché
-                    var mid = Along(pts, 0.5f);
-                    cityG.Circle(mid, 15, Gold);
-                    cityG.Ring(mid, 15, th.Ink, 2);
-                    UIKit.LabelAt(labels, hooked.Edge.amelioration + " F", FontLib.Get(FontLib.Inter), 12, th.Ink, mid.x - 15, mid.y - 9, 30, 18, TextAnchor.MiddleCenter, FontStyle.Bold);
-                }
-                // au-dessus du rond : le nom de la ville, dessous, reste lisible
-                else Badge(c.x, c.y - 40, "arrive " + era.Weekday(hooked.Fit.Dep + hooked.Fit.Days - 1), col, Color.white, null);
-            }
-
+            DrawTargets(s, th, h, Time.unscaledTime);
             // correspondances (24 nov.) : à la ville où il descend, le médaillon du voyageur, une petite valise, un anneau bleu qui pulse
             foreach (var g in s.Transfers.Where(t => t.Ready <= s.Day).GroupBy(t => t.At))
             {
@@ -396,8 +405,10 @@ namespace BureauCarbone
                 if (focus)
                 {
                     // la destination du voyageur au guichet : un cercle bleu (pas de date sur la carte)
-                    cityG.Circle(c, 19, new Color(FocusBlue.r, FocusBlue.g, FocusBlue.b, 0.18f));
-                    cityG.Ring(c, 19, FocusBlue, 4);
+                    // quand un ticket est tenu, il passe à l'extérieur : le rond du ticket se trace à l'intérieur
+                    float fr = holdingCard ? 23 : 19;
+                    cityG.Circle(c, fr, new Color(FocusBlue.r, FocusBlue.g, FocusBlue.b, holdingCard ? 0.1f : 0.18f));
+                    cityG.Ring(c, fr, FocusBlue, holdingCard ? 3 : 4);
                 }
                 if (h.Glow != null && h.Glow.Contains(v.cle))
                 {
@@ -409,8 +420,12 @@ namespace BureauCarbone
                 if (art != null)
                 {
                     // les noms du dessin sont barrés par les tronçons : on les récrit par-dessus, sur un petit fond papier
+                    // une ville qu'on ne peut pas viser avec le ticket tenu : rond et nom en gris pâle
+                    bool unreachable = holdingCard && !possibleCities.Contains(v.cle) && !targets.Any(x => x.Fit.From == v.cle)
+                        && !s.Routes.Any(r => r.Cities().Contains(v.cle));
+                    if (unreachable) cityG.Circle(c, 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
                     if (focus) FocusName(v.nom, v.x, v.y + FocusNameDy, 20, FocusMark);
-                    else FocusName(v.nom, v.x, v.y + FocusNameDy, 20, new Color(th.Land.r, th.Land.g, th.Land.b, 0.9f));
+                    else FocusName(v.nom, v.x, v.y + FocusNameDy, 20, new Color(th.Land.r, th.Land.g, th.Land.b, 0.9f), unreachable ? 0.3f : 1f);
                     // le dessin a déjà les villes et leurs noms
                     continue;
                 }
@@ -476,11 +491,11 @@ namespace BureauCarbone
             foreach (var l in legs) litG.Polyline(EdgePts(s.Era, l.Edge), 12, new Color(th.Land.r, th.Land.g, th.Land.b, 0.75f));
         }
 
-        void DrawEdge(TronconData e, float alpha, bool locked, bool priceBadge)
+        void DrawEdge(TronconData e, float alpha, bool locked, bool priceBadge, float width = 1f)
         {
             var pts = EdgePts(s.Era, e);
             // les tronçons sont en couleur à toutes les époques (consignes du 20 nov.)
-            DrawEdgeAsLegend(pts, e.type, alpha, locked);
+            DrawEdgeAsLegend(pts, e.type, alpha, locked, width);
             if (locked && priceBadge)
             {
                 var mid = Along(pts, 0.5f);
@@ -512,22 +527,22 @@ namespace BureauCarbone
             UIKit.LabelAt(parent, "Eau", font, 20, ink, x + 98, y + 82, 90, 28, TextAnchor.MiddleLeft);
         }
 
-        void DrawEdgeAsLegend(List<Vector2> pts, string type, float alpha, bool locked)
+        void DrawEdgeAsLegend(List<Vector2> pts, string type, float alpha, bool locked, float w = 1f)
         {
             switch (type)
             {
                 case "road":
-                    edgeG.Polyline(pts, 4.5f, Fade(LegendRoad, alpha), locked ? 6 : 0, locked ? 6 : 0);
+                    edgeG.Polyline(pts, 4.5f * w, Fade(LegendRoad, alpha), locked ? 6 : 0, locked ? 6 : 0);
                     break;
                 case "rail":
-                    edgeG.Polyline(pts, 5.5f, Fade(LegendRail, alpha), locked ? 4 : 0, locked ? 7 : 0);
-                    edgeG.Polyline(pts, 2f, Fade(Color.white, alpha), 5, 4);
+                    edgeG.Polyline(pts, 5.5f * w, Fade(LegendRail, alpha), locked ? 4 : 0, locked ? 7 : 0);
+                    edgeG.Polyline(pts, 2f * w, Fade(Color.white, alpha), 5, 4);
                     break;
                 case "sea":
                     for (int i = 1; i < pts.Count; i++)
                     {
                         float len = Vector2.Distance(pts[i - 1], pts[i]);
-                        for (float d = 0; d <= len; d += 10) edgeG.Circle(Vector2.Lerp(pts[i - 1], pts[i], d / len), 3f, Fade(LegendSea, alpha));
+                        for (float d = 0; d <= len; d += 10) edgeG.Circle(Vector2.Lerp(pts[i - 1], pts[i], d / len), 3f * w, Fade(LegendSea, alpha));
                     }
                     break;
                 default:
@@ -687,6 +702,115 @@ namespace BureauCarbone
             hv.exit = () => HoverTrip?.Invoke(null, null, null);
         }
 
+        // ---------------------------------------------------------------- le ticket tenu (24 nov.)
+
+        // Les ronds tracés à la plume autour des villes possibles (ils se dessinent l'un après l'autre, d'abord les plus proches
+        // du départ), et la cible accrochée : lavis pâle dans la ville, chemin épaissi avec des pointillés à l'encre qui avancent.
+        // Appelé à chaque image tant qu'un ticket est tenu : seul ce calque est redessiné.
+        public void DrawTargets(GameState state, EraTheme theme, MapHold h, float now)
+        {
+            s = state; th = theme;
+            targetG.Clear();
+            if (h.Card == null || s.Phase != Phase.Day || h.Targets == null) return;
+            var col = TypeColor(h.Card.T.type);
+            var paper = new Color(th.Land.r, th.Land.g, th.Land.b, 1f);
+            var hk = h.Hooked;
+            if (hk != null)
+            {
+                var hc = hk.Locked ? th.Muted : col;
+                var pts = PathPts(hk.Fit);
+                targetG.Polyline(pts, 9, Fade(hc, 0.55f));
+                MovingDashes(pts, now / 0.6f, th.Ink);
+            }
+            var cities = h.Targets.Where(x => !x.IsEdge).OrderBy(x => x.Fit.Path.Count).Select(x => x.City).Distinct().ToList();
+            for (int i = 0; i < cities.Count; i++)
+            {
+                var c = City(s.Era, cities[i]);
+                bool over = hk != null && hk.City == cities[i];
+                float k = Mathf.Clamp01((now - h.LiftTime - i * 0.1f) / 0.35f);
+                if (k <= 0 && !over) continue;
+                float rot = (cities[i].GetHashCode() & 0xff) / 255f * 180f;
+                targetG.Circle(c, over ? 16 : 12, paper);
+                if (over) targetG.Circle(c, 16, Fade(col, 0.2f));
+                targetG.Polyline(PenOval(c, over ? 17 : 13, over ? 14.5f : 11, rot, over ? 1f : k), over ? 3.2f : 2.2f, col);
+            }
+            if (hk != null && hk.IsEdge && !cities.Contains(hk.City))
+            {
+                var c = City(s.Era, hk.City);
+                targetG.Circle(c, 16, paper);
+                targetG.Circle(c, 16, Fade(hk.Locked ? th.Muted : col, 0.2f));
+                targetG.Polyline(PenOval(c, 17, 14.5f, 40, 1f), 3.2f, hk.Locked ? th.Muted : col);
+            }
+        }
+
+        // Le chemin d'une pose, de son départ à sa ville d'arrivée.
+        List<Vector2> PathPts(CardFit f)
+        {
+            var pts = new List<Vector2>();
+            for (int i = 0; i < f.Path.Count; i++)
+            {
+                var p = EdgePts(s.Era, f.Path[i]);
+                if (f.Path[i].a != f.Stops[i]) p.Reverse();
+                if (pts.Count > 0) p.RemoveAt(0);
+                pts.AddRange(p);
+            }
+            return pts;
+        }
+
+        // Un rond tracé à la plume : un peu ovale et irrégulier, l'angle change d'une ville à l'autre ; k : la part déjà tracée.
+        static List<Vector2> PenOval(Vector2 c, float rx, float ry, float rotDeg, float k)
+        {
+            var pts = new List<Vector2>();
+            int n = 34;
+            float turns = 1.1f * Mathf.Clamp01(k), rot = rotDeg * Mathf.Deg2Rad;
+            for (int i = 0; i <= n; i++)
+            {
+                float u = i / (float)n, an = u * turns * Mathf.PI * 2;
+                float f = 1 + 0.08f * Mathf.Sin(an * 2.3f + rot) + 0.04f * (u - 0.5f);
+                var p = new Vector2(Mathf.Cos(an) * rx * f, Mathf.Sin(an) * ry * f);
+                pts.Add(c + new Vector2(p.x * Mathf.Cos(rot) - p.y * Mathf.Sin(rot), p.x * Mathf.Sin(rot) + p.y * Mathf.Cos(rot)));
+            }
+            return pts;
+        }
+
+        // Des pointillés fins à l'encre qui avancent le long du chemin (phase : 1 = un motif entier).
+        void MovingDashes(List<Vector2> pts, float phase, Color ink)
+        {
+            const float dash = 6, gap = 5;
+            float period = dash + gap, off = Mathf.Repeat(phase, 1f) * period, along = 0;
+            for (int i = 1; i < pts.Count; i++)
+            {
+                Vector2 a = pts[i - 1], b = pts[i];
+                float len = Vector2.Distance(a, b);
+                for (float d = -((along - off) % period + period) % period; d < len; d += period)
+                {
+                    float s0 = Mathf.Max(0, d), s1 = Mathf.Min(len, d + dash);
+                    if (s1 > s0) targetG.Line(Vector2.Lerp(a, b, s0 / len), Vector2.Lerp(a, b, s1 / len), 1.6f, ink);
+                }
+                along += len;
+            }
+        }
+
+        // L'étiquette de la cible accrochée : un petit papier crème, bordure brune fine, un peu penché, écrit à la main.
+        // À droite des villes de l'ouest, à gauche de celles de l'est : jamais sur le nom (écrit sous la ville).
+        void PaperLabel(string text, Vector2 c, bool west)
+        {
+            var font = FontLib.Get(FontLib.Caveat);
+            var probe = UIKit.Label(labels, text, font, 19, th.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            probe.horizontalOverflow = HorizontalWrapMode.Overflow;
+            float w = UIKit.FitWidth(probe) + 18, h = 26;
+            UnityEngine.Object.Destroy(probe.gameObject);
+            float x = west ? c.x + 26 + w / 2 : c.x - 26 - w / 2;
+            var rt = Node("Étiquette de la cible", x, c.y - 6, w, h);
+            rt.localEulerAngles = new Vector3(0, 0, 3);
+            UIKit.Stretch(UIKit.Rect(rt, "Ombre", new Color(0, 0, 0, 0.18f)).rectTransform, 2, 3, -2, -3);
+            UIKit.Stretch(UIKit.Rect(rt, "Bord", EraTheme.Hex("#7A5A3A")).rectTransform);
+            UIKit.Stretch(UIKit.Rect(rt, "Papier", EraTheme.Hex("#F6EFDF")).rectTransform, 1.2f, 1.2f, 1.2f, 1.2f);
+            var t = UIKit.Label(rt, text, font, 19, th.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UIKit.Stretch(t.rectTransform);
+            foreach (var g in rt.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+        }
         static Color Fade(Color c, float a) => new Color(c.r, c.g, c.b, c.a * a);
 
         // Bleu = où (23 nov.) : le cercle et le surlignage de la ville du voyageur au guichet.
@@ -696,7 +820,7 @@ namespace BureauCarbone
 
         static readonly Color Gold = EraTheme.Hex("#D4A628");
 
-        void FocusName(string name, float x, float y, int size, Color bg)
+        void FocusName(string name, float x, float y, int size, Color bg, float textAlpha = 1f)
         {
             var font = FontLib.Get(FontLib.Inter);
             var probe = UIKit.Label(labels, name, font, size, th.Ink, TextAnchor.MiddleCenter);
@@ -705,7 +829,7 @@ namespace BureauCarbone
             UnityEngine.Object.Destroy(probe.gameObject);
             var mark = UIKit.Rect(labels, "Nom de " + name, bg);
             UIKit.Place(mark.rectTransform, x - w / 2, y - 13, w, 26);
-            var t = UIKit.LabelAt(labels, name, font, size, EraTheme.Hex("#111111"), x - w / 2, y - 13, w, 26, TextAnchor.MiddleCenter);
+            var t = UIKit.LabelAt(labels, name, font, size, Fade(EraTheme.Hex("#111111"), textAlpha), x - w / 2, y - 13, w, 26, TextAnchor.MiddleCenter);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
 

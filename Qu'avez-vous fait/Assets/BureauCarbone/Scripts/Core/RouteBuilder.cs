@@ -13,6 +13,12 @@ namespace BureauCarbone
         public bool Transfer;  // nouveau trajet depuis une correspondance (pas depuis Bruxelles)
         public bool Locked;    // ligne pas encore achetée (seulement avec Check(..., ignoreLock: true)) : visée, pas posée
         public bool Prepend;   // le tronçon s'ajoute au début d'un trajet qui ne part pas encore de Bruxelles
+        // 24 nov. : un ticket va jusqu'à « vitesse » tronçons de son type. Le chemin (dans le sens du voyage), les villes
+        // traversées (From compris) et les jours de chaque tronçon (le total : longueur totale ÷ vitesse, arrondi au-dessus).
+        public System.Collections.Generic.List<TronconData> Path;
+        public System.Collections.Generic.List<string> Stops;
+        public System.Collections.Generic.List<int> LegDays;
+        public TronconData LastEdge => Path != null && Path.Count > 0 ? Path[Path.Count - 1] : null;
         public string Target => Prepend ? From : To;  // la ville qu'on vise sur la carte : celle que le tronçon ajoute
     }
 
@@ -77,9 +83,135 @@ namespace BureauCarbone
 
             int speed = card.Speed + (s.ExpressNext ? 1 : 0);
             bool transfer = (route == null || prepend) && from != "bru" && TransferCities(s).Contains(from);
-            return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = LegDays(e.longueur, speed),
-                Transfer = transfer, Locked = !s.EdgeOpen(e), Prepend = prepend };
+            int days = LegDays(e.longueur, speed);
+            return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = days,
+                Transfer = transfer, Locked = !s.EdgeOpen(e), Prepend = prepend,
+                Path = new System.Collections.Generic.List<TronconData> { e }, Stops = new System.Collections.Generic.List<string> { from, e.Autre(from) },
+                LegDays = new System.Collections.Generic.List<int> { days } };
         }
+
+        // ---------------------------------------------------------------- un ticket sur plusieurs tronçons (24 nov.)
+
+        // Les points d'où un ticket peut partir, du plus naturel au moins naturel : le bout d'un trajet (prolonger),
+        // Bruxelles, une correspondance, le début d'un morceau sans passager (allonger par l'avant).
+        class Anchor { public Route Route; public bool Prepend; public string From; public System.Collections.Generic.HashSet<string> Blocked; }
+
+        static System.Collections.Generic.List<Anchor> Anchors(GameState s)
+        {
+            var list = new System.Collections.Generic.List<Anchor>();
+            for (int i = s.Routes.Count - 1; i >= 0; i--)
+                list.Add(new Anchor { Route = s.Routes[i], From = s.Routes[i].End, Blocked = new System.Collections.Generic.HashSet<string>(s.Routes[i].Cities()) });
+            list.Add(new Anchor { From = "bru", Blocked = new System.Collections.Generic.HashSet<string> { "bru" } });
+            foreach (var c in TransferCities(s)) list.Add(new Anchor { From = c, Blocked = new System.Collections.Generic.HashSet<string> { c } });
+            for (int i = s.Routes.Count - 1; i >= 0; i--)
+            {
+                var r = s.Routes[i];
+                if (r.Pax.Count > 0 || r.Start == "bru" || TransferCities(s).Contains(r.Start)) continue;
+                list.Add(new Anchor { Route = r, Prepend = true, From = r.Start, Blocked = new System.Collections.Generic.HashSet<string>(r.Cities()) });
+            }
+            return list;
+        }
+
+        // Le plus court chemin (en tronçons ouverts du type) depuis « from » vers chaque ville atteignable en « max » tronçons au plus.
+        static System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<TronconData>> Reach(GameState s, string from, string type, int max, System.Collections.Generic.HashSet<string> blocked)
+        {
+            var paths = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<TronconData>> { [from] = new System.Collections.Generic.List<TronconData>() };
+            var queue = new System.Collections.Generic.Queue<string>();
+            queue.Enqueue(from);
+            while (queue.Count > 0)
+            {
+                var c = queue.Dequeue();
+                if (paths[c].Count >= max) continue;
+                foreach (var e in s.Era.troncons)
+                {
+                    if (e.type != type || !s.EdgeOpen(e)) continue;
+                    var o = e.Autre(c);
+                    if (o == null || paths.ContainsKey(o) || (blocked.Contains(o) && o != from)) continue;
+                    paths[o] = new System.Collections.Generic.List<TronconData>(paths[c]) { e };
+                    queue.Enqueue(o);
+                }
+            }
+            return paths;
+        }
+
+        // Un chemin depuis un point de départ → la pose complète (départ, jours, places, argent).
+        static CardFit FromPath(GameState s, Card card, Anchor a, System.Collections.Generic.List<TronconData> path)
+        {
+            if (s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
+            var edges = new System.Collections.Generic.List<TronconData>(path);
+            var stops = new System.Collections.Generic.List<string> { a.From };
+            foreach (var e in edges) stops.Add(e.Autre(stops[stops.Count - 1]));
+            if (a.Prepend) { edges.Reverse(); stops.Reverse(); }   // on part de la nouvelle ville vers le début du morceau
+            string from = stops[0];
+            if (a.Route != null && !a.Prepend)
+            {
+                int through = a.Route.Pax.Where(p => Stop(a.Route, p) == a.Route.Legs.Count).Sum(p => p.Places);
+                if (through > card.Seats) return new CardFit { Why = card.Name + " n’a que " + Places(card.Seats) + " : " + through + " voyageurs vont jusqu’au bout du trajet." };
+            }
+            int speed = card.Speed + (s.ExpressNext ? 1 : 0);
+            var days = new System.Collections.Generic.List<int>();
+            int cum = 0, before = 0;
+            foreach (var e in edges)
+            {
+                cum += Math.Max(1, e.longueur);
+                int upTo = (int)Math.Ceiling(cum / (double)Math.Max(1, speed));
+                days.Add(upTo - before);
+                before = upTo;
+            }
+            int dep = a.Route != null && !a.Prepend ? NextDeparture(s, a.Route) : StartDay(s, from);
+            bool transfer = (a.Route == null || a.Prepend) && from != "bru" && TransferCities(s).Contains(from);
+            return new CardFit { Ok = true, Route = a.Route, Prepend = a.Prepend, From = from, To = stops[stops.Count - 1], Dep = dep, Days = before,
+                Transfer = transfer, Locked = edges.Any(e => !s.EdgeOpen(e)), Path = edges, Stops = stops, LegDays = days };
+        }
+
+        static bool Usable(GameState s, Card card) => card != null && card.Kind == CardKind.Transport && !s.CardUsed(card);
+        static int Reachable(GameState s, Card card) => Math.Max(1, card.Speed + (s.ExpressNext ? 1 : 0));
+
+        // Les villes qu'on peut viser avec ce ticket : pour chacune, le plus court chemin depuis le point de départ le plus naturel.
+        public static System.Collections.Generic.List<CardFit> CityFits(GameState s, Card card)
+        {
+            var list = new System.Collections.Generic.List<CardFit>();
+            if (!Usable(s, card)) return list;
+            // le plus court chemin gagne ; à égalité, le départ le plus naturel (l'ordre des points de départ)
+            var best = new System.Collections.Generic.Dictionary<string, CardFit>();
+            foreach (var a in Anchors(s))
+                foreach (var kv in Reach(s, a.From, card.T.type, Reachable(s, card), a.Blocked))
+                {
+                    if (kv.Value.Count == 0) continue;
+                    var f = FromPath(s, card, a, kv.Value);
+                    if (!f.Ok) continue;
+                    if (!best.TryGetValue(f.Target, out var b) || f.Path.Count < b.Path.Count) best[f.Target] = f;
+                }
+            list.AddRange(best.Values);
+            return list;
+        }
+
+        // Viser un tronçon : le chemin jusqu'à son bout le plus proche du départ, plus ce tronçon (une ligne à acheter compris,
+        // pour montrer son prix). Sinon, le tronçon seul, posé à part (pose libre).
+        public static CardFit EdgeFit(GameState s, Card card, TronconData e, bool ignoreLock = false)
+        {
+            if (!Usable(s, card) || e.type != card.T.type) return Check(s, card, e, ignoreLock);
+            if (!s.EdgeOpen(e) && !ignoreLock) return Check(s, card, e, ignoreLock);
+            CardFit shortest = null;
+            foreach (var a in Anchors(s))
+            {
+                var reach = Reach(s, a.From, card.T.type, Reachable(s, card) - 1, a.Blocked);
+                System.Collections.Generic.List<TronconData> best = null;
+                foreach (var end in new[] { e.a, e.b })
+                {
+                    if (!reach.TryGetValue(end, out var p) || p.Any(x => x == e)) continue;
+                    var other = e.Autre(end);
+                    if (a.Blocked.Contains(other) || p.Any(x => x.Touche(other))) continue;
+                    if (best == null || p.Count < best.Count) best = new System.Collections.Generic.List<TronconData>(p) { e };
+                }
+                if (best == null) continue;
+                var f = FromPath(s, card, a, best);
+                if (f.Ok && (shortest == null || f.Path.Count < shortest.Path.Count)) shortest = f;
+            }
+            return shortest ?? Check(s, card, e, ignoreLock);
+        }
+
+        public static Result PlaceFit(GameState s, Card card, CardFit f) => Apply(s, card, f);
 
         // Le bout du tronçon le plus proche de Bruxelles (en nombre de tronçons) : le sens du morceau de trajet posé à part.
         static string NearerToBrussels(GameState s, TronconData e)
@@ -156,26 +288,34 @@ namespace BureauCarbone
             else s.Waiting.Add(p);
         }
 
-        public static Result Place(GameState s, Card card, TronconData e)
+        public static Result Place(GameState s, Card card, TronconData e) => Apply(s, card, Check(s, card, e));
+
+        // La pose d'un ticket sur son chemin : un tronçon de trajet par tronçon de carte, tous du même ticket
+        // (son prix est payé une fois, sur le premier).
+        static Result Apply(GameState s, Card card, CardFit f)
         {
-            var f = Check(s, card, e);
-            if (!f.Ok) return Result.No(f.Why);
+            if (f == null || !f.Ok) return Result.No(f?.Why);
+            if (f.Locked) return Result.No("Cette ligne n’existe pas encore : elle s’achète le jeudi.");
+            if (!Usable(s, card)) return Result.No("Cette carte est déjà sur un trajet.");
             var route = f.Route;
             if (route == null)
             {
                 route = new Route { Id = s.NextUid(), Color = FreeColor(s), Start = f.From, StartDay = f.Dep };
                 s.Routes.Add(route);
             }
-            var leg = new Leg { Edge = e, From = f.From, To = f.To, Card = card, Days = f.Days, Dep = f.Dep, Cost = card.Cost };
+            var legs = new System.Collections.Generic.List<Leg>();
+            for (int i = 0; i < f.Path.Count; i++)
+                legs.Add(new Leg { Edge = f.Path[i], From = f.Stops[i], To = f.Stops[i + 1], Card = card, Days = f.LegDays[i], Cost = i == 0 ? card.Cost : 0 });
+            var leg = legs[0];
             if (f.Prepend)
             {
                 // au début du trajet : il part maintenant de la nouvelle ville, et tous ses départs se décalent
-                route.Legs.Insert(0, leg);
+                route.Legs.InsertRange(0, legs);
                 route.Start = f.From;
                 route.StartDay = f.Dep;
-                Recompute(route);
             }
-            else route.Legs.Add(leg);
+            else route.Legs.AddRange(legs);
+            Recompute(route);
             s.ExpressNext = false;
             MergeTouching(s);
             route = s.Routes.FirstOrDefault(x => x.Legs.Contains(leg)) ?? route;
@@ -194,9 +334,11 @@ namespace BureauCarbone
 
         // Pose d'un ticket, puis la personne au guichet (ou celle choisie) monte d'elle-même si le trajet part de Bruxelles,
         // passe par sa ville et a de la place (demande du 23 nov.). Sinon, la pose seule.
-        public static Result PlaceAndBoard(GameState s, Card card, TronconData e, Traveler who = null)
+        public static Result PlaceAndBoard(GameState s, Card card, TronconData e, Traveler who = null) => PlaceAndBoard(s, card, Check(s, card, e), who);
+
+        public static Result PlaceAndBoard(GameState s, Card card, CardFit f, Traveler who = null)
         {
-            var res = Place(s, card, e);
+            var res = Apply(s, card, f);
             if (!res.Ok) return res;
             var r = s.Routes.FirstOrDefault(x => x.Legs.Any(l => l.Card == card));
             var t = who ?? WaitingRoom.Counter(s);
@@ -290,6 +432,8 @@ namespace BureauCarbone
         {
             if (!s.Routes.Contains(r)) return Result.No("Un trajet parti ne peut plus être annulé.");
             if (legIndex < 0 || legIndex >= r.Legs.Count) return Result.No(null);
+            // un ticket couvre parfois plusieurs tronçons (24 nov.) : on le retire en entier
+            while (legIndex > 0 && r.Legs[legIndex - 1].Card == r.Legs[legIndex].Card) legIndex--;
             // ceux dont la ville était sur la partie retirée retournent dans la salle ; ceux qui allaient au terminus restent
             var served = r.Pax.Where(p => Serves(r, p)).ToList();
             r.Legs.RemoveRange(legIndex, r.Legs.Count - legIndex);

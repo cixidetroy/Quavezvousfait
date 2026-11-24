@@ -11,6 +11,7 @@ namespace BureauCarbone
         public RectTransform target;     // ce qui bouge (par défaut, l'élément lui-même)
         public Vector2 basePos, offset;  // offset en unités Unity : y vers le haut
         public float scale = 1f, angle;
+        public float restAngle;          // inclinaison au repos (ticket soulevé : −2°)
         public float baseScale = 1f;     // taille au repos (tickets rétrécis quand la main est pleine)
         public bool toFront;
         public GameObject tip;           // étiquette montrée au survol
@@ -57,7 +58,7 @@ namespace BureauCarbone
             float s = k * k * (3f - 2f * k);
             if (!hold) target.anchoredPosition = basePos + offset * s;
             target.localScale = Vector3.one * baseScale * Mathf.Lerp(1f, scale, s);
-            target.localEulerAngles = new Vector3(0, 0, angle * s);
+            target.localEulerAngles = new Vector3(0, 0, restAngle + angle * s);
             if (tip != null) tip.SetActive(over && !hold);
             if (shadow != null) shadow.color = new Color(0, 0, 0, 0.25f * s);
         }

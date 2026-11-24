@@ -269,10 +269,11 @@ namespace BureauCarbone
                 s.Money += tickets - r.Cost;
                 if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
                 s.ForeignServed += r.Pax.Count(p => p.Cas.etranger && RouteBuilder.Serves(r, p));
+                var smoked = new HashSet<Card>(); // un ticket fume une fois, même sur plusieurs tronçons (24 nov.)
                 foreach (var l in r.Legs)
                 {
                     if (s.Hand.Remove(l.Card)) s.Discard.Add(l.Card);
-                    int suie = l.Card.Smoke * s.P.suieParFumee;
+                    int suie = smoked.Add(l.Card) ? l.Card.Smoke * s.P.suieParFumee : 0;
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
                 }
