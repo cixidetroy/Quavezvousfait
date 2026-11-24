@@ -11,6 +11,9 @@ namespace BureauCarbone
         public string From, To;
         public int Dep, Days;
         public bool Transfer;  // nouveau trajet depuis une correspondance (pas depuis Bruxelles)
+        public bool Locked;    // ligne pas encore achetée (seulement avec Check(..., ignoreLock: true)) : visée, pas posée
+        public bool Prepend;   // le tronçon s'ajoute au début d'un trajet qui ne part pas encore de Bruxelles
+        public string Target => Prepend ? From : To;  // la ville qu'on vise sur la carte : celle que le tronçon ajoute
     }
 
     public class PaxFit
@@ -23,18 +26,21 @@ namespace BureauCarbone
         public string Dest;
     }
 
-    // Pose des cartes sur la carte et montée des voyageurs. Un trajet part toujours de Bruxelles.
+    // Pose des cartes sur la carte et montée des voyageurs. On pose un ticket sur n'importe quel tronçon, dans l'ordre qu'on
+    // veut (24 nov.) : les morceaux qui se touchent se raccordent. Les voyageurs montent à Bruxelles (ou à leur correspondance) :
+    // un trajet ne part le soir que s'il a des passagers, donc s'il est relié à l'endroit où ils attendent.
     public static class RouteBuilder
     {
         // jours = longueur ÷ vitesse, arrondi au-dessus (vitesse 1 au minimum)
         public static int LegDays(int length, int speed) => (int)Math.Ceiling(Math.Max(1, length) / (double)Math.Max(1, speed));
 
-        public static CardFit Check(GameState s, Card card, TronconData e)
+        // ignoreLock : la carte montre aussi les lignes à acheter (« à acheter · 8 F »), sans qu'on puisse y poser le ticket.
+        public static CardFit Check(GameState s, Card card, TronconData e, bool ignoreLock = false)
         {
             if (card == null || card.Kind != CardKind.Transport) return new CardFit { Why = "Seule une carte de transport se pose sur la carte." };
             if (s.CardUsed(card)) return new CardFit { Why = "Cette carte est déjà sur un trajet." };
             if (e.type != card.T.type) return new CardFit { Why = card.Name + " ne va que par " + TypeNames.Par(card.T.type) + "." };
-            if (!s.EdgeOpen(e)) return new CardFit { Why = "Cette ligne n’existe pas encore : elle s’achète au comptoir, le soir (" + e.amelioration + " F)." };
+            if (!s.EdgeOpen(e) && !ignoreLock) return new CardFit { Why = "Cette ligne n’existe pas encore : elle s’achète au comptoir, le soir (" + e.amelioration + " F)." };
 
             // d'abord : prolonger un trajet qui finit à un bout du tronçon, vers une ville où il n'est pas encore passé
             Route route = null;
@@ -44,14 +50,24 @@ namespace BureauCarbone
                 var o = e.Autre(r.End);
                 if (o != null && !r.Cities().Contains(o)) { route = r; break; }
             }
-            // sinon : un nouveau trajet depuis Bruxelles, ou depuis une ville où quelqu'un attend sa correspondance
-            string from = route != null ? route.End : e.Touche("bru") ? "bru" : TransferCities(s).FirstOrDefault(e.Touche);
-            if (from == null) return new CardFit { Why = "Un trajet part de Bruxelles, ou d’une ville où un voyageur attend sa correspondance : pose d’abord une carte sur un tronçon qui en part, ou au bout d’un trajet." };
+            // sinon : allonger par son début un morceau de trajet sans passager qui ne part ni de Bruxelles ni d'une correspondance
+            bool prepend = false;
+            if (route == null)
+                for (int i = s.Routes.Count - 1; i >= 0; i--)
+                {
+                    var r = s.Routes[i];
+                    if (r.Pax.Count > 0 || r.Start == "bru" || TransferCities(s).Contains(r.Start)) continue;
+                    var o = e.Autre(r.Start);
+                    if (o != null && !r.Cities().Contains(o)) { route = r; prepend = true; break; }
+                }
+            // sinon : un nouveau trajet, depuis Bruxelles, une correspondance, ou le bout le plus proche de Bruxelles
+            string from = route != null ? (prepend ? e.Autre(route.Start) : route.End)
+                : e.Touche("bru") ? "bru" : TransferCities(s).FirstOrDefault(e.Touche) ?? NearerToBrussels(s, e);
 
             // pas de limite de date : un trajet parti va toujours jusqu'au bout, même après le dernier jour (GDD 1840 v6)
-            int dep = route != null ? NextDeparture(s, route) : StartDay(s, from);
+            int dep = route != null && !prepend ? NextDeparture(s, route) : StartDay(s, from);
             if (s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
-            if (route != null)
+            if (route != null && !prepend)
             {
                 // ceux dont la ville n'est pas sur le trajet vont jusqu'au terminus : ils continuent sur le nouveau tronçon
                 int through = route.Pax.Where(p => Stop(route, p) == route.Legs.Count).Sum(p => p.Places);
@@ -60,7 +76,58 @@ namespace BureauCarbone
             }
 
             int speed = card.Speed + (s.ExpressNext ? 1 : 0);
-            return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = LegDays(e.longueur, speed), Transfer = route == null && from != "bru" };
+            bool transfer = (route == null || prepend) && from != "bru" && TransferCities(s).Contains(from);
+            return new CardFit { Ok = true, Route = route, From = from, To = e.Autre(from), Dep = dep, Days = LegDays(e.longueur, speed),
+                Transfer = transfer, Locked = !s.EdgeOpen(e), Prepend = prepend };
+        }
+
+        // Le bout du tronçon le plus proche de Bruxelles (en nombre de tronçons) : le sens du morceau de trajet posé à part.
+        static string NearerToBrussels(GameState s, TronconData e)
+        {
+            var dist = new System.Collections.Generic.Dictionary<string, int> { ["bru"] = 0 };
+            var queue = new System.Collections.Generic.Queue<string>();
+            queue.Enqueue("bru");
+            while (queue.Count > 0)
+            {
+                var c = queue.Dequeue();
+                foreach (var x in s.Era.troncons)
+                {
+                    var o = x.Autre(c);
+                    if (o != null && !dist.ContainsKey(o)) { dist[o] = dist[c] + 1; queue.Enqueue(o); }
+                }
+            }
+            int da = dist.TryGetValue(e.a, out var a) ? a : 99, db = dist.TryGetValue(e.b, out var b) ? b : 99;
+            return db < da ? e.b : e.a;
+        }
+
+        // Les départs de chaque tronçon, à la suite, depuis le départ du trajet.
+        static void Recompute(Route r)
+        {
+            int dep = r.StartDay;
+            foreach (var l in r.Legs) { l.Dep = dep; dep += l.Days; }
+        }
+
+        // Deux morceaux qui se touchent (la fin de l'un est le début de l'autre, sans passager) n'en font plus qu'un.
+        static void MergeTouching(GameState s)
+        {
+            for (bool merged = true; merged; )
+            {
+                merged = false;
+                foreach (var a in s.Routes)
+                {
+                    var b = s.Routes.FirstOrDefault(x => x != a && x.Start == a.End && x.Pax.Count == 0 && x.Start != "bru"
+                        && !x.Cities().Skip(1).Any(c => a.Cities().Contains(c)));
+                    if (b == null) continue;
+                    // ceux qui vont au bout de « a » continueront sur « b » : il faut qu'ils y tiennent
+                    int through = a.Pax.Where(p => Stop(a, p) == a.Legs.Count).Sum(p => p.Places);
+                    if (b.Legs.Any(l => l.Card.Seats < through)) continue;
+                    a.Legs.AddRange(b.Legs);
+                    s.Routes.Remove(b);
+                    Recompute(a);
+                    merged = true;
+                    break;
+                }
+            }
         }
 
         // Un tronçon qui prolonge un trajet part quand le précédent arrive.
@@ -99,8 +166,19 @@ namespace BureauCarbone
                 route = new Route { Id = s.NextUid(), Color = FreeColor(s), Start = f.From, StartDay = f.Dep };
                 s.Routes.Add(route);
             }
-            route.Legs.Add(new Leg { Edge = e, From = f.From, To = f.To, Card = card, Days = f.Days, Dep = f.Dep, Cost = card.Cost });
+            var leg = new Leg { Edge = e, From = f.From, To = f.To, Card = card, Days = f.Days, Dep = f.Dep, Cost = card.Cost };
+            if (f.Prepend)
+            {
+                // au début du trajet : il part maintenant de la nouvelle ville, et tous ses départs se décalent
+                route.Legs.Insert(0, leg);
+                route.Start = f.From;
+                route.StartDay = f.Dep;
+                Recompute(route);
+            }
+            else route.Legs.Add(leg);
             s.ExpressNext = false;
+            MergeTouching(s);
+            route = s.Routes.FirstOrDefault(x => x.Legs.Contains(leg)) ?? route;
             string head = card.Name + " : " + s.Era.NomVille(f.From) + " → " + s.Era.NomVille(f.To) + ", arrive " + s.Era.Weekday(f.Dep + f.Days - 1) + " soir";
             if (!f.Transfer) return Result.Yes(head + "." + GlissePax);
 
@@ -112,7 +190,7 @@ namespace BureauCarbone
                 + (boarded.Count > 0 ? string.Join(", ", boarded) + " monte" + (boarded.Count > 1 ? "nt." : ".") : "personne ne tient dans " + card.Name + "."));
         }
 
-        const string GlissePax = " Glisse maintenant des voyageurs sur ce trajet.";
+        const string GlissePax = ""; // plus de consigne après la pose (23 nov.) : le tuto sera repensé, sans texte
 
         // Pose d'un ticket, puis la personne au guichet (ou celle choisie) monte d'elle-même si le trajet part de Bruxelles,
         // passe par sa ville et a de la place (demande du 23 nov.). Sinon, la pose seule.
@@ -126,7 +204,7 @@ namespace BureauCarbone
             var k = CheckPax(s, t, r);
             if (!k.Ok || k.WrongCity) return res;
             var b = Board(s, t, r);
-            return b.Ok ? Result.Yes(res.Message.Replace(GlissePax, "") + " " + b.Message) : res;
+            return b.Ok ? Result.Yes(res.Message + " " + b.Message) : res;
         }
 
         static int FreeColor(GameState s)

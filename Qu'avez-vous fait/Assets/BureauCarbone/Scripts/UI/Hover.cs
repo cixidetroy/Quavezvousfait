@@ -63,6 +63,42 @@ namespace BureauCarbone
         }
     }
 
+    // Un anneau qui pulse doucement (un voyageur attend sa correspondance) : il s'élargit en s'effaçant, en boucle.
+    public class Pulse : MonoBehaviour
+    {
+        float t;
+        CanvasGroup cg;
+
+        void Start()
+        {
+            cg = gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+        }
+
+        void Update()
+        {
+            t = Mathf.Repeat(t + Time.unscaledDeltaTime / 1.6f, 1f);
+            transform.localScale = Vector3.one * Mathf.Lerp(0.8f, 1.5f, t);
+            cg.alpha = 1 - t;
+        }
+    }
+
+    // Le carnet sautille quand une ligne arrive (0,35 s).
+    public class Hop : MonoBehaviour
+    {
+        Vector2 basePos;
+        float t;
+
+        void Start() => basePos = ((RectTransform)transform).anchoredPosition;
+
+        void Update()
+        {
+            t = Mathf.Min(1, t + Time.unscaledDeltaTime / 0.35f);
+            ((RectTransform)transform).anchoredPosition = basePos + new Vector2(0, Mathf.Sin(t * Mathf.PI) * 12);
+            if (t >= 1) Destroy(this);
+        }
+    }
+
     // La lettre qui se replie : elle file vers l'enveloppe en rapetissant (0,25 s), puis disparaît.
     public class FoldAway : MonoBehaviour
     {

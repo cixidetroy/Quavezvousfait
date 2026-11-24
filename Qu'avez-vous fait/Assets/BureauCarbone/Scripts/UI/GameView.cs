@@ -55,7 +55,7 @@ namespace BureauCarbone
 
         Font Ui => FontLib.Get(FontLib.Inter);
         Font Hand => FontLib.Get(FontLib.Caveat);
-        bool Playing => s != null && s.Phase == Phase.Day && hold.Anim < 0 && modal == null && s.Peek.Count == 0;
+        bool Playing => s != null && s.Phase == Phase.Day && hold.Anim < 0 && !fading && !nightFlow && !boardFx && modal == null && s.Peek.Count == 0;
         Card armed;            // une action qui attend sa cible (Porte-voix : clique la personne)
         Workshop purging;      // le jeudi : la liste du deck est ouverte pour épurer
 
@@ -97,6 +97,11 @@ namespace BureauCarbone
         {
             th = EraTheme.For(era);
             stageBg.color = th.Paper;
+            // un changement d'écran (nouvelle partie, accueil, triche) arrête la nuit ou le fondu en cours de l'ancienne partie
+            ctl.StopAllCoroutines();
+            fading = false; nightFlow = false; showChoice = false; bedRequested = false; boardFx = false; skipFx = false;
+            hold.Anim = -1; hold.Glow = null;
+            if (fadeImg != null) fadeImg.gameObject.SetActive(false);
             UIKit.Clear(board);
             UIKit.Clear(screen);
             UIKit.Clear(toastLayer);
@@ -257,7 +262,7 @@ namespace BureauCarbone
         }
 
         public GameState State => s;
-        public bool Busy => hold.Anim >= 0;
+        public bool Busy => hold.Anim >= 0 || fading || nightFlow || boardFx;
 
         // ---- pour les tests à la souris ----
         public void Refresh() => RenderAll();
@@ -295,8 +300,9 @@ namespace BureauCarbone
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
             lettersRead.Clear(); lastFront = null; letterOpen = false;
+            carnetShown = false;
             BuildBoard();
-            Say("Glisse un ticket sur un tronçon qui part de Bruxelles, puis glisse des voyageurs dessus.");
+            Say(null); // pas de consigne à l'écran (23 nov.) : le tuto sera repensé, sans texte
             Toast(Cap(era.Date(s.Day)));
         }
 
@@ -339,14 +345,16 @@ namespace BureauCarbone
             map.Unboard = (r, t) => { if (Playing) Apply(RouteBuilder.Unboard(s, r, t)); };
             map.FaceOf = Face;
             map.SeatClick = ClickSeat;
+            map.ArtOf = TicketArt;
+            map.HoverTrip = OnHoverTrip;
+            map.PaxDrag = OnPaxDrag;
+            map.VehicleDrag = OnVehicleDrag;
 
             msgBox = UIKit.MakeBox(board, "Message", MapX + 18, MapY + 14, 540, 30, th.Paper, th.Ink, 2, 2, th.Ink).Root;
             msgText = UIKit.Label(msgBox.Find("Contenu"), "", Ui, 15, th.Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             UIKit.Stretch(msgText.rectTransform, 8, 0, 8, 0);
-            float hintX = MapX + (map.Drawn ? 232 : 18);
-            var hintBox = UIKit.MakeBox(board, "Aide", hintX, MapY + MapH - 46, MapX + MapW - 18 - hintX, 28, th.Ink, th.Ink, 0, 0, th.Ink);
-            hintText = UIKit.Label(hintBox.Content, "", Ui, 14, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold);
-            UIKit.Stretch(hintText.rectTransform, 10, 0, 8, 0);
+            // plus de bandeau de consignes en bas de la carte (23 nov.) : le tuto sera repensé, sans texte à l'écran
+            hintText = null;
 
             top = UIKit.Place(UIKit.Node("Compteur", board), 1140, 4, 450, 40);
             cash = UIKit.Place(UIKit.Node("Caisse", board), PanelX, PanelY, PanelW, PanelH);
@@ -376,7 +384,8 @@ namespace BureauCarbone
         {
             if (ghost == null) { hold.Card = selCard; hold.Pax = selPax; }
             // la ville du voyageur au guichet, entourée en bleu (23 nov.)
-            hold.Focus = s.Phase == Phase.Day ? WaitingRoom.Counter(s)?.Ville : null;
+            // (une fois la lettre fermée : pendant la lecture, la ville reste dans le noir) ; au survol d'un trajet, sa destination
+            hold.Focus = s.Phase == Phase.Day && !letterOpen ? WaitingRoom.Counter(s)?.Ville : null;
             map.Render(s, th, hold);
         }
 
@@ -469,11 +478,13 @@ namespace BureauCarbone
             if (front != null) { queue.Remove(front); queue.Insert(0, front); }
 
             // la file : la première personne est celle de la bulle, les suivantes derrière elle
-            float[] cx = { 680, 812, 905 }, sc = { 0.56f, 0.45f, 0.4f };
+            float[] cx = { 680, 985, 1065 }, sc = { 0.56f, 0.45f, 0.4f }; // les suivantes laissent la place aux pancartes (23 nov.)
             int n = Mathf.Min(cx.Length, queue.Count);
-            for (int i = n - 1; i >= 0; i--) Person(queue[i], cx[i], sc[i], i == 0);
+            // pendant la lecture de la lettre, la première personne, son bordereau et les pancartes restent éclairés, au-dessus du voile
+            counter = letterOpen && litLayer != null ? litLayer : room;
+            for (int i = n - 1; i >= 0; i--) Person(queue[i], cx[i], sc[i], i == 0, i == 0 && front != null ? counter : room);
             if (queue.Count > n)
-                UIKit.LabelAt(room, "+" + (queue.Count - n), Hand, 32, Ink, 930, 640, 60, 40, TextAnchor.MiddleCenter, FontStyle.Bold);
+                UIKit.LabelAt(room, "+" + (queue.Count - n), Hand, 32, Ink, 1072, 700, 60, 40, TextAnchor.MiddleCenter, FontStyle.Bold);
 
             if (front != null) Guichet(front);
             else if (s.Phase == Phase.Day)
@@ -482,11 +493,13 @@ namespace BureauCarbone
             RenderBench();
         }
 
-        void Person(Traveler t, float cx, float scale, bool atCounter)
+        Transform counter;   // là où l'on dessine le guichet : la salle, ou au-dessus du voile quand la lettre est ouverte
+
+        void Person(Traveler t, float cx, float scale, bool atCounter, Transform parent)
         {
             var a = Face(t);
             float w = a != null ? a.Src.width * scale : 150 * scale / 0.56f, h = a != null ? a.Src.height * scale : 260 * scale / 0.56f;
-            var rt = PlaceC(UIKit.Node(t.Who, room), cx - w / 2, 894 - h, w, h);
+            var rt = PlaceC(UIKit.Node(t.Who, parent), cx - w / 2, 894 - h, w, h);
             var img = MelissaArt.Image(rt, a, 0, 0, w, h, "Dessin");
             UIKit.Stretch(img.rectTransform);
             img.raycastTarget = true;
@@ -505,9 +518,10 @@ namespace BureauCarbone
 
         Font Serif => FontLib.Get(FontLib.IMFell);
 
-        // ---- la lettre : elle s'ouvre seule la première fois qu'un voyageur arrive au guichet ; un clic n'importe où la replie
-        // en enveloppe, posée sur le coin du bordereau ; un clic sur l'enveloppe la rouvre.
+        // ---- la lettre : elle s'ouvre seule la première fois qu'un voyageur arrive au guichet, sous un voile sépia ;
+        // un clic sur la croix ou sur le voile la replie en enveloppe, posée sur le coin du bordereau ; l'enveloppe la rouvre.
         bool letterOpen;
+        RectTransform litLayer;   // au-dessus du voile : la première personne, son bordereau, les pancartes, la date limite
         Traveler lastFront;
         readonly HashSet<Traveler> lettersRead = new HashSet<Traveler>();
         GameObject envelope;
@@ -522,30 +536,25 @@ namespace BureauCarbone
 
         public bool LetterOpen => letterOpen;
 
-        // Appelé à chaque pression de la souris (GameController) : la lettre ouverte se replie, et le clic sert quand même
-        // à ce qu'il y a dessous (prendre un ticket, un voyageur…).
-        public void PointerPressed()
-        {
-            if (letterOpen) CloseLetter();
-        }
-
+        // La lettre se replie : elle file vers l'enveloppe ; le voile se lève et le guichet reprend sa place dans la salle.
         void CloseLetter()
         {
             if (!letterOpen) return;
             letterOpen = false;
-            RectTransform node = letterLayer != null && letterLayer.childCount > 0 ? (RectTransform)letterLayer.GetChild(0) : null;
-            if (envelope != null) envelope.SetActive(true);
-            if (node == null) return;
-            node.SetParent(dragLayer, true);
-            node.gameObject.AddComponent<FoldAway>().target = envelope != null ? envelope.transform.position : node.position;
+            var holder = letterLayer != null ? letterLayer.Find("Lettre") : null;
+            var node = holder != null && holder.childCount > 0 ? holder.GetChild(0) as RectTransform : null;
+            if (node != null) node.SetParent(dragLayer, true);
+            RenderRoom();
+            RenderMap();
+            if (node != null) node.gameObject.AddComponent<FoldAway>().target = envelope != null ? envelope.transform.position : node.position;
         }
 
         void OpenLetter()
         {
             if (!Playing || WaitingRoom.Counter(s) == null) return;
             letterOpen = true;
-            if (envelope != null) envelope.SetActive(false);
-            RenderLetter();
+            RenderRoom();
+            RenderMap();
         }
 
         // Une feuille crème, un peu penchée, par-dessus la carte : le nom (et le métier s'il est écrit), une croix, le texte en grand.
@@ -553,8 +562,18 @@ namespace BureauCarbone
         {
             if (letterLayer == null) return;
             UIKit.Clear(letterLayer);
+            litLayer = null;
             var t = s != null ? WaitingRoom.Counter(s) : null;
             if (!letterOpen || t == null || s.Phase != Phase.Day) return;
+
+            // le voile sépia foncé sur tout l'écran, carte comprise ; un clic dessus referme la lettre
+            var veil = UIKit.Rect(letterLayer, "Voile de lecture", new Color(42 / 255f, 29 / 255f, 16 / 255f, 0.78f), true);
+            UIKit.Stretch(veil.rectTransform);
+            veil.gameObject.AddComponent<TitleHover>().click = CloseLetter;
+            litLayer = UIKit.Stretch(UIKit.Node("Éclairé", letterLayer));
+            // la date limite reste visible sur le calendrier
+            var cr = CalendarRect();
+            Calendar(litLayer, new Rect(PanelX + cr.x, PanelY + cr.y, cr.width, cr.height), true);
 
             const float w = 720, pad = 30;
             var text = UIKit.Label(letterLayer, t.Cas.replique ?? "", Serif, 30, Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.05f);
@@ -567,11 +586,13 @@ namespace BureauCarbone
             }
             float h = 22 + 26 + 16 + th2 + 30;
 
-            var root = UIKit.Node("Lettre de " + t.Who, letterLayer);
+            var holder = UIKit.Stretch(UIKit.Node("Lettre", letterLayer));
+            var root = UIKit.Node("Lettre de " + t.Who, holder);
             root.anchorMin = root.anchorMax = new Vector2(0, 1);
             root.pivot = new Vector2(0.5f, 0.5f);
             root.sizeDelta = new Vector2(w, h);
-            root.anchoredPosition = new Vector2(MapX + MapW / 2, -(MapY + 40 + h / 2));
+            // près du comptoir (23 nov.) : le bas de la feuille au niveau du haut du bordereau, entre le bordereau et le voyageur
+            root.anchoredPosition = new Vector2(600, -(BubbleY - 8 - h / 2));
             root.localEulerAngles = new Vector3(0, 0, 1.5f);
             var shadow = UIKit.Rect(root, "Ombre", new Color(0, 0, 0, 0.18f));
             UIKit.Stretch(shadow.rectTransform, 6, 8, -6, -8);
@@ -591,7 +612,7 @@ namespace BureauCarbone
         // ---- le bordereau (à la place de la bulle, même position) : en-tête, Pour / Avant / Places, le prix au tampon rouge
         void Guichet(Traveler t)
         {
-            var box = UIKit.Place(UIKit.Node("Bordereau", room), BubbleX, BubbleY, BubbleW, BubbleH);
+            var box = UIKit.Place(UIKit.Node("Bordereau", counter ?? room), BubbleX, BubbleY, BubbleW, BubbleH);
             UIKit.Stretch(UIKit.Rect(box, "Bord", Ink, true).rectTransform);
             var paper = s.Era.id == "1840" ? SlipPaper : Color.white;
             if (selPax == t) paper = Color.Lerp(paper, th.Hi, 0.18f);
@@ -680,18 +701,34 @@ namespace BureauCarbone
             return parts.Length >= 2 ? parts[0] + " " + parts[1] : s.Era.Weekday(day);
         }
 
+        // Les deux pancartes en carton (23 nov.), posées sur le rebord du comptoir juste à droite de la première personne,
+        // l'une au-dessus de l'autre, un peu penchées : on clique dessus pour répondre. Elles remplacent la flèche et le X.
         void CounterButtons(Traveler t)
         {
-            // Flèche et X, posés sur la première personne de la file. Le X (« Revenez demain ») ne veut pas dire « refuser » :
-            // le bouton Refuser a été retiré (23 nov.) ; ceux qui attendent encore le dernier soir sont refusés.
             bool canWait = s.Waiting.Count(o => !o.OnBench) > 1;
-            IconButton("Attendez un peu", 636, 826, 0, MelissaArt.Get("attendezupeu"), null, canWait,
-                () => { if (Playing) Apply(WaitingRoom.Wait(s, t)); });
-            IconButton("Revenez demain", 696, 826, 1, MelissaArt.Get("revenirdemain"),
-                s.LastTurn ? "Dernier jour : ce soir, refusé(e)" : "Revenez " + WaitingRoom.ComeBack(s) + " (−" + s.P.pertePrimeBanc + " F par nuit)",
-                WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); });
+            Sign("Attendez un peu", 762, 772, -4, canWait, () => { if (Playing) Apply(WaitingRoom.Wait(s, t)); });
+            Sign("Revenez demain", 770, 830, 3, WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); });
         }
 
+        static readonly Color Cardboard = EraTheme.Hex("#D9C49C");
+
+        void Sign(string text, float x, float y, float angle, bool enabled, Action onClick)
+        {
+            const float w = 168, h = 48;
+            var rt = PlaceC(UIKit.Node(text, counter ?? room), x, y, w, h);
+            var body = UIKit.Stretch(UIKit.Node("Pancarte", rt));
+            body.localEulerAngles = new Vector3(0, 0, angle);
+            UIKit.Stretch(UIKit.Rect(body, "Ombre", new Color(0, 0, 0, 0.2f)).rectTransform, 3, 5, -3, -5);
+            UIKit.Stretch(UIKit.Rect(body, "Bord", Ink, true).rectTransform);
+            UIKit.Stretch(UIKit.Rect(body, "Carton", s.Era.id == "1840" ? Cardboard : Color.white).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+            var label = UIKit.LabelAt(body, text, Hand, 28, Ink, 6, 2, w - 12, h - 4, TextAnchor.MiddleCenter, FontStyle.Bold);
+            // sur une ligne, écrit en entier : le texte rapetisse s'il le faut
+            var hv = Hover.On(rt);
+            hv.scale = 1.06f;
+            hv.offset = new Vector2(0, 3);
+            if (enabled) hv.onClick = onClick;
+            else rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.4f;
+        }
         // icon : 0 = flèche (attendre), 1 = X (revenez demain), 2 = sens interdit (refuser).
         // Étiquette au survol : le dessin de Melissa, sinon le texte donné.
         void IconButton(string label, float x, float y, int icon, Art pill, string tipText, bool enabled, Action onClick)
@@ -791,7 +828,7 @@ namespace BureauCarbone
                 selCard = null; selPax = null; hold.Card = null;
                 hold.Pax = t;
                 dragSource = Dim(rt.gameObject);
-                ghost = PaxGhost(t);
+                ghost = MedallionGhost(t); // 24 nov. : le médaillon, pas d'étiquette de texte
                 MoveGhost(e);
                 RenderMap();
             };
@@ -809,7 +846,7 @@ namespace BureauCarbone
                 if (hold.Pax != t) return;
                 var r = hold.HoverRoute;
                 EndDrag();
-                if (r != null) Apply(RouteBuilder.Board(s, t, r));
+                if (r != null) Apply(BoardFront(t, r));
                 else RenderAll();
             };
         }
@@ -821,8 +858,8 @@ namespace BureauCarbone
             if (armed != null) { var a = armed; armed = null; Apply(DayFlow.PlayAction(s, a, t)); return; }
             WaitingRoom.Call(s, t); // une personne de la file cliquée passe au guichet
             selPax = selPax == t ? null : t;
-            if (selPax != null) Say(t.Who + " : " + s.Era.NomVille(t.Ville) + " " + s.Era.Deadline(t.Delai) + ". Clique une place libre (un rond) sur un trajet qui passe par là.");
-            else Say(null);
+            // pas de consigne à l'écran (23 nov.)
+            Say(null);
             RenderAll();
         }
 
@@ -836,7 +873,7 @@ namespace BureauCarbone
             if (t == null && !r.FromBrussels) { Say("Personne n’attend de correspondance à " + s.Era.NomVille(r.Start) + ".", true); RenderMsg(); return; }
             if (t == null) { Say("Personne n’attend au guichet.", true); RenderMsg(); return; }
             selPax = null;
-            Apply(RouteBuilder.Board(s, t, r));
+            Apply(BoardFront(t, r));
         }
 
         public void ClickBench()
@@ -879,9 +916,14 @@ namespace BureauCarbone
                 rt.localScale = Vector3.one * k;
                 if (sel)
                 {
-                    var o = UIKit.Rect(rt, "Choisie", th.Hi);
-                    UIKit.Stretch(o.rectTransform, -6, -6, -6, -6);
+                    // soulevé (23 nov.) : il sort un peu vers la gauche, avec une lueur
+                    rt.anchoredPosition += new Vector2(-30, 0);
+                    var o = UIKit.Rect(rt, "Lueur", new Color(th.Hi.r, th.Hi.g, th.Hi.b, 0.3f));
+                    UIKit.Stretch(o.rectTransform, -14, -14, -14, -14);
                     o.transform.SetAsFirstSibling();
+                    var o2 = UIKit.Rect(rt, "Choisie", new Color(th.Hi.r, th.Hi.g, th.Hi.b, 0.75f));
+                    UIKit.Stretch(o2.rectTransform, -6, -6, -6, -6);
+                    o2.transform.SetSiblingIndex(1);
                 }
                 // survol : le ticket avance de 14 px vers la carte, grossit de 5 %, prend une ombre, passe devant les autres
                 var hv = Hover.On(rt);
@@ -902,9 +944,10 @@ namespace BureauCarbone
                         hold.Card = card;
                         hv.hold = true;
                         dragSource = Dim(rt.gameObject);
-                        ghost = Float(Ticket(dragLayer, card, 0, 0, TicketW, TicketH, false, null));
-                        ghost.localScale = Vector3.one * 0.55f;
-                        ghost.localRotation = Quaternion.Euler(0, 0, 4);
+                        // une petite vignette (son dessin), en haut à droite du curseur : elle ne cache pas la ville visée
+                        ghost = Vignette(card);
+                        var gs = ghost.sizeDelta * ghost.localScale.x;
+                        ghostOffset = new Vector2(gs.x / 2 + 16, gs.y / 2 + 16);
                         MoveGhost(e);
                         Say(null);
                         RenderMap();
@@ -913,17 +956,16 @@ namespace BureauCarbone
                     {
                         if (hold.Card != card) return;
                         MoveGhost(e);
-                        string he = null;
-                        if (map.ToSvg(e.position, out var q)) he = MapView.NearestEdge(s, card, q, float.MaxValue)?.cle;
-                        if (he != hold.HoverEdge) { hold.HoverEdge = he; RenderMap(); }
+                        if (Hook(card, e.position)) RenderMap();
                     };
                     p.End = e =>
                     {
                         if (hold.Card != card) return;
-                        var edge = hold.HoverEdge != null ? s.Era.Troncon(hold.HoverEdge) : null;
+                        var target = hooked;
                         EndDrag();
-                        if (edge != null) Apply(RouteBuilder.PlaceAndBoard(s, card, edge));
-                        else { Say(MapView.NearestEdge(s, card, Vector2.zero, float.MaxValue) == null ? WhyNowhere(card) : "Lâche le ticket sur la carte, près d’un tronçon en surbrillance.", true); RenderAll(); }
+                        // hors d'une ville possible : la vignette revient dans la main
+                        if (target != null) Apply(PlaceOn(card, target));
+                        else RenderAll();
                     };
                 }
             }
@@ -1003,6 +1045,339 @@ namespace BureauCarbone
             return rt;
         }
 
+        // ---------------------------------------------------------------- les trajets sur la carte (24 nov.)
+
+        string litDest;        // destination du trajet survolé (cercle bleu)
+        Traveler calFocus;     // voyageur survolé : sa date limite (et sa descente, pour une correspondance) sur le calendrier
+
+        // Survol d'un véhicule ou d'un médaillon : son trajet s'éclaire, sa destination prend le cercle bleu, le reste pâlit.
+        void OnHoverTrip(List<Leg> legs, string dest, Traveler p)
+        {
+            if (ghost != null || s == null) return;
+            hold.LitLegs = legs;
+            litDest = dest;
+            calFocus = p;
+            map.Highlight(s, th, legs, dest);
+            RenderCash();
+        }
+
+        // Le jour (soir) où un passager d'un trajet descend : à sa ville, ou au terminus.
+        int StopDay(Traveler p)
+        {
+            var r = s.Routes.FirstOrDefault(x => x.Pax.Contains(p));
+            if (r != null) return RouteBuilder.Arrival(s, r, RouteBuilder.StopCity(r, p));
+            var tr = s.Trips.FirstOrDefault(x => x.P == p);
+            return tr != null ? tr.ArrivalDay : -1;
+        }
+
+        // Un point de l'écran, en coordonnées de la scène 1600 x 900 (coin en haut à gauche).
+        Vector2 StageXY(Vector2 screen)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(stage, screen, null, out var local);
+            return new Vector2(local.x + SW / 2, SH / 2 - local.y);
+        }
+
+        static readonly Rect BenchZone = new Rect(970, 590, 170, 120), CounterZone = new Rect(0, 620, 1125, 280);
+
+        // On attrape le médaillon d'un passager et on le glisse jusqu'au comptoir (il retourne dans la file) ou au banc.
+        // Pendant le glisser, son trajet pâlit ; lâché ailleurs, il revient à sa place. Un simple clic ne fait rien.
+        void OnPaxDrag(Route r, Traveler t, PointerEventData e, int phase)
+        {
+            if (phase == 0)
+            {
+                if (!Playing || ghost != null) return;
+                hold.DragFrom = r;
+                hold.LitLegs = null; litDest = null; calFocus = null;
+                ghost = MedallionGhost(t);
+                MoveGhost(e);
+                // pas de RenderMap ici : il détruirait le médaillon qu'on tient, et le glisser s'arrêterait
+                map.Pale(s, th, r.Legs);
+                return;
+            }
+            if (hold.DragFrom != r || ghost == null) return;
+            if (phase == 1) { MoveGhost(e); return; }
+            var at = StageXY(e.position);
+            EndDrag();
+            hold.DragFrom = null;
+            if (BenchZone.Contains(at))
+            {
+                var back = RouteBuilder.Unboard(s, r, t);
+                if (back.Ok) WaitingRoom.ToBench(s, t);
+                Apply(back);
+            }
+            else if (CounterZone.Contains(at)) Apply(RouteBuilder.Unboard(s, r, t));
+            else RenderAll();
+        }
+
+        RectTransform MedallionGhost(Traveler t)
+        {
+            const float d = 34;
+            var rt = Float(UIKit.Node("Médaillon tenu", dragLayer));
+            rt.sizeDelta = new Vector2(d, d);
+            var g = UIKit.Stretch(UIKit.Node("Rond", rt)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, d, d);
+            g.Circle(new Vector2(d / 2, d / 2), d / 2 - 1, Color.white);
+            g.Ring(new Vector2(d / 2, d / 2), d / 2 - 2, Ink, 3);
+            var face = Face(t);
+            if (face != null)
+            {
+                float m = d - 7;
+                var mask = UIKit.Stretch(UIKit.Node("Masque", rt), 3.5f, 3.5f, 3.5f, 3.5f);
+                var mg = mask.gameObject.AddComponent<ShapeGraphic>();
+                mg.viewBox = new Rect(0, 0, m, m);
+                mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
+                mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                float iw = m * 1.5f, ih = iw * face.Src.height / face.Src.width;
+                MelissaArt.Image(mask, face, (m - iw) / 2, -m * 0.12f, iw, ih, "Visage");
+            }
+            ghostOffset = Vector2.zero;
+            return rt;
+        }
+
+        // Le véhicule d'un trajet du jour, glissé jusqu'à la main : son dernier ticket revient dans la main (à la place du « × »).
+        Route vehicleFrom;
+        void OnVehicleDrag(Route r, PointerEventData e, int phase)
+        {
+            if (phase == 0)
+            {
+                if (!Playing || ghost != null || r.Legs.Count == 0) return;
+                vehicleFrom = r;
+                ghost = Vignette(r.Legs[r.Legs.Count - 1].Card);
+                ghostOffset = Vector2.zero;
+                hold.DragFrom = r;
+                MoveGhost(e);
+                map.Pale(s, th, r.Legs);
+                return;
+            }
+            if (vehicleFrom != r || ghost == null) return;
+            if (phase == 1) { MoveGhost(e); return; }
+            var at = StageXY(e.position);
+            EndDrag();
+            hold.DragFrom = null;
+            vehicleFrom = null;
+            if (at.x >= HandX - 20 && at.y < HandBottom + 20) Apply(RouteBuilder.Cut(s, r, r.Legs.Count - 1));
+            else RenderAll();
+        }
+
+        // ---------------------------------------------------------------- le retour visuel quand un voyageur monte (24 nov.)
+
+        bool boardFx, skipFx;
+        public bool BoardFxRunning => boardFx;
+        public bool Instant;   // pour le robot des tests : pas de séquence quand un voyageur monte
+
+        // Après une pose : le « tac » d'encre sur le tronçon, qui s'épaissit un instant.
+        void InkTap(TronconData e)
+        {
+            if (map == null || e == null) return;
+            ctl.StartCoroutine(InkTapFx(e));
+        }
+
+        IEnumerator InkTapFx(TronconData e)
+        {
+            var mid = MapView.Along(MapView.EdgePts(s.Era, e), 0.5f);
+            Vector2 at = dragLayer.InverseTransformPoint(map.Inner.TransformPoint(new Vector3(map.Inner.rect.xMin + mid.x, map.Inner.rect.yMax - mid.y, 0)));
+            var blot = Float(UIKit.Node("Tac d'encre", dragLayer));
+            blot.sizeDelta = new Vector2(40, 40);
+            blot.anchoredPosition = at;
+            var g = UIKit.Stretch(UIKit.Node("Encre", blot)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, 40, 40);
+            g.Ring(new Vector2(20, 20), 14, Ink, 3);
+            for (int k = 0; k < 6; k++) { float a = k * 1.05f + 0.3f; g.Circle(new Vector2(20, 20) + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 18, 2, Ink); }
+            hold.Flash = e.cle;
+            RenderMap();
+            var cg = blot.GetComponent<CanvasGroup>() ?? blot.gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+            for (float t = 0; t < 1; )
+            {
+                t = Mathf.Min(1, t + Time.unscaledDeltaTime / 0.35f);
+                blot.localScale = Vector3.one * Mathf.Lerp(0.5f, 1.3f, t);
+                cg.alpha = 1 - t * t;
+                yield return null;
+            }
+            UnityEngine.Object.Destroy(blot.gameObject);
+            if (hold.Flash == e.cle) { hold.Flash = null; if (map != null) RenderMap(); }
+        }
+
+        // Le voyageur du guichet vient de monter : un trait de plume coche « Pour » sur son bordereau, qui se plie et glisse sous
+        // le comptoir ; son médaillon vole du comptoir jusqu'au véhicule. Puis le suivant entre. Environ 1 s ; un clic passe.
+        void BoardFx(Traveler t, Route r)
+        {
+            if (t == null || r == null || boardFx || Instant) return;
+            ctl.StartCoroutine(BoardFxRun(t, r));
+        }
+
+        public void SkipFx() { if (boardFx) skipFx = true; }
+
+        IEnumerator BoardFxRun(Traveler t, Route r)
+        {
+            boardFx = true; skipFx = false;
+            var roomCg = room.GetComponent<CanvasGroup>() ?? room.gameObject.AddComponent<CanvasGroup>();
+            roomCg.alpha = 0;   // le suivant n'entre qu'à la fin
+            // une copie du bordereau, à sa place
+            // (pivot en bas : il se plie vers le comptoir)
+            var slip = UIKit.Node("Bordereau qui part", board);
+            slip.anchorMin = slip.anchorMax = new Vector2(0, 1);
+            slip.pivot = new Vector2(0.5f, 0f);
+            slip.sizeDelta = new Vector2(BubbleW, BubbleH);
+            slip.anchoredPosition = new Vector2(BubbleX + BubbleW / 2, -(BubbleY + BubbleH));
+            UIKit.Stretch(UIKit.Rect(slip, "Bord", Ink).rectTransform);
+            UIKit.Stretch(UIKit.Rect(slip, "Papier", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform, 3, 3, 3, 3);
+            UIKit.LabelAt(slip, "BORDEREAU N° " + SlipNumber(t) + " · " + t.Who, Ui, 11, EraTheme.Hex("#333333"), 16, 10, BubbleW - 32, 24, TextAnchor.MiddleLeft);
+            UIKit.Place(UIKit.Rect(slip, "Trait", Ink).rectTransform, 16, 36, BubbleW - 32, 2);
+            string[] labels = { "Pour", "Avant", "Places" };
+            string[] values = { s.Era.NomVille(t.Ville), DayAndDate(t.Delai), t.Places.ToString() };
+            for (int i = 0; i < 3; i++)
+            {
+                UIKit.LabelAt(slip, labels[i], Ui, 14, EraTheme.Hex("#333333"), 16, 44 + i * 38, 70, 32, TextAnchor.MiddleLeft);
+                UIKit.LabelAt(slip, values[i], Serif, 23, Ink, 76, 44 + i * 38, BubbleW - 92, 32, TextAnchor.MiddleRight);
+            }
+            var pen = UIKit.Shape(slip, "Coche", 0, 0, BubbleW, BubbleH, new Rect(0, 0, BubbleW, BubbleH));
+            var check = new[] { new Vector2(60, 62), new Vector2(70, 72), new Vector2(92, 48) };
+
+            // le médaillon, du comptoir jusqu'au véhicule
+            var med = MedallionGhost(t);
+            med.SetParent(dragLayer, false);
+            Vector2 from = dragLayer.InverseTransformPoint(board.TransformPoint(new Vector3(680 - SW / 2, SH / 2 - 760, 0)));
+            var veh = FindByName("Véhicule du trajet " + r.Id);
+            Vector2 to = veh != null ? (Vector2)dragLayer.InverseTransformPoint(veh.TransformPoint(veh.rect.center)) : from;
+            med.anchoredPosition = from;
+            med.gameObject.SetActive(false);
+
+            float total = 1.05f, t0 = Time.unscaledTime;
+            while (true)
+            {
+                float k = skipFx ? 1 : Mathf.Clamp01((Time.unscaledTime - t0) / total);
+                float time = k * total;
+                // 0 à 0,3 s : le trait de plume
+                float pk = Mathf.Clamp01(time / 0.3f);
+                pen.Clear();
+                if (pk > 0) pen.Polyline(PartOf(check, pk), 3, Ink);
+                // 0,3 à 0,65 s : il se plie et glisse sous le comptoir
+                float fk = Mathf.Clamp01((time - 0.3f) / 0.35f);
+                slip.localScale = new Vector3(1, Mathf.Lerp(1, 0.08f, fk), 1);
+                slip.anchoredPosition = new Vector2(BubbleX + BubbleW / 2, -(BubbleY + BubbleH) - 40 * fk);
+                // 0,4 à 1 s : le médaillon vole jusqu'au véhicule
+                float mk = Mathf.Clamp01((time - 0.4f) / 0.6f);
+                med.gameObject.SetActive(mk > 0 && mk < 1);
+                float e = mk * mk * (3 - 2 * mk);
+                med.anchoredPosition = Vector2.Lerp(from, to, e) + new Vector2(0, Mathf.Sin(e * Mathf.PI) * 80);
+                if (k >= 1) break;
+                yield return null;
+            }
+            UnityEngine.Object.Destroy(slip.gameObject);
+            UnityEngine.Object.Destroy(med.gameObject);
+            // le voyageur suivant entre
+            for (float a = 0; a < 1; )
+            {
+                a = skipFx ? 1 : Mathf.Min(1, a + Time.unscaledDeltaTime / 0.2f);
+                roomCg.alpha = a;
+                yield return null;
+            }
+            roomCg.alpha = 1;
+            boardFx = false; skipFx = false;
+        }
+
+        // Le début d'un tracé (0..1 de sa longueur).
+        static List<Vector2> PartOf(Vector2[] p, float k)
+        {
+            float tot = 0;
+            for (int i = 1; i < p.Length; i++) tot += Vector2.Distance(p[i - 1], p[i]);
+            float left = tot * k;
+            var o = new List<Vector2> { p[0] };
+            for (int i = 1; i < p.Length && left > 0; i++)
+            {
+                float l = Vector2.Distance(p[i - 1], p[i]);
+                o.Add(l <= left ? p[i] : Vector2.Lerp(p[i - 1], p[i], left / l));
+                left -= l;
+            }
+            return o;
+        }
+
+        // Après une montée : si c'était la personne du guichet, la petite séquence ; sinon rien.
+        void AfterBoard(Traveler wasFront)
+        {
+            if (wasFront == null || s == null) return;
+            var r = s.Routes.FirstOrDefault(x => x.Pax.Contains(wasFront));
+            if (r != null) BoardFx(wasFront, r);
+        }
+
+        // ---------------------------------------------------------------- poser un ticket sur une ville (23 nov.)
+
+        CityTarget hooked;      // la ville accrochée par l'aimant, avec son tronçon
+        Vector2 ghostOffset;    // décalage de ce qu'on glisse par rapport au curseur
+
+        // L'aimant : la ville possible la plus proche du pointeur (réglage aimantVille, en px de la scène). Vrai si ça a changé.
+        bool Hook(Card card, Vector2 screen)
+        {
+            CityTarget t = null;
+            if (map.ToSvg(screen, out var q)) t = MapView.NearestTarget(s, card, q, s.P.aimantVille / Mathf.Max(0.01f, map.PixelsPerUnit));
+            bool changed = (t?.City != hooked?.City) || (t?.Edge != hooked?.Edge);
+            hooked = t;
+            hold.HoverCity = t?.City;
+            hold.HoverEdge = t?.Edge.cle;
+            return changed;
+        }
+
+        Result PlaceOn(Card card, CityTarget t)
+        {
+            if (t.Locked) return Result.No("La ligne " + s.Era.NomVille(t.Edge.a) + "–" + s.Era.NomVille(t.Edge.b) + " n’existe pas encore : elle s’achète le jeudi (" + t.Edge.amelioration + " F).");
+            var front = WaitingRoom.Counter(s);
+            var r = RouteBuilder.PlaceAndBoard(s, card, t.Edge);
+            if (r.Ok)
+            {
+                InkTap(t.Edge);
+                if (front != null && !s.Waiting.Contains(front)) pendingBoard = front;   // la personne du guichet est montée toute seule
+            }
+            return r;
+        }
+
+        Traveler pendingBoard;   // la personne du guichet vient de monter : la séquence démarre une fois l'écran redessiné
+
+        Result BoardFront(Traveler t, Route r)
+        {
+            var front = WaitingRoom.Counter(s);
+            var res = RouteBuilder.Board(s, t, r);
+            if (res.Ok && t == front) pendingBoard = t;
+            return res;
+        }
+
+        // Deux clics : tant qu'un ticket est soulevé, l'aimant suit la souris sur la carte (appelé à chaque image).
+        public void Tick()
+        {
+            if (!Playing || selCard == null || ghost != null || map == null) return;
+            var m = UnityEngine.InputSystem.Mouse.current;
+            if (m == null) return;
+            if (Hook(selCard, m.position.ReadValue())) RenderMap();
+        }
+
+        // La vignette du glisser : le dessin du ticket (cheval, voilier…), sans sa case de chiffres.
+        RectTransform Vignette(Card c)
+        {
+            var art = TicketArt(c);
+            if (art == null)
+            {
+                // sans dessin : le ticket entier, en tout petit
+                var t = Float(Ticket(dragLayer, c, 0, 0, TicketW, TicketH, false, null));
+                t.localScale = Vector3.one * 0.3f;
+                return t;
+            }
+            // le dessin occupe la partie droite du ticket (dans le fichier de Melissa : de x = 740 au bord, à 6 % des bords)
+            float u0 = Mathf.Clamp01((740 - art.Src.x) / art.Src.width), u1 = 0.97f, v0 = 0.1f, v1 = 0.9f;
+            float aspect = (u1 - u0) * art.Src.width / ((v1 - v0) * art.Src.height);
+            const float h = 84;
+            float w = h * aspect;
+            var rt = Float(UIKit.Node("Vignette " + c.Name, dragLayer));
+            rt.sizeDelta = new Vector2(w + 6, h + 6);
+            UIKit.Stretch(UIKit.Rect(rt, "Ombre", new Color(0, 0, 0, 0.25f)).rectTransform, 4, 6, -4, -6);
+            UIKit.Stretch(UIKit.Rect(rt, "Bord", Ink).rectTransform);
+            var img = UIKit.Stretch(UIKit.Node("Dessin", rt), 3, 3, 3, 3).gameObject.AddComponent<RawImage>();
+            img.texture = art.Tex;
+            img.uvRect = new Rect(u0, v0, u1 - u0, v1 - v0);
+            img.raycastTarget = false;
+            rt.localRotation = Quaternion.Euler(0, 0, 4);
+            return rt;
+        }
+
         // Pourquoi la carte ne va nulle part : on donne la raison du premier tronçon de son type.
         string WhyNowhere(Card c)
         {
@@ -1020,9 +1395,12 @@ namespace BureauCarbone
             {
                 case CardKind.Transport:
                     if (s.CardUsed(c)) { Say("Ce ticket est déjà sur un trajet. Clique son étiquette sur la carte pour le retirer.", true); break; }
+                    // un clic soulève le ticket ; un nouveau clic le repose
                     selCard = selCard == c ? null : c;
                     hold.Card = selCard;
-                    if (selCard != null) Say(c.Name + " : clique un tronçon en surbrillance" + (MapView.NearestEdge(s, c, Vector2.zero, float.MaxValue) == null ? ". " + WhyNowhere(c) : "."), MapView.NearestEdge(s, c, Vector2.zero, float.MaxValue) == null);
+                    hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
+                    // pas de consigne à l'écran (23 nov.) : seulement la raison si le ticket ne va nulle part
+                    if (selCard != null && MapView.Targets(s, c).Count == 0) Say(WhyNowhere(c), true);
                     else Say(null);
                     break;
                 case CardKind.Action:
@@ -1058,11 +1436,14 @@ namespace BureauCarbone
             if (!Playing) return;
             if (selCard != null)
             {
-                var edge = MapView.NearestEdge(s, selCard, q, 40);
-                if (edge == null) { Say("Clique plus près d’un tronçon en surbrillance.", true); RenderMsg(); return; }
+                // un clic sur une ville possible pose le ticket ; un clic dans le vide le repose dans la main
+                var t = MapView.NearestTarget(s, selCard, q, s.P.aimantVille / Mathf.Max(0.01f, map.PixelsPerUnit));
                 var c = selCard;
-                selCard = null; hold.Card = null;
-                Apply(RouteBuilder.PlaceAndBoard(s, c, edge));
+                selCard = null; hold.Card = null; hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
+                if (t == null) { Say(null); RenderAll(); return; }
+                var r = PlaceOn(c, t);
+                if (!r.Ok) { selCard = c; hold.Card = c; }
+                Apply(r);
             }
             else if (selPax != null)
             {
@@ -1070,7 +1451,7 @@ namespace BureauCarbone
                 if (r == null) { Say("Clique un trajet posé (en couleur) qui passe par " + s.Era.NomVille(selPax.Ville) + ".", true); RenderMsg(); return; }
                 var t = selPax;
                 selPax = null;
-                Apply(RouteBuilder.Board(s, t, r));
+                Apply(BoardFront(t, r));
             }
         }
 
@@ -1088,31 +1469,67 @@ namespace BureauCarbone
             PanelText(a, "Caisse : " + s.Money + " F", 30, Ink, new Rect(24, 995, 332, 66), 1f);
 
             // le calendrier (23 nov.), à la place de la date, de « Jour 1 sur 9 » et des ronds
-            Rect cr;
-            if (a != null)
-            {
-                var p0 = MelissaArt.Map(a, new Vector2(30, 826), 0, 0, PanelW, PanelH);
-                var p1 = MelissaArt.Map(a, new Vector2(350, 990), 0, 0, PanelW, PanelH);
-                cr = new Rect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
-            }
-            else cr = new Rect(12, 58, PanelW - 24, 116);
-            Calendar(cr);
+            Calendar(cash, CalendarRect(), false);
 
-            // sous le panneau : ce qui partira ce soir, la Suie
+            // à côté de la caisse (24 nov.) : les frais du soir écrits au crayon gris, comme une note de comptable,
+            // et la Suie en petite tache avec son nombre
             int planned = s.PlannedCost;
-            UIKit.LabelAt(cash, (planned > 0 ? "Ce soir : −" + planned + " F (libre : " + s.FreeMoney + " F)" : "Rien de prévu ce soir") + " · Suie : " + s.SuieCount,
-                Hand, 22, planned > 0 ? th.Hi : th.Muted, 0, PanelH + 2, 300, 30, TextAnchor.MiddleLeft, FontStyle.Bold).horizontalOverflow = HorizontalWrapMode.Overflow;
+            if (planned > 0)
+            {
+                var note = UIKit.LabelAt(cash, "−" + planned, Hand, 30, EraTheme.Hex("#8C8C8C"), PanelW + 6, PanelH - 46, 64, 36, TextAnchor.MiddleLeft, FontStyle.Bold);
+                note.name = "Frais du soir au crayon";
+                note.transform.localEulerAngles = new Vector3(0, 0, 6);
+            }
+            int su = s.SuieCount;
+            if (su > 0)
+            {
+                var blot = UIKit.Shape(cash, "Tache de suie", PanelW + 8, PanelH - 96, 44, 40, new Rect(0, 0, 44, 40));
+                var c = new Vector2(20, 20);
+                blot.Circle(c, 13, EraTheme.Hex("#2B2B2B"));
+                foreach (var (dx, dy, rr) in new[] { (-11f, -6f, 6f), (10f, -9f, 5f), (12f, 7f, 6f), (-9f, 10f, 5f), (2f, -14f, 4f) })
+                    blot.Circle(c + new Vector2(dx, dy), rr, EraTheme.Hex("#2B2B2B"));
+                UIKit.LabelAt(cash, su.ToString(), Ui, 15, Color.white, PanelW + 8, PanelH - 96, 40, 40, TextAnchor.MiddleCenter, FontStyle.Bold);
+            }
         }
 
         // Le mois en lignes de semaine (L à D). Jours de guichet en noir, les autres en gris ; aujourd'hui entouré ;
         // l'échéance du voyageur au guichet barrée d'une croix rouge (elle change avec le voyageur).
-        void Calendar(Rect r)
+        // Un ovale ; wobble > 0 : tracé à la main, un peu irrégulier, qui dépasse son point de départ (comme au stylo).
+        static List<Vector2> Oval(Vector2 c, float rx, float ry, float wobble)
         {
-            var cal = UIKit.Place(UIKit.Node("Calendrier", cash), r.x, r.y, r.width, r.height);
-            UIKit.Stretch(UIKit.Rect(cal, "Fond", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform);
+            var pts = new List<Vector2>();
+            int n = wobble > 0 ? 30 : 24;
+            float turns = wobble > 0 ? 1.12f : 1f;
+            for (int k = 0; k < n; k++)
+            {
+                float u = k / (float)(wobble > 0 ? n - 1 : n), an = -0.6f + u * turns * Mathf.PI * 2;
+                float f = 1 + wobble * (Mathf.Sin(an * 2.3f + 0.7f) * 0.6f + (u - 0.5f) * 0.5f);
+                pts.Add(c + new Vector2(Mathf.Cos(an) * rx * f, Mathf.Sin(an) * ry * f));
+            }
+            return pts;
+        }
+
+        // La place du calendrier dans le panneau (repère du panneau).
+        Rect CalendarRect()
+        {
+            var a = MelissaArt.Get("panneauG");
+            if (a == null) return new Rect(12, 58, PanelW - 24, 116);
+            var p0 = MelissaArt.Map(a, new Vector2(30, 826), 0, 0, PanelW, PanelH);
+            var p1 = MelissaArt.Map(a, new Vector2(350, 990), 0, 0, PanelW, PanelH);
+            return new Rect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+        }
+
+        // onlyDue : seulement la date limite (son chiffre et son rond rouge), qui reste éclairée sous le voile de la lettre.
+        void Calendar(Transform parent, Rect r, bool onlyDue)
+        {
+            var cal = UIKit.Place(UIKit.Node(onlyDue ? "Date limite" : "Calendrier", parent), r.x, r.y, r.width, r.height);
+            if (!onlyDue) UIKit.Stretch(UIKit.Rect(cal, "Fond", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform);
             var era = s.Era;
-            var front = s.Phase == Phase.Day ? WaitingRoom.Counter(s) : null;
+            // la date limite : celle du voyageur survolé sur la carte (24 nov.), sinon celle du voyageur au guichet
+            var front = calFocus ?? (s.Phase == Phase.Day ? WaitingRoom.Counter(s) : null);
             int due = front != null ? front.Delai : -1;
+            // pour une correspondance survolée : le jour où il descend, marqué au crayon
+            int stop = calFocus != null && calFocus.At != null ? calFocus.Ready : calFocus != null ? StopDay(calFocus) : -1;
             int last = s.OpenDays.Count > 0 ? s.OpenDays.Max() : s.Day;
             string[] names = { "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche" };
             int offset = Mathf.Max(0, Array.IndexOf(names, era.Weekday(1).ToLowerInvariant()));
@@ -1123,10 +1540,13 @@ namespace BureauCarbone
             string month = first.Length >= 4 ? Cap(first[2]) + " " + first[3] : "";
             const float titleH = 16, headH = 12, padX = 3;
             float cw = (r.width - 2 * padX) / 7f, rh = Mathf.Max(10, (r.height - 4 - titleH - headH) / rows);
-            UIKit.LabelAt(cal, month, Serif, 15, Ink, 0, 1, r.width, titleH, TextAnchor.MiddleCenter);
-            string[] letters = { "L", "M", "M", "J", "V", "S", "D" };
-            for (int i = 0; i < 7; i++)
-                UIKit.LabelAt(cal, letters[i], Serif, 13, EraTheme.Hex("#555555"), padX + i * cw, titleH, cw, headH, TextAnchor.MiddleCenter);
+            if (!onlyDue)
+            {
+                UIKit.LabelAt(cal, month, Serif, 15, Ink, 0, 1, r.width, titleH, TextAnchor.MiddleCenter);
+                string[] letters = { "L", "M", "M", "J", "V", "S", "D" };
+                for (int i = 0; i < 7; i++)
+                    UIKit.LabelAt(cal, letters[i], Serif, 13, EraTheme.Hex("#555555"), padX + i * cw, titleH, cw, headH, TextAnchor.MiddleCenter);
+            }
 
             var marks = UIKit.Shape(cal, "Marques", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
             int size = Mathf.Clamp(Mathf.RoundToInt(rh * 0.75f), 10, 19);
@@ -1134,24 +1554,25 @@ namespace BureauCarbone
             {
                 int cell = d + offset - 1;
                 float x = padX + (cell % 7) * cw, y = titleH + headH + (cell / 7) * rh;
+                if (onlyDue && d != due) continue;
                 var parts = era.Date(d).Split(' ');
                 string num = parts.Length >= 2 ? parts[1] : d.ToString();
                 bool open = s.IsOpen(d);
-                UIKit.LabelAt(cal, num, Serif, size, open ? Ink : EraTheme.Hex("#A0A0A0"), x, y, cw, rh, TextAnchor.MiddleCenter);
                 var c = new Vector2(x + cw / 2, y + rh / 2);
-                if (d == s.Day)
+                if (onlyDue) UIKit.Place(UIKit.Rect(cal, "Fond", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform, x, y, cw, rh);
+                UIKit.LabelAt(cal, num, Serif, size, open ? Ink : EraTheme.Hex("#A0A0A0"), x, y, cw, rh, TextAnchor.MiddleCenter);
+                // les marques (23 nov.) : jours passés barrés au crayon gris, aujourd'hui entouré en noir,
+                // la date limite entourée à l'encre rouge, d'un trait un peu irrégulier
+                if (d < s.Day && !onlyDue)
                 {
-                    // aujourd'hui : un ovale à l'encre
-                    var ring = new List<Vector2>();
-                    for (int k = 0; k < 24; k++) { float an = k * Mathf.PI * 2 / 24; ring.Add(c + new Vector2(Mathf.Cos(an) * cw * 0.48f, Mathf.Sin(an) * rh * 0.46f)); }
-                    marks.Polyline(ring, 1.5f, Ink, 0, 0, true);
+                    float hx = Mathf.Min(cw, rh) * 0.34f;
+                    var pencil = EraTheme.Hex("#8C8C8C");
+                    marks.Line(c + new Vector2(-hx, -hx), c + new Vector2(hx, hx), 1.2f, pencil);
+                    marks.Line(c + new Vector2(hx, -hx), c + new Vector2(-hx, hx), 1.2f, pencil);
                 }
-                if (d == due)
-                {
-                    float hx = Mathf.Min(cw, rh) * 0.36f;
-                    marks.Line(c + new Vector2(-hx, -hx), c + new Vector2(hx, hx), 2.2f, DueRed);
-                    marks.Line(c + new Vector2(hx, -hx), c + new Vector2(-hx, hx), 2.2f, DueRed);
-                }
+                if (d == s.Day && !onlyDue) marks.Polyline(Oval(c, cw * 0.48f, rh * 0.46f, 0), 1.5f, Ink, 0, 0, true);
+                if (d == due) marks.Polyline(Oval(c, cw * 0.54f, rh * 0.52f, 0.12f), 2f, DueRed, 0, 0, false);
+                if (d == stop && d != due && !onlyDue) marks.Polyline(Oval(c, cw * 0.5f, rh * 0.48f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
             }
             // les marques passent devant les chiffres
             marks.transform.SetAsLastSibling();
@@ -1205,6 +1626,7 @@ namespace BureauCarbone
             else if (s.NextOpenDay(s.Day) > s.Day + 1) sum = "Fin de la semaine · " + sum;
             hv.tip = Tip(zone, sum, ZoneW / 2, -4, Ink).gameObject;
             hv.onClick = EndDay;
+            CarnetWidget();
 
             // Pile « Défausse » : se soulève au survol, ouvre la fenêtre de la défausse
             var pile = PlaceC(UIKit.Node("Défausse", endTurn), 1470, 770, 118, 118);
@@ -1358,11 +1780,47 @@ namespace BureauCarbone
         {
             if (!Playing) return;
             selCard = null; selPax = null; hold.Card = null; hold.Pax = null;
-            // le choix du soir se fait sur l'écran de jeu flouté : on le photographie avant que la journée se termine
-            if (DayFlow.HasCalendar(s) && !s.LastTurn) { RenderAll(); CaptureBackdrop(); }
             DayFlow.Evening(s);
             Say(null);
-            RenderAll();
+            // la règle est appliquée tout de suite ; puis la nuit sur la carte, sans fenêtre (23 nov.)
+            ctl.StartCoroutine(NightFlow());
+        }
+
+        // ---------------------------------------------------------------- le fondu entre la journée et le soir, la nuit et le matin
+
+        bool fading;
+        Image fadeImg;
+        static readonly Color FadeColor = EraTheme.Hex("#16130E");
+
+        // L'écran s'assombrit (0,2 s), change, puis revient (0,3 s). Les clics sont bloqués pendant ce temps.
+        IEnumerator Fade(Action change)
+        {
+            fading = true;
+            if (fadeImg == null)
+            {
+                fadeImg = UIKit.Rect(stage, "Fondu", Color.clear, true);
+                UIKit.Stretch(fadeImg.rectTransform);
+            }
+            fadeImg.transform.SetAsLastSibling();
+            fadeImg.gameObject.SetActive(true);
+            yield return FadeTo(0.85f, 0.2f);
+            change?.Invoke();
+            yield return null;
+            yield return FadeTo(0f, 0.3f);
+            fadeImg.gameObject.SetActive(false);
+            fading = false;
+        }
+
+        IEnumerator FadeTo(float alpha, float dur)
+        {
+            float a0 = fadeImg.color.a, t = 0;
+            while (t < 1)
+            {
+                t = Mathf.Min(1, t + Time.unscaledDeltaTime / dur);
+                float k = t * t * (3f - 2f * t);
+                fadeImg.color = new Color(FadeColor.r, FadeColor.g, FadeColor.b, Mathf.Lerp(a0, alpha, k));
+                yield return null;
+            }
         }
 
         void SaveBilan()
@@ -1372,14 +1830,22 @@ namespace BureauCarbone
             bilanPath = bilan.Save();
         }
 
-        public void GoToBed() => ctl.StartCoroutine(Night());
+        // Le bouton « Au lit » du comptoir du soir (1960, 2020) ou du jeudi : la nuit reprend ou commence.
+        public void GoToBed()
+        {
+            if (s == null) return;
+            if (nightFlow && s.Phase == Phase.Evening) { bedRequested = true; return; }
+            if (!nightFlow && !fading && s.Phase == Phase.Deck) ctl.StartCoroutine(NightFlow());
+        }
 
         // ---------------------------------------------------------------- le soir et la fin
 
         void RenderOverlay()
         {
             UIKit.Clear(overlay);
-            if ((s.Phase == Phase.Evening || s.Phase == Phase.Deck) && hold.Anim < 0) Evening();
+            if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0) EveningChoicePanel();
+            else if (s.Phase == Phase.Evening && s.ShopOpen && hold.Anim < 0) Evening();   // le comptoir du soir (1960, 2020)
+            else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) Evening();      // le jeudi
             else if (s.Phase == Phase.End) End();
             else if (s.Phase == Phase.Day && s.Peek.Count > 0) PeekPanel();
         }
@@ -1505,9 +1971,7 @@ namespace BureauCarbone
         // Le soir d'un jour ouvert (ce qui s'est passé), ou le jeudi : réaménagement du deck (comptoir, Suie, lignes).
         void Evening()
         {
-            // d'abord le billet du soir (1840), puis le récit de la soirée
-            if (s.Phase == Phase.Evening && s.EveningPicks.Count > 0) { EveningChoicePanel(); return; }
-            bool deck = s.Phase == Phase.Deck, shop = deck || s.Shop.Count > 0;
+            bool deck = s.Phase == Phase.Deck;
             var veil = UIKit.Rect(overlay, "Voile", new Color(th.Paper.r, th.Paper.g, th.Paper.b, 0.85f), true);
             UIKit.Stretch(veil.rectTransform);
             var box = UIKit.MakeBox(overlay, "Comptoir", 200, 54, 880, 612, th.Panel, th.Ink, 3, 8, th.Ink);
@@ -1516,18 +1980,9 @@ namespace BureauCarbone
             int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard") || l.Contains(" : mauvaise ville"));
             string when = deck ? "cette nuit" : "ce soir";
             UIKit.LabelAt(c, arrived == 0 ? "Personne n’est arrivé " + when : arrived + (arrived > 1 ? " voyageurs arrivés " : " voyageur arrivé ") + when, th.TitleFont, 30, th.Ink, 24, 50, 820, 38);
-            var log = UIKit.LabelAt(c, s.Night.Count > 0 ? string.Join("\n", s.Night) : "Rien de neuf.", Ui, 14, th.Ink, 24, 92, 820, shop ? 110 : 430);
+            var log = UIKit.LabelAt(c, s.Night.Count > 0 ? string.Join("\n", s.Night) : "Rien de neuf.", Ui, 14, th.Ink, 24, 92, 820, 110);
             log.resizeTextForBestFit = true; log.resizeTextMinSize = 10; log.resizeTextMaxSize = 14;
             log.verticalOverflow = VerticalWrapMode.Truncate;
-            if (!shop)
-            {
-                string next = s.LastTurn ? "C’était le dernier jour. Les trajets en route vont jusqu’au bout ; leurs bonus arrivent s’ils sont à l’heure."
-                    : s.IsDeckDay(s.Day + 1) ? "Demain jeudi, l’agence est fermée : on retravaille le deck. Puis pause jusqu’à lundi : les délais courent, les véhicules avancent."
-                    : "Caisse : " + s.Money + " F.";
-                UIKit.LabelAt(c, next, Ui, 14, th.Ink, 24, 530, 640, 50, TextAnchor.UpperLeft, FontStyle.Bold);
-                UIKit.MakeButton(c, NightButton(), 680, 540, 170, 50, th, GoToBed, false, 20);
-                return;
-            }
             if (deck && s.Atelier != null)
             {
                 WorkshopPanel(c);
@@ -1580,14 +2035,43 @@ namespace BureauCarbone
             UIKit.MakeButton(c, NightButton(), 680, 540, 170, 50, th, GoToBed, false, 20);
         }
 
-        // La nuit : les véhicules avancent sur la carte, un jour par nuit, plusieurs pendant la pause ou après le dernier jour.
-        IEnumerator Night()
+        // ---------------------------------------------------------------- la nuit et le carnet (23 nov.)
+
+        bool nightFlow;     // la nuit est en cours : arrivées, véhicules qui avancent, choix du billet, matin
+        bool showChoice;    // la page du choix du soir est affichée (après la nuit)
+        bool bedRequested;  // « Au lit » cliqué au comptoir du soir (1960, 2020)
+        bool carnetShown;   // le carnet s'est déjà ouvert tout seul une fois dans la partie
+        RectTransform carnetRt;
+
+        // pour les tests
+        public bool ChoiceShown => showChoice && s != null && s.EveningPicks.Count > 0;
+        public bool ModalOpen => modal != null;
+        public bool Fading => fading;
+        public bool WaitingForBed => nightFlow && s != null && s.Phase == Phase.Evening && s.ShopOpen && !bedRequested;
+        public void PassEvening() => Apply(DayFlow.ChooseEvening(s, null));
+
+        // Après « Finir la journée » (ou depuis le jeudi) : pas de fenêtre. Les villes où un trajet s'est terminé brillent et un
+        // petit papier vole jusqu'au carnet ; les véhicules avancent sur la carte ; puis la page du choix du soir ; puis le matin.
+        IEnumerator NightFlow()
         {
-            if ((s.Phase != Phase.Evening && s.Phase != Phase.Deck) || hold.Anim >= 0) yield break;
+            nightFlow = true; showChoice = false; bedRequested = false;
+            int money = s.Money, from = s.Day;
+            RenderAll();
+            if (s.Phase == Phase.Evening)
+            {
+                yield return ArrivalsFx();
+                // 1960, 2020 : le comptoir du soir reste ouvert jusqu'au bouton « Au lit »
+                if (s.ShopOpen)
+                {
+                    RenderOverlay();
+                    while (!bedRequested) yield return null;
+                    UIKit.Clear(overlay);
+                }
+            }
+
+            // les véhicules avancent, un jour par nuit, plusieurs pendant la pause ou après le dernier jour
             int days = DayFlow.NightLength(s);
-            int money = s.Money;
             hold.Anim = 0;
-            RenderOverlay();
             float t0 = Time.time, dur = days <= 1 ? 1.1f : 0.9f + 0.45f * days;
             while (days > 0)
             {
@@ -1596,16 +2080,289 @@ namespace BureauCarbone
                 if (hold.Anim >= days) break;
                 yield return null;
             }
-            hold.Anim = -1;
-            int from = s.Day;
-            DayFlow.Night(s);
-            SaveBilan();
-            int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard") || l.Contains(" : mauvaise ville"));
-            if (s.Phase == Phase.Day && s.Day > from + 1)
-                Say("Pendant la pause : " + (arrived == 0 ? "personne n’est arrivé." : arrived + " arrivée" + (arrived > 1 ? "s" : "") + ", bonus +" + (s.Money - money - s.P.argentMatin) + " F."));
-            else Say(null);
+
+            // le billet du soir, sur la carte de la nuit floutée
+            if (s.Phase == Phase.Evening && s.EveningPicks.Count > 0)
+            {
+                CaptureBackdrop();
+                yield return Fade(() => { showChoice = true; RenderOverlay(); });
+                while (s.EveningPicks.Count > 0) yield return null;   // Valider ou Passer
+                showChoice = false;
+            }
+
+            // le matin (ou le jeudi, ou la fin) arrive après un léger fondu
+            yield return Fade(() =>
+            {
+                hold.Anim = -1;
+                DayFlow.Night(s);
+                SaveBilan();
+                int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard") || l.Contains(" : mauvaise ville"));
+                if (s.Phase == Phase.Day && s.Day > from + 1)
+                    Say("Pendant la pause : " + (arrived == 0 ? "personne n’est arrivé." : arrived + " arrivée" + (arrived > 1 ? "s" : "") + ", bonus +" + (s.Money - money - s.P.argentMatin) + " F."));
+                else Say(null);
+                RenderAll();
+                Toast(Cap(s.Era.Date(s.Day)) + (s.Phase == Phase.Deck ? " · réaménagement du deck" : ""));
+            });
+            // les trajets arrivés pendant la pause (ou après le dernier jour)
+            yield return ArrivalsFx();
+            nightFlow = false;
             RenderAll();
-            Toast(Cap(s.Era.Date(s.Day)) + (s.Phase == Phase.Deck ? " · réaménagement du deck" : ""));
+        }
+
+        // Les arrivées pas encore montrées : la ville brille (anneaux dorés), un papier vole jusqu'au carnet, qui sautille.
+        // La première fois de la partie, le carnet s'ouvre tout seul pour montrer qu'il existe.
+        IEnumerator ArrivalsFx()
+        {
+            var fresh = s.Carnet.Where(e => !e.Shown).ToList();
+            if (fresh.Count == 0 || map == null) yield break;
+            hold.Glow = new HashSet<string>(fresh.Select(e => e.City));
+            for (int i = 0; i < fresh.Count; i++) ctl.StartCoroutine(FlyPaper(fresh[i], 0.45f + i * 0.2f));
+            float t0 = Time.unscaledTime, dur = 0.45f + fresh.Count * 0.2f + 0.75f;
+            while (Time.unscaledTime - t0 < dur)
+            {
+                hold.GlowPhase = (Time.unscaledTime - t0) / 0.8f;
+                map.Render(s, th, hold);
+                yield return null;
+            }
+            foreach (var e in fresh) e.Shown = true;
+            hold.Glow = null;
+            map.Render(s, th, hold);
+            RenderEndTurn();
+            if (!carnetShown)
+            {
+                carnetShown = true;
+                OpenCarnet();
+                while (modal != null) yield return null;
+            }
+        }
+
+        // Un petit papier, de la ville d'arrivée jusqu'au carnet, en arc (0,6 s).
+        IEnumerator FlyPaper(LogEntry e, float delay)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            if (map == null || carnetRt == null) { e.Shown = true; yield break; }
+            var c = MapView.City(s.Era, e.City);
+            var r = map.Inner.rect;
+            Vector3 fromW = map.Inner.TransformPoint(new Vector3(r.xMin + c.x, r.yMax - c.y, 0));
+            Vector2 a = dragLayer.InverseTransformPoint(fromW), b = dragLayer.InverseTransformPoint(carnetRt.TransformPoint(carnetRt.rect.center));
+            var paper = Float(UIKit.Node("Papier pour le carnet", dragLayer));
+            paper.sizeDelta = new Vector2(30, 22);
+            UIKit.Stretch(UIKit.Rect(paper, "Bord", Ink).rectTransform);
+            UIKit.Stretch(UIKit.Rect(paper, "Papier", LetterPaper).rectTransform, 2, 2, 2, 2);
+            UIKit.Place(UIKit.Rect(paper, "Ligne", Ink).rectTransform, 6, 7, 18, 1.5f);
+            UIKit.Place(UIKit.Rect(paper, "Ligne", Ink).rectTransform, 6, 12, 14, 1.5f);
+            for (float t = 0; t < 1; )
+            {
+                t = Mathf.Min(1, t + Time.unscaledDeltaTime / 0.6f);
+                float k = t * t * (3f - 2f * t);
+                paper.anchoredPosition = Vector2.Lerp(a, b, k) + new Vector2(0, Mathf.Sin(k * Mathf.PI) * 90);
+                paper.localEulerAngles = new Vector3(0, 0, Mathf.Lerp(-12, 10, k));
+                yield return null;
+            }
+            UnityEngine.Object.Destroy(paper.gameObject);
+            e.Shown = true;
+            RenderEndTurn();
+            var corps = carnetRt != null ? carnetRt.Find("Corps") : null;
+            if (corps != null) corps.gameObject.AddComponent<Hop>();
+        }
+
+        // Le carnet fermé (24 nov.) : un registre relié de toile noire, avec son étiquette de papier « Registre ».
+        // Il sautille quand une ligne arrive, et une pastille compte les lignes pas encore lues.
+        void CarnetWidget()
+        {
+            const float w = 60, h = 80;
+            carnetRt = PlaceC(UIKit.Node("Carnet", endTurn), 1132, 790, w, h);
+            UIKit.Stretch(UIKit.Rect(carnetRt, "Zone", Color.clear, true).rectTransform);
+            var body = UIKit.Stretch(UIKit.Node("Corps", carnetRt)); // c'est lui qui sautille
+            var g = UIKit.Stretch(UIKit.Node("Dessin", body)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, w, h);
+            // la tranche des pages, puis la couverture de toile noire et son dos
+            g.Box(9, 6, 47, 70, EraTheme.Hex("#EFE6D2"), Ink, 1.5f);
+            g.Box(4, 3, 48, 72, EraTheme.Hex("#1E1E1E"), Ink, 2f);
+            g.Box(4, 3, 8, 72, EraTheme.Hex("#0E0E0E"), Color.clear, 0);
+            g.Box(17, 22, 30, 16, EraTheme.Hex("#F3EBD8"), Ink, 1.2f);
+            UIKit.LabelAt(body, "Registre", Hand, 13, Ink, 17, 22, 30, 16, TextAnchor.MiddleCenter, FontStyle.Bold).resizeTextForBestFit = true;
+            int unread = s.Carnet.Count(e => e.Shown && !e.Read);
+            if (unread > 0)
+            {
+                var badge = UIKit.Place(UIKit.Node("Pastille", body), w - 18, -8, 24, 24);
+                var bg = UIKit.Stretch(UIKit.Node("Rond", badge)).gameObject.AddComponent<ShapeGraphic>();
+                bg.viewBox = new Rect(0, 0, 24, 24);
+                bg.Circle(new Vector2(12, 12), 11, DueRed);
+                UIKit.Stretch(UIKit.Label(badge, unread.ToString(), Ui, 13, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+            }
+            var hv = Hover.On(carnetRt);
+            hv.scale = 1.08f;
+            hv.onClick = OpenCarnet;
+        }
+
+        // ---- le registre ouvert : deux pages, les lignes à la suite, les comptes reportés de page en page
+
+        int registreSpread = -1;   // la double page ouverte (-1 : la dernière écrite)
+        static readonly Color BrownInk = EraTheme.Hex("#7A5A3A"), PaperLine = EraTheme.Hex("#DDD2BA"), RegPaper = EraTheme.Hex("#F6EFDF");
+
+        class RegItem { public LogEntry E; public int Date = -1; public float H; }
+
+        public void OpenCarnet()
+        {
+            if (s == null) return;
+            foreach (var e in s.Carnet) if (e.Shown) e.Read = true;
+            registreSpread = -1;
+            RenderRegistre();
+            if (endTurn != null && s.Phase != Phase.End) RenderEndTurn();
+        }
+
+        void RenderRegistre()
+        {
+            CloseModal();
+            const float bw = 1240, bh = 700, pad = 14, pw = (bw - 2 * pad) / 2, ph = bh - 2 * pad;
+            const float top = 118, bottom = 44, rowH = 84, dateH = 30;
+            float avail = ph - top - bottom;
+
+            // les lignes, à la suite ; la date écrite au centre quand le jour change ; puis les pages
+            var entries = s.Carnet.Where(e => e.Shown).OrderBy(e => e.Day).ToList();
+            var pages = new List<List<RegItem>> { new List<RegItem>() };
+            float used = 0; int lastDay = -1;
+            foreach (var e in entries)
+            {
+                var items = new List<RegItem>();
+                if (e.Day != lastDay) items.Add(new RegItem { Date = e.Day, H = dateH });
+                items.Add(new RegItem { E = e, H = rowH });
+                float need = items.Sum(i => i.H);
+                if (used + need > avail - (pages.Count > 1 ? dateH : 0) && pages[pages.Count - 1].Count > 0) { pages.Add(new List<RegItem>()); used = 0; }
+                pages[pages.Count - 1].AddRange(items);
+                used += need;
+                lastDay = e.Day;
+            }
+            int spreads = (pages.Count + 1) / 2;
+            if (registreSpread < 0 || registreSpread >= spreads) registreSpread = spreads - 1;
+
+            // le registre posé ouvert sur le voile sépia ; un clic à côté le referme
+            modal = UIKit.Stretch(UIKit.Node("Fenêtre du carnet", modalLayer));
+            var veil = UIKit.Rect(modal, "Voile", new Color(42 / 255f, 29 / 255f, 16 / 255f, 0.78f), true);
+            UIKit.Stretch(veil.rectTransform);
+            veil.gameObject.AddComponent<TitleHover>().click = CloseModal;
+            var book = UIKit.Place(UIKit.Node("Registre ouvert", modal), (SW - bw) / 2, (SH - bh) / 2, bw, bh);
+            UIKit.Stretch(UIKit.Rect(book, "Ombre", new Color(0, 0, 0, 0.35f)).rectTransform, 10, 14, -10, -14);
+            var cover = UIKit.Rect(book, "Reliure", EraTheme.Hex("#161616"), true);
+            UIKit.Stretch(cover.rectTransform);
+
+            int carried = 0;
+            for (int p = 0; p < registreSpread * 2; p++) carried += pages[p].Where(i => i.E != null).Sum(i => i.E.Total);
+            for (int side = 0; side < 2; side++)
+            {
+                int pi = registreSpread * 2 + side;
+                var page = UIKit.Place(UIKit.Node(side == 0 ? "Page de gauche" : "Page de droite", book), pad + side * pw, pad, pw, ph);
+                UIKit.Stretch(UIKit.Rect(page, "Papier", RegPaper).rectTransform);
+                // le papier finement ligné
+                var lines = UIKit.Shape(page, "Lignes", 0, 0, pw, ph, new Rect(0, 0, pw, ph));
+                for (float y = top + 28; y < ph - bottom; y += 28) lines.Line(new Vector2(30, y), new Vector2(pw - 30, y), 1, PaperLine);
+                // l'ombre au pli
+                var fold = UIKit.Rect(page, "Pli", new Color(0, 0, 0, 0.16f));
+                UIKit.Place(fold.rectTransform, side == 0 ? pw - 26 : 0, 0, 26, ph);
+                if (pi >= pages.Count) continue;
+                RegistrePage(page, pw, ph, pages[pi], pi, ref carried, top, bottom, pi == pages.Count - 1, pi > 0);
+            }
+
+            // le signet noir, qui dépasse en bas
+            UIKit.Place(UIKit.Rect(book, "Signet", EraTheme.Hex("#0B0B0B")).rectTransform, bw / 2 - 7, -6, 14, bh + 40); // dans le pli
+            // l'onglet « Refermer », en haut à droite
+            var tab = PlaceC(UIKit.Node("Bouton Refermer", book), bw - 160, -30, 130, 40);
+            UIKit.Stretch(UIKit.Rect(tab, "Bord", Ink, true).rectTransform);
+            UIKit.Stretch(UIKit.Rect(tab, "Papier", EraTheme.Hex("#F3EBD8")).rectTransform, 2, 2, 2, 0);
+            UIKit.Stretch(UIKit.Label(tab, "Refermer", Hand, 24, Ink, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+            var th3 = Hover.On(tab);
+            th3.offset = new Vector2(0, 3);
+            th3.onClick = CloseModal;
+            // tourner les pages par le coin
+            if (registreSpread > 0) PageCorner(book, pad, pad + ph, false, () => { registreSpread--; RenderRegistre(); });
+            if (registreSpread < spreads - 1) PageCorner(book, bw - pad, pad + ph, true, () => { registreSpread++; RenderRegistre(); });
+        }
+
+        // Une page : en-têtes imprimés à l'ancienne, colonnes Demande · Réponse · Argent, filets à l'encre brune ;
+        // en haut « Report » (sauf la première page), en bas « À reporter », sous la dernière ligne « Total au … ».
+        void RegistrePage(RectTransform page, float pw, float ph, List<RegItem> items, int index, ref int carried, float top, float bottom, bool last, bool report)
+        {
+            const float mx = 34;
+            float cw = pw - 2 * mx;
+            float[] colX = { mx, mx + cw * 0.32f, mx + cw * 0.82f };
+            float[] colW = { cw * 0.32f - 8, cw * 0.5f - 8, cw * 0.18f };
+            var month = s.Era.Date(1).Split(' ');
+            UIKit.LabelAt(page, "Registre des arrivées", Serif, 26, Ink, mx, 22, cw * 0.65f, 34, TextAnchor.MiddleLeft);
+            UIKit.LabelAt(page, (month.Length >= 4 ? Cap(month[2]) + " " + month[3] : "") + " · folio " + (index + 1), Serif, 16, BrownInk, mx, 26, cw, 30, TextAnchor.MiddleRight);
+            var rules = UIKit.Shape(page, "Filets", 0, 0, pw, ph, new Rect(0, 0, pw, ph));
+            rules.Line(new Vector2(mx, 64), new Vector2(pw - mx, 64), 1.6f, BrownInk);
+            string[] heads = { "Demande", "Réponse", "Argent" };
+            for (int i = 0; i < 3; i++) UIKit.LabelAt(page, heads[i], Serif, 16, BrownInk, colX[i], 70, colW[i], 26, TextAnchor.MiddleLeft, FontStyle.Italic);
+            rules.Line(new Vector2(mx, top - 18), new Vector2(pw - mx, top - 18), 1.2f, BrownInk);
+            rules.Line(new Vector2(colX[1] - 6, 66), new Vector2(colX[1] - 6, ph - bottom), 1f, BrownInk);
+            rules.Line(new Vector2(colX[2] - 6, 66), new Vector2(colX[2] - 6, ph - bottom), 1f, BrownInk);
+
+            float y = top - 12;
+            if (report)
+            {
+                UIKit.LabelAt(page, "Report", Hand, 20, Ink, colX[1], y, colW[1], 26, TextAnchor.MiddleRight);
+                UIKit.LabelAt(page, Signed(carried) + " F", Hand, 20, Ink, colX[2], y, colW[2], 26, TextAnchor.MiddleLeft, FontStyle.Bold);
+                y += 30;
+            }
+            foreach (var it in items)
+            {
+                if (it.E == null)
+                {
+                    UIKit.LabelAt(page, Cap(s.Era.Date(it.Date).Replace(" 1840", "")), Hand, 21, Ink, mx, y, cw, it.H, TextAnchor.MiddleCenter, FontStyle.Bold);
+                    y += it.H;
+                    continue;
+                }
+                var e = it.E; var p = e.P;
+                string ask = p.Who + "\n→ " + s.Era.NomVille(p.Ville) + "\navant " + DayAndDate(p.Delai) + " · " + RouteBuilder.Places(p.Places);
+                var a = UIKit.LabelAt(page, ask, Hand, 19, Ink, colX[0], y + 2, colW[0], it.H - 6, TextAnchor.UpperLeft);
+                a.lineSpacing = 0.9f; a.resizeTextForBestFit = true; a.resizeTextMinSize = 12; a.resizeTextMaxSize = 19;
+                // seule couleur : la première ligne de la réponse (vert à l'heure, rouge en retard)
+                string head = e.Issue == Issue.ATemps ? "À l’heure, " + DayAndDate(e.Day)
+                    : e.Issue == Issue.EnRetard ? "En retard, " + DayAndDate(e.Day) : "Mauvaise ville : " + s.Era.NomVille(e.City);
+                var hc = e.Issue == Issue.ATemps ? th.Good : e.Issue == Issue.EnRetard ? DueRed : Ink;
+                UIKit.LabelAt(page, head, Hand, 20, hc, colX[1], y + 2, colW[1], 24, TextAnchor.MiddleLeft, FontStyle.Bold);
+                var tx = UIKit.LabelAt(page, e.Text ?? "", Hand, 17, Ink, colX[1], y + 26, colW[1], it.H - 30, TextAnchor.UpperLeft);
+                tx.lineSpacing = 0.85f; tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 10; tx.resizeTextMaxSize = 17;
+                tx.verticalOverflow = VerticalWrapMode.Truncate;
+                string money = "billet " + e.Billet + "\nfrais −" + e.Fee + "\nbonus +" + e.Bonus + "\n= " + Signed(e.Total);
+                var m = UIKit.LabelAt(page, money, Hand, 17, Ink, colX[2], y + 2, colW[2], it.H - 4, TextAnchor.UpperLeft);
+                m.lineSpacing = 0.82f;
+                carried += e.Total;
+                y += it.H;
+            }
+            if (last)
+            {
+                var lastE = items.LastOrDefault(i => i.E != null)?.E;
+                string day = lastE != null ? DayAndDate(lastE.Day) : DayAndDate(s.Day);
+                rules.Line(new Vector2(colX[2] - 6, y + 4), new Vector2(pw - mx, y + 4), 1.2f, BrownInk);
+                UIKit.LabelAt(page, "Total au " + day, Hand, 21, Ink, colX[1], y + 6, colW[1], 28, TextAnchor.MiddleRight, FontStyle.Bold);
+                UIKit.LabelAt(page, Signed(carried) + " F", Hand, 21, Ink, colX[2], y + 6, colW[2], 28, TextAnchor.MiddleLeft, FontStyle.Bold);
+                if (items.Count == 0) UIKit.LabelAt(page, "Aucune arrivée pour l’instant.", Hand, 22, Ink, mx, top + 40, cw, 30, TextAnchor.MiddleCenter);
+            }
+            else
+            {
+                UIKit.LabelAt(page, "À reporter", Hand, 20, Ink, colX[1], ph - bottom + 6, colW[1], 26, TextAnchor.MiddleRight);
+                UIKit.LabelAt(page, Signed(carried) + " F", Hand, 20, Ink, colX[2], ph - bottom + 6, colW[2], 26, TextAnchor.MiddleLeft, FontStyle.Bold);
+            }
+        }
+
+        static string Signed(int n) => (n >= 0 ? "+" : "−") + Mathf.Abs(n);
+
+        // Un coin de page à tourner : un petit triangle replié.
+        void PageCorner(RectTransform book, float x, float y, bool right, Action onClick)
+        {
+            const float d = 46;
+            var rt = PlaceC(UIKit.Node(right ? "Page suivante" : "Page précédente", book), right ? x - d : x, y - d, d, d);
+            UIKit.Stretch(UIKit.Rect(rt, "Zone", Color.clear, true).rectTransform);
+            var g = UIKit.Stretch(UIKit.Node("Coin", rt)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, d, d);
+            var tri = right ? new[] { new Vector2(d, 0), new Vector2(d, d), new Vector2(0, d) } : new[] { new Vector2(0, 0), new Vector2(d, d), new Vector2(0, d) };
+            g.Polygon(tri, EraTheme.Hex("#E4D8BE"));
+            g.Polyline(tri, 1.5f, BrownInk, 0, 0, true);
+            var hv = Hover.On(rt);
+            hv.scale = 1.12f;
+            hv.onClick = onClick;
         }
 
         // La fin de l'époque, dans la colonne des tickets (vide à ce moment-là).
@@ -1683,6 +2440,7 @@ namespace BureauCarbone
             if (r.Message != null) Say(r.Message, !r.Ok);
             if (r.Ok) { selCard = null; hold.Card = null; }
             RenderAll();
+            if (pendingBoard != null) { var p = pendingBoard; pendingBoard = null; AfterBoard(p); }
         }
 
         void Say(string m, bool isWarn = false)
@@ -1694,7 +2452,8 @@ namespace BureauCarbone
         void RenderMsg()
         {
             if (msgText == null) return;
-            msgBox.gameObject.SetActive(!string.IsNullOrEmpty(msg));
+            // plus aucun bandeau de texte sur la carte (24 nov.) : les messages restent pour les tests, sans être affichés
+            msgBox.gameObject.SetActive(false);
             msgText.text = msg ?? "";
             msgText.color = warn ? th.Bad : th.Ink;
             float w = Mathf.Min(MapW - 36, UIKit.FitWidth(msgText) + 20);
@@ -1703,19 +2462,7 @@ namespace BureauCarbone
             var gen = msgText.GetGenerationSettings(new Vector2(Mathf.Max(80, w) - 16, 0));
             float h = Mathf.Max(30, msgText.cachedTextGeneratorForLayout.GetPreferredHeight(msgText.text, gen) / msgText.pixelsPerUnit + 10);
             msgBox.sizeDelta = new Vector2(Mathf.Max(80, w), h);
-            if (hintText != null) { hintText.text = Hint(); hintText.transform.parent.parent.gameObject.SetActive(hintText.text.Length > 0); }
-        }
-
-        string Hint()
-        {
-            if (s.Phase != Phase.Day) return "";
-            if (s.Peek.Count > 0) return "Télégraphe : clique la carte que tu gardes.";
-            if (armed != null) return armed.Name + " : clique une personne. Échap pour annuler.";
-            if (selCard != null || hold.Card != null) return "Lâche ou clique le ticket sur un tronçon en surbrillance. Échap pour le reposer.";
-            if (selPax != null || hold.Pax != null) return "Sur un trajet qui passe par sa ville : glisse-le dessus, ou clique une place libre.";
-            if (s.Routes.Count == 0) return "1. Glisse un ticket sur un tronçon qui part de Bruxelles.";
-            if (s.Routes.All(r => r.Pax.Count == 0)) return "2. Glisse le voyageur sur ton trajet, ou clique une place libre (un rond) du trajet.";
-            return "3. Clique sur le café pour finir la journée : les trajets avec des passagers partent ce soir.";
+            // le bandeau des consignes du bas est retiré (23 nov.) : le tuto sera repensé, sans texte à l'écran
         }
 
         public void Escape()
@@ -1756,16 +2503,21 @@ namespace BureauCarbone
         {
             if (ghost == null) return;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(dragLayer, e.position, null, out var local);
-            ghost.anchoredPosition = local;
+            var off = ghostOffset;
+            // en haut de l'écran (Anvers, Londres…), la vignette passe en bas à droite du curseur pour rester visible
+            if (local.y + off.y + ghostOffset.y > dragLayer.rect.yMax) off.y = -off.y;
+            ghost.anchoredPosition = local + off;
         }
 
         void EndDrag()
         {
             if (ghost != null) UnityEngine.Object.Destroy(ghost.gameObject);
             ghost = null;
+            ghostOffset = Vector2.zero;
             if (dragSource != null) dragSource.alpha = 1;
             dragSource = null;
-            hold.Card = null; hold.Pax = null; hold.HoverEdge = null; hold.HoverRoute = null;
+            hooked = null;
+            hold.Card = null; hold.Pax = null; hold.HoverEdge = null; hold.HoverRoute = null; hold.HoverCity = null;
         }
 
         void Toast(string text)

@@ -24,6 +24,7 @@ namespace BureauCarbone.Tests
             // la souris simulée perd parfois un déplacement : on recommence jusqu'à ce qu'elle soit au bon endroit
             for (int i = 0; i < 10; i++)
             {
+                currentTime += 1; // la nuit dure en temps réel : les événements de la souris simulée doivent rester récents
                 Move(mouse.position, at);
                 yield return null;
                 yield return null;
@@ -90,6 +91,9 @@ namespace BureauCarbone.Tests
             // le soir (24 nov.) : un billet parmi 3 ; un clic le choisit, « Passer » devient « Valider »
             var s = v.State;
             v.EndDay();
+            // la nuit sur la carte, puis la page du choix (le carnet s'ouvre la première fois qu'un trajet arrive)
+            for (int g = 0; !v.ChoiceShown && g < 20000; g++) { if (v.ModalOpen) v.Escape(); yield return null; }
+            while (v.Fading) yield return null; // le fondu bloque les clics
             yield return null;
             yield return null;
             Assert.AreEqual(3, s.EveningPicks.Count);

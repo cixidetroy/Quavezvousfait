@@ -13,6 +13,7 @@ namespace BureauCarbone
 
         GameView view;
         public GameView View => view;
+        bool leftWasDown, rightWasDown;
 
         void Start()
         {
@@ -52,9 +53,16 @@ namespace BureauCarbone
 
         void Update()
         {
-            // la lettre ouverte se replie au premier clic, où qu'il soit (le clic sert aussi à ce qu'il y a dessous)
+            // (on compare l'état du bouton d'une image à l'autre : wasPressedThisFrame peut manquer une pression)
             var mouse = Mouse.current;
-            if (view != null && mouse != null && mouse.leftButton.wasPressedThisFrame) view.PointerPressed();
+            bool left = mouse != null && mouse.leftButton.isPressed, right = mouse != null && mouse.rightButton.isPressed;
+            // un clic passe la petite séquence d'un voyageur qui monte (24 nov.)
+            if (view != null && left && !leftWasDown) view.SkipFx();
+            // clic droit : reposer le ticket soulevé (comme Échap)
+            if (view != null && right && !rightWasDown) view.Escape();
+            leftWasDown = left; rightWasDown = right;
+            // ticket soulevé (deux clics) : l'aimant suit la souris
+            view?.Tick();
             var kb = Keyboard.current;
             if (kb == null || view == null) return;
             if (kb.f5Key.wasPressedThisFrame) view.Restart();

@@ -258,6 +258,14 @@ namespace BureauCarbone
                 // le billet est encaissé une seule fois, au premier départ (pas à la correspondance)
                 int tickets = r.Pax.Where(p => !p.TicketPaid).Sum(p => p.Cas.billet);
                 foreach (var p in r.Pax) p.TicketPaid = true;
+                // pour le carnet : les frais du trajet, partagés entre les passagers au prorata de leurs places
+                int seats = r.Pax.Sum(p => p.Places), left = r.Cost;
+                for (int i = 0; i < r.Pax.Count; i++)
+                {
+                    int share = i == r.Pax.Count - 1 ? left : r.Cost * r.Pax[i].Places / Math.Max(1, seats);
+                    r.Pax[i].Fee += share;
+                    left -= share;
+                }
                 s.Money += tickets - r.Cost;
                 if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
                 s.ForeignServed += r.Pax.Count(p => p.Cas.etranger && RouteBuilder.Serves(r, p));
@@ -315,6 +323,7 @@ namespace BureauCarbone
                     : " : mauvaise ville (" + s.Era.NomVille(tr.Dest) + "), billet gardé, pas de bonus";
                 var text = p.Cas.Texte(issue);
                 s.Night.Add(p.Who + head + (string.IsNullOrEmpty(text) ? "." : ". " + text));
+                s.Carnet.Add(new LogEntry { P = p, Issue = issue, City = tr.Dest, Day = tr.ArrivalDay, Billet = p.Cas.billet, Fee = p.Fee, Bonus = pay, Text = text });
             }
         }
 

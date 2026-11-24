@@ -118,6 +118,61 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(fit.OnTime, "la nuit sur le banc l'a mise en retard");
         }
 
+        // 23 nov. : chaque arrivée laisse une ligne dans le carnet (demande, réponse, argent : billet, frais, bonus)
+        [Test]
+        public void ArrivalsGoToTheCarnetWithTheirMoney()
+        {
+            var s = NewTest();
+            var marie = Waiting(s, "marie");     // Gand, 1 place, bonus 10, avant le soir du jour 2
+            var del = Waiting(s, "del");         // Ostende, 2 places
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r"));
+            RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r"));
+            var r = s.Routes[0];
+            Assert.IsTrue(RouteBuilder.Board(s, marie, r).Ok);
+            Assert.IsTrue(RouteBuilder.Board(s, del, r).Ok);
+            int cost = r.Cost;
+            DayFlow.Evening(s);
+            Assert.AreEqual(cost, marie.Fee + del.Fee, "les frais du trajet sont partagés entre les passagers");
+            Assert.Greater(del.Fee, marie.Fee, "au prorata des places : Delcourt (2 places) paie plus que Marie (1 place)");
+            for (int i = 0; i < 10 && s.Carnet.Count < 2 && s.Phase != Phase.End; i++)
+            {
+                DayFlow.Night(s);
+                if (s.Phase == Phase.Day) DayFlow.Evening(s);
+            }
+            var line = s.Carnet.First(e => e.P == marie);
+            Assert.AreEqual(Issue.ATemps, line.Issue);
+            Assert.AreEqual("gan", line.City);
+            Assert.AreEqual(10, line.Bonus);
+            Assert.AreEqual(line.Billet - line.Fee + line.Bonus, line.Total);
+            Assert.IsFalse(line.Shown, "le petit papier n'a pas encore volé jusqu'au carnet");
+            Assert.AreEqual(2, s.Carnet.Count, "Delcourt aussi, à Ostende");
+        }
+
+        // 23 nov. : on pose un ticket sur la ville d'arrivée ; l'aimant accroche la ville possible la plus proche
+        [Test]
+        public void TicketsAimAtCitiesWithAMagnet()
+        {
+            var s = NewTest();
+            var dil = InHandOrGive(s, "diligence");
+            var cities = MapView.Targets(s, dil).Select(x => x.City).ToList();
+            // 24 nov. : n'importe quel tronçon de route : Bruxelles–Gand (vers Gand) et Gand–Ostende (vers Ostende, le bout le plus loin)
+            CollectionAssert.AreEquivalent(new[] { "gan", "ost" }, cities, "la diligence (route) va partout où il y a une route");
+            Assert.AreEqual("gan", MapView.NearestTarget(s, dil, new Vector2(80, 10), 40).City);
+            Assert.IsNull(MapView.NearestTarget(s, dil, new Vector2(50, 0), 40), "trop loin de Gand : rien n'est accroché");
+
+            var train = InHandOrGive(s, "train");
+            var rail = MapView.Targets(s, train);
+            CollectionAssert.AreEquivalent(new[] { "anv", "ost" }, rail.Select(x => x.City).ToList());
+            var ost = rail.First(x => x.City == "ost");
+            Assert.IsTrue(ost.Locked, "Bruxelles–Ostende est à acheter : on la voit, on ne la pose pas");
+            Assert.IsFalse(RouteBuilder.Place(s, train, ost.Edge).Ok);
+
+            // la suite du trajet : depuis Gand, la ville possible est Ostende
+            Assert.IsTrue(RouteBuilder.Place(s, dil, s.Era.Troncon("bru-gan-r")).Ok);
+            var dil2 = InHandOrGive(s, "diligence");
+            Assert.AreEqual("ost", MapView.NearestTarget(s, dil2, new Vector2(190, 5), 40).City);
+        }
+
         // 23 nov. : la personne au guichet monte d'elle-même quand le trajet passe par sa ville, pas sinon
         [Test]
         public void CounterPersonBoardsByHerselfWhenTheRouteServesHerCity()
@@ -249,13 +304,56 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(5, RouteBuilder.Arrival(s, r, "ost"));
         }
 
+        // 24 nov. : on pose les tronçons dans l'ordre qu'on veut ; les morceaux qui se touchent se raccordent
+        [Test]
+        public void TicketsCanBePlacedAnywhereAndJoinUp()
+        {
+            var s = NewTest();
+            var marie = Waiting(s, "marie");   // Gand
+            var del = Waiting(s, "del");       // Ostende
+            // d'abord Gand–Ostende, loin de Bruxelles : un morceau qui part de Gand, sans passager possible
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r")).Ok);
+            Assert.AreEqual("gan", s.Routes[0].Start);
+            Assert.IsFalse(RouteBuilder.CheckPax(s, del, s.Routes[0]).Ok, "personne ne monte à Gand depuis Bruxelles");
+            // puis Bruxelles–Gand : il s'ajoute devant, le trajet part maintenant de Bruxelles
+            var f = RouteBuilder.Check(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r"));
+            Assert.IsTrue(f.Prepend, "au début du morceau");
+            Assert.AreEqual("bru", f.Target, "on vise Bruxelles, la ville que le tronçon ajoute");
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r")).Ok);
+            Assert.AreEqual(1, s.Routes.Count);
+            var r = s.Routes[0];
+            Assert.AreEqual("bru", r.Start);
+            CollectionAssert.AreEqual(new[] { "bru", "gan", "ost" }, r.Cities());
+            Assert.AreEqual(1, r.Legs[0].Dep);
+            Assert.AreEqual(r.Legs[0].Dep + r.Legs[0].Days, r.Legs[1].Dep, "Gand–Ostende part quand Bruxelles–Gand arrive");
+            Assert.IsTrue(RouteBuilder.Board(s, del, r).Ok, "Delcourt monte à Bruxelles pour Ostende");
+            Assert.IsTrue(RouteBuilder.Board(s, marie, r).Ok);
+        }
+
+        [Test]
+        public void SeparatePiecesJoinWhenTheGapIsFilled()
+        {
+            var s = NewTest();
+            // Gand–Ostende posé à part, puis Bruxelles–Gand par un trajet qui part de Bruxelles : un seul trajet
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r")).Ok);
+            Assert.AreEqual(1, s.Routes.Count);
+            // un morceau qui ne rejoint rien est annulé le soir, sans rien payer
+            var s2 = NewTest();
+            int money = s2.Money;
+            Assert.IsTrue(RouteBuilder.Place(s2, InHandOrGive(s2, "diligence"), s2.Era.Troncon("gan-ost-r")).Ok);
+            DayFlow.Evening(s2);
+            Assert.AreEqual(0, s2.Routes.Count);
+            Assert.AreEqual(money, s2.Money - 0, "rien n'est payé pour un trajet vide");
+        }
+
         [Test]
         public void CardRules()
         {
             var s = NewTest();
             var d = InHandOrGive(s, "diligence");
             Assert.IsFalse(RouteBuilder.Check(s, d, s.Era.Troncon("bru-anv-t")).Ok, "mauvais type");
-            Assert.IsFalse(RouteBuilder.Check(s, d, s.Era.Troncon("gan-ost-r")).Ok, "ne touche ni Bruxelles ni un bout de trajet");
+            Assert.IsTrue(RouteBuilder.Check(s, d, s.Era.Troncon("gan-ost-r")).Ok, "24 nov. : on peut poser loin de Bruxelles");
             var t = InHandOrGive(s, "train");
             Assert.IsFalse(RouteBuilder.Check(s, t, s.Era.Troncon("bru-ost-t")).Ok, "ligne à acheter");
             s.Upgrades.Add("bru-ost-t");
@@ -969,7 +1067,8 @@ namespace BureauCarbone.Tests
             var f = RouteBuilder.Check(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("anv-gan-r"));
             Assert.IsTrue(f.Ok, f.Why);
             Assert.AreEqual(3, f.Dep, "la correspondance part mercredi soir");
-            Assert.IsFalse(RouteBuilder.Check(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("nam-par-r")).Ok, "personne n'attend à Namur");
+            var np = RouteBuilder.Check(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("nam-par-r"));
+            Assert.IsTrue(np.Ok && !np.Transfer, "24 nov. : un morceau à part, posé loin de Bruxelles (personne n'y monte)");
         }
 
         [Test]

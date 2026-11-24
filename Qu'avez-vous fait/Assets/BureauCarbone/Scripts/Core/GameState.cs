@@ -54,6 +54,7 @@ namespace BureauCarbone
         public int Delai;          // dernier jour à l'heure, en jour du calendrier (apparition + fenêtre − 1)
         public int Visage;         // dessin de Melissa (1 à 12), choisi à l'arrivée ; 0 = pas encore choisi
         public bool TicketPaid;    // billet encaissé au premier départ (une correspondance ne le paie pas deux fois)
+        public int Fee;            // sa part des frais des trajets qu'il a pris (pour le carnet), au prorata des places
         // Correspondance : un trajet l'a déposé (ou va le déposer) dans cette ville, qui n'est pas la sienne. Il y attend la suite.
         public string At;
         public int Ready;          // jour (soir) où il arrive dans cette ville
@@ -122,6 +123,20 @@ namespace BureauCarbone
             }
             progress = 1; return Legs.Count - 1;
         }
+    }
+
+    // Une ligne du carnet de compte rendu (23 nov.) : la demande, ce qui s'est passé, l'argent.
+    public class LogEntry
+    {
+        public Traveler P;
+        public string Issue;       // à l'heure, en retard, mauvaise ville
+        public string City;        // la ville où il est arrivé (la sienne, ou le terminus)
+        public int Day;            // jour (soir) de l'arrivée
+        public int Billet, Fee, Bonus;
+        public int Total => Billet - Fee + Bonus;
+        public string Text;        // ce qui lui est arrivé (texte du dossier)
+        public bool Shown;         // le petit papier a déjà volé jusqu'au carnet
+        public bool Read;          // le joueur a ouvert le carnet depuis
     }
 
     public class Fate
@@ -197,6 +212,7 @@ namespace BureauCarbone
 
         // À enregistrer pour le niveau 2 (proto v2) : ce qui est arrivé à chaque cas, les départs vers l'étranger, le monde de 1960.
         public readonly Dictionary<string, string> Outcomes = new Dictionary<string, string>(); // clé du cas → une des Issue
+        public readonly List<LogEntry> Carnet = new List<LogEntry>(); // les arrivées, dans l'ordre
         public int ForeignServed;
         // Les cas déjà venus au guichet dans cette partie : clé du cas → jour ouvert de sa venue (1 à 9 en 1840).
         public readonly Dictionary<string, int> Presented = new Dictionary<string, int>();

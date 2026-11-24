@@ -23,6 +23,7 @@ namespace BureauCarbone.Tests
             yield return null;
             var v = ctl.View;
             Assert.IsNotNull(v, "l'interface est créée");
+            v.Instant = true; // le robot enchaîne les voyageurs dans la même image
 
             foreach (var era in new[] { "1840", "1960", "2020" })
             {
@@ -46,15 +47,17 @@ namespace BureauCarbone.Tests
                         yield return null;
                         turns++;
                         if (turns <= 2) Shot(era + "-" + turns + "-journee");
+                        Assert.IsNotNull(v.FindByName("Carnet"), "le carnet est à côté de la tasse");
                         v.EndDay();
                         yield return null;
-                        Assert.AreEqual(Phase.Evening, s.Phase);
-                        if (turns == 1) Shot(era + "-" + turns + "-soir");
+                        Assert.AreEqual(Phase.Evening, s.Phase, "la règle du soir est appliquée tout de suite");
+                        Assert.IsTrue(v.Busy, "puis la nuit sur la carte");
+                        yield return ThroughTheNight(v, turns == 1 ? era + "-1-soir" : null);
                         continue;
                     }
                     if (s.Phase == Phase.Deck && !deckShot) { deckShot = true; Shot(era + "-jeudi"); }
                     v.GoToBed();
-                    while (v.Busy) yield return null;
+                    yield return ThroughTheNight(v, null);
                     yield return null;
                 }
                 Assert.AreEqual(Phase.End, s.Phase);
@@ -63,6 +66,14 @@ namespace BureauCarbone.Tests
                 Assert.AreEqual(0, s.Trips.Count, "fin : tous les trajets sont arrivés");
                 yield return null;
                 Shot(era + "-9-fin");
+                // le carnet : une ligne par arrivée (Demande · Réponse · Argent)
+                Assert.Greater(s.Carnet.Count, 0, "des arrivées dans le carnet");
+                Assert.IsTrue(s.Carnet.All(e => e.Shown), "chaque arrivée a envoyé son papier au carnet");
+                v.OpenCarnet();
+                yield return null;
+                Shot(era + "-carnet");
+                v.Escape();
+                yield return null;
             }
         }
 
@@ -113,7 +124,8 @@ namespace BureauCarbone.Tests
                         var card = s.Hand.FirstOrDefault(c => RouteBuilder.Check(s, c, e).Ok);
                         if (card == null) continue;
                         v.ClickCard(card);
-                        v.ClickMapAt(MapView.Along(MapView.EdgePts(s.Era, e), 0.6f));
+                        // 23 nov. : on pose le ticket sur la ville d'arrivée
+                        v.ClickMapAt(MapView.City(s.Era, t.Ville));
                         route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Edge == e));
                         break;
                     }
@@ -128,6 +140,20 @@ namespace BureauCarbone.Tests
                 v.ClickPerson(t);
                 v.ClickMapAt(MapView.Along(MapView.EdgePts(s.Era, leg.Edge), 0.6f));
             }
+        }
+
+        // La nuit (23 nov.) : on referme le carnet qui s'ouvre la première fois, on passe le billet du soir,
+        // et en 1960 et 2020 on va au lit depuis le comptoir. La capture « shot » est prise au premier de ces écrans.
+        static IEnumerator ThroughTheNight(GameView v, string shot)
+        {
+            for (int guard = 0; v.Busy && guard < 20000; guard++)
+            {
+                if (v.ModalOpen) { if (shot != null) { Shot(shot + "-carnet"); } v.Escape(); }
+                if (v.ChoiceShown) { if (shot != null) { Shot(shot); shot = null; } v.PassEvening(); }
+                if (v.WaitingForBed) { if (shot != null) { Shot(shot); shot = null; } v.GoToBed(); }
+                yield return null;
+            }
+            Assert.IsFalse(v.Busy, "la nuit se termine");
         }
 
         // Rend le canevas dans une texture (en mode batch, il n'y a pas d'écran).

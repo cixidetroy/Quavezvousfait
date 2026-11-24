@@ -33,7 +33,8 @@ namespace BureauCarbone
         public int primePiochee = 2;      // F gagnés quand on pioche une carte Prime
         public int cartesComptoir = 3;    // cartes proposées au comptoir du soir
         public PoidsRarete poidsRarete = new PoidsRarete(); // tirage des cartes du comptoir selon leur rareté
-        public float zoneMorteDepart = 12; // pixels ignorés autour de la ville de départ pour l'aimantation
+        public float zoneMorteDepart = 12; // pixels ignorés autour de la ville de départ pour l'aimantation (ancien geste sur le trait)
+        public float aimantVille = 60;     // 23 nov. : un ticket tenu s'accroche à la ville possible la plus proche, à moins de N px (scène 1600 x 900)
         public int tailleDeck = 8;        // taille d'un deck de départ (les decks provisoires peuvent différer)
         // Porte-voix : "prime" = cette nuit, le banc ne perd pas de prime (proposition du 18 nov.) ;
         // "salle" = personne ne quitte la salle ce soir ; "banc" = +1 place sur le banc ce soir

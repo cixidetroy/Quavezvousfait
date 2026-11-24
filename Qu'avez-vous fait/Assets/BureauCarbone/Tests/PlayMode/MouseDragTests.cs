@@ -22,6 +22,7 @@ namespace BureauCarbone.Tests
 
         IEnumerator Drag(Vector2 from, Vector2 to, string shotName = null)
         {
+            currentTime += 1;
             Move(mouse.position, from);
             yield return null;
             Press(mouse.leftButton);
@@ -41,7 +42,7 @@ namespace BureauCarbone.Tests
         IEnumerator Click(Vector2 at)
         {
             // la souris simulée perd parfois un déplacement : on recommence jusqu'à ce qu'elle soit au bon endroit
-            for (int i = 0; i < 10 && (mouse.position.ReadValue() - at).sqrMagnitude >= 1; i++) { Move(mouse.position, at); yield return null; yield return null; }
+            for (int i = 0; i < 10 && (mouse.position.ReadValue() - at).sqrMagnitude >= 1; i++) { currentTime += 1; Move(mouse.position, at); yield return null; yield return null; }
             Press(mouse.leftButton);
             yield return null;
             Release(mouse.leftButton);
@@ -91,14 +92,19 @@ namespace BureauCarbone.Tests
             // la lettre du voyageur au guichet s'ouvre toute seule ; le premier clic (le glisser du ticket) la replie
             Assert.IsTrue(v.LetterOpen, "la lettre s'ouvre quand un nouveau voyageur arrive au guichet");
             UiFlowTests.Shot("souris-0-lettre");
-            yield return null;
+            for (int i = 0; i < 3; i++) yield return null;
+            // un clic sur le voile (ici sur Londres, loin de la lettre) la replie en enveloppe
+            yield return Click(v.MapToScreen(MapView.City(s.Era, "lon")));
+            Assert.IsFalse(v.LetterOpen, "un clic sur le voile replie la lettre");
             var edge = s.Era.Troncon("bru-anv-r");
             var mid = MapView.Along(MapView.EdgePts(s.Era, edge), 0.6f);
 
             // 1. la carte, de la main vers le tronçon Bruxelles–Anvers
             var cardUi = v.FindByName("Carte Diligence");
             Assert.IsNotNull(cardUi);
-            yield return Drag(GameView.ScreenCenter(cardUi), v.MapToScreen(mid), "souris-1-carte");
+            // 23 nov. : on vise la ville d'arrivée, pas le trait (l'aimant l'accroche à moins de 60 px)
+            var anvers = MapView.City(s.Era, "anv") + new Vector2(14, 10);
+            yield return Drag(GameView.ScreenCenter(cardUi), v.MapToScreen(anvers), "souris-1-carte");
             Assert.AreEqual(1, s.Routes.Count, "la carte est posée");
             Assert.AreEqual(edge, s.Routes[0].Legs[0].Edge, "sur le tronçon visé");
             Assert.AreEqual(dil.T.type, "road");
@@ -109,11 +115,22 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.Routes[0].Pax.Contains(marie), "Marie est montée");
             Assert.IsFalse(s.Waiting.Contains(marie));
 
+            // 2 bis. (24 nov.) un clic sur son médaillon ne la fait pas descendre ; on le glisse jusqu'au comptoir
+            for (int i = 0; i < 3; i++) yield return null;
+            var med = v.FindByName("Médaillon de " + marie.Who);
+            Assert.IsNotNull(med, "son médaillon est accroché au véhicule du trajet");
+            yield return Click(GameView.ScreenCenter(med));
+            Assert.IsTrue(s.Routes[0].Pax.Contains(marie), "un simple clic ne la fait pas descendre");
+            yield return Drag(GameView.ScreenCenter(v.FindByName("Médaillon de " + marie.Who)), GameView.ScreenCenter(v.FindByName("Bordereau")), "souris-2b-medaillon");
+            Assert.IsFalse(s.Routes[0].Pax.Contains(marie), "glissée jusqu'au comptoir, elle descend");
+            Assert.IsTrue(s.Waiting.Contains(marie));
+
             // 3. l'autre voyageur, au guichet, va sur le banc avec le bouton « Revenez demain » (le X)
             v.Refresh();
             yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Revenez demain")));
             UiFlowTests.Shot("souris-3-banc");
+            for (int i = 0; i < 3; i++) yield return null;
             Assert.IsTrue(other.OnBench, other.Who + " est sur le banc");
 
             // 4. une carte lâchée hors de la carte ne fait rien
@@ -125,6 +142,19 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, s.Routes.Count);
             Assert.AreEqual(1, s.Routes[0].Legs.Count);
             UiFlowTests.Shot("souris-4-fin");
+            for (int i = 0; i < 3; i++) yield return null; // la capture change le canevas pendant une image
+
+            // 4 bis. deux clics : un clic soulève le ticket, un clic sur une ville (près de Lille) le pose
+            yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
+            for (int i = 0; i < 3; i++) yield return null;
+            Move(mouse.position, v.MapToScreen(MapView.City(s.Era, "lil") + new Vector2(12, -8)));
+            for (int i = 0; i < 3; i++) yield return null;
+            UiFlowTests.Shot("souris-4b-deux-clics");
+            yield return null;
+            yield return Click(v.MapToScreen(MapView.City(s.Era, "lil") + new Vector2(12, -8)));
+            Assert.AreEqual(2, s.Routes.Count, "le cavalier est posé vers Lille");
+            Assert.AreEqual("lil", s.Routes[1].End);
+            while (v.Busy) yield return null; // la petite séquence si la personne du guichet est montée toute seule
 
             // 5. la lettre (23 nov.) : déjà lue, elle attend en enveloppe sur le bordereau ; un clic la rouvre, un autre la replie
             other.OnBench = false;
@@ -137,10 +167,11 @@ namespace BureauCarbone.Tests
             yield return Click(GameView.ScreenCenter(env));
             Assert.IsTrue(v.LetterOpen, "un clic sur l'enveloppe rouvre la lettre");
             Assert.IsNotNull(v.FindByName("Lettre de " + other.Who));
+            Assert.IsNotNull(v.FindByName("Voile de lecture"), "le voile sépia couvre l'écran pendant la lecture");
             UiFlowTests.Shot("souris-5-lettre");
             yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Caisse")));
-            Assert.IsFalse(v.LetterOpen, "un clic ailleurs la replie");
+            Assert.IsFalse(v.LetterOpen, "un clic sur le voile la replie");
         }
     }
 }

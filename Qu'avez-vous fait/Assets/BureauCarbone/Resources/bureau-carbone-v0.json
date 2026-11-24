@@ -11,6 +11,7 @@
                        "cartesComptoir":  3,
                        "primePiochee":  2,
                        "zoneMorteDepart":  12,
+                       "aimantVille":  60,
                        "tailleDeck":  8,
                        "effetPorteVoix":  "prime",
                        "nuitsMaxBanc":  0,
