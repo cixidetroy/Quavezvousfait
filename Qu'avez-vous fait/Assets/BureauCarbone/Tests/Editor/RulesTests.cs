@@ -320,7 +320,9 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(reach.Contains("lon"), "pas Londres : il faut traverser l'eau");
             var voilier = DayFlow.MakeCard(s, "voilier");
             s.Deck.Add(voilier); s.Hand.Add(voilier);
-            Assert.IsFalse(RouteBuilder.CityFits(s, voilier).Any(f => f.From == "bru"), "voilier depuis Bruxelles : pas d'eau, rien ne s'allume");
+            // refonte de 1840 (26 nov.) : le canal de Willebroek ; depuis Bruxelles, le voilier (vitesse 1) ne va qu'à Anvers
+            CollectionAssert.AreEquivalent(new[] { "anv" }, RouteBuilder.CityFits(s, voilier).Where(f => f.From == "bru").Select(f => f.Target).ToList(),
+                "voilier depuis Bruxelles : le canal jusqu'à Anvers");
         }
 
         // Un ticket posé sur plusieurs tronçons : un tronçon de trajet par tronçon de carte, payé une fois ; les jours :
@@ -616,7 +618,7 @@ namespace BureauCarbone.Tests
         {
             var d = RealData();
             Assert.AreEqual(3, d.epoques.Count);
-            Assert.AreEqual(18, d.Epoque("1840").troncons.Count);
+            Assert.AreEqual(19, d.Epoque("1840").troncons.Count, "18 + le canal Bruxelles–Anvers (refonte du 26 nov.)");
             Assert.AreEqual(18, d.Epoque("1960").troncons.Count, "1960 : la carte de base est celle de 1840");
             Assert.AreEqual(3, d.Epoque("1960").mondes.Count);
             Assert.AreEqual(21, d.Epoque("2020").troncons.Count, "2020 : carte de test, celle de 1960 avec ses lignes de rail du lundi");
@@ -842,7 +844,7 @@ namespace BureauCarbone.Tests
         {
             var d = RealData();
             var v = d.parametres.visages;
-            Assert.IsTrue(d.Epoque("1840").cas.All(c => c.visage == "" || v.Liste(c.visage) != null), "type de visage connu");
+            Assert.IsTrue(d.Epoque("1840").cas.All(c => c.visage == "" || v.Liste(c.visage) != null || int.TryParse(c.visage, out _)), "type de visage connu (ou un visage précis)");
             Assert.AreEqual("garcon", d.Epoque("1840").cas.First(c => c.id == "D11").visage, "Paul est un garçon");
             for (int seed = 1; seed <= 200; seed++)
             {
@@ -862,15 +864,17 @@ namespace BureauCarbone.Tests
             }
         }
 
-        // Tirage (GDD 1840 v5, section 03) : 2 à 4 nouveaux par jour ouvert, au hasard, avec les conditions des cas.
+        // Tirage (GDD 1840 v5, section 03 ; 3 à 4 depuis la refonte du 26 nov.) : 3 à 4 nouveaux par jour ouvert, au hasard, avec les conditions des cas.
         [Test]
         public void DrawTwoToFourCasesPerDayWithConditions()
         {
             var d = RealData();
             var e = d.Epoque("1840");
-            Assert.AreEqual(2, e.tirage.min);
+            Assert.AreEqual(3, e.tirage.min, "refonte du 26 nov. : 3 ou 4 par jour");
             Assert.AreEqual(4, e.tirage.max);
             var firstDays = new HashSet<string>();
+            int short_ = 0, tiny = 0;
+            var shortDays = new HashSet<int>();
             for (int seed = 1; seed <= 300; seed++)
             {
                 var s = DayFlow.NewGame(d, "1840", "Le bureau", new Dictionary<string, string>(), seed);
@@ -883,7 +887,10 @@ namespace BureauCarbone.Tests
                 for (int turn = 1; turn <= 9; turn++)
                 {
                     var today = byTurn.TryGetValue(turn, out var l) ? l : new List<CasData>();
-                    Assert.That(today.Count, Is.InRange(2, 4), "graine " + seed + ", jour " + turn);
+                    // 29 dossiers pour 9 jours : il arrive qu'il n'en reste plus assez qui puissent venir (conditionnels dont le
+                    // prérequis n'est pas venu) ; on compte ces jours-là
+                    if (today.Count < 3) { short_++; shortDays.Add(turn); if (today.Count < 2) tiny++; }
+                    Assert.That(today.Count, Is.InRange(turn == 9 ? 1 : 3, 4), "graine " + seed + ", jour " + turn);
                     if (today.Any(c => c.avecUrgence))
                         Assert.IsTrue(today.Any(c => c.fenetre == 1 && !c.avecUrgence), "graine " + seed + " : le baron vient avec une autre urgence");
                 }
@@ -893,6 +900,7 @@ namespace BureauCarbone.Tests
                         "graine " + seed + " : " + c.qui + " vient après " + c.apres);
             }
             Assert.Greater(firstDays.Count, 20, "le premier jour change d'une partie à l'autre");
+            TestContext.WriteLine("TIRAGE 1840 : " + short_ + " jours à moins de 3 dossiers (dont " + tiny + " à 1) sur " + 300 * 9 + " (jours " + string.Join(", ", shortDays.OrderBy(x => x)) + ")");
         }
 
         // Joue les jours sans rien faire jusqu'au jour ouvert « turn ».
@@ -1172,11 +1180,11 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-anv-r")).Ok);
             Assert.IsTrue(RouteBuilder.Board(s, lucie, s.Routes[0]).Ok);
             Assert.IsTrue(WaitingRoom.ToBench(s, oscar).Ok);
-            int waiting = s.Waiting.Count;
+            int waiting = s.Waiting.Count, refusedBefore = s.Refused;
             DayFlow.Evening(s);
             Assert.AreEqual(0, s.Waiting.Count, "plus personne n'attend");
             Assert.AreEqual(Issue.Refuse, s.Outcomes["D28"], "Oscar, sur le banc : refusé");
-            Assert.AreEqual(waiting, s.Refused, "tous ceux qui attendaient, banc et file compris");
+            Assert.AreEqual(waiting, s.Refused - refusedBefore, "tous ceux qui attendaient, banc et file compris");
             Assert.AreEqual(1, s.Trips.Count, "Lucie est en route (diligence : 2 jours)");
             DayFlow.Night(s);
             Assert.AreEqual(Phase.Deck, s.Phase, "vendredi : dernier réaménagement du deck avant 1960");
@@ -1367,16 +1375,185 @@ namespace BureauCarbone.Tests
                             + s.Refused + " refusés, " + s.Lost + " repartis, " + s.SuieCount + " Suie");
                     }
         }
+
+        // Playtest du 26 nov. (caisse 27 F, registre +11 F) : le registre explique la caisse au franc près, à tout moment.
+        // Arrivées (billet − frais + bonus) + argent du matin + partis pas encore arrivés + primes, actions, achats = caisse.
+        [Test]
+        public void RegisterExplainsTheCash()
+        {
+            var d = RealData();
+            foreach (var era in d.epoques)
+                foreach (int stopDay in new[] { 4, 9, 99 })
+                {
+                    var s = DayFlow.NewGame(d, era.id, era.decks.Count > 0 ? era.decks[0].nom : "Le bureau", era.familles.ToDictionary(f => f.cle, f => "ok"), 7);
+                    Robot.Play(s, x => x.Phase == Phase.Day && x.Day >= stopDay);
+                    foreach (var e in s.Carnet) e.Shown = true;
+                    int arrivals = s.Carnet.Sum(e => e.Total);
+                    int explained = arrivals + GameView.CashLines(s).Sum(l => l.amount);
+                    Assert.AreEqual(s.Money, explained, era.id + ", jour " + s.Day + " : " + string.Join(" ; ", GameView.CashLines(s).Select(l => l.label + " " + l.amount)) + " ; arrivées " + arrivals);
+                    // à la fin, tout le monde est arrivé : les billets, les frais et les bonus de la caisse sont ceux du registre
+                    // (les frais ne sont ni comptés deux fois ni oubliés)
+                    if (s.Phase == Phase.End)
+                        Assert.AreEqual(arrivals, s.Ledgered(Caisse.Billets) + s.Ledgered(Caisse.Frais) + s.Ledgered(Caisse.Bonus), era.id + " : fin de partie");
+                }
+        }
+
+        static Card Give(GameState s, string key)
+        {
+            var c = DayFlow.MakeCard(s, key);
+            s.Deck.Add(c);
+            s.Hand.Add(c);
+            return c;
+        }
+
+        // D (refonte de 1840) : 5 cartes en main ; le trombone garde une carte pour le lendemain, les autres partent à la défausse.
+        [Test]
+        public void HandOfFiveAndOneKeptCard()
+        {
+            var s = New1840();
+            Assert.AreEqual(5, s.Hand.Count, "la main de 1840 a 5 cartes");
+            var kept = s.Hand.First(c => c.Playable);
+            var other = s.Hand.First(c => c != kept);
+            Assert.IsTrue(DayFlow.Keep(s, kept).Ok);
+            Assert.IsTrue(DayFlow.Keep(s, s.Hand.First(c => c != kept && c.Playable)).Ok, "un deuxième trombone…");
+            Assert.AreEqual(1, s.Kept.Count, "… remplace le premier (1 carte gardée)");
+            DayFlow.Keep(s, kept);
+            Assert.IsTrue(s.Kept.Contains(kept));
+            DayFlow.Evening(s);
+            Assert.AreEqual(new[] { kept }, s.Hand.ToArray(), "le soir, seule la carte gardée reste en main");
+            Assert.IsTrue(s.Discard.Contains(other));
+            DayFlow.Night(s);
+            Assert.AreEqual(Phase.Day, s.Phase);
+            Assert.IsTrue(s.Hand.Contains(kept), "elle est encore là le lendemain");
+            Assert.AreEqual(5, s.Hand.Count, "on pioche jusqu'à 5");
+            Assert.AreEqual(0, s.Kept.Count, "le trombone est à remettre chaque jour");
+        }
+
+        // D : un trajet posé sans passager reste sur la carte, sans rien payer ; il part (et se paie) le soir où quelqu'un y monte.
+        [Test]
+        public void EmptyRouteStaysUntilSomeoneBoards()
+        {
+            var s = New1840();
+            s.Waiting.Clear();
+            var cav = Give(s, "cavalier");
+            Assert.IsTrue(RouteBuilder.Place(s, cav, s.Era.Troncon("bru-gan-r")).Ok);
+            int money = s.Money;
+            DayFlow.Evening(s);
+            Assert.AreEqual(1, s.Routes.Count, "le trajet vide reste sur la carte");
+            Assert.AreEqual(money, s.Money, "il ne coûte rien");
+            Assert.IsTrue(s.Hand.Contains(cav) && !s.Discard.Contains(cav), "son ticket reste sur la carte, hors de la défausse");
+            DayFlow.Night(s);
+            Assert.AreEqual(1, s.Routes.Count);
+            Assert.AreEqual(s.Day, s.Routes[0].StartDay, "il partira ce soir");
+            Assert.AreEqual(5, s.FreeHand.Count(), "le ticket posé ne compte pas dans la main");
+            var c = s.Era.cas.First(x => x.ville == "gan");
+            var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = s.Day + 3 };
+            s.Waiting.Add(t);
+            Assert.IsTrue(RouteBuilder.Board(s, t, s.Routes[0]).Ok);
+            money = s.Money;
+            DayFlow.Evening(s);
+            Assert.AreEqual(0, s.Routes.Count, "il est parti");
+            Assert.AreEqual(money + c.billet - cav.Cost + t.Prime, s.Money, "billet encaissé, ticket payé (arrivé le soir même, à l'heure)");
+            Assert.IsTrue(s.Discard.Contains(cav));
+            // on peut toujours retirer un trajet qui attend : son ticket revient dans la main
+            var cav2 = Give(s, "cavalier");
+            Assert.IsTrue(RouteBuilder.Place(s, cav2, s.Era.Troncon("bru-gan-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Cut(s, s.Routes[0], 0).Ok);
+            Assert.IsTrue(s.FreeHand.Contains(cav2));
+        }
+
+        // A (refonte de 1840) : « Attendez un peu » est retiré ; le soir, qui ne peut plus arriver à l'heure part (refusé),
+        // les autres restent pour le lendemain, et le banc garde ceux qu'on y a mis.
+        [Test]
+        public void WholeDayAtTheCounter()
+        {
+            var s = New1840();
+            s.Waiting.Clear();
+            Traveler Make(string id, int delai)
+            {
+                var c = s.Era.cas.First(x => x.id == id);
+                var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = delai };
+                s.Waiting.Add(t);
+                return t;
+            }
+            var late = Make("D01", s.Day);         // ne peut plus être à l'heure demain
+            var fine = Make("D02", s.Day + 3);
+            var benched = Make("D03", s.Day);
+            Assert.IsFalse(WaitingRoom.Wait(s, late).Ok, "plus de « Attendez un peu »");
+            Assert.IsTrue(WaitingRoom.ToBench(s, benched).Ok);
+            DayFlow.Evening(s);
+            Assert.IsFalse(s.Waiting.Contains(late), "date passée : il part");
+            Assert.AreEqual(Issue.Refuse, s.Outcomes[late.Cas.cle]);
+            Assert.IsTrue(s.Waiting.Contains(fine), "les autres restent pour demain");
+            Assert.IsTrue(s.Waiting.Contains(benched), "le banc garde ceux qu'on y a mis");
+        }
+
+        // B (refonte de 1840) : le canal de Willebroek, de Bruxelles à Anvers : le voilier peut partir de Bruxelles.
+        [Test]
+        public void CanalFromBrusselsToAntwerp()
+        {
+            var s = New1840();
+            var e = s.Era.Troncon("bru-anv-s");
+            Assert.IsNotNull(e);
+            Assert.AreEqual("sea", e.type);
+            var v = Give(s, "voilier");
+            Assert.IsTrue(RouteBuilder.CityFits(s, v).Any(f => f.From == "bru" && f.To == "anv"), "le voilier va de Bruxelles à Anvers");
+            Assert.IsTrue(RouteBuilder.Place(s, v, e).Ok);
+            Assert.AreEqual("anv", s.Routes[0].End);
+            // Bruxelles → Anvers → Londres, rien que par l'eau
+            var v2 = Give(s, "voilier");
+            Assert.IsTrue(RouteBuilder.Place(s, v2, s.Era.Troncon("anv-lon-s")).Ok);
+            Assert.AreEqual("lon", s.Routes[0].End);
+        }
+
+        // Refonte de 1840, essai 1 (26 nov.) : le robot joue 1840 avec les règles d'avant, puis avec chaque piste, puis avec
+        // A + B + D. Rien n'est vérifié : le test écrit la part de voyageurs arrivés à l'heure, l'argent et la Suie de fin.
+        [Test]
+        public void RobotCompares1840BeforeAndAfter()
+        {
+            var configs = new (string name, bool a, bool b, bool d)[]
+            {
+                ("avant", false, false, false), ("A seul", true, false, false), ("B seul", false, true, false),
+                ("D seul", false, false, true), ("A + B + D", true, true, true)
+            };
+            const int games = 60;
+            foreach (var cf in configs)
+            {
+                double onTime = 0, served = 0, money = 0, suie = 0, presented = 0;
+                for (int seed = 1; seed <= games; seed++)
+                {
+                    var d = RealData();
+                    var era = d.Epoque("1840");
+                    era.comptoirEntier = cf.a;
+                    if (!cf.b) era.troncons.RemoveAll(e => e.cle == "bru-anv-s");
+                    era.main = cf.d ? 5 : 0;
+                    era.cartesGardees = cf.d ? 1 : 0;
+                    era.trajetsRestent = cf.d;
+                    var s = DayFlow.NewGame(d, "1840", "Le bureau", era.familles.ToDictionary(f => f.cle, f => "ok"), seed);
+                    Robot.Play(s);
+                    Assert.AreEqual(Phase.End, s.Phase, cf.name + ", partie " + seed);
+                    presented += s.Presented.Count;
+                    onTime += s.Delivered;
+                    served += s.Delivered + s.Late;
+                    money += s.Money;
+                    suie += s.SuieCount;
+                }
+                TestContext.WriteLine("ROBOT 1840 · " + cf.name + " : " + (100 * onTime / presented).ToString("0") + " % à l’heure, "
+                    + (100 * served / presented).ToString("0") + " % servis (à l’heure ou en retard), " + (money / games).ToString("0.0") + " F à la fin, "
+                    + (suie / games).ToString("0.0") + " Suie, " + (presented / games).ToString("0.0") + " voyageurs par partie");
+            }
+        }
     }
 
     // Robot glouton : pour chaque voyageur, essaie un trajet direct depuis Bruxelles avec la carte la plus rapide de la main.
     public static class Robot
     {
-        public static void Play(GameState s)
+        public static void Play(GameState s, System.Func<GameState, bool> stop = null)
         {
             int guard = 0;
             while (s.Phase != Phase.End && guard++ < 100)
             {
+                if (stop != null && stop(s)) return;
                 if (s.Phase == Phase.Day)
                 {
                     foreach (var a in s.Hand.Where(c => c.Kind == CardKind.Action && c.A.effet == "draw").ToList()) DayFlow.PlayAction(s, a);
@@ -1387,13 +1564,33 @@ namespace BureauCarbone.Tests
                         {
                             var edge = s.Era.troncons.FirstOrDefault(e => e.Touche("bru") && e.Autre("bru") == t.Ville &&
                                 s.Hand.Any(c => RouteBuilder.Check(s, c, e).Ok));
-                            if (edge == null) { WaitingRoom.ToBench(s, t); continue; }
-                            var card = s.Hand.Where(c => RouteBuilder.Check(s, c, edge).Ok).OrderByDescending(c => c.T.vitesse).First();
-                            RouteBuilder.Place(s, card, edge);
-                            r = s.Routes.Last();
+                            if (edge != null)
+                            {
+                                var card = s.Hand.Where(c => RouteBuilder.Check(s, c, edge).Ok).OrderByDescending(c => c.T.vitesse).First();
+                                RouteBuilder.Place(s, card, edge);
+                                r = s.Routes.Last();
+                            }
+                            else
+                            {
+                                // sinon, un ticket qui va de Bruxelles à sa ville en plusieurs tronçons, le plus tôt arrivé
+                                var best = s.FreeHand.Where(c => c.Kind == CardKind.Transport).SelectMany(c => RouteBuilder.CityFits(s, c)
+                                        .Where(f => f.Route == null && f.From == "bru" && f.To == t.Ville && !f.Locked).Select(f => (c, f)))
+                                    .OrderBy(x => x.f.Dep + x.f.Days).FirstOrDefault();
+                                if (best.c != null && RouteBuilder.PlaceFit(s, best.c, best.f).Ok)
+                                    r = s.Routes.FirstOrDefault(x => x.Legs.Any(l => l.Card == best.c));
+                            }
+                            // personne pour elle aujourd'hui : sur le banc (comptoir entier : seulement si elle ne peut plus être à l'heure)
+                            if (r == null)
+                            {
+                                if (!s.Era.comptoirEntier || t.Delai < s.NextOpenDay(s.Day)) WaitingRoom.ToBench(s, t);
+                                continue;
+                            }
                         }
                         RouteBuilder.Board(s, t, r);
                     }
+                    // le trombone : garder le ticket le plus rapide qui n'a pas servi
+                    var keep = s.FreeHand.Where(c => c.Kind == CardKind.Transport).OrderByDescending(c => c.Speed).FirstOrDefault();
+                    if (keep != null) DayFlow.Keep(s, keep);
                     DayFlow.Evening(s);
                 }
                 else if (s.Phase == Phase.Evening || s.Phase == Phase.Deck)

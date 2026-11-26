@@ -113,6 +113,23 @@ namespace BureauCarbone
             return t.cachedTextGeneratorForLayout.GetPreferredWidth(t.text, settings) / t.pixelsPerUnit;
         }
 
+        // Largeur d'un texte sur une ligne, sans créer d'objet (playtest du 26 nov. : un texte de mesure créé puis détruit
+        // restait affiché une image, au milieu de la carte, et faisait un fantôme derrière les noms des villes).
+        static TextGenerator measure;
+        public static float TextWidth(string text, Font font, int size, FontStyle style = FontStyle.Normal)
+        {
+            if (string.IsNullOrEmpty(text) || font == null) return 0;
+            if (measure == null) measure = new TextGenerator();
+            var st = new TextGenerationSettings
+            {
+                font = font, fontSize = size, fontStyle = style, lineSpacing = 1, richText = false, scaleFactor = 1,
+                textAnchor = TextAnchor.MiddleCenter, horizontalOverflow = HorizontalWrapMode.Overflow,
+                verticalOverflow = VerticalWrapMode.Overflow, generationExtents = Vector2.zero, pivot = new Vector2(0.5f, 0.5f),
+                generateOutOfBounds = true, color = Color.white
+            };
+            return measure.GetPreferredWidth(text, st);
+        }
+
         public static Button MakeButton(Transform parent, string label, float x, float y, float w, float h,
             EraTheme th, Action onClick, bool ghost = false, int fontSize = 20, float shadow = 4, Font font = null)
         {

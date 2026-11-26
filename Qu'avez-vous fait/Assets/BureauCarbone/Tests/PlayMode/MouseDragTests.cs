@@ -89,13 +89,19 @@ namespace BureauCarbone.Tests
             WaitingRoom.Call(s, other);
             v.Refresh();
             yield return null;
-            // la lettre du voyageur au guichet s'ouvre toute seule ; le premier clic (le glisser du ticket) la replie
+            // la lettre du premier voyageur s'ouvre toute seule ; refonte de 1840 (comptoir entier) : refermée, celle du
+            // suivant s'ouvre, jusqu'au dernier voyageur du jour
             Assert.IsTrue(v.LetterOpen, "la lettre s'ouvre quand un nouveau voyageur arrive au guichet");
             UiFlowTests.Shot("souris-0-lettre");
             for (int i = 0; i < 3; i++) yield return null;
             // un clic sur le voile (ici sur Londres, loin de la lettre) la replie en enveloppe
-            yield return Click(v.MapToScreen(MapView.City(s.Era, "lon")));
+            int letters = 0;
+            for (; v.LetterOpen && letters < 20; letters++) yield return Click(v.MapToScreen(MapView.City(s.Era, "lon")));
             Assert.IsFalse(v.LetterOpen, "un clic sur le voile replie la lettre");
+            Assert.AreEqual(s.Waiting.Count, letters, "une lettre par voyageur du jour");
+            for (int i = 0; i < 20; i++) yield return null;
+            UiFlowTests.Shot("souris-0b-comptoir");
+            for (int i = 0; i < 3; i++) yield return null; // la capture change le canevas pendant une image
             var edge = s.Era.Troncon("bru-anv-r");
             var mid = MapView.Along(MapView.EdgePts(s.Era, edge), 0.6f);
 
@@ -111,7 +117,7 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(s.Routes[0].Pax.Contains(other), "le trajet ne passe pas par sa ville : il reste au guichet");
 
             // 2. Marie, de la salle d'attente vers le trajet
-            yield return Drag(GameView.ScreenCenter(v.FindByName(marie.Who)), v.MapToScreen(mid), "souris-2-voyageur");
+            yield return Drag(GameView.ScreenCenter(v.FindByName("Bordereau de " + marie.Who)), v.MapToScreen(mid), "souris-2-voyageur");
             Assert.IsTrue(s.Routes[0].Pax.Contains(marie), "Marie est montée");
             Assert.IsFalse(s.Waiting.Contains(marie));
 
@@ -121,7 +127,7 @@ namespace BureauCarbone.Tests
             Assert.IsNotNull(med, "son médaillon est accroché au véhicule du trajet");
             yield return Click(GameView.ScreenCenter(med));
             Assert.IsTrue(s.Routes[0].Pax.Contains(marie), "un simple clic ne la fait pas descendre");
-            yield return Drag(GameView.ScreenCenter(v.FindByName("Médaillon de " + marie.Who)), GameView.ScreenCenter(v.FindByName("Bordereau")), "souris-2b-medaillon");
+            yield return Drag(GameView.ScreenCenter(v.FindByName("Médaillon de " + marie.Who)), GameView.ScreenCenter(v.FindByName("Bordereau de " + other.Who)), "souris-2b-medaillon");
             Assert.IsFalse(s.Routes[0].Pax.Contains(marie), "glissée jusqu'au comptoir, elle descend");
             Assert.IsTrue(s.Waiting.Contains(marie));
 
@@ -162,7 +168,7 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             Assert.IsFalse(v.LetterOpen, "une lettre déjà lue ne se rouvre pas toute seule");
-            var env = v.FindByName("Enveloppe");
+            var env = v.FindByName("Bordereau de " + other.Who)?.Find("Enveloppe") as RectTransform;
             Assert.IsNotNull(env, "l'enveloppe est sur le bordereau");
             yield return Click(GameView.ScreenCenter(env));
             Assert.IsTrue(v.LetterOpen, "un clic sur l'enveloppe rouvre la lettre");
@@ -172,6 +178,17 @@ namespace BureauCarbone.Tests
             yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Caisse")));
             Assert.IsFalse(v.LetterOpen, "un clic sur le voile la replie");
+
+            // 6. la pancarte « Oust » (26 nov.) : le voyageur choisi s'en va, refusé
+            for (int i = 0; i < 20; i++) yield return null;
+            var chosen = WaitingRoom.Counter(s);
+            Assert.IsNotNull(chosen);
+            int refused = s.Refused;
+            yield return Click(GameView.ScreenCenter(v.FindByName("Oust")));
+            Assert.IsFalse(s.Waiting.Contains(chosen), chosen.Who + " est parti");
+            Assert.AreEqual(refused + 1, s.Refused);
+            Assert.AreEqual(Issue.Refuse, s.Outcomes[chosen.Cas.cle]);
+            UiFlowTests.Shot("souris-6-oust");
         }
     }
 }

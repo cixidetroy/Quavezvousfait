@@ -165,6 +165,13 @@ namespace BureauCarbone
         public static Result No(string m) => new Result { Ok = false, Message = m };
     }
 
+    // Les natures des mouvements de caisse (GameState.Cash).
+    public static class Caisse
+    {
+        public const string Matin = "matin", Billets = "billets", Frais = "frais", Bonus = "bonus",
+            Actions = "actions", Achats = "achats", Prime = "prime";
+    }
+
     // Tout l'état d'une partie (une époque, 6 journées). Les règles sont dans DayFlow, RouteBuilder et WaitingRoom.
     public class GameState
     {
@@ -265,6 +272,23 @@ namespace BureauCarbone
             return w;
         }
         public bool LastTurnOfWeek(int turn) => turn >= OpenDays.Count || OpenDays[turn] - OpenDays[turn - 1] > 1;
+        // Le journal de la caisse (playtest du 26 nov.) : chaque franc qui entre ou sort, par nature, pour que le registre
+        // explique la caisse au franc près. Tout changement de Money passe par Cash.
+        public readonly Dictionary<string, int> Ledger = new Dictionary<string, int>();
+        public void Cash(string kind, int amount)
+        {
+            if (amount == 0) return;
+            Money += amount;
+            Ledger[kind] = Ledgered(kind) + amount;
+        }
+        public int Ledgered(string kind) => Ledger.TryGetValue(kind, out var v) ? v : 0;
+        public int StartMoney => Money - Ledger.Values.Sum();
+
+        // Refonte de 1840 (essai 1) : la main du matin, les cartes gardées pour le lendemain (trombone).
+        public int HandSize => Era.main > 0 ? Era.main : P.pioche;
+        public readonly HashSet<Card> Kept = new HashSet<Card>();
+        public IEnumerable<Card> FreeHand => Hand.Where(c => !CardUsed(c));
+
         public int PlannedCost => Routes.Sum(r => r.Cost);
         public int FreeMoney => Money - PlannedCost;
         public int SuieCount => Deck.Count(c => c.Kind == CardKind.Suie);
@@ -287,7 +311,7 @@ namespace BureauCarbone
         public void Remove(Card c)
         {
             bool owned = Deck.Remove(c);
-            Draw.Remove(c); Discard.Remove(c); Hand.Remove(c); Peek.Remove(c);
+            Draw.Remove(c); Discard.Remove(c); Hand.Remove(c); Peek.Remove(c); Kept.Remove(c);
             if (owned && c.Kind == CardKind.Suie) Futures.SuieRemoved(this);
         }
 
@@ -306,7 +330,7 @@ namespace BureauCarbone
             var c = TakeTop();
             if (c == null) return null;
             Hand.Add(c);
-            if (c.Kind == CardKind.Prime) Money += P.primePiochee;
+            if (c.Kind == CardKind.Prime) Cash(Caisse.Prime, P.primePiochee);
             return c;
         }
 
@@ -328,7 +352,7 @@ namespace BureauCarbone
         public Card AddToHand(Card c)
         {
             Hand.Add(c);
-            if (c.Kind == CardKind.Prime) Money += P.primePiochee;
+            if (c.Kind == CardKind.Prime) Cash(Caisse.Prime, P.primePiochee);
             return c;
         }
 
@@ -347,6 +371,7 @@ namespace BureauCarbone
             var v = P.visages ?? new VisagesData();
             string type = t.Cas.visage ?? "";
             if (int.TryParse(type, out var fixedFace) && fixedFace >= 1) return t.Visage = fixedFace;
+            var reserved = new HashSet<int>(Era.cas.Select(c => int.TryParse(c.visage ?? "", out var f) ? f : 0).Where(f => f > 0));
             var used = new HashSet<int>(Waiting.Concat(Transfers).Concat(Routes.SelectMany(r => r.Pax)).Where(o => o != t).Select(o => o.Visage));
             var all = Enumerable.Range(1, Math.Max(1, v.nombre)).ToList();
             var tries = new List<IEnumerable<int>>();
@@ -356,9 +381,13 @@ namespace BureauCarbone
             tries.Add(all);
             foreach (var pool in tries)
             {
-                var free = pool.Where(n => n >= 1 && n <= v.nombre && !used.Contains(n)).ToList();
+                // un visage attribué à un dossier précis (Peeters : 11, 26 nov.) n'est pas tiré au hasard pour les autres
+                var free = pool.Where(n => n >= 1 && n <= v.nombre && !used.Contains(n) && !reserved.Contains(n)).ToList();
                 if (free.Count > 0) return t.Visage = free[Rng.Next(free.Count)];
             }
+            // sinon, plutôt un visage réservé (son dossier n'est pas dans la salle) qu'un double
+            var spare = all.Where(n => !used.Contains(n)).ToList();
+            if (spare.Count > 0) return t.Visage = spare[Rng.Next(spare.Count)];
             var own = v.Liste(type) ?? all; // tout est pris : on accepte un double
             return t.Visage = own[Rng.Next(own.Count)];
         }

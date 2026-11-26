@@ -58,6 +58,10 @@
     "epoques":  [
                     {
                         "id":  "1840",
+                         "main":  5,
+                         "cartesGardees":  1,
+                         "trajetsRestent":  true,
+                         "comptoirEntier":  true,
                         "titre":  "Agence Vandermeulen · Bruxelles",
                         "style":  "Noir et blanc, encre",
                         "intro":  "Trois semaines de mars 1840. Le guichet ouvre le mardi, le mercredi et le jeudi ; le vendredi, on retravaille le deck ; le lundi et le week-end, l’agence est fermée, mais les voyageurs en route avancent et les délais courent. Le train vient d’arriver en Belgique : il va vite, il ne coûte presque rien… et il fume.",
@@ -427,6 +431,16 @@
                                                             }
                                                         ],
                                              "amelioration":  0
+                                         },
+                                         {
+                                             "cle":  "bru-anv-s",
+                                             "a":  "bru",
+                                             "b":  "anv",
+                                             "type":  "sea",
+                                             "longueur":  2,
+                                             "decalage":  -16,
+                                             "points":  [],
+                                             "amelioration":  0
                                          }
                                      ],
                         "transports":  [
@@ -593,7 +607,7 @@
                                         "texteBanc":  "Henri guette les nouvelles de l’enfant, puis se tait quand elles arrivent.",
                                         "echo1960":  "Peeters arrivé à temps : le petit Martens a grandi avec le souvenir du médecin et a choisi la médecine. Dans tous les autres cas (retard, mauvaise ville, refus, banc, fin du jour 9) : il a grandi avec des poumons fragiles et a suivi une autre voie.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  "m"
+                                        "visage":  "11"
                                     },
                                     {
                                         "cle":  "D02",
@@ -1599,7 +1613,7 @@
                                         18
                                     ],
                         "tirage":  {
-                                       "min":  2,
+                                       "min":  3,
                                        "max":  4
                                    }
                     },

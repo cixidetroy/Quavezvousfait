@@ -157,6 +157,9 @@ namespace BureauCarbone.Tests
         // Comme un joueur : pour chaque voyageur, une carte posée au clic sur un tronçon depuis Bruxelles, puis le voyageur au clic sur le trajet.
         static void PlayDay(GameView v, GameState s)
         {
+            // refonte de 1840 (comptoir entier) : on lit les lettres de tous les voyageurs du jour, l'une après l'autre
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            Assert.IsFalse(v.LetterOpen, "toutes les lettres sont lues");
             foreach (var t in s.Waiting.ToList())
             {
                 var route = s.Routes.FirstOrDefault(r => RouteBuilder.Serves(r, t) && RouteBuilder.CheckPax(s, t, r).Ok);

@@ -97,7 +97,7 @@ namespace BureauCarbone
         // « Attendez un peu » : la personne retourne au bout de la file.
         public static Result Wait(GameState s, Traveler t)
         {
-            if (!s.Waiting.Contains(t) || t.OnBench) return Result.No(null);
+            if (!s.Waiting.Contains(t) || t.OnBench || s.Era.comptoirEntier) return Result.No(null);
             if (s.Waiting.Count(o => !o.OnBench) < 2) return Result.No("Personne d’autre n’attend dans la file.");
             s.Waiting.Remove(t);
             s.Waiting.Add(t);
@@ -180,6 +180,15 @@ namespace BureauCarbone
                     continue;
                 }
                 bool bench = t.OnBench || s.CalmTonight || queue == "banc";
+                // refonte de 1840 (comptoir entier) : qui ne peut plus arriver à l'heure part, refusé ; le banc reste un choix
+                // (« Revenez demain » garde quelqu'un même en retard : son billet reste dû)
+                if (!bench && s.Era.comptoirEntier && t.Delai < s.NextOpenDay(s.Day))
+                {
+                    Close(s, t, Issue.Refuse);
+                    s.Refused++;
+                    s.Night.Add(t.Who + " ne peut plus arriver à temps : refusé(e).");
+                    continue;
+                }
                 if (bench)
                 {
                     t.NightsOnBench++;

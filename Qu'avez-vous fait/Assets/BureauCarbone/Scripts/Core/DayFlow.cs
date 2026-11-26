@@ -206,13 +206,30 @@ namespace BureauCarbone
         public static void Morning(GameState s)
         {
             s.Phase = Phase.Day;
-            s.Money += s.P.argentMatin;
+            s.Cash(Caisse.Matin, s.P.argentMatin);
             s.ExpressNext = false;
             s.CalmTonight = false;
             s.BenchBonus = 0;
             WaitingRoom.Wake(s);
-            for (int i = 0; i < s.P.pioche; i++) s.DrawOne();
+            // on pioche jusqu'à avoir une main pleine (refonte de 1840 : 5 cartes) ; la carte gardée hier compte, pas les tickets
+            // restés sur la carte
+            for (int guard = 0; s.FreeHand.Count() < s.HandSize && guard < 50; guard++)
+                if (s.DrawOne() == null) break;
+            // les trajets restés sur la carte (refonte de 1840) partiront ce soir s'ils ont un passager
+            foreach (var r in s.Routes) { r.StartDay = Math.Max(r.StartDay, RouteBuilder.StartDay(s, r.Start)); RouteBuilder.Recompute(r); }
             WaitingRoom.Morning(s);
+        }
+
+        // Le trombone (refonte de 1840) : garder une carte de la main pour le lendemain. Un nouveau clic l'enlève ; au-delà du
+        // nombre permis, le trombone passe sur la nouvelle carte.
+        public static Result Keep(GameState s, Card c)
+        {
+            if (s.Era.cartesGardees <= 0 || s.Phase != Phase.Day || c == null || !s.Hand.Contains(c) || s.CardUsed(c)) return Result.No(null);
+            if (s.Kept.Remove(c)) return Result.Yes(c.Name + " partira à la défausse ce soir.");
+            if (!c.Playable) return Result.No("On ne garde qu’un ticket ou une action.");
+            while (s.Kept.Count >= s.Era.cartesGardees) s.Kept.Remove(s.Kept.First());
+            s.Kept.Add(c);
+            return Result.Yes(c.Name + " reste dans ta main pour demain.");
         }
 
         // ---------------------------------------------------------------- cartes action
@@ -296,7 +313,7 @@ namespace BureauCarbone
 
         static void Spend(GameState s, Card card)
         {
-            s.Money -= card.Cost;
+            s.Cash(Caisse.Actions, -card.Cost);
             s.Hand.Remove(card);
             s.Discard.Add(card);
         }
@@ -329,8 +346,11 @@ namespace BureauCarbone
             Arrivals(s);
             WaitingRoom.Evening(s);
             DropPeek(s);
-            s.Discard.AddRange(s.Hand);
-            s.Hand.Clear();
+            // la main va à la défausse, sauf la carte gardée (trombone) et les tickets des trajets restés sur la carte
+            var stay = s.LastTurn ? new HashSet<Card>() : new HashSet<Card>(s.Hand.Where(c => s.Kept.Contains(c) || s.CardUsed(c)));
+            s.Discard.AddRange(s.Hand.Where(c => !stay.Contains(c)));
+            s.Hand.RemoveAll(c => !stay.Contains(c));
+            s.Kept.Clear();
             s.Phase = Phase.Evening;
             s.ShopOpen = false;
             s.Shop.Clear();
@@ -401,7 +421,8 @@ namespace BureauCarbone
                     r.Pax[i].Fee += share;
                     left -= share;
                 }
-                s.Money += tickets - r.Cost;
+                s.Cash(Caisse.Billets, tickets);
+                s.Cash(Caisse.Frais, -r.Cost);
                 if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
                 s.ForeignServed += r.Pax.Count(p => p.Cas.etranger && RouteBuilder.Serves(r, p));
                 var smoked = new HashSet<Card>(); // un ticket fume une fois, même sur plusieurs tronçons (24 nov.)
@@ -430,8 +451,20 @@ namespace BureauCarbone
                     else if (trip.ArrivalDay > s.Day) s.Night.Add(p.Who + " part pour " + s.Era.NomVille(trip.Dest) + ", " + when + "arrivée " + s.Era.Weekday(trip.ArrivalDay) + " soir.");
                 }
             }
-            if (empty > 0) s.Night.Add(empty + (empty > 1 ? " trajets vides annulés" : " trajet vide annulé") + " (rien n’est payé).");
-            s.Routes.Clear();
+            // refonte de 1840 : un trajet sans passager reste sur la carte, sans rien payer, et attend des voyageurs
+            // (pas après le dernier jour : il n'y en aura plus)
+            bool stay = s.Era.trajetsRestent && !s.LastTurn;
+            if (empty > 0)
+                s.Night.Add(stay ? empty + (empty > 1 ? " trajets sans voyageur restent" : " trajet sans voyageur reste") + " sur la carte (rien n’est payé)."
+                    : empty + (empty > 1 ? " trajets vides annulés" : " trajet vide annulé") + " (rien n’est payé).");
+            if (stay) s.Routes.RemoveAll(r => r.Pax.Count > 0);
+            else
+            {
+                // les tickets des trajets annulés quittent la main (le dernier soir, tout part à la défausse)
+                foreach (var c in s.Routes.SelectMany(r => r.Legs).Select(l => l.Card).Distinct().ToList())
+                    if (s.Hand.Remove(c)) s.Discard.Add(c);
+                s.Routes.Clear();
+            }
         }
 
         // 2. Les voyageurs dont le trajet se termine ce jour-là arrivent : le bonus s'ils sont à l'heure (jour réel d'arrivée
@@ -452,7 +485,7 @@ namespace BureauCarbone
                 }
                 string issue = tr.WrongCity ? Issue.MauvaiseVille : tr.ArrivalDay <= p.Delai ? Issue.ATemps : Issue.EnRetard;
                 int pay = issue == Issue.ATemps ? p.Prime : issue == Issue.EnRetard ? s.P.primeRetard : 0;
-                s.Money += pay;
+                s.Cash(Caisse.Bonus, pay);
                 if (issue == Issue.ATemps) s.Delivered++; else if (issue == Issue.EnRetard) s.Late++; else s.Astray++;
                 s.Settle(p, issue);
                 s.Record(p, issue);
@@ -493,7 +526,7 @@ namespace BureauCarbone
         {
             if (!InShop(s) || o == null || o.Sold) return Result.No(null);
             if (s.Money < o.Price) return Result.No("Pas assez d’argent.");
-            s.Money -= o.Price;
+            s.Cash(Caisse.Achats, -o.Price);
             o.Sold = true;
             s.Gain(o.Card);
             return Result.Yes(o.Card.Name + " rejoint ton deck.");
@@ -507,7 +540,7 @@ namespace BureauCarbone
             if (su == null) return Result.No("Aucune Suie dans ton deck.");
             int price = s.Era.service != null ? s.Era.service.prix : 5;
             if (s.Money < price) return Result.No("Pas assez d’argent.");
-            s.Money -= price;
+            s.Cash(Caisse.Achats, -price);
             s.ServiceUsed = true;
             s.Remove(su);
             return Result.Yes("Une Suie quitte ton deck.");
@@ -547,7 +580,8 @@ namespace BureauCarbone
         {
             if (!InWorkshop(s) || s.Atelier.Choice != null) return Result.No(null);
             if (c == null || !s.Deck.Contains(c)) return Result.No(null);
-            if (s.Deck.Count <= s.P.pioche) return Result.No("Ton deck n’a plus que " + s.Deck.Count + " cartes : garde de quoi remplir ta main.");
+            if (s.CardUsed(c)) return Result.No(c.Name + " est posé sur un trajet qui attend des voyageurs : retire-le d’abord de la carte.");
+            if (s.Deck.Count <= s.HandSize) return Result.No("Ton deck n’a plus que " + s.Deck.Count + " cartes : garde de quoi remplir ta main.");
             s.Atelier.Choice = "epurer";
             s.Atelier.Removed = c;
             s.Remove(c);
@@ -589,7 +623,7 @@ namespace BureauCarbone
             // les lignes s'achètent au comptoir du soir (sans calendrier) ou le jeudi
             if ((!InShop(s) && !InWorkshop(s)) || e == null || e.amelioration <= 0 || s.Upgrades.Contains(e.cle)) return Result.No(null);
             if (s.Money < e.amelioration) return Result.No("Pas assez d’argent.");
-            s.Money -= e.amelioration;
+            s.Cash(Caisse.Achats, -e.amelioration);
             s.Upgrades.Add(e.cle);
             return Result.Yes("Nouvelle ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " ouverte.");
         }
@@ -641,6 +675,7 @@ namespace BureauCarbone
         public static void Finish(GameState s)
         {
             while (s.Trips.Count > 0) { s.Day = s.Trips.Min(t => t.ArrivalDay); Arrivals(s); }
+            s.Routes.Clear();
             foreach (var t in s.Waiting.ToList()) { s.Waiting.Remove(t); s.Settle(t, Issue.Refuse); s.Record(t, Issue.Refuse); s.Refused++; }
             // ceux qui attendent encore leur correspondance sont restés dans une autre ville : mauvaise ville (billet gardé, pas de bonus)
             foreach (var t in s.Transfers.ToList()) { s.Transfers.Remove(t); s.Settle(t, Issue.MauvaiseVille); s.Record(t, Issue.MauvaiseVille); s.Astray++; }

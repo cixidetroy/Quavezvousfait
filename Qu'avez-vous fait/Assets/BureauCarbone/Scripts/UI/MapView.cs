@@ -47,6 +47,10 @@ namespace BureauCarbone
         public readonly RectTransform Root, Inner;
         readonly ShapeGraphic baseG, edgeG, routeG, litG, targetG, cityG, tripG;
         readonly RectTransform labels;
+        // les noms des villes (playtest du 26 nov.) : le fond sous les trajets et les véhicules, le texte au-dessus de tout ;
+        // reconstruits seulement quand ils changent, pour qu'ils ne clignotent pas
+        readonly RectTransform nameBg, nameText;
+        string namesKey;
         readonly Image border, fog;
 
         public Action<PointerEventData> Clicked;
@@ -115,12 +119,14 @@ namespace BureauCarbone
             var vb = new Rect(0, 0, W, H);
             baseG = UIKit.Shape(Inner, "Fond de carte", 0, 0, W, H, vb);
             edgeG = UIKit.Shape(Inner, "Tronçons", 0, 0, W, H, vb);
+            nameBg = UIKit.Stretch(UIKit.Node("Fond des noms", Inner));
             routeG = UIKit.Shape(Inner, "Trajets", 0, 0, W, H, vb);
             litG = UIKit.Shape(Inner, "Trajet survolé", 0, 0, W, H, vb);
             targetG = UIKit.Shape(Inner, "Ce qu'on peut viser", 0, 0, W, H, vb);
             cityG = UIKit.Shape(Inner, "Villes", 0, 0, W, H, vb);
             tripG = UIKit.Shape(Inner, "Véhicules", 0, 0, W, H, vb);
             labels = UIKit.Stretch(UIKit.Node("Étiquettes", Inner));
+            nameText = UIKit.Stretch(UIKit.Node("Noms des villes", Inner));
         }
 
         // Avec le dessin de Melissa, les villes prennent sa place sur le dessin, et les tronçons y vont tout droit.
@@ -394,7 +400,8 @@ namespace BureauCarbone
             {
                 var c = City(era, h.Hooked.City);
                 string text = h.Hooked.Locked ? "à acheter · " + h.Hooked.Fit.Path.Where(e => !s.EdgeOpen(e)).Sum(e => e.amelioration) + " F"
-                    : "arrive " + era.Weekday(h.Hooked.Fit.Dep + h.Hooked.Fit.Days - 1) + " soir";
+                    : "arrive " + era.Weekday(h.Hooked.Fit.Dep + h.Hooked.Fit.Days - 1) + " soir"
+                        + (h.Card.Smoke > 0 ? " · +" + h.Card.Smoke * s.P.suieParFumee + " Suie" : "");   // playtest du 26 nov. : la Suie se voit à la pose
                 PaperLabel(text, c, c.x < City(era, "bru").x);
             }
             DrawTargets(s, th, h, Time.unscaledTime);
@@ -405,6 +412,7 @@ namespace BureauCarbone
                 foreach (var p in g) Waiting(p, City(era, g.Key), j++);
             }
             // villes
+            var names = new List<(string name, float x, float y, Color bg, float alpha, bool drawn)>();
             foreach (var v in era.villes)
             {
                 var c = new Vector2(v.x, v.y);
@@ -415,7 +423,8 @@ namespace BureauCarbone
                 {
                     // la destination du voyageur au guichet : un cercle bleu (pas de date sur la carte)
                     // quand un ticket est tenu, il passe à l'extérieur : le rond du ticket se trace à l'intérieur
-                    float fr = holdingCard ? 23 : 19;
+                    // (playtest du 26 nov.) il ne touche pas le nom, écrit plus bas
+                    float fr = holdingCard ? 21 : 19;
                     cityG.Circle(c, fr, new Color(FocusBlue.r, FocusBlue.g, FocusBlue.b, holdingCard ? 0.1f : 0.18f));
                     cityG.Ring(c, fr, FocusBlue, holdingCard ? 3 : 4);
                 }
@@ -440,8 +449,7 @@ namespace BureauCarbone
                         else cityG.Disc(c, 7, Color.white, th.Ink, 2.5f);
                     }
                     if (unreachable) cityG.Circle(c, 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
-                    if (focus) FocusName(v.nom, v.x, v.y + FocusNameDy, 20, FocusMark);
-                    else FocusName(v.nom, v.x, v.y + FocusNameDy, 20, new Color(th.Land.r, th.Land.g, th.Land.b, 0.9f), unreachable ? 0.3f : 1f);
+                    names.Add((v.nom, v.x, v.y, focus ? FocusMark : new Color(th.Land.r, th.Land.g, th.Land.b, 1f), unreachable ? 0.3f : 1f, InDrawing(v.cle)));
                     // le dessin a déjà les villes et leurs noms
                     continue;
                 }
@@ -461,6 +469,7 @@ namespace BureauCarbone
                     mark.transform.SetSiblingIndex(t.transform.GetSiblingIndex());
                 }
             }
+            DrawNames(names);
 
             // voyageurs en route : un convoi par trajet parti (ceux qui sont partis ensemble), qui avance chaque nuit
             foreach (var g in s.Trips.GroupBy(tr => tr.Color + "|" + tr.T0 + "|" + tr.Legs[0].Edge.cle))
@@ -785,16 +794,16 @@ namespace BureauCarbone
                 float k = Mathf.Clamp01((now - h.LiftTime - i * 0.1f) / 0.35f);
                 if (k <= 0 && !over) continue;
                 float rot = (cities[i].GetHashCode() & 0xff) / 255f * 180f;
-                targetG.Circle(c, over ? 16 : 12, paper);
-                if (over) targetG.Circle(c, 16, Fade(col, 0.2f));
-                targetG.Polyline(PenOval(c, over ? 17 : 13, over ? 14.5f : 11, rot, over ? 1f : k), over ? 3.2f : 2.2f, col);
+                targetG.Circle(c, over ? 14 : 11, paper);
+                if (over) targetG.Circle(c, 14, Fade(col, 0.2f));
+                targetG.Polyline(PenRound(c, over ? 15 : 12, rot, over ? 1f : k), over ? 3.2f : 2.2f, col);
             }
             if (hk != null && hk.IsEdge && !cities.Contains(hk.City))
             {
                 var c = City(s.Era, hk.City);
-                targetG.Circle(c, 16, paper);
-                targetG.Circle(c, 16, Fade(hk.Locked ? th.Muted : col, 0.2f));
-                targetG.Polyline(PenOval(c, 17, 14.5f, 40, 1f), 3.2f, hk.Locked ? th.Muted : col);
+                targetG.Circle(c, 14, paper);
+                targetG.Circle(c, 14, Fade(hk.Locked ? th.Muted : col, 0.2f));
+                targetG.Polyline(PenRound(c, 15, 40, 1f), 3.2f, hk.Locked ? th.Muted : col);
             }
         }
 
@@ -812,18 +821,18 @@ namespace BureauCarbone
             return pts;
         }
 
-        // Un rond tracé à la plume : un peu ovale et irrégulier, l'angle change d'une ville à l'autre ; k : la part déjà tracée.
-        static List<Vector2> PenOval(Vector2 c, float rx, float ry, float rotDeg, float k)
+        // Un rond tracé à la plume (playtest du 26 nov. : des ronds, plus des ovales) : légèrement irrégulier, il dépasse un peu
+        // son point de départ ; le départ change d'une ville à l'autre ; k : la part déjà tracée.
+        static List<Vector2> PenRound(Vector2 c, float r, float rotDeg, float k)
         {
             var pts = new List<Vector2>();
             int n = 34;
             float turns = 1.1f * Mathf.Clamp01(k), rot = rotDeg * Mathf.Deg2Rad;
             for (int i = 0; i <= n; i++)
             {
-                float u = i / (float)n, an = u * turns * Mathf.PI * 2;
-                float f = 1 + 0.08f * Mathf.Sin(an * 2.3f + rot) + 0.04f * (u - 0.5f);
-                var p = new Vector2(Mathf.Cos(an) * rx * f, Mathf.Sin(an) * ry * f);
-                pts.Add(c + new Vector2(p.x * Mathf.Cos(rot) - p.y * Mathf.Sin(rot), p.x * Mathf.Sin(rot) + p.y * Mathf.Cos(rot)));
+                float u = i / (float)n, an = rot + u * turns * Mathf.PI * 2;
+                float f = 1 + 0.04f * Mathf.Sin(an * 3f + rot) + 0.04f * (u - 0.5f);
+                pts.Add(c + new Vector2(Mathf.Cos(an), Mathf.Sin(an)) * r * f);
             }
             return pts;
         }
@@ -851,10 +860,7 @@ namespace BureauCarbone
         void PaperLabel(string text, Vector2 c, bool west)
         {
             var font = FontLib.Get(FontLib.Caveat);
-            var probe = UIKit.Label(labels, text, font, 19, th.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
-            probe.horizontalOverflow = HorizontalWrapMode.Overflow;
-            float w = UIKit.FitWidth(probe) + 18, h = 26;
-            UnityEngine.Object.Destroy(probe.gameObject);
+            float w = UIKit.TextWidth(text, font, 19, FontStyle.Bold) + 18, h = 26;
             float x = west ? c.x + 26 + w / 2 : c.x - 26 - w / 2;
             var rt = Node("Étiquette de la cible", x, c.y - 6, w, h);
             rt.localEulerAngles = new Vector3(0, 0, 3);
@@ -870,32 +876,38 @@ namespace BureauCarbone
 
         // Bleu = où (23 nov.) : le cercle et le surlignage de la ville du voyageur au guichet.
         static readonly Color FocusBlue = EraTheme.Hex("#3C7FC8"), FocusMark = EraTheme.Hex("#A0C3CE");
-        // Sur le dessin de Melissa, le nom est sous le rond de la ville : on le récrit, surligné, au même endroit.
-        const float FocusNameDy = 23;
+        // Le nom est écrit sous le rond de la ville (playtest du 26 nov.) : assez bas pour que les ronds à la plume et le cercle
+        // bleu ne le touchent pas. Sur la carte de 1840, son fond cache aussi le nom dessiné par Melissa, un peu plus haut.
+        const float NameDy = 34, NameH = 26, DrawnNameTop = 10;
 
         static readonly Color Gold = EraTheme.Hex("#D4A628");
 
-        void FocusName(string name, float x, float y, int size, Color bg, float textAlpha = 1f)
+        // Les noms ne sont refaits que s'ils changent (couleur, gris) : sinon ils restent tels quels, sans clignoter.
+        void DrawNames(List<(string name, float x, float y, Color bg, float alpha, bool drawn)> names)
         {
+            string key = string.Join("|", names.Select(n => n.name + "@" + n.x + "," + n.y + ":" + ColorUtility.ToHtmlStringRGBA(n.bg) + n.alpha + n.drawn));
+            if (key == namesKey) return;
+            namesKey = key;
+            UIKit.Clear(nameBg);
+            UIKit.Clear(nameText);
             var font = FontLib.Get(FontLib.Inter);
-            var probe = UIKit.Label(labels, name, font, size, th.Ink, TextAnchor.MiddleCenter);
-            probe.horizontalOverflow = HorizontalWrapMode.Overflow;
-            float w = UIKit.FitWidth(probe) + 16;
-            UnityEngine.Object.Destroy(probe.gameObject);
-            var mark = UIKit.Rect(labels, "Nom de " + name, bg);
-            UIKit.Place(mark.rectTransform, x - w / 2, y - 13, w, 26);
-            var t = UIKit.LabelAt(labels, name, font, size, Fade(EraTheme.Hex("#111111"), textAlpha), x - w / 2, y - 13, w, 26, TextAnchor.MiddleCenter);
-            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            const int size = 20;
+            foreach (var n in names)
+            {
+                float w = UIKit.TextWidth(n.name, font, size) + 16, y = n.y + NameDy - NameH / 2;
+                float top = n.drawn ? n.y + DrawnNameTop : y;
+                var mark = UIKit.Rect(nameBg, "Nom de " + n.name, n.bg);
+                UIKit.Place(mark.rectTransform, n.x - w / 2, top, w, y + NameH - top);
+                var t = UIKit.LabelAt(nameText, n.name, font, size, Fade(EraTheme.Hex("#111111"), n.alpha), n.x - w / 2, y, w, NameH, TextAnchor.MiddleCenter);
+                t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            }
         }
 
         // Petite étiquette centrée sur (x, y) ; cliquable si onClick n'est pas nul.
         void Badge(float x, float y, string text, Color fill, Color ink, Action onClick)
         {
             var font = FontLib.Get(FontLib.Inter);
-            var probe = UIKit.Label(labels, text, font, 11, ink, TextAnchor.MiddleCenter, FontStyle.Bold);
-            probe.horizontalOverflow = HorizontalWrapMode.Overflow;
-            float w = UIKit.FitWidth(probe) + 14;
-            UnityEngine.Object.Destroy(probe.gameObject);
+            float w = UIKit.TextWidth(text, font, 11, FontStyle.Bold) + 14;
             var box = UIKit.MakeBox(labels, "Étiquette", x - w / 2, y - 10, w, 20, fill, th.Ink, 1.5f, 0, th.Ink);
             var t = UIKit.Label(box.Content, text, font, 11, ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;

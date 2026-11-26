@@ -17,6 +17,7 @@ namespace BureauCarbone
         public GameObject tip;           // étiquette montrée au survol
         public Graphic shadow;           // ombre qui apparaît au survol
         public Action onClick;
+        public Action onEnter, onExit;   // au survol (bordereaux du comptoir : la ville et la date limite du voyageur survolé)
         public bool hold;                // pendant un glisser, le survol ne touche plus à la position
         bool over;
         float k;
@@ -42,9 +43,10 @@ namespace BureauCarbone
         {
             over = true;
             if (toFront) transform.SetAsLastSibling();
+            onEnter?.Invoke();
         }
 
-        public void OnPointerExit(PointerEventData e) => over = false;
+        public void OnPointerExit(PointerEventData e) { over = false; onExit?.Invoke(); }
 
         public void OnPointerClick(PointerEventData e)
         {
@@ -61,6 +63,57 @@ namespace BureauCarbone
             target.localEulerAngles = new Vector3(0, 0, restAngle + angle * s);
             if (tip != null) tip.SetActive(over && !hold);
             if (shadow != null) shadow.color = new Color(0, 0, 0, 0.25f * s);
+        }
+    }
+
+    // Une étiquette au survol, sans rien prendre d'autre : le clic et le glisser passent au parent (tampon du bordereau).
+    public class TipHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        public GameObject tip;
+        public void OnPointerEnter(PointerEventData e) { if (tip != null) tip.SetActive(true); }
+        public void OnPointerExit(PointerEventData e) { if (tip != null) tip.SetActive(false); }
+    }
+
+    // Quelque chose qui appelle doucement (playtest du 26 nov.) : la tasse « Finir la journée » quand la main est vide.
+    public class Beckon : MonoBehaviour
+    {
+        float t;
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            float s = 0.5f - 0.5f * Mathf.Cos(t * Mathf.PI * 2 / 1.4f);
+            transform.localScale = Vector3.one * (1 + 0.07f * s);
+        }
+    }
+
+    // Une Suie qui arrive dans la main (playtest du 26 nov.) : la carte tressaute et grossit un instant.
+    public class Jolt : MonoBehaviour
+    {
+        float t;
+        Vector3 s0;
+        void Start() => s0 = transform.localScale;
+        void Update()
+        {
+            t = Mathf.Min(1, t + Time.unscaledDeltaTime / 0.7f);
+            float k = 1 - t;
+            transform.localScale = s0 * (1 + 0.12f * k);
+            transform.localEulerAngles = new Vector3(0, 0, Mathf.Sin(t * Mathf.PI * 6) * 5 * k);
+            if (t >= 1) { transform.localScale = s0; transform.localEulerAngles = Vector3.zero; Destroy(this); }
+        }
+    }
+
+    // Un nuage de fumée qui gonfle et se dissipe (0,9 s), puis disparaît.
+    public class Puff : MonoBehaviour
+    {
+        float t;
+        CanvasGroup cg;
+        void Start() { cg = gameObject.AddComponent<CanvasGroup>(); cg.blocksRaycasts = false; }
+        void Update()
+        {
+            t = Mathf.Min(1, t + Time.unscaledDeltaTime / 0.9f);
+            transform.localScale = Vector3.one * Mathf.Lerp(0.7f, 1.25f, t);
+            cg.alpha = 0.9f * (1 - t * t);
+            if (t >= 1) Destroy(gameObject);
         }
     }
 

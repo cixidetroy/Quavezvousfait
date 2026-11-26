@@ -13,7 +13,7 @@ namespace BureauCarbone
     public static class EveningChoiceView
     {
         const float TW = 513, TH = 193;                       // billet affiché
-        static readonly Color Light = EraTheme.Hex("#F3EFE4"), Ink = EraTheme.Hex("#111111"), HeaderBg = EraTheme.Hex("#EFE9DB");
+        public static readonly Color Light = EraTheme.Hex("#F3EFE4"), Ink = EraTheme.Hex("#111111"), HeaderBg = EraTheme.Hex("#EFE9DB");
 
         // centre et inclinaison de chaque billet (A, B, C) ; B passe devant les deux autres
         static readonly Vector2[] Centers = { new Vector2(73 + TW / 2, 380 + TH / 2), new Vector2(543 + TW / 2, 340 + TH / 2), new Vector2(1013 + TW / 2, 380 + TH / 2) };
@@ -95,7 +95,7 @@ namespace BureauCarbone
         }
 
         // « Mardi 3 mars 1840, le soir » / « Choisissez un billet », sur un papier légèrement penché
-        static void Header(RectTransform root, string date)
+        public static void Header(RectTransform root, string date, string titleText = "Choisissez un billet")
         {
             const float w = 480, h = 146;
             var box = UIKit.Node("Titre du soir", root);
@@ -108,7 +108,7 @@ namespace BureauCarbone
             UIKit.Stretch(UIKit.Rect(box, "Papier", HeaderBg).rectTransform, 3, 3, 3, 3);
             var caveat = FontLib.Get(FontLib.Caveat);
             UIKit.LabelAt(box, date, caveat, 28, Ink, 0, 20, w, 36, TextAnchor.MiddleCenter);
-            var title = UIKit.LabelAt(box, "Choisissez un billet", TitleScreen.Font("Caveat-Bold", FontLib.Caveat), 54, Ink, 0, 58, w, 66, TextAnchor.MiddleCenter);
+            var title = UIKit.LabelAt(box, titleText, TitleScreen.Font("Caveat-Bold", FontLib.Caveat), 54, Ink, 0, 58, w, 66, TextAnchor.MiddleCenter);
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
 
@@ -122,7 +122,7 @@ namespace BureauCarbone
         // 1960 : les tampons dessinés (objets/tampon_dore, tampon_argente), fournis par l'écran de jeu ; null : tampon dessiné en code.
         public static Func<bool, Art> StampArt;
 
-        static void Stamp(RectTransform slot, bool rare)
+        public static void Stamp(RectTransform slot, bool rare)
         {
             const float d = 26;
             var art = StampArt?.Invoke(rare);
@@ -142,7 +142,7 @@ namespace BureauCarbone
         }
 
         // Bouton du deck : une icône de cartes et le nombre de cartes ; il ouvre la liste du deck.
-        static void DeckButton(RectTransform root, int count, Action onDeck)
+        public static void DeckButton(RectTransform root, int count, Action onDeck)
         {
             const float w = 122, h = 66;
             var rt = UIKit.Place(UIKit.Node("Bouton deck", root), 60, 790, w, h);
@@ -164,15 +164,16 @@ namespace BureauCarbone
         }
 
         // « Passer » (trait pointillé, sans fond) ou « Valider » (fond clair).
-        static GameObject LightButton(RectTransform root, string label, float x, float y, bool filled, Action onClick)
+        public static GameObject LightButton(RectTransform root, string label, float x, float y, bool filled, Action onClick, float w = 130, int size = 30)
         {
-            const float w = 130, h = 56;
+            const float h = 56;
             var rt = UIKit.Place(UIKit.Node("Bouton " + label, root), x, y, w, h);
             var g = UIKit.Shape(rt, "Cadre", 0, 0, w, h, new Rect(0, 0, w, h));
             var pts = RoundRect(1.5f, 1.5f, w - 3, h - 3, 14);
             if (filled) g.Polygon(pts, Light);
             g.Polyline(pts, 3, Light, filled ? 0 : 9, filled ? 0 : 6, true);
-            UIKit.LabelAt(rt, label, TitleScreen.Font("Caveat-Bold", FontLib.Caveat), 30, filled ? Ink : Light, 0, 0, w, h, TextAnchor.MiddleCenter);
+            var t = UIKit.LabelAt(rt, label, TitleScreen.Font("Caveat-Bold", FontLib.Caveat), size, filled ? Ink : Light, 6, 0, w - 12, h, TextAnchor.MiddleCenter);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = size;
             Clickable(rt, onClick);
             return rt.gameObject;
         }

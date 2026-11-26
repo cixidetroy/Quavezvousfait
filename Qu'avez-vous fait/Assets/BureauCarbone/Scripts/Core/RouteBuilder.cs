@@ -234,7 +234,7 @@ namespace BureauCarbone
         }
 
         // Les départs de chaque tronçon, à la suite, depuis le départ du trajet.
-        static void Recompute(Route r)
+        public static void Recompute(Route r)
         {
             int dep = r.StartDay;
             foreach (var l in r.Legs) { l.Dep = dep; dep += l.Days; }

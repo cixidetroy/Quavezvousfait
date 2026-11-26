@@ -381,7 +381,7 @@ namespace BureauCarbone
         {
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
-            lettersRead.Clear(); lastFront = null; letterOpen = false;
+            lettersRead.Clear(); lastFront = null; letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
             carnetShown = false;
             BuildBoard();
             Say(null); // pas de consigne à l'écran (23 nov.) : le tuto sera repensé, sans texte
@@ -479,7 +479,9 @@ namespace BureauCarbone
             if (ghost == null) { hold.Card = selCard; hold.Pax = selPax; }
             // la ville du voyageur au guichet, entourée en bleu (23 nov.)
             // (une fois la lettre fermée : pendant la lecture, la ville reste dans le noir) ; au survol d'un trajet, sa destination
-            hold.Focus = s.Phase == Phase.Day && !letterOpen ? WaitingRoom.Counter(s)?.Ville : null;
+            // refonte de 1840 : au survol d'un bordereau, la ville du voyageur survolé
+            if (hoverPax != null && !s.Waiting.Contains(hoverPax)) hoverPax = null;
+            hold.Focus = s.Phase == Phase.Day && !letterOpen ? (hoverPax ?? WaitingRoom.Counter(s))?.Ville : null;
             map.Render(s, th, hold);
         }
 
@@ -567,6 +569,7 @@ namespace BureauCarbone
             TrackCounter();
             RenderLetter();
             if (s.Phase == Phase.End) return;
+            if (Wide) { RenderCounterRow(); RenderBench(); return; }
             var front = WaitingRoom.Counter(s);
             var queue = s.Waiting.Where(t => !t.OnBench).ToList();
             if (front != null) { queue.Remove(front); queue.Insert(0, front); }
@@ -639,6 +642,7 @@ namespace BureauCarbone
 
         void TrackCounter()
         {
+            if (Wide) { letterOpen = Reading != null; return; }
             var f = s != null && s.Phase == Phase.Day ? WaitingRoom.Counter(s) : null;
             if (f == lastFront) return;
             lastFront = f;
@@ -647,22 +651,55 @@ namespace BureauCarbone
 
         public bool LetterOpen => letterOpen;
 
+        // ---- refonte de 1840 (A) : toute la journée au comptoir. Le matin, les voyageurs entrent l'un après l'autre et leur
+        // lettre s'ouvre ; refermée, leur bordereau reste sur le comptoir, à côté des autres.
+        bool Wide => s != null && s.Era.comptoirEntier;
+        Traveler reopened;    // une lettre déjà lue, rouverte par son enveloppe
+        Traveler hoverPax;    // le bordereau survolé : sa ville et sa date limite, sans le choisir
+        readonly Dictionary<Traveler, Rect> slots = new Dictionary<Traveler, Rect>();             // la place de chaque bordereau
+        readonly Dictionary<Traveler, GameObject> envelopes = new Dictionary<Traveler, GameObject>();
+
+        // La lettre ouverte : celle qu'on a rouverte, sinon le premier voyageur pas encore lu, dans l'ordre d'arrivée.
+        Traveler Reading
+        {
+            get
+            {
+                if (!Wide) return letterOpen ? WaitingRoom.Counter(s) : null;
+                if (s.Phase != Phase.Day) return null;
+                if (reopened != null && s.Waiting.Contains(reopened)) return reopened;
+                return s.Waiting.Where(t => !lettersRead.Contains(t)).OrderBy(t => t.Uid).FirstOrDefault();
+            }
+        }
+
         // La lettre se replie : elle file vers l'enveloppe ; le voile se lève et le guichet reprend sa place dans la salle.
+        // Avec le comptoir entier, la lettre du voyageur suivant s'ouvre, jusqu'au dernier.
         void CloseLetter()
         {
             if (!letterOpen) return;
-            letterOpen = false;
+            var reader = Reading;
+            if (Wide)
+            {
+                if (reopened != null) reopened = null;
+                else if (reader != null) lettersRead.Add(reader);
+                letterOpen = Reading != null;
+            }
+            else letterOpen = false;
             var holder = letterLayer != null ? letterLayer.Find("Lettre") : null;
             var node = holder != null && holder.childCount > 0 ? holder.GetChild(0) as RectTransform : null;
             if (node != null) node.SetParent(dragLayer, true);
             RenderRoom();
             RenderMap();
-            if (node != null) node.gameObject.AddComponent<FoldAway>().target = envelope != null ? envelope.transform.position : node.position;
+            RenderCash();
+            var env = Wide ? (reader != null && envelopes.TryGetValue(reader, out var e) ? e : null) : envelope;
+            if (node != null) node.gameObject.AddComponent<FoldAway>().target = env != null ? env.transform.position : node.position;
         }
 
-        void OpenLetter()
+        void OpenLetter() => OpenLetterOf(WaitingRoom.Counter(s));
+
+        void OpenLetterOf(Traveler t)
         {
-            if (!Playing || WaitingRoom.Counter(s) == null) return;
+            if (!Playing || t == null) return;
+            if (Wide) reopened = t;
             letterOpen = true;
             RenderRoom();
             RenderMap();
@@ -674,7 +711,7 @@ namespace BureauCarbone
             if (letterLayer == null) return;
             UIKit.Clear(letterLayer);
             litLayer = null;
-            var t = s != null ? WaitingRoom.Counter(s) : null;
+            var t = s != null ? (Wide ? Reading : WaitingRoom.Counter(s)) : null;
             if (!letterOpen || t == null || s.Phase != Phase.Day) return;
 
             // le voile sépia foncé sur tout l'écran, carte comprise ; un clic dessus referme la lettre
@@ -822,6 +859,10 @@ namespace BureauCarbone
             }
             UIKit.LabelAt(stamp, t.Cas.billet + " F", Serif, 24, DueRed, 0, t.Prime > 0 ? 10 : 18, 70, 30, TextAnchor.MiddleCenter);
             if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Serif, 16, DueRed, 0, 38, 70, 20, TextAnchor.MiddleCenter);
+            // au survol (playtest du 26 nov., proposé) : ce que veut dire le tampon, sur un petit papier crème
+            UIKit.Stretch(UIKit.Rect(stamp, "Zone", Color.clear, true).rectTransform);
+            var stampTip = Tip(box, StampText(t), stamp.anchoredPosition.x, -stamp.anchoredPosition.y - 38, Ink, true);
+            stamp.gameObject.AddComponent<TipHover>().tip = stampTip.gameObject;
 
             if (t.NightsOnBench > 0) DepuisHier(box, x0, bh - 32);
             Draggable(box, t);
@@ -851,6 +892,148 @@ namespace BureauCarbone
             envelope.SetActive(!letterOpen);
 
             CounterButtons(t);
+        }
+
+        // L'étiquette du tampon du prix (texte proposé, à valider par Sophie).
+        public static string StampText(Traveler t) =>
+            "billet " + t.Cas.billet + " F" + (t.Prime > 0 ? " · bonus +" + t.Prime + " F s’il arrive à l’heure" : " · pas de bonus");
+
+        // ---- le comptoir entier (refonte de 1840, A) : les bordereaux côte à côte, un peu en éventail, le portrait au-dessus.
+        // Un clic choisit le voyageur (il passe au premier plan, sa ville en bleu, sa date en rouge) ; le survol montre sa ville
+        // et sa date sans le choisir ; on le glisse sur un véhicule. « Revenez demain » vaut pour le voyageur choisi.
+        const float RowX0 = 300, RowX1 = 962, RowSlipW = 150, RowSlipH = 150, RowFaceH = 116, RowBottom = 892;
+
+        void RenderCounterRow()
+        {
+            slots.Clear();
+            envelopes.Clear();
+            counter = room;
+            var reading = letterOpen ? Reading : null;
+            var row = s.Waiting.Where(t => !t.OnBench && (lettersRead.Contains(t) || t == reading)).OrderBy(t => t.Uid).ToList();
+            var sel = WaitingRoom.Counter(s);
+            if (row.Count == 0)
+            {
+                if (s.Phase == Phase.Day && !letterOpen)
+                    UIKit.LabelAt(room, "Personne au guichet : tout le monde est servi.", Hand, 28, Ink, RowX0, 720, RowX1 - RowX0, 120, TextAnchor.MiddleCenter);
+                return;
+            }
+            int n = row.Count;
+            float step = n == 1 ? 0 : Mathf.Min(RowSlipW + 16, (RowX1 - RowX0 - RowSlipW) / (n - 1));
+            float x0 = RowX0 + (RowX1 - RowX0 - (RowSlipW + step * (n - 1))) / 2;
+            // le voyageur choisi passe devant les autres
+            var order = Enumerable.Range(0, n).OrderBy(i => row[i] == sel ? 1 : 0).ToList();
+            foreach (int i in order)
+            {
+                var t = row[i];
+                bool lit = t == reading && litLayer != null;
+                RowSlip(t, x0 + i * step, t == sel && !letterOpen, lit ? litLayer : room);
+            }
+            // les deux pancartes du bout du comptoir (26 nov.) : « Oust » renvoie le voyageur choisi (refusé : billet 0, bonus 0),
+            // « Revenez demain » l'envoie sur le banc
+            if (sel != null && !letterOpen)
+                Sign("Oust", 962, 788, -4, true, () => { if (Playing) Apply(WaitingRoom.Refuse(s, WaitingRoom.Counter(s))); });
+            if (sel != null && !letterOpen)
+                Sign("Revenez demain", 968, 842, 3, WaitingRoom.CanBench(s, sel, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, WaitingRoom.Counter(s))); }, Desk("pancarte_revenez"));
+        }
+
+        void RowSlip(Traveler t, float x, bool selected, Transform parent)
+        {
+            float w = RowSlipW, h = RowSlipH, top = RowBottom - h - RowFaceH;
+            var group = UIKit.Place(UIKit.Node("Voyageur " + t.Who, parent), x, top, w, RowFaceH + h);
+            slots[t] = new Rect(x, RowBottom - h, w, h);
+
+            // le portrait, posé sur le bordereau
+            var a = Face(t);
+            var fr = Fit(a, 0, 0, w, RowFaceH + 8, 0.5f, 1f);
+            var face = DrawAt(group, a, fr, "Portrait de " + t.Who);
+            face.raycastTarget = true;
+
+            // le bordereau, un peu penché (le voyageur choisi : droit, liseré bleu)
+            var box = UIKit.Node("Bordereau de " + t.Who, group);
+            box.anchorMin = box.anchorMax = new Vector2(0, 1);
+            box.pivot = new Vector2(0.5f, 0.5f);
+            box.sizeDelta = new Vector2(w, h);
+            box.anchoredPosition = new Vector2(w / 2, -(RowFaceH + h / 2));
+            box.localEulerAngles = new Vector3(0, 0, selected ? 0 : ((t.Uid * 7) % 5 - 2) * 1.3f);
+            UIKit.Stretch(UIKit.Rect(box, "Ombre", new Color(0, 0, 0, selected ? 0.28f : 0.15f)).rectTransform, 4, 6, -4, -6);
+            UIKit.Stretch(UIKit.Rect(box, "Bord", selected ? CityRing : Ink, true).rectTransform);
+            UIKit.Stretch(UIKit.Rect(box, "Papier", selected ? Color.Lerp(SlipPaper, CityMark, 0.25f) : SlipPaper).rectTransform, selected ? 4 : 2.5f, selected ? 4 : 2.5f, selected ? 4 : 2.5f, selected ? 4 : 2.5f);
+
+            const float pad = 9;
+            var grey = EraTheme.Hex("#333333");
+            UIKit.LabelAt(box, "N° " + SlipNumber(t), Ui, 11, grey, pad, 5, 70, 16, TextAnchor.MiddleLeft);
+            var name = UIKit.LabelAt(box, t.Who, Ui, 14, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, 20, w - 2 * pad, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
+            name.horizontalOverflow = HorizontalWrapMode.Overflow;
+            while (name.fontSize > 9 && UIKit.FitWidth(name) > w - 2 * pad) name.fontSize--;
+            UIKit.Place(UIKit.Rect(box, "Trait", Ink).rectTransform, pad, 42, w - 2 * pad, 1.5f);
+
+            // Pour : la ville surlignée en bleu ; Avant : la date limite
+            UIKit.LabelAt(box, "Pour", Ui, 11, grey, pad, 47, 40, 26, TextAnchor.MiddleLeft);
+            var city = UIKit.LabelAt(box, s.Era.NomVille(t.Ville), Serif, 20, Ink, pad + 34, 47, w - 2 * pad - 34, 26, TextAnchor.MiddleRight);
+            city.horizontalOverflow = HorizontalWrapMode.Overflow;
+            while (city.fontSize > 12 && UIKit.FitWidth(city) > w - 2 * pad - 38) city.fontSize--;
+            float mw = UIKit.FitWidth(city) + 8;
+            var mark = UIKit.Rect(box, "Surligné", CityMark);
+            UIKit.Place(mark.rectTransform, w - pad - mw + 4, 50, mw, 21);
+            mark.transform.SetSiblingIndex(city.transform.GetSiblingIndex());
+            UIKit.LabelAt(box, "Avant", Ui, 11, grey, pad, 76, 40, 26, TextAnchor.MiddleLeft);
+            var due = UIKit.LabelAt(box, DayAndDate(t.Delai), Serif, 18, DueRed, pad + 34, 76, w - 2 * pad - 34, 26, TextAnchor.MiddleRight);
+            due.horizontalOverflow = HorizontalWrapMode.Overflow;
+            while (due.fontSize > 11 && UIKit.FitWidth(due) > w - 2 * pad - 38) due.fontSize--;
+
+            // en bas : les places (un groupe), « Depuis hier », et le tampon du prix
+            float by = 108;
+            if (t.Places > 1) UIKit.LabelAt(box, RouteBuilder.Places(t.Places), Ui, 12, Ink, pad, by, 70, 18, TextAnchor.MiddleLeft, FontStyle.Bold);
+            if (t.NightsOnBench > 0)
+            {
+                var tag = UIKit.MakeBox(box, "Depuis hier", pad, by + 20, 70, 16, th.Bad, th.Bad, 0, 0, th.Ink);
+                UIKit.Stretch(UIKit.Label(tag.Content, "Depuis hier", Ui, 10, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+            }
+            var stamp = UIKit.Node("Tampon du prix", box);
+            stamp.anchorMin = stamp.anchorMax = new Vector2(0, 1);
+            stamp.pivot = new Vector2(0.5f, 0.5f);
+            stamp.sizeDelta = new Vector2(54, 54);
+            stamp.anchoredPosition = new Vector2(w - 34, -(h - 29));
+            stamp.localEulerAngles = new Vector3(0, 0, 8);
+            var ring = UIKit.Stretch(UIKit.Node("Cercle", stamp)).gameObject.AddComponent<ShapeGraphic>();
+            ring.viewBox = new Rect(0, 0, 54, 54);
+            ring.Ring(new Vector2(27, 27), 25, DueRed, 2.2f);
+            UIKit.LabelAt(stamp, t.Cas.billet + " F", Serif, 19, DueRed, 0, t.Prime > 0 ? 7 : 14, 54, 24, TextAnchor.MiddleCenter);
+            if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Serif, 14, DueRed, 0, 29, 54, 17, TextAnchor.MiddleCenter);
+            UIKit.Stretch(UIKit.Rect(stamp, "Zone", Color.clear, true).rectTransform);
+            var stampTip = Tip(box, StampText(t), stamp.anchoredPosition.x, -stamp.anchoredPosition.y - 30, Ink, true);
+            stamp.gameObject.AddComponent<TipHover>().tip = stampTip.gameObject;
+
+            // l'enveloppe, sur le coin : elle rouvre la lettre
+            var env = UIKit.Node("Enveloppe", box);
+            env.anchorMin = env.anchorMax = new Vector2(0, 1);
+            env.pivot = new Vector2(0.5f, 0.5f);
+            env.sizeDelta = new Vector2(34, 24);
+            env.anchoredPosition = new Vector2(w - 10, 0);
+            env.localEulerAngles = new Vector3(0, 0, 12);
+            UIKit.Stretch(UIKit.Rect(env, "Zone", Color.clear, true).rectTransform);
+            var eg = UIKit.Stretch(UIKit.Node("Dessin", env)).gameObject.AddComponent<ShapeGraphic>();
+            eg.viewBox = new Rect(0, 0, 34, 24);
+            eg.Box(1.5f, 1.5f, 31, 21, LetterPaper, Ink, 2f);
+            eg.Polyline(new[] { new Vector2(2, 3), new Vector2(17, 14), new Vector2(32, 3) }, 2f, Ink);
+            var ev = env.gameObject.AddComponent<TitleHover>();
+            ev.enter = () => env.localScale = Vector3.one * 1.15f;
+            ev.exit = () => env.localScale = Vector3.one;
+            ev.click = () => OpenLetterOf(t);
+            envelopes[t] = env.gameObject;
+            env.gameObject.SetActive(!(letterOpen && Reading == t));
+
+            // au survol : sa ville et sa date limite (sans le choisir) ; le bordereau monte un peu
+            var hv = Hover.On(group);
+            hv.offset = new Vector2(0, selected ? 6 : 10);
+            hv.scale = 1.03f;
+            hv.toFront = true;
+            if (selected) group.anchoredPosition += new Vector2(0, 8);
+            hv.basePos = group.anchoredPosition;
+            // (pas pendant un glisser : redessiner la carte détruirait ce qu'on tient)
+            hv.onEnter = () => { if (s == null || ghost != null || hold.Card != null || hold.Pax != null || hold.DragFrom != null) return; hoverPax = t; RenderMap(); RenderCash(); };
+            hv.onExit = () => { if (hoverPax != t) return; hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); } };
+            Draggable(group, t);
         }
 
         // « 014 » pour le dossier D14 du GDD ; sinon le numéro du voyageur.
@@ -1064,7 +1247,9 @@ namespace BureauCarbone
             selCard = null; hold.Card = null;
             if (armed != null) { var a = armed; armed = null; Apply(DayFlow.PlayAction(s, a, t)); return; }
             WaitingRoom.Call(s, t); // une personne de la file cliquée passe au guichet
-            selPax = selPax == t ? null : t;
+            // comptoir entier (refonte de 1840) : un clic choisit le voyageur, il le reste jusqu'au choix d'un autre
+            selPax = Wide ? (s.Waiting.Contains(t) ? t : null) : selPax == t ? null : t;
+            hoverPax = null;
             // pas de consigne à l'écran (23 nov.)
             Say(null);
             RenderAll();
@@ -1131,6 +1316,10 @@ namespace BureauCarbone
                     if (sh != null) sh.color = new Color(0, 0, 0, 0.3f);
                 }
                 else if (selCard != null) Group(rt.gameObject).alpha = 0.55f;   // les autres tickets pâlissent
+                // playtest du 26 nov. : une Suie qui vient d'arriver dans la main lâche un nuage de fumée
+                if (c.Kind == CardKind.Suie && suieSeen.Add(c) && !Instant) SootPuff(rt, TicketW, TicketH);
+                // refonte de 1840 (D) : le trombone, pour garder la carte demain
+                if (s.Era.cartesGardees > 0 && c.Playable && s.Phase == Phase.Day) PaperClip(rt, c);
                 // survol : le ticket avance de 14 px vers la carte, grossit de 5 %, prend une ombre, passe devant les autres
                 var hv = Hover.On(rt);
                 hv.offset = new Vector2(-14, 0);
@@ -1178,6 +1367,118 @@ namespace BureauCarbone
                 }
             }
             if (n == 0) UIKit.LabelAt(hand, "Ta main est vide.", Hand, 30, th.Muted, HandX, HandY + 60, TicketW, 40);
+        }
+
+        // Le trombone (refonte de 1840, D, proposé) : sur le bord haut du ticket, pâle ; un clic l'accroche (la carte reste en
+        // main ce soir), un autre le retire. Un seul à la fois : en accrocher un autre déplace le premier.
+        void PaperClip(RectTransform ticket, Card c)
+        {
+            bool kept = s.Kept.Contains(c);
+            var rt = UIKit.Node("Trombone de " + c.Name, ticket);
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(30, 64);
+            rt.anchoredPosition = new Vector2(TicketW - 46, -4);
+            rt.localEulerAngles = new Vector3(0, 0, kept ? -8 : 0);
+            UIKit.Stretch(UIKit.Rect(rt, "Zone", Color.clear, true).rectTransform);
+            var g = UIKit.Stretch(UIKit.Node("Dessin", rt)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, 30, 64);
+            g.raycastTarget = false;
+            var col = kept ? EraTheme.Hex("#4A4F57") : new Color(Ink.r, Ink.g, Ink.b, 0.4f);
+            g.Polyline(ClipPath(), kept ? 3f : 2.5f, col);
+            var tip = Tip(rt, kept ? "Gardée pour demain" : "Garder pour demain", 15, -2, Ink, true);
+            var hv = rt.gameObject.AddComponent<TitleHover>();
+            hv.enter = () => { if (tip != null) tip.gameObject.SetActive(true); rt.localScale = Vector3.one * 1.15f; };
+            hv.exit = () => { if (tip != null) tip.gameObject.SetActive(false); rt.localScale = Vector3.one; };
+            hv.click = () => { if (Playing) Apply(DayFlow.Keep(s, c)); };
+        }
+
+        // Un trombone dans un cadre de 30 x 64 : deux boucles l'une dans l'autre.
+        static List<Vector2> ClipPath()
+        {
+            var p = new List<Vector2>();
+            void Arc(Vector2 c, float r, float a0, float a1)
+            {
+                for (int i = 0; i <= 8; i++) { float a = Mathf.Lerp(a0, a1, i / 8f) * Mathf.Deg2Rad; p.Add(c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r); }
+            }
+            p.Add(new Vector2(7, 46));
+            Arc(new Vector2(15, 12), 8, 180, 360);     // haut de la grande boucle (y vers le bas)
+            p.Add(new Vector2(23, 52));
+            Arc(new Vector2(17, 52), 6, 0, 180);       // bas
+            p.Add(new Vector2(11, 18));
+            Arc(new Vector2(15, 18), 4, 180, 360);
+            p.Add(new Vector2(19, 44));
+            return p;
+        }
+
+        // ---- d'où vient la Suie (playtest du 26 nov.)
+        readonly HashSet<Card> suieSeen = new HashSet<Card>();
+        List<(Vector2 from, int n)> pendingSoot = new List<(Vector2, int)>();
+
+        // Des taches de suie grises, posées sur (w x h), qui gonflent et se dissipent.
+        static void SootPuff(Transform parent, float w, float h)
+        {
+            var rt = UIKit.Stretch(UIKit.Node("Fumée", parent));
+            var g = rt.gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, w, h);
+            g.raycastTarget = false;
+            var rng = new System.Random(7);
+            for (int i = 0; i < 9; i++)
+                g.Circle(new Vector2((float)rng.NextDouble() * w, (float)rng.NextDouble() * h), 24 + (float)rng.NextDouble() * 30, new Color(0.17f, 0.17f, 0.17f, 0.55f));
+            rt.gameObject.AddComponent<Puff>();
+        }
+
+        // Avant le soir : les trajets qui partiront et la Suie qu'ils feront, depuis la place de leur véhicule.
+        void NoteSoot()
+        {
+            pendingSoot.Clear();
+            if (Instant) return;
+            foreach (var r in s.Routes.Where(x => x.Pax.Count > 0))
+            {
+                int n = r.Legs.Select(l => l.Card).Distinct().Sum(c => c.Smoke) * s.P.suieParFumee;
+                var veh = FindByName("Véhicule du trajet " + r.Id);
+                if (n > 0 && veh != null) pendingSoot.Add((dragLayer.InverseTransformPoint(veh.TransformPoint(veh.rect.center)), n));
+            }
+        }
+
+        // La nuit : la suie de chaque trajet parti vole de son véhicule jusqu'à la tache près de la caisse, qui tressaute.
+        IEnumerator SootFx()
+        {
+            if (pendingSoot.Count == 0) yield break;
+            var spot = FindByName("Tache de suie");
+            if (spot == null) { pendingSoot.Clear(); yield break; }
+            Vector2 to = dragLayer.InverseTransformPoint(spot.TransformPoint(spot.rect.center));
+            var flying = new List<(RectTransform rt, Vector2 from, float delay)>();
+            for (int i = 0; i < pendingSoot.Count; i++)
+            {
+                var blot = Float(UIKit.Node("Suie qui vole", dragLayer));
+                blot.sizeDelta = new Vector2(46, 40);
+                var g = UIKit.Stretch(UIKit.Node("Tache", blot)).gameObject.AddComponent<ShapeGraphic>();
+                g.viewBox = new Rect(0, 0, 46, 40);
+                var c = new Vector2(23, 20);
+                g.Circle(c, 12, EraTheme.Hex("#2B2B2B"));
+                foreach (var (dx, dy, rr) in new[] { (-10f, -6f, 6f), (10f, -8f, 5f), (11f, 7f, 6f), (-9f, 9f, 5f) })
+                    g.Circle(c + new Vector2(dx, dy), rr, EraTheme.Hex("#2B2B2B"));
+                UIKit.Stretch(UIKit.Label(blot, "+" + pendingSoot[i].n, Ui, 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+                blot.anchoredPosition = pendingSoot[i].from;
+                flying.Add((blot, pendingSoot[i].from, i * 0.25f));
+            }
+            pendingSoot.Clear();
+            float t0 = Time.unscaledTime, dur = 0.8f, end = flying[flying.Count - 1].delay + dur;
+            while (Time.unscaledTime - t0 < end)
+            {
+                float now = Time.unscaledTime - t0;
+                foreach (var f in flying)
+                {
+                    if (f.rt == null) continue;
+                    float k = Mathf.Clamp01((now - f.delay) / dur), e = k * k * (3 - 2 * k);
+                    f.rt.anchoredPosition = Vector2.Lerp(f.from, to, e) + new Vector2(0, Mathf.Sin(e * Mathf.PI) * 70);
+                    f.rt.localScale = Vector3.one * Mathf.Lerp(1.2f, 0.8f, e);
+                    if (k >= 1) { UnityEngine.Object.Destroy(f.rt.gameObject); if (spot != null && spot.GetComponent<Jolt>() == null) spot.gameObject.AddComponent<Jolt>(); }
+                }
+                yield return null;
+            }
+            foreach (var f in flying) if (f.rt != null) UnityEngine.Object.Destroy(f.rt.gameObject);
         }
 
         // Dessins des tickets de 1840 de Melissa, par nom de transport (dossier « ticket_vehicule »).
@@ -1430,37 +1731,54 @@ namespace BureauCarbone
         }
 
         public void SkipFx() { if (boardFx) skipFx = true; }
+        const float DepartPause = 1f;
 
         IEnumerator BoardFxRun(Traveler t, Route r)
         {
             boardFx = true; skipFx = false;
+            // comptoir entier (refonte de 1840) : le bordereau part de sa place, les autres restent visibles
+            bool wide = Wide && slots.ContainsKey(t);
+            var sr = wide ? slots[t] : new Rect(BubbleX, BubbleY, BubbleW, BubbleH);
             var roomCg = Group(room.gameObject);
-            roomCg.alpha = 0;   // le suivant n'entre qu'à la fin
+            if (!wide) roomCg.alpha = 0;   // le suivant n'entre qu'à la fin
             // une copie du bordereau, à sa place
             // (pivot en bas : il se plie vers le comptoir)
             var slip = UIKit.Node("Bordereau qui part", board);
             slip.anchorMin = slip.anchorMax = new Vector2(0, 1);
             slip.pivot = new Vector2(0.5f, 0f);
-            slip.sizeDelta = new Vector2(BubbleW, BubbleH);
-            slip.anchoredPosition = new Vector2(BubbleX + BubbleW / 2, -(BubbleY + BubbleH));
+            slip.sizeDelta = new Vector2(sr.width, sr.height);
+            slip.anchoredPosition = new Vector2(sr.x + sr.width / 2, -sr.yMax);
             UIKit.Stretch(UIKit.Rect(slip, "Bord", Ink).rectTransform);
             UIKit.Stretch(UIKit.Rect(slip, "Papier", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform, 3, 3, 3, 3);
-            UIKit.LabelAt(slip, "BORDEREAU N° " + SlipNumber(t) + " · " + t.Who, Ui, 11, EraTheme.Hex("#333333"), 16, 10, BubbleW - 32, 24, TextAnchor.MiddleLeft);
-            UIKit.Place(UIKit.Rect(slip, "Trait", Ink).rectTransform, 16, 36, BubbleW - 32, 2);
-            string[] labels = { "Pour", "Avant", "Places" };
-            string[] values = { s.Era.NomVille(t.Ville), DayAndDate(t.Delai), t.Places.ToString() };
-            for (int i = 0; i < 3; i++)
+            Vector2[] check;
+            if (wide)
             {
-                UIKit.LabelAt(slip, labels[i], Ui, 14, EraTheme.Hex("#333333"), 16, 44 + i * 38, 70, 32, TextAnchor.MiddleLeft);
-                UIKit.LabelAt(slip, values[i], Serif, 23, Ink, 76, 44 + i * 38, BubbleW - 92, 32, TextAnchor.MiddleRight);
+                UIKit.LabelAt(slip, t.Who, Ui, 12, EraTheme.Hex("#333333"), 9, 14, sr.width - 18, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
+                UIKit.Place(UIKit.Rect(slip, "Trait", Ink).rectTransform, 9, 42, sr.width - 18, 1.5f);
+                UIKit.LabelAt(slip, s.Era.NomVille(t.Ville), Serif, 20, Ink, 9, 47, sr.width - 18, 26, TextAnchor.MiddleRight);
+                UIKit.LabelAt(slip, DayAndDate(t.Delai), Serif, 18, DueRed, 9, 76, sr.width - 18, 26, TextAnchor.MiddleRight);
+                check = new[] { new Vector2(14, 58), new Vector2(24, 68), new Vector2(44, 46) };
             }
-            var pen = UIKit.Shape(slip, "Coche", 0, 0, BubbleW, BubbleH, new Rect(0, 0, BubbleW, BubbleH));
-            var check = new[] { new Vector2(60, 62), new Vector2(70, 72), new Vector2(92, 48) };
+            else
+            {
+                UIKit.LabelAt(slip, "BORDEREAU N° " + SlipNumber(t) + " · " + t.Who, Ui, 11, EraTheme.Hex("#333333"), 16, 10, BubbleW - 32, 24, TextAnchor.MiddleLeft);
+                UIKit.Place(UIKit.Rect(slip, "Trait", Ink).rectTransform, 16, 36, BubbleW - 32, 2);
+                string[] labels = { "Pour", "Avant", "Places" };
+                string[] values = { s.Era.NomVille(t.Ville), DayAndDate(t.Delai), t.Places.ToString() };
+                for (int i = 0; i < 3; i++)
+                {
+                    UIKit.LabelAt(slip, labels[i], Ui, 14, EraTheme.Hex("#333333"), 16, 44 + i * 38, 70, 32, TextAnchor.MiddleLeft);
+                    UIKit.LabelAt(slip, values[i], Serif, 23, Ink, 76, 44 + i * 38, BubbleW - 92, 32, TextAnchor.MiddleRight);
+                }
+                check = new[] { new Vector2(60, 62), new Vector2(70, 72), new Vector2(92, 48) };
+            }
+            var pen = UIKit.Shape(slip, "Coche", 0, 0, sr.width, sr.height, new Rect(0, 0, sr.width, sr.height));
 
             // le médaillon, du comptoir jusqu'au véhicule
             var med = MedallionGhost(t);
             med.SetParent(dragLayer, false);
-            Vector2 from = dragLayer.InverseTransformPoint(board.TransformPoint(new Vector3(680 - SW / 2, SH / 2 - 760, 0)));
+            var fromXY = wide ? new Vector2(sr.center.x, sr.y - 50) : new Vector2(680, 760);
+            Vector2 from = dragLayer.InverseTransformPoint(board.TransformPoint(new Vector3(fromXY.x - SW / 2, SH / 2 - fromXY.y, 0)));
             var veh = FindByName("Véhicule du trajet " + r.Id);
             Vector2 to = veh != null ? (Vector2)dragLayer.InverseTransformPoint(veh.TransformPoint(veh.rect.center)) : from;
             med.anchoredPosition = from;
@@ -1478,7 +1796,7 @@ namespace BureauCarbone
                 // 0,3 à 0,65 s : il se plie et glisse sous le comptoir
                 float fk = Mathf.Clamp01((time - 0.3f) / 0.35f);
                 slip.localScale = new Vector3(1, Mathf.Lerp(1, 0.08f, fk), 1);
-                slip.anchoredPosition = new Vector2(BubbleX + BubbleW / 2, -(BubbleY + BubbleH) - 40 * fk);
+                slip.anchoredPosition = new Vector2(sr.x + sr.width / 2, -sr.yMax - 40 * fk);
                 // 0,4 à 1 s : le médaillon vole jusqu'au véhicule
                 float mk = Mathf.Clamp01((time - 0.4f) / 0.6f);
                 med.gameObject.SetActive(mk > 0 && mk < 1);
@@ -1489,6 +1807,8 @@ namespace BureauCarbone
             }
             UnityEngine.Object.Destroy(slip.gameObject);
             UnityEngine.Object.Destroy(med.gameObject);
+            // playtest du 26 nov. : le temps de voir le départ (environ 1 s, à régler) avant que le suivant entre ; un clic passe
+            for (float wait = 0; wait < DepartPause && !skipFx; wait += Time.unscaledDeltaTime) yield return null;
             // le voyageur suivant entre
             for (float a = 0; a < 1; )
             {
@@ -1722,6 +2042,7 @@ namespace BureauCarbone
                 var note = UIKit.LabelAt(cash, "−" + planned, Hand, 30, EraTheme.Hex("#8C8C8C"), PanelW + 6, PanelH - 46, 64, 36, TextAnchor.MiddleLeft, FontStyle.Bold);
                 note.name = "Frais du soir au crayon";
                 note.transform.localEulerAngles = new Vector3(0, 0, 6);
+                PencilRest(PanelW + 6, PanelH - 12, 80, TextAnchor.MiddleLeft);
             }
             int su = s.SuieCount;
             if (su > 0)
@@ -1770,7 +2091,18 @@ namespace BureauCarbone
                 var note = UIKit.LabelAt(cash, "−" + planned, Hand, 28, EraTheme.Hex("#8C8C8C"), Col60X + 20, 206, 70, 32, TextAnchor.MiddleCenter, FontStyle.Bold);
                 note.name = "Frais du soir au crayon";
                 note.transform.localEulerAngles = new Vector3(0, 0, 6);
+                // playtest du 26 nov. : ce qui reste, le chiffre avec lequel on peut encore poser des tickets
+                PencilRest(Col60X, 234, Col60W, TextAnchor.MiddleCenter);
             }
+        }
+
+        // Sous les frais au crayon : « reste 2 F », la caisse moins les frais du soir. C'est ce chiffre qui décide
+        // « pas assez d'argent » sur les tickets (la caisse elle-même ne change que le soir).
+        void PencilRest(float x, float y, float w, TextAnchor align)
+        {
+            var rest = UIKit.LabelAt(cash, "reste " + s.FreeMoney + " F", Hand, 22, EraTheme.Hex("#6E6E6E"), x, y, w, 26, align, FontStyle.Bold);
+            rest.name = "Reste au crayon";
+            rest.resizeTextForBestFit = true; rest.resizeTextMinSize = 14; rest.resizeTextMaxSize = 22;
         }
 
         // Le mois en lignes de semaine (L à D). Jours de guichet en noir, les autres en gris ; aujourd'hui entouré ;
@@ -1815,7 +2147,8 @@ namespace BureauCarbone
             if (!onlyDue && !drawn) UIKit.Stretch(UIKit.Rect(cal, "Fond", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform);
             var era = s.Era;
             // la date limite : celle du voyageur survolé sur la carte (24 nov.), sinon celle du voyageur au guichet
-            var front = calFocus ?? (s.Phase == Phase.Day ? WaitingRoom.Counter(s) : null);
+            // refonte de 1840 : la date de la lettre ouverte, sinon celle du bordereau survolé
+            var front = calFocus ?? (s.Phase != Phase.Day ? null : Wide && letterOpen ? Reading : hoverPax ?? WaitingRoom.Counter(s));
             int due = front != null ? front.Delai : -1;
             // pour une correspondance survolée : le jour où il descend, marqué au crayon
             int stop = calFocus != null && calFocus.At != null ? calFocus.Ready : calFocus != null ? StopDay(calFocus) : -1;
@@ -1886,7 +2219,9 @@ namespace BureauCarbone
             // Café + « Finir la journée » : un seul bouton, l'étiquette sous la tasse, entre les tickets et la défausse ;
             // la tasse penche au survol
             const float ZoneW = 240, ZoneH = 144, CupW = 88, CupH = 104;
-            var zone = UIKit.Place(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), 1196, 752, ZoneW, ZoneH);
+            var zone = PlaceC(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), 1196, 752, ZoneW, ZoneH);
+            // playtest du 26 nov. : plus aucun ticket à poser, la tasse appelle doucement (sans texte)
+            if (s.Phase == Phase.Day && !s.Hand.Any(c => c.Playable && !s.CardUsed(c))) zone.gameObject.AddComponent<Beckon>();
             UIKit.Stretch(UIKit.Rect(zone, "Zone", Color.clear, true).rectTransform);
             RectTransform crt;
             var cupArt = Desk("tasse"); // 1960 : la tasse dessinée du monde
@@ -1920,7 +2255,8 @@ namespace BureauCarbone
             hv.angle = 6f;
             int ready = s.Routes.Count(r => r.Pax.Count > 0), empty = s.Routes.Count(r => r.Pax.Count == 0);
             string sum = ready == 0 ? "Aucun trajet ne partira" : ready + (ready > 1 ? " trajets partiront" : " trajet partira") + " ce soir";
-            if (empty > 0) sum += " · " + empty + " vide" + (empty > 1 ? "s" : "") + " : annulé" + (empty > 1 ? "s" : "");
+            // refonte de 1840 (D) : un trajet vide reste sur la carte et attend des voyageurs
+            if (empty > 0) sum += " · " + empty + " vide" + (empty > 1 ? "s" : "") + (s.Era.trajetsRestent && !s.LastTurn ? " : reste" + (empty > 1 ? "nt" : "") + " sur la carte" : " : annulé" + (empty > 1 ? "s" : ""));
             if (s.Trips.Count > 0) sum += " · en route : " + s.Trips.Count;
             if (s.Transfers.Count > 0) sum += " · en correspondance : " + s.Transfers.Count;
             if (s.LastTurn) sum = "Dernier jour : ceux qui attendent seront refusés · " + sum;
@@ -2082,6 +2418,7 @@ namespace BureauCarbone
         {
             if (!Playing) return;
             selCard = null; selPax = null; hold.Card = null; hold.Pax = null;
+            NoteSoot();
             DayFlow.Evening(s);
             Say(null);
             // la règle est appliquée tout de suite ; puis la nuit sur la carte, sans fenêtre (23 nov.)
@@ -2095,7 +2432,7 @@ namespace BureauCarbone
         static readonly Color FadeColor = EraTheme.Hex("#16130E");
 
         // L'écran s'assombrit (0,2 s), change, puis revient (0,3 s). Les clics sont bloqués pendant ce temps.
-        IEnumerator Fade(Action change)
+        IEnumerator Fade(Action change, string caption = null)
         {
             fading = true;
             if (fadeImg == null)
@@ -2106,8 +2443,17 @@ namespace BureauCarbone
             fadeImg.transform.SetAsLastSibling();
             fadeImg.gameObject.SetActive(true);
             yield return FadeTo(0.85f, 0.2f);
+            // playtest du 26 nov. : vers l'atelier, la date s'écrit au milieu de l'écran assombri avant qu'il apparaisse
+            Text cap = null;
+            if (caption != null)
+            {
+                cap = UIKit.Label(fadeImg.transform, caption, TitleScreen.Font("Caveat-Bold", FontLib.Caveat), 64, EveningChoiceView.Light, TextAnchor.MiddleCenter);
+                UIKit.Stretch(cap.rectTransform);
+                if (!Instant) for (float t = 0; t < 1f; t += Time.unscaledDeltaTime) yield return null;
+            }
             change?.Invoke();
             yield return null;
+            if (cap != null) UnityEngine.Object.Destroy(cap.gameObject);
             yield return FadeTo(0f, 0.3f);
             fadeImg.gameObject.SetActive(false);
             fading = false;
@@ -2147,7 +2493,7 @@ namespace BureauCarbone
             UIKit.Clear(overlay);
             if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0) EveningChoicePanel();
             else if (s.Phase == Phase.Evening && s.ShopOpen && hold.Anim < 0) Evening();   // le comptoir du soir (1960, 2020)
-            else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) Evening();      // le jeudi
+            else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) { if (s.Atelier != null) WorkshopScreen(); else Evening(); }   // l'atelier
             else if (s.Phase == Phase.End) End();
             else if (s.Phase == Phase.Day && s.Peek.Count > 0) PeekPanel();
         }
@@ -2178,44 +2524,67 @@ namespace BureauCarbone
 
         static string CardLabel(Card c) => c.Name + (c.Mods.Count > 0 ? " (" + string.Join(", ", c.Mods.Select(Mod.Court)) + ")" : "");
 
-        // Le jeudi : 1. épurer OU améliorer, 2. ajouter une carte parmi 3 (gratuite). Les lignes s'achètent toujours ici.
-        void WorkshopPanel(Transform c)
+        // L'atelier du vendredi (playtest du 26 nov.) : au style du billet du soir, en attendant les événements du vendredi.
+        // L'écran de jeu flouté et assombri, le papier daté, 1. épurer OU améliorer, 2. un billet parmi 3 en éventail (gratuit),
+        // les lignes à acheter à droite, le deck en bas à gauche, le bouton pour rouvrir le guichet en bas à droite.
+        // Repère 1600 x 900, comme le billet du soir.
+        void WorkshopScreen()
         {
+            UIKit.Clear(toastLayer);
             var w = s.Atelier;
-            float y = 206;
-            UIKit.LabelAt(c, "1. Épurer ou améliorer (une seule des deux)", th.TitleFont, 20, th.Ink, 24, y, 820, 28);
-            y += 34;
+            var light = EveningChoiceView.Light;
+            var big = TitleScreen.Font("Caveat-Bold", FontLib.Caveat);
+            var root = UIKit.Place(UIKit.Node("Atelier", overlay), 0, 0, SW, SH);
+            root.localScale = Vector3.one * (W / SW);
+            var bg = UIKit.Place(UIKit.Node("Écran de jeu flouté", root), -20, -20, 1640, 940).gameObject.AddComponent<RawImage>();
+            bg.texture = eveningShot;
+            bg.color = eveningShot != null ? Color.white : th.Screen;
+            bg.raycastTarget = true;
+            UIKit.Stretch(UIKit.Rect(root, "Assombri", new Color(22 / 255f, 19 / 255f, 14 / 255f, 0.78f)).rectTransform);
+            EveningChoiceView.Header(root, Cap(s.Era.Date(s.Day)), "L’atelier du deck");
+
+            // 1. épurer ou améliorer
+            const float x0 = 60, y1 = 236;
+            UIKit.LabelAt(root, "1 · Épurer ou améliorer (une seule des deux)", big, 36, light, x0, y1, 900, 44, TextAnchor.MiddleLeft);
+            float y = y1 + 54;
             if (w.Choice == null && purging != w)
             {
-                UIKit.MakeButton(c, "Épurer : je retire une carte", 24, y, 300, 40, th, () => { purging = w; RenderOverlay(); }, true, 15, 2);
-                UIKit.MakeButton(c, "Améliorer : une carte au hasard", 340, y, 300, 40, th, () => Apply(DayFlow.StartUpgrade(s)), true, 15, 2);
-                UIKit.LabelAt(c, "Épurer : tu choisis la carte. Améliorer : le sort choisit la carte, tu choisis l’effet.", Ui, 13, th.Muted, 24, y + 48, 820, 20);
+                EveningChoiceView.LightButton(root, "Épurer : je retire une carte", x0, y, false, () => { purging = w; RenderOverlay(); }, 380, 30);
+                EveningChoiceView.LightButton(root, "Améliorer : une carte au hasard", x0 + 400, y, false, () => Apply(DayFlow.StartUpgrade(s)), 400, 30);
+                UIKit.LabelAt(root, "Épurer : tu choisis la carte. Améliorer : le sort choisit la carte, tu choisis l’effet.", Hand, 26, light, x0, y + 66, 1100, 34, TextAnchor.MiddleLeft);
             }
             else if (w.Choice == null)
             {
-                // la liste du deck : un bouton par carte
+                // le deck en petits tickets : un clic retire la carte ; au survol, elle grossit pour qu'on la lise
                 var deck = s.Deck.OrderBy(x => x.Kind).ThenBy(x => x.Name).ToList();
-                const int cols = 4;
+                const float k = 0.34f, step = 162, rowStep = 64;
+                const int cols = 9;
                 for (int i = 0; i < deck.Count; i++)
                 {
                     var card = deck[i];
-                    UIKit.MakeButton(c, CardLabel(card), 24 + (i % cols) * 206, y + (i / cols) * 34, 198, 30, th, () => { purging = null; Apply(DayFlow.Purge(s, card)); }, true, 13, 2);
+                    float cx = x0 + (i % cols) * step + TicketW * k / 2, cy = y + (i / cols) * rowStep + TicketH * k / 2;
+                    var t = Ticket(root, card, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, false, null);
+                    var hv = Hover.On(t);
+                    hv.baseScale = k;
+                    t.localScale = Vector3.one * k;
+                    hv.scale = 2.2f;
+                    hv.toFront = true;
+                    hv.onClick = () => { purging = null; Apply(DayFlow.Purge(s, card)); };
                 }
-                int rows = (deck.Count + cols - 1) / cols;
-                UIKit.MakeButton(c, "Annuler", 24, y + rows * 34 + 4, 120, 28, th, () => { purging = null; RenderOverlay(); }, true, 13, 2);
+                EveningChoiceView.LightButton(root, "Annuler", 1400, y1 - 6, false, () => { purging = null; RenderOverlay(); }, 140, 30);
             }
             else if (w.Choice == "ameliorer" && w.Upgrade == null && w.ToUpgrade != null)
             {
-                const float k = 0.5f;
-                var t = Ticket(c, w.ToUpgrade, 24 + TicketW * k / 2 - TicketW / 2, y + TicketH * k / 2 - TicketH / 2, TicketW, TicketH, false, null);
+                const float k = 0.6f;
+                var t = Ticket(root, w.ToUpgrade, x0 + TicketW * k / 2 - TicketW / 2, y + TicketH * k / 2 - TicketH / 2, TicketW, TicketH, false, null);
                 t.localScale = Vector3.one * k;
-                float bx = 24 + TicketW * k + 20;
-                UIKit.LabelAt(c, "Le sort désigne " + CardLabel(w.ToUpgrade) + ". Choisis son amélioration :", Ui, 14, th.Ink, bx, y, 560, 20, TextAnchor.UpperLeft, FontStyle.Bold);
+                float bx = x0 + TicketW * k + 30;
+                UIKit.LabelAt(root, "Le sort désigne " + CardLabel(w.ToUpgrade) + ". Choisis son amélioration :", Hand, 28, light, bx, y, 900, 36, TextAnchor.MiddleLeft, FontStyle.Bold);
                 var choices = w.ToUpgrade.ModChoices;
                 for (int i = 0; i < choices.Length; i++)
                 {
                     var m = choices[i];
-                    UIKit.MakeButton(c, Mod.Nom(m), bx + i * 270, y + 28, 256, 40, th, () => Apply(DayFlow.ApplyUpgrade(s, m)), true, 15, 2);
+                    EveningChoiceView.LightButton(root, Mod.Nom(m), bx + i * 330, y + 46, false, () => Apply(DayFlow.ApplyUpgrade(s, m)), 310, 28);
                 }
             }
             else
@@ -2223,50 +2592,82 @@ namespace BureauCarbone
                 string done = w.Removed != null ? w.Removed.Name + " a quitté ton deck."
                     : w.Upgrade != null ? w.ToUpgrade.Name + " : " + Mod.Nom(w.Upgrade) + "."
                     : "Rien à améliorer.";
-                UIKit.LabelAt(c, done, Ui, 15, th.Good, 24, y, 820, 24, TextAnchor.UpperLeft, FontStyle.Bold);
+                UIKit.LabelAt(root, done, Hand, 30, light, x0, y, 1100, 40, TextAnchor.MiddleLeft, FontStyle.Bold);
             }
 
-            // 2. une carte parmi 3, gratuite
-            y = 392;
-            UIKit.LabelAt(c, "2. Ajoute une carte à ton deck (gratuite)", th.TitleFont, 20, th.Ink, 24, y, 820, 28);
-            y += 34;
-            const float pk = 0.42f;
-            float pw = TicketW * pk, ph = TicketH * pk;
-            for (int i = 0; i < w.Picks.Count; i++)
+            // 2. un billet parmi 3, gratuit, en éventail comme le soir
+            const float y2 = 476;
+            UIKit.LabelAt(root, "2 · Ajoute un billet à ton deck (gratuit)", big, 36, light, x0, y2, 900, 44, TextAnchor.MiddleLeft);
+            const float pk = 0.78f;
+            float[] centers = { 280, 680, 1080 }, tilts = { 4, 0, -4 };
+            var fan = UIKit.Stretch(UIKit.Node("Éventail", root));
+            var group = fan.gameObject.AddComponent<FanGroup>();
+            foreach (int i in new[] { 0, 2, 1 })
             {
+                if (i >= w.Picks.Count) continue;
                 var card = w.Picks[i];
-                float x = 24 + i * (pw + 24);
                 bool taken = w.Added == card, other = w.Added != null && !taken;
-                var t = Ticket(c, card, x + pw / 2 - TicketW / 2, y + ph / 2 - TicketH / 2, TicketW, TicketH, other, taken ? "dans ton deck" : (card.T != null ? card.T.rarete : null));
-                t.localScale = Vector3.one * pk;
-                if (w.Added == null)
+                var slot = UIKit.Node("Billet de l’atelier " + (i + 1), fan);
+                slot.anchorMin = slot.anchorMax = new Vector2(0, 1);
+                slot.pivot = new Vector2(0.5f, 0.5f);
+                slot.sizeDelta = new Vector2(TicketW * pk, TicketH * pk);
+                slot.anchoredPosition = new Vector2(centers[i], -(y2 + 64 + TicketH * pk / 2 + 20));
+                slot.localEulerAngles = new Vector3(0, 0, tilts[i]);
+                if (taken)
                 {
-                    var hv = Hover.On(t);
-                    hv.scale = 1.05f;
-                    hv.onClick = () => Apply(DayFlow.Pick(s, card));
-                    UIKit.MakeButton(c, "Prendre", x, y + ph + 6, pw, 28, th, () => Apply(DayFlow.Pick(s, card)), true, 13, 2);
+                    var halo = UIKit.Rect(slot, "Halo", new Color(light.r, light.g, light.b, 0.75f));
+                    UIKit.Stretch(halo.rectTransform, -6, -6, -6, -6);
                 }
+                var sh = UIKit.Rect(slot, "Ombre", new Color(0, 0, 0, 0.35f));
+                UIKit.Stretch(sh.rectTransform, 6, 14, 6, -8);
+                var t = Ticket(slot, card, 0, 0, TicketW, TicketH, other, taken ? "dans ton deck" : null);
+                t.anchorMin = t.anchorMax = t.pivot = new Vector2(0.5f, 0.5f);
+                t.anchoredPosition = Vector2.zero;
+                t.localScale = Vector3.one * pk;
+                foreach (var g in t.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+                if (w.Added != null) continue;
+                var zone = UIKit.Rect(slot, "Zone", Color.clear, true);
+                UIKit.Stretch(zone.rectTransform);
+                var fc = slot.gameObject.AddComponent<FanCard>();
+                fc.group = group;
+                fc.tilt = tilts[i];
+                fc.basePos = slot.anchoredPosition;
+                fc.click = () => Apply(DayFlow.Pick(s, card));
+                group.Add(fc);
             }
+            group.Restack();
 
-            // les lignes à ouvrir (Bruxelles–Liège en 1840), comme avant
-            float ux = 24 + 3 * (pw + 24) + 10, uy = y;
+            // à droite : les lignes à ouvrir (Bruxelles–Liège en 1840)
+            float ux = 1300, uy = y2 + 64;
             foreach (var e in DayFlow.UpgradesForSale(s))
             {
                 var edge = e;
-                var ub = UIKit.MakeButton(c, "Ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " : " + e.amelioration + " F", ux, uy, 180, 34, th, () => Apply(DayFlow.BuyUpgrade(s, edge)), true, 12, 2);
-                ub.interactable = s.Money >= e.amelioration;
-                uy += 40;
+                var go = EveningChoiceView.LightButton(root, "Ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " : " + e.amelioration + " F", ux, uy, false,
+                    () => { if (s.Money >= edge.amelioration) Apply(DayFlow.BuyUpgrade(s, edge)); }, 260, 26);
+                if (s.Money < e.amelioration) go.AddComponent<CanvasGroup>().alpha = 0.4f;
+                uy += 66;
             }
-            foreach (var k in s.Upgrades) { var e = s.Era.Troncon(k); UIKit.LabelAt(c, "Ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " ouverte.", Ui, 12, th.Good, ux, uy, 180, 20, TextAnchor.UpperLeft, FontStyle.Bold); uy += 24; }
-            UIKit.LabelAt(c, "Caisse : " + s.Money + " F · deck : " + s.Deck.Count + " cartes", Ui, 14, th.Ink, 24, 556, 600, 22, TextAnchor.UpperLeft, FontStyle.Bold);
+            foreach (var key in s.Upgrades)
+            {
+                var e = s.Era.Troncon(key);
+                UIKit.LabelAt(root, "Ligne " + s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " ouverte", Hand, 26, light, ux, uy, 260, 32, TextAnchor.MiddleLeft, FontStyle.Bold);
+                uy += 36;
+            }
+
+            // en bas : le deck, la caisse, rouvrir le guichet
+            EveningChoiceView.DeckButton(root, s.Deck.Count, OpenDeck);
+            UIKit.LabelAt(root, "Caisse : " + s.Money + " F", Hand, 32, light, 210, 790, 400, 66, TextAnchor.MiddleLeft, FontStyle.Bold);
+            var bed = EveningChoiceView.LightButton(root, NightButton(), 1300, 790, true, GoToBed, 240, 30);
+            bed.name = "Bouton " + NightButton();
         }
 
-        // Ce que fera le bouton du soir ou du jeudi.
+        // Ce que fera le bouton du soir ou de l'atelier. Playtest du 26 nov. : plus de « Pause · mardi », qu'on ne comprenait pas :
+        // depuis l'atelier, on rouvre le guichet le mardi suivant.
         string NightButton()
         {
             int target = DayFlow.NightTarget(s);
-            if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return "Vers " + s.Era.Weekday(s.Day + 1);
-            if (s.IsOpen(target)) return target == s.Day + 1 ? "Au lit" : "Pause · " + s.Era.Weekday(target);
+            if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return "Vers l’atelier";
+            if (s.IsOpen(target)) return target == s.Day + 1 ? "Au lit" : "Rouvrir " + DayAndDate(target);
             return "Fin de l’époque";
         }
 
@@ -2285,12 +2686,6 @@ namespace BureauCarbone
             var log = UIKit.LabelAt(c, s.Night.Count > 0 ? string.Join("\n", s.Night) : "Rien de neuf.", Ui, 14, th.Ink, 24, 92, 820, 110);
             log.resizeTextForBestFit = true; log.resizeTextMinSize = 10; log.resizeTextMaxSize = 14;
             log.verticalOverflow = VerticalWrapMode.Truncate;
-            if (deck && s.Atelier != null)
-            {
-                WorkshopPanel(c);
-                UIKit.MakeButton(c, NightButton(), 680, 540, 170, 50, th, GoToBed, false, 20);
-                return;
-            }
             UIKit.LabelAt(c, "Caisse : " + s.Money + " F. Tu peux acheter des cartes pour ton deck ; ce que tu dépenses ici est perdu pour le score."
                 + (deck ? " (Prix et récompenses à régler en jouant.)" : ""), Ui, 14, th.Ink, 24, 206, 820, 22, TextAnchor.UpperLeft, FontStyle.Bold);
 
@@ -2359,6 +2754,7 @@ namespace BureauCarbone
             nightFlow = true; showChoice = false; bedRequested = false;
             int money = s.Money, from = s.Day;
             RenderAll();
+            yield return SootFx();
             if (s.Phase == Phase.Evening)
             {
                 yield return ArrivalsFx();
@@ -2403,10 +2799,16 @@ namespace BureauCarbone
                     Say("Pendant la pause : " + (arrived == 0 ? "personne n’est arrivé." : arrived + " arrivée" + (arrived > 1 ? "s" : "") + ", bonus +" + (s.Money - money - s.P.argentMatin) + " F."));
                 else Say(null);
                 RenderAll();
-                Toast(Cap(s.Era.Date(s.Day)) + (s.Phase == Phase.Deck ? " · réaménagement du deck" : "") + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
+                if (s.Phase != Phase.Deck) Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
             });
             // les trajets arrivés pendant la pause (ou après le dernier jour)
             yield return ArrivalsFx();
+            // vers l'atelier (playtest du 26 nov.) : la carte de la nuit floutée en fond, et un fondu avec la date
+            if (s.Phase == Phase.Deck)
+            {
+                CaptureBackdrop();
+                yield return Fade(() => { nightFlow = false; RenderAll(); }, Cap(s.Era.Date(s.Day)) + " · l’atelier");
+            }
             nightFlow = false;
             RenderAll();
         }
@@ -2532,7 +2934,8 @@ namespace BureauCarbone
             var regArt = Desk("registre_ouvert");
             const float bw = 1240, bh = 700;
             float pad = regArt != null ? 52 : 14, pw = (bw - 2 * pad) / 2, ph = bh - 2 * pad;
-            const float top = 118, bottom = 44, rowH = 84, dateH = 30;
+            // playtest du 26 nov. : lignes plus hautes, pour une écriture plus grosse et plus espacée
+            const float top = 118, bottom = 44, rowH = 112, dateH = 36;
             float avail = ph - top - bottom;
 
             // les lignes, à la suite ; la date écrite au centre quand le jour change ; puis les pages
@@ -2550,6 +2953,8 @@ namespace BureauCarbone
                 used += need;
                 lastDay = e.Day;
             }
+            // sous le total des arrivées, le compte de la caisse : il lui faut sa place en bas de la dernière page
+            if (used + CashSummaryHeight() > avail && pages[pages.Count - 1].Count > 0) pages.Add(new List<RegItem>());
             int spreads = (pages.Count + 1) / 2;
             if (registreSpread < 0 || registreSpread >= spreads) registreSpread = spreads - 1;
 
@@ -2629,25 +3034,30 @@ namespace BureauCarbone
             {
                 if (it.E == null)
                 {
-                    UIKit.LabelAt(page, Cap(s.Era.Date(it.Date).Replace(" 1840", "")), Hand, 21, Ink, mx, y, cw, it.H, TextAnchor.MiddleCenter, FontStyle.Bold);
+                    UIKit.LabelAt(page, Cap(s.Era.Date(it.Date).Replace(" " + s.Era.id, "")), Hand, 25, Ink, mx, y, cw, it.H, TextAnchor.MiddleCenter, FontStyle.Bold);
                     y += it.H;
                     continue;
                 }
+                // playtest du 26 nov. : écriture plus grosse, en gras (plus foncée), lignes plus espacées ; le résultat et le total
+                // de chaque ligne se repèrent d'un coup d'œil
                 var e = it.E; var p = e.P;
                 string ask = p.Who + "\n→ " + s.Era.NomVille(p.Ville) + "\navant " + DayAndDate(p.Delai) + " · " + RouteBuilder.Places(p.Places);
-                var a = UIKit.LabelAt(page, ask, Hand, 19, Ink, colX[0], y + 2, colW[0], it.H - 6, TextAnchor.UpperLeft);
-                a.lineSpacing = 0.9f; a.resizeTextForBestFit = true; a.resizeTextMinSize = 12; a.resizeTextMaxSize = 19;
+                var a = UIKit.LabelAt(page, ask, Hand, 22, Ink, colX[0], y + 4, colW[0], it.H - 12, TextAnchor.UpperLeft, FontStyle.Bold);
+                a.lineSpacing = 0.95f; a.resizeTextForBestFit = true; a.resizeTextMinSize = 14; a.resizeTextMaxSize = 22; a.verticalOverflow = VerticalWrapMode.Truncate;
                 // seule couleur : la première ligne de la réponse (vert à l'heure, rouge en retard)
                 string head = e.Issue == Issue.ATemps ? "À l’heure, " + DayAndDate(e.Day)
                     : e.Issue == Issue.EnRetard ? "En retard, " + DayAndDate(e.Day) : "Mauvaise ville : " + s.Era.NomVille(e.City);
                 var hc = e.Issue == Issue.ATemps ? th.Good : e.Issue == Issue.EnRetard ? DueRed : Ink;
-                UIKit.LabelAt(page, head, Hand, 20, hc, colX[1], y + 2, colW[1], 24, TextAnchor.MiddleLeft, FontStyle.Bold);
-                var tx = UIKit.LabelAt(page, e.Text ?? "", Hand, 17, Ink, colX[1], y + 26, colW[1], it.H - 30, TextAnchor.UpperLeft);
-                tx.lineSpacing = 0.85f; tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 10; tx.resizeTextMaxSize = 17;
+                var hd = UIKit.LabelAt(page, head, Hand, 26, hc, colX[1], y + 2, colW[1], 30, TextAnchor.MiddleLeft, FontStyle.Bold);
+                hd.resizeTextForBestFit = true; hd.resizeTextMinSize = 18; hd.resizeTextMaxSize = 26; hd.verticalOverflow = VerticalWrapMode.Truncate;
+                var tx = UIKit.LabelAt(page, e.Text ?? "", Hand, 20, Ink, colX[1], y + 34, colW[1], it.H - 40, TextAnchor.UpperLeft, FontStyle.Bold);
+                tx.lineSpacing = 0.95f; tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = 20;
                 tx.verticalOverflow = VerticalWrapMode.Truncate;
-                string money = "billet " + e.Billet + "\nfrais −" + e.Fee + "\nbonus +" + e.Bonus + "\n= " + Signed(e.Total);
-                var m = UIKit.LabelAt(page, money, Hand, 17, Ink, colX[2], y + 2, colW[2], it.H - 4, TextAnchor.UpperLeft);
-                m.lineSpacing = 0.82f;
+                string money = "billet " + e.Billet + "\nfrais −" + e.Fee + "\nbonus +" + e.Bonus;
+                var m = UIKit.LabelAt(page, money, Hand, 18, Ink, colX[2], y + 2, colW[2], 72, TextAnchor.UpperLeft, FontStyle.Bold);
+                m.lineSpacing = 1f;
+                UIKit.LabelAt(page, "= " + Signed(e.Total) + " F", Hand, 26, Ink, colX[2], y + 72, colW[2], 32, TextAnchor.MiddleLeft, FontStyle.Bold);
+                rules.Line(new Vector2(mx, y + it.H - 3), new Vector2(pw - mx, y + it.H - 3), 0.8f, PaperLine);
                 carried += e.Total;
                 y += it.H;
             }
@@ -2655,10 +3065,12 @@ namespace BureauCarbone
             {
                 var lastE = items.LastOrDefault(i => i.E != null)?.E;
                 string day = lastE != null ? DayAndDate(lastE.Day) : DayAndDate(s.Day);
+                // registre vide : le message d'abord, le total en dessous
+                if (s.Carnet.All(x => !x.Shown)) { UIKit.LabelAt(page, "Aucune arrivée pour l’instant.", Hand, 24, Ink, mx, y + 4, cw, 30, TextAnchor.MiddleCenter, FontStyle.Bold); y += 44; }
                 rules.Line(new Vector2(colX[2] - 6, y + 4), new Vector2(pw - mx, y + 4), 1.2f, BrownInk);
-                UIKit.LabelAt(page, "Total au " + day, Hand, 21, Ink, colX[1], y + 6, colW[1], 28, TextAnchor.MiddleRight, FontStyle.Bold);
-                UIKit.LabelAt(page, Signed(carried) + " F", Hand, 21, Ink, colX[2], y + 6, colW[2], 28, TextAnchor.MiddleLeft, FontStyle.Bold);
-                if (items.Count == 0) UIKit.LabelAt(page, "Aucune arrivée pour l’instant.", Hand, 22, Ink, mx, top + 40, cw, 30, TextAnchor.MiddleCenter);
+                UIKit.LabelAt(page, "Arrivées au " + day, Hand, 23, Ink, colX[0], y + 6, colX[2] - colX[0] - 12, 30, TextAnchor.MiddleRight, FontStyle.Bold);
+                UIKit.LabelAt(page, Signed(carried) + " F", Hand, 23, Ink, colX[2], y + 6, colW[2], 30, TextAnchor.MiddleLeft, FontStyle.Bold);
+                CashSummary(page, rules, colX, colW, pw - mx, y + 40);
             }
             else
             {
@@ -2668,6 +3080,40 @@ namespace BureauCarbone
         }
 
         static string Signed(int n) => (n >= 0 ? "+" : "−") + Mathf.Abs(n);
+
+        // Le compte de la caisse (playtest du 26 nov.) : tout ce qui est entré ou sorti, en plus des arrivées, jusqu'à la caisse.
+        // Les arrivées comptent billet − frais + bonus ; le billet et les frais entrent pourtant dans la caisse dès le départ :
+        // pour ceux qui ne sont pas encore arrivés, ils sont sur leur propre ligne.
+        public static List<(string label, int amount)> CashLines(GameState s)
+        {
+            int arrivals = s.Carnet.Where(e => e.Shown).Sum(e => e.Total);
+            int travel = s.Ledgered(Caisse.Billets) + s.Ledgered(Caisse.Frais) + s.Ledgered(Caisse.Bonus);
+            var l = new List<(string, int)>();
+            if (s.StartMoney != 0) l.Add(("Caisse au départ", s.StartMoney));
+            l.Add(("Argent du matin", s.Ledgered(Caisse.Matin)));
+            if (travel != arrivals) l.Add(("Partis, pas encore arrivés (billet − frais)", travel - arrivals));
+            if (s.Ledgered(Caisse.Prime) != 0) l.Add(("Cartes Prime", s.Ledgered(Caisse.Prime)));
+            if (s.Ledgered(Caisse.Actions) != 0) l.Add(("Actions jouées", s.Ledgered(Caisse.Actions)));
+            if (s.Ledgered(Caisse.Achats) != 0) l.Add(("Achats (cartes, lignes, service)", s.Ledgered(Caisse.Achats)));
+            return l;
+        }
+
+        float CashSummaryHeight() => s == null ? 0 : 40 + 30 * CashLines(s).Count + 44;
+
+        void CashSummary(RectTransform page, ShapeGraphic rules, float[] colX, float[] colW, float right, float y)
+        {
+            foreach (var (label, amount) in CashLines(s))
+            {
+                UIKit.LabelAt(page, label, Hand, 21, Ink, colX[0], y, colX[2] - colX[0] - 12, 28, TextAnchor.MiddleRight, FontStyle.Bold);
+                UIKit.LabelAt(page, Signed(amount) + " F", Hand, 21, Ink, colX[2], y, colW[2], 28, TextAnchor.MiddleLeft, FontStyle.Bold);
+                y += 30;
+            }
+            rules.Line(new Vector2(colX[2] - 6, y + 2), new Vector2(right, y + 2), 1.2f, BrownInk);
+            rules.Line(new Vector2(colX[2] - 6, y + 6), new Vector2(right, y + 6), 1.2f, BrownInk);
+            UIKit.LabelAt(page, "Caisse", Hand, 26, Ink, colX[0], y + 8, colX[2] - colX[0] - 12, 32, TextAnchor.MiddleRight, FontStyle.Bold);
+            var total = UIKit.LabelAt(page, s.Money + " F", Hand, 26, Ink, colX[2], y + 8, colW[2], 32, TextAnchor.MiddleLeft, FontStyle.Bold);
+            total.name = "Caisse du registre";
+        }
 
         // Un coin de page à tourner : un petit triangle replié.
         void PageCorner(RectTransform book, float x, float y, bool right, Action onClick)
@@ -2922,13 +3368,12 @@ namespace BureauCarbone
         }
 
         // Étiquette au survol, centrée au-dessus de (x, y) dans le parent ; cachée par défaut.
-        RectTransform Tip(RectTransform parent, string text, float x, float y, Color border)
+        // paper : petit papier crème à bord brun, comme l'étiquette « arrive … » de la carte (tampon du prix, 26 nov.)
+        RectTransform Tip(RectTransform parent, string text, float x, float y, Color border, bool paper = false)
         {
-            var probe = UIKit.Label(parent, text, Hand, 22, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
-            probe.horizontalOverflow = HorizontalWrapMode.Overflow;
-            float w = UIKit.FitWidth(probe) + 28;
-            UnityEngine.Object.Destroy(probe.gameObject);
-            var box = UIKit.MakeBox(parent, "Étiquette", x - w / 2, y - 34, w, 32, Color.white, border, 2, 0, Ink);
+            float w = UIKit.TextWidth(text, Hand, 22, FontStyle.Bold) + 28;
+            var box = UIKit.MakeBox(parent, "Étiquette", x - w / 2, y - 34, w, 32, paper ? EraTheme.Hex("#F6EFDF") : Color.white,
+                paper ? EraTheme.Hex("#7A5A3A") : border, paper ? 1.5f : 2, 0, Ink);
             var t = UIKit.Label(box.Content, text, Hand, 22, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             UIKit.Stretch(t.rectTransform);

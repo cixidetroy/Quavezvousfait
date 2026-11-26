@@ -133,6 +133,13 @@ namespace BureauCarbone
         public string epilogue;
         // 2020 : F retirés au score final par Suie restante (« pénalité acceptée, à tester ») ; 0 = pas de pénalité.
         public int penaliteSuie;
+        // Refonte du gameplay de 1840, essai 1 (26 nov.) : des réglages propres à l'époque. 0 ou false : la règle commune.
+        public int main;              // D : cartes en main chaque matin (on pioche jusqu'à ce nombre) ; 0 = parametres.pioche
+        public int cartesGardees;     // D : cartes qu'on peut garder le soir pour le lendemain (trombone)
+        public bool trajetsRestent;   // D : un trajet posé sans passager reste sur la carte au lieu d'être annulé le soir
+        // A : toute la journée au comptoir. Tous les bordereaux côte à côte, « Attendez un peu » retiré ; le soir, ceux qui ne
+        // peuvent plus arriver à l'heure partent (refusés), les autres restent pour le lendemain.
+        public bool comptoirEntier;
 
         public VilleData Ville(string cle) => villes.Find(v => v.cle == cle);
         public MondeData Monde(string cle) => mondes.Find(m => m.cle == cle || m.id == cle || m.nom == cle);
