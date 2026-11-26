@@ -119,9 +119,18 @@ namespace BureauCarbone
         }
 
         // Petit tampon rond en bas à gauche du billet : doré pour une rare, argenté pour une commune.
+        // 1960 : les tampons dessinés (objets/tampon_dore, tampon_argente), fournis par l'écran de jeu ; null : tampon dessiné en code.
+        public static Func<bool, Art> StampArt;
+
         static void Stamp(RectTransform slot, bool rare)
         {
             const float d = 26;
+            var art = StampArt?.Invoke(rare);
+            if (art != null)
+            {
+                MelissaArt.Image(slot, art, 14, TH - 16 - d - 4, d + 4, d + 4, rare ? "Tampon doré" : "Tampon argenté");
+                return;
+            }
             var g = UIKit.Shape(slot, rare ? "Tampon doré" : "Tampon argenté", 16, TH - 14 - d, d, d, new Rect(0, 0, d, d));
             Color mid = EraTheme.Hex(rare ? "#D4A628" : "#C4C6C9"), edge = EraTheme.Hex(rare ? "#6B4E0C" : "#5D6064"),
                   dark = EraTheme.Hex(rare ? "#8A6510" : "#7D8085"), shine = EraTheme.Hex(rare ? "#FBEAA0" : "#FFFFFF");

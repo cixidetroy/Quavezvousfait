@@ -77,6 +77,48 @@ namespace BureauCarbone.Tests
             }
         }
 
+        // 1960 (26 nov.) : les visuels du monde joué (carte, vitre, comptoir, objets du guichet), dans chacun des 3 mondes.
+        [UnityTest]
+        public IEnumerator Visuals1960InEachWorld()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            foreach (var (world, name) in new[] { ("pollution", "essor"), ("etranger", "ouverture"), ("sinon", "enracinement") })
+            {
+                v.Choose("1960", null, world);
+                v.StartGame();
+                yield return null;
+                var s = v.State;
+                Assert.AreEqual(name, s.Monde.nom.ToLowerInvariant());
+                Assert.IsTrue(v.LetterOpen, "la lettre du premier voyageur s'ouvre");
+                Shot("1960-" + name + "-1-lettre");
+                v.Escape();
+                for (int f = 0; f < 60; f++) yield return null; // la lettre se replie dans l'enveloppe
+                Assert.IsNotNull(v.FindByName("Vitre"), name + " : la vitre");
+                Assert.IsNotNull(v.FindByName("Comptoir"), name + " : le comptoir");
+                Assert.IsNotNull(v.FindByName("Calendrier dessiné"), name + " : le calendrier");
+                Assert.IsNotNull(v.FindByName("Caisse dessinée"), name + " : la caisse");
+                Assert.IsNotNull(v.FindByName("Papier dessiné"), name + " : le bordereau");
+                Shot("1960-" + name + "-2-guichet");
+                PlayDay(v, s);
+                yield return null;
+                Shot("1960-" + name + "-3-trajets");
+                v.EndDay();
+                yield return ThroughTheNight(v, null);
+                yield return null;
+                Shot("1960-" + name + "-4-lendemain");
+                v.OpenCarnet();
+                yield return null;
+                Shot("1960-" + name + "-5-registre");
+                v.Escape();
+                yield return null;
+            }
+        }
+
         // Triche F8 / Maj+F8 : passer d'une époque à l'autre ; le sort des familles décide de leur variante.
         [UnityTest]
         public IEnumerator CheatCodeChangesEra()

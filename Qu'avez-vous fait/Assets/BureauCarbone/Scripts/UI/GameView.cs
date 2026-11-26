@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -324,10 +324,12 @@ namespace BureauCarbone
         public static Vector2 ScreenCenter(RectTransform rt) =>
             RectTransformUtility.WorldToScreenPoint(null, rt.TransformPoint(rt.rect.center));
 
-        public void Choose(string era, string deck)
+        public void Choose(string era, string deck, string world = null, string origin = null)
         {
             wEra = era;
             wDeck = deck;
+            if (world != null) wWorld = world;
+            if (origin != null) wOrigin = origin;
             ShowWelcome();
         }
 
@@ -422,10 +424,15 @@ namespace BureauCarbone
             Background();
             // la carte dessinée par Melissa est celle de 1840, repeinte aux couleurs de l'époque (terre papier, mer grise) ;
             // les autres époques gardent la carte dessinée en code
-            var drawing = s.Era.id == "1840" || s.Era.id == "1960" || s.Era.id == "2020"
+            // 1960 (26 nov.) : la carte du monde joué, même cadrage que map.png, sans villes ni noms (le code les dessine)
+            var worldMap = Decor("carte/carte_{monde}");
+            var drawing = worldMap ?? (s.Era.id == "1840" || s.Era.id == "1960" || s.Era.id == "2020"
                 ? MelissaArt.Recolored("map", (EraTheme.Hex("#A2D086"), th.Land), (EraTheme.Hex("#86BAD0"), th.Sea))
-                : null;
+                : null);
             map = new MapView(board, MapX, MapY, MapW, MapH, drawing, drawing != null ? MelissaArt.Get("legende") : null);
+            map.CitiesInArt = worldMap == null;
+            map.VehicleArtOf = c => c.Kind == CardKind.Transport && !string.IsNullOrEmpty(c.T.image) ? Decor("vehicules/" + c.T.image) : null;
+            map.Suitcase = Decor("objets/valise");
             map.FitCitiesToDrawing(s.Era);
             map.Clicked = OnMapClick;
             map.Cut = (r, i) => { if (Playing) Apply(RouteBuilder.Cut(s, r, i)); };
@@ -564,12 +571,29 @@ namespace BureauCarbone
             var queue = s.Waiting.Where(t => !t.OnBench).ToList();
             if (front != null) { queue.Remove(front); queue.Insert(0, front); }
 
+            // 1960 : la vitre de l'agence, derrière le comptoir, entre la carte et le bas de l'écran (seulement la fenêtre : le haut
+            // de l'image ; le bas est un aplat)
+            var vitre = Decor("vitre/vitre_{monde}");
+            if (vitre != null)
+            {
+                const float vx = 560, vy = 618, vw = 560, shown = 0.64f;
+                var img = MelissaArt.Image(room, vitre, vx, vy, vw, vw * vitre.Src.height * shown / vitre.Src.width, "Vitre");
+                img.uvRect = new Rect(0, 1 - shown, 1, shown);
+            }
+
             // la file : la première personne est celle de la bulle, les suivantes derrière elle
             float[] cx = { 680, 985, 1065 }, sc = { 0.56f, 0.45f, 0.4f }; // les suivantes laissent la place aux pancartes (23 nov.)
             int n = Mathf.Min(cx.Length, queue.Count);
             // pendant la lecture de la lettre, la première personne, son bordereau et les pancartes restent éclairés, au-dessus du voile
             counter = letterOpen && litLayer != null ? litLayer : room;
             for (int i = n - 1; i >= 0; i--) Person(queue[i], cx[i], sc[i], i == 0, i == 0 && front != null ? counter : room);
+            // 1960 : le comptoir, devant les voyageurs ; les pancartes sont posées dessus
+            var desk = Desk("comptoir");
+            if (desk != null)
+            {
+                float dh = Mathf.Min(104, 560 * desk.Src.height / desk.Src.width), dw = dh * desk.Src.width / desk.Src.height;
+                MelissaArt.Image(counter, desk, 840 - dw / 2, 900 - dh, dw, dh, "Comptoir");
+            }
             if (queue.Count > n)
                 UIKit.LabelAt(room, "+" + (queue.Count - n), Hand, 32, Ink, 1072, 700, 60, 40, TextAnchor.MiddleCenter, FontStyle.Bold);
 
@@ -662,20 +686,27 @@ namespace BureauCarbone
             var cr = CalendarRect();
             Calendar(litLayer, new Rect(PanelX + cr.x, PanelY + cr.y, cr.width, cr.height), true);
 
-            const float w = 720, pad = 30;
+            float w = 720, pad = 30;
             // 2020 : les échos des époques passées, seulement ce qui a réellement été enregistré, en italique sous la demande
             var echoes = Epilogue.Echoes(s, t.Cas);
             var text = UIKit.Label(letterLayer, (t.Cas.replique ?? "") + (string.IsNullOrEmpty(t.Cas.contexte) ? "" : "\n\n" + t.Cas.contexte)
                 + (echoes.Count == 0 ? "" : "\n\n<i>" + string.Join(" ", echoes) + "</i>"), Serif, 30, Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.05f);
             text.supportRichText = true;
+            // 1960 : la feuille dessinée du monde, à ses proportions ; le texte rapetisse pour y tenir
+            var paperArt = Desk("lettre");
+            float aspect = paperArt != null ? paperArt.Src.width / paperArt.Src.height : 0;
+            if (paperArt != null) w = Mathf.Clamp(470 * aspect, 420, 720);
+            // en haut du dessin (trombone, liseré d'avion), une marge en plus avant le nom
+            float top = paperArt != null ? 34 : 0;
+            float maxText = paperArt != null ? w / aspect - top - 22 - 26 - 16 - 40 : 380;
             float th2 = 0;
-            for (int size = 30; size >= 18; size -= 2)
+            for (int size = 30; size >= (paperArt != null ? 14 : 18); size -= 2)
             {
                 text.fontSize = size;
                 th2 = UIKit.FitHeight(text, w - 2 * pad);
-                if (th2 <= 380) break;
+                if (th2 <= maxText) break;
             }
-            float h = 22 + 26 + 16 + th2 + 30;
+            float h = paperArt != null ? Mathf.Max(w / aspect, top + 22 + 26 + 16 + th2 + 40) : 22 + 26 + 16 + th2 + 30;
 
             var holder = UIKit.Stretch(UIKit.Node("Lettre", letterLayer));
             var root = UIKit.Node("Lettre de " + t.Who, holder);
@@ -685,16 +716,25 @@ namespace BureauCarbone
             // près du comptoir (23 nov.) : le bas de la feuille au niveau du haut du bordereau, entre le bordereau et le voyageur
             root.anchoredPosition = new Vector2(600, -(BubbleY - 8 - h / 2));
             root.localEulerAngles = new Vector3(0, 0, 1.5f);
-            var shadow = UIKit.Rect(root, "Ombre", new Color(0, 0, 0, 0.18f));
-            UIKit.Stretch(shadow.rectTransform, 6, 8, -6, -8);
-            UIKit.Stretch(UIKit.Rect(root, "Bord", Ink).rectTransform);
-            UIKit.Stretch(UIKit.Rect(root, "Papier", LetterPaper).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+            if (paperArt != null)
+            {
+                // le papier dessiné peut être en partie transparent : une feuille blanche dessous, un peu en retrait de ses bords
+                UIKit.Stretch(UIKit.Rect(root, "Papier", Color.white).rectTransform, w * 0.05f, h * 0.05f, w * 0.05f, h * 0.05f);
+                UIKit.Stretch(MelissaArt.Image(root, paperArt, 0, 0, w, h, "Papier dessiné").rectTransform);
+            }
+            else
+            {
+                var shadow = UIKit.Rect(root, "Ombre", new Color(0, 0, 0, 0.18f));
+                UIKit.Stretch(shadow.rectTransform, 6, 8, -6, -8);
+                UIKit.Stretch(UIKit.Rect(root, "Bord", Ink).rectTransform);
+                UIKit.Stretch(UIKit.Rect(root, "Papier", LetterPaper).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+            }
             string who = t.Who + (string.IsNullOrEmpty(t.Cas.metier) ? "" : ", " + t.Cas.metier);
-            UIKit.LabelAt(root, who, Ui, 18, LetterInk, pad, 22, w - 2 * pad - 40, 26, TextAnchor.MiddleLeft);
+            UIKit.LabelAt(root, who, Ui, 18, LetterInk, pad, top + 22, w - 2 * pad - 40, 26, TextAnchor.MiddleLeft);
             text.transform.SetParent(root, false);
-            UIKit.Place(text.rectTransform, pad, 22 + 26 + 16, w - 2 * pad, th2);
+            UIKit.Place(text.rectTransform, pad, top + 22 + 26 + 16, w - 2 * pad, th2);
 
-            var cross = UIKit.Place(UIKit.Node("Fermer la lettre", root), w - 52, 14, 36, 36);
+            var cross = UIKit.Place(UIKit.Node("Fermer la lettre", root), w - 52, top + 14, 36, 36);
             UIKit.Stretch(UIKit.Rect(cross, "Zone", Color.clear, true).rectTransform);
             UIKit.Stretch(UIKit.Label(cross, "×", Ui, 30, LetterInk, TextAnchor.MiddleCenter).rectTransform);
             cross.gameObject.AddComponent<TitleHover>().click = CloseLetter;
@@ -703,40 +743,65 @@ namespace BureauCarbone
         // ---- le bordereau (à la place de la bulle, même position) : en-tête, Pour / Avant / Places, le prix au tampon rouge
         void Guichet(Traveler t)
         {
-            var box = UIKit.Place(UIKit.Node("Bordereau", counter ?? room), BubbleX, BubbleY, BubbleW, BubbleH);
-            UIKit.Stretch(UIKit.Rect(box, "Bord", Ink, true).rectTransform);
-            var paper = s.Era.id == "1840" ? SlipPaper : Color.white;
-            if (selPax == t) paper = Color.Lerp(paper, th.Hi, 0.18f);
-            UIKit.Stretch(UIKit.Rect(box, "Papier", paper).rectTransform, 3, 3, 3, 3);
+            // 1960 : le bordereau dessiné du monde, en largeur (même largeur, calé en bas de la place du bordereau) ; le jeu écrit dessus
+            var slipArt = Desk("bordereau");
+            float bh = slipArt != null ? BubbleW * slipArt.Src.height / slipArt.Src.width : BubbleH;
+            var box = UIKit.Place(UIKit.Node("Bordereau", counter ?? room), BubbleX, BubbleY + BubbleH - bh, BubbleW, bh);
+            if (slipArt != null)
+            {
+                var zone = UIKit.Rect(box, "Zone", Color.clear, true);
+                UIKit.Stretch(zone.rectTransform);
+                UIKit.Stretch(MelissaArt.Image(box, slipArt, 0, 0, BubbleW, bh, "Papier dessiné").rectTransform);
+                if (selPax == t) UIKit.Stretch(UIKit.Rect(box, "Choisi", new Color(th.Hi.r, th.Hi.g, th.Hi.b, 0.18f)).rectTransform, 4, 4, 4, 4);
+            }
+            else
+            {
+                UIKit.Stretch(UIKit.Rect(box, "Bord", Ink, true).rectTransform);
+                var paper = s.Era.id == "1840" ? SlipPaper : Color.white;
+                if (selPax == t) paper = Color.Lerp(paper, th.Hi, 0.18f);
+                UIKit.Stretch(UIKit.Rect(box, "Papier", paper).rectTransform, 3, 3, 3, 3);
+            }
 
             const float x0 = 16, lw = BubbleW - 32;
+            // 1960 : des lignes plus serrées, et la place du tampon (en bas à droite) laissée libre pour « Avant » et « Places »
+            float rowY = slipArt != null ? 38 : 44, rowStep = slipArt != null ? Mathf.Min(38, (bh - rowY - 6) / 3) : 38;
             var fam = t.Family ? EraTheme.Family(t.Cas.fil) : EraTheme.Hex("#333333");
             var head = UIKit.LabelAt(box, "BORDEREAU N° " + SlipNumber(t) + " · " + t.Who, Ui, 14, fam, x0, 10, lw, 24, TextAnchor.MiddleLeft);
             // sur une ligne : le texte rapetisse pour les noms longs (« Maître Armand Van Damme »)
             head.horizontalOverflow = HorizontalWrapMode.Overflow;
             while (head.fontSize > 9 && UIKit.FitWidth(head) > lw) head.fontSize--;
-            UIKit.Place(UIKit.Rect(box, "Trait", Ink).rectTransform, x0, 36, lw, 2);
+            if (slipArt == null) UIKit.Place(UIKit.Rect(box, "Trait", Ink).rectTransform, x0, 36, lw, 2);
 
-            var lines = UIKit.Shape(box, "Pointillés", 0, 0, BubbleW, BubbleH, new Rect(0, 0, BubbleW, BubbleH));
+            var lines = UIKit.Shape(box, "Pointillés", 0, 0, BubbleW, bh, new Rect(0, 0, BubbleW, bh));
             string city = s.Era.NomVille(t.Ville);
             string[] labels = { "Pour", "Avant", "Places" };
             string[] values = { city, DayAndDate(t.Delai), t.Places.ToString() };
             for (int i = 0; i < 3; i++)
             {
-                float y = 44 + i * 38;
-                UIKit.LabelAt(box, labels[i], Ui, 14, EraTheme.Hex("#333333"), x0, y, 70, 32, TextAnchor.MiddleLeft);
-                var v = UIKit.LabelAt(box, values[i], Serif, 23, Ink, x0 + 60, y, lw - 60, 32, TextAnchor.MiddleRight);
+                float y = rowY + i * rowStep;
+                // 1960 : « Avant » et « Places » écrits juste après leur mot, à gauche du tampon
+                bool beside = slipArt != null && i > 0;
+                float vw = beside ? BubbleW * 0.64f - x0 - 60 : lw - 60;
+                UIKit.LabelAt(box, labels[i], Ui, 14, EraTheme.Hex("#333333"), x0, y, 70, Mathf.Min(32, rowStep - 2), TextAnchor.MiddleLeft);
+                var v = UIKit.LabelAt(box, values[i], Serif, 23, Ink, x0 + 60, y, vw, Mathf.Min(32, rowStep - 2), beside ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight);
                 v.resizeTextForBestFit = true; v.resizeTextMinSize = 14; v.resizeTextMaxSize = 23;
+                if (beside)
+                {
+                    // sur une ligne : le texte rapetisse au lieu de passer à la ligne
+                    v.resizeTextForBestFit = false;
+                    v.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    while (v.fontSize > 12 && UIKit.FitWidth(v) > vw) v.fontSize--;
+                }
                 if (i == 0)
                 {
                     // la ville surlignée en bleu clair
                     v.horizontalOverflow = HorizontalWrapMode.Overflow;
-                    float vw = Mathf.Min(lw - 60, UIKit.FitWidth(v)) + 10;
+                    float mw = Mathf.Min(lw - 60, UIKit.FitWidth(v)) + 10;
                     var mark = UIKit.Rect(box, "Surligné", CityMark);
-                    UIKit.Place(mark.rectTransform, x0 + lw - vw + 4, y + 3, vw, 27);
+                    UIKit.Place(mark.rectTransform, x0 + lw - mw + 4, y + 3, mw, Mathf.Min(27, rowStep - 6));
                     mark.transform.SetSiblingIndex(v.transform.GetSiblingIndex());
                 }
-                lines.Polyline(new[] { new Vector2(x0, y + 35), new Vector2(x0 + lw, y + 35) }, 1.2f, EraTheme.Hex("#555555"), 2, 2.5f);
+                if (slipArt == null) lines.Polyline(new[] { new Vector2(x0, y + 35), new Vector2(x0 + lw, y + 35) }, 1.2f, EraTheme.Hex("#555555"), 2, 2.5f);
             }
 
             // le prix : un tampon rond rouge, un peu penché, le billet et le bonus en petit dessous
@@ -744,15 +809,21 @@ namespace BureauCarbone
             stamp.anchorMin = stamp.anchorMax = new Vector2(0, 1);
             stamp.pivot = new Vector2(0.5f, 0.5f);
             stamp.sizeDelta = new Vector2(70, 70);
-            stamp.anchoredPosition = new Vector2(BubbleW - 54, -(BubbleH - 50));
+            // 1960 : sur le rond du bordereau dessiné (en bas à droite)
+            stamp.anchoredPosition = slipArt != null ? new Vector2(BubbleW * 0.81f, -(bh * 0.70f)) : new Vector2(BubbleW - 54, -(BubbleH - 50));
             stamp.localEulerAngles = new Vector3(0, 0, 8);
-            var ring = UIKit.Stretch(UIKit.Node("Cercle", stamp)).gameObject.AddComponent<ShapeGraphic>();
-            ring.viewBox = new Rect(0, 0, 70, 70);
-            ring.Ring(new Vector2(35, 35), 32, DueRed, 2.5f);
+            var stampArt = Decor("objets/tampon_prix");
+            if (stampArt != null) UIKit.Stretch(MelissaArt.Image(stamp, stampArt, 0, 0, 70, 70, "Cercle").rectTransform);
+            else
+            {
+                var ring = UIKit.Stretch(UIKit.Node("Cercle", stamp)).gameObject.AddComponent<ShapeGraphic>();
+                ring.viewBox = new Rect(0, 0, 70, 70);
+                ring.Ring(new Vector2(35, 35), 32, DueRed, 2.5f);
+            }
             UIKit.LabelAt(stamp, t.Cas.billet + " F", Serif, 24, DueRed, 0, t.Prime > 0 ? 10 : 18, 70, 30, TextAnchor.MiddleCenter);
             if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Serif, 16, DueRed, 0, 38, 70, 20, TextAnchor.MiddleCenter);
 
-            if (t.NightsOnBench > 0) DepuisHier(box, x0, BubbleH - 32);
+            if (t.NightsOnBench > 0) DepuisHier(box, x0, bh - 32);
             Draggable(box, t);
 
             // l'enveloppe, sur le coin en haut à droite (cachée tant que la lettre est ouverte)
@@ -763,10 +834,15 @@ namespace BureauCarbone
             env.anchoredPosition = new Vector2(BubbleW - 14, -2);
             env.localEulerAngles = new Vector3(0, 0, 12);
             UIKit.Stretch(UIKit.Rect(env, "Zone", Color.clear, true).rectTransform);
-            var eg = UIKit.Stretch(UIKit.Node("Dessin", env)).gameObject.AddComponent<ShapeGraphic>();
-            eg.viewBox = new Rect(0, 0, 52, 36);
-            eg.Box(2, 2, 48, 32, LetterPaper, Ink, 2.5f);
-            eg.Polyline(new[] { new Vector2(3, 4), new Vector2(26, 21), new Vector2(49, 4) }, 2.5f, Ink);
+            var envArt = Desk("enveloppe");
+            if (envArt != null) DrawAt(env, envArt, Fit(envArt, -6, -4, 64, 44), "Dessin");
+            else
+            {
+                var eg = UIKit.Stretch(UIKit.Node("Dessin", env)).gameObject.AddComponent<ShapeGraphic>();
+                eg.viewBox = new Rect(0, 0, 52, 36);
+                eg.Box(2, 2, 48, 32, LetterPaper, Ink, 2.5f);
+                eg.Polyline(new[] { new Vector2(3, 4), new Vector2(26, 21), new Vector2(49, 4) }, 2.5f, Ink);
+            }
             var ev = env.gameObject.AddComponent<TitleHover>();
             ev.enter = () => env.localScale = Vector3.one * 1.12f;
             ev.exit = () => env.localScale = Vector3.one;
@@ -797,22 +873,31 @@ namespace BureauCarbone
         void CounterButtons(Traveler t)
         {
             bool canWait = s.Waiting.Count(o => !o.OnBench) > 1;
-            Sign("Attendez un peu", 762, 772, -4, canWait, () => { if (Playing) Apply(WaitingRoom.Wait(s, t)); });
-            Sign("Revenez demain", 770, 830, 3, WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); });
+            Sign("Attendez un peu", 762, 772, -4, canWait, () => { if (Playing) Apply(WaitingRoom.Wait(s, t)); }, Desk("pancarte_attendez"));
+            Sign("Revenez demain", 770, 830, 3, WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); }, Desk("pancarte_revenez"));
         }
 
         static readonly Color Cardboard = EraTheme.Hex("#D9C49C");
 
-        void Sign(string text, float x, float y, float angle, bool enabled, Action onClick)
+        // art : 1960, la pancarte dessinée du monde (son texte est dans le dessin), un peu plus haute que celle en carton
+        void Sign(string text, float x, float y, float angle, bool enabled, Action onClick, Art art = null)
         {
-            const float w = 168, h = 48;
+            float h = art != null ? 58 : 48, w = art != null ? h * art.Src.width / art.Src.height : 168;
             var rt = PlaceC(UIKit.Node(text, counter ?? room), x, y, w, h);
             var body = UIKit.Stretch(UIKit.Node("Pancarte", rt));
             body.localEulerAngles = new Vector3(0, 0, angle);
-            UIKit.Stretch(UIKit.Rect(body, "Ombre", new Color(0, 0, 0, 0.2f)).rectTransform, 3, 5, -3, -5);
-            UIKit.Stretch(UIKit.Rect(body, "Bord", Ink, true).rectTransform);
-            UIKit.Stretch(UIKit.Rect(body, "Carton", s.Era.id == "1840" ? Cardboard : Color.white).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
-            var label = UIKit.LabelAt(body, text, Hand, 28, Ink, 6, 2, w - 12, h - 4, TextAnchor.MiddleCenter, FontStyle.Bold);
+            if (art != null)
+            {
+                UIKit.Stretch(UIKit.Rect(body, "Zone", Color.clear, true).rectTransform);
+                UIKit.Stretch(MelissaArt.Image(body, art, 0, 0, w, h, "Dessin").rectTransform);
+            }
+            else
+            {
+                UIKit.Stretch(UIKit.Rect(body, "Ombre", new Color(0, 0, 0, 0.2f)).rectTransform, 3, 5, -3, -5);
+                UIKit.Stretch(UIKit.Rect(body, "Bord", Ink, true).rectTransform);
+                UIKit.Stretch(UIKit.Rect(body, "Carton", s.Era.id == "1840" ? Cardboard : Color.white).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+                UIKit.LabelAt(body, text, Hand, 28, Ink, 6, 2, w - 12, h - 4, TextAnchor.MiddleCenter, FontStyle.Bold);
+            }
             // sur une ligne, écrit en entier : le texte rapetisse s'il le faut
             var hv = Hover.On(rt);
             hv.scale = 1.06f;
@@ -871,10 +956,15 @@ namespace BureauCarbone
             if (benched.Count == 0) return;
             var bench = UIKit.Place(UIKit.Node("Banc", room), 976, BenchY, 156, 104);
             UIKit.Stretch(UIKit.Rect(bench, "Zone", Color.clear, true).rectTransform);
-            var g = UIKit.Shape(bench, "Dessin provisoire", 0, 30, 156, 74, new Rect(0, 0, 156, 74));
-            g.Box(2, 46, 152, 8, Color.white, Ink, 2.5f);
-            g.Line(new Vector2(14, 54), new Vector2(14, 74), 3, Ink);
-            g.Line(new Vector2(142, 54), new Vector2(142, 74), 3, Ink);
+            var benchArt = Desk("banc");
+            if (benchArt != null) DrawAt(bench, benchArt, Fit(benchArt, 0, 50, 156, 54, 0.5f, 1f), "Banc dessiné");
+            else
+            {
+                var g = UIKit.Shape(bench, "Dessin provisoire", 0, 30, 156, 74, new Rect(0, 0, 156, 74));
+                g.Box(2, 46, 152, 8, Color.white, Ink, 2.5f);
+                g.Line(new Vector2(14, 54), new Vector2(14, 74), 3, Ink);
+                g.Line(new Vector2(142, 54), new Vector2(142, 74), 3, Ink);
+            }
             var hv = Hover.On(bench);
             hv.tip = Tip(bench, "Le banc · retour " + WaitingRoom.ComeBack(s) + " · −" + s.P.pertePrimeBanc + " F par nuit · " + benched.Count, 78, -6, Ink).gameObject;
 
@@ -901,6 +991,32 @@ namespace BureauCarbone
         // Les dessins des voyageurs (12 visages de Melissa) : choisi à l'arrivée selon le type du cas (femme, homme, fille,
         // garçon), jamais deux fois le même dans la salle et sur les trajets du jour (GameState.AssignFace).
         Art Face(Traveler t) => MelissaArt.Get("perso/" + s.AssignFace(t) + th.Portraits);
+
+        // ---- 1960 (26 nov.) : les visuels du monde joué (Essor, Ouverture, Enracinement), Melissa d'abord, sinon le provisoire
+        // (Resources/Melissa/1960/<chemin>, puis Resources/Provisoire/1960/<chemin>). Hors de 1960 : null, l'écran garde ses dessins.
+        string WorldFolder()
+        {
+            if (s == null || s.Era.id != "1960") return null;
+            switch (s.Monde?.id) { case "A": return "essor"; case "B": return "ouverture"; case "C": return "enracinement"; default: return null; }
+        }
+
+        Art Decor(string path)
+        {
+            var w = WorldFolder();
+            return w == null ? null : MelissaArt.Decor("1960", path.Replace("{monde}", w));
+        }
+
+        Art Desk(string name) => Decor("bureau/{monde}/" + name);
+
+        // Le cadre d'un dessin dans (x, y, w, h), sans le déformer ; ax, ay : où il se cale (0 = à gauche / en haut).
+        static Rect Fit(Art a, float x, float y, float w, float h, float ax = 0.5f, float ay = 0.5f)
+        {
+            if (a == null) return new Rect(x, y, w, h);
+            float k = Mathf.Min(w / a.Src.width, h / a.Src.height), dw = a.Src.width * k, dh = a.Src.height * k;
+            return new Rect(x + (w - dw) * ax, y + (h - dh) * ay, dw, dh);
+        }
+
+        static RawImage DrawAt(Transform parent, Art a, Rect r, string name) => MelissaArt.Image(parent, a, r.x, r.y, r.width, r.height, name);
 
         void DepuisHier(Transform parent, float x, float y)
         {
@@ -1588,6 +1704,7 @@ namespace BureauCarbone
         {
             UIKit.Clear(cash);
             if (s.Phase == Phase.End) return;
+            if (Desk("calendrier") != null) { RenderCash1960(); return; }
             var a = MelissaArt.Get("panneauG");
             var img = MelissaArt.Image(cash, a, 0, 0, PanelW, PanelH, "Panneau");
             if (a == null) img.color = EraTheme.Hex("#85B9D0");
@@ -1618,6 +1735,44 @@ namespace BureauCarbone
             }
         }
 
+        // 1960 : le calendrier dessiné du monde (les dates écrites par le jeu dans sa grille) et, à sa droite, de haut en bas :
+        // le plateau de monnaie (Ouverture), la tache de suie et son nombre, la pièce et l'argent, la caisse, les frais du soir.
+        const float Cal60W = 176, Col60X = 182, Col60W = 112;
+
+        void RenderCash1960()
+        {
+            var cal = Desk("calendrier");
+            DrawAt(cash, cal, Fit(cal, 0, 0, Cal60W, PanelH, 0, 0.5f), "Calendrier dessiné");
+            Calendar(cash, CalendarRect(), false);
+
+            if (s.Monde?.id == "B")
+            {
+                var tray = Desk("caisse_monnaie");
+                if (tray != null) DrawAt(cash, tray, Fit(tray, Col60X, 2, Col60W, 44), "Plateau de monnaie");
+            }
+            int su = s.SuieCount;
+            if (su > 0)
+            {
+                var blot = Decor("objets/tache_suie");
+                var br = Fit(blot, Col60X + 34, 50, 46, 38);
+                DrawAt(cash, blot, br, "Tache de suie");
+                UIKit.LabelAt(cash, su.ToString(), Ui, 15, Color.white, br.x, br.y, br.width, br.height, TextAnchor.MiddleCenter, FontStyle.Bold);
+            }
+            var coin = Decor("objets/piece");
+            DrawAt(cash, coin, Fit(coin, Col60X, 94, 30, 30), "Pièce");
+            var money = UIKit.LabelAt(cash, s.Money + " F", Hand, 32, Ink, Col60X + 34, 90, Col60W - 34, 38, TextAnchor.MiddleLeft, FontStyle.Bold);
+            money.name = "Caisse";
+            var box = Desk("caisse");
+            DrawAt(cash, box, Fit(box, Col60X, 130, Col60W, 76, 0.5f, 1f), "Caisse dessinée");
+            int planned = s.PlannedCost;
+            if (planned > 0)
+            {
+                var note = UIKit.LabelAt(cash, "−" + planned, Hand, 28, EraTheme.Hex("#8C8C8C"), Col60X + 20, 206, 70, 32, TextAnchor.MiddleCenter, FontStyle.Bold);
+                note.name = "Frais du soir au crayon";
+                note.transform.localEulerAngles = new Vector3(0, 0, 6);
+            }
+        }
+
         // Le mois en lignes de semaine (L à D). Jours de guichet en noir, les autres en gris ; aujourd'hui entouré ;
         // l'échéance du voyageur au guichet barrée d'une croix rouge (elle change avec le voyageur).
         // Un ovale ; wobble > 0 : tracé à la main, un peu irrégulier, qui dépasse son point de départ (comme au stylo).
@@ -1638,6 +1793,13 @@ namespace BureauCarbone
         // La place du calendrier dans le panneau (repère du panneau).
         Rect CalendarRect()
         {
+            // 1960 : la grille vierge du calendrier dessiné (sa partie basse)
+            var cal = Desk("calendrier");
+            if (cal != null)
+            {
+                var r = Fit(cal, 0, 0, Cal60W, PanelH, 0, 0.5f);
+                return new Rect(r.x + r.width * 0.07f, r.y + r.height * 0.56f, r.width * 0.86f, r.height * 0.40f);
+            }
             var a = MelissaArt.Get("panneauG");
             if (a == null) return new Rect(12, 58, PanelW - 24, 116);
             var p0 = MelissaArt.Map(a, new Vector2(30, 826), 0, 0, PanelW, PanelH);
@@ -1649,7 +1811,8 @@ namespace BureauCarbone
         void Calendar(Transform parent, Rect r, bool onlyDue)
         {
             var cal = UIKit.Place(UIKit.Node(onlyDue ? "Date limite" : "Calendrier", parent), r.x, r.y, r.width, r.height);
-            if (!onlyDue) UIKit.Stretch(UIKit.Rect(cal, "Fond", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform);
+            bool drawn = Desk("calendrier") != null; // 1960 : le papier est celui du dessin
+            if (!onlyDue && !drawn) UIKit.Stretch(UIKit.Rect(cal, "Fond", s.Era.id == "1840" ? SlipPaper : Color.white).rectTransform);
             var era = s.Era;
             // la date limite : celle du voyageur survolé sur la carte (24 nov.), sinon celle du voyageur au guichet
             var front = calFocus ?? (s.Phase == Phase.Day ? WaitingRoom.Counter(s) : null);
@@ -1664,9 +1827,11 @@ namespace BureauCarbone
 
             var first = era.Date(1).Split(' ');
             string month = first.Length >= 4 ? Cap(first[2]) + " " + first[3] : "";
-            const float titleH = 16, headH = 12, padX = 3;
+            // 1960 : le calendrier dessiné a sa grille, sans place pour le mois ni les jours de la semaine : seulement les dates
+            float titleH = drawn ? 0 : 16, headH = drawn ? 0 : 12;
+            const float padX = 3;
             float cw = (r.width - 2 * padX) / 7f, rh = Mathf.Max(10, (r.height - 4 - titleH - headH) / rows);
-            if (!onlyDue)
+            if (!onlyDue && !drawn)
             {
                 UIKit.LabelAt(cal, month, Serif, 15, Ink, 0, 1, r.width, titleH, TextAnchor.MiddleCenter);
                 string[] letters = { "L", "M", "M", "J", "V", "S", "D" };
@@ -1723,17 +1888,27 @@ namespace BureauCarbone
             const float ZoneW = 240, ZoneH = 144, CupW = 88, CupH = 104;
             var zone = UIKit.Place(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), 1196, 752, ZoneW, ZoneH);
             UIKit.Stretch(UIKit.Rect(zone, "Zone", Color.clear, true).rectTransform);
-            var cup = UIKit.Shape(zone, "Tasse", 0, 0, CupW, CupH, new Rect(0, 0, 110, 130));
-            var crt = cup.rectTransform;
+            RectTransform crt;
+            var cupArt = Desk("tasse"); // 1960 : la tasse dessinée du monde
+            if (cupArt != null)
+            {
+                crt = UIKit.Place(UIKit.Node("Tasse", zone), 0, 0, CupW, CupH);
+                DrawAt(crt, cupArt, Fit(cupArt, 0, 0, CupW, CupH, 0.5f, 1f), "Dessin");
+            }
+            else
+            {
+                var cup = UIKit.Shape(zone, "Tasse", 0, 0, CupW, CupH, new Rect(0, 0, 110, 130));
+                crt = cup.rectTransform;
+                foreach (float x in new[] { 34f, 52f, 70f })
+                    cup.Path("M" + x + " 62 C" + (x - 8) + " 52 " + (x + 8) + " 44 " + x + " 34 C" + (x - 8) + " 24 " + (x + 6) + " 16 " + x + " 8", Color.clear, Ink, 2.5f);
+                cup.Ellipse(new Vector2(84, 92), 12, 14, Color.clear, Ink, 3);
+                var body = new[] { new Vector2(16, 70), new Vector2(80, 70), new Vector2(75, 120), new Vector2(21, 120) };
+                cup.Polygon(body, Color.white);
+                cup.Polyline(body, 3, Ink, 0, 0, true);
+                cup.Line(new Vector2(4, 124), new Vector2(100, 124), 3.5f, Ink);
+            }
             crt.pivot = new Vector2(0.5f, 0);
             crt.anchoredPosition = new Vector2(ZoneW / 2, -CupH);
-            foreach (float x in new[] { 34f, 52f, 70f })
-                cup.Path("M" + x + " 62 C" + (x - 8) + " 52 " + (x + 8) + " 44 " + x + " 34 C" + (x - 8) + " 24 " + (x + 6) + " 16 " + x + " 8", Color.clear, Ink, 2.5f);
-            cup.Ellipse(new Vector2(84, 92), 12, 14, Color.clear, Ink, 3);
-            var body = new[] { new Vector2(16, 70), new Vector2(80, 70), new Vector2(75, 120), new Vector2(21, 120) };
-            cup.Polygon(body, Color.white);
-            cup.Polyline(body, 3, Ink, 0, 0, true);
-            cup.Line(new Vector2(4, 124), new Vector2(100, 124), 3.5f, Ink);
             var pill = MelissaArt.Get("finirlajournée");
             float ph = 31, pw = pill != null ? pill.Src.width * ph / pill.Src.height : 181;
             MelissaArt.Image(zone, pill, (ZoneW - pw) / 2, CupH + 6, pw, ph, "Finir la journée");
@@ -1882,6 +2057,7 @@ namespace BureauCarbone
             UIKit.Clear(toastLayer); // la date du matin ne doit pas cacher le titre du soir
             var root = UIKit.Place(UIKit.Node("Choix du soir", overlay), 0, 0, SW, SH);
             root.localScale = Vector3.one * (W / SW);
+            EveningChoiceView.StampArt = WorldFolder() != null ? rare => Decor(rare ? "objets/tampon_dore" : "objets/tampon_argente") : (Func<bool, Art>)null;
             EveningChoiceView.Build(root, eveningShot, Cap(s.Era.Date(s.Day)) + ", le soir", s.EveningPicks,
                 (p, c) => Ticket(p, c, 0, 0, TicketW, TicketH, false, null), s.Deck.Count,
                 c => Apply(DayFlow.ChooseEvening(s, c)),
@@ -2300,14 +2476,25 @@ namespace BureauCarbone
             carnetRt = PlaceC(UIKit.Node("Carnet", endTurn), 1132, 790, w, h);
             UIKit.Stretch(UIKit.Rect(carnetRt, "Zone", Color.clear, true).rectTransform);
             var body = UIKit.Stretch(UIKit.Node("Corps", carnetRt)); // c'est lui qui sautille
-            var g = UIKit.Stretch(UIKit.Node("Dessin", body)).gameObject.AddComponent<ShapeGraphic>();
-            g.viewBox = new Rect(0, 0, w, h);
-            // la tranche des pages, puis la couverture de toile noire et son dos
-            g.Box(9, 6, 47, 70, EraTheme.Hex("#EFE6D2"), Ink, 1.5f);
-            g.Box(4, 3, 48, 72, EraTheme.Hex("#1E1E1E"), Ink, 2f);
-            g.Box(4, 3, 8, 72, EraTheme.Hex("#0E0E0E"), Color.clear, 0);
-            g.Box(17, 22, 30, 16, EraTheme.Hex("#F3EBD8"), Ink, 1.2f);
-            UIKit.LabelAt(body, "Registre", Hand, 13, Ink, 17, 22, 30, 16, TextAnchor.MiddleCenter, FontStyle.Bold).resizeTextForBestFit = true;
+            var bookArt = Desk("registre_ferme");
+            if (bookArt != null)
+            {
+                // 1960 : le registre dessiné du monde ; « Registre » écrit sur son étiquette
+                var r = Fit(bookArt, 0, 0, w, h);
+                DrawAt(body, bookArt, r, "Dessin");
+                UIKit.LabelAt(body, "Registre", Hand, 13, Ink, r.x + r.width * 0.22f, r.y + r.height * 0.2f, r.width * 0.56f, r.height * 0.16f, TextAnchor.MiddleCenter, FontStyle.Bold).resizeTextForBestFit = true;
+            }
+            else
+            {
+                var g = UIKit.Stretch(UIKit.Node("Dessin", body)).gameObject.AddComponent<ShapeGraphic>();
+                g.viewBox = new Rect(0, 0, w, h);
+                // la tranche des pages, puis la couverture de toile noire et son dos
+                g.Box(9, 6, 47, 70, EraTheme.Hex("#EFE6D2"), Ink, 1.5f);
+                g.Box(4, 3, 48, 72, EraTheme.Hex("#1E1E1E"), Ink, 2f);
+                g.Box(4, 3, 8, 72, EraTheme.Hex("#0E0E0E"), Color.clear, 0);
+                g.Box(17, 22, 30, 16, EraTheme.Hex("#F3EBD8"), Ink, 1.2f);
+                UIKit.LabelAt(body, "Registre", Hand, 13, Ink, 17, 22, 30, 16, TextAnchor.MiddleCenter, FontStyle.Bold).resizeTextForBestFit = true;
+            }
             int unread = s.Carnet.Count(e => e.Shown && !e.Read);
             if (unread > 0)
             {
@@ -2341,7 +2528,10 @@ namespace BureauCarbone
         void RenderRegistre()
         {
             CloseModal();
-            const float bw = 1240, bh = 700, pad = 14, pw = (bw - 2 * pad) / 2, ph = bh - 2 * pad;
+            // 1960 : le registre ouvert dessiné du monde ; ses pages ont des marges (pad plus grand), le jeu écrit dessus
+            var regArt = Desk("registre_ouvert");
+            const float bw = 1240, bh = 700;
+            float pad = regArt != null ? 52 : 14, pw = (bw - 2 * pad) / 2, ph = bh - 2 * pad;
             const float top = 118, bottom = 44, rowH = 84, dateH = 30;
             float avail = ph - top - bottom;
 
@@ -2369,9 +2559,10 @@ namespace BureauCarbone
             UIKit.Stretch(veil.rectTransform);
             veil.gameObject.AddComponent<TitleHover>().click = CloseModal;
             var book = UIKit.Place(UIKit.Node("Registre ouvert", modal), (SW - bw) / 2, (SH - bh) / 2, bw, bh);
-            UIKit.Stretch(UIKit.Rect(book, "Ombre", new Color(0, 0, 0, 0.35f)).rectTransform, 10, 14, -10, -14);
-            var cover = UIKit.Rect(book, "Reliure", EraTheme.Hex("#161616"), true);
+            if (regArt == null) UIKit.Stretch(UIKit.Rect(book, "Ombre", new Color(0, 0, 0, 0.35f)).rectTransform, 10, 14, -10, -14);
+            var cover = UIKit.Rect(book, "Reliure", regArt != null ? Color.clear : EraTheme.Hex("#161616"), true);
             UIKit.Stretch(cover.rectTransform);
+            if (regArt != null) UIKit.Stretch(MelissaArt.Image(book, regArt, 0, 0, bw, bh, "Registre dessiné").rectTransform);
 
             int carried = 0;
             for (int p = 0; p < registreSpread * 2; p++) carried += pages[p].Where(i => i.E != null).Sum(i => i.E.Total);
@@ -2379,19 +2570,22 @@ namespace BureauCarbone
             {
                 int pi = registreSpread * 2 + side;
                 var page = UIKit.Place(UIKit.Node(side == 0 ? "Page de gauche" : "Page de droite", book), pad + side * pw, pad, pw, ph);
-                UIKit.Stretch(UIKit.Rect(page, "Papier", RegPaper).rectTransform);
-                // le papier finement ligné
-                var lines = UIKit.Shape(page, "Lignes", 0, 0, pw, ph, new Rect(0, 0, pw, ph));
-                for (float y = top + 28; y < ph - bottom; y += 28) lines.Line(new Vector2(30, y), new Vector2(pw - 30, y), 1, PaperLine);
-                // l'ombre au pli
-                var fold = UIKit.Rect(page, "Pli", new Color(0, 0, 0, 0.16f));
-                UIKit.Place(fold.rectTransform, side == 0 ? pw - 26 : 0, 0, 26, ph);
+                if (regArt == null)
+                {
+                    UIKit.Stretch(UIKit.Rect(page, "Papier", RegPaper).rectTransform);
+                    // le papier finement ligné
+                    var lines = UIKit.Shape(page, "Lignes", 0, 0, pw, ph, new Rect(0, 0, pw, ph));
+                    for (float y = top + 28; y < ph - bottom; y += 28) lines.Line(new Vector2(30, y), new Vector2(pw - 30, y), 1, PaperLine);
+                    // l'ombre au pli
+                    var fold = UIKit.Rect(page, "Pli", new Color(0, 0, 0, 0.16f));
+                    UIKit.Place(fold.rectTransform, side == 0 ? pw - 26 : 0, 0, 26, ph);
+                }
                 if (pi >= pages.Count) continue;
                 RegistrePage(page, pw, ph, pages[pi], pi, ref carried, top, bottom, pi == pages.Count - 1, pi > 0);
             }
 
             // le signet noir, qui dépasse en bas
-            UIKit.Place(UIKit.Rect(book, "Signet", EraTheme.Hex("#0B0B0B")).rectTransform, bw / 2 - 7, -6, 14, bh + 40); // dans le pli
+            if (regArt == null) UIKit.Place(UIKit.Rect(book, "Signet", EraTheme.Hex("#0B0B0B")).rectTransform, bw / 2 - 7, -6, 14, bh + 40); // dans le pli
             // l'onglet « Refermer », en haut à droite
             var tab = PlaceC(UIKit.Node("Bouton Refermer", book), bw - 160, -30, 130, 40);
             UIKit.Stretch(UIKit.Rect(tab, "Bord", Ink, true).rectTransform);

@@ -76,6 +76,21 @@ namespace BureauCarbone
             return a;
         }
 
+        // Un visuel d'époque (1960 : carte, bureau/<monde>/…, vitre, vehicules, objets) : Resources/Melissa/<année>/<chemin> s'il
+        // existe, sinon Resources/Provisoire/<année>/<chemin>. Même règle que les tickets ; les deux dossiers restent séparés.
+        public static Art Decor(string year, string path)
+        {
+            string key = "decor|" + year + "|" + path;
+            if (cache.TryGetValue(key, out var a)) return a;
+            int slash = path.LastIndexOf('/');
+            string dir = slash >= 0 ? "/" + path.Substring(0, slash) : "", name = path.Substring(slash + 1);
+            var tex = Load("Melissa/" + year + dir, name) ?? Load("Provisoire/" + year + dir, name);
+            a = tex != null ? Crop(tex) : null;
+            if (a == null) Debug.LogWarning("[Bureau carbone] Visuel introuvable : " + year + "/" + path + " (ni chez Melissa ni en provisoire)");
+            cache[key] = a;
+            return a;
+        }
+
         static Texture2D Load(string folder, string name)
         {
             var tex = Resources.Load<Texture2D>(folder + "/" + name);

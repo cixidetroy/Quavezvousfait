@@ -55,6 +55,9 @@ namespace BureauCarbone
         public Action<Route, Traveler> SeatClick;  // rond d'une place libre : faire monter la personne du guichet
         public Func<Traveler, Art> FaceOf;         // visage du voyageur dans son médaillon
         public Func<Card, Art> ArtOf;              // dessin du ticket, pour le petit véhicule
+        public Func<Card, Art> VehicleArtOf;       // 1960 : le petit véhicule dessiné (prioritaire sur le ticket)
+        public Art Suitcase;                       // 1960 : la valise des voyageurs qui attendent leur correspondance
+        public bool CitiesInArt = true;            // le fond dessiné porte-t-il les villes ? (non pour les cartes de 1960)
         // survol d'un véhicule ou d'un médaillon (null en sortant) : ses tronçons, sa destination, le voyageur (correspondance)
         public Action<List<Leg>, string, Traveler> HoverTrip;
         // glisser un médaillon hors de son trajet, ou le véhicule d'un trajet vers la main (retirer son dernier ticket)
@@ -79,7 +82,7 @@ namespace BureauCarbone
             ["lun"] = new Vector2(1150, 70), ["sor"] = new Vector2(965, 295)
         };
         static readonly HashSet<string> NotDrawn = new HashSet<string> { "lun", "sor" };
-        static bool InDrawing(string city) => !NotDrawn.Contains(city);
+        bool InDrawing(string city) => CitiesInArt && !NotDrawn.Contains(city);
 
         public MapView(Transform parent, float x, float y) : this(parent, x, y, W + 6, H + 6, null) { }
 
@@ -430,7 +433,12 @@ namespace BureauCarbone
                     bool unreachable = holdingCard && !possibleCities.Contains(v.cle) && !targets.Any(x => x.Fit.From == v.cle)
                         && !s.Routes.Any(r => r.Cities().Contains(v.cle));
                     // une ville que le dessin n'a pas (2020, carte de test : colonie lunaire, sortie extérieure) : son rond, dessiné ici
-                    if (!InDrawing(v.cle)) cityG.Disc(c, 7, Color.white, th.Ink, 2.5f);
+                    // les cartes de 1960 n'ont ni villes ni noms : tous les ronds (Bruxelles en carré, comme sur la carte de Melissa)
+                    if (!InDrawing(v.cle))
+                    {
+                        if (big) cityG.Box(c.x - 8, c.y - 8, 16, 16, Color.white, th.Ink, 3.5f);
+                        else cityG.Disc(c, 7, Color.white, th.Ink, 2.5f);
+                    }
                     if (unreachable) cityG.Circle(c, 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
                     if (focus) FocusName(v.nom, v.x, v.y + FocusNameDy, 20, FocusMark);
                     else FocusName(v.nom, v.x, v.y + FocusNameDy, 20, new Color(th.Land.r, th.Land.g, th.Land.b, 0.9f), unreachable ? 0.3f : 1f);
@@ -606,10 +614,19 @@ namespace BureauCarbone
         {
             string dest = legs[legs.Count - 1].To;
             var veh = Node(planned != null ? "Véhicule du trajet " + planned.Id : "Véhicule en route", pos.x, pos.y, 42, 28);
-            UIKit.Stretch(UIKit.Rect(veh, "Bord", th.Ink, true).rectTransform);
-            var a = ArtOf?.Invoke(cur.Card);
-            if (a != null)
+            var side = VehicleArtOf?.Invoke(cur.Card);
+            var a = side == null ? ArtOf?.Invoke(cur.Card) : null;
+            if (side != null)
             {
+                // 1960 : le petit véhicule dessiné, de profil, sans cadre (la zone reste cliquable)
+                UIKit.Stretch(UIKit.Rect(veh, "Zone", Color.clear, true).rectTransform);
+                float k2 = Mathf.Min(46f / side.Src.width, 26f / side.Src.height);
+                float dw = side.Src.width * k2, dh = side.Src.height * k2;
+                MelissaArt.Image(veh, side, (42 - dw) / 2, 25 - dh, dw, dh, "Dessin");
+            }
+            else if (a != null)
+            {
+                UIKit.Stretch(UIKit.Rect(veh, "Bord", th.Ink, true).rectTransform);
                 var img = UIKit.Stretch(UIKit.Node("Dessin", veh), 2, 2, 2, 2).gameObject.AddComponent<RawImage>();
                 img.texture = a.Tex;
                 float u0 = Mathf.Clamp01((a.PictureX - a.Src.x) / a.Src.width);
@@ -618,6 +635,7 @@ namespace BureauCarbone
             }
             else
             {
+                UIKit.Stretch(UIKit.Rect(veh, "Bord", th.Ink, true).rectTransform);
                 UIKit.Stretch(UIKit.Rect(veh, "Fond", Color.white).rectTransform, 2, 2, 2, 2);
                 var g = UIKit.Stretch(UIKit.Node("Dessin", veh)).gameObject.AddComponent<ShapeGraphic>();
                 g.viewBox = new Rect(0, 0, 42, 28);
@@ -720,12 +738,20 @@ namespace BureauCarbone
             pg.raycastTarget = false;
             pulse.gameObject.AddComponent<Pulse>();
             var m = Medallion(t, x, y, 22, FocusBlue);
-            var suit = Node("Valise", x + 9, y + 9, 13, 10);
-            var sg = UIKit.Stretch(UIKit.Node("Dessin", suit)).gameObject.AddComponent<ShapeGraphic>();
-            sg.viewBox = new Rect(0, 0, 13, 10);
-            sg.Box(1, 3, 11, 6.5f, EraTheme.Hex("#8A6A44"), th.Ink, 1.3f);
-            sg.Polyline(new[] { new Vector2(4.5f, 3), new Vector2(4.5f, 1), new Vector2(8.5f, 1), new Vector2(8.5f, 3) }, 1.2f, th.Ink);
-            sg.raycastTarget = false;
+            if (Suitcase != null)
+            {
+                var suit = Node("Valise", x + 7, y + 5, 18, 15);
+                MelissaArt.Image(suit, Suitcase, 0, 0, 18, 15, "Dessin");
+            }
+            else
+            {
+                var suit = Node("Valise", x + 9, y + 9, 13, 10);
+                var sg = UIKit.Stretch(UIKit.Node("Dessin", suit)).gameObject.AddComponent<ShapeGraphic>();
+                sg.viewBox = new Rect(0, 0, 13, 10);
+                sg.Box(1, 3, 11, 6.5f, EraTheme.Hex("#8A6A44"), th.Ink, 1.3f);
+                sg.Polyline(new[] { new Vector2(4.5f, 3), new Vector2(4.5f, 1), new Vector2(8.5f, 1), new Vector2(8.5f, 3) }, 1.2f, th.Ink);
+                sg.raycastTarget = false;
+            }
             var hv = m.gameObject.AddComponent<TitleHover>();
             hv.enter = () => HoverTrip?.Invoke(new List<Leg>(), t.Ville, t);
             hv.exit = () => HoverTrip?.Invoke(null, null, null);
