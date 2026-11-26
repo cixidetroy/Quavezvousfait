@@ -15,6 +15,11 @@ namespace BureauCarbone
         public int argent, suie, voyageursEtranger, seuilPollution, seuilEtranger;
         public List<string> deck = new List<string>();
         public List<BilanCas> cas = new List<BilanCas>();
+        // 1960 : le monde joué, le futur de 2020 (dans « monde »), sa raison, les scores, l'état des arcs, les lignes ouvertes
+        public string mondeJoue, raison, departage;
+        public List<BilanFutur> futurs = new List<BilanFutur>();
+        public List<string> arcs = new List<string>();
+        public List<string> lignes = new List<string>();
 
         public static Bilan From(GameState s)
         {
@@ -22,8 +27,15 @@ namespace BureauCarbone
             {
                 epoque = s.Era.id, monde = s.World, deckDepart = s.DeckName, argent = s.Money, suie = s.SuieCount,
                 voyageursEtranger = s.ForeignServed, seuilPollution = s.P.seuilPollution, seuilEtranger = s.P.seuilEtranger,
-                deck = s.Deck.Select(c => c.Name).OrderBy(n => n).ToList()
+                deck = s.Deck.Select(c => c.Name).OrderBy(n => n).ToList(),
+                mondeJoue = s.Monde?.nom, raison = s.Future?.Raison, departage = s.Future?.Departage
             };
+            if (s.Future != null)
+                foreach (var f in s.Future.Scores)
+                    b.futurs.Add(new BilanFutur { nom = f.Nom, signatures = f.Signatures, semaines = f.Semaines, total = f.Total });
+            foreach (var a in s.Era.arcs) { var e = Futures.ArcState(s, a); if (e != null) b.arcs.Add(a.nom + " : " + e.nom + ". " + e.texte); }
+            b.lignes = s.Upgrades.Select(k => s.Era.Troncon(k)).Where(e => e != null)
+                .Select(e => s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b) + " (" + TypeNames.Nom(e.type) + ")").ToList();
             foreach (var c in s.Era.cas)
             {
                 if (!c.Present(s.Variants)) continue;
@@ -53,5 +65,12 @@ namespace BureauCarbone
     public class BilanCas
     {
         public string cle, qui, resultat;
+    }
+
+    [Serializable]
+    public class BilanFutur
+    {
+        public string nom;
+        public int signatures, semaines, total;
     }
 }

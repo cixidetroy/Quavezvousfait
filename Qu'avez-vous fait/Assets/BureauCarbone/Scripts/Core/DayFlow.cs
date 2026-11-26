@@ -19,9 +19,11 @@ namespace BureauCarbone
         }
 
         // Deck de départ : le joueur choisit un deck parmi ceux de l'époque (liste dans le JSON).
-        public static GameState NewGame(GameData data, string eraId, string deckName, IDictionary<string, string> variants, int seed = 0)
+        // Une époque à mondes (1960) est d'abord taillée pour le monde demandé (pollution, etranger, sinon ; A, B, C ; ou son nom).
+        public static GameState NewGame(GameData data, string eraId, string deckName, IDictionary<string, string> variants, int seed = 0, string world = null)
         {
             var era = data.Epoque(eraId) ?? throw new ArgumentException("Époque inconnue : " + eraId);
+            if (era.mondes.Count > 0) era = ForWorld(era, world);
             var deck = era.Deck(deckName) ?? throw new ArgumentException("Aucun deck pour " + eraId);
             var s = new GameState
             {
@@ -30,14 +32,113 @@ namespace BureauCarbone
             };
             if (variants != null) foreach (var kv in variants) s.Variants[kv.Key] = kv.Value;
             foreach (var k in deck.cartes) { var c = MakeCard(s, Resolve(s, k)); if (c != null) s.Deck.Add(c); }
+            Start(s);
+            return s;
+        }
+
+        // Le premier matin : pioche mélangée, calendrier, lignes du premier lundi, argent de départ.
+        static void Start(GameState s)
+        {
             s.Draw.AddRange(s.Deck);
             s.Shuffle(s.Draw);
-            s.OpenDays.AddRange(era.JoursOuverts(s.P.journees));
+            s.OpenDays.AddRange(s.Era.JoursOuverts(s.P.journees));
             if (s.OpenDays.Count == 0) s.OpenDays.Add(1);
             s.Day = s.OpenDays[0];
+            if (HasCalendar(s)) OpenLines(s, 1);
             s.Money = s.P.argentDepart;
             Morning(s);
+        }
+
+        // ---------------------------------------------------------------- les mondes de 1960 (26 nov.)
+
+        // L'époque telle que la voit un monde : ses cartes seulement, la carte de base plus ses tronçons (tram, lignes du lundi), sans
+        // les tronçons qu'aucune de ses cartes ne peut prendre (pas de mer en Enracinement…), ses dossiers et son deck. Une copie.
+        public static EpoqueData ForWorld(EpoqueData era, string world)
+        {
+            var e = UnityEngine.JsonUtility.FromJson<EpoqueData>(UnityEngine.JsonUtility.ToJson(era));
+            var m = (string.IsNullOrEmpty(world) ? null : e.Monde(world)) ?? e.mondes[0];
+            e.monde = m.cle;
+            e.transports = e.transports.Where(t => m.cartes.Contains(t.cle)).ToList();
+            e.troncons.AddRange(m.troncons);
+            var types = new HashSet<string>(e.transports.Select(t => t.type));
+            e.troncons = e.troncons.Where(t => types.Contains(t.type)).ToList();
+            e.cas = m.cas;
+            if (m.deck != null && m.deck.cartes.Count > 0) e.decks = new List<DeckData> { m.deck };
+            if (!string.IsNullOrEmpty(m.intro)) e.intro = m.intro;
+            return e;
+        }
+
+        // Le passage à l'époque suivante (fin de 1840 → 1960) : le monde choisi par la cascade, le deck transformé carte par carte
+        // (améliorations, Suie, Primes et actions passent telles quelles), les lignes ouvertes, le sort des familles.
+        // L'argent ne passe pas (l'équilibrage de l'argent est encore ouvert).
+        public static GameState NextEra(GameData data, GameState prev, int seed = 0)
+        {
+            int i = data.epoques.FindIndex(x => x.id == prev.Era.id);
+            if (i < 0 || i + 1 >= data.epoques.Count) throw new ArgumentException("Pas d’époque après " + prev.Era.id);
+            var era = data.epoques[i + 1];
+            string world = prev.World ?? ChooseWorld(prev);
+            if (era.mondes.Count > 0) era = ForWorld(era, world);
+            var s = new GameState
+            {
+                Data = data, Era = era, P = data.parametres ?? new Parametres(), DeckName = "Le deck de " + prev.Era.id,
+                Rng = seed != 0 ? new Random(seed) : new Random()
+            };
+            foreach (var f in prev.Fates) s.Variants[f.Key] = f.Value.Ok ? "ok" : "ko";
+            // les lignes ouvertes restent sur la carte
+            foreach (var e in prev.Era.troncons.Where(x => (x.amelioration > 0 || x.lundi > 0) && prev.EdgeOpen(x)))
+            {
+                var same = era.Troncon(e.cle);
+                if (same != null) { s.Upgrades.Add(e.cle); continue; }
+                if (!era.transports.Any(t => t.type == e.type)) continue;
+                era.troncons.Add(new TronconData { cle = e.cle, a = e.a, b = e.b, type = e.type, longueur = e.longueur, decalage = e.decalage });
+            }
+            var m = era.MondeJoue;
+            foreach (var c in prev.Deck)
+            {
+                Card n = null;
+                switch (c.Kind)
+                {
+                    case CardKind.Transport:
+                    {
+                        var key = m?.Vers(c.T.cle) ?? c.T.cle;
+                        var t = era.transports.Find(x => x.cle == key);
+                        if (t == null) continue; // pas de correspondance dans ce monde
+                        n = s.MakeTransport(t);
+                        n.Mods.AddRange(c.Mods);
+                        break;
+                    }
+                    case CardKind.Action: n = s.MakeAction(era.actions.Find(a => a.cle == c.A.cle) ?? c.A); break;
+                    case CardKind.Suie: n = s.MakeSuie(); break;
+                    case CardKind.Prime: n = s.MakePrime(c.From); break;
+                }
+                s.Deck.Add(n);
+            }
+            Start(s);
             return s;
+        }
+
+        // ---------------------------------------------------------------- les lignes du lundi (26 nov.)
+
+        // Le lundi de la semaine « week » : ses lignes s'ouvrent, gratuites, pour la suite de la partie.
+        public static void OpenLines(GameState s, int week)
+        {
+            var opened = s.Era.troncons.Where(e => e.lundi == week && !s.Upgrades.Contains(e.cle)).ToList();
+            if (opened.Count == 0) return;
+            foreach (var e in opened) { s.Upgrades.Add(e.cle); s.NewLines.Add(e.cle); }
+            s.Night.Add("Lundi : nouvelle ligne " + LinesName(s, opened) + ".");
+        }
+
+        // « Bruxelles–Lille et Lille–Paris (rail) »
+        public static string LinesName(GameState s, List<TronconData> lines)
+        {
+            if (lines.Count == 0) return "";
+            string Name(TronconData e) => s.Era.NomVille(e.a) + "–" + s.Era.NomVille(e.b);
+            var parts = lines.GroupBy(e => e.type).Select(g =>
+            {
+                var n = g.Select(Name).ToList();
+                return (n.Count == 1 ? n[0] : string.Join(", ", n.Take(n.Count - 1)) + " et " + n[n.Count - 1]) + " (" + TypeNames.Nom(g.Key) + ")";
+            });
+            return string.Join(" ; ", parts);
         }
 
         // Les cartes possibles pour une clé de deck : la clé elle-même, ou celles d'un tirage ("?rare", "?commune", "?action", "?a|b").
@@ -270,13 +371,16 @@ namespace BureauCarbone
                 if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
                 s.ForeignServed += r.Pax.Count(p => p.Cas.etranger && RouteBuilder.Serves(r, p));
                 var smoked = new HashSet<Card>(); // un ticket fume une fois, même sur plusieurs tronçons (24 nov.)
+                int routeSuie = 0;
                 foreach (var l in r.Legs)
                 {
                     if (s.Hand.Remove(l.Card)) s.Discard.Add(l.Card);
                     int suie = smoked.Add(l.Card) ? l.Card.Smoke * s.P.suieParFumee : 0;
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
+                    routeSuie += suie;
                 }
+                Futures.Departed(s, r, routeSuie, tickets);
                 foreach (var p in r.Pax)
                 {
                     var legs = r.Legs.Take(RouteBuilder.Stop(r, p)).ToList();
@@ -318,6 +422,7 @@ namespace BureauCarbone
                 if (issue == Issue.ATemps) s.Delivered++; else if (issue == Issue.EnRetard) s.Late++; else s.Astray++;
                 s.Settle(p, issue);
                 s.Record(p, issue);
+                Futures.Arrived(s, p, issue, tr.Dest);
                 if (issue == Issue.ATemps && p.Family && s.P.cartePrime) s.Gain(s.MakePrime(p.Who)); // carte Prime retirée le 18 nov. (réglage)
                 string head = issue == Issue.ATemps ? " : à l’heure, bonus +" + pay + " F"
                     : issue == Issue.EnRetard ? " : en retard" + (pay > 0 ? ", +" + pay + " F" : ", pas de bonus")
@@ -412,6 +517,7 @@ namespace BureauCarbone
             s.Atelier.Choice = "epurer";
             s.Atelier.Removed = c;
             s.Remove(c);
+            Futures.Purged(s, c);
             return Result.Yes(c.Name + " quitte ton deck pour toujours.");
         }
 
@@ -482,11 +588,14 @@ namespace BureauCarbone
             bool ending = s.NextOpenDay(s.Day) < 0 && !(s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1));
             s.Shop.Clear();
             s.Night.Clear();
+            s.NewLines.Clear();
             while (s.Day < target)
             {
                 WaitingRoom.Night(s);
                 s.Day++;
                 if (!s.IsOpen(s.Day)) Arrivals(s);
+                // le lundi : une ligne s'ouvre pour la semaine qui commence
+                if (s.IsLineDay(s.Day)) OpenLines(s, s.WeekOf(s.Turn + 1));
             }
             if (ending) { Finish(s); return; }
             if (s.IsOpen(s.Day)) { Morning(s); return; }
@@ -501,13 +610,17 @@ namespace BureauCarbone
             foreach (var t in s.Waiting.ToList()) { s.Waiting.Remove(t); s.Settle(t, Issue.Refuse); s.Record(t, Issue.Refuse); s.Refused++; }
             // ceux qui attendent encore leur correspondance sont restés dans une autre ville : mauvaise ville (billet gardé, pas de bonus)
             foreach (var t in s.Transfers.ToList()) { s.Transfers.Remove(t); s.Settle(t, Issue.MauvaiseVille); s.Record(t, Issue.MauvaiseVille); s.Astray++; }
-            s.World = ChooseWorld(s);
+            Futures.ResolveArcs(s);
+            // 1960 : le futur de 2020 ; avant, le monde de 1960 par la cascade
+            s.Future = Futures.Decide(s);
+            s.World = s.Future != null ? s.Future.Nom : ChooseWorld(s);
             s.Phase = Phase.End;
         }
 
         // Le monde de 1960, par une cascade de deux questions : la première réponse « oui » décide.
         public static string ChooseWorld(GameState s)
         {
+            if (s.Monde != null) return null; // 1960 : le futur de 2020 se décide autrement (Futures)
             if (s.P.seuilPollution <= 0 && s.P.seuilEtranger <= 0) return null;
             if (s.P.seuilPollution > 0 && s.SuieCount >= s.P.seuilPollution) return "pollution";
             if (s.P.seuilEtranger > 0 && s.ForeignServed >= s.P.seuilEtranger) return "etranger";

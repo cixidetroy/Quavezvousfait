@@ -50,6 +50,7 @@ namespace BureauCarbone
 
         // accueil
         string wEra = "1840", wDeck;
+        string wWorld = "pollution";   // le monde de 1960 quand on y commence directement (F5) : pollution, etranger, sinon
         readonly Dictionary<string, string> wVariants = new Dictionary<string, string>();
         readonly System.Random rnd = new System.Random();
 
@@ -178,7 +179,9 @@ namespace BureauCarbone
         {
             s = null;
             SetTheme(wEra);
-            var era = data.Epoque(wEra);
+            var baseEra = data.Epoque(wEra);
+            // 1960 : l'époque telle que la voit le monde choisi (ses cartes, son deck, son introduction)
+            var era = baseEra.mondes.Count > 0 ? DayFlow.ForWorld(baseEra, wWorld) : baseEra;
             if (wDeck == null || !era.decks.Any(dk => dk.nom == wDeck)) wDeck = era.decks.Count > 0 ? era.decks[rnd.Next(era.decks.Count)].nom : null;
             foreach (var f in VariantFamilies(era)) if (!wVariants.ContainsKey(wEra + f)) wVariants[wEra + f] = rnd.Next(2) == 0 ? "ok" : "ko";
 
@@ -190,6 +193,7 @@ namespace BureauCarbone
             {
                 var e = data.epoques[i];
                 bool on = e.id == wEra;
+                if (on && e.mondes.Count > 0) e = era; // le titre et le style du monde choisi
                 var b = UIKit.MakeBox(screen, "Époque " + e.id, 60 + i * 396, 116, 372, 84, on ? th.ActionBg : th.Panel, on ? th.Hi : th.Ink, on ? 4 : 2.5f, 4, th.Ink);
                 UIKit.LabelAt(b.Content, e.id, th.TitleFont, 38, th.Ink, 14, 4, 140, 48);
                 UIKit.LabelAt(b.Content, e.style, Ui, 13, th.Muted, 130, 14, 220, 20, TextAnchor.UpperLeft, FontStyle.Bold);
@@ -201,6 +205,20 @@ namespace BureauCarbone
             UIKit.LabelAt(screen, era.intro, Ui, 15, th.Ink, 62, 216, 1150, 44);
 
             float y = 270;
+            if (baseEra.mondes.Count > 0)
+            {
+                UIKit.LabelAt(screen, "Le monde de 1960", th.TitleFont, 20, th.Ink, 62, y, 600, 28);
+                UIKit.LabelAt(screen, "Choisi par la fin de 1840 quand on enchaîne les époques ; ici, au choix.", Ui, 12, th.Muted, 300, y + 6, 700, 20);
+                y += 34;
+                for (int i = 0; i < baseEra.mondes.Count; i++)
+                {
+                    var m = baseEra.mondes[i];
+                    bool on = m.cle == era.monde;
+                    var cle = m.cle;
+                    UIKit.MakeButton(screen, m.nom, 62 + i * 200, y, 184, 40, th, () => { wWorld = cle; ShowWelcome(); }, !on, 18, 2);
+                }
+                y += 56;
+            }
             var fams = VariantFamilies(era);
             if (fams.Count > 0)
             {
@@ -298,14 +316,43 @@ namespace BureauCarbone
             var era = data.Epoque(wEra);
             var v = new Dictionary<string, string>();
             foreach (var f in VariantFamilies(era)) v[f] = wVariants[wEra + f];
-            s = DayFlow.NewGame(data, wEra, wDeck, v);
+            s = DayFlow.NewGame(data, wEra, wDeck, v, 0, wWorld);
+            Begin();
+        }
+
+        // Le passage à l'époque suivante (fin de 1840 → 1960, 26 nov.) : le monde choisi, le deck transformé, les lignes gardées.
+        public void ContinueEra()
+        {
+            if (s == null || !HasNextEra()) return;
+            wWorld = s.World ?? DayFlow.ChooseWorld(s) ?? wWorld;
+            s = DayFlow.NextEra(data, s);
+            wEra = s.Era.id;
+            Begin();
+        }
+
+        // Une époque à mondes vient après celle-ci (1840 → 1960).
+        bool HasNextEra()
+        {
+            int i = data.epoques.FindIndex(e => e.id == s.Era.id);
+            return i >= 0 && i + 1 < data.epoques.Count && data.epoques[i + 1].mondes.Count > 0;
+        }
+
+        // Le nom d'un monde de 1960 (Essor…), ou d'un futur de 2020.
+        string WorldName(string w)
+        {
+            var m = data.epoques.SelectMany(e => e.mondes).FirstOrDefault(x => x.cle == w);
+            return m != null ? m.nom : w;
+        }
+
+        void Begin()
+        {
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
             lettersRead.Clear(); lastFront = null; letterOpen = false;
             carnetShown = false;
             BuildBoard();
             Say(null); // pas de consigne à l'écran (23 nov.) : le tuto sera repensé, sans texte
-            Toast(Cap(era.Date(s.Day)));
+            Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
         }
 
         public void Restart() => ShowWelcome();
@@ -320,6 +367,13 @@ namespace BureauCarbone
             var cur = data.epoques[i];
             int deckIndex = cur.decks.FindIndex(dk => dk.nom == (s != null ? s.DeckName : wDeck));
             var next = data.epoques[((i + dir) % data.epoques.Count + data.epoques.Count) % data.epoques.Count];
+            // vers 1960 : la vraie transition, avec le monde que donnerait la fin de 1840 maintenant et le deck transformé
+            if (s != null && dir > 0 && next.mondes.Count > 0 && HasNextEra())
+            {
+                ContinueEra();
+                Toast("Triche : " + next.id + " · " + WorldName(s.Era.monde) + " · " + Cap(s.Era.Date(s.Day)));
+                return;
+            }
             if (s != null) foreach (var f in s.Fates) wVariants[next.id + f.Key] = f.Value.Ok ? "ok" : "ko";
             foreach (var f in VariantFamilies(next)) if (!wVariants.ContainsKey(next.id + f)) wVariants[next.id + f] = rnd.Next(2) == 0 ? "ok" : "ko";
             wEra = next.id;
@@ -337,7 +391,7 @@ namespace BureauCarbone
             Background();
             // la carte dessinée par Melissa est celle de 1840, repeinte aux couleurs de l'époque (terre papier, mer grise) ;
             // les autres époques gardent la carte dessinée en code
-            var drawing = s.Era.id == "1840"
+            var drawing = s.Era.id == "1840" || s.Era.id == "1960"
                 ? MelissaArt.Recolored("map", (EraTheme.Hex("#A2D086"), th.Land), (EraTheme.Hex("#86BAD0"), th.Sea))
                 : null;
             map = new MapView(board, MapX, MapY, MapW, MapH, drawing, drawing != null ? MelissaArt.Get("legende") : null);
@@ -578,7 +632,7 @@ namespace BureauCarbone
             Calendar(litLayer, new Rect(PanelX + cr.x, PanelY + cr.y, cr.width, cr.height), true);
 
             const float w = 720, pad = 30;
-            var text = UIKit.Label(letterLayer, t.Cas.replique ?? "", Serif, 30, Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.05f);
+            var text = UIKit.Label(letterLayer, (t.Cas.replique ?? "") + (string.IsNullOrEmpty(t.Cas.contexte) ? "" : "\n\n" + t.Cas.contexte), Serif, 30, Ink, TextAnchor.UpperLeft, FontStyle.Normal, 1.05f);
             float th2 = 0;
             for (int size = 30; size >= 18; size -= 2)
             {
@@ -979,7 +1033,9 @@ namespace BureauCarbone
         static readonly Dictionary<string, string> TicketFiles = new Dictionary<string, string>
         {
             ["Diligence"] = "diligence", ["Cavalier"] = "cvalier", ["Messager"] = "messager", ["Malle-poste"] = "malleposte",
-            ["Voilier"] = "voilier", ["Bateau à vapeur"] = "bateauvapeur", ["Train à vapeur"] = "trainvapeur"
+            ["Voilier"] = "voilier", ["Bateau à vapeur"] = "bateauvapeur", ["Train à vapeur"] = "trainvapeur",
+            // 1960 (dossier « tickets 1960 », 25 nov.)
+            ["Autocar"] = "autocar", ["Vélo"] = "velo", ["Voiture"] = "voiture"
         };
 
         Dictionary<string, Art> ticketArt;
@@ -987,7 +1043,7 @@ namespace BureauCarbone
         Art TicketArt(Card c)
         {
             if (c.Kind != CardKind.Transport || !TicketFiles.TryGetValue(c.Name, out var file)) return null;
-            if (ticketArt == null) ticketArt = MelissaArt.All("ticket_vehicule");
+            if (ticketArt == null) { ticketArt = MelissaArt.All("ticket_vehicule"); foreach (var kv in MelissaArt.All("tickets 1960")) if (!ticketArt.ContainsKey(kv.Key)) ticketArt[kv.Key] = kv.Value; }
             return ticketArt.TryGetValue(file, out var a) ? a : null;
         }
 
@@ -1339,7 +1395,7 @@ namespace BureauCarbone
 
         Result PlaceOn(Card card, CityTarget t)
         {
-            if (t.Locked) return Result.No("La ligne " + s.Era.NomVille(t.Edge.a) + "–" + s.Era.NomVille(t.Edge.b) + " n’existe pas encore : elle s’achète le jeudi (" + t.Edge.amelioration + " F).");
+            if (t.Locked) return Result.No("La ligne " + s.Era.NomVille(t.Edge.a) + "–" + s.Era.NomVille(t.Edge.b) + " n’existe pas encore : elle s’achète le vendredi (" + t.Edge.amelioration + " F).");
             var front = WaitingRoom.Counter(s);
             var r = RouteBuilder.PlaceAndBoard(s, card, t.Fit);
             if (r.Ok)
@@ -1985,8 +2041,8 @@ namespace BureauCarbone
         string NightButton()
         {
             int target = DayFlow.NightTarget(s);
-            if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return "Vers jeudi";
-            if (s.IsOpen(target)) return target == s.Day + 1 ? "Au lit" : "Pause · lundi";
+            if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return "Vers " + s.Era.Weekday(s.Day + 1);
+            if (s.IsOpen(target)) return target == s.Day + 1 ? "Au lit" : "Pause · " + s.Era.Weekday(target);
             return "Fin de l’époque";
         }
 
@@ -2123,7 +2179,7 @@ namespace BureauCarbone
                     Say("Pendant la pause : " + (arrived == 0 ? "personne n’est arrivé." : arrived + " arrivée" + (arrived > 1 ? "s" : "") + ", bonus +" + (s.Money - money - s.P.argentMatin) + " F."));
                 else Say(null);
                 RenderAll();
-                Toast(Cap(s.Era.Date(s.Day)) + (s.Phase == Phase.Deck ? " · réaménagement du deck" : ""));
+                Toast(Cap(s.Era.Date(s.Day)) + (s.Phase == Phase.Deck ? " · réaménagement du deck" : "") + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
             });
             // les trajets arrivés pendant la pause (ou après le dernier jour)
             yield return ArrivalsFx();
@@ -2396,7 +2452,21 @@ namespace BureauCarbone
             UIKit.LabelAt(c, s.Money + " F", th.TitleFont, 52, th.Ink, 16, 46, 360, 60);
             UIKit.LabelAt(c, "dans la caisse de l’agence", Ui, 13, th.Muted, 16, 104, 360, 20);
             float y = 136;
-            if (s.World != null)
+            if (s.Future != null)
+            {
+                // 1960 → 2020 : le futur et sa cause, en une phrase factuelle (les compteurs restent internes)
+                UIKit.LabelAt(c, "Vers 2020 : « " + s.Future.Nom + " »", th.TitleFont, 22, th.Hi, 16, y, 360, 28);
+                var why = UIKit.LabelAt(c, s.Future.Raison, th.TextFont, 15, th.Ink, 16, y + 30, 360, 60);
+                y += 40 + Mathf.Max(20, UIKit.FitHeight(why, 360));
+                foreach (var a in s.Era.arcs)
+                {
+                    var st = Futures.ArcState(s, a);
+                    if (st == null) continue;
+                    var tx = UIKit.LabelAt(c, a.nom + " · " + st.nom.ToLowerInvariant() + ". " + st.texte, th.TextFont, 14, th.Muted, 16, y, 360, 60);
+                    y += 8 + Mathf.Max(20, UIKit.FitHeight(tx, 360));
+                }
+            }
+            else if (s.World != null)
             {
                 UIKit.LabelAt(c, "Monde de 1960 : " + WorldName(s.World), th.TitleFont, 22, th.Hi, 16, y, 360, 28);
                 y += 34;
@@ -2416,12 +2486,19 @@ namespace BureauCarbone
                 + (s.Lost > 0 ? " · repartis : " + s.Lost : "") + "\nSuie dans le deck : " + s.SuieCount + " · arbres restants sur la carte : " + Mathf.Max(0, s.Era.arbres.Count - Mathf.RoundToInt(s.SuieCount * 1.6f)),
                 Ui, 12, th.Muted, 16, y + 6, 360, 40);
             UIKit.LabelAt(c, "La carte reste telle que tu l’as laissée.", Ui, 12, th.Muted, 16, 500, 360, 20);
-            if (bilan != null) UIKit.MakeButton(c, "Bilan pour 1960 (tests)", 16, 528, 354, 40, th, OpenBilan, true, 15, 2);
+            if (bilan != null) UIKit.MakeButton(c, "Bilan " + (s.Future != null ? "pour 2020" : "pour 1960") + " (tests)", 16, 528, 354, 40, th, OpenBilan, true, 15, 2);
+            if (HasNextEra())
+            {
+                var go = UIKit.MakeButton(c, "Passer à 1960 · " + WorldName(s.World), 16, 590, 354, 50, th, ContinueEra, false, 18);
+                go.name = "Bouton Passer à 1960";
+                UIKit.MakeButton(c, "Rejouer " + s.Era.id, 16, 616 + 30, 170, 24, th, () => StartGame(), true, 13, 2);
+                UIKit.MakeButton(c, "Changer d’époque", 200, 616 + 30, 170, 24, th, ShowWelcome, true, 13, 2);
+                return;
+            }
             UIKit.MakeButton(c, "Rejouer " + s.Era.id, 16, 590, 170, 50, th, () => StartGame(), false, 18);
             UIKit.MakeButton(c, "Changer d’époque", 200, 590, 170, 50, th, ShowWelcome, true, 15);
         }
 
-        static string WorldName(string w) => w == "pollution" ? "Pollution" : w == "etranger" ? "Étranger" : w == "sinon" ? "Sinon" : w;
 
         // Pour les tests : tout ce qui passe au niveau suivant, avec le monde obtenu (Sophie règle les seuils à partir de là).
         public void OpenBilan()
@@ -2434,11 +2511,19 @@ namespace BureauCarbone
             UIKit.Stretch(veil.rectTransform);
             Hover.On(veil.rectTransform).onClick = CloseModal;
             var box = RoundPanel(modal, "Bilan", (SW - bw) / 2, (SH - bh) / 2, bw, bh, Color.white);
-            UIKit.LabelAt(box, "Bilan de " + bilan.epoque + " pour 1960", Hand, 42, Ink, 32, 20, 800, 50, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.LabelAt(box, "Bilan de " + bilan.epoque + (bilan.futurs.Count > 0 ? " pour 2020" : " pour 1960"), Hand, 42, Ink, 32, 20, 800, 50, TextAnchor.MiddleLeft, FontStyle.Bold);
             var close = TextButton(box, "Fermer", bw - 32 - 130, 24, 130, 46, 28, CloseModal);
 
-            string left =
-                "Monde de 1960 : " + WorldName(bilan.monde) + "\n\n" +
+            string left = bilan.futurs.Count > 0
+                ? "Monde joué : " + bilan.mondeJoue + "\nVers 2020 : " + bilan.monde + (string.IsNullOrEmpty(bilan.departage) ? "" : " (" + bilan.departage + ")") + "\n" + bilan.raison + "\n\n" +
+                  "Scores (2 × dossiers-signature à temps + semaines de pratique, 2 au plus) :\n" +
+                  string.Join("\n", bilan.futurs.Select(f => "· " + f.nom + " : " + f.total + " (" + f.signatures + " dossier" + (f.signatures > 1 ? "s" : "") + ", " + f.semaines + " semaine" + (f.semaines > 1 ? "s" : "") + ")")) + "\n\n" +
+                  string.Join("\n", bilan.arcs) + "\n\n" +
+                  "Lignes ouvertes : " + string.Join(", ", bilan.lignes) + "\n" +
+                  "Argent : " + bilan.argent + " F · Suie : " + bilan.suie + "\n" +
+                  "Deck final (" + bilan.deck.Count + " cartes) : " + string.Join(", ", bilan.deck.GroupBy(n => n).Select(g => (g.Count() > 1 ? g.Count() + " × " : "") + g.Key)) +
+                  (bilanPath != null ? "\n\nEnregistré : " + bilanPath : "")
+                : "Monde de 1960 : " + WorldName(bilan.monde) + "\n\n" +
                 "1. Pollution ? Suie dans le deck : " + bilan.suie + " (seuil " + bilan.seuilPollution + ") → " + (bilan.suie >= bilan.seuilPollution ? "oui" : "non") + "\n" +
                 "2. Étranger ? Voyageurs partis vers Paris, Lille, Londres : " + bilan.voyageursEtranger + " (seuil " + bilan.seuilEtranger + ")" +
                 (bilan.monde == "pollution" ? " → pas regardé" : " → " + (bilan.voyageursEtranger >= bilan.seuilEtranger ? "oui" : "non")) + "\n\n" +
@@ -2542,7 +2627,10 @@ namespace BureauCarbone
             hold.Card = null; hold.Pax = null; hold.HoverEdge = null; hold.HoverRoute = null; hold.HoverCity = null; hold.Hooked = null;
         }
 
-        void Toast(string text)
+        // Le lundi (26 nov.) : la ligne qui vient de s'ouvrir, annoncée avec la date du matin.
+        string LinesNote() => s == null || s.NewLines.Count == 0 ? "" : " · nouvelle ligne " + DayFlow.LinesName(s, s.NewLines.Select(k => s.Era.Troncon(k)).Where(e => e != null).ToList());
+
+        void Toast(string text, float hold = 1.1f)
         {
             UIKit.Clear(toastLayer);
             var r = UIKit.Recit(toastLayer, text, 0, 0, th, 26);
@@ -2550,12 +2638,12 @@ namespace BureauCarbone
             r.anchoredPosition = new Vector2(x, -70);
             var cg = r.gameObject.AddComponent<CanvasGroup>();
             cg.blocksRaycasts = false;
-            ctl.StartCoroutine(Fade(cg));
+            ctl.StartCoroutine(Fade(cg, hold));
         }
 
-        static IEnumerator Fade(CanvasGroup cg)
+        static IEnumerator Fade(CanvasGroup cg, float hold = 1.1f)
         {
-            yield return new WaitForSeconds(1.1f);
+            yield return new WaitForSeconds(hold);
             for (float t = 0; t < 0.4f && cg != null; t += Time.deltaTime) { cg.alpha = 1 - t / 0.4f; yield return null; }
             if (cg != null) UnityEngine.Object.Destroy(cg.gameObject);
         }

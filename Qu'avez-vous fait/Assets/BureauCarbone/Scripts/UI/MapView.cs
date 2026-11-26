@@ -268,7 +268,7 @@ namespace BureauCarbone
         public static CityTarget NearestTarget(GameState s, Card c, Vector2 q, float radius) => NearestTarget(s, c, q, radius, radius * 0.6f);
 
         // La couleur du type de ticket, comme dans la légende : vert la route, rouge le rail, bleu l'eau.
-        public static Color TypeColor(string type) => type == "rail" ? LegendRail : type == "sea" ? LegendSea : LegendRoad;
+        public static Color TypeColor(string type) => type == "rail" ? LegendRail : type == "sea" ? LegendSea : type == "tram" ? LegendTram : type == "air" ? LegendAir : LegendRoad;
         public static Route NearestRoute(GameState s, Traveler t, Vector2 q, float max)
         {
             Route best = null;
@@ -338,6 +338,7 @@ namespace BureauCarbone
             var onRoute = new HashSet<string>(s.Routes.SelectMany(r => r.Legs).Select(l => l.Edge.cle));
             foreach (var e in era.troncons)
             {
+                if (!s.EdgeExists(e)) continue; // ligne du lundi pas encore ouverte : rien sur la carte
                 float alpha = s.EdgeOpen(e) ? 1f : 0.4f, width = 1f;
                 if (holdingCard)
                 {
@@ -506,6 +507,8 @@ namespace BureauCarbone
         // Une couleur par terrain, la même que le cadre des tickets (proto 1840 v2) : route verte, rail rouge, eau bleue.
         // Le rouge et le vert ont la même clarté : le rail a des tirets blancs et l'eau des points, pour les daltoniens.
         public static readonly Color LegendRoad = EraTheme.Hex("#648F3C"), LegendRail = EraTheme.Hex("#FD2731"), LegendSea = EraTheme.Hex("#3C7C8F");
+        // 1960 (26 nov.) : le tram vicinal en ocre, l'avion en violet (en attendant la légende de Melissa)
+        public static readonly Color LegendTram = EraTheme.Hex("#C27A1E"), LegendAir = EraTheme.Hex("#6B4E9B");
 
         // Légende dans le coin en bas à gauche, au format de celle de Melissa, aux couleurs des terrains.
         static void Legend(Transform parent, float x, float y)
@@ -544,6 +547,13 @@ namespace BureauCarbone
                         float len = Vector2.Distance(pts[i - 1], pts[i]);
                         for (float d = 0; d <= len; d += 10) edgeG.Circle(Vector2.Lerp(pts[i - 1], pts[i], d / len), 3f * w, Fade(LegendSea, alpha));
                     }
+                    break;
+                case "tram":
+                    edgeG.Polyline(pts, 4.5f * w, Fade(LegendTram, alpha), locked ? 6 : 0, locked ? 6 : 0);
+                    edgeG.Polyline(pts, 1.2f * w, Fade(Color.white, alpha));
+                    break;
+                case "air":
+                    edgeG.Polyline(pts, 2.5f * w, Fade(LegendAir, alpha), 8, 5);
                     break;
                 default:
                     edgeG.Polyline(pts, 2, Fade(th.Air, alpha), 7, 5);
@@ -872,6 +882,11 @@ namespace BureauCarbone
                 case "air":
                     g.Line(c + new Vector2(-6, 0), c + new Vector2(6, 0), 1.8f, ink);
                     g.Line(c + new Vector2(1, -5), c + new Vector2(-1, 5), 1.8f, ink);
+                    break;
+                case "tram":
+                    g.Box(c.x - 5, c.y - 2, 10, 6, Color.clear, ink, 1.5f);
+                    g.Line(c + new Vector2(0, -2), c + new Vector2(-3, -6), 1.2f, ink);
+                    g.Line(c + new Vector2(-5, -6), c + new Vector2(-1, -6), 1.2f, ink);
                     break;
                 default:
                     g.Box(c.x - 6, c.y - 4, 10, 6, Color.clear, ink, 1.5f);

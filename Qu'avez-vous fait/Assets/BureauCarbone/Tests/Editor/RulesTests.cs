@@ -617,7 +617,8 @@ namespace BureauCarbone.Tests
             var d = RealData();
             Assert.AreEqual(3, d.epoques.Count);
             Assert.AreEqual(18, d.Epoque("1840").troncons.Count);
-            Assert.AreEqual(29, d.Epoque("1960").troncons.Count);
+            Assert.AreEqual(18, d.Epoque("1960").troncons.Count, "1960 : la carte de base est celle de 1840");
+            Assert.AreEqual(3, d.Epoque("1960").mondes.Count);
             Assert.AreEqual(28, d.Epoque("2020").troncons.Count);
             Assert.AreEqual(9, d.Epoque("1840").villes.Count);
             Assert.AreEqual(6, d.Epoque("2020").transports.Count);
@@ -631,14 +632,16 @@ namespace BureauCarbone.Tests
         {
             var d = RealData();
             var all = new Dictionary<string, string> { ["vdb"] = "ok", ["mar"] = "ok", ["del"] = "ko", ["lam"] = "ok" };
-            foreach (var e in d.epoques)
+            // 1960 se vérifie monde par monde (26 nov.)
+            foreach (var e in d.epoques.SelectMany(x => x.mondes.Count > 0 ? x.mondes.Select(m => DayFlow.ForWorld(x, m.cle)) : new[] { x }))
             {
-                int expected = e.id == "1840" ? 29 : 14;
+                int expected = e.id == "2020" ? 14 : 29;
                 Assert.AreEqual(expected, e.cas.Count(c => c.Present(all)), e.id + " : " + expected + " cas (avec les conditions vraies)");
                 Assert.IsTrue(e.cas.All(c => !string.IsNullOrEmpty(c.qui) && c.prime >= 0), e.id + " : chaque cas a son nom et sa prime");
-                for (int day = 1; day <= e.JoursOuverts(d.parametres.journees).Count; day++)
-                    Assert.GreaterOrEqual(e.cas.Count(c => c.jour == day && c.Present(all)), 2, e.id + " jour " + day + " : 2 ou 3 cas");
-                int decks = e.id == "1840" ? 1 : 3; // 1840 : un seul deck de départ (23 nov.)
+                if (e.id != "1960") // 1960 : tirage au hasard, pas de jour donné
+                    for (int day = 1; day <= e.JoursOuverts(d.parametres.journees).Count; day++)
+                        Assert.GreaterOrEqual(e.cas.Count(c => c.jour == day && c.Present(all)), 2, e.id + " jour " + day + " : 2 ou 3 cas");
+                int decks = e.id == "2020" ? 3 : 1; // 1840 : un seul deck de départ (23 nov.) ; 1960 : celui de 1840, transformé
                 Assert.IsTrue(e.decks.Count == decks && e.decks.All(x => !x.provisoire && x.cartes.Count == 8), e.id + " : " + decks + " deck(s) de 8 cartes");
                 Assert.IsFalse(e.actions.Any(a => a.effet == "plant"), e.id + " : Plantation retirée");
                 Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), e.id + " : rareté sur chaque carte");
@@ -821,9 +824,14 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(0, s.EveningPicks.Count, "le soir du dernier jour n'est pas encore décidé");
 
             var d = RealData();
-            var s60 = DayFlow.NewGame(d, "1960", d.Epoque("1960").decks[0].nom, new Dictionary<string, string>(), 3);
+            // 26 nov. : 1960 suit le même calendrier, avec le billet du soir, parmi les cartes du monde
+            var s60 = DayFlow.NewGame(d, "1960", "Le bureau", new Dictionary<string, string>(), 3, "sinon");
             DayFlow.Evening(s60);
-            Assert.AreEqual(0, s60.EveningPicks.Count, "1960 garde le comptoir du soir");
+            Assert.AreEqual(3, s60.EveningPicks.Count, "1960 : un billet parmi 3 le soir");
+            Assert.IsTrue(s60.EveningPicks.All(c => s60.Monde.cartes.Contains(c.T.cle)), "seulement des cartes d'Enracinement");
+            var s20 = DayFlow.NewGame(d, "2020", d.Epoque("2020").decks[0].nom, new Dictionary<string, string>(), 3);
+            DayFlow.Evening(s20);
+            Assert.AreEqual(0, s20.EveningPicks.Count, "2020 garde le comptoir du soir");
         }
 
         // Visages : jamais deux fois le même dessin dans la salle (tant qu'il y a moins de 12 personnes), et du bon type.
@@ -901,31 +909,36 @@ namespace BureauCarbone.Tests
         [Test]
         public void CalendarThreeWeeksWithThursdayAndPause()
         {
+            // 26 nov. : lundi, une ligne s'ouvre ; mardi, mercredi, jeudi, guichet ; vendredi, événement de deck ; week-end fermé
             var s = New1840();
-            CollectionAssert.AreEqual(new[] { 1, 2, 3, 8, 9, 10, 15, 16, 17 }, s.OpenDays);
+            CollectionAssert.AreEqual(new[] { 2, 3, 4, 9, 10, 11, 16, 17, 18 }, s.OpenDays);
             Assert.AreEqual(9, s.Turns);
+            Assert.AreEqual(2, s.Day, "on ouvre le mardi");
             Assert.AreEqual("lundi 2 mars 1840", s.Era.Date(1));
-            Assert.AreEqual("jeudi 5 mars 1840", s.Era.Date(4));
-            Assert.AreEqual("lundi 9 mars 1840", s.Era.Date(8));
-            Assert.AreEqual("mercredi 18 mars 1840", s.Era.Date(17));
-            CollectionAssert.AreEquivalent(new[] { "D01", "D02", "D12", "D13" }, s.Waiting.Select(t => t.Cas.id).ToArray(), "lundi : 4 nouveaux");
+            Assert.AreEqual("mardi 3 mars 1840", s.Era.Date(2));
+            Assert.AreEqual("vendredi 6 mars 1840", s.Era.Date(5));
+            Assert.AreEqual("mardi 10 mars 1840", s.Era.Date(9));
+            Assert.AreEqual("jeudi 19 mars 1840", s.Era.Date(18));
+            Assert.IsTrue(s.IsLineDay(1) && s.IsLineDay(8) && s.IsLineDay(15) && !s.IsLineDay(5), "les lundis");
+            Assert.IsTrue(s.IsDeckDay(5) && s.IsDeckDay(12) && s.IsDeckDay(19), "les vendredis");
+            CollectionAssert.AreEquivalent(new[] { "D01", "D02", "D12", "D13" }, s.Waiting.Select(t => t.Cas.id).ToArray(), "mardi : 4 nouveaux");
 
             DayFlow.Evening(s); DayFlow.Night(s);
             DayFlow.Evening(s); DayFlow.Night(s);
-            Assert.AreEqual(3, s.Day);
-            DayFlow.Evening(s);
-            Assert.AreEqual(0, s.Shop.Count, "pas de comptoir le mercredi soir");
-            Assert.AreEqual(1, DayFlow.NightLength(s), "une nuit jusqu'au jeudi");
-            DayFlow.Night(s);
-            Assert.AreEqual(Phase.Deck, s.Phase, "le jeudi : réaménagement du deck");
             Assert.AreEqual(4, s.Day);
-            Assert.AreEqual(0, s.Shop.Count, "plus de comptoir le jeudi : l'atelier du deck");
+            DayFlow.Evening(s);
+            Assert.AreEqual(0, s.Shop.Count, "pas de comptoir le jeudi soir");
+            Assert.AreEqual(1, DayFlow.NightLength(s), "une nuit jusqu'au vendredi");
+            DayFlow.Night(s);
+            Assert.AreEqual(Phase.Deck, s.Phase, "le vendredi : réaménagement du deck");
+            Assert.AreEqual(5, s.Day);
+            Assert.AreEqual(0, s.Shop.Count, "plus de comptoir le vendredi : l'atelier du deck");
             Assert.IsNotNull(s.Atelier);
             Assert.AreEqual(3, s.Atelier.Picks.Count, "3 cartes proposées");
-            Assert.AreEqual(4, DayFlow.NightLength(s), "jeudi soir → lundi : 4 jours passent");
+            Assert.AreEqual(4, DayFlow.NightLength(s), "vendredi soir → mardi : 4 jours passent");
             DayFlow.Night(s);
             Assert.AreEqual(Phase.Day, s.Phase);
-            Assert.AreEqual(8, s.Day, "on rouvre le lundi 9 mars");
+            Assert.AreEqual(9, s.Day, "on rouvre le mardi 10 mars");
             Assert.AreEqual(4, s.Turn, "4e jour ouvert");
             Assert.IsTrue(s.Waiting.Any(t => t.Cas.id == "D11"), "Paul arrive en semaine 2");
         }
@@ -936,14 +949,14 @@ namespace BureauCarbone.Tests
         {
             var s = New1840();
             var peeters = Case(s, "D01");
-            Assert.AreEqual(1, peeters.Delai, "Peeters (J+1) présenté lundi : lundi");
-            Assert.AreEqual(2, Case(s, "D02").Delai, "Agathe (J+2) : mardi");
-            Assert.AreEqual(6, Case(s, "D13").Delai, "Verhaegen (J+6) : samedi");
+            Assert.AreEqual(2, peeters.Delai, "Peeters (J+1) présenté mardi : mardi");
+            Assert.AreEqual(3, Case(s, "D02").Delai, "Agathe (J+2) : mercredi");
+            Assert.AreEqual(7, Case(s, "D13").Delai, "Verhaegen (J+6) : dimanche");
 
-            // Peeters : cavalier Bruxelles–Gand, 2 étapes à vitesse 2 = 1 jour : parti lundi soir, arrivé lundi → à l'heure
+            // Peeters : cavalier Bruxelles–Gand, 2 étapes à vitesse 2 = 1 jour : parti mardi soir, arrivé mardi → à l'heure
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("bru-gan-r")).Ok);
             var fit = RouteBuilder.CheckPax(s, peeters, s.Routes[0]);
-            Assert.AreEqual(1, fit.Arrival);
+            Assert.AreEqual(2, fit.Arrival);
             Assert.IsTrue(fit.OnTime);
             Assert.IsTrue(RouteBuilder.Board(s, peeters, s.Routes[0]).Ok);
             int money = s.Money;
@@ -964,21 +977,21 @@ namespace BureauCarbone.Tests
             var s = New1840();
             SkipTo(s, 3);
             var emile = Case(s, "D08");
-            Assert.AreEqual(3, emile.Arrived);
-            Assert.AreEqual(6, emile.Delai, "au plus tard samedi");
-            Assert.AreEqual("au plus tard samedi", s.Era.Deadline(emile.Delai));
-            // messager Bruxelles–Lille (3 étapes, 1 jour) puis Lille–Paris (5 étapes, 2 jours) : arrivée vendredi
+            Assert.AreEqual(4, emile.Arrived);
+            Assert.AreEqual(7, emile.Delai, "au plus tard dimanche");
+            Assert.AreEqual("au plus tard dimanche", s.Era.Deadline(emile.Delai));
+            // messager Bruxelles–Lille (3 étapes, 1 jour) puis Lille–Paris (5 étapes, 2 jours) : arrivée samedi
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-lil-r")).Ok);
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("lil-par-r")).Ok);
             Assert.IsTrue(RouteBuilder.Board(s, emile, s.Routes[0]).Ok);
             int money = s.Money;
             DayFlow.Evening(s);
             Assert.AreEqual(money + 8 - 8, s.Money, "billet 8 F encaissé au départ, deux messagers −8 F");
-            Assert.AreEqual(5, s.Trips.Single().ArrivalDay, "vendredi");
-            DayFlow.Night(s); // → jeudi
-            Assert.AreEqual(1, s.Trips.Count, "encore en route le jeudi");
+            Assert.AreEqual(6, s.Trips.Single().ArrivalDay, "samedi");
+            DayFlow.Night(s); // → vendredi
+            Assert.AreEqual(1, s.Trips.Count, "encore en route le vendredi");
             money = s.Money;
-            DayFlow.Night(s); // → lundi
+            DayFlow.Night(s); // → mardi
             Assert.AreEqual(Issue.ATemps, s.Outcomes["D08"]);
             Assert.AreEqual(money + 14 + s.P.argentMatin, s.Money, "bonus 14 F gagné pendant la pause");
             Assert.IsTrue(s.Night.Any(l => l.StartsWith(emile.Who + " : à l’heure")));
@@ -991,17 +1004,17 @@ namespace BureauCarbone.Tests
             SkipTo(s, 3);
             var emile = Case(s, "D08");
             Assert.IsTrue(WaitingRoom.ToBench(s, emile).Ok);
-            Assert.AreEqual("lundi", WaitingRoom.ComeBack(s));
+            Assert.AreEqual("mardi", WaitingRoom.ComeBack(s));
             DayFlow.Evening(s);
             DayFlow.Night(s);
             DayFlow.Night(s);
-            Assert.AreEqual(8, s.Day);
-            Assert.IsTrue(s.Waiting.Contains(emile), "Émile revient lundi");
-            Assert.AreEqual(14 - 5, emile.Prime, "5 nuits (mercredi → lundi), −1 F chacune");
-            Assert.AreEqual(6, emile.Delai, "le délai ne bouge pas");
+            Assert.AreEqual(9, s.Day);
+            Assert.IsTrue(s.Waiting.Contains(emile), "Émile revient mardi");
+            Assert.AreEqual(14 - 5, emile.Prime, "5 nuits (jeudi → mardi), −1 F chacune");
+            Assert.AreEqual(7, emile.Delai, "le délai ne bouge pas");
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-lil-r")).Ok);
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("lil-par-r")).Ok);
-            Assert.IsFalse(RouteBuilder.CheckPax(s, emile, s.Routes[0]).OnTime, "samedi est passé : en retard");
+            Assert.IsFalse(RouteBuilder.CheckPax(s, emile, s.Routes[0]).OnTime, "dimanche est passé : en retard");
         }
 
         [Test]
@@ -1069,12 +1082,12 @@ namespace BureauCarbone.Tests
         public void TransferNextDayReachesTheCityOnTime()
         {
             var s = New1840();
-            var agathe = Case(s, "D02");  // Gand, fenêtre 2 : au plus tard mardi (jour 2)
+            var agathe = Case(s, "D02");  // Gand, fenêtre 2 : au plus tard mercredi (jour 3)
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("bru-anv-r")).Ok);
             Assert.IsTrue(RouteBuilder.Board(s, agathe, s.Routes[0]).Ok);
             DayFlow.Evening(s);
             DayFlow.Night(s);
-            Assert.AreEqual(2, s.Day);
+            Assert.AreEqual(3, s.Day);
             s.Money = 200;
 
             var marie = s.Waiting.FirstOrDefault(t => t.Cas.id == "D12");
@@ -1102,14 +1115,14 @@ namespace BureauCarbone.Tests
         {
             var s = New1840();
             var agathe = Case(s, "D02");
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-anv-r")).Ok); // 2 jours : arrive mardi
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-anv-r")).Ok); // 2 jours : arrive mercredi
             Assert.IsTrue(RouteBuilder.Board(s, agathe, s.Routes[0]).Ok);
             DayFlow.Evening(s);
             DayFlow.Night(s);
-            Assert.AreEqual(2, agathe.Ready, "arrive à Anvers mardi soir");
+            Assert.AreEqual(3, agathe.Ready, "arrive à Anvers mercredi soir");
             var f = RouteBuilder.Check(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("anv-gan-r"));
             Assert.IsTrue(f.Ok, f.Why);
-            Assert.AreEqual(3, f.Dep, "la correspondance part mercredi soir");
+            Assert.AreEqual(4, f.Dep, "la correspondance part jeudi soir");
             var np = RouteBuilder.Check(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("nam-par-r"));
             Assert.IsTrue(np.Ok && !np.Transfer, "24 nov. : un morceau à part, posé loin de Bruxelles (personne n'y monte)");
         }
@@ -1150,7 +1163,7 @@ namespace BureauCarbone.Tests
         {
             var s = New1840();
             SkipTo(s, 9);
-            Assert.AreEqual(17, s.Day, "mercredi 18 mars");
+            Assert.AreEqual(18, s.Day, "jeudi 19 mars");
             Assert.IsTrue(s.LastTurn);
             var lucie = Case(s, "D27");   // Anvers, fenêtre 2
             var oscar = Case(s, "D28");   // Ostende
@@ -1164,8 +1177,8 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(waiting, s.Refused, "tous ceux qui attendaient, banc et file compris");
             Assert.AreEqual(1, s.Trips.Count, "Lucie est en route (diligence : 2 jours)");
             DayFlow.Night(s);
-            Assert.AreEqual(Phase.Deck, s.Phase, "jeudi : dernier réaménagement du deck avant 1960");
-            Assert.AreEqual(Issue.ATemps, s.Outcomes["D27"], "arrivée jeudi, à l'heure (fenêtre 2 : mercredi ou jeudi)");
+            Assert.AreEqual(Phase.Deck, s.Phase, "vendredi : dernier réaménagement du deck avant 1960");
+            Assert.AreEqual(Issue.ATemps, s.Outcomes["D27"], "arrivée vendredi, à l'heure (fenêtre 2 : jeudi ou vendredi)");
             DayFlow.Night(s);
             Assert.AreEqual(Phase.End, s.Phase);
             Assert.IsNotNull(s.World);
@@ -1176,18 +1189,18 @@ namespace BureauCarbone.Tests
         {
             var s = New1840();
             SkipTo(s, 9);
-            var oscar = Case(s, "D28");   // Ostende, fenêtre 2 : jeudi
-            // diligences Bruxelles–Gand (2 j) puis Gand–Ostende (3 j) : arrivée le jour 21, en retard
+            var oscar = Case(s, "D28");   // Ostende, fenêtre 2 : vendredi
+            // diligences Bruxelles–Gand (2 j) puis Gand–Ostende (3 j) : arrivée le jour 22, en retard
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r")).Ok);
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r")).Ok, "pas de limite de date pour prolonger");
             Assert.IsTrue(RouteBuilder.Board(s, oscar, s.Routes[0]).Ok);
             DayFlow.Evening(s);
             DayFlow.Night(s);
             Assert.AreEqual(Phase.Deck, s.Phase);
-            Assert.AreEqual(3, DayFlow.NightLength(s), "du jeudi 19 au dimanche 22 : jusqu'à l'arrivée d'Oscar");
+            Assert.AreEqual(3, DayFlow.NightLength(s), "du vendredi 20 au lundi 23 : jusqu'à l'arrivée d'Oscar");
             DayFlow.Night(s);
             Assert.AreEqual(Phase.End, s.Phase);
-            Assert.AreEqual(21, s.Day);
+            Assert.AreEqual(22, s.Day);
             Assert.AreEqual(Issue.EnRetard, s.Outcomes["D28"]);
         }
 

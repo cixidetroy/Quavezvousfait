@@ -100,8 +100,9 @@ namespace BureauCarbone
         public string style;
         public string intro;
         public List<string> dates = new List<string>();     // une date par jour du calendrier (jour 1 = dates[0]), pause comprise
-        // Calendrier (GDD 1840 v6) : les jours du calendrier où le guichet est ouvert, dans l'ordre. Le lendemain du dernier jour
-        // ouvert d'une semaine (le jeudi) est le jour du réaménagement du deck ; les autres jours fermés sont la pause.
+        // Calendrier (26 nov.) : les jours du calendrier où le guichet est ouvert (mardi, mercredi, jeudi), dans l'ordre. La veille du
+        // premier jour ouvert d'une semaine (le lundi), les lignes du lundi s'ouvrent ; le lendemain du dernier (le vendredi), c'est
+        // l'événement de deck ; le week-end est fermé.
         // Vide : tous les jours de 1 à parametres.journees sont ouverts, sans pause (1960, 2020).
         public List<int> ouverts = new List<int>();
         // Tirage des cas (GDD 1840 v5, section 03 « aucun planning imposé ») : chaque jour ouvert, entre min et max nouveaux cas
@@ -121,8 +122,16 @@ namespace BureauCarbone
         public List<string> frontieres = new List<string>();
         public List<EtiquetteData> etiquettes = new List<EtiquetteData>();
         public List<PointData> arbres = new List<PointData>();
+        // 1960 (26 nov.) : les 3 mondes choisis par la fin de 1840. Chacun garde ses cartes, ses tronçons en plus (tram, lignes
+        // du lundi), son deck de départ et ses 29 dossiers ; le reste (villes, carte de base, calendrier) est commun. Vide : 1840, 2020.
+        public List<MondeData> mondes = new List<MondeData>();
+        // Les arcs à résolution commune (1960 : le corridor de Liège, dossiers 22 à 24), lus à la fin de l'époque.
+        public List<ArcData> arcs = new List<ArcData>();
+        public string monde;       // le monde joué (clé de MondeData), une fois l'époque taillée pour lui ; vide sinon
 
         public VilleData Ville(string cle) => villes.Find(v => v.cle == cle);
+        public MondeData Monde(string cle) => mondes.Find(m => m.cle == cle || m.id == cle || m.nom == cle);
+        public MondeData MondeJoue => string.IsNullOrEmpty(monde) ? null : Monde(monde);
         public string NomVille(string cle) => Ville(cle)?.nom ?? cle;
         public TronconData Troncon(string cle) => troncons.Find(t => t.cle == cle);
         public DeckData Deck(string nom) => decks.Find(d => d.nom == nom) ?? (decks.Count > 0 ? decks[0] : null);
@@ -156,17 +165,74 @@ namespace BureauCarbone
         public float x, y;
         public bool etiquetteAGauche;
         public float decalageEtiquette;
+        public bool etranger;      // Lille, Paris, Londres : hors de Belgique (signaux de 2020)
+    }
+
+    // Un monde de 1960 (récap du 26 nov.) : Essor (A), Ouverture (B), Enracinement (C).
+    [Serializable]
+    public class MondeData
+    {
+        public string cle;         // le monde choisi par la fin de 1840 : pollution, etranger, sinon
+        public string id, nom;     // A, Essor
+        public string intro;
+        public List<string> cartes = new List<string>();               // les transports du monde (clés)
+        public List<CorrespondanceData> correspondances = new List<CorrespondanceData>(); // carte de 1840 → carte de 1960
+        public List<TronconData> troncons = new List<TronconData>();   // en plus de la carte de base (tram, lignes du lundi)
+        public DeckData deck;                                          // deck de départ, pour une partie qui commence en 1960
+        public List<FuturData> futurs = new List<FuturData>();         // les 4 futurs de 2020
+        public List<CasData> cas = new List<CasData>();                // ses 29 dossiers
+
+        public string Vers(string cle1840) => correspondances.Find(c => c.de == cle1840)?.vers;
+    }
+
+    [Serializable]
+    public class CorrespondanceData
+    {
+        public string de, vers;
+    }
+
+    // Un futur de 2020 et son signal de pratique (GDD 1960 v4, section 05). Signaux :
+    // "rapide-suie" (un trajet rapide, vitesse ≥ 3, qui fait de la Suie), "epure-polluant" (un véhicule qui fume épuré le vendredi),
+    // "propre-epure" (un trajet sans Suie ET une Suie retirée du deck), "etranger" (un voyageur arrivé dans une ville étrangère),
+    // "international-rentable" (un trajet vers l'étranger qui rapporte plus qu'il ne coûte), "partage" (deux dossiers dans un même
+    // véhicule), "partage-interieur" (pareil, sans quitter la Belgique), "air" (un trajet en avion parti), "tram" (un tram parti
+    // avec des passagers), "dossiers" (un des dossiers listés arrivé à temps). Vide : pas de signal.
+    [Serializable]
+    public class FuturData
+    {
+        public string nom;
+        public string signal;
+        public string dossiers;    // pour "dossiers" : ids séparés par « | »
+        public string phrase;      // ce que le joueur a fait, pour l'explication de la transition (« fait rouler le tram »)
+        public bool inertie;       // le futur que le monde suit sans autre indice
+    }
+
+    // Un arc à résolution commune : le premier état dont tous les dossiers sont arrivés à temps l'emporte ; le dernier sert de défaut.
+    [Serializable]
+    public class ArcData
+    {
+        public string cle, nom;
+        public List<ArcEtatData> etats = new List<ArcEtatData>();
+    }
+
+    [Serializable]
+    public class ArcEtatData
+    {
+        public string nom;
+        public string aTemps;      // ids des dossiers qui doivent être arrivés à temps, séparés par « | » ; vide = toujours
+        public string texte;
     }
 
     [Serializable]
     public class TronconData
     {
         public string cle, a, b;
-        public string type;        // road, rail, sea, air
+        public string type;        // road, rail, sea, air, tram
         public int longueur;       // en étapes
         public float decalage;     // écart du tracé quand deux tronçons relient les mêmes villes
         public List<PointData> points = new List<PointData>(); // tracé courbe ; vide = ligne droite
         public int amelioration;   // > 0 : ligne à acheter au comptoir, à ce prix
+        public int lundi;          // > 0 : ligne du lundi (26 nov.), ouverte le lundi de cette semaine, gratuite ; avant, elle n'existe pas
 
         public string Autre(string ville) => a == ville ? b : (b == ville ? a : null);
         public bool Touche(string ville) => a == ville || b == ville;
@@ -261,6 +327,10 @@ namespace BureauCarbone
         public string apres;       // CONDITIONNEL : ids séparés par « | » ; vient seulement après qu'UN d'eux s'est présenté un jour d'avant
         public int semaine;        // PIVOT : ne vient que cette semaine-là (1, 2, 3), et vient forcément (au plus tard son dernier jour)
         public bool avecUrgence;   // PIVOT : ne vient qu'un jour où un autre cas doit arriver le jour même (fenêtre 1)
+        public int semaineMin;     // 1960 : pas avant cette semaine (05 Verbruggen en Ouverture : 2 ; 11 Wouters en Enracinement : 3)
+        public bool premierJour;   // 1960 : vient forcément le premier jour ouvert (A1, B1, C1)
+        public string signature;   // 1960 : le futur de 2020 que pousse ce dossier s'il arrive à temps ; vide = neutre
+        public string contexte;    // 1960 : la phrase du monde, dite au guichet après la demande
 
         public string[] Apres => string.IsNullOrEmpty(apres) ? new string[0] : apres.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
         public int places;
@@ -338,12 +408,12 @@ namespace BureauCarbone
     {
         public static string Nom(string type)
         {
-            switch (type) { case "road": return "route"; case "rail": return "rail"; case "sea": return "mer"; case "air": return "air"; default: return type; }
+            switch (type) { case "road": return "route"; case "rail": return "rail"; case "sea": return "mer"; case "air": return "air"; case "tram": return "tram"; default: return type; }
         }
 
         public static string Par(string type)
         {
-            switch (type) { case "road": return "la route"; case "rail": return "le rail"; case "sea": return "la mer"; case "air": return "les airs"; default: return type; }
+            switch (type) { case "road": return "la route"; case "rail": return "le rail"; case "sea": return "la mer"; case "air": return "les airs"; case "tram": return "les voies du tram"; default: return type; }
         }
     }
 }

@@ -46,6 +46,7 @@ namespace BureauCarbone
             if (card == null || card.Kind != CardKind.Transport) return new CardFit { Why = "Seule une carte de transport se pose sur la carte." };
             if (s.CardUsed(card)) return new CardFit { Why = "Cette carte est déjà sur un trajet." };
             if (e.type != card.T.type) return new CardFit { Why = card.Name + " ne va que par " + TypeNames.Par(card.T.type) + "." };
+            if (!s.EdgeExists(e)) return new CardFit { Why = "Cette ligne n’est pas encore ouverte : elle ouvrira un lundi." };
             if (!s.EdgeOpen(e) && !ignoreLock) return new CardFit { Why = "Cette ligne n’existe pas encore : elle s’achète au comptoir, le soir (" + e.amelioration + " F)." };
 
             // d'abord : prolonger un trajet qui finit à un bout du tronçon, vers une ville où il n'est pas encore passé
@@ -190,7 +191,7 @@ namespace BureauCarbone
         // pour montrer son prix). Sinon, le tronçon seul, posé à part (pose libre).
         public static CardFit EdgeFit(GameState s, Card card, TronconData e, bool ignoreLock = false)
         {
-            if (!Usable(s, card) || e.type != card.T.type) return Check(s, card, e, ignoreLock);
+            if (!Usable(s, card) || e.type != card.T.type || !s.EdgeExists(e)) return Check(s, card, e, ignoreLock);
             if (!s.EdgeOpen(e) && !ignoreLock) return Check(s, card, e, ignoreLock);
             CardFit shortest = null;
             foreach (var a in Anchors(s))
@@ -295,7 +296,7 @@ namespace BureauCarbone
         static Result Apply(GameState s, Card card, CardFit f)
         {
             if (f == null || !f.Ok) return Result.No(f?.Why);
-            if (f.Locked) return Result.No("Cette ligne n’existe pas encore : elle s’achète le jeudi.");
+            if (f.Locked) return Result.No("Cette ligne n’existe pas encore : elle s’achète le vendredi.");
             if (!Usable(s, card)) return Result.No("Cette carte est déjà sur un trajet.");
             var route = f.Route;
             if (route == null)

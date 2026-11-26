@@ -8,7 +8,8 @@ namespace BureauCarbone
     // Lit le JSON des données et signale les erreurs probables (ville inconnue, tronçon sans carte possible…).
     public static class GameDataLoader
     {
-        static readonly string[] Types = { "road", "rail", "sea", "air" };
+        static readonly string[] Types = { "road", "rail", "sea", "air", "tram" };
+        static readonly string[] Signals = { "", "rapide-suie", "epure-polluant", "propre-epure", "etranger", "international-rentable", "partage", "partage-interieur", "air", "tram", "dossiers" };
         static readonly string[] Effects = { "draw", "peek", "clean", "plant", "calm", "delay", "express" };
 
         // vide = pas encore donnée (comptée comme commune)
@@ -28,7 +29,26 @@ namespace BureauCarbone
             var w = new List<string>();
             var pv = d.parametres.effetPorteVoix;
             if (pv != "prime" && pv != "salle" && pv != "banc") w.Add("réglage effetPorteVoix : « " + pv + " » inconnu (prime, salle ou banc).");
+            // une époque à mondes (1960) se vérifie monde par monde, telle que le jeu la taille
+            var eras = new List<EpoqueData>();
             foreach (var e in d.epoques)
+            {
+                if (e.mondes == null || e.mondes.Count == 0) { eras.Add(e); continue; }
+                foreach (var m in e.mondes)
+                {
+                    string p = e.id + " " + m.nom + " : ";
+                    foreach (var k in m.cartes) if (e.transports.All(t => t.cle != k)) w.Add(p + "carte inconnue « " + k + " ».");
+                    foreach (var c in m.correspondances) if (!m.cartes.Contains(c.vers)) w.Add(p + c.de + " devient « " + c.vers + " », qui n’est pas une carte du monde.");
+                    if (m.futurs.Count(f => f.inertie) != 1) w.Add(p + "il faut un seul futur d’inertie.");
+                    foreach (var f in m.futurs) if (Array.IndexOf(Signals, f.signal ?? "") < 0) w.Add(p + f.nom + " : signal inconnu « " + f.signal + " ».");
+                    foreach (var c in m.cas)
+                        if (!string.IsNullOrEmpty(c.signature) && m.futurs.All(f => f.nom != c.signature)) w.Add(p + c.qui + " : futur inconnu « " + c.signature + " ».");
+                    var cut = DayFlow.ForWorld(e, m.cle);
+                    cut.id = e.id + " " + m.nom;
+                    eras.Add(cut);
+                }
+            }
+            foreach (var e in eras)
             {
                 string p = e.id + " : ";
                 if (e.Ville("bru") == null) w.Add(p + "pas de Bruxelles, d'où partent tous les trajets.");
@@ -70,8 +90,10 @@ namespace BureauCarbone
                     if (!dk.provisoire && dk.cartes.Count != d.parametres.tailleDeck)
                         w.Add(p + "deck « " + dk.nom + " » : " + dk.cartes.Count + " cartes au lieu de " + d.parametres.tailleDeck + ".");
                 }
+                if (e.cas.Select(c => c.cle).Distinct().Count() != e.cas.Count) w.Add(p + "deux dossiers ont la même clé.");
                 foreach (var c in e.cas)
                 {
+                    if (c.semaineMin > 0 && c.premierJour) w.Add(p + c.qui + " : premier jour et semaine minimale à la fois.");
                     if (e.Ville(c.ville) == null) w.Add(p + c.qui + " : ville inconnue « " + c.ville + " ».");
                     if (c.jour < 1 || c.jour > turns) w.Add(p + c.qui + " : jour " + c.jour + " hors de l'époque (" + turns + " jours ouverts).");
                     else if (c.fenetre <= 0 && c.delai < open[c.jour - 1]) w.Add(p + c.qui + " : délai avant son jour d'arrivée.");

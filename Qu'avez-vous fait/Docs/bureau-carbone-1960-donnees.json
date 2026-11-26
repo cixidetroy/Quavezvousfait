@@ -1,0 +1,1657 @@
+{
+ "note": "Bureau carbone 1960, v4 du 26 nov. 2026. Chiffres proposés, à tester. Jours de trajet = ceil(longueur / vitesse). Format à adapter au JSON du jeu. Décision du 26 nov. : A1 et C1 à 2 jours de délai, B1 à 3 jours (seul l avion arrive en 2 jours) ; pas de véhicule offert avec la ligne.",
+ "calendrier": {
+  "lundi": "ouverture de ligne",
+  "mardi": "guichet",
+  "mercredi": "guichet",
+  "jeudi": "guichet",
+  "vendredi": "événement de deck",
+  "semaines": 3,
+  "dates_guichet_1960": [
+   "1960-03-08..10",
+   "1960-03-15..17",
+   "1960-03-22..24"
+  ]
+ },
+ "transports": {
+  "Autocar": {
+   "terrain": "route",
+   "vitesse": 2,
+   "places": 6,
+   "cout": 2,
+   "fumee": 1
+  },
+  "Voiture": {
+   "terrain": "route",
+   "vitesse": 3,
+   "places": 2,
+   "cout": 2,
+   "fumee": 1
+  },
+  "Vélo": {
+   "terrain": "route",
+   "vitesse": 1,
+   "places": 1,
+   "cout": 1,
+   "fumee": 0
+  },
+  "Car-ferry": {
+   "terrain": "mer",
+   "vitesse": 2,
+   "places": 6,
+   "cout": 2,
+   "fumee": 2
+  },
+  "Train électrique": {
+   "terrain": "rail",
+   "vitesse": 3,
+   "places": 3,
+   "cout": 4,
+   "fumee": 0
+  },
+  "Train de nuit": {
+   "terrain": "rail",
+   "vitesse": 2,
+   "places": 6,
+   "cout": 3,
+   "fumee": 0
+  },
+  "Avion à réaction": {
+   "terrain": "air",
+   "vitesse": 5,
+   "places": 4,
+   "cout": 4,
+   "fumee": 3
+  },
+  "Tram vicinal": {
+   "terrain": "tram",
+   "vitesse": 2,
+   "places": 4,
+   "cout": 1,
+   "fumee": 0
+  }
+ },
+ "mondes": {
+  "A": {
+   "nom": "Essor",
+   "cartes": [
+    "Autocar",
+    "Voiture",
+    "Vélo",
+    "Car-ferry",
+    "Train électrique"
+   ],
+   "correspondance_1840": {
+    "Diligence": "Autocar",
+    "Cavalier": "Voiture",
+    "Messager": "Vélo",
+    "Malle-poste": "Autocar",
+    "Voilier": "Car-ferry",
+    "Bateau à vapeur": "Car-ferry",
+    "Train à vapeur": "Train électrique"
+   },
+   "troncons_base": [
+    {
+     "a": "Bruxelles",
+     "b": "Anvers",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Gand",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Ostende",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Liège",
+     "terrain": "route",
+     "longueur": 4
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Namur",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Namur",
+     "b": "Liège",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Lille",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Lille",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Lille",
+     "b": "Paris",
+     "terrain": "route",
+     "longueur": 5
+    },
+    {
+     "a": "Anvers",
+     "b": "Gand",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Lille",
+     "b": "Ostende",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Namur",
+     "b": "Paris",
+     "terrain": "route",
+     "longueur": 6
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Anvers",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Gand",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Ostende",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Liège",
+     "terrain": "rail",
+     "longueur": 3
+    },
+    {
+     "a": "Ostende",
+     "b": "Londres",
+     "terrain": "mer",
+     "longueur": 2
+    },
+    {
+     "a": "Anvers",
+     "b": "Londres",
+     "terrain": "mer",
+     "longueur": 3
+    }
+   ],
+   "lignes_du_lundi": [
+    {
+     "semaine": 1,
+     "nom": "Bruxelles–Namur (rail)",
+     "troncons": [
+      {
+       "a": "Bruxelles",
+       "b": "Namur",
+       "terrain": "rail",
+       "longueur": 2
+      }
+     ]
+    },
+    {
+     "semaine": 2,
+     "nom": "Bruxelles–Lille (rail)",
+     "troncons": [
+      {
+       "a": "Bruxelles",
+       "b": "Lille",
+       "terrain": "rail",
+       "longueur": 3
+      }
+     ]
+    },
+    {
+     "semaine": 3,
+     "nom": "Lille–Paris (rail)",
+     "troncons": [
+      {
+       "a": "Lille",
+       "b": "Paris",
+       "terrain": "rail",
+       "longueur": 4
+      }
+     ]
+    }
+   ],
+   "dossiers": [
+    {
+     "id": "01",
+     "nom": "Madame Claire Martens",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 2,
+     "bonus": 10,
+     "signature_2020": "Réparer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "02",
+     "nom": "Lucie Deroose",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 6,
+     "signature_2020": "Réparer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "03",
+     "nom": "Odette Simon",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 6,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "04",
+     "nom": "André Delcourt",
+     "ville": "Liège",
+     "places": 3,
+     "fenetre": 3,
+     "billet": 12,
+     "bonus": 18,
+     "signature_2020": "Accélérer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "05",
+     "nom": "Gisèle Verbruggen et ses collègues",
+     "ville": "Gand",
+     "places": 4,
+     "fenetre": 2,
+     "billet": 8,
+     "bonus": 7,
+     "signature_2020": "Accélérer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "06",
+     "nom": "Robert Hargreaves",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 15,
+     "signature_2020": "Accélérer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "07",
+     "nom": "Renée Moreau",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 9,
+     "signature_2020": "Démanteler",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "08",
+     "nom": "Pietro et Carlo Bellini",
+     "ville": "Liège",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 8,
+     "bonus": 10,
+     "signature_2020": "Démanteler",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "10",
+     "nom": "Marcel Lambert",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 4,
+     "billet": 8,
+     "bonus": 14,
+     "signature_2020": "Conquérir",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "11",
+     "nom": "Colette Wouters",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 12,
+     "signature_2020": "Conquérir",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "12",
+     "nom": "Pierre Lenoir et Jeanne Rolin",
+     "ville": "Lille",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 6,
+     "bonus": 9,
+     "signature_2020": "Démanteler",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "14",
+     "nom": "Alice Claes et ses deux élèves",
+     "ville": "Gand",
+     "places": 3,
+     "fenetre": 1,
+     "billet": 6,
+     "bonus": 5,
+     "signature_2020": "Conquérir",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "15",
+     "nom": "Étienne, l'enfant du bureau",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 0,
+     "bonus": 0,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "16",
+     "nom": "Mary Vandenberghe",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 10,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "17",
+     "nom": "Nora Janssens",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 2,
+     "bonus": 8,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "18",
+     "nom": "Angelo Conti et sa mère Teresa",
+     "ville": "Liège",
+     "places": 2,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 11,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "19",
+     "nom": "Mireille Verhaegen et Mathieu Dardenne",
+     "ville": "Paris",
+     "places": 2,
+     "fenetre": 4,
+     "billet": 16,
+     "bonus": 15,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "20",
+     "nom": "Anne et Luc Dewitte",
+     "ville": "Ostende",
+     "places": 2,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 7,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "21",
+     "nom": "Thomas De Smet",
+     "ville": "Ostende",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 8,
+     "signature_2020": "Conquérir",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "22",
+     "nom": "Claire Dumont",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 13,
+     "signature_2020": "Réparer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "23",
+     "nom": "Mathilde Morel",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 12,
+     "signature_2020": "Réparer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "24",
+     "nom": "Émile Halleux",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 4,
+     "bonus": 17,
+     "signature_2020": "Accélérer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "25",
+     "nom": "Le sergent Leclerc, André Voss et sa mère Simone",
+     "ville": "Liège",
+     "places": 3,
+     "fenetre": 2,
+     "billet": 12,
+     "bonus": 12,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "27",
+     "nom": "Suzanne Baret",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 8,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "28",
+     "nom": "Philippe Vanderlinden",
+     "ville": "Namur",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 3,
+     "bonus": 12,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "29",
+     "nom": "Rose Bernard",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 0,
+     "bonus": 0,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "A1",
+     "nom": "Henriette Lambotte",
+     "ville": "Namur",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 3,
+     "bonus": 9,
+     "signature_2020": "Réparer",
+     "semaine_min": 1,
+     "jour_1": true
+    },
+    {
+     "id": "A2",
+     "nom": "Jacques Mertens",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 14,
+     "signature_2020": "Conquérir",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "A3",
+     "nom": "Fernand Hubert",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 8,
+     "signature_2020": "Démanteler",
+     "semaine_min": 1,
+     "jour_1": false
+    }
+   ]
+  },
+  "B": {
+   "nom": "Ouverture",
+   "cartes": [
+    "Voiture",
+    "Car-ferry",
+    "Avion à réaction",
+    "Train de nuit",
+    "Train électrique"
+   ],
+   "correspondance_1840": {
+    "Diligence": "Train de nuit",
+    "Cavalier": "Voiture",
+    "Messager": "Avion à réaction",
+    "Malle-poste": "Train électrique",
+    "Voilier": "Car-ferry",
+    "Bateau à vapeur": "Car-ferry",
+    "Train à vapeur": "Train électrique"
+   },
+   "troncons_base": [
+    {
+     "a": "Bruxelles",
+     "b": "Anvers",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Gand",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Ostende",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Liège",
+     "terrain": "route",
+     "longueur": 4
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Namur",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Namur",
+     "b": "Liège",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Lille",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Lille",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Lille",
+     "b": "Paris",
+     "terrain": "route",
+     "longueur": 5
+    },
+    {
+     "a": "Anvers",
+     "b": "Gand",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Lille",
+     "b": "Ostende",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Namur",
+     "b": "Paris",
+     "terrain": "route",
+     "longueur": 6
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Anvers",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Gand",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Ostende",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Liège",
+     "terrain": "rail",
+     "longueur": 3
+    },
+    {
+     "a": "Ostende",
+     "b": "Londres",
+     "terrain": "mer",
+     "longueur": 2
+    },
+    {
+     "a": "Anvers",
+     "b": "Londres",
+     "terrain": "mer",
+     "longueur": 3
+    }
+   ],
+   "lignes_du_lundi": [
+    {
+     "semaine": 1,
+     "nom": "Bruxelles–Londres et Bruxelles–Paris (air)",
+     "troncons": [
+      {
+       "a": "Bruxelles",
+       "b": "Londres",
+       "terrain": "air",
+       "longueur": 5
+      },
+      {
+       "a": "Bruxelles",
+       "b": "Paris",
+       "terrain": "air",
+       "longueur": 5
+      }
+     ]
+    },
+    {
+     "semaine": 2,
+     "nom": "Bruxelles–Lille–Paris (rail)",
+     "troncons": [
+      {
+       "a": "Bruxelles",
+       "b": "Lille",
+       "terrain": "rail",
+       "longueur": 3
+      },
+      {
+       "a": "Lille",
+       "b": "Paris",
+       "terrain": "rail",
+       "longueur": 4
+      }
+     ]
+    },
+    {
+     "semaine": 3,
+     "nom": "Bruxelles–Namur (rail)",
+     "troncons": [
+      {
+       "a": "Bruxelles",
+       "b": "Namur",
+       "terrain": "rail",
+       "longueur": 2
+      }
+     ]
+    }
+   ],
+   "dossiers": [
+    {
+     "id": "01",
+     "nom": "Madame Claire Martens",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 2,
+     "bonus": 10,
+     "signature_2020": "Cohabiter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "02",
+     "nom": "Lucie Deroose",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 6,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "03",
+     "nom": "Odette Simon",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 6,
+     "signature_2020": "Cohabiter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "04",
+     "nom": "André Delcourt",
+     "ville": "Paris",
+     "places": 2,
+     "fenetre": 3,
+     "billet": 16,
+     "bonus": 18,
+     "signature_2020": "Commercer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "05",
+     "nom": "Gisèle Verbruggen et ses collègues",
+     "ville": "Lille",
+     "places": 4,
+     "fenetre": 2,
+     "billet": 12,
+     "bonus": 7,
+     "signature_2020": "Commercer",
+     "semaine_min": 2,
+     "jour_1": false
+    },
+    {
+     "id": "06",
+     "nom": "Robert Hargreaves",
+     "ville": "Londres",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 5,
+     "bonus": 15,
+     "signature_2020": "Commercer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "07",
+     "nom": "Renée Moreau",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 9,
+     "signature_2020": "Cohabiter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "08",
+     "nom": "Pietro et Carlo Bellini",
+     "ville": "Liège",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 8,
+     "bonus": 10,
+     "signature_2020": "Cohabiter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "10",
+     "nom": "Marcel Lambert",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 8,
+     "bonus": 14,
+     "signature_2020": "Explorer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "11",
+     "nom": "Colette Wouters",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 12,
+     "signature_2020": "Explorer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "12",
+     "nom": "Pierre Lenoir et Jeanne Rolin",
+     "ville": "Lille",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 6,
+     "bonus": 9,
+     "signature_2020": "Exposer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "14",
+     "nom": "Alice Claes et ses deux élèves",
+     "ville": "Gand",
+     "places": 3,
+     "fenetre": 1,
+     "billet": 6,
+     "bonus": 5,
+     "signature_2020": "Explorer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "15",
+     "nom": "Étienne, l'enfant du bureau",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 0,
+     "bonus": 0,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "16",
+     "nom": "Mary Vandenberghe",
+     "ville": "Londres",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 5,
+     "bonus": 10,
+     "signature_2020": "Cohabiter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "17",
+     "nom": "Nora Janssens",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 2,
+     "bonus": 8,
+     "signature_2020": "Exposer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "18",
+     "nom": "Angelo Conti et sa mère Teresa",
+     "ville": "Liège",
+     "places": 2,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 11,
+     "signature_2020": "Cohabiter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "19",
+     "nom": "Mireille Verhaegen et Mathieu Dardenne",
+     "ville": "Londres",
+     "places": 2,
+     "fenetre": 3,
+     "billet": 10,
+     "bonus": 15,
+     "signature_2020": "Exposer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "20",
+     "nom": "Anne et Luc Dewitte",
+     "ville": "Ostende",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 8,
+     "bonus": 7,
+     "signature_2020": "Exposer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "21",
+     "nom": "Thomas De Smet",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 8,
+     "signature_2020": "Explorer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "22",
+     "nom": "Claire Dumont",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 13,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "23",
+     "nom": "Mathilde Morel",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 12,
+     "signature_2020": "Commercer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "24",
+     "nom": "Émile Halleux",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 4,
+     "bonus": 17,
+     "signature_2020": "Commercer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "25",
+     "nom": "Le sergent Leclerc, André Voss et sa mère Simone",
+     "ville": "Liège",
+     "places": 3,
+     "fenetre": 2,
+     "billet": 12,
+     "bonus": 12,
+     "signature_2020": "Cohabiter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "27",
+     "nom": "Suzanne Baret",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 8,
+     "signature_2020": "Exposer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "28",
+     "nom": "Philippe Vanderlinden",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 8,
+     "bonus": 12,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "29",
+     "nom": "Rose Bernard",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 0,
+     "bonus": 0,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "B1",
+     "nom": "Anouk Lievens",
+     "ville": "Londres",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 5,
+     "bonus": 12,
+     "signature_2020": "Explorer",
+     "semaine_min": 1,
+     "jour_1": true
+    },
+    {
+     "id": "B2",
+     "nom": "Robert Claessens",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 10,
+     "signature_2020": "Exposer",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "B3",
+     "nom": "Ingrid Smet",
+     "ville": "Londres",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 5,
+     "bonus": 9,
+     "signature_2020": "Explorer",
+     "semaine_min": 1,
+     "jour_1": false
+    }
+   ]
+  },
+  "C": {
+   "nom": "Enracinement",
+   "cartes": [
+    "Autocar",
+    "Vélo",
+    "Train électrique",
+    "Train de nuit",
+    "Tram vicinal"
+   ],
+   "correspondance_1840": {
+    "Diligence": "Autocar",
+    "Cavalier": "Vélo",
+    "Messager": "Train électrique",
+    "Malle-poste": "Tram vicinal",
+    "Voilier": "Train de nuit",
+    "Bateau à vapeur": "Train de nuit",
+    "Train à vapeur": "Tram vicinal"
+   },
+   "troncons_base": [
+    {
+     "a": "Bruxelles",
+     "b": "Anvers",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Gand",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Ostende",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Liège",
+     "terrain": "route",
+     "longueur": 4
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Namur",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Namur",
+     "b": "Liège",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Lille",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Lille",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Lille",
+     "b": "Paris",
+     "terrain": "route",
+     "longueur": 5
+    },
+    {
+     "a": "Anvers",
+     "b": "Gand",
+     "terrain": "route",
+     "longueur": 2
+    },
+    {
+     "a": "Lille",
+     "b": "Ostende",
+     "terrain": "route",
+     "longueur": 3
+    },
+    {
+     "a": "Namur",
+     "b": "Paris",
+     "terrain": "route",
+     "longueur": 6
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Anvers",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Gand",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Gand",
+     "b": "Ostende",
+     "terrain": "rail",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Liège",
+     "terrain": "rail",
+     "longueur": 3
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Anvers",
+     "terrain": "tram",
+     "longueur": 2
+    },
+    {
+     "a": "Bruxelles",
+     "b": "Gand",
+     "terrain": "tram",
+     "longueur": 2
+    },
+    {
+     "a": "Anvers",
+     "b": "Gand",
+     "terrain": "tram",
+     "longueur": 2
+    },
+    {
+     "a": "Namur",
+     "b": "Liège",
+     "terrain": "tram",
+     "longueur": 2
+    }
+   ],
+   "lignes_du_lundi": [
+    {
+     "semaine": 1,
+     "nom": "Bruxelles–Namur (rail)",
+     "troncons": [
+      {
+       "a": "Bruxelles",
+       "b": "Namur",
+       "terrain": "rail",
+       "longueur": 2
+      }
+     ]
+    },
+    {
+     "semaine": 2,
+     "nom": "Gand–Lille (tram)",
+     "troncons": [
+      {
+       "a": "Gand",
+       "b": "Lille",
+       "terrain": "tram",
+       "longueur": 2
+      }
+     ]
+    },
+    {
+     "semaine": 3,
+     "nom": "Bruxelles–Lille–Paris (rail)",
+     "troncons": [
+      {
+       "a": "Bruxelles",
+       "b": "Lille",
+       "terrain": "rail",
+       "longueur": 3
+      },
+      {
+       "a": "Lille",
+       "b": "Paris",
+       "terrain": "rail",
+       "longueur": 4
+      }
+     ]
+    }
+   ],
+   "dossiers": [
+    {
+     "id": "01",
+     "nom": "Madame Claire Martens",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 2,
+     "bonus": 10,
+     "signature_2020": "Se suffire",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "02",
+     "nom": "Lucie Deroose",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 6,
+     "signature_2020": "Se suffire",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "03",
+     "nom": "Odette Simon",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 6,
+     "signature_2020": "Préserver",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "04",
+     "nom": "André Delcourt",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 4,
+     "bonus": 18,
+     "signature_2020": "Se suffire",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "05",
+     "nom": "Gisèle Verbruggen et ses collègues",
+     "ville": "Gand",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 7,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "06",
+     "nom": "Robert Hargreaves",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 2,
+     "bonus": 15,
+     "signature_2020": "Se suffire",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "07",
+     "nom": "Renée Moreau",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 9,
+     "signature_2020": "S'abriter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "08",
+     "nom": "Pietro et Carlo Bellini",
+     "ville": "Liège",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 8,
+     "bonus": 10,
+     "signature_2020": "S'abriter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "10",
+     "nom": "Marcel Lambert",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 4,
+     "bonus": 14,
+     "signature_2020": "Replanter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "11",
+     "nom": "Colette Wouters",
+     "ville": "Paris",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 12,
+     "signature_2020": "Préserver",
+     "semaine_min": 3,
+     "jour_1": false
+    },
+    {
+     "id": "12",
+     "nom": "Pierre Lenoir et Jeanne Rolin",
+     "ville": "Lille",
+     "places": 2,
+     "fenetre": 2,
+     "billet": 6,
+     "bonus": 9,
+     "signature_2020": "S'abriter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "14",
+     "nom": "Alice Claes et ses deux élèves",
+     "ville": "Gand",
+     "places": 3,
+     "fenetre": 1,
+     "billet": 6,
+     "bonus": 5,
+     "signature_2020": "Replanter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "15",
+     "nom": "Étienne, l'enfant du bureau",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 0,
+     "bonus": 0,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "16",
+     "nom": "Mary Vandenberghe",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 2,
+     "bonus": 10,
+     "signature_2020": "Préserver",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "17",
+     "nom": "Nora Janssens",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 3,
+     "billet": 2,
+     "bonus": 8,
+     "signature_2020": "Préserver",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "18",
+     "nom": "Angelo Conti et sa mère Teresa",
+     "ville": "Liège",
+     "places": 2,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 11,
+     "signature_2020": "Se suffire",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "19",
+     "nom": "Mireille Verhaegen et Mathieu Dardenne",
+     "ville": "Liège",
+     "places": 2,
+     "fenetre": 3,
+     "billet": 8,
+     "bonus": 15,
+     "signature_2020": "Préserver",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "20",
+     "nom": "Anne et Luc Dewitte",
+     "ville": "Ostende",
+     "places": 2,
+     "fenetre": 4,
+     "billet": 8,
+     "bonus": 7,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "21",
+     "nom": "Thomas De Smet",
+     "ville": "Ostende",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 8,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "22",
+     "nom": "Claire Dumont",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 13,
+     "signature_2020": "Replanter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "23",
+     "nom": "Mathilde Morel",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 4,
+     "bonus": 12,
+     "signature_2020": "Se suffire",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "24",
+     "nom": "Émile Halleux",
+     "ville": "Liège",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 4,
+     "bonus": 17,
+     "signature_2020": "S'abriter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "25",
+     "nom": "Le sergent Leclerc, André Voss et sa mère Simone",
+     "ville": "Liège",
+     "places": 3,
+     "fenetre": 2,
+     "billet": 12,
+     "bonus": 12,
+     "signature_2020": "S'abriter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "27",
+     "nom": "Suzanne Baret",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 8,
+     "signature_2020": "Préserver",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "28",
+     "nom": "Philippe Vanderlinden",
+     "ville": "Namur",
+     "places": 1,
+     "fenetre": 1,
+     "billet": 3,
+     "bonus": 12,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "29",
+     "nom": "Rose Bernard",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 0,
+     "bonus": 0,
+     "signature_2020": "neutre",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "C1",
+     "nom": "Marthe, Joseph et Louis",
+     "ville": "Namur",
+     "places": 3,
+     "fenetre": 2,
+     "billet": 9,
+     "bonus": 9,
+     "signature_2020": "Préserver",
+     "semaine_min": 1,
+     "jour_1": true
+    },
+    {
+     "id": "C2",
+     "nom": "Gaston Pirard",
+     "ville": "Gand",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 6,
+     "signature_2020": "Replanter",
+     "semaine_min": 1,
+     "jour_1": false
+    },
+    {
+     "id": "C3",
+     "nom": "Monique Hardy",
+     "ville": "Anvers",
+     "places": 1,
+     "fenetre": 2,
+     "billet": 2,
+     "bonus": 7,
+     "signature_2020": "S'abriter",
+     "semaine_min": 1,
+     "jour_1": false
+    }
+   ]
+  }
+ }
+}

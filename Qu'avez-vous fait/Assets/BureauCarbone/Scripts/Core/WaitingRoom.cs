@@ -32,7 +32,7 @@ namespace BureauCarbone
         {
             int week = s.WeekOf(turn);
             var pool = s.Era.cas.Where(c => !s.Presented.ContainsKey(c.cle) && c.Present(s.Variants)
-                && (c.semaine <= 0 || c.semaine == week)
+                && (c.semaine <= 0 || c.semaine == week) && c.semaineMin <= week
                 && (c.Apres.Length == 0 || c.Apres.Any(id => s.Era.cas.Any(o => o.id == id && s.Presented.TryGetValue(o.cle, out var t) && t < turn))))
                 .ToList();
             s.Shuffle(pool);
@@ -45,7 +45,9 @@ namespace BureauCarbone
                 && (c.semaine <= 0 || c.semaine >= week) && !c.avecUrgence
                 && (c.Apres.Length == 0 || c.Apres.Any(id => s.Era.cas.Any(o => o.id == id && s.Presented.ContainsKey(o.cle)))));
             n = System.Math.Min(n, System.Math.Max(min, sure - min * (s.Turns - turn)));
-            var picks = pool.Where(c => c.semaine == week && s.LastTurnOfWeek(turn)).ToList(); // pivots de la semaine pas encore venus
+            // 1960 : le dossier du monde vient le premier jour (A1, B1, C1) ; puis les pivots de la semaine pas encore venus
+            var picks = pool.Where(c => c.premierJour && turn == 1).ToList();
+            picks.AddRange(pool.Where(c => c.semaine == week && s.LastTurnOfWeek(turn) && !picks.Contains(c)));
             bool wantsUrgencyPivot = false;
             foreach (var c in pool)
             {
@@ -59,7 +61,7 @@ namespace BureauCarbone
                 var pivot = pool.First(c => c.avecUrgence);
                 if (picks.Count >= max)
                 {
-                    var drop = picks.LastOrDefault(c => !Urgent(c) && !(c.semaine == week && s.LastTurnOfWeek(turn)));
+                    var drop = picks.LastOrDefault(c => !Urgent(c) && !c.premierJour && !(c.semaine == week && s.LastTurnOfWeek(turn)));
                     if (drop != null) picks.Remove(drop);
                 }
                 if (picks.Count < max) picks.Add(pivot);

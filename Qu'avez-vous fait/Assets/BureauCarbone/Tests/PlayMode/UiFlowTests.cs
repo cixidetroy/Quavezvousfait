@@ -33,7 +33,7 @@ namespace BureauCarbone.Tests
                 v.StartGame();
                 yield return null;
                 var s = v.State;
-                Assert.AreEqual(1, s.Day);
+                Assert.AreEqual(s.OpenDays[0], s.Day, "on ouvre le premier jour ouvert (le mardi)");
 
                 // jours ouverts, soirs, jeudis (1840) et pauses, jusqu'à la fin de l'époque
                 int turns = 0, guard = 0;
@@ -94,10 +94,11 @@ namespace BureauCarbone.Tests
             v.CheatEra(1);
             yield return null;
             Assert.AreEqual("1960", v.State.Era.id);
-            Assert.AreEqual(1, v.State.Day);
+            Assert.AreEqual(2, v.State.Day, "mardi 8 mars 1960");
             Assert.AreEqual("ok", v.State.Variants["vdb"], "Marie à l'heure en 1840 : Mary « ok » en 1960");
             Assert.AreEqual("ko", v.State.Variants["mar"]);
-            Assert.AreEqual(v.State.Era.decks[0].nom, v.State.DeckName, "le deck garde sa place dans la liste (1840 n'a plus qu'un deck)");
+            StringAssert.Contains("1840", v.State.DeckName, "26 nov. : F8 fait le vrai passage, le deck de 1840 transformé");
+            Assert.IsNotNull(v.State.Monde, "un des 3 mondes");
             Shot("triche-1960");
             v.CheatEra(1);
             yield return null;

@@ -218,7 +218,20 @@ namespace BureauCarbone
         public int ForeignServed;
         // Les cas déjà venus au guichet dans cette partie : clé du cas → jour ouvert de sa venue (1 à 9 en 1840).
         public readonly Dictionary<string, int> Presented = new Dictionary<string, int>();
-        public string World;   // pollution, etranger, sinon (null : pas encore choisi)
+        public string World;   // pollution, etranger, sinon (null : pas encore choisi) ; à la fin de 1960, le futur de 2020
+
+        // 1960 : le monde joué, et ce qui décidera du futur de 2020 (compteurs internes, jamais affichés pendant la partie).
+        public MondeData Monde => Era.MondeJoue;
+        public readonly List<string> NewLines = new List<string>();     // lignes ouvertes ce lundi (pour l'annonce du matin)
+        public readonly Dictionary<string, HashSet<int>> SignalWeeks = new Dictionary<string, HashSet<int>>(); // futur → semaines où son signal est vérifié
+        public readonly List<string> SignalOrder = new List<string>();  // futurs, dans l'ordre où leurs signaux ont été vérifiés
+        public readonly List<CasData> SignatureOrder = new List<CasData>(); // dossiers-signature arrivés à temps, dans l'ordre
+        public readonly HashSet<int> CleanTripWeeks = new HashSet<int>();   // semaines avec un trajet parti sans Suie
+        public readonly HashSet<int> SuieOutWeeks = new HashSet<int>();     // semaines où une Suie a quitté le deck
+        public FutureResult Future;  // calculé à la fin de 1960
+        public readonly Dictionary<string, string> ArcStates = new Dictionary<string, string>(); // arc → état (corridor : ACCORD_AMÉNAGÉ…)
+        // Semaine en cours (les jours fermés comptent pour la semaine du dernier jour ouvert ; le lundi, pour la semaine qui commence).
+        public int Week => WeekOf(Math.Max(1, Turn));
 
         public void Record(Traveler t, string outcome)
         {
@@ -237,6 +250,8 @@ namespace BureauCarbone
         public bool LastTurn => Day >= LastDay;
         // Le jeudi : le lendemain du dernier jour ouvert d'une semaine, s'il est fermé. Seulement avec un calendrier.
         public bool IsDeckDay(int day) => Era.ouverts != null && Era.ouverts.Count > 0 && !IsOpen(day) && IsOpen(day - 1);
+        // Le lundi : la veille du premier jour ouvert d'une semaine, s'il est fermé. Les lignes du lundi s'y ouvrent.
+        public bool IsLineDay(int day) => Era.ouverts != null && Era.ouverts.Count > 0 && day >= 1 && !IsOpen(day) && IsOpen(day + 1);
         public int NextOpenDay(int after) { foreach (var d in OpenDays) if (d > after) return d; return -1; }
         // Semaines : suites de jours ouverts qui se suivent (1840 : jours ouverts 1-3 = semaine 1, 4-6 = semaine 2, 7-9 = semaine 3).
         public int WeekOf(int turn)
@@ -267,7 +282,9 @@ namespace BureauCarbone
         // Retire une carte du deck pour toujours, où qu'elle soit.
         public void Remove(Card c)
         {
-            Deck.Remove(c); Draw.Remove(c); Discard.Remove(c); Hand.Remove(c); Peek.Remove(c);
+            bool owned = Deck.Remove(c);
+            Draw.Remove(c); Discard.Remove(c); Hand.Remove(c); Peek.Remove(c);
+            if (owned && c.Kind == CardKind.Suie) Futures.SuieRemoved(this);
         }
 
         public void Shuffle<T>(List<T> list)
@@ -342,6 +359,9 @@ namespace BureauCarbone
             return t.Visage = own[Rng.Next(own.Count)];
         }
 
-        public bool EdgeOpen(TronconData e) => e.amelioration <= 0 || Upgrades.Contains(e.cle);
+        // Une ligne du lundi n'existe pas avant son lundi (ni sur la carte, ni pour poser un ticket) ; une ligne à acheter existe,
+        // mais reste fermée tant qu'elle n'est pas achetée. Les deux, une fois ouvertes, sont dans Upgrades.
+        public bool EdgeExists(TronconData e) => e.lundi <= 0 || Upgrades.Contains(e.cle);
+        public bool EdgeOpen(TronconData e) => (e.amelioration <= 0 && e.lundi <= 0) || Upgrades.Contains(e.cle);
     }
 }
