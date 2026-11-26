@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -12,6 +13,11 @@ namespace BureauCarbone
     {
         public Texture2D Tex;
         public Rect Src;   // zone dessinée dans le fichier d'origine (px, origine en haut à gauche)
+        // Pour un ticket : la case de gauche (où s'écrivent les caractéristiques) et le début du dessin du véhicule, dans le fichier
+        // d'origine. Valeurs des tickets de Melissa (1920 x 1080) ; mesurées sur l'image pour un ticket provisoire.
+        public Rect Info = new Rect(256, 302, 430, 484);
+        public float PictureX = 740;
+        public bool Provisoire;  // image provisoire (IA), en attendant le dessin de Melissa
     }
 
     // Les dessins de Melissa sont des fichiers 1920 x 1080 où l'élément est posé quelque part sur un fond
@@ -48,6 +54,35 @@ namespace BureauCarbone
             string folder = slash >= 0 ? "Melissa/" + path.Substring(0, slash) : "Melissa", key = Key(path.Substring(slash + 1));
             foreach (var tex in Resources.LoadAll<Texture2D>(folder))
                 if (Key(tex.name) == key) return tex;
+            return null;
+        }
+
+        // Le ticket d'un transport de 1960 ou de 2020 (26 nov.) : le dessin de Melissa (Resources/Melissa/tickets <année>/<nom>) s'il
+        // existe, sinon l'image provisoire du même nom (Resources/Provisoire/tickets <année>/<nom>). Quand Melissa ajoute un dessin,
+        // il remplace le provisoire sans rien changer au code. Les deux dossiers restent séparés.
+        public static Art Ticket(string year, string name)
+        {
+            string key = "ticket|" + year + "|" + name;
+            if (cache.TryGetValue(key, out var a)) return a;
+            var tex = Load("Melissa/tickets " + year, name);
+            if (tex != null) a = Crop(tex);
+            else
+            {
+                tex = Load("Provisoire/tickets " + year, name);
+                if (tex != null) a = Crop(tex, null, true);
+            }
+            if (a == null) Debug.LogWarning("[Bureau carbone] Ticket introuvable : " + name + " (tickets " + year + ", ni chez Melissa ni en provisoire)");
+            cache[key] = a;
+            return a;
+        }
+
+        static Texture2D Load(string folder, string name)
+        {
+            var tex = Resources.Load<Texture2D>(folder + "/" + name);
+            if (tex != null) return tex;
+            string k = Key(name);
+            foreach (var t in Resources.LoadAll<Texture2D>(folder))
+                if (Key(t.name) == k) return t;
             return null;
         }
 
@@ -113,7 +148,7 @@ namespace BureauCarbone
         public static Vector2 Map(Art a, Vector2 src, float x, float y, float w, float h) =>
             new Vector2(x + (src.x - a.Src.x) * w / a.Src.width, y + (src.y - a.Src.y) * h / a.Src.height);
 
-        static Art Crop(Texture2D src, (Color from, Color to)[] repaint = null)
+        static Art Crop(Texture2D src, (Color from, Color to)[] repaint = null, bool provisional = false)
         {
             int w = src.width, h = src.height;
             // La texture importée n'est pas lisible : on la recopie via le GPU.
@@ -129,6 +164,8 @@ namespace BureauCarbone
 
             var px = full.GetPixels32();
             Object.Destroy(full);
+            // une image provisoire a un fond clair opaque : on le rend transparent depuis les bords
+            if (provisional) ClearBackground(px, w, h);
             int minX = w, minY = h, maxX = -1, maxY = -1;
             for (int y = 0; y < h; y++)
             {
@@ -154,7 +191,65 @@ namespace BureauCarbone
             tex.SetPixels32(sub);
             tex.Apply(true, true);
             // Les lignes de texture partent du bas : on remet l'origine en haut à gauche.
-            return new Art { Tex = tex, Src = new Rect(minX, h - 1 - maxY, cw, ch) };
+            var art = new Art { Tex = tex, Src = new Rect(minX, h - 1 - maxY, cw, ch), Provisoire = provisional };
+            if (provisional)
+            {
+                var info = FindInfoBox(sub, cw, ch);
+                art.Info = new Rect(art.Src.x + info.x, art.Src.y + info.y, info.width, info.height);
+                art.PictureX = art.Info.xMax + 0.08f * cw;
+            }
+            return art;
+        }
+
+        static int Dist(Color32 a, Color32 b) => System.Math.Abs(a.r - b.r) + System.Math.Abs(a.g - b.g) + System.Math.Abs(a.b - b.b);
+
+        // Le fond (la couleur des coins, claire) devient transparent, de proche en proche depuis les bords : le contour sombre du
+        // ticket arrête le remplissage, l'intérieur du ticket reste tel quel.
+        static void ClearBackground(Color32[] px, int w, int h)
+        {
+            var corners = new[] { px[0], px[w - 1], px[(h - 1) * w], px[h * w - 1] };
+            var bg = new Color32((byte)corners.Average(c => c.r), (byte)corners.Average(c => c.g), (byte)corners.Average(c => c.b), 255);
+            if (bg.r + bg.g + bg.b < 3 * 170) return; // fond sombre : on ne touche à rien
+            const int tol = 72;
+            var seen = new bool[px.Length];
+            var todo = new Queue<int>();
+            void Seed(int i) { if (!seen[i] && Dist(px[i], bg) < tol) { seen[i] = true; todo.Enqueue(i); } }
+            for (int x = 0; x < w; x++) { Seed(x); Seed((h - 1) * w + x); }
+            for (int y = 0; y < h; y++) { Seed(y * w); Seed(y * w + w - 1); }
+            while (todo.Count > 0)
+            {
+                int i = todo.Dequeue(), x = i % w, y = i / w;
+                px[i] = new Color32(px[i].r, px[i].g, px[i].b, 0);
+                if (x > 0) Seed(i - 1);
+                if (x < w - 1) Seed(i + 1);
+                if (y > 0) Seed(i - w);
+                if (y < h - 1) Seed(i + w);
+            }
+        }
+
+        // La case de gauche d'un ticket provisoire : la plus longue plage de couleur unie sur la ligne du milieu, dans la moitié
+        // gauche, puis sa hauteur sur la colonne du milieu de cette plage. Repère : haut à gauche de l'image recadrée.
+        static Rect FindInfoBox(Color32[] px, int w, int h)
+        {
+            var fallback = new Rect(0.06f * w, 0.1f * h, 0.26f * w, 0.8f * h);
+            Color32 At(int x, int yTop) => px[(h - 1 - yTop) * w + x];
+            int mid = h / 2, bestX = -1, bestLen = 0;
+            for (int x = 0; x < w / 2;)
+            {
+                var c0 = At(x, mid);
+                int e = x + 1;
+                while (e < w / 2 && At(e, mid).a > 0 && Dist(At(e, mid), c0) < 30) e++;
+                if (c0.a > 0 && e - x > bestLen) { bestLen = e - x; bestX = x; }
+                x = e;
+            }
+            if (bestX < 0 || bestLen < 0.12f * w) return fallback;
+            int cx = bestX + bestLen / 2;
+            var col = At(cx, mid);
+            int top = mid, bottom = mid;
+            while (top > 0 && Dist(At(cx, top - 1), col) < 30) top--;
+            while (bottom < h - 1 && Dist(At(cx, bottom + 1), col) < 30) bottom++;
+            if (bottom - top < 0.4f * h) return fallback;
+            return new Rect(bestX, top, bestLen, bottom - top + 1);
         }
     }
 }

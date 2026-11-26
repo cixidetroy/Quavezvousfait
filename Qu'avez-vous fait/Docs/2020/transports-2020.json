@@ -1,0 +1,62 @@
+{
+  "_note": "Décidé par Sophie le 26 nov. 2026. Les chiffres (vitesse, places, coût, fumée) ne sont PAS fixés : null = à équilibrer plus tard. Les images sont provisoires (IA) en attendant Melissa.",
+  "terrains": {
+    "route":   {"couleur": "#648F3C", "depuis": 1840},
+    "rail":    {"couleur": "#FD2731", "depuis": 1840},
+    "eau":     {"couleur": "#3C7C8F", "depuis": 1840},
+    "air":     {"couleur": "#8E6BBF", "depuis": 1960, "_note": "couleur nouvelle, aussi pour 1960"},
+    "tram":    {"couleur": "#F28C28", "depuis": 1960, "_note": "couleur nouvelle, aussi pour 1960"},
+    "espace":  {"couleur": "#2B2D5C", "depuis": 2020},
+    "galerie": {"couleur": "#8B5A3C", "depuis": 2020}
+  },
+  "talon": "couleur du terrain éclaircie de 55 % vers le blanc",
+  "transports_2020": {
+    "velo":                   {"nom": "Vélo",                   "terrain": "route",   "mondes": ["VI","VE","PJ","ES","MM","EM","MV","AH","ST"]},
+    "autocar":                {"nom": "Autocar",                "terrain": "route",   "mondes": ["VI","VE","PJ","ES","MM","EM","MV","AH","ST"]},
+    "train":                  {"nom": "Train",                  "terrain": "rail",    "mondes": ["VI","VE","PJ","ES","MM","EM","MV","AH","ST"]},
+    "capsule_express":        {"nom": "Capsule express",        "terrain": "rail",    "mondes": ["VI"]},
+    "trottinette":            {"nom": "Trottinette électrique", "terrain": "route",   "mondes": ["VI"]},
+    "draisine":               {"nom": "Draisine",               "terrain": "rail",    "mondes": ["VE"]},
+    "vieille_voiture":        {"nom": "Vieille voiture",        "terrain": "route",   "mondes": ["VE"]},
+    "train_hydrogene":        {"nom": "Train à hydrogène",      "terrain": "rail",    "mondes": ["PJ"]},
+    "voilier_cargo":          {"nom": "Voilier-cargo",          "terrain": "eau",     "mondes": ["PJ"]},
+    "navette_lunaire":        {"nom": "Navette lunaire",        "terrain": "espace",  "mondes": ["ES"]},
+    "monorail":               {"nom": "Monorail",               "terrain": "rail",    "mondes": ["ES"]},
+    "jet_prive":              {"nom": "Jet privé",              "terrain": "air",     "mondes": ["MM"]},
+    "avion_low_cost":         {"nom": "Avion low-cost",         "terrain": "air",     "mondes": ["MM"]},
+    "train_de_nuit_europeen": {"nom": "Train de nuit européen", "terrain": "rail",    "mondes": ["EM"]},
+    "tram_transfrontalier":   {"nom": "Tram transfrontalier",   "terrain": "tram",    "mondes": ["EM"]},
+    "bateau_a_vapeur":        {"nom": "Bateau à vapeur",        "terrain": "eau",     "mondes": ["MV"]},
+    "train_a_vapeur":         {"nom": "Train à vapeur",         "terrain": "rail",    "mondes": ["MV"]},
+    "velo_cargo":             {"nom": "Vélo-cargo",             "terrain": "route",   "mondes": ["AH"]},
+    "carriole":               {"nom": "Carriole à cheval",      "terrain": "route",   "mondes": ["AH"]},
+    "metro":                  {"nom": "Métro",                  "terrain": "galerie", "mondes": ["ST"]},
+    "ascenseur":              {"nom": "Ascenseur",              "terrain": "galerie", "mondes": ["ST"]}
+  },
+  "chiffres_par_defaut": {"vitesse": null, "places": null, "cout": null, "fumee": null, "rarete": null},
+  "passage_deck_1960_2020": {
+    "_note": "Chaque carte du deck de fin 1960 devient la carte indiquée selon le monde de 2020. Améliorations, Suies, Primes et actions passent telles quelles.",
+    "A": {
+      "VI": {"autocar": "autocar", "voiture": "trottinette",     "velo": "trottinette", "car_ferry": "autocar",         "train_electrique": "capsule_express"},
+      "VE": {"autocar": "autocar", "voiture": "vieille_voiture", "velo": "velo",        "car_ferry": "autocar",         "train_electrique": "draisine"},
+      "PJ": {"autocar": "autocar", "voiture": "velo",            "velo": "velo",        "car_ferry": "voilier_cargo",   "train_electrique": "train_hydrogene"},
+      "ES": {"autocar": "autocar", "voiture": "monorail",        "velo": "velo",        "car_ferry": "navette_lunaire", "train_electrique": "train"}
+    },
+    "B": {
+      "MM": {"voiture": "jet_prive",            "car_ferry": "autocar",         "avion": "avion_low_cost",         "train_de_nuit": "autocar",                "train_electrique": "train"},
+      "EM": {"voiture": "tram_transfrontalier", "car_ferry": "autocar",         "avion": "train_de_nuit_europeen", "train_de_nuit": "train_de_nuit_europeen", "train_electrique": "train"},
+      "ES": {"voiture": "monorail",             "car_ferry": "navette_lunaire", "avion": "navette_lunaire",        "train_de_nuit": "train",                  "train_electrique": "train"},
+      "MV": {"voiture": "autocar",              "car_ferry": "bateau_a_vapeur", "avion": "autocar",                "train_de_nuit": "train_a_vapeur",         "train_electrique": "train"}
+    },
+    "C": {
+      "AH": {"autocar": "autocar", "velo": "velo_cargo", "train_electrique": "train",           "tram_vicinal": "carriole",       "train_de_nuit": "train"},
+      "ST": {"autocar": "autocar", "velo": "velo",       "train_electrique": "metro",           "tram_vicinal": "ascenseur",      "train_de_nuit": "train"},
+      "PJ": {"autocar": "autocar", "velo": "velo",       "train_electrique": "train_hydrogene", "tram_vicinal": "train",          "train_de_nuit": "train"},
+      "MV": {"autocar": "autocar", "velo": "velo",       "train_electrique": "train",           "tram_vicinal": "train_a_vapeur", "train_de_nuit": "train"}
+    }
+  },
+  "regles": {
+    "ES_jour1": "Le lundi de la semaine 1, en ES, la ligne lunaire s'ouvre et une navette lunaire est posée en haut de la pioche.",
+    "penalite_suie_fin_2020": "À la fin de 2020, chaque Suie restante retire 1 F au score final (accepté, à tester)."
+  }
+}

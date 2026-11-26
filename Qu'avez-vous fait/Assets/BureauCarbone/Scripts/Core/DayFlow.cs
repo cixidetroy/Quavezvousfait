@@ -20,10 +20,10 @@ namespace BureauCarbone
 
         // Deck de départ : le joueur choisit un deck parmi ceux de l'époque (liste dans le JSON).
         // Une époque à mondes (1960) est d'abord taillée pour le monde demandé (pollution, etranger, sinon ; A, B, C ; ou son nom).
-        public static GameState NewGame(GameData data, string eraId, string deckName, IDictionary<string, string> variants, int seed = 0, string world = null)
+        public static GameState NewGame(GameData data, string eraId, string deckName, IDictionary<string, string> variants, int seed = 0, string world = null, string origin = null)
         {
             var era = data.Epoque(eraId) ?? throw new ArgumentException("Époque inconnue : " + eraId);
-            if (era.mondes.Count > 0) era = ForWorld(era, world);
+            if (era.mondes.Count > 0) era = ForWorld(era, world, origin);
             var deck = era.Deck(deckName) ?? throw new ArgumentException("Aucun deck pour " + eraId);
             var s = new GameState
             {
@@ -45,6 +45,13 @@ namespace BureauCarbone
             if (s.OpenDays.Count == 0) s.OpenDays.Add(1);
             s.Day = s.OpenDays[0];
             if (HasCalendar(s)) OpenLines(s, 1);
+            // 2020, ES : le lundi de la semaine 1, une navette lunaire est posée en haut de la pioche (en plus du deck)
+            var top = s.Era.MondeJoue?.carteDessus;
+            if (!string.IsNullOrEmpty(top))
+            {
+                var c = MakeCard(s, top);
+                if (c != null) { s.Deck.Add(c); s.Draw.Add(c); } // on pioche par la fin : c'est la première carte tirée
+            }
             s.Money = s.P.argentDepart;
             Morning(s);
         }
@@ -53,16 +60,29 @@ namespace BureauCarbone
 
         // L'époque telle que la voit un monde : ses cartes seulement, la carte de base plus ses tronçons (tram, lignes du lundi), sans
         // les tronçons qu'aucune de ses cartes ne peut prendre (pas de mer en Enracinement…), ses dossiers et son deck. Une copie.
-        public static EpoqueData ForWorld(EpoqueData era, string world)
+        // 2020 : aussi l'origine (A, B, C) — ses dossiers d'origine (OA, OB, OC) et ses phrases de mémoire ; sans origine donnée
+        // (partie commencée en 2020), la première possible du monde.
+        public static EpoqueData ForWorld(EpoqueData era, string world, string origin = null)
         {
             var e = UnityEngine.JsonUtility.FromJson<EpoqueData>(UnityEngine.JsonUtility.ToJson(era));
             var m = (string.IsNullOrEmpty(world) ? null : e.Monde(world)) ?? e.mondes[0];
             e.monde = m.cle;
+            if (!string.IsNullOrEmpty(m.origines))
+            {
+                var possible = m.origines.Split('|');
+                e.origine = !string.IsNullOrEmpty(origin) && possible.Contains(origin) ? origin : possible[0];
+            }
+            e.villes.AddRange(m.villes);
             e.transports = e.transports.Where(t => m.cartes.Contains(t.cle)).ToList();
             e.troncons.AddRange(m.troncons);
             var types = new HashSet<string>(e.transports.Select(t => t.type));
             e.troncons = e.troncons.Where(t => types.Contains(t.type)).ToList();
-            e.cas = m.cas;
+            e.cas = m.cas.Where(c => string.IsNullOrEmpty(c.origine) || c.origine.Split('|').Contains(e.origine)).ToList();
+            foreach (var c in e.cas)
+            {
+                var o = c.parOrigine?.Find(x => x.origine == e.origine);
+                if (o != null && !string.IsNullOrEmpty(o.texte)) c.contexte = string.IsNullOrEmpty(c.contexte) ? o.texte : c.contexte + " " + o.texte;
+            }
             if (m.deck != null && m.deck.cartes.Count > 0) e.decks = new List<DeckData> { m.deck };
             if (!string.IsNullOrEmpty(m.intro)) e.intro = m.intro;
             return e;
@@ -71,19 +91,33 @@ namespace BureauCarbone
         // Le passage à l'époque suivante (fin de 1840 → 1960) : le monde choisi par la cascade, le deck transformé carte par carte
         // (améliorations, Suie, Primes et actions passent telles quelles), les lignes ouvertes, le sort des familles.
         // L'argent ne passe pas (l'équilibrage de l'argent est encore ouvert).
+        // 1960 → 2020 : le monde est celui du futur décidé à la fin de 1960, l'origine est le monde de 1960 (A, B, C) ; le deck
+        // passe par la table de l'origine (passage_deck_1960_2020).
         public static GameState NextEra(GameData data, GameState prev, int seed = 0)
         {
             int i = data.epoques.FindIndex(x => x.id == prev.Era.id);
             if (i < 0 || i + 1 >= data.epoques.Count) throw new ArgumentException("Pas d’époque après " + prev.Era.id);
             var era = data.epoques[i + 1];
-            string world = prev.World ?? ChooseWorld(prev);
-            if (era.mondes.Count > 0) era = ForWorld(era, world);
+            string world, origin = null;
+            var pm = prev.Monde;
+            if (pm != null)
+            {
+                var future = prev.World ?? (prev.Future ?? Futures.Decide(prev))?.Nom;
+                world = pm.futurs.Find(f => f.nom == future)?.vers ?? future;
+                origin = pm.id;
+            }
+            else world = prev.World ?? ChooseWorld(prev);
+            if (era.mondes.Count > 0) era = ForWorld(era, world, origin);
             var s = new GameState
             {
                 Data = data, Era = era, P = data.parametres ?? new Parametres(), DeckName = "Le deck de " + prev.Era.id,
                 Rng = seed != 0 ? new Random(seed) : new Random()
             };
             foreach (var f in prev.Fates) s.Variants[f.Key] = f.Value.Ok ? "ok" : "ko";
+            // les archives : ce qui a été enregistré dans les époques jouées (jamais ce qui n'a pas eu lieu)
+            foreach (var h in prev.History) s.History[h.Key] = h.Value;
+            foreach (var o in prev.Outcomes) s.History[prev.Era.id + ":" + (prev.Era.cas.Find(c => c.cle == o.Key)?.id ?? o.Key)] = o.Value;
+            foreach (var a in prev.ArcStates) s.History[prev.Era.id + ":arc:" + a.Key] = a.Value;
             // les lignes ouvertes restent sur la carte
             foreach (var e in prev.Era.troncons.Where(x => (x.amelioration > 0 || x.lundi > 0) && prev.EdgeOpen(x)))
             {
@@ -100,7 +134,7 @@ namespace BureauCarbone
                 {
                     case CardKind.Transport:
                     {
-                        var key = m?.Vers(c.T.cle) ?? c.T.cle;
+                        var key = m?.Vers(c.T.cle, origin) ?? c.T.cle;
                         var t = era.transports.Find(x => x.cle == key);
                         if (t == null) continue; // pas de correspondance dans ce monde
                         n = s.MakeTransport(t);

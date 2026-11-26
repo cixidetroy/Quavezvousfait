@@ -128,6 +128,11 @@ namespace BureauCarbone
         // Les arcs à résolution commune (1960 : le corridor de Liège, dossiers 22 à 24), lus à la fin de l'époque.
         public List<ArcData> arcs = new List<ArcData>();
         public string monde;       // le monde joué (clé de MondeData), une fois l'époque taillée pour lui ; vide sinon
+        public string origine;     // 2020 : le monde de 1960 d'où l'on vient (A, B, C), une fois l'époque taillée ; vide sinon
+        // 2020 (V4.1, section 07) : le dossier dont l'issue fait l'épilogue de l'agence (Lina, N10) ; vide : pas d'épilogue.
+        public string epilogue;
+        // 2020 : F retirés au score final par Suie restante (« pénalité acceptée, à tester ») ; 0 = pas de pénalité.
+        public int penaliteSuie;
 
         public VilleData Ville(string cle) => villes.Find(v => v.cle == cle);
         public MondeData Monde(string cle) => mondes.Find(m => m.cle == cle || m.id == cle || m.nom == cle);
@@ -154,6 +159,7 @@ namespace BureauCarbone
     public class TirageData
     {
         public int min = 2, max = 4;   // nouveaux cas par jour ouvert
+        public int total;              // 2020 : dossiers programmés dans la partie, au plus (22) ; 0 = sans limite
 
         public static bool Actif(EpoqueData e) => e.tirage != null && e.tirage.max > 0 && e.ouverts != null && e.ouverts.Count > 0;
     }
@@ -169,26 +175,34 @@ namespace BureauCarbone
     }
 
     // Un monde de 1960 (récap du 26 nov.) : Essor (A), Ouverture (B), Enracinement (C).
+    // Un monde de 2020 (V4.1, 26 nov.) : VI, VE, PJ, ES, MM, EM, MV, AH, ST, atteint depuis une origine A, B ou C.
     [Serializable]
     public class MondeData
     {
-        public string cle;         // le monde choisi par la fin de 1840 : pollution, etranger, sinon
-        public string id, nom;     // A, Essor
+        public string cle;         // 1960 : le monde choisi par la fin de 1840 (pollution, etranger, sinon) ; 2020 : le code (VI…)
+        public string id, nom;     // A, Essor ; VI, Ville insatiable
         public string intro;
         public List<string> cartes = new List<string>();               // les transports du monde (clés)
-        public List<CorrespondanceData> correspondances = new List<CorrespondanceData>(); // carte de 1840 → carte de 1960
+        // carte de l'époque d'avant → carte du monde ; en 2020, selon l'origine (champ « origine » de chaque correspondance)
+        public List<CorrespondanceData> correspondances = new List<CorrespondanceData>();
+        public List<VilleData> villes = new List<VilleData>();         // 2020 : villes propres au monde (colonie lunaire, sortie…)
         public List<TronconData> troncons = new List<TronconData>();   // en plus de la carte de base (tram, lignes du lundi)
-        public DeckData deck;                                          // deck de départ, pour une partie qui commence en 1960
-        public List<FuturData> futurs = new List<FuturData>();         // les 4 futurs de 2020
-        public List<CasData> cas = new List<CasData>();                // ses 29 dossiers
+        public DeckData deck;                                          // deck de départ, pour une partie qui commence dans ce monde
+        public List<FuturData> futurs = new List<FuturData>();         // 1960 : les 4 futurs de 2020
+        public List<CasData> cas = new List<CasData>();                // ses dossiers (1960 : 29 ; 2020 : de 23 à 25, origines comprises)
+        public string origines;    // 2020 : les origines possibles, séparées par « | » (PJ : A|C) ; la première sert sans 1960
+        // 2020, ES : la carte posée en haut de la pioche le lundi de la semaine 1 (la navette lunaire), en plus du deck
+        public string carteDessus;
 
-        public string Vers(string cle1840) => correspondances.Find(c => c.de == cle1840)?.vers;
+        public string Vers(string cle, string origine = null) =>
+            correspondances.Find(c => c.de == cle && (string.IsNullOrEmpty(c.origine) || c.origine == origine))?.vers;
     }
 
     [Serializable]
     public class CorrespondanceData
     {
         public string de, vers;
+        public string origine;     // 2020 : A, B ou C ; vide = quelle que soit l'origine
     }
 
     // Un futur de 2020 et son signal de pratique (GDD 1960 v4, section 05). Signaux :
@@ -205,6 +219,25 @@ namespace BureauCarbone
         public string dossiers;    // pour "dossiers" : ids séparés par « | »
         public string phrase;      // ce que le joueur a fait, pour l'explication de la transition (« fait rouler le tram »)
         public bool inertie;       // le futur que le monde suit sans autre indice
+        public string vers;        // le monde de 2020 où mène ce futur (VI, VE, PJ…)
+    }
+
+    // 2020 : une phrase de mémoire qui lit une issue réellement enregistrée dans une époque passée (V4.1, section 05).
+    // si : « 1840:D01 » (un dossier de 1840), « 1960:M15 », ou « 1960:arc:corridor » (l'état d'un arc).
+    // issue : « ok » (arrivé à temps), « ko » (enregistré, mais pas à temps), ou l'état exact d'un arc.
+    // Rien d'enregistré (le dossier n'est jamais venu) : rien n'est dit.
+    [Serializable]
+    public class EchoData
+    {
+        public string si, issue, texte;
+        public string origine;     // seulement depuis cette origine (A, B, C) ; vide = toujours
+    }
+
+    // 2020 : une phrase qui change selon l'origine (PJ, ES, MV : « mémoire A », « mémoire C »).
+    [Serializable]
+    public class TexteOrigineData
+    {
+        public string origine, texte;
     }
 
     // Un arc à résolution commune : le premier état dont tous les dossiers sont arrivés à temps l'emporte ; le dernier sert de défaut.
@@ -227,8 +260,9 @@ namespace BureauCarbone
     public class TronconData
     {
         public string cle, a, b;
-        public string type;        // road, rail, sea, air, tram
+        public string type;        // road, rail, sea, air, tram ; 2020 : space (espace), gallery (galerie)
         public int longueur;       // en étapes
+        public bool provisoire;    // tronçon de la carte de test de 2020, en attendant la vraie carte
         public float decalage;     // écart du tracé quand deux tronçons relient les mêmes villes
         public List<PointData> points = new List<PointData>(); // tracé courbe ; vide = ligne droite
         public int amelioration;   // > 0 : ligne à acheter au comptoir, à ce prix
@@ -254,6 +288,8 @@ namespace BureauCarbone
         // Le jeudi (deck de 1840, 23 nov.) : les 2 améliorations possibles de la carte, au choix du joueur.
         // "vitesse" (+1 vitesse : −1 jour), "cout" (−1 F), "places" (+1 place), "fumee" (−1 fumée). Vide : pas d'amélioration.
         public string ameliorationA, ameliorationB;
+        // 1960, 2020 : le nom du dessin du ticket, cherché dans Resources/Melissa/tickets <année>/ puis Resources/Provisoire/tickets <année>/
+        public string image;
     }
 
     // Les améliorations d'une carte (le jeudi) et leur nom à l'écran.
@@ -331,6 +367,12 @@ namespace BureauCarbone
         public bool premierJour;   // 1960 : vient forcément le premier jour ouvert (A1, B1, C1)
         public string signature;   // 1960 : le futur de 2020 que pousse ce dossier s'il arrive à temps ; vide = neutre
         public string contexte;    // 1960 : la phrase du monde, dite au guichet après la demande
+        // 2020 (V4.1, section 07) :
+        public int jourImpose;     // vient forcément ce jour ouvert-là, et pas un autre (Lina : 9)
+        public bool obligatoire;   // vient forcément dans la partie (dossiers de monde partagé et d'origine : au plus tard en fin de semaine 2)
+        public string origine;     // seulement depuis ces origines, séparées par « | » (OA : A) ; vide = toujours
+        public List<TexteOrigineData> parOrigine = new List<TexteOrigineData>(); // phrase de mémoire selon l'origine
+        public List<EchoData> echos = new List<EchoData>();                       // phrases d'archives, selon les issues passées
 
         public string[] Apres => string.IsNullOrEmpty(apres) ? new string[0] : apres.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
         public int places;
@@ -408,12 +450,12 @@ namespace BureauCarbone
     {
         public static string Nom(string type)
         {
-            switch (type) { case "road": return "route"; case "rail": return "rail"; case "sea": return "mer"; case "air": return "air"; case "tram": return "tram"; default: return type; }
+            switch (type) { case "road": return "route"; case "rail": return "rail"; case "sea": return "mer"; case "air": return "air"; case "tram": return "tram"; case "space": return "espace"; case "gallery": return "galerie"; default: return type; }
         }
 
         public static string Par(string type)
         {
-            switch (type) { case "road": return "la route"; case "rail": return "le rail"; case "sea": return "la mer"; case "air": return "les airs"; case "tram": return "les voies du tram"; default: return type; }
+            switch (type) { case "road": return "la route"; case "rail": return "le rail"; case "sea": return "la mer"; case "air": return "les airs"; case "tram": return "les voies du tram"; case "space": return "l’espace"; case "gallery": return "les galeries"; default: return type; }
         }
     }
 }

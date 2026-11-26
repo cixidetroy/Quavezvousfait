@@ -1,0 +1,139 @@
+{
+  "_note": "Textes écrits pour le jeu (pas dans la V4.1) : à relire par Sophie. Les textes des dossiers eux-mêmes sont lus dans Docs/2020/Le_Bureau_Carbone_2020_v4_1.md.",
+  "titre": "Agence Vandermeulen · Bruxelles, soixante ans plus tard",
+  "intro": "Mars 2020. Soixante ans ont passé depuis 1960 : le monde a pris la forme que vos voyages ont dessinée. Lina, la petite-fille d’Étienne, tient encore le guichet. Pour la dernière fois, peut-être.",
+  "mondes": {
+    "VI": { "nom": "Ville insatiable", "intro": "Mars 2020, la Ville insatiable. Tout va vite, tout se paie en minutes gagnées. Capsules express et trottinettes filent ; personne n’a le temps d’attendre." },
+    "VE": { "nom": "Monde des vestiges", "intro": "Mars 2020, le Monde des vestiges. Des lignes ont été démontées, d’autres rouillent. On voyage sur ce qui reste : draisines, vieilles voitures, et beaucoup de détours." },
+    "PJ": { "nom": "Pays-jardin", "intro": "Mars 2020, le Pays-jardin. Les sols ont repris leurs droits ; certaines routes traversent des réserves où l’on passe lentement, à pied, à vélo ou sous voile." },
+    "ES": { "nom": "Ère spatiale", "intro": "Mars 2020, l’Ère spatiale. Le port spatial domine le quai ; une navette part pour la colonie lunaire. Sur Terre, le monorail relie les villes." },
+    "MM": { "nom": "Monde-Marché", "intro": "Mars 2020, le Monde-Marché. Tout a un prix, même la priorité. Jets privés et avions low-cost se partagent le ciel ; certains clients paient plus que d’autres." },
+    "EM": { "nom": "Europe mosaïque", "intro": "Mars 2020, l’Europe mosaïque. Les territoires, les langues et les réseaux se croisent sans toujours se raccorder. Le tram passe la frontière, le train de nuit relie les capitales." },
+    "MV": { "nom": "Musée vivant", "intro": "Mars 2020, le Musée vivant. Le pays est devenu une destination : bateaux et trains à vapeur promènent les visiteurs. Les habitants, eux, doivent encore vivre et travailler." },
+    "AH": { "nom": "Autarcie heureuse", "intro": "Mars 2020, l’Autarcie heureuse. On vit près de chez soi, on a ce qu’il faut. Vélos-cargos et carrioles suffisent aux trajets courts ; les longs voyages sont rares." },
+    "ST": { "nom": "Sous terre", "intro": "Mars 2020, Sous terre. Les villes ont gagné les profondeurs : métro, ascenseurs et galeries. Le ciel ne se voit plus qu’à quelques sorties." }
+  },
+  "lina": {
+    "VI": "Ici, l’agence ne ferme plus jamais.",
+    "AH": "Ici, chacun connaît déjà notre porte.",
+    "ST": "Ici, la porte donne sur un couloir sans fenêtres."
+  },
+  "corridor": {
+    "nom": "Le corridor de Liège",
+    "etats": {
+      "111": "Projet autorisé et financé",
+      "110": "Procédure ajournée, compromis déposé",
+      "101": "Tracé révisé autorisé",
+      "011": "Projet initial autorisé et financé",
+      "100": "Objections enregistrées",
+      "010": "Financement enregistré",
+      "001": "Autorisé sur le principe",
+      "000": "Dossier ajourné"
+    }
+  },
+  "echos": {
+    "N01": [
+      { "si": "1840:D01", "issue": "ok", "texte": "Archives de 1840 : le docteur Peeters est arrivé à temps ; l’enfant Martens a guéri et il est devenu médecin. Élise cite ses carnets." },
+      { "si": "1840:D01", "issue": "ko", "texte": "Archives de 1840 : le docteur Peeters n’est pas arrivé à temps ; l’enfant Martens a survécu, fragile des poumons. Élise cite le récit de sa convalescence." },
+      { "si": "1960:M01", "issue": "ok", "texte": "En 1960, Claire Martens est arrivée à temps : les anciens registres du dispensaire sont complets." },
+      { "si": "1960:M01", "issue": "ko", "texte": "En 1960, Claire Martens n’est pas arrivée à temps : Élise s’appuie sur les dossiers retrouvés." }
+    ],
+    "N03": [
+      { "si": "1840:D12", "issue": "ok", "texte": "Archives de 1840 : Marie Vandenberghe a pu dire adieu à Jan." },
+      { "si": "1840:D12", "issue": "ko", "texte": "Archives de 1840 : Marie Vandenberghe n’a pas pu dire adieu à Jan ; il reste sa lettre." },
+      { "si": "1960:M16", "issue": "ok", "texte": "En 1960, Mary Vandenberghe a rencontré sa tante." },
+      { "si": "1960:M16", "issue": "ko", "texte": "En 1960, Mary Vandenberghe n’a pas rencontré sa tante ; elles se sont écrit." }
+    ],
+    "N04": [
+      { "si": "1960:M05", "issue": "ok", "texte": "Idriss cite la formation obtenue en 1960 par Gisèle Verbruggen et ses collègues." },
+      { "si": "1960:M05", "issue": "ko", "texte": "Idriss cite l’emploi qu’espéraient en 1960 Gisèle Verbruggen et ses collègues." },
+      { "si": "1960:M07", "issue": "ok", "texte": "Il rappelle la négociation obtenue par Renée Moreau en 1960." },
+      { "si": "1960:M07", "issue": "ko", "texte": "Il rappelle la négociation manquée de Renée Moreau en 1960." }
+    ],
+    "N05": [
+      { "si": "1960:M07", "issue": "ok", "texte": "En 1960, sa grand-mère Renée Moreau avait ouvert une négociation." },
+      { "si": "1960:M07", "issue": "ko", "texte": "En 1960, sa grand-mère Renée Moreau n’avait pas obtenu de négociation ; la famille garde le souvenir de sa contestation." }
+    ],
+    "N07": [
+      { "si": "1960:M11", "issue": "ok", "texte": "En 1960, Colette Wouters a remis ses corrections à temps : Noémie cite leur travail documenté." },
+      { "si": "1960:M11", "issue": "ko", "texte": "En 1960, les corrections de Colette Wouters ne sont pas arrivées à temps : Noémie n’a que des brouillons." }
+    ],
+    "N10": [
+      { "si": "1960:M15", "issue": "ok", "texte": "En 1960, Étienne est arrivé à temps à son examen : Lina garde sa lettre." },
+      { "si": "1960:M15", "issue": "ko", "texte": "En 1960, Étienne n’est pas arrivé à temps à son examen : Lina en garde le souvenir." }
+    ],
+    "N11": [
+      { "si": "1840:D15", "issue": "ok", "texte": "Archives de 1840 : la famille Janssens a atteint Londres à temps." },
+      { "si": "1840:D15", "issue": "ko", "texte": "Archives de 1840 : la famille Janssens n’a pas atteint Londres à temps." },
+      { "si": "1960:M17", "issue": "ok", "texte": "Éva cite les recherches de Nora Janssens, en 1960." }
+    ],
+    "N12": [
+      { "si": "1960:M18", "issue": "ok", "texte": "En 1960, Angelo et Teresa Conti ont rejoint Liège à temps." }
+    ],
+    "N13": [
+      { "si": "1960:M19", "issue": "ok", "texte": "Une affiche de 1960 : Mireille Verhaegen et Mathieu Dardenne à Paris." }
+    ],
+    "N16": [
+      { "si": "1960:arc:corridor", "issue": "Accord aménagé", "texte": "En 1960, l’accord aménagé avait préservé une parcelle : Agnès montre l’ancien plan." },
+      { "si": "1960:arc:corridor", "issue": "Tracé imposé", "texte": "En 1960, le tracé imposé avait fait changer le terrain de propriétaire : Agnès le rappelle." }
+    ],
+    "ES02": [
+      { "si": "1960:M11", "issue": "ok", "texte": "Tara cite les archives de Colette Wouters, remises à temps en 1960." }
+    ],
+    "PJ01": [
+      { "si": "1960:C2", "issue": "ok", "origine": "C", "texte": "Maya cite Gaston Pirard, arrivé à temps en 1960." },
+      { "si": "1960:C2", "issue": "ko", "origine": "C", "texte": "Maya cite Gaston Pirard, qui n’était pas arrivé à temps en 1960." }
+    ],
+    "ES01": [
+      { "si": "1960:B1", "issue": "ok", "origine": "B", "texte": "Samira cite Anouk Lievens, arrivée à temps en 1960." }
+    ],
+    "OA": [
+      { "si": "1960:A3", "issue": "ok", "texte": "En 1960, Fernand Hubert est arrivé à temps : le conseil a voté un arrêt différé de trois ans. Elsa cite ce vote." },
+      { "si": "1960:A3", "issue": "ko", "texte": "En 1960, Fernand Hubert n’est pas arrivé à temps ; Elsa se souvient seulement des débats." }
+    ],
+    "OB": [
+      { "si": "1960:B1", "issue": "ok", "texte": "Sarah cite le projet d’Anouk Lievens, arrivée à temps en 1960." },
+      { "si": "1960:B3", "issue": "ok", "texte": "Elle cite aussi celui d’Ingrid Smet, arrivée à temps en 1960." }
+    ],
+    "OC": [
+      { "si": "1960:C3", "issue": "ok", "texte": "En 1960, Monique Hardy est arrivée à temps : les percements ont commencé, sans être achevés." }
+    ]
+  },
+  "origines": {
+    "PJ01": { "A": "Les arbres ont poussé sur des terrains restaurés par l’industrie.", "C": "Les arbres sont revenus grâce à la sobriété et au temps laissé aux sols." },
+    "ES01": { "A": "La station est issue de l’industrie spatiale.", "B": "La station est issue d’un réseau scientifique international." },
+    "ES02": { "A": "On attend des retombées pour les anciennes industries.", "B": "On parle d’un premier contact avec l’inconnu." },
+    "PJ02": { "A": "La réserve a été créée sur des sols restaurés par l’industrie.", "C": "La réserve s’est étendue grâce à la sobriété et au temps laissé aux sols." },
+    "MV02": { "B": "Les anciens échanges ont transformé le pays en destination culturelle.", "C": "La volonté de transmettre a parfois figé les usages." }
+  },
+  "variantes": {
+    "N04": {
+      "VI": { "places": 4, "fenetre": 2 },
+      "VE": { "places": 2, "fenetre": 3 },
+      "AH": { "places": 1, "fenetre": 3, "remplacer": [ ["replique", "Nous allons", "Je vais"], ["mv", "Le groupe", "Idriss"] ] }
+    },
+    "N08": {
+      "VI": { "ville": "nam", "fenetre": 2 },
+      "VE": { "ville": "lie", "fenetre": 3, "remplacer": [ ["replique", "concours de Namur", "concours de Liège"] ] },
+      "ST": { "fenetre": 2 }
+    },
+    "N12": {
+      "VI": { "ville": "lie", "fenetre": 2, "remplacer": [ ["replique", "à Lille", "à Liège"] ] },
+      "MM": { "ville": "par", "fenetre": 2, "remplacer": [ ["replique", "à Lille", "à Paris"] ] },
+      "AH": { "ville": "lie", "fenetre": 3, "remplacer": [ ["replique", "à Lille", "à Liège"] ] }
+    },
+    "N13": {
+      "MV": { "ville": "gan", "fenetre": 2, "remplacer": [ ["replique", "à Paris", "à Gand"] ] },
+      "EM": { "ville": "lil", "fenetre": 3, "remplacer": [ ["replique", "à Paris", "à Lille"] ] },
+      "ST": { "ville": "lie", "fenetre": 3, "remplacer": [ ["replique", "à Paris", "à Liège"] ] }
+    },
+    "N16": {
+      "PJ": { "fenetre": 3 }
+    },
+    "N21": {
+      "VI": { "ville": "gan", "fenetre": 2 },
+      "MM": { "ville": "par", "fenetre": 2, "premierJour": true, "remplacer": [ ["replique", "à Gand", "à Paris"] ] },
+      "AH": { "ville": "lie", "fenetre": 3, "remplacer": [ ["replique", "à Gand", "à Liège"], ["replique", "demain", "dans deux jours"] ] }
+    }
+  }
+}

@@ -230,6 +230,10 @@ namespace BureauCarbone
         public readonly HashSet<int> SuieOutWeeks = new HashSet<int>();     // semaines où une Suie a quitté le deck
         public FutureResult Future;  // calculé à la fin de 1960
         public readonly Dictionary<string, string> ArcStates = new Dictionary<string, string>(); // arc → état (corridor : ACCORD_AMÉNAGÉ…)
+        // Les archives des époques jouées avant celle-ci (pour les échos de 2020) : « 1840:D01 » → issue, « 1960:arc:corridor » → état.
+        // Seulement ce qui a réellement été enregistré : un dossier jamais venu n'y est pas.
+        public readonly Dictionary<string, string> History = new Dictionary<string, string>();
+        public string Origin => Era.origine;   // 2020 : A, B ou C
         // Semaine en cours (les jours fermés comptent pour la semaine du dernier jour ouvert ; le lundi, pour la semaine qui commence).
         public int Week => WeekOf(Math.Max(1, Turn));
 

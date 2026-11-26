@@ -1,0 +1,3 @@
+# Provisoire
+
+Images générées par IA, en attendant les dessins de Melissa. Ne pas modifier, ne pas copier dans Melissa/. Le jeu prend le fichier de Melissa du même nom s il existe.

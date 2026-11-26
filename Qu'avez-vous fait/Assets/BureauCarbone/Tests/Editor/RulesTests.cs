@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -619,9 +619,10 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(18, d.Epoque("1840").troncons.Count);
             Assert.AreEqual(18, d.Epoque("1960").troncons.Count, "1960 : la carte de base est celle de 1840");
             Assert.AreEqual(3, d.Epoque("1960").mondes.Count);
-            Assert.AreEqual(28, d.Epoque("2020").troncons.Count);
+            Assert.AreEqual(21, d.Epoque("2020").troncons.Count, "2020 : carte de test, celle de 1960 avec ses lignes de rail du lundi");
+            Assert.AreEqual(9, d.Epoque("2020").mondes.Count);
             Assert.AreEqual(9, d.Epoque("1840").villes.Count);
-            Assert.AreEqual(6, d.Epoque("2020").transports.Count);
+            Assert.AreEqual(21, d.Epoque("2020").transports.Count);
             Assert.IsTrue(d.Epoque("1840").Date(1).Contains("2 mars 1840"));
             Assert.Greater(d.Epoque("1840").Troncon("bru-lie-t").amelioration, 0, "la ligne de Liège s'achète");
         }
@@ -632,16 +633,16 @@ namespace BureauCarbone.Tests
         {
             var d = RealData();
             var all = new Dictionary<string, string> { ["vdb"] = "ok", ["mar"] = "ok", ["del"] = "ko", ["lam"] = "ok" };
-            // 1960 se vérifie monde par monde (26 nov.)
+            // 1960 et 2020 se vérifient monde par monde (26 nov.)
             foreach (var e in d.epoques.SelectMany(x => x.mondes.Count > 0 ? x.mondes.Select(m => DayFlow.ForWorld(x, m.cle)) : new[] { x }))
             {
-                int expected = e.id == "2020" ? 14 : 29;
+                int expected = e.id == "2020" ? (e.MondeJoue.origines.Contains("|") ? 24 : 23) : 29; // 2020 : 23 ou 24 disponibles (V4.1)
                 Assert.AreEqual(expected, e.cas.Count(c => c.Present(all)), e.id + " : " + expected + " cas (avec les conditions vraies)");
                 Assert.IsTrue(e.cas.All(c => !string.IsNullOrEmpty(c.qui) && c.prime >= 0), e.id + " : chaque cas a son nom et sa prime");
-                if (e.id != "1960") // 1960 : tirage au hasard, pas de jour donné
+                if (e.id == "1840") // 1960, 2020 : tirage au hasard, pas de jour donné
                     for (int day = 1; day <= e.JoursOuverts(d.parametres.journees).Count; day++)
                         Assert.GreaterOrEqual(e.cas.Count(c => c.jour == day && c.Present(all)), 2, e.id + " jour " + day + " : 2 ou 3 cas");
-                int decks = e.id == "2020" ? 3 : 1; // 1840 : un seul deck de départ (23 nov.) ; 1960 : celui de 1840, transformé
+                int decks = 1; // 1840 : un seul deck de départ (23 nov.) ; 1960, 2020 : celui de 1840, transformé
                 Assert.IsTrue(e.decks.Count == decks && e.decks.All(x => !x.provisoire && x.cartes.Count == 8), e.id + " : " + decks + " deck(s) de 8 cartes");
                 Assert.IsFalse(e.actions.Any(a => a.effet == "plant"), e.id + " : Plantation retirée");
                 Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), e.id + " : rareté sur chaque carte");
@@ -649,7 +650,7 @@ namespace BureauCarbone.Tests
                 Assert.IsTrue(e.decks.All(dk => dk.cartes.All(k => DayFlow.Candidates(e, k).Count > 0 && DayFlow.Candidates(e, k).All(x => DayFlow.CardName(e, x) != null))), e.id + " : decks sans carte retirée");
             }
             Assert.AreEqual(0, d.epoques.Sum(e => e.cas.Count(c => c.texteOk == "à écrire" || c.texteKo == "à écrire")), "tous les cas ont leurs textes");
-            Assert.AreEqual(0, d.Epoque("2020").cas.First(c => c.cle == "theo").prime, "Théo rapporte 0 F, comme Paul");
+            Assert.IsTrue(d.Epoque("2020").mondes.All(m => m.cas.Where(c => c.id == "N10" || c.id == "N21").All(c => c.prime == 0 && c.billet == 0)), "Lina et Nina : billet 0 F, bonus 0 F");
             Assert.AreEqual(4, d.Epoque("1840").cas.First(c => c.qui.StartsWith("Émile")).fenetre, "fenêtre de Lambert : J+4 (GDD v6)");
             Assert.AreEqual(8, d.parametres.tailleDeck);
             Assert.AreEqual("prime", d.parametres.effetPorteVoix);
@@ -829,9 +830,10 @@ namespace BureauCarbone.Tests
             DayFlow.Evening(s60);
             Assert.AreEqual(3, s60.EveningPicks.Count, "1960 : un billet parmi 3 le soir");
             Assert.IsTrue(s60.EveningPicks.All(c => s60.Monde.cartes.Contains(c.T.cle)), "seulement des cartes d'Enracinement");
-            var s20 = DayFlow.NewGame(d, "2020", d.Epoque("2020").decks[0].nom, new Dictionary<string, string>(), 3);
+            var s20 = DayFlow.NewGame(d, "2020", "Le bureau", new Dictionary<string, string>(), 3, "MM");
             DayFlow.Evening(s20);
-            Assert.AreEqual(0, s20.EveningPicks.Count, "2020 garde le comptoir du soir");
+            Assert.AreEqual(3, s20.EveningPicks.Count, "2020 aussi : un billet parmi 3 le soir");
+            Assert.IsTrue(s20.EveningPicks.All(c => s20.Monde.cartes.Contains(c.T.cle)), "seulement des cartes du Monde-Marché");
         }
 
         // Visages : jamais deux fois le même dessin dans la salle (tant qu'il y a moins de 12 personnes), et du bon type.

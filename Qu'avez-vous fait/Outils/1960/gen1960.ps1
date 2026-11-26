@@ -68,12 +68,16 @@ function New-Edge($a, $b, $ter, $len, $lundi) {
 }
 $mods = @{ autocar=@('vitesse','fumee'); voiture=@('places','fumee'); velo=@('vitesse','places'); carferry=@('fumee','vitesse'); trainelec=@('places','cout'); trainnuit=@('vitesse','cout'); avion=@('fumee','cout'); tram=@('vitesse','places') }
 $rare = @('carferry','trainelec','trainnuit','avion')
+# le nom du dessin du ticket (Resources/Melissa/tickets 1960/, sinon Resources/Provisoire/tickets 1960/)
+$image = @{ autocar='autocar'; voiture='voiture'; velo='velo'; carferry='car_ferry'; trainelec='train_electrique'; trainnuit='train_de_nuit'; avion='avion'; tram='tram_vicinal' }
+# le monde de 2020 où mène chaque futur (dans l'ordre des colonnes du passage du deck, Docs/2020/transports-2020.json)
+$vers2020 = @{ A = @('VI','VE','PJ','ES'); B = @('MM','EM','ES','MV'); C = @('AH','ST','PJ','MV') }
 $transports = @()
 foreach ($p in $src.transports.PSObject.Properties) {
     $k = $carKey[$p.Name]; $t = $p.Value
     $r = 'commune'; if ($rare -contains $k) { $r = 'rare' }
     $transports += [ordered]@{ cle = $k; nom = $p.Name; type = $terrain[$t.terrain]; vitesse = [int]$t.vitesse; places = [int]$t.places; cout = [int]$t.cout; fumee = [int]$t.fumee; comptoir = 0
-        rarete = $r; ameliorationA = $mods[$k][0]; ameliorationB = $mods[$k][1] }
+        rarete = $r; ameliorationA = $mods[$k][0]; ameliorationB = $mods[$k][1]; image = $image[$k] }
 }
 
 $mondes = @()
@@ -111,8 +115,10 @@ foreach ($w in @('A', 'B', 'C')) {
             echo1960 = ''; provisoire = ''; visage = $visage[$id]
         }
     }
+    $futurs = @(); $fi = 0
+    foreach ($f in $tw.futurs) { $c = Clone-Obj $f; $c | Add-Member -NotePropertyName vers -NotePropertyValue $vers2020[$w][$fi] -Force; $futurs += $c; $fi++ }
     $mondes += [ordered]@{ cle = $tw.cle; id = $w; nom = $m.nom; intro = $tw.intro; cartes = @($m.cartes | ForEach-Object { $carKey[$_] }); correspondances = $corr
-        troncons = $tr; deck = $deck; futurs = @($tw.futurs); cas = $cas }
+        troncons = $tr; deck = $deck; futurs = $futurs; cas = $cas }
 }
 $villes = @(); foreach ($v in $e40.villes) { $villes += (Clone-Obj $v) }
 $e60 = [ordered]@{

@@ -8,7 +8,7 @@ namespace BureauCarbone
     // Lit le JSON des données et signale les erreurs probables (ville inconnue, tronçon sans carte possible…).
     public static class GameDataLoader
     {
-        static readonly string[] Types = { "road", "rail", "sea", "air", "tram" };
+        static readonly string[] Types = { "road", "rail", "sea", "air", "tram", "space", "gallery" };
         static readonly string[] Signals = { "", "rapide-suie", "epure-polluant", "propre-epure", "etranger", "international-rentable", "partage", "partage-interieur", "air", "tram", "dossiers" };
         static readonly string[] Effects = { "draw", "peek", "clean", "plant", "calm", "delay", "express" };
 
@@ -39,13 +39,22 @@ namespace BureauCarbone
                     string p = e.id + " " + m.nom + " : ";
                     foreach (var k in m.cartes) if (e.transports.All(t => t.cle != k)) w.Add(p + "carte inconnue « " + k + " ».");
                     foreach (var c in m.correspondances) if (!m.cartes.Contains(c.vers)) w.Add(p + c.de + " devient « " + c.vers + " », qui n’est pas une carte du monde.");
-                    if (m.futurs.Count(f => f.inertie) != 1) w.Add(p + "il faut un seul futur d’inertie.");
+                    if (m.futurs.Count > 0 && m.futurs.Count(f => f.inertie) != 1) w.Add(p + "il faut un seul futur d’inertie.");
+                    int ei = d.epoques.IndexOf(e);
+                    var nextEra = ei + 1 < d.epoques.Count ? d.epoques[ei + 1] : null;
+                    foreach (var f in m.futurs)
+                        if (nextEra != null && nextEra.mondes.Count > 0 && nextEra.Monde(f.vers) == null) w.Add(p + f.nom + " : mène à un monde inconnu « " + f.vers + " ».");
                     foreach (var f in m.futurs) if (Array.IndexOf(Signals, f.signal ?? "") < 0) w.Add(p + f.nom + " : signal inconnu « " + f.signal + " ».");
                     foreach (var c in m.cas)
                         if (!string.IsNullOrEmpty(c.signature) && m.futurs.All(f => f.nom != c.signature)) w.Add(p + c.qui + " : futur inconnu « " + c.signature + " ».");
-                    var cut = DayFlow.ForWorld(e, m.cle);
-                    cut.id = e.id + " " + m.nom;
-                    eras.Add(cut);
+                    // 2020 : chaque origine possible du monde (ses dossiers d'origine changent)
+                    var origins = string.IsNullOrEmpty(m.origines) ? new[] { (string)null } : m.origines.Split('|');
+                    foreach (var o in origins)
+                    {
+                        var cut = DayFlow.ForWorld(e, m.cle, o);
+                        cut.id = e.id + " " + m.nom + (o != null ? " depuis " + o : "");
+                        eras.Add(cut);
+                    }
                 }
             }
             foreach (var e in eras)
@@ -101,10 +110,27 @@ namespace BureauCarbone
                     foreach (var id in c.Apres)
                         if (!e.cas.Any(o => o.id == id && o != c)) w.Add(p + c.qui + " : « après » " + id + ", cas inconnu.");
                     if (c.semaine > 0 && TirageData.Actif(e) && c.semaine > open.Count(x => !open.Contains(x - 1))) w.Add(p + c.qui + " : semaine " + c.semaine + " hors de l'époque.");
+                    if (c.jourImpose > turns) w.Add(p + c.qui + " : jour imposé " + c.jourImpose + " hors de l'époque.");
+                    if (!Reachable(e).Contains(c.ville)) w.Add(p + c.qui + " : " + e.NomVille(c.ville) + " ne peut être atteinte par aucune carte depuis Bruxelles.");
                     if (c.places > 1 && e.transports.Count > 0 && c.places > e.transports.Max(t => t.places)) w.Add(p + c.qui + " : groupe plus grand que tous les véhicules.");
                 }
             }
             return w;
+        }
+
+        // Les villes qu'on peut atteindre depuis Bruxelles avec les cartes de l'époque (lignes du lundi et à acheter comprises).
+        static HashSet<string> Reachable(EpoqueData e)
+        {
+            var types = new HashSet<string>(e.transports.Select(t => t.type));
+            var seen = new HashSet<string> { "bru" };
+            var todo = new Queue<string>(seen);
+            while (todo.Count > 0)
+            {
+                var v = todo.Dequeue();
+                foreach (var t in e.troncons.Where(x => types.Contains(x.type) && x.Touche(v)))
+                    if (seen.Add(t.Autre(v))) todo.Enqueue(t.Autre(v));
+            }
+            return seen;
         }
     }
 }

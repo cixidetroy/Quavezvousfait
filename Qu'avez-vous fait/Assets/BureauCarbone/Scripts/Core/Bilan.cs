@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -20,6 +20,10 @@ namespace BureauCarbone
         public List<BilanFutur> futurs = new List<BilanFutur>();
         public List<string> arcs = new List<string>();
         public List<string> lignes = new List<string>();
+        // 2020 : l'origine, les épilogues, la pénalité de Suie et le score final (argent − pénalité)
+        public string origine;
+        public int penaliteSuie, score;
+        public List<string> epilogues = new List<string>();
 
         public static Bilan From(GameState s)
         {
@@ -28,8 +32,10 @@ namespace BureauCarbone
                 epoque = s.Era.id, monde = s.World, deckDepart = s.DeckName, argent = s.Money, suie = s.SuieCount,
                 voyageursEtranger = s.ForeignServed, seuilPollution = s.P.seuilPollution, seuilEtranger = s.P.seuilEtranger,
                 deck = s.Deck.Select(c => c.Name).OrderBy(n => n).ToList(),
-                mondeJoue = s.Monde?.nom, raison = s.Future?.Raison, departage = s.Future?.Departage
+                mondeJoue = s.Monde?.nom, raison = s.Future?.Raison, departage = s.Future?.Departage,
+                origine = s.Origin, penaliteSuie = Epilogue.Penalty(s), score = Epilogue.Score(s)
             };
+            foreach (var l in Epilogue.Lines(s)) b.epilogues.Add(l.Titre + " : " + l.Texte);
             if (s.Future != null)
                 foreach (var f in s.Future.Scores)
                     b.futurs.Add(new BilanFutur { nom = f.Nom, signatures = f.Signatures, semaines = f.Semaines, total = f.Total });

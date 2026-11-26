@@ -33,21 +33,37 @@ namespace BureauCarbone
             int week = s.WeekOf(turn);
             var pool = s.Era.cas.Where(c => !s.Presented.ContainsKey(c.cle) && c.Present(s.Variants)
                 && (c.semaine <= 0 || c.semaine == week) && c.semaineMin <= week
+                && (c.jourImpose <= 0 || c.jourImpose == turn)
                 && (c.Apres.Length == 0 || c.Apres.Any(id => s.Era.cas.Any(o => o.id == id && s.Presented.TryGetValue(o.cle, out var t) && t < turn))))
                 .ToList();
             s.Shuffle(pool);
+            // 2020 : à partir du jour 2, un dossier obligatoire (monde partagé, origine) passe en tête du tirage chaque jour, pour
+            // qu'ils ne s'entassent pas en fin de semaine 2
+            var due = pool.FirstOrDefault(c => c.obligatoire);
+            if (turn >= 2 && due != null) { pool.Remove(due); pool.Insert(0, due); }
 
             int min = System.Math.Max(0, s.Era.tirage.min), max = System.Math.Max(min, s.Era.tirage.max);
             int n = s.Rng.Next(min, max + 1);
             // garder au moins « min » cas pour chacun des jours qui restent, en ne comptant que ceux qui pourront venir à coup sûr
             // (pas les conditionnels dont aucun prérequis n'est venu, pas les pivots d'une semaine passée)
             int sure = s.Era.cas.Count(c => !s.Presented.ContainsKey(c.cle) && c.Present(s.Variants)
-                && (c.semaine <= 0 || c.semaine >= week) && !c.avecUrgence
+                && (c.semaine <= 0 || c.semaine >= week) && !c.avecUrgence && (c.jourImpose <= 0 || c.jourImpose >= turn)
                 && (c.Apres.Length == 0 || c.Apres.Any(id => s.Era.cas.Any(o => o.id == id && s.Presented.ContainsKey(o.cle)))));
             n = System.Math.Min(n, System.Math.Max(min, sure - min * (s.Turns - turn)));
-            // 1960 : le dossier du monde vient le premier jour (A1, B1, C1) ; puis les pivots de la semaine pas encore venus
+            // le dossier du monde vient le premier jour (1960 : A1, B1, C1 ; 2020 : V01… et N21 en MM) ; puis les dossiers à jour imposé
+            // (Lina, jour 9), les pivots de la semaine pas encore venus et, en fin de semaine 2, les obligatoires pas encore venus
             var picks = pool.Where(c => c.premierJour && turn == 1).ToList();
+            picks.AddRange(pool.Where(c => c.jourImpose == turn && !picks.Contains(c)));
             picks.AddRange(pool.Where(c => c.semaine == week && s.LastTurnOfWeek(turn) && !picks.Contains(c)));
+            picks.AddRange(pool.Where(c => c.obligatoire && week >= 2 && s.LastTurnOfWeek(turn) && !picks.Contains(c)));
+            // 2020 : au plus « total » dossiers dans la partie, en gardant la place de ceux qui viendront forcément plus tard et du
+            // minimum de chaque jour qui reste (le jour 9, Lina n'est pas seule : une demande payante l'accompagne)
+            if (s.Era.tirage.total > 0)
+            {
+                int later = s.Era.cas.Count(c => !s.Presented.ContainsKey(c.cle) && c.Present(s.Variants) && !picks.Contains(c) && Mandatory(c));
+                int room = s.Era.tirage.total - s.Presented.Count - System.Math.Max(later, min * (s.Turns - turn));
+                n = System.Math.Min(n, System.Math.Max(System.Math.Max(picks.Count, min), room));
+            }
             bool wantsUrgencyPivot = false;
             foreach (var c in pool)
             {
@@ -68,6 +84,9 @@ namespace BureauCarbone
             }
             return picks;
         }
+
+        // Vient forcément dans la partie (2020) : dossier du jour 1, à jour imposé, pivot de semaine, obligatoire.
+        static bool Mandatory(CasData c) => c.premierJour || c.jourImpose > 0 || c.semaine > 0 || c.obligatoire;
 
         // Doit arriver le jour même de sa venue (fenêtre 1, J+1).
         static bool Urgent(CasData c) => c.fenetre == 1 && !c.avecUrgence;

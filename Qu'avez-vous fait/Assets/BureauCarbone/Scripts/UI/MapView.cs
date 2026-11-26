@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -74,8 +74,12 @@ namespace BureauCarbone
         {
             ["lon"] = new Vector2(192, 77), ["anv"] = new Vector2(821, 81), ["ost"] = new Vector2(545, 192),
             ["lie"] = new Vector2(1041, 208), ["gan"] = new Vector2(695, 284), ["bru"] = new Vector2(884, 375),
-            ["lil"] = new Vector2(565, 415), ["nam"] = new Vector2(1003, 531), ["par"] = new Vector2(515, 635)
+            ["lil"] = new Vector2(565, 415), ["nam"] = new Vector2(1003, 531), ["par"] = new Vector2(515, 635),
+            // 2020, carte de test PROVISOIRE : pas dans le dessin, placées à la main (en attendant la carte de 2020)
+            ["lun"] = new Vector2(1150, 70), ["sor"] = new Vector2(965, 295)
         };
+        static readonly HashSet<string> NotDrawn = new HashSet<string> { "lun", "sor" };
+        static bool InDrawing(string city) => !NotDrawn.Contains(city);
 
         public MapView(Transform parent, float x, float y) : this(parent, x, y, W + 6, H + 6, null) { }
 
@@ -268,7 +272,8 @@ namespace BureauCarbone
         public static CityTarget NearestTarget(GameState s, Card c, Vector2 q, float radius) => NearestTarget(s, c, q, radius, radius * 0.6f);
 
         // La couleur du type de ticket, comme dans la légende : vert la route, rouge le rail, bleu l'eau.
-        public static Color TypeColor(string type) => type == "rail" ? LegendRail : type == "sea" ? LegendSea : type == "tram" ? LegendTram : type == "air" ? LegendAir : LegendRoad;
+        public static Color TypeColor(string type) => type == "rail" ? LegendRail : type == "sea" ? LegendSea : type == "tram" ? LegendTram : type == "air" ? LegendAir
+            : type == "space" ? LegendSpace : type == "gallery" ? LegendGallery : LegendRoad;
         public static Route NearestRoute(GameState s, Traveler t, Vector2 q, float max)
         {
             Route best = null;
@@ -424,6 +429,8 @@ namespace BureauCarbone
                     // une ville qu'on ne peut pas viser avec le ticket tenu : rond et nom en gris pâle
                     bool unreachable = holdingCard && !possibleCities.Contains(v.cle) && !targets.Any(x => x.Fit.From == v.cle)
                         && !s.Routes.Any(r => r.Cities().Contains(v.cle));
+                    // une ville que le dessin n'a pas (2020, carte de test : colonie lunaire, sortie extérieure) : son rond, dessiné ici
+                    if (!InDrawing(v.cle)) cityG.Disc(c, 7, Color.white, th.Ink, 2.5f);
                     if (unreachable) cityG.Circle(c, 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
                     if (focus) FocusName(v.nom, v.x, v.y + FocusNameDy, 20, FocusMark);
                     else FocusName(v.nom, v.x, v.y + FocusNameDy, 20, new Color(th.Land.r, th.Land.g, th.Land.b, 0.9f), unreachable ? 0.3f : 1f);
@@ -508,7 +515,9 @@ namespace BureauCarbone
         // Le rouge et le vert ont la même clarté : le rail a des tirets blancs et l'eau des points, pour les daltoniens.
         public static readonly Color LegendRoad = EraTheme.Hex("#648F3C"), LegendRail = EraTheme.Hex("#FD2731"), LegendSea = EraTheme.Hex("#3C7C8F");
         // 1960 (26 nov.) : le tram vicinal en ocre, l'avion en violet (en attendant la légende de Melissa)
-        public static readonly Color LegendTram = EraTheme.Hex("#C27A1E"), LegendAir = EraTheme.Hex("#6B4E9B");
+        public static readonly Color LegendTram = EraTheme.Hex("#F28C28"), LegendAir = EraTheme.Hex("#8E6BBF");
+        // 2020 (26 nov., transports-2020.json) : l'espace en bleu nuit, les galeries en brun ; tram et air aux couleurs de 2020, aussi en 1960
+        public static readonly Color LegendSpace = EraTheme.Hex("#2B2D5C"), LegendGallery = EraTheme.Hex("#8B5A3C");
 
         // Légende dans le coin en bas à gauche, au format de celle de Melissa, aux couleurs des terrains.
         static void Legend(Transform parent, float x, float y)
@@ -555,6 +564,16 @@ namespace BureauCarbone
                 case "air":
                     edgeG.Polyline(pts, 2.5f * w, Fade(LegendAir, alpha), 8, 5);
                     break;
+                case "space":
+                    // l'espace : tirets épais bleu nuit, une étoile blanche au milieu de chaque tiret
+                    edgeG.Polyline(pts, 4f * w, Fade(LegendSpace, alpha), 10, 6);
+                    edgeG.Polyline(pts, 1.5f * w, Fade(Color.white, alpha), 2, 14);
+                    break;
+                case "gallery":
+                    // les galeries : un trait brun épais bordé de noir (un tunnel)
+                    edgeG.Polyline(pts, 7f * w, Fade(EraTheme.Hex("#141414"), alpha), locked ? 6 : 0, locked ? 6 : 0);
+                    edgeG.Polyline(pts, 4f * w, Fade(LegendGallery, alpha), locked ? 6 : 0, locked ? 6 : 0);
+                    break;
                 default:
                     edgeG.Polyline(pts, 2, Fade(th.Air, alpha), 7, 5);
                     break;
@@ -593,7 +612,7 @@ namespace BureauCarbone
             {
                 var img = UIKit.Stretch(UIKit.Node("Dessin", veh), 2, 2, 2, 2).gameObject.AddComponent<RawImage>();
                 img.texture = a.Tex;
-                float u0 = Mathf.Clamp01((740 - a.Src.x) / a.Src.width);
+                float u0 = Mathf.Clamp01((a.PictureX - a.Src.x) / a.Src.width);
                 img.uvRect = new Rect(u0, 0.12f, 0.97f - u0, 0.76f);
                 img.raycastTarget = false;
             }
@@ -887,6 +906,15 @@ namespace BureauCarbone
                     g.Box(c.x - 5, c.y - 2, 10, 6, Color.clear, ink, 1.5f);
                     g.Line(c + new Vector2(0, -2), c + new Vector2(-3, -6), 1.2f, ink);
                     g.Line(c + new Vector2(-5, -6), c + new Vector2(-1, -6), 1.2f, ink);
+                    break;
+                case "space":
+                    g.Polyline(new[] { c + new Vector2(0, -7), c + new Vector2(3, 3), c + new Vector2(-3, 3) }, 1.5f, ink, 0, 0, true);
+                    g.Line(c + new Vector2(-2, 3), c + new Vector2(-3, 6), 1.2f, ink);
+                    g.Line(c + new Vector2(2, 3), c + new Vector2(3, 6), 1.2f, ink);
+                    break;
+                case "gallery":
+                    g.Polyline(new[] { c + new Vector2(-6, 5), c + new Vector2(-6, -1), c + new Vector2(-3, -5), c + new Vector2(3, -5), c + new Vector2(6, -1), c + new Vector2(6, 5) }, 1.5f, ink);
+                    g.Box(c.x - 3, c.y - 1, 6, 5, Color.clear, ink, 1.2f);
                     break;
                 default:
                     g.Box(c.x - 6, c.y - 4, 10, 6, Color.clear, ink, 1.5f);

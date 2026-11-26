@@ -96,6 +96,16 @@ namespace BureauCarbone
                     g.Polyline(new[] { new Vector2(35, 14), new Vector2(28, 4), new Vector2(20, 4) }, w, ink);
                     foreach (var x in new[] { 20f, 50f }) g.Disc(new Vector2(x, 36), 4, Color.clear, ink, w);
                     break;
+                case "space":
+                    g.Polyline(new[] { new Vector2(37, 4), new Vector2(48, 30), new Vector2(26, 30) }, w, ink, 0, 0, true);
+                    g.Polyline(new[] { new Vector2(30, 30), new Vector2(26, 40) }, w, ink);
+                    g.Polyline(new[] { new Vector2(44, 30), new Vector2(48, 40) }, w, ink);
+                    g.Disc(new Vector2(37, 20), 3, Color.clear, ink, w);
+                    break;
+                case "gallery":
+                    g.Polyline(new[] { new Vector2(8, 40), new Vector2(8, 18), new Vector2(20, 6), new Vector2(54, 6), new Vector2(66, 18), new Vector2(66, 40) }, w, ink);
+                    g.Box(22, 20, 30, 16, Color.clear, ink, w);
+                    break;
                 case "air":
                     g.Polyline(new[] { new Vector2(8, 22), new Vector2(66, 22) }, w + 1, ink);
                     g.Polyline(new[] { new Vector2(30, 22), new Vector2(42, 6), new Vector2(48, 6), new Vector2(42, 22) }, w, ink);
