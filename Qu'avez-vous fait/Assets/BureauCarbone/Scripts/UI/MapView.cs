@@ -694,6 +694,8 @@ namespace BureauCarbone
                     frame.Box(b / 2, b / 2, 42 + b + 4, 28 + b + 4, Color.clear, Reglages.CadreVehicule, b);
                     frame.raycastTarget = false;
                 }
+                // 27 nov. (bloc 3) : le bénéfice prévu, écrit petit sous le véhicule (refait à chaque montée ou descente)
+                if (RouteGain != null && planned.Pax.Count > 0) GainLabel(RouteGain(planned), pos + new Vector2(0, 25));
                 var p = Pointer.On(veh.gameObject);
                 p.Click = _ => VehicleClick?.Invoke(planned);
                 p.Begin = e => VehicleDrag?.Invoke(planned, e, 0);
@@ -900,7 +902,8 @@ namespace BureauCarbone
         {
             var font = FontLib.Get(FontLib.Caveat);
             string plain = System.Text.RegularExpressions.Regex.Replace(text, "<[^>]+>", "");
-            float w = UIKit.TextWidth(plain, font, 19, FontStyle.Bold) + 18, h = 26;
+            var lines = plain.Split('\n');
+            float w = lines.Max(l => UIKit.TextWidth(l, font, 19, FontStyle.Bold)) + 18, h = 4 + 22 * lines.Length;
             float x = west ? c.x + 26 + w / 2 : c.x - 26 - w / 2;
             // pas hors du plateau
             x = Mathf.Clamp(x, w / 2 + 4, W - w / 2 - 4);
@@ -944,6 +947,22 @@ namespace BureauCarbone
         }
 
         string ChosenNote(CardFit f, Traveler t) => ChosenNote(s, f, t);
+
+        // Bloc 3 : le bénéfice prévu d'un trajet posé (null : rien à écrire).
+        public Func<Route, int> RouteGain;
+
+        void GainLabel(int gain, Vector2 at)
+        {
+            var font = FontLib.Get(FontLib.Caveat);
+            string text = (gain >= 0 ? "+" : "−") + Mathf.Abs(gain) + " F";
+            float w = UIKit.TextWidth(text, font, 17, FontStyle.Bold) + 10;
+            var rt = Node("Bénéfice prévu", at.x, at.y, w, 18);
+            UIKit.Stretch(UIKit.Rect(rt, "Papier", new Color(0.97f, 0.94f, 0.87f, 0.9f)).rectTransform);
+            var t = UIKit.Label(rt, text, font, 17, th.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UIKit.Stretch(t.rectTransform);
+            foreach (var g in rt.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+        }
 
         public void HideTip()
         {

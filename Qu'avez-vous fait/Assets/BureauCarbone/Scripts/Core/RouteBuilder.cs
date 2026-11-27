@@ -508,6 +508,17 @@ namespace BureauCarbone
             return Result.Yes(back.Count > 0 ? back.Count + (back.Count > 1 ? " voyageurs retournent" : " voyageur retourne") + (r.FromBrussels ? " dans la salle d’attente." : " attendre leur correspondance.") : "Tronçon retiré.");
         }
 
+        // Finitions du 27 nov. (bloc 3) : le bénéfice prévu d'un trajet posé, selon les règles de la caisse : au départ,
+        // les billets pas encore payés entrent et les frais des tickets sortent (une fois par ticket) ; à l'arrivée, le bonus
+        // s'il est à l'heure (primeRetard s'il est en retard, rien s'il descend avant sa ville).
+        public static int Profit(GameState s, Route r, out int billets, out int bonus, out int frais)
+        {
+            billets = r.Pax.Where(p => !p.TicketPaid).Sum(p => p.Cas.billet);
+            bonus = r.Pax.Sum(p => !Serves(r, p) ? 0 : Arrival(s, r, p.Ville) <= p.Delai ? p.Prime : s.P.primeRetard);
+            frais = r.Cost;
+            return billets + bonus - frais;
+        }
+
         public static string Jours(int n) => n + " jour" + (n > 1 ? "s" : "");
         public static string Places(int n) => n + " place" + (n > 1 ? "s" : "");
     }

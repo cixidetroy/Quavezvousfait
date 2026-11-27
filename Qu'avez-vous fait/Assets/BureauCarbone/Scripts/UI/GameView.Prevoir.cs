@@ -28,7 +28,8 @@ namespace BureauCarbone
             {
                 string end = "arrive " + s.Era.Weekday(RouteBuilder.Arrival(s, r, r.End)) + " soir à " + s.Era.NomVille(r.End);
                 int late = r.Pax.Count(x => !RouteBuilder.Serves(r, x) || RouteBuilder.Arrival(s, r, RouteBuilder.StopCity(r, x)) > x.Delai);
-                return end + (r.Pax.Count == 0 ? "" : late == 0 ? " · tous à l’heure" : " · " + Late(late + " en retard"));
+                return end + (r.Pax.Count == 0 ? "" : late == 0 ? " · tous à l’heure" : " · " + Late(late + " en retard"))
+                    + "\n" + ProfitDetail(r);   // bloc 3 : le détail du bénéfice prévu
             }
             var trip = s.Trips.FirstOrDefault(tr => tr.Legs == legs);
             return trip != null ? "arrive " + s.Era.Weekday(trip.ArrivalDay) + " soir à " + s.Era.NomVille(trip.Dest) : null;

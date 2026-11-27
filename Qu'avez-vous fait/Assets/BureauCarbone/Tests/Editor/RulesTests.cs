@@ -1515,6 +1515,31 @@ namespace BureauCarbone.Tests
             }
         }
 
+        // Finitions du 27 nov., bloc 3 : le bénéfice écrit sous le véhicule est bien ce que la caisse encaisse, une fois le
+        // voyageur arrivé (billet et frais au départ, bonus à l'arrivée).
+        [Test]
+        public void ProfitShownIsWhatTheCashGets()
+        {
+            var s = New1840();
+            s.Waiting.Clear();
+            var c = s.Era.cas.First(x => x.ville == "gan" && x.prime > 0);
+            var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = s.Day + 3 };
+            s.Waiting.Add(t);
+            var cav = Give(s, "cavalier");
+            Assert.IsTrue(RouteBuilder.PlaceFor(s, cav, t).Ok);
+            int shown = RouteBuilder.Profit(s, s.Routes[0], out int billets, out int bonus, out int frais);
+            Assert.AreEqual(c.billet, billets);
+            Assert.AreEqual(t.Prime, bonus, "à l'heure : le bonus compte");
+            Assert.AreEqual(cav.Cost, frais);
+            int Flows() => s.Ledgered(Caisse.Billets) + s.Ledgered(Caisse.Frais) + s.Ledgered(Caisse.Bonus);
+            int before = Flows();
+            Assert.AreEqual(s.Day, RouteBuilder.Arrival(s, s.Routes[0], "gan"), "Bruxelles – Gand à cheval : arrivé le soir même");
+            DayFlow.Evening(s);
+            if (s.Trips.Count > 0) DayFlow.Night(s);
+            Assert.AreEqual(0, s.Trips.Count, "le voyageur est arrivé");
+            Assert.AreEqual(shown, Flows() - before, "billets + bonus − frais : la caisse a reçu le bénéfice prévu");
+        }
+
         // A (refonte de 1840) : « Attendez un peu » est retiré ; le soir, qui ne peut plus arriver à l'heure part (refusé),
         // les autres restent pour le lendemain, et le banc garde ceux qu'on y a mis.
         [Test]

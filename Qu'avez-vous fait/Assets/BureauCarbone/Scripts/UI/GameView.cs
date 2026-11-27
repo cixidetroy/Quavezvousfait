@@ -445,6 +445,7 @@ namespace BureauCarbone
             map.VehicleDrag = OnVehicleDrag;
             map.VehicleClick = ClickVehicle;
             map.TripTip = TripTip;
+            map.RouteGain = RouteProfit;
 
             msgBox = UIKit.MakeBox(board, "Message", MapX + 18, MapY + 14, 540, 30, th.Paper, th.Ink, 2, 2, th.Ink).Root;
             msgText = UIKit.Label(msgBox.Find("Contenu"), "", Ui, 15, th.Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -905,7 +906,7 @@ namespace BureauCarbone
         // ---- le comptoir entier (refonte de 1840, A) : les bordereaux côte à côte, un peu en éventail, le portrait au-dessus.
         // Un clic choisit le voyageur (il passe au premier plan, sa ville en bleu, sa date en rouge) ; le survol montre sa ville
         // et sa date sans le choisir ; on le glisse sur un véhicule. « Revenez demain » vaut pour le voyageur choisi.
-        const float RowX0 = 300, RowX1 = 962, RowSlipW = 150, RowSlipH = 150, RowFaceH = 116, RowBottom = 892;
+        const float RowX0 = 372, RowX1 = 962, RowSlipW = 150, RowSlipH = 150, RowFaceH = 116, RowBottom = 892;
 
         void RenderCounterRow()
         {
@@ -2069,23 +2070,18 @@ namespace BureauCarbone
 
             // à côté de la caisse (24 nov.) : les frais du soir écrits au crayon gris, comme une note de comptable,
             // et la Suie en petite tache avec son nombre
-            int planned = s.PlannedCost;
-            if (planned > 0)
-            {
-                var note = UIKit.LabelAt(cash, "−" + planned, Hand, 30, EraTheme.Hex("#8C8C8C"), PanelW + 6, PanelH - 46, 64, 36, TextAnchor.MiddleLeft, FontStyle.Bold);
-                note.name = "Frais du soir au crayon";
-                note.transform.localEulerAngles = new Vector3(0, 0, 6);
-                PencilRest(PanelW + 6, PanelH - 12, 80, TextAnchor.MiddleLeft);
-            }
+            // 27 nov. (bloc 3) : à la place du « −2 », l'argent attendu au crayon : trajets préparés, voyages en route, et le
+            // « reste » qui sert au contrôle d'achat
+            PencilMoney(PanelW + 6, PanelH - 76, 150, 24, 21, TextAnchor.MiddleLeft);
             int su = s.SuieCount;
             if (su > 0)
             {
-                var blot = UIKit.Shape(cash, "Tache de suie", PanelW + 8, PanelH - 96, 44, 40, new Rect(0, 0, 44, 40));
+                var blot = UIKit.Shape(cash, "Tache de suie", PanelW + 8, PanelH - 126, 44, 40, new Rect(0, 0, 44, 40));
                 var c = new Vector2(20, 20);
                 blot.Circle(c, 13, EraTheme.Hex("#2B2B2B"));
                 foreach (var (dx, dy, rr) in new[] { (-11f, -6f, 6f), (10f, -9f, 5f), (12f, 7f, 6f), (-9f, 10f, 5f), (2f, -14f, 4f) })
                     blot.Circle(c + new Vector2(dx, dy), rr, EraTheme.Hex("#2B2B2B"));
-                UIKit.LabelAt(cash, su.ToString(), Ui, 15, Color.white, PanelW + 8, PanelH - 96, 40, 40, TextAnchor.MiddleCenter, FontStyle.Bold);
+                UIKit.LabelAt(cash, su.ToString(), Ui, 15, Color.white, PanelW + 8, PanelH - 126, 40, 40, TextAnchor.MiddleCenter, FontStyle.Bold);
             }
         }
 
@@ -2118,15 +2114,8 @@ namespace BureauCarbone
             money.name = "Caisse";
             var box = Desk("caisse");
             DrawAt(cash, box, Fit(box, Col60X, 130, Col60W, 76, 0.5f, 1f), "Caisse dessinée");
-            int planned = s.PlannedCost;
-            if (planned > 0)
-            {
-                var note = UIKit.LabelAt(cash, "−" + planned, Hand, 28, EraTheme.Hex("#8C8C8C"), Col60X + 20, 206, 70, 32, TextAnchor.MiddleCenter, FontStyle.Bold);
-                note.name = "Frais du soir au crayon";
-                note.transform.localEulerAngles = new Vector3(0, 0, 6);
-                // playtest du 26 nov. : ce qui reste, le chiffre avec lequel on peut encore poser des tickets
-                PencilRest(Col60X, 234, Col60W, TextAnchor.MiddleCenter);
-            }
+            // 27 nov. (bloc 3) : l'argent attendu au crayon (trajets préparés, voyages en route) et le « reste »
+            PencilMoney(Col60X - 10, 200, Col60W + 20, 19, 19, TextAnchor.MiddleCenter);
         }
 
         // Sous les frais au crayon : « reste 2 F », la caisse moins les frais du soir. C'est ce chiffre qui décide
