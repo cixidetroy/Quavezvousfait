@@ -2659,8 +2659,12 @@ namespace BureauCarbone
                 {
                     var m = choices[i];
                     EveningChoiceView.LightButton(root, Mod.Nom(m), bx + i * 330, y + 46, false, () => Apply(DayFlow.ApplyUpgrade(s, m)), 310, 28);
+                    // 27 nov. (bloc 6) : avant / après, l'ancien chiffre barré
+                    BeforeAfter(root, w.ToUpgrade, m, 0, 1, bx + i * 330 + 10, y + 92, light, false);
                 }
             }
+            else if (w.Upgrade != null && w.ToUpgrade != null && w.ToUpgrade.Kind == CardKind.Transport)
+                UpgradeDone(root, w, x0, y, light);   // bloc 6 : le ticket amélioré tressaute, son nouveau chiffre est entouré
             else
             {
                 string done = w.Removed != null ? w.Removed.Name + " a quitté ton deck."

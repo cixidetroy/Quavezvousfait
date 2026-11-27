@@ -55,7 +55,23 @@ namespace BureauCarbone.Tests
                         yield return ThroughTheNight(v, turns == 1 ? era + "-1-soir" : null);
                         continue;
                     }
-                    if (s.Phase == Phase.Deck && !deckShot) { deckShot = true; Shot(era + "-jeudi"); }
+                    if (s.Phase == Phase.Deck && !deckShot)
+                    {
+                        deckShot = true;
+                        Shot(era + "-jeudi");
+                        // 27 nov. (bloc 6) : l'avant / après d'une amélioration, puis le ticket amélioré
+                        if (s.Atelier != null && s.Atelier.Choice == null && DayFlow.StartUpgrade(s).Ok && s.Atelier.ToUpgrade != null
+                            && s.Atelier.ToUpgrade.ModChoices.Length > 0)
+                        {
+                            v.Refresh();
+                            yield return null;
+                            Shot(era + "-jeudi-ameliorer");
+                            DayFlow.ApplyUpgrade(s, s.Atelier.ToUpgrade.ModChoices[0]);
+                            v.Refresh();
+                            yield return null;
+                            Shot(era + "-jeudi-ameliore");
+                        }
+                    }
                     v.GoToBed();
                     yield return ThroughTheNight(v, null);
                     yield return null;
