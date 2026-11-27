@@ -282,3 +282,35 @@ namespace BureauCarbone
         }
     }
 }
+
+namespace BureauCarbone
+{
+    // Un tampon qui s'abat (27 nov., bloc 5) : invisible pendant « delay », puis il tombe de 1,6 fois sa taille à sa taille
+    // en 0,18 s, reste « hold » secondes et s'efface en 0,3 s.
+    public class StampPop : MonoBehaviour
+    {
+        public float delay, hold = 1.4f;
+        float t;
+        Vector3 s0;
+        CanvasGroup cg;
+
+        void Start()
+        {
+            s0 = transform.localScale;
+            cg = gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+            cg.alpha = 0;
+        }
+
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            float u = t - delay;
+            if (u < 0) return;
+            float k = Mathf.Clamp01(u / 0.18f);
+            transform.localScale = s0 * Mathf.Lerp(1.6f, 1f, k * k);
+            cg.alpha = u < 0.18f + hold ? Mathf.Clamp01(k * 2) : Mathf.Clamp01(1 - (u - 0.18f - hold) / 0.3f);
+            if (u > 0.18f + hold + 0.3f) Destroy(gameObject);
+        }
+    }
+}

@@ -43,5 +43,19 @@ namespace BureauCarbone
         // RÉGLAGE : une carte qui glisse (pioche → main, main → défausse, billet du soir → défausse) : durée, écart entre deux
         public const float CarteVolDuree = 0.4f;
         public const float CarteVolEcart = 0.07f;
+
+        // ---- bloc 5 : la nuit
+
+        // RÉGLAGE : combien de temps un tampon (« À l'heure », « En retard », « Voyage non réalisé ») reste lisible
+        public const float TamponTenue = 1.4f;
+        // RÉGLAGE : une pièce qui vole jusqu'à la caisse (durée, écart entre deux pièces)
+        public const float PieceDuree = 0.45f;
+        public const float PieceEcart = 0.12f;
+        // RÉGLAGE : la croix au crayon sur le jour qui se termine (durée du tracé)
+        public const float CroixDuree = 0.4f;
+        // RÉGLAGE : le bilan de la nuit reste affiché tant de secondes (un clic le ferme avant)
+        public const float BilanNuitDuree = 5f;
+        // RÉGLAGE : la taille de l'écriture du bilan de la nuit
+        public const int BilanNuitTaille = 28;
     }
 }

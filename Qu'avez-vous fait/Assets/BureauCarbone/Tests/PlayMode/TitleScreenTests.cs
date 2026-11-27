@@ -92,7 +92,13 @@ namespace BureauCarbone.Tests
             var s = v.State;
             v.EndDay();
             // la nuit sur la carte, puis la page du choix (le carnet s'ouvre la première fois qu'un trajet arrive)
-            for (int g = 0; !v.ChoiceShown && g < 20000; g++) { if (v.ModalOpen) v.Escape(); yield return null; }
+            bool bilanShot = false;
+            for (int g = 0; !v.ChoiceShown && g < 20000; g++)
+            {
+                if (v.NightBilanOpen && !bilanShot) { bilanShot = true; for (int i = 0; i < 3; i++) yield return null; UiFlowTests.Shot("nuit-bilan"); }
+                if (v.ModalOpen) v.Escape();
+                yield return null;
+            }
             while (v.Fading) yield return null; // le fondu bloque les clics
             yield return null;
             yield return null;

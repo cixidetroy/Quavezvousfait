@@ -937,7 +937,7 @@ namespace BureauCarbone
             // les deux pancartes du bout du comptoir (26 nov.) : « Oust » renvoie le voyageur choisi (refusé : billet 0, bonus 0),
             // « Revenez demain » l'envoie sur le banc
             if (sel != null && !letterOpen)
-                Sign("Oust", 962, 788, -4, true, () => { if (Playing) Apply(WaitingRoom.Refuse(s, WaitingRoom.Counter(s))); }, null, OustTip(sel));
+                Sign("Oust", 962, 788, -4, true, () => { if (Playing) { StampSlip(WaitingRoom.Counter(s)); Apply(WaitingRoom.Refuse(s, WaitingRoom.Counter(s))); } }, null, OustTip(sel));
             if (sel != null && !letterOpen)
                 Sign("Revenez demain", 968, 842, 3, WaitingRoom.CanBench(s, sel, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, WaitingRoom.Counter(s))); }, Desk("pancarte_revenez"), BenchTip(sel));
         }
@@ -1510,7 +1510,8 @@ namespace BureauCarbone
             }
             pendingSoot.Clear();
             float t0 = Time.unscaledTime, dur = 0.8f, end = flying[flying.Count - 1].delay + dur;
-            while (Time.unscaledTime - t0 < end)
+            skipStep = false;
+            while (Time.unscaledTime - t0 < end && !Skipping)
             {
                 float now = Time.unscaledTime - t0;
                 for (int fi = 0; fi < flying.Count; fi++)
@@ -1534,6 +1535,7 @@ namespace BureauCarbone
                 yield return null;
             }
             foreach (var f in flying) if (f.rt != null) UnityEngine.Object.Destroy(f.rt.gameObject);
+            if (count != null) count.text = s.Discard.Count.ToString();
         }
 
         // Dessins des tickets de 1840 de Melissa, par nom de transport (dossier « ticket_vehicule »).
@@ -1786,7 +1788,7 @@ namespace BureauCarbone
             ctl.StartCoroutine(BoardFxRun(t, r));
         }
 
-        public void SkipFx() { if (boardFx) skipFx = true; }
+        public void SkipFx() { if (boardFx) skipFx = true; SkipNightStep(); }
         const float DepartPause = 1f;
 
         IEnumerator BoardFxRun(Traveler t, Route r)
@@ -2091,7 +2093,8 @@ namespace BureauCarbone
             var img = MelissaArt.Image(cash, a, 0, 0, PanelW, PanelH, "Panneau");
             if (a == null) img.color = EraTheme.Hex("#85B9D0");
             PanelText(a, "Le bureau carbone\n" + s.Era.id, 24, Color.white, new Rect(24, 744, 332, 78), 0.85f);
-            PanelText(a, "Caisse : " + s.Money + " F", 30, Ink, new Rect(24, 995, 332, 66), 1f);
+            cashFigure = PanelText(a, "Caisse : " + s.Money + " F", 30, Ink, new Rect(24, 995, 332, 66), 1f);
+            cashFormat = n => "Caisse : " + n + " F";
 
             // le calendrier (23 nov.), à la place de la date, de « Jour 1 sur 9 » et des ronds
             Calendar(cash, CalendarRect(), false);
@@ -2140,6 +2143,7 @@ namespace BureauCarbone
             DrawAt(cash, coin, Fit(coin, Col60X, 94, 30, 30), "Pièce");
             var money = UIKit.LabelAt(cash, s.Money + " F", Hand, 32, Ink, Col60X + 34, 90, Col60W - 34, 38, TextAnchor.MiddleLeft, FontStyle.Bold);
             money.name = "Caisse";
+            cashFigure = money; cashFormat = n => n + " F";
             var box = Desk("caisse");
             DrawAt(cash, box, Fit(box, Col60X, 130, Col60W, 76, 0.5f, 1f), "Caisse dessinée");
             // 27 nov. (bloc 3) : l'argent attendu au crayon (trajets préparés, voyages en route) et le « reste »
@@ -2245,6 +2249,15 @@ namespace BureauCarbone
                     marks.Line(c + new Vector2(hx, -hx), c + new Vector2(-hx, hx), 1.2f, pencil);
                 }
                 if (d == s.Day && !onlyDue) marks.Polyline(Oval(c, cw * 0.48f, rh * 0.46f, 0), 1.5f, Ink, 0, 0, true);
+                // 27 nov. (bloc 5) : la nuit, la croix au crayon se trace sur le jour qui se termine (un trait, puis l'autre)
+                if (d == s.Day && crossK > 0 && !onlyDue)
+                {
+                    float hx = Mathf.Min(cw, rh) * 0.34f;
+                    var pencil = EraTheme.Hex("#8C8C8C");
+                    float k1 = Mathf.Clamp01(crossK * 2), k2 = Mathf.Clamp01(crossK * 2 - 1);
+                    marks.Line(c + new Vector2(-hx, -hx), c + Vector2.Lerp(new Vector2(-hx, -hx), new Vector2(hx, hx), k1), 1.6f, pencil);
+                    if (k2 > 0) marks.Line(c + new Vector2(hx, -hx), c + Vector2.Lerp(new Vector2(hx, -hx), new Vector2(-hx, hx), k2), 1.6f, pencil);
+                }
                 if (d == due) marks.Polyline(Oval(c, cw * 0.54f, rh * 0.52f, 0.12f), 2f, DueRed, 0, 0, false);
                 if (d == stop && d != due && !onlyDue) marks.Polyline(Oval(c, cw * 0.5f, rh * 0.48f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
                 // 27 nov. : le jour d'arrivée du ticket survolé, au crayon (à l'intérieur du rond rouge si c'est le même jour)
@@ -2259,13 +2272,14 @@ namespace BureauCarbone
             marks.transform.SetAsLastSibling();
         }
 
-        void PanelText(Art a, string text, int size, Color color, Rect src, float spacing)
+        Text PanelText(Art a, string text, int size, Color color, Rect src, float spacing)
         {
             var t = UIKit.Label(cash, text, Hand, size, color, TextAnchor.MiddleCenter, FontStyle.Bold, spacing);
             t.resizeTextForBestFit = true;
             t.resizeTextMinSize = 12;
             t.resizeTextMaxSize = size;
             InArt(t.rectTransform, a, 0, 0, PanelW, PanelH, src);
+            return t;
         }
 
         void RenderEndTurn()
@@ -2477,6 +2491,7 @@ namespace BureauCarbone
             selCard = null; selPax = null; hold.Card = null; hold.Pax = null;
             NoteSoot();
             var handBefore = CaptureHand();
+            TakeNightSnap();
             DayFlow.Evening(s);
             FlyToDiscard(handBefore);   // bloc 4 : la main glisse jusqu'à la défausse
             Say(null);
@@ -2801,7 +2816,8 @@ namespace BureauCarbone
 
         // pour les tests
         public bool ChoiceShown => showChoice && s != null && s.EveningPicks.Count > 0;
-        public bool ModalOpen => modal != null;
+        public bool ModalOpen => modal != null || bilanOpen;
+        public bool NightBilanOpen => bilanOpen;
         public bool Fading => fading;
         public bool WaitingForBed => nightFlow && s != null && s.Phase == Phase.Evening && s.ShopOpen && !bedRequested;
         public void PassEvening() => Apply(DayFlow.ChooseEvening(s, null));
@@ -2811,12 +2827,25 @@ namespace BureauCarbone
         IEnumerator NightFlow()
         {
             nightFlow = true; showChoice = false; bedRequested = false;
+            skipNight = false; skipStep = false;
             int money = s.Money, from = s.Day;
+            bool evening = s.Phase == Phase.Evening;
+            if (!evening) snap = null;   // depuis le jeudi (atelier) : pas de journée à compter
             RenderAll();
+            ShowSkipButton();
+            // 27 nov. (bloc 5), dans l'ordre : les départs (avec la Suie), les véhicules qui avancent, les arrivées (tampons),
+            // les pièces vers la caisse, la croix au crayon sur le jour qui se termine, le bilan de la nuit
             yield return SootFx();
-            if (s.Phase == Phase.Evening)
+            var fresh = evening ? s.Carnet.Where(e => !e.Shown).ToList() : new List<LogEntry>();
+            // les véhicules avancent, un jour par nuit, plusieurs pendant la pause ou après le dernier jour
+            yield return AdvanceFx();
+            if (evening)
             {
                 yield return ArrivalsFx();
+                yield return CoinsFx(fresh);
+                yield return CrossFx();
+                yield return NightBilanFx(fresh);
+                HideSkipButton();
                 // 1960, 2020 : le comptoir du soir reste ouvert jusqu'au bouton « Au lit »
                 if (s.ShopOpen)
                 {
@@ -2825,18 +2854,7 @@ namespace BureauCarbone
                     UIKit.Clear(overlay);
                 }
             }
-
-            // les véhicules avancent, un jour par nuit, plusieurs pendant la pause ou après le dernier jour
-            int days = DayFlow.NightLength(s);
-            hold.Anim = 0;
-            float t0 = Time.time, dur = days <= 1 ? 1.1f : 0.9f + 0.45f * days;
-            while (days > 0)
-            {
-                hold.Anim = Mathf.Clamp01((Time.time - t0) / dur) * days;
-                map.Render(s, th, hold);
-                if (hold.Anim >= days) break;
-                yield return null;
-            }
+            HideSkipButton();
 
             // le billet du soir, sur la carte de la nuit floutée
             if (s.Phase == Phase.Evening && s.EveningPicks.Count > 0)
@@ -2851,6 +2869,7 @@ namespace BureauCarbone
             yield return Fade(() =>
             {
                 hold.Anim = -1;
+                crossK = -1; snap = null;
                 DayFlow.Night(s);
                 SaveBilan();
                 int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard") || l.Contains(" : mauvaise ville"));
@@ -2879,9 +2898,11 @@ namespace BureauCarbone
             var fresh = s.Carnet.Where(e => !e.Shown).ToList();
             if (fresh.Count == 0 || map == null) yield break;
             hold.Glow = new HashSet<string>(fresh.Select(e => e.City));
+            StampArrivals(fresh);   // bloc 5 : un tampon sur chaque dossier
+            skipStep = false;
             for (int i = 0; i < fresh.Count; i++) ctl.StartCoroutine(FlyPaper(fresh[i], 0.45f + i * 0.2f));
             float t0 = Time.unscaledTime, dur = 0.45f + fresh.Count * 0.2f + 0.75f;
-            while (Time.unscaledTime - t0 < dur)
+            while (Time.unscaledTime - t0 < dur && !Skipping)
             {
                 hold.GlowPhase = (Time.unscaledTime - t0) / 0.8f;
                 map.Render(s, th, hold);
@@ -3356,6 +3377,7 @@ namespace BureauCarbone
 
         public void Escape()
         {
+            if (bilanOpen) { CloseNightBilan(); return; }
             if (modal != null) { CloseModal(); return; }
             if (letterOpen) { CloseLetter(); return; }
             if (s == null || !Playing) return;

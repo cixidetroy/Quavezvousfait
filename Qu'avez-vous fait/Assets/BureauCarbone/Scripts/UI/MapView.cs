@@ -986,6 +986,30 @@ namespace BureauCarbone
             seq.hold = Reglages.CompletTenue;
         }
 
+        // Bloc 5 : un tampon sur le dossier du voyageur, à côté de la ville où il arrive (« À l'heure », « En retard »…).
+        public void Stamp(string city, string text, Color ink, float delay)
+        {
+            if (s == null) return;
+            var c = City(s.Era, city);
+            var font = FontLib.Get(FontLib.Caveat);
+            float w = UIKit.TextWidth(text, font, 22, FontStyle.Bold) + 22;
+            var rt = Node("Tampon " + text, Mathf.Clamp(c.x, w / 2 + 4, W - w / 2 - 4), Mathf.Max(22, c.y - 36), w, 32);
+            rt.SetParent(fx, false);
+            rt.localEulerAngles = new Vector3(0, 0, -7);
+            UIKit.Stretch(UIKit.Rect(rt, "Papier", new Color(0.97f, 0.94f, 0.87f, 0.92f)).rectTransform, 2, 2, 2, 2);
+            var g = UIKit.Stretch(UIKit.Node("Cadre", rt)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, w, 32);
+            g.Box(2, 2, w - 4, 28, Color.clear, ink, 2.6f);
+            g.raycastTarget = false;
+            var t = UIKit.Label(rt, text, font, 22, ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.raycastTarget = false;
+            UIKit.Stretch(t.rectTransform);
+            var p = rt.gameObject.AddComponent<StampPop>();
+            p.delay = delay;
+            p.hold = Reglages.TamponTenue;
+        }
+
         // « +4 F » qui monte au-dessus du bénéfice prévu du trajet.
         public void FloatGain(Route r, int delta)
         {
