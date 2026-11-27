@@ -766,10 +766,12 @@ namespace BureauCarbone.Tests
         // ---------------------------------------------------------------- GDD 1840 v6
 
         // Sans tirage : chaque cas vient le jour de son champ « jour » (les tests de règles ont besoin de savoir qui est là).
-        static GameState New1840()
+        // trombone et trajet laissé (piste D) coupés le 27 nov. : les tests de ces règles les rallument avec pisteD
+        static GameState New1840(bool pisteD = false)
         {
             var d = RealData();
             d.Epoque("1840").tirage = null;
+            if (pisteD) { d.Epoque("1840").cartesGardees = 1; d.Epoque("1840").trajetsRestent = true; }
             var s = DayFlow.NewGame(d, "1840", "Le bureau", new Dictionary<string, string>(), 11);
             s.Money = 200; // les tests ne dépendent pas de la caisse
             return s;
@@ -1410,7 +1412,7 @@ namespace BureauCarbone.Tests
         [Test]
         public void HandOfFiveAndOneKeptCard()
         {
-            var s = New1840();
+            var s = New1840(pisteD: true);
             Assert.AreEqual(5, s.Hand.Count, "la main de 1840 a 5 cartes");
             var kept = s.Hand.First(c => c.Playable);
             var other = s.Hand.First(c => c != kept);
@@ -1433,7 +1435,7 @@ namespace BureauCarbone.Tests
         [Test]
         public void EmptyRouteStaysUntilSomeoneBoards()
         {
-            var s = New1840();
+            var s = New1840(pisteD: true);
             s.Waiting.Clear();
             var cav = Give(s, "cavalier");
             Assert.IsTrue(RouteBuilder.Place(s, cav, s.Era.Troncon("bru-gan-r")).Ok);
@@ -1460,6 +1462,57 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(RouteBuilder.Place(s, cav2, s.Era.Troncon("bru-gan-r")).Ok);
             Assert.IsTrue(RouteBuilder.Cut(s, s.Routes[0], 0).Ok);
             Assert.IsTrue(s.FreeHand.Contains(cav2));
+        }
+
+        // Finitions du 27 nov., bloc 1 (le voyageur d'abord) : avec un voyageur choisi, un clic sur un ticket possible pose le
+        // plus court chemin jusqu'à sa ville et le fait monter ; un ticket impossible ne pose rien et dit pourquoi.
+        [Test]
+        public void ClickTicketForChosenTraveler()
+        {
+            var s = New1840();
+            s.Waiting.Clear();
+            Traveler Visitor(string city, int minPlaces = 1)
+            {
+                var c = s.Era.cas.First(x => x.ville == city && System.Math.Max(1, x.places) >= minPlaces);
+                var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = s.Day + 3 };
+                s.Waiting.Add(t);
+                return t;
+            }
+            var gand = Visitor("gan");
+            var cav = Give(s, "cavalier");
+            var o = RouteBuilder.OfferFor(s, cav, gand);
+            Assert.IsTrue(o.Ok, o.Why);
+            Assert.AreEqual("bru", o.Fit.From);
+            Assert.AreEqual("gan", o.Fit.To);
+            Assert.AreEqual(1, o.Fit.Path.Count, "le plus court chemin : Bruxelles – Gand");
+            Assert.IsTrue(o.OnTime);
+            Assert.IsTrue(RouteBuilder.PlaceFor(s, cav, gand).Ok);
+            Assert.AreEqual(1, s.Routes.Count);
+            Assert.IsTrue(s.Routes[0].Pax.Contains(gand), "le voyageur est monté");
+            Assert.IsFalse(s.Waiting.Contains(gand));
+            Assert.AreEqual(o.Arrival, RouteBuilder.Arrival(s, s.Routes[0], "gan"), "il arrive le jour écrit sur le ticket");
+
+            // impossible : pas d'eau vers Paris ; rien n'est posé
+            var paris = Visitor("par");
+            var voi = Give(s, "voilier");
+            var no = RouteBuilder.OfferFor(s, voi, paris);
+            Assert.IsFalse(no.Ok);
+            StringAssert.StartsWith("pas d’eau vers", no.Why);
+            Assert.IsFalse(RouteBuilder.PlaceFor(s, voi, paris).Ok);
+            Assert.AreEqual(1, s.Routes.Count, "un ticket impossible ne pose rien");
+            Assert.IsTrue(s.Waiting.Contains(paris));
+            Assert.IsTrue(s.FreeHand.Contains(voi));
+
+            // impossible : un groupe trop grand pour le ticket
+            var group = s.Era.cas.Any(x => x.places >= 2) ? Visitor(s.Era.cas.First(x => x.places >= 2).ville, 2) : null;
+            if (group != null)
+            {
+                var one = Give(s, "cavalier");
+                Assume.That(one.Seats < group.Places);
+                var g = RouteBuilder.OfferFor(s, one, group);
+                Assert.IsFalse(g.Ok);
+                Assert.AreEqual(RouteBuilder.Places(one.Seats) + " : il en faut " + group.Places, g.Why);
+            }
         }
 
         // A (refonte de 1840) : « Attendez un peu » est retiré ; le soir, qui ne peut plus arriver à l'heure part (refusé),

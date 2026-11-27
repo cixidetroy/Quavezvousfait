@@ -464,5 +464,11 @@ namespace BureauCarbone
         {
             switch (type) { case "road": return "la route"; case "rail": return "le rail"; case "sea": return "la mer"; case "air": return "les airs"; case "tram": return "les voies du tram"; case "space": return "l’espace"; case "gallery": return "les galeries"; default: return type; }
         }
+
+        // « pas d'eau vers Paris » (27 nov., le voyageur d'abord) : le début de la raison écrite sur un ticket qui ne va pas.
+        public static string Pas(string type)
+        {
+            switch (type) { case "road": return "pas de route"; case "rail": return "pas de rail"; case "sea": return "pas d’eau"; case "air": return "pas de ligne aérienne"; case "tram": return "pas de tram"; case "space": return "pas de ligne spatiale"; case "gallery": return "pas de galerie"; default: return "pas de " + type; }
+        }
     }
 }

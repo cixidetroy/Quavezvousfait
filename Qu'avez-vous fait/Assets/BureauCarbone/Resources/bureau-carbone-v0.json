@@ -59,8 +59,8 @@
                     {
                         "id":  "1840",
                          "main":  5,
-                         "cartesGardees":  1,
-                         "trajetsRestent":  true,
+                         "cartesGardees":  0,
+                         "trajetsRestent":  false,
                          "comptoirEntier":  true,
                         "titre":  "Agence Vandermeulen · Bruxelles",
                         "style":  "Noir et blanc, encre",

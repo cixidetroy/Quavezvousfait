@@ -150,17 +150,45 @@ namespace BureauCarbone.Tests
             UiFlowTests.Shot("souris-4-fin");
             for (int i = 0; i < 3; i++) yield return null; // la capture change le canevas pendant une image
 
-            // 4 bis. deux clics : un clic soulève le ticket, un clic sur une ville (près de Lille) le pose
-            yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
-            for (int i = 0; i < 3; i++) yield return null;
-            Move(mouse.position, v.MapToScreen(MapView.City(s.Era, "lil") + new Vector2(12, -8)));
-            for (int i = 0; i < 3; i++) yield return null;
-            UiFlowTests.Shot("souris-4b-deux-clics");
+            // 4 bis. (27 nov., le voyageur d'abord) Marie est la voyageuse choisie : le cavalier peut l'emmener, son ticket
+            // le dit, et un seul clic le pose jusqu'à sa ville et la fait monter
+            WaitingRoom.Call(s, marie);
+            v.Refresh();
             yield return null;
-            yield return Click(v.MapToScreen(MapView.City(s.Era, "lil") + new Vector2(12, -8)));
-            Assert.AreEqual(2, s.Routes.Count, "le cavalier est posé vers Lille");
-            Assert.AreEqual("lil", s.Routes[1].End);
-            while (v.Busy) yield return null; // la petite séquence si la personne du guichet est montée toute seule
+            Assume.That(RouteBuilder.OfferFor(s, tele, marie).Ok);
+            var note = v.FindByName("Carte Cavalier")?.Find("Note pour le voyageur");
+            Assert.IsNotNull(note, "le ticket dit ce qu'il ferait pour Marie");
+            StringAssert.StartsWith("arrive ", note.GetComponentInChildren<UnityEngine.UI.Text>().text);
+            UiFlowTests.Shot("souris-4a-tickets-pour-marie");
+            for (int i = 0; i < 3; i++) yield return null;
+            yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
+            Assert.AreEqual(2, s.Routes.Count, "le cavalier est posé d'un clic");
+            Assert.AreEqual(marie.Ville, s.Routes[1].End, "jusqu'à la ville de Marie");
+            Assert.IsTrue(s.Routes[1].Pax.Contains(marie), "et Marie est montée");
+            UiFlowTests.Shot("souris-4b-un-clic");
+            while (v.Busy) yield return null; // la petite séquence quand la voyageuse monte
+
+            // 4 ter. deux clics (pose libre) : un ticket qui ne peut pas emmener le voyageur choisi se soulève d'un clic,
+            // un clic sur une ville (près d'Anvers) le pose
+            var voi = DayFlow.MakeCard(s, "voilier");
+            s.Deck.Add(voi); s.Hand.Add(voi);
+            s.Money += 20;   // les deux cavaliers ont vidé la caisse du test
+            other.OnBench = false;
+            WaitingRoom.Call(s, other);
+            v.Refresh();
+            yield return null;
+            Assert.IsFalse(RouteBuilder.OfferFor(s, voi, other).Ok, "le voilier ne va pas chez " + other.Who);
+            yield return Click(GameView.ScreenCenter(v.FindByName("Carte Voilier")));
+            Assert.AreEqual(2, s.Routes.Count, "un ticket impossible ne se pose pas tout seul");
+            for (int i = 0; i < 3; i++) yield return null;
+            Move(mouse.position, v.MapToScreen(MapView.City(s.Era, "anv") + new Vector2(12, -8)));
+            for (int i = 0; i < 3; i++) yield return null;
+            UiFlowTests.Shot("souris-4c-deux-clics");
+            yield return null;
+            yield return Click(v.MapToScreen(MapView.City(s.Era, "anv") + new Vector2(12, -8)));
+            Assert.AreEqual(3, s.Routes.Count, "le voilier est posé vers Anvers");
+            Assert.AreEqual("anv", s.Routes[2].End);
+            while (v.Busy) yield return null;
 
             // 5. la lettre (23 nov.) : déjà lue, elle attend en enveloppe sur le bordereau ; un clic la rouvre, un autre la replie
             other.OnBench = false;

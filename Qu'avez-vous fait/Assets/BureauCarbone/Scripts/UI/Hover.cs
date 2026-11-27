@@ -19,8 +19,9 @@ namespace BureauCarbone
         public Action onClick;
         public Action onEnter, onExit;   // au survol (bordereaux du comptoir : la ville et la date limite du voyageur survolé)
         public bool hold;                // pendant un glisser, le survol ne touche plus à la position
+        public float lift;               // 27 nov. : soulevé de tant de pixels (bordereau qui peut monter dans le trajet survolé)
         bool over;
-        float k;
+        float k, lk;
 
         // Une étiquette de survol passe devant tout le reste de l'écran (tickets, autres personnages).
         public static void AboveAll(GameObject tip)
@@ -58,7 +59,8 @@ namespace BureauCarbone
             if (target == null) return;
             k = Mathf.MoveTowards(k, over && !hold ? 1f : 0f, Time.unscaledDeltaTime / 0.18f);
             float s = k * k * (3f - 2f * k);
-            if (!hold) target.anchoredPosition = basePos + offset * s;
+            lk = Mathf.MoveTowards(lk, lift, Time.unscaledDeltaTime * 120f);
+            if (!hold) target.anchoredPosition = basePos + offset * s + new Vector2(0, lk);
             target.localScale = Vector3.one * baseScale * Mathf.Lerp(1f, scale, s);
             target.localEulerAngles = new Vector3(0, 0, restAngle + angle * s);
             if (tip != null) tip.SetActive(over && !hold);

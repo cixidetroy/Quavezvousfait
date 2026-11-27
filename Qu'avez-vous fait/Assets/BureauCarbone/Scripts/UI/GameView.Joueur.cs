@@ -1,0 +1,170 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace BureauCarbone
+{
+    // Finitions de la jam (27 nov.), bloc 1 : jouer plus simplement, en partant du voyageur choisi.
+    // Les tickets de la main disent ce qu'ils feraient pour lui ; un clic sur un ticket possible le pose et le fait monter ;
+    // au survol, le trajet se dessine en aperçu et son jour d'arrivée se marque au crayon sur le calendrier. Un trajet posé
+    // où il peut monter s'encadre de vert ; au survol d'un trajet, les bordereaux qui peuvent y monter se soulèvent.
+    public partial class GameView
+    {
+        static readonly Color Pencil = EraTheme.Hex("#6E6E6E");
+
+        int calEstimate = -1;                      // le jour d'arrivée du ticket survolé (au crayon sur le calendrier)
+        readonly Dictionary<Traveler, Hover> slipHovers = new Dictionary<Traveler, Hover>();
+        Route liftRoute;                           // le trajet survolé : les bordereaux qui peuvent y monter sont soulevés
+        readonly HashSet<Traveler> lifted = new HashSet<Traveler>();
+        float liftUntil;
+
+        // Le voyageur choisi au comptoir (celui dont la ville est en bleu), une fois sa lettre lue.
+        Traveler Chosen
+        {
+            get
+            {
+                if (s == null || s.Phase != Phase.Day || letterOpen) return null;
+                var t = WaitingRoom.Counter(s);
+                if (t == null || (Wide && !lettersRead.Contains(t))) return null;
+                return t;
+            }
+        }
+
+        // Ce que ce ticket ferait pour le voyageur choisi (null : pas un ticket de transport, ou personne de choisi).
+        TicketOffer OfferOf(Card c)
+        {
+            if (c == null || c.Kind != CardKind.Transport || s.CardUsed(c)) return null;
+            var t = Chosen;
+            return t == null ? null : RouteBuilder.OfferFor(s, c, t);
+        }
+
+        // Sur la partie droite du ticket, un petit papier écrit à la main : « arrive mardi soir · à l'heure · +1 place »,
+        // ou la raison s'il ne peut pas l'emmener (le ticket pâlit alors).
+        void TicketNote(RectTransform ticket, TicketOffer o, bool dimIfImpossible)
+        {
+            string text;
+            if (o.Ok)
+            {
+                string when = o.OnTime ? "à l’heure" : "<color=#" + ColorUtility.ToHtmlStringRGB(DueRed) + ">en retard</color>";
+                text = "arrive " + s.Era.Weekday(o.Arrival) + " soir\n" + when + (o.Spare > 0 ? " · +" + RouteBuilder.Places(o.Spare) : "");
+            }
+            else text = o.Why;
+            float w = ticket.sizeDelta.x, h = ticket.sizeDelta.y;
+            float nx = w * 0.40f, nw = w * 0.56f, nh = o.Ok ? 52 : 34, ny = h - nh - 8;
+            var note = UIKit.Node("Note pour le voyageur", ticket);
+            note.anchorMin = note.anchorMax = new Vector2(0, 1);
+            note.pivot = new Vector2(0.5f, 0.5f);
+            note.sizeDelta = new Vector2(nw, nh);
+            note.anchoredPosition = new Vector2(nx + nw / 2, -(ny + nh / 2));
+            note.localEulerAngles = new Vector3(0, 0, -1.2f);
+            UIKit.Stretch(UIKit.Rect(note, "Ombre", new Color(0, 0, 0, 0.18f)).rectTransform, 2, 3, -2, -3);
+            UIKit.Stretch(UIKit.Rect(note, "Bord", Ink).rectTransform);
+            UIKit.Stretch(UIKit.Rect(note, "Papier", LetterPaper).rectTransform, 1.5f, 1.5f, 1.5f, 1.5f);
+            var tx = UIKit.LabelAt(note, text, Hand, Reglages.NoteTicketTaille, Ink, 8, 0, nw - 16, nh, TextAnchor.MiddleCenter, FontStyle.Bold);
+            tx.supportRichText = true;
+            tx.lineSpacing = 0.85f;
+            tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = Reglages.NoteTicketTaille;
+            tx.raycastTarget = false;
+            if (!o.Ok && dimIfImpossible) Group(ticket.gameObject).alpha = Reglages.TicketImpossibleOpacite;
+        }
+
+        // Un clic sur un ticket possible : le plus court chemin jusqu'à la ville du voyageur choisi, et il monte.
+        void PlaceForChosen(Card c)
+        {
+            if (!Playing) return;
+            var t = Chosen;
+            var o = OfferOf(c);
+            if (t == null || o == null || !o.Ok) { ClickCard(c); return; }
+            PreviewOffer(null, null);
+            var path = o.Fit.Path.ToList();
+            var res = RouteBuilder.PlaceFor(s, c, t);
+            if (res.Ok)
+            {
+                foreach (var e in path) InkTap(e);
+                if (!s.Waiting.Contains(t)) pendingBoard = t;
+                selPax = null;
+            }
+            Apply(res);
+        }
+
+        // Au survol d'un ticket possible : son trajet en aperçu sur la carte, son jour d'arrivée au crayon sur le calendrier.
+        void PreviewOffer(Card c, TicketOffer o)
+        {
+            if (s == null || map == null || ghost != null || hold.Card != null) return;
+            if (o == null || !o.Ok || Chosen == null)
+            {
+                if (calEstimate < 0) return;
+                calEstimate = -1;
+                map.Highlight(s, th, null, null);
+                RenderCash();
+                return;
+            }
+            calEstimate = o.Arrival;
+            map.Preview(s, th, o.Fit, c, Chosen.Ville);
+            RenderCash();
+        }
+
+        // Les trajets posés où le voyageur choisi peut monter et arriver à sa ville.
+        HashSet<Route> JoinableRoutes()
+        {
+            var t = Chosen;
+            if (t == null) return null;
+            var set = new HashSet<Route>();
+            foreach (var r in s.Routes)
+            {
+                var k = RouteBuilder.CheckPax(s, t, r);
+                if (k.Ok && !k.WrongCity) set.Add(r);
+            }
+            return set;
+        }
+
+        // Clic sur le véhicule d'un trajet posé : le voyageur choisi y monte, s'il le peut.
+        void ClickVehicle(Route r)
+        {
+            if (!Playing || r == null) return;
+            var t = Chosen;
+            if (t == null) return;
+            var k = RouteBuilder.CheckPax(s, t, r);
+            if (!k.Ok || k.WrongCity) return;
+            selPax = null;
+            Apply(BoardFront(t, r));
+        }
+
+        // Survol d'un trajet posé (r) : les bordereaux qui peuvent y monter se soulèvent. En le quittant (exiting), ils restent
+        // soulevés un court moment, le temps d'aller cliquer l'un d'eux.
+        void LiftFor(Route r, bool exiting)
+        {
+            if (exiting)
+            {
+                if (liftRoute != null) liftUntil = Time.unscaledTime + Reglages.BordereauSouleveDelai;
+                return;
+            }
+            liftRoute = r;
+            lifted.Clear();
+            if (r != null && s != null && s.Phase == Phase.Day && Wide)
+                foreach (var t in s.Waiting)
+                {
+                    if (t.OnBench || !slipHovers.ContainsKey(t)) continue;
+                    var k = RouteBuilder.CheckPax(s, t, r);
+                    if (k.Ok && !k.WrongCity) lifted.Add(t);
+                }
+            if (lifted.Count == 0) liftRoute = null;
+            liftUntil = float.MaxValue;
+            foreach (var kv in slipHovers)
+                if (kv.Value != null) kv.Value.lift = lifted.Contains(kv.Key) ? Reglages.BordereauSouleve : 0;
+        }
+
+        // La souris sur un bordereau soulevé : il reste soulevé ; elle le quitte : le délai repart.
+        void KeepLift(Traveler t, bool over)
+        {
+            if (liftRoute == null || !lifted.Contains(t)) return;
+            liftUntil = over ? float.MaxValue : Time.unscaledTime + Reglages.BordereauSouleveDelai;
+        }
+
+        void TickLift()
+        {
+            if (liftRoute != null && Time.unscaledTime > liftUntil) LiftFor(null, false);
+        }
+    }
+}

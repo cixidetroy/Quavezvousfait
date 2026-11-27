@@ -32,6 +32,17 @@ namespace BureauCarbone
         public string Dest;
     }
 
+    // Ce qu'un ticket ferait pour le voyageur choisi (27 nov., le voyageur d'abord) : écrit sur le ticket dans la main.
+    public class TicketOffer
+    {
+        public bool Ok;
+        public string Why;     // s'il ne peut pas : « 1 place : il en faut 2 », « pas d'eau vers Paris », « trop lent : 2 tronçons »
+        public CardFit Fit;    // le chemin, jusqu'à la ville du voyageur
+        public int Arrival;    // le soir où il arrive
+        public bool OnTime;
+        public int Spare;      // places qui restent après lui
+    }
+
     // Pose des cartes sur la carte et montée des voyageurs. On pose un ticket sur n'importe quel tronçon, dans l'ordre qu'on
     // veut (24 nov.) : les morceaux qui se touchent se raccordent. Les voyageurs montent à Bruxelles (ou à leur correspondance) :
     // un trajet ne part le soir que s'il a des passagers, donc s'il est relié à l'endroit où ils attendent.
@@ -213,6 +224,59 @@ namespace BureauCarbone
         }
 
         public static Result PlaceFit(GameState s, Card card, CardFit f) => Apply(s, card, f);
+
+        // ---------------------------------------------------------------- le voyageur d'abord (27 nov.)
+
+        // Ce ticket peut-il emmener ce voyageur jusqu'à sa ville ? Il part d'où le voyageur attend (Bruxelles, ou sa
+        // correspondance) : un nouveau trajet, ou le bout d'un trajet posé qui part de là, s'il y a de la place sur tout le
+        // chemin. Le plus court chemin (en tronçons) jusqu'à sa ville ; entre deux départs possibles, l'arrivée la plus tôt.
+        // Sinon, Why dit pourquoi en quelques mots, pour l'écrire sur le ticket.
+        public static TicketOffer OfferFor(GameState s, Card card, Traveler t)
+        {
+            if (!Usable(s, card) || t == null) return null;
+            string here = t.At ?? "bru", type = card.T.type;
+            TicketOffer best = null;
+            string lastWhy = null;
+            foreach (var a in Anchors(s))
+            {
+                if (a.Prepend) continue;
+                if (a.Route == null ? a.From != here : a.Route.Start != here) continue;
+                var reach = Reach(s, a.From, type, Reachable(s, card), a.Blocked);
+                if (!reach.TryGetValue(t.Ville, out var path) || path.Count == 0) continue;
+                var f = FromPath(s, card, a, path);
+                if (!f.Ok) { lastWhy = f.Why; continue; }
+                int through = a.Route == null ? 0 : a.Route.Pax.Where(p => Stop(a.Route, p) == a.Route.Legs.Count).Sum(p => p.Places);
+                if (through + t.Places > card.Seats) { lastWhy = "plus de place sur le trajet"; continue; }
+                if (a.Route != null && Enumerable.Range(0, a.Route.Legs.Count).Any(i => Seats(a.Route, i) + t.Places > a.Route.Legs[i].Card.Seats))
+                { lastWhy = "plus de place sur le trajet"; continue; }
+                int arrival = f.Dep + f.Days - 1;
+                if (best == null || arrival < best.Arrival || (arrival == best.Arrival && f.Path.Count < best.Fit.Path.Count))
+                    best = new TicketOffer { Ok = true, Fit = f, Arrival = arrival, OnTime = arrival <= t.Delai, Spare = card.Seats - through - t.Places };
+            }
+            if (best != null) return best;
+
+            // pourquoi pas : pas de chemin de son type, pas assez de places, trop lent, pas assez d'argent
+            var all = Reach(s, here, type, 99, new System.Collections.Generic.HashSet<string> { here });
+            string why = !all.ContainsKey(t.Ville) ? TypeNames.Pas(type) + " vers " + s.Era.NomVille(t.Ville)
+                : card.Seats < t.Places ? Places(card.Seats) + " : il en faut " + t.Places
+                : all[t.Ville].Count > Reachable(s, card) ? "trop lent : " + all[t.Ville].Count + " tronçons"
+                : s.FreeMoney < card.Cost ? "pas assez d’argent : " + card.Cost + " F"
+                : lastWhy ?? "pas de chemin libre";
+            return new TicketOffer { Why = why };
+        }
+
+        // Un clic sur un ticket possible : il se pose sur le chemin de l'offre et le voyageur monte.
+        public static Result PlaceFor(GameState s, Card card, Traveler t)
+        {
+            var o = OfferFor(s, card, t);
+            if (o == null || !o.Ok) return Result.No(o?.Why);
+            var res = Apply(s, card, o.Fit);
+            if (!res.Ok) return res;
+            var r = s.Routes.FirstOrDefault(x => x.Legs.Any(l => l.Card == card));
+            if (r == null || r.Pax.Contains(t)) return res;   // une correspondance : il est déjà monté avec les autres
+            var b = Board(s, t, r);
+            return b.Ok ? Result.Yes(res.Message + " " + b.Message) : res;
+        }
 
         // Le bout du tronçon le plus proche de Bruxelles (en nombre de tronçons) : le sens du morceau de trajet posé à part.
         static string NearerToBrussels(GameState s, TronconData e)

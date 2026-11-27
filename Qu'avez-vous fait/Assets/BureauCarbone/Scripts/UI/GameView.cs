@@ -13,7 +13,7 @@ namespace BureauCarbone
     // L'écran de jeu suit « Le bureau carbone — écran de jeu, consignes pour le dev » (20 nov.) ;
     // le menu, l'accueil, le soir et la fin gardent le repère 1280 x 720 des maquettes, agrandi × 1,25.
     // Elle ne fait qu'afficher l'état et appeler les règles (DayFlow, RouteBuilder, WaitingRoom).
-    public class GameView
+    public partial class GameView
     {
         const float SW = 1600, SH = 900;   // scène
         const float W = 1280, H = 720;     // repère des maquettes (menu, accueil, soir, fin)
@@ -443,6 +443,7 @@ namespace BureauCarbone
             map.HoverTrip = OnHoverTrip;
             map.PaxDrag = OnPaxDrag;
             map.VehicleDrag = OnVehicleDrag;
+            map.VehicleClick = ClickVehicle;
 
             msgBox = UIKit.MakeBox(board, "Message", MapX + 18, MapY + 14, 540, 30, th.Paper, th.Ink, 2, 2, th.Ink).Root;
             msgText = UIKit.Label(msgBox.Find("Contenu"), "", Ui, 15, th.Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -482,6 +483,7 @@ namespace BureauCarbone
             // refonte de 1840 : au survol d'un bordereau, la ville du voyageur survolé
             if (hoverPax != null && !s.Waiting.Contains(hoverPax)) hoverPax = null;
             hold.Focus = s.Phase == Phase.Day && !letterOpen ? (hoverPax ?? WaitingRoom.Counter(s))?.Ville : null;
+            hold.Joinable = JoinableRoutes();
             map.Render(s, th, hold);
         }
 
@@ -907,6 +909,7 @@ namespace BureauCarbone
         {
             slots.Clear();
             envelopes.Clear();
+            slipHovers.Clear();
             counter = room;
             var reading = letterOpen ? Reading : null;
             var row = s.Waiting.Where(t => !t.OnBench && (lettersRead.Contains(t) || t == reading)).OrderBy(t => t.Uid).ToList();
@@ -1030,9 +1033,12 @@ namespace BureauCarbone
             hv.toFront = true;
             if (selected) group.anchoredPosition += new Vector2(0, 8);
             hv.basePos = group.anchoredPosition;
+            // 27 nov. : soulevé s'il peut monter dans le trajet survolé sur la carte
+            slipHovers[t] = hv;
+            if (liftRoute != null && lifted.Contains(t)) hv.lift = Reglages.BordereauSouleve;
             // (pas pendant un glisser : redessiner la carte détruirait ce qu'on tient)
-            hv.onEnter = () => { if (s == null || ghost != null || hold.Card != null || hold.Pax != null || hold.DragFrom != null) return; hoverPax = t; RenderMap(); RenderCash(); };
-            hv.onExit = () => { if (hoverPax != t) return; hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); } };
+            hv.onEnter = () => { KeepLift(t, true); if (s == null || ghost != null || hold.Card != null || hold.Pax != null || hold.DragFrom != null) return; hoverPax = t; RenderMap(); RenderCash(); };
+            hv.onExit = () => { KeepLift(t, false); if (hoverPax != t) return; hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); } };
             Draggable(group, t);
         }
 
@@ -1246,6 +1252,16 @@ namespace BureauCarbone
             if (!Playing) return;
             selCard = null; hold.Card = null;
             if (armed != null) { var a = armed; armed = null; Apply(DayFlow.PlayAction(s, a, t)); return; }
+            // 27 nov. : un bordereau soulevé (il peut monter dans le trajet qu'on vient de survoler) : un clic l'y fait monter
+            if (liftRoute != null && lifted.Contains(t) && s.Routes.Contains(liftRoute))
+            {
+                var r = liftRoute;
+                LiftFor(null, false);
+                WaitingRoom.Call(s, t);
+                selPax = null;
+                Apply(BoardFront(t, r));
+                return;
+            }
             WaitingRoom.Call(s, t); // une personne de la file cliquée passe au guichet
             // comptoir entier (refonte de 1840) : un clic choisit le voyageur, il le reste jusqu'au choix d'un autre
             selPax = Wide ? (s.Waiting.Contains(t) ? t : null) : selPax == t ? null : t;
@@ -1306,8 +1322,12 @@ namespace BureauCarbone
                 bool used = false, sel = selCard == c || armed == c;
                 bool poor = c.Playable && !used && s.FreeMoney < c.Cost;
                 float cy = HandY + i * (th2 + gap) + th2 / 2;
-                var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, used || poor, used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
+                // 27 nov. (le voyageur d'abord) : le ticket dit ce qu'il ferait pour le voyageur choisi ; la raison de « pas
+                // assez d'argent » passe alors dans son étiquette
+                var offer = OfferOf(c);
+                var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, offer == null && (used || poor), offer != null ? null : used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
                 rt.localScale = Vector3.one * k;
+                if (offer != null) TicketNote(rt, offer, selCard == null);
                 if (sel)
                 {
                     // soulevé (24 nov.) : il sort de 16 px vers la gauche, penche de −2° et prend une ombre douce, sans cadre
@@ -1330,7 +1350,13 @@ namespace BureauCarbone
 
                 var p = Pointer.On(rt.gameObject);
                 var card = c;
-                p.Click = _ => ClickCard(card);
+                // un ticket possible pour le voyageur choisi se pose d'un clic ; les autres se soulèvent (pose libre)
+                p.Click = _ => { if (offer != null && offer.Ok && selCard == null) PlaceForChosen(card); else ClickCard(card); };
+                if (offer != null && offer.Ok)
+                {
+                    hv.onEnter = () => PreviewOffer(card, offer);
+                    hv.onExit = () => PreviewOffer(null, null);
+                }
                 if (c.Kind == CardKind.Transport && !used)
                 {
                     p.Begin = e =>
@@ -1578,6 +1604,7 @@ namespace BureauCarbone
         void OnHoverTrip(List<Leg> legs, string dest, Traveler p)
         {
             if (ghost != null || s == null) return;
+            LiftFor(legs != null ? s.Routes.FirstOrDefault(r => r.Legs == legs) : null, legs == null);
             hold.LitLegs = legs;
             litDest = dest;
             calFocus = p;
@@ -1905,6 +1932,7 @@ namespace BureauCarbone
         {
             // tant qu'un ticket est tenu, les ronds à la plume se dessinent et les pointillés avancent
             if (hold.Card != null && map != null && s != null) map.DrawTargets(s, th, hold, Time.unscaledTime);
+            TickLift();
             if (!Playing || selCard == null || ghost != null || map == null) return;
             var m = UnityEngine.InputSystem.Mouse.current;
             if (m == null) return;
@@ -2155,7 +2183,7 @@ namespace BureauCarbone
             int last = s.OpenDays.Count > 0 ? s.OpenDays.Max() : s.Day;
             string[] names = { "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche" };
             int offset = Mathf.Max(0, Array.IndexOf(names, era.Weekday(1).ToLowerInvariant()));
-            int cells = Mathf.Min(era.dates.Count, Mathf.Max(last, Mathf.Max(due, s.Day))) + offset;
+            int cells = Mathf.Min(era.dates.Count, Mathf.Max(Mathf.Max(last, calEstimate), Mathf.Max(due, s.Day))) + offset;
             int rows = Mathf.Max(1, Mathf.CeilToInt(cells / 7f));
 
             var first = era.Date(1).Split(' ');
@@ -2197,6 +2225,13 @@ namespace BureauCarbone
                 if (d == s.Day && !onlyDue) marks.Polyline(Oval(c, cw * 0.48f, rh * 0.46f, 0), 1.5f, Ink, 0, 0, true);
                 if (d == due) marks.Polyline(Oval(c, cw * 0.54f, rh * 0.52f, 0.12f), 2f, DueRed, 0, 0, false);
                 if (d == stop && d != due && !onlyDue) marks.Polyline(Oval(c, cw * 0.5f, rh * 0.48f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
+                // 27 nov. : le jour d'arrivée du ticket survolé, au crayon (à l'intérieur du rond rouge si c'est le même jour)
+                if (d == calEstimate && !onlyDue)
+                {
+                    float kk = d == due ? 0.36f : 0.5f;
+                    marks.Polyline(Oval(c, cw * kk, rh * kk, 0.14f), 2f, Pencil, 0, 0, false);
+                    marks.Line(c + new Vector2(-cw * 0.3f, rh * 0.42f), c + new Vector2(cw * 0.3f, rh * 0.36f), 1.6f, Pencil);
+                }
             }
             // les marques passent devant les chiffres
             marks.transform.SetAsLastSibling();

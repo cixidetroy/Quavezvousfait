@@ -1,0 +1,25 @@
+using UnityEngine;
+
+namespace BureauCarbone
+{
+    // Les réglages de l'interface ajoutés pour les finitions de la jam (27 nov.) : durées, tailles, seuils.
+    // Tout est ici pour que Sophie les ajuste sans chercher dans le code. Les durées sont en secondes, les tailles en
+    // pixels de la scène (1600 x 900).
+    public static class Reglages
+    {
+        // ---- bloc 1 : le voyageur d'abord
+
+        // RÉGLAGE : la petite étiquette écrite sur le ticket pour le voyageur choisi (taille de l'écriture)
+        public const int NoteTicketTaille = 24;
+        // RÉGLAGE : un ticket qui ne peut pas emmener le voyageur choisi pâlit jusqu'à cette opacité
+        public const float TicketImpossibleOpacite = 0.55f;
+        // RÉGLAGE : au survol d'un trajet posé, les bordereaux qui peuvent y monter se soulèvent de tant de pixels
+        public const float BordereauSouleve = 16f;
+        // RÉGLAGE : après avoir quitté le trajet survolé, le temps pour aller cliquer un bordereau soulevé
+        public const float BordereauSouleveDelai = 1.6f;
+        // RÉGLAGE : l'épaisseur du cadre vert d'un véhicule où le voyageur choisi peut monter
+        public const float CadreVehiculeEpaisseur = 3f;
+        // RÉGLAGE : la couleur de ce cadre
+        public static readonly Color CadreVehicule = EraTheme.Hex("#4E8A3A");
+    }
+}

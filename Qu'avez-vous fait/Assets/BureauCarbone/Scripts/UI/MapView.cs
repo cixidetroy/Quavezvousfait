@@ -26,6 +26,7 @@ namespace BureauCarbone
         public Route DragFrom;       // on glisse un passager hors de ce trajet : il pâlit
         public string Flash;         // tronçon qui vient de recevoir un ticket (« tac » d'encre) : il s'épaissit un instant
         public float Anim = -1; // 0..1 pendant la nuit
+        public HashSet<Route> Joinable;  // 27 nov. : les trajets posés où le voyageur choisi peut monter (véhicule encadré de vert)
     }
 
     // Ce qu'on peut viser avec le ticket tenu (24 nov.) : une ville (le plus court chemin jusqu'à elle) ou un tronçon
@@ -67,9 +68,11 @@ namespace BureauCarbone
         // glisser un médaillon hors de son trajet, ou le véhicule d'un trajet vers la main (retirer son dernier ticket)
         public Action<Route, Traveler, PointerEventData, int> PaxDrag;   // 0 début, 1 déplacement, 2 fin
         public Action<Route, PointerEventData, int> VehicleDrag;
+        public Action<Route> VehicleClick;   // 27 nov. : clic sur le véhicule d'un trajet posé (faire monter le voyageur choisi)
 
         GameState s;
         EraTheme th;
+        MapHold hh;   // ce que montre le dernier rendu (pour les véhicules)
 
         // Dessin de la carte par Melissa (map.png) : il remplace les terres, les villes et leurs noms dessinés en code.
         readonly Art art;
@@ -303,7 +306,7 @@ namespace BureauCarbone
 
         public void Render(GameState state, EraTheme theme, MapHold h)
         {
-            s = state; th = theme;
+            s = state; th = theme; hh = h;
             var era = s.Era;
             foreach (var g in new[] { baseG, edgeG, routeG, litG, targetG, cityG, tripG }) g.Clear();
             UIKit.Clear(labels);
@@ -507,6 +510,27 @@ namespace BureauCarbone
             }
         }
 
+        // 27 nov. (le voyageur d'abord) : au survol d'un ticket possible, le trajet qu'il poserait, en aperçu : le reste pâlit,
+        // le chemin prend la couleur de son terrain avec des pointillés à l'encre, la ville du voyageur garde son cercle bleu.
+        public void Preview(GameState state, EraTheme theme, CardFit f, Card card, string dest)
+        {
+            s = state; th = theme;
+            litG.Clear();
+            if (f == null || f.Path == null || f.Path.Count == 0) return;
+            litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.45f), Color.clear, 0);
+            var col = TypeColor(card.T.type);
+            var pts = PathPts(f);
+            litG.Polyline(pts, 12, Fade(col, 0.5f));
+            litG.Polyline(pts, 3, col);
+            litG.Polyline(pts, 2.2f, th.Ink, 6, 4);
+            if (dest != null)
+            {
+                var c = City(s.Era, dest);
+                litG.Circle(c, 19, new Color(FocusBlue.r, FocusBlue.g, FocusBlue.b, 0.25f));
+                litG.Ring(c, 19, FocusBlue, 4);
+            }
+        }
+
         // Pendant qu'on glisse un passager ou un véhicule hors d'un trajet : ses tronçons pâlissent (sur le calque à part).
         public void Pale(GameState state, EraTheme theme, List<Leg> legs)
         {
@@ -657,7 +681,17 @@ namespace BureauCarbone
             hv.exit = () => HoverTrip?.Invoke(null, null, null);
             if (planned != null)
             {
+                // 27 nov. : le voyageur choisi peut y monter → un cadre vert autour du véhicule ; un clic l'y fait monter
+                if (hh != null && hh.Joinable != null && hh.Joinable.Contains(planned))
+                {
+                    float b = Reglages.CadreVehiculeEpaisseur;
+                    var frame = UIKit.Stretch(UIKit.Node("Cadre vert", veh), -b - 2, -b - 2, -b - 2, -b - 2).gameObject.AddComponent<ShapeGraphic>();
+                    frame.viewBox = new Rect(0, 0, 42 + 2 * b + 4, 28 + 2 * b + 4);
+                    frame.Box(b / 2, b / 2, 42 + b + 4, 28 + b + 4, Color.clear, Reglages.CadreVehicule, b);
+                    frame.raycastTarget = false;
+                }
                 var p = Pointer.On(veh.gameObject);
+                p.Click = _ => VehicleClick?.Invoke(planned);
                 p.Begin = e => VehicleDrag?.Invoke(planned, e, 0);
                 p.Move = e => VehicleDrag?.Invoke(planned, e, 1);
                 p.End = e => VehicleDrag?.Invoke(planned, e, 2);
