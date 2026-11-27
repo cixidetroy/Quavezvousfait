@@ -51,7 +51,7 @@ namespace BureauCarbone
         readonly RectTransform labels;
         // les noms des villes (playtest du 26 nov.) : le fond sous les trajets et les véhicules, le texte au-dessus de tout ;
         // reconstruits seulement quand ils changent, pour qu'ils ne clignotent pas
-        readonly RectTransform nameBg, nameText, tips;
+        readonly RectTransform nameBg, nameText, tips, fx;
         string namesKey;
         readonly Image border, fog;
 
@@ -132,6 +132,7 @@ namespace BureauCarbone
             labels = UIKit.Stretch(UIKit.Node("Étiquettes", Inner));
             nameText = UIKit.Stretch(UIKit.Node("Noms des villes", Inner));
             tips = UIKit.Stretch(UIKit.Node("Étiquettes de survol", Inner));
+            fx = UIKit.Stretch(UIKit.Node("Effets", Inner));
         }
 
         // Avec le dessin de Melissa, les villes prennent sa place sur le dessin, et les tronçons y vont tout droit.
@@ -310,6 +311,7 @@ namespace BureauCarbone
         {
             s = state; th = theme; hh = h;
             HideTip();   // le véhicule survolé va être refait : son étiquette part avec lui
+            vehPos.Clear();
             var era = s.Era;
             foreach (var g in new[] { baseG, edgeG, routeG, litG, targetG, cityG, tripG }) g.Clear();
             UIKit.Clear(labels);
@@ -696,6 +698,7 @@ namespace BureauCarbone
                 }
                 // 27 nov. (bloc 3) : le bénéfice prévu, écrit petit sous le véhicule (refait à chaque montée ou descente)
                 if (RouteGain != null && planned.Pax.Count > 0) GainLabel(RouteGain(planned), pos + new Vector2(0, 25));
+                vehPos[planned] = pos;
                 var p = Pointer.On(veh.gameObject);
                 p.Click = _ => VehicleClick?.Invoke(planned);
                 p.Begin = e => VehicleDrag?.Invoke(planned, e, 0);
@@ -948,7 +951,59 @@ namespace BureauCarbone
 
         string ChosenNote(CardFit f, Traveler t) => ChosenNote(s, f, t);
 
-        // Bloc 3 : le bénéfice prévu d'un trajet posé (null : rien à écrire).
+        // ---- 27 nov., bloc 4 : les retours immédiats sur la carte, sur un calque qui n'est jamais redessiné
+
+        readonly Dictionary<Route, Vector2> vehPos = new Dictionary<Route, Vector2>();
+
+        // Véhicule plein : un anneau doré s'allume sur chaque médaillon, l'un après l'autre, puis « Complet ! » à la main.
+        public void FullFx(Route r)
+        {
+            if (r == null || !vehPos.TryGetValue(r, out var pos) || s == null) return;
+            var root = UIKit.Stretch(UIKit.Node("Complet", fx));
+            var steps = new List<GameObject>();
+            for (int i = 0; i < r.Pax.Count; i++)
+            {
+                var ring = Node("Place allumée", pos.x + 32 + 25 * i, pos.y - 26, 30, 30);
+                ring.SetParent(root, false);
+                var g = UIKit.Stretch(UIKit.Node("Anneau", ring)).gameObject.AddComponent<ShapeGraphic>();
+                g.viewBox = new Rect(0, 0, 30, 30);
+                g.Ring(new Vector2(15, 15), 13, Gold, 3.5f);
+                g.raycastTarget = false;
+                steps.Add(ring.gameObject);
+            }
+            var font = FontLib.Get(FontLib.Caveat);
+            var word = Node("Complet !", pos.x, pos.y - 52, 110, 30);
+            word.SetParent(root, false);
+            word.localEulerAngles = new Vector3(0, 0, -4);
+            var t = UIKit.Label(word, "Complet !", font, 26, th.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.raycastTarget = false;
+            UIKit.Stretch(t.rectTransform);
+            steps.Add(word.gameObject);
+            var seq = root.gameObject.AddComponent<Sequence>();
+            seq.steps = steps.ToArray();
+            seq.every = Reglages.CompletIntervalle;
+            seq.hold = Reglages.CompletTenue;
+        }
+
+        // « +4 F » qui monte au-dessus du bénéfice prévu du trajet.
+        public void FloatGain(Route r, int delta)
+        {
+            if (r == null || delta == 0 || !vehPos.TryGetValue(r, out var pos) || s == null) return;
+            var font = FontLib.Get(FontLib.Caveat);
+            string text = (delta > 0 ? "+" : "−") + Mathf.Abs(delta) + " F";
+            var rt = Node("Gain qui monte", pos.x + 30, pos.y + 18, 70, 28);
+            rt.SetParent(fx, false);
+            var t = UIKit.Label(rt, text, font, 26, delta > 0 ? EraTheme.Hex("#3E7A2E") : EraTheme.Hex("#A8322D"), TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.raycastTarget = false;
+            UIKit.Stretch(t.rectTransform);
+            var f = rt.gameObject.AddComponent<FloatUp>();
+            f.rise = Reglages.GainHauteur;
+            f.dur = Reglages.GainDuree;
+        }
+
+        // Bloc 3 : le bénéfice prévu d'un trajet posé.
         public Func<Route, int> RouteGain;
 
         void GainLabel(int gain, Vector2 at)

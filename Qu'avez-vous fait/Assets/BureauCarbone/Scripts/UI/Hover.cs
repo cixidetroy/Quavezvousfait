@@ -202,3 +202,83 @@ namespace BureauCarbone
         }
     }
 }
+
+namespace BureauCarbone
+{
+    // Action impossible (27 nov., bloc 4) : le ticket tremble (de gauche à droite) puis revient à sa place.
+    // Il bouge par son Hover s'il en a un (le survol replace l'élément à chaque image), sinon directement.
+    public class Shake : MonoBehaviour
+    {
+        float t;
+        Hover hv;
+        Vector2 basePos;
+
+        void Start()
+        {
+            hv = GetComponent<Hover>();
+            basePos = hv != null ? hv.basePos : ((RectTransform)transform).anchoredPosition;
+        }
+
+        void Update()
+        {
+            t = Mathf.Min(1, t + Time.unscaledDeltaTime / Reglages.TremblementDuree);
+            float dx = Mathf.Sin(t * Mathf.PI * 8) * Reglages.TremblementAmplitude * (1 - t);
+            if (hv != null) hv.basePos = basePos + new Vector2(dx, 0);
+            else ((RectTransform)transform).anchoredPosition = basePos + new Vector2(dx, 0);
+            if (t >= 1)
+            {
+                if (hv != null) hv.basePos = basePos; else ((RectTransform)transform).anchoredPosition = basePos;
+                Destroy(this);
+            }
+        }
+    }
+
+    // Des éléments qui apparaissent l'un après l'autre (les places d'un véhicule plein), puis le tout s'efface.
+    public class Sequence : MonoBehaviour
+    {
+        public GameObject[] steps;
+        public float every = 0.12f, hold = 1.2f;
+        float t;
+        CanvasGroup cg;
+
+        void Start()
+        {
+            cg = gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+            foreach (var g in steps) if (g != null) g.SetActive(false);
+        }
+
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            for (int i = 0; i < steps.Length; i++) if (steps[i] != null && t >= i * every) steps[i].SetActive(true);
+            float end = steps.Length * every + hold;
+            if (t > end) cg.alpha = Mathf.Clamp01(1 - (t - end) / 0.3f);
+            if (t > end + 0.3f) Destroy(gameObject);
+        }
+    }
+
+    // « +4 F » qui monte en s'effaçant au-dessus du bénéfice prévu.
+    public class FloatUp : MonoBehaviour
+    {
+        public float rise = 30, dur = 0.9f;
+        float t;
+        Vector2 p0;
+        CanvasGroup cg;
+
+        void Start()
+        {
+            p0 = ((RectTransform)transform).anchoredPosition;
+            cg = gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+        }
+
+        void Update()
+        {
+            t = Mathf.Min(1, t + Time.unscaledDeltaTime / dur);
+            ((RectTransform)transform).anchoredPosition = p0 + new Vector2(0, rise * (1 - (1 - t) * (1 - t)));
+            cg.alpha = t < 0.6f ? 1 : 1 - (t - 0.6f) / 0.4f;
+            if (t >= 1) Destroy(gameObject);
+        }
+    }
+}

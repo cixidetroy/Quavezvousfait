@@ -1,5 +1,6 @@
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace BureauCarbone
 {
@@ -31,18 +32,21 @@ namespace BureauCarbone
         void PencilMoney(float x, float y, float w, float step, int size, TextAnchor align)
         {
             var pencil = EraTheme.Hex("#6E6E6E");
+            void Shrink(Text t) { t.horizontalOverflow = HorizontalWrapMode.Overflow; }   // sur une ligne
             bool any = s.Routes.Any(r => r.Pax.Count > 0);
             int enRoute = EnRouteGain();
             if (any)
             {
                 var t = UIKit.LabelAt(cash, "trajets : " + Signed(PlannedGain()) + " F", Hand, size, pencil, x, y, w, size + 4, align, FontStyle.Bold);
                 t.name = "Attendu des trajets";
+                Shrink(t);
                 y += step;
             }
             if (enRoute > 0)
             {
                 var t = UIKit.LabelAt(cash, "en route : +" + enRoute + " F", Hand, size, pencil, x, y, w, size + 4, align, FontStyle.Bold);
                 t.name = "Attendu des voyages en route";
+                Shrink(t);
                 y += step;
             }
             if (s.PlannedCost > 0)

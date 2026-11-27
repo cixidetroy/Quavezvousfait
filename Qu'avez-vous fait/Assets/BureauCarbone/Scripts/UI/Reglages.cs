@@ -26,5 +26,22 @@ namespace BureauCarbone
 
         // RÉGLAGE : combien de temps reste une mise en garde (« descendra à Lille », « en retard ») avant de s'effacer
         public const float MiseEnGardeDuree = 2.5f;
+
+        // ---- bloc 4 : les retours immédiats
+
+        // RÉGLAGE : action impossible, le ticket tremble (durée, et écart en pixels de chaque côté)
+        public const float TremblementDuree = 0.4f;
+        public const float TremblementAmplitude = 10f;
+        // RÉGLAGE : véhicule plein, les places s'allument une à une (intervalle), puis « Complet ! » reste (tenue)
+        public const float CompletIntervalle = 0.12f;
+        public const float CompletTenue = 1.0f;
+        // RÉGLAGE : un véhicule n'annonce « Complet ! » qu'à partir de tant de places (un cavalier seul n'a rien à fêter)
+        public const int CompletPlacesMin = 2;
+        // RÉGLAGE : « +4 F » qui monte au-dessus du bénéfice (durée, hauteur en pixels du plateau)
+        public const float GainDuree = 0.9f;
+        public const float GainHauteur = 30f;
+        // RÉGLAGE : une carte qui glisse (pioche → main, main → défausse, billet du soir → défausse) : durée, écart entre deux
+        public const float CarteVolDuree = 0.4f;
+        public const float CarteVolEcart = 0.07f;
     }
 }

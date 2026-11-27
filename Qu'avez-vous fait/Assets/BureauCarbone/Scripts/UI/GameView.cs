@@ -20,7 +20,7 @@ namespace BureauCarbone
         // zones de l'écran de jeu (consignes du 20 nov., coin en haut à gauche)
         const float MapX = 12, MapY = 10, MapW = 1092, MapH = 606;
         const float HandX = 1140, HandY = 46, TicketW = 446, TicketH = 168, TicketStep = 178, HandBottom = 748;
-        const float BubbleX = 310, BubbleY = 628, BubbleW = 247, BubbleH = 266;
+        const float BubbleX = 352, BubbleY = 628, BubbleW = 247, BubbleH = 266;
         const float PanelX = 12, PanelY = 640, PanelW = 222, PanelH = 224;
 
         static readonly Color Ink = EraTheme.Hex("#111111");
@@ -1392,12 +1392,14 @@ namespace BureauCarbone
                         var target = hooked;
                         EndDrag();
                         // hors d'une ville possible : la vignette revient dans la main
-                        if (target != null) Apply(PlaceOn(card, target));
+                        if (target != null) { nopeCard = card; Apply(PlaceOn(card, target)); }
                         else RenderAll();
                     };
                 }
+                RegisterTicket(c, rt);   // bloc 4 : un ticket qui vient d'arriver glisse depuis la pioche
             }
             if (n == 0) UIKit.LabelAt(hand, "Ta main est vide.", Hand, 30, th.Muted, HandX, HandY + 60, TicketW, 40);
+            EndHandRender();
         }
 
         // Le trombone (refonte de 1840, D, proposé) : sur le bord haut du ticket, pâle ; un clic l'accroche (la carte reste en
@@ -1476,10 +1478,16 @@ namespace BureauCarbone
         IEnumerator SootFx()
         {
             if (pendingSoot.Count == 0) yield break;
-            var spot = FindByName("Tache de suie");
+            // 27 nov. (bloc 4) : la tache devient une petite carte Suie qui part dans la défausse, dont le compteur monte
+            var spot = PileRt;
+            if (spot == null) spot = FindByName("Tache de suie");
             if (spot == null) { pendingSoot.Clear(); yield break; }
             Vector2 to = dragLayer.InverseTransformPoint(spot.TransformPoint(spot.rect.center));
+            var count = spot.Find("Nombre")?.GetComponent<Text>();
+            int shownCount = s.Discard.Count - pendingSoot.Sum(p => p.n);
+            if (count != null) count.text = shownCount.ToString();
             var flying = new List<(RectTransform rt, Vector2 from, float delay)>();
+            var soots = new List<int>();
             for (int i = 0; i < pendingSoot.Count; i++)
             {
                 var blot = Float(UIKit.Node("Suie qui vole", dragLayer));
@@ -1492,20 +1500,36 @@ namespace BureauCarbone
                     g.Circle(c + new Vector2(dx, dy), rr, EraTheme.Hex("#2B2B2B"));
                 UIKit.Stretch(UIKit.Label(blot, "+" + pendingSoot[i].n, Ui, 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
                 blot.anchoredPosition = pendingSoot[i].from;
+                // la carte Suie qu'elle devient à mi-chemin
+                var card = MiniSuie();
+                card.SetParent(blot, false);
+                card.anchoredPosition = Vector2.zero;
+                card.gameObject.SetActive(false);
                 flying.Add((blot, pendingSoot[i].from, i * 0.25f));
+                soots.Add(pendingSoot[i].n);
             }
             pendingSoot.Clear();
             float t0 = Time.unscaledTime, dur = 0.8f, end = flying[flying.Count - 1].delay + dur;
             while (Time.unscaledTime - t0 < end)
             {
                 float now = Time.unscaledTime - t0;
-                foreach (var f in flying)
+                for (int fi = 0; fi < flying.Count; fi++)
                 {
+                    var f = flying[fi];
                     if (f.rt == null) continue;
                     float k = Mathf.Clamp01((now - f.delay) / dur), e = k * k * (3 - 2 * k);
                     f.rt.anchoredPosition = Vector2.Lerp(f.from, to, e) + new Vector2(0, Mathf.Sin(e * Mathf.PI) * 70);
                     f.rt.localScale = Vector3.one * Mathf.Lerp(1.2f, 0.8f, e);
-                    if (k >= 1) { UnityEngine.Object.Destroy(f.rt.gameObject); if (spot != null && spot.GetComponent<Jolt>() == null) spot.gameObject.AddComponent<Jolt>(); }
+                    // à mi-chemin, la tache devient une carte Suie
+                    if (e > 0.5f)
+                        foreach (Transform ch in f.rt) ch.gameObject.SetActive(ch.name == "Carte Suie qui vole");
+                    if (k >= 1)
+                    {
+                        UnityEngine.Object.Destroy(f.rt.gameObject);
+                        if (spot != null && spot.GetComponent<Jolt>() == null) spot.gameObject.AddComponent<Jolt>();
+                        shownCount += soots[fi];
+                        if (count != null) count.text = shownCount.ToString();
+                    }
                 }
                 yield return null;
             }
@@ -1927,7 +1951,9 @@ namespace BureauCarbone
         Result BoardFront(Traveler t, Route r)
         {
             var front = WaitingRoom.Counter(s);
+            int? gain0 = GainBefore(r);
             var res = RouteBuilder.Board(s, t, r);
+            if (res.Ok) NoteBoarded(r, gain0);
             if (res.Ok) pendingWarn = t;
             if (res.Ok && t == front) pendingBoard = t;
             return res;
@@ -1986,6 +2012,7 @@ namespace BureauCarbone
         {
             if (!Playing) return;
             selPax = null;
+            nopeCard = c;
             switch (c.Kind)
             {
                 case CardKind.Transport:
@@ -2035,6 +2062,7 @@ namespace BureauCarbone
                 // un clic sur une ville possible pose le ticket ; un clic dans le vide le repose dans la main
                 var t = NearestTarget(selCard, q);
                 var c = selCard;
+                nopeCard = c;
                 selCard = null; hold.Card = null; hooked = null; hold.Hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
                 if (t == null) { Say(null); RenderAll(); return; }
                 var r = PlaceOn(c, t);
@@ -2072,7 +2100,7 @@ namespace BureauCarbone
             // et la Suie en petite tache avec son nombre
             // 27 nov. (bloc 3) : à la place du « −2 », l'argent attendu au crayon : trajets préparés, voyages en route, et le
             // « reste » qui sert au contrôle d'achat
-            PencilMoney(PanelW + 6, PanelH - 76, 150, 24, 21, TextAnchor.MiddleLeft);
+            PencilMoney(PanelW + 6, PanelH - 76, 110, 24, 20, TextAnchor.MiddleLeft);
             int su = s.SuieCount;
             if (su > 0)
             {
@@ -2303,7 +2331,7 @@ namespace BureauCarbone
             var over = UIKit.Shape(pile, "Carte du dessus", 6, 10, 100, 96, new Rect(0, 0, 100, 96));
             RoundBox(over, 1.5f, 1.5f, 97, 93, 10, Color.white, 3);
             UIKit.LabelAt(pile, "Défausse", Hand, 26, Ink, 6, 18, 100, 32, TextAnchor.MiddleCenter, FontStyle.Bold);
-            UIKit.LabelAt(pile, s.Discard.Count.ToString(), Hand, 34, Ink, 6, 50, 100, 42, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.LabelAt(pile, s.Discard.Count.ToString(), Hand, 34, Ink, 6, 50, 100, 42, TextAnchor.MiddleCenter, FontStyle.Bold).name = "Nombre";
             var ph2 = Hover.On(pile);
             ph2.offset = new Vector2(0, 4);
             ph2.onClick = OpenDiscard;
@@ -2425,7 +2453,7 @@ namespace BureauCarbone
             EveningChoiceView.StampArt = WorldFolder() != null ? rare => Decor(rare ? "objets/tampon_dore" : "objets/tampon_argente") : (Func<bool, Art>)null;
             EveningChoiceView.Build(root, eveningShot, Cap(s.Era.Date(s.Day)) + ", le soir", s.EveningPicks,
                 (p, c) => Ticket(p, c, 0, 0, TicketW, TicketH, false, null), s.Deck.Count,
-                c => Apply(DayFlow.ChooseEvening(s, c)),
+                c => { Apply(DayFlow.ChooseEvening(s, c)); FlyPickToDiscard(c); },
                 () => Apply(DayFlow.ChooseEvening(s, null)),
                 OpenDeck);
         }
@@ -2448,7 +2476,9 @@ namespace BureauCarbone
             if (!Playing) return;
             selCard = null; selPax = null; hold.Card = null; hold.Pax = null;
             NoteSoot();
+            var handBefore = CaptureHand();
             DayFlow.Evening(s);
+            FlyToDiscard(handBefore);   // bloc 4 : la main glisse jusqu'à la défausse
             Say(null);
             // la règle est appliquée tout de suite ; puis la nuit sur la carte, sans fenêtre (23 nov.)
             ctl.StartCoroutine(NightFlow());
@@ -3297,11 +3327,13 @@ namespace BureauCarbone
             RenderAll();
             if (pendingBoard != null) { var p = pendingBoard; pendingBoard = null; AfterBoard(p); }
             if (pendingWarn != null) { var w = pendingWarn; pendingWarn = null; WarnBoarding(w); }
+            AfterApplyFx();
         }
 
         void Say(string m, bool isWarn = false)
         {
             msg = m;
+            nopePending = isWarn ? m : null;   // bloc 4 : la raison d'un refus s'écrit sur un petit papier
             warn = isWarn;
         }
 
@@ -3319,6 +3351,7 @@ namespace BureauCarbone
             float h = Mathf.Max(30, msgText.cachedTextGeneratorForLayout.GetPreferredHeight(msgText.text, gen) / msgText.pixelsPerUnit + 10);
             msgBox.sizeDelta = new Vector2(Mathf.Max(80, w), h);
             // le bandeau des consignes du bas est retiré (23 nov.) : le tuto sera repensé, sans texte à l'écran
+            ShowNope();
         }
 
         public void Escape()

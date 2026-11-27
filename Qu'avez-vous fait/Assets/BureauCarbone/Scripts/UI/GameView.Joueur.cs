@@ -78,12 +78,15 @@ namespace BureauCarbone
             if (t == null || o == null || !o.Ok) { ClickCard(c); return; }
             PreviewOffer(null, null);
             var path = o.Fit.Path.ToList();
+            nopeCard = c;
+            int? gain0 = GainBefore(o.Fit.Route);
             var res = RouteBuilder.PlaceFor(s, c, t);
             if (res.Ok)
             {
                 foreach (var e in path) InkTap(e);
                 if (!s.Waiting.Contains(t)) pendingBoard = t;
                 selPax = null;
+                NoteBoarded(s.Routes.FirstOrDefault(r => r.Pax.Contains(t)), gain0);
             }
             Apply(res);
         }
