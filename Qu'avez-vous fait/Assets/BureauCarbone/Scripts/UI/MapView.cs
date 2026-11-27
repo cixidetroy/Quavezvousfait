@@ -27,6 +27,7 @@ namespace BureauCarbone
         public string Flash;         // tronçon qui vient de recevoir un ticket (« tac » d'encre) : il s'épaissit un instant
         public float Anim = -1; // 0..1 pendant la nuit
         public HashSet<Route> Joinable;  // 27 nov. : les trajets posés où le voyageur choisi peut monter (véhicule encadré de vert)
+        public Traveler Chosen;          // 27 nov. : le voyageur choisi (mise en garde sur l'étiquette de la cible)
     }
 
     // Ce qu'on peut viser avec le ticket tenu (24 nov.) : une ville (le plus court chemin jusqu'à elle) ou un tronçon
@@ -50,7 +51,7 @@ namespace BureauCarbone
         readonly RectTransform labels;
         // les noms des villes (playtest du 26 nov.) : le fond sous les trajets et les véhicules, le texte au-dessus de tout ;
         // reconstruits seulement quand ils changent, pour qu'ils ne clignotent pas
-        readonly RectTransform nameBg, nameText;
+        readonly RectTransform nameBg, nameText, tips;
         string namesKey;
         readonly Image border, fog;
 
@@ -130,6 +131,7 @@ namespace BureauCarbone
             tripG = UIKit.Shape(Inner, "Véhicules", 0, 0, W, H, vb);
             labels = UIKit.Stretch(UIKit.Node("Étiquettes", Inner));
             nameText = UIKit.Stretch(UIKit.Node("Noms des villes", Inner));
+            tips = UIKit.Stretch(UIKit.Node("Étiquettes de survol", Inner));
         }
 
         // Avec le dessin de Melissa, les villes prennent sa place sur le dessin, et les tronçons y vont tout droit.
@@ -307,6 +309,7 @@ namespace BureauCarbone
         public void Render(GameState state, EraTheme theme, MapHold h)
         {
             s = state; th = theme; hh = h;
+            HideTip();   // le véhicule survolé va être refait : son étiquette part avec lui
             var era = s.Era;
             foreach (var g in new[] { baseG, edgeG, routeG, litG, targetG, cityG, tripG }) g.Clear();
             UIKit.Clear(labels);
@@ -404,7 +407,8 @@ namespace BureauCarbone
                 var c = City(era, h.Hooked.City);
                 string text = h.Hooked.Locked ? "à acheter · " + h.Hooked.Fit.Path.Where(e => !s.EdgeOpen(e)).Sum(e => e.amelioration) + " F"
                     : "arrive " + era.Weekday(h.Hooked.Fit.Dep + h.Hooked.Fit.Days - 1) + " soir"
-                        + (h.Card.Smoke > 0 ? " · +" + h.Card.Smoke * s.P.suieParFumee + " Suie" : "");   // playtest du 26 nov. : la Suie se voit à la pose
+                        + (h.Card.Smoke > 0 ? " · +" + h.Card.Smoke * s.P.suieParFumee + " Suie" : "")   // playtest du 26 nov. : la Suie se voit à la pose
+                        + (h.Hooked.Locked ? "" : ChosenNote(h.Hooked.Fit, h.Chosen));
                 PaperLabel(text, c, c.x < City(era, "bru").x);
             }
             DrawTargets(s, th, h, Time.unscaledTime);
@@ -677,8 +681,8 @@ namespace BureauCarbone
             // une bande de la couleur du trajet, sous le véhicule
             UIKit.Place(UIKit.Rect(veh, "Couleur", col).rectTransform, 0, 25, 42, 3);
             var hv = veh.gameObject.AddComponent<TitleHover>();
-            hv.enter = () => HoverTrip?.Invoke(legs, dest, null);
-            hv.exit = () => HoverTrip?.Invoke(null, null, null);
+            hv.enter = () => { HoverTrip?.Invoke(legs, dest, null); ShowTip(TripTip?.Invoke(legs, null), pos); };
+            hv.exit = () => { HoverTrip?.Invoke(null, null, null); HideTip(); };
             if (planned != null)
             {
                 // 27 nov. : le voyageur choisi peut y monter → un cadre vert autour du véhicule ; un clic l'y fait monter
@@ -705,8 +709,9 @@ namespace BureauCarbone
                 var traveler = t;
                 var m = Medallion(t, x, y, 22, col);
                 var mh = m.gameObject.AddComponent<TitleHover>();
-                mh.enter = () => HoverTrip?.Invoke(legs, traveler.Ville, traveler);
-                mh.exit = () => HoverTrip?.Invoke(null, null, null);
+                var mpos = new Vector2(x, y);
+                mh.enter = () => { HoverTrip?.Invoke(legs, traveler.Ville, traveler); ShowTip(TripTip?.Invoke(legs, traveler), mpos); };
+                mh.exit = () => { HoverTrip?.Invoke(null, null, null); HideTip(); };
                 if (planned != null)
                 {
                     // on le glisse jusqu'au comptoir ou au banc pour le faire descendre ; un clic ne fait rien
@@ -891,20 +896,70 @@ namespace BureauCarbone
 
         // L'étiquette de la cible accrochée : un petit papier crème, bordure brune fine, un peu penché, écrit à la main.
         // À droite des villes de l'ouest, à gauche de celles de l'est : jamais sur le nom (écrit sous la ville).
-        void PaperLabel(string text, Vector2 c, bool west)
+        RectTransform PaperLabel(string text, Vector2 c, bool west, RectTransform layer = null)
         {
             var font = FontLib.Get(FontLib.Caveat);
-            float w = UIKit.TextWidth(text, font, 19, FontStyle.Bold) + 18, h = 26;
+            string plain = System.Text.RegularExpressions.Regex.Replace(text, "<[^>]+>", "");
+            float w = UIKit.TextWidth(plain, font, 19, FontStyle.Bold) + 18, h = 26;
             float x = west ? c.x + 26 + w / 2 : c.x - 26 - w / 2;
-            var rt = Node("Étiquette de la cible", x, c.y - 6, w, h);
+            // pas hors du plateau
+            x = Mathf.Clamp(x, w / 2 + 4, W - w / 2 - 4);
+            var rt = Node("Étiquette de la cible", x, Mathf.Clamp(c.y - 6, h, H - h), w, h);
+            if (layer != null) rt.SetParent(layer, false);
             rt.localEulerAngles = new Vector3(0, 0, 3);
             UIKit.Stretch(UIKit.Rect(rt, "Ombre", new Color(0, 0, 0, 0.18f)).rectTransform, 2, 3, -2, -3);
             UIKit.Stretch(UIKit.Rect(rt, "Bord", EraTheme.Hex("#7A5A3A")).rectTransform);
             UIKit.Stretch(UIKit.Rect(rt, "Papier", EraTheme.Hex("#F6EFDF")).rectTransform, 1.2f, 1.2f, 1.2f, 1.2f);
             var t = UIKit.Label(rt, text, font, 19, th.Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.supportRichText = true;
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             UIKit.Stretch(t.rectTransform);
             foreach (var g in rt.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+            return rt;
+        }
+
+        // ---- 27 nov., bloc 2 : les petites étiquettes de prévision, sur un calque au-dessus de tout (une seule à la fois)
+
+        // Le texte de l'étiquette au survol d'un véhicule (voyageur null) ou d'un médaillon : « arrive mardi soir · à l'heure ».
+        public Func<List<Leg>, Traveler, string> TripTip;
+
+        public void ShowTip(string text, Vector2 at)
+        {
+            UIKit.Clear(tips);
+            if (string.IsNullOrEmpty(text) || s == null) return;
+            PaperLabel(text, at + new Vector2(0, -24), at.x < W * 0.6f, tips).name = "Étiquette de survol";
+        }
+
+        // Bloc 2 : la mise en garde, sans interdire, pour le voyageur choisi : il arrivera en retard, ou le trajet ne va pas
+        // jusqu'à sa ville. Rien si le trajet ne part pas d'où il attend (il ne pourra pas y monter de toute façon).
+        public static string ChosenNote(GameState s, CardFit f, Traveler t)
+        {
+            if (f == null || !f.Ok || t == null || f.Prepend || f.Stops == null) return "";
+            string start = f.Route != null ? f.Route.Start : f.From;
+            if (start != (t.At ?? "bru")) return "";
+            int idx = f.Stops.IndexOf(t.Ville);
+            if (idx < 1) return " · <color=#" + ColorUtility.ToHtmlStringRGB(EraTheme.Hex("#A8322D")) + ">" + "ne va pas à " + s.Era.NomVille(t.Ville) + "</color>";
+            int arrival = f.Dep + f.LegDays.Take(idx).Sum() - 1;
+            return arrival > t.Delai ? " · <color=#" + ColorUtility.ToHtmlStringRGB(EraTheme.Hex("#A8322D")) + ">en retard</color>" : " · à l’heure";
+        }
+
+        string ChosenNote(CardFit f, Traveler t) => ChosenNote(s, f, t);
+
+        public void HideTip()
+        {
+            for (int i = tips.childCount - 1; i >= 0; i--)
+                if (tips.GetChild(i).name == "Étiquette de survol") UnityEngine.Object.Destroy(tips.GetChild(i).gameObject);
+        }
+
+        // Une mise en garde, à côté d'une ville : elle reste un moment, puis s'efface (sans rien interdire).
+        public void Warn(string text, string city)
+        {
+            UIKit.Clear(tips);
+            if (string.IsNullOrEmpty(text) || s == null) return;
+            var c = City(s.Era, city);
+            var rt = PaperLabel(text, c, c.x < W * 0.6f, tips);
+            rt.name = "Mise en garde";
+            rt.gameObject.AddComponent<FadeAway>().hold = Reglages.MiseEnGardeDuree;
         }
         static Color Fade(Color c, float a) => new Color(c.r, c.g, c.b, c.a * a);
 

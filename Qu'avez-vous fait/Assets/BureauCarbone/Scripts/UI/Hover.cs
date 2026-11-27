@@ -182,3 +182,23 @@ namespace BureauCarbone
         }
     }
 }
+
+namespace BureauCarbone
+{
+    // Une mise en garde (27 nov.) : elle reste « hold » secondes, puis s'efface en 0,3 s et disparaît. Un clic ne la retient pas.
+    public class FadeAway : MonoBehaviour
+    {
+        public float hold = 2.5f;
+        float t;
+        CanvasGroup cg;
+
+        void Start() { cg = gameObject.AddComponent<CanvasGroup>(); cg.blocksRaycasts = false; }
+
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            if (t > hold) cg.alpha = Mathf.Clamp01(1 - (t - hold) / 0.3f);
+            if (t > hold + 0.3f) Destroy(gameObject);
+        }
+    }
+}

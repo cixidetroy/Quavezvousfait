@@ -21,5 +21,10 @@ namespace BureauCarbone
         public const float CadreVehiculeEpaisseur = 3f;
         // RÉGLAGE : la couleur de ce cadre
         public static readonly Color CadreVehicule = EraTheme.Hex("#4E8A3A");
+
+        // ---- bloc 2 : prévisualiser les conséquences
+
+        // RÉGLAGE : combien de temps reste une mise en garde (« descendra à Lille », « en retard ») avant de s'effacer
+        public const float MiseEnGardeDuree = 2.5f;
     }
 }

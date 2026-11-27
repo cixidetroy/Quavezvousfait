@@ -444,6 +444,7 @@ namespace BureauCarbone
             map.PaxDrag = OnPaxDrag;
             map.VehicleDrag = OnVehicleDrag;
             map.VehicleClick = ClickVehicle;
+            map.TripTip = TripTip;
 
             msgBox = UIKit.MakeBox(board, "Message", MapX + 18, MapY + 14, 540, 30, th.Paper, th.Ink, 2, 2, th.Ink).Root;
             msgText = UIKit.Label(msgBox.Find("Contenu"), "", Ui, 15, th.Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -484,6 +485,7 @@ namespace BureauCarbone
             if (hoverPax != null && !s.Waiting.Contains(hoverPax)) hoverPax = null;
             hold.Focus = s.Phase == Phase.Day && !letterOpen ? (hoverPax ?? WaitingRoom.Counter(s))?.Ville : null;
             hold.Joinable = JoinableRoutes();
+            hold.Chosen = Chosen;
             map.Render(s, th, hold);
         }
 
@@ -934,9 +936,9 @@ namespace BureauCarbone
             // les deux pancartes du bout du comptoir (26 nov.) : « Oust » renvoie le voyageur choisi (refusé : billet 0, bonus 0),
             // « Revenez demain » l'envoie sur le banc
             if (sel != null && !letterOpen)
-                Sign("Oust", 962, 788, -4, true, () => { if (Playing) Apply(WaitingRoom.Refuse(s, WaitingRoom.Counter(s))); });
+                Sign("Oust", 962, 788, -4, true, () => { if (Playing) Apply(WaitingRoom.Refuse(s, WaitingRoom.Counter(s))); }, null, OustTip(sel));
             if (sel != null && !letterOpen)
-                Sign("Revenez demain", 968, 842, 3, WaitingRoom.CanBench(s, sel, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, WaitingRoom.Counter(s))); }, Desk("pancarte_revenez"));
+                Sign("Revenez demain", 968, 842, 3, WaitingRoom.CanBench(s, sel, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, WaitingRoom.Counter(s))); }, Desk("pancarte_revenez"), BenchTip(sel));
         }
 
         void RowSlip(Traveler t, float x, bool selected, Transform parent)
@@ -1063,13 +1065,13 @@ namespace BureauCarbone
         {
             bool canWait = s.Waiting.Count(o => !o.OnBench) > 1;
             Sign("Attendez un peu", 762, 772, -4, canWait, () => { if (Playing) Apply(WaitingRoom.Wait(s, t)); }, Desk("pancarte_attendez"));
-            Sign("Revenez demain", 770, 830, 3, WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); }, Desk("pancarte_revenez"));
+            Sign("Revenez demain", 770, 830, 3, WaitingRoom.CanBench(s, t, out _), () => { if (Playing) Apply(WaitingRoom.ToBench(s, t)); }, Desk("pancarte_revenez"), BenchTip(t));
         }
 
         static readonly Color Cardboard = EraTheme.Hex("#D9C49C");
 
         // art : 1960, la pancarte dessinée du monde (son texte est dans le dessin), un peu plus haute que celle en carton
-        void Sign(string text, float x, float y, float angle, bool enabled, Action onClick, Art art = null)
+        void Sign(string text, float x, float y, float angle, bool enabled, Action onClick, Art art = null, string tip = null)
         {
             float h = art != null ? 58 : 48, w = art != null ? h * art.Src.width / art.Src.height : 168;
             var rt = PlaceC(UIKit.Node(text, counter ?? room), x, y, w, h);
@@ -1093,6 +1095,8 @@ namespace BureauCarbone
             hv.offset = new Vector2(0, 3);
             if (enabled) hv.onClick = onClick;
             else rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.4f;
+            // 27 nov. (bloc 2) : au survol, ce que la pancarte va coûter
+            if (!string.IsNullOrEmpty(tip)) hv.tip = Tip(rt, tip, w / 2, -4, Ink, true).gameObject;
         }
         // icon : 0 = flèche (attendre), 1 = X (revenez demain), 2 = sens interdit (refuser).
         // Étiquette au survol : le dessin de Melissa, sinon le texte donné.
@@ -1912,7 +1916,7 @@ namespace BureauCarbone
             if (r.Ok)
             {
                 foreach (var e in t.Fit.Path) InkTap(e);
-                if (front != null && !s.Waiting.Contains(front)) pendingBoard = front;   // la personne du guichet est montée toute seule
+                if (front != null && !s.Waiting.Contains(front)) { pendingBoard = front; pendingWarn = front; }   // la personne du guichet est montée toute seule
             }
             return r;
         }
@@ -1923,6 +1927,7 @@ namespace BureauCarbone
         {
             var front = WaitingRoom.Counter(s);
             var res = RouteBuilder.Board(s, t, r);
+            if (res.Ok) pendingWarn = t;
             if (res.Ok && t == front) pendingBoard = t;
             return res;
         }
@@ -3302,6 +3307,7 @@ namespace BureauCarbone
             if (r.Ok) { selCard = null; hold.Card = null; }
             RenderAll();
             if (pendingBoard != null) { var p = pendingBoard; pendingBoard = null; AfterBoard(p); }
+            if (pendingWarn != null) { var w = pendingWarn; pendingWarn = null; WarnBoarding(w); }
         }
 
         void Say(string m, bool isWarn = false)
