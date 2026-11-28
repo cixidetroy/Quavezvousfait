@@ -26,7 +26,7 @@ namespace BureauCarbone
             {
                 if (s == null || s.Phase != Phase.Day || letterOpen) return null;
                 var t = WaitingRoom.Counter(s);
-                if (t == null || (Wide && !lettersRead.Contains(t))) return null;
+                if (t == null || (Wide && !Ill && !lettersRead.Contains(t))) return null;
                 return t;
             }
         }

@@ -349,8 +349,16 @@ namespace BureauCarbone
             t.name = "Nombre";
         }
 
-        // ---- le comptoir : les voyageurs du jour debout derrière, côte à côte, chacun avec son bordereau posé devant lui.
-        const float IlFaceW = 156, IlFaceH = 150, IlSlipW = 168, IlSlipH = 126;
+        // ---- le comptoir (bloc 2 de l'écran final) : les voyageurs en buste devant le mur du hall, le bas caché par le comptoir ;
+        // leurs bordereaux posés sur le comptoir, dessous. De gauche à droite sur le comptoir : la montre, l'encrier (le registre),
+        // les bordereaux, la tasse et le bouton « Finir la journée ».
+        static readonly float[] IlPlaceX = { 482, 696, 912, 1126 };     // les 4 places : 30,1 / 43,5 / 57 / 70,4 %
+        const float IlBustH = 198, IlBustW = 200;                       // bustes de 22 % de haut
+        const float IlSlipW = 192;                                      // bordereaux de 12 % de large
+        static readonly Rect IlWatch = new Rect(43, 747, 100, 95);      // la montre (décor), posée sur la ligne du comptoir
+        static readonly Rect IlInkwell = new Rect(239, 752, 134, 90);   // l'encrier = le registre
+        static readonly Rect IlCup = new Rect(1273, 738, 100, 104);     // la tasse
+        static readonly Rect IlEndButton = new Rect(1392, 808, 197, 56); // « Finir la journée »
 
         // Le comptoir, sur toute la largeur, le haut à y 87 %.
         void IlDesk(Transform parent)
@@ -397,118 +405,112 @@ namespace BureauCarbone
             envelopes.Clear();
             slipHovers.Clear();
             counter = room;
-            var C = IlCounter;
-            IlDesk(room);
-
             var reading = letterOpen ? Reading : null;
-            var row = s.Waiting.Where(t => !t.OnBench && (lettersRead.Contains(t) || t == reading)).OrderBy(t => t.Uid).ToList();
+            // tous les voyageurs du jour sont au comptoir : leur lettre s'ouvre d'un clic sur leur bordereau
+            var row = s.Waiting.Where(t => !t.OnBench).OrderBy(t => t.Uid).ToList();
             var sel = WaitingRoom.Counter(s);
-            IlSigns(row.Contains(sel) ? sel : null);
-            if (row.Count == 0)
+            int n = row.Count;
+            var xs = Enumerable.Range(0, n).Select(i => n <= IlPlaceX.Length ? IlPlaceX[i]
+                : Mathf.Lerp(IlPlaceX[0], IlPlaceX[IlPlaceX.Length - 1], i / (float)(n - 1))).ToList();
+
+            // derrière le comptoir : les bustes (le voyageur lu reste éclairé au-dessus du voile)
+            var faces = UIKit.Stretch(UIKit.Node("Voyageurs", room));
+            for (int i = 0; i < n; i++) IlBust(row[i], xs[i], row[i] == reading && litLayer != null ? litLayer : faces);
+            IlDesk(room);
+            Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
+            IlSigns(sel);
+            if (n == 0)
             {
                 if (s.Phase == Phase.Day && !letterOpen)
-                    UIKit.LabelAt(room, "Personne au guichet : tout le monde est servi.", Hand, 28, Ink, C.x, IlWall.y + 40, C.width, 60, TextAnchor.MiddleCenter);
+                    UIKit.LabelAt(room, "Personne au guichet : tout le monde est servi.", Hand, 30, Ink, IlWall.x, IlWall.y + 50, IlWall.width, 60, TextAnchor.MiddleCenter, FontStyle.Bold);
                 return;
             }
-            int n = row.Count;
-            float x0Area = C.x + 14, area = C.width - 28;
-            float step = n == 1 ? 0 : n <= 4 ? IlSlipW + 8 : (area - IlSlipW) / (n - 1);
-            float x0 = x0Area + (area - (IlSlipW + step * (n - 1))) / 2;
-            var order = Enumerable.Range(0, n).OrderBy(i => row[i] == sel ? 1 : 0).ToList();
-            foreach (int i in order)
+            // les bordereaux, le choisi par-dessus les autres
+            foreach (int i in Enumerable.Range(0, n).OrderBy(i => row[i] == sel ? 1 : 0))
             {
                 var t = row[i];
-                bool lit = t == reading && litLayer != null;
-                IlSlip(t, x0 + i * step, t == sel && !letterOpen, lit ? litLayer : room);
+                IlSlip(t, xs[i], t == sel && !letterOpen, t == reading && litLayer != null ? litLayer : room);
             }
         }
 
-        void IlSlip(Traveler t, float x, bool selected, Transform parent)
+        // Le voyageur en buste, centré sur sa place ; un clic le choisit (comme son bordereau).
+        void IlBust(Traveler t, float cx, Transform parent)
         {
-            float faceTop = IlCounter.y + 46, slipTop = SH - IlSlipH - 6, gh = slipTop + IlSlipH - faceTop, w = IlSlipW, h = IlSlipH;
-            var group = UIKit.Place(UIKit.Node("Voyageur " + t.Who, parent), x, faceTop, w, gh);
-            slots[t] = new Rect(x, slipTop, w, h);
-
-            // debout derrière le comptoir : le portrait en buste
             var a = Face(t);
-            var face = DrawAt(group, a, Fit(a, (w - IlFaceW) / 2, 0, IlFaceW, IlFaceH + 10, 0.5f, 1f), "Portrait de " + t.Who);
+            float bottom = IlWall.yMax;
+            var r = Fit(a, cx - IlBustW / 2, bottom - IlBustH, IlBustW, IlBustH, 0.5f, 1f);
+            var face = DrawAt(parent, a, r, "Portrait de " + t.Who);
             face.raycastTarget = true;
+            Draggable(face.rectTransform, t);
+        }
 
-            // le bordereau devant lui, un peu penché (le voyageur choisi : droit, liseré bleu) ; il grossit au survol, vers le haut
-            var box = UIKit.Node("Bordereau de " + t.Who, group);
-            box.anchorMin = box.anchorMax = new Vector2(0, 1);
-            box.pivot = new Vector2(0.5f, 0);
-            box.sizeDelta = new Vector2(w, h);
-            box.anchoredPosition = new Vector2(w / 2, -gh);
-            box.localEulerAngles = new Vector3(0, 0, selected ? 0 : ((t.Uid * 7) % 5 - 2) * 1.3f);
-            UIKit.Stretch(UIKit.Rect(box, "Ombre", new Color(0, 0, 0, selected ? 0.3f : 0.18f)).rectTransform, 4, 6, -4, -6);
+        // Le bordereau posé sur le comptoir, un peu penché : le nom, Pour, Avant, Places ; le tampon du prix en haut à droite ;
+        // l'enveloppe dans le coin bas-droit (fermée tant que la lettre n'a pas été lue, pâlie ensuite).
+        // Survol : il se soulève de 20 px avec une ombre douce ; clic : le voyageur est choisi et sa lettre s'ouvre.
+        void IlSlip(Traveler t, float cx, bool selected, Transform parent)
+        {
             var slipArt = MelissaArt.Illustre("interface/comptoir/bordereau");
-            if (selected) UIKit.Stretch(UIKit.Rect(box, "Liseré", CityRing, true).rectTransform, -3, -3, -3, -3);
-            if (slipArt != null)
-            {
-                UIKit.Stretch(UIKit.Rect(box, "Zone", Color.clear, true).rectTransform);
-                UIKit.Stretch(MelissaArt.Image(box, slipArt, 0, 0, w, h, "Bordereau dessiné").rectTransform);
-            }
+            float w = IlSlipW, h = slipArt != null ? w * slipArt.Src.height / slipArt.Src.width : w * 0.63f;
+            float y = SH - 4 - h;
+            slots[t] = new Rect(cx - w / 2, y, w, h);
+            var box = PlaceC(UIKit.Node("Bordereau de " + t.Who, parent), cx - w / 2, y, w, h);
+            box.localEulerAngles = new Vector3(0, 0, selected ? 0 : ((t.Uid * 7) % 5 - 2) * 1.2f);
+            if (selected) box.anchoredPosition += new Vector2(0, 10);
+
+            var shadow = UIKit.Rect(box, "Ombre", new Color(0, 0, 0, 0));
+            UIKit.Stretch(shadow.rectTransform, 2, 10, -6, -14);
+            if (selected) UIKit.Stretch(UIKit.Rect(box, "Liseré", CityRing).rectTransform, -3, -3, -3, -3);
+            UIKit.Stretch(UIKit.Rect(box, "Zone", Color.clear, true).rectTransform);
+            if (slipArt != null) UIKit.Stretch(MelissaArt.Image(box, slipArt, 0, 0, w, h, "Bordereau dessiné").rectTransform);
             else
             {
-                UIKit.Stretch(UIKit.Rect(box, "Bord", Ink, true).rectTransform);
+                UIKit.Stretch(UIKit.Rect(box, "Bord", Ink).rectTransform);
                 UIKit.Stretch(UIKit.Rect(box, "Papier", SlipPaper).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
             }
 
-            const float pad = 10;
-            var grey = EraTheme.Hex("#333333");
-            var head = UIKit.LabelAt(box, "N° " + SlipNumber(t) + " · " + t.Who, Ui, 11, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, 5, w - 2 * pad - 14, 18, TextAnchor.MiddleLeft, FontStyle.Bold);
+            // les lignes du bordereau dessiné : le nom au-dessus du trait (0–24 %), puis trois lignes pointillées (45, 65, 85 %)
+            float pad = w * 0.06f, row1 = h * 0.45f, row2 = h * 0.65f, row3 = h * 0.85f, rh = h * 0.2f;
+            var grey = EraTheme.Hex("#555555");
+            var head = UIKit.LabelAt(box, t.Who, Serif, 17, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, h * 0.02f, w - 2 * pad, h * 0.22f, TextAnchor.LowerLeft);
             head.horizontalOverflow = HorizontalWrapMode.Overflow;
-            while (head.fontSize > 8 && UIKit.FitWidth(head) > w - 2 * pad - 14) head.fontSize--;
-            if (slipArt == null) UIKit.Place(UIKit.Rect(box, "Trait", Ink).rectTransform, pad, 25, w - 2 * pad, 1.5f);
-
-            UIKit.LabelAt(box, "Pour", Ui, 11, grey, pad, 28, 40, 26, TextAnchor.MiddleLeft);
-            var city = UIKit.LabelAt(box, s.Era.NomVille(t.Ville), Serif, 20, Ink, pad + 34, 28, w - 2 * pad - 34, 26, TextAnchor.MiddleRight);
+            while (head.fontSize > 10 && UIKit.FitWidth(head) > w - 2 * pad) head.fontSize--;
+            UIKit.LabelAt(box, "Pour", Serif, 12, grey, pad, row1 - rh, 40, rh, TextAnchor.LowerLeft);
+            var city = UIKit.LabelAt(box, s.Era.NomVille(t.Ville), Title, 24, CityRing, pad + 34, row1 - rh - 2, w * 0.5f, rh + 2, TextAnchor.LowerLeft, FontStyle.Bold);
             city.horizontalOverflow = HorizontalWrapMode.Overflow;
-            while (city.fontSize > 12 && UIKit.FitWidth(city) > w - 2 * pad - 38) city.fontSize--;
-            float mw = UIKit.FitWidth(city) + 8;
-            var mark = UIKit.Rect(box, "Surligné", CityMark);
-            UIKit.Place(mark.rectTransform, w - pad - mw + 4, 31, mw, 21);
-            mark.transform.SetSiblingIndex(city.transform.GetSiblingIndex());
-            UIKit.LabelAt(box, "Avant", Ui, 11, grey, pad, 55, 40, 26, TextAnchor.MiddleLeft);
-            var due = UIKit.LabelAt(box, DayAndDate(t.Delai), Serif, 18, DueRed, pad + 34, 55, w - 2 * pad - 34, 26, TextAnchor.MiddleRight);
+            while (city.fontSize > 14 && UIKit.FitWidth(city) > w * 0.5f) city.fontSize--;
+            UIKit.LabelAt(box, "Avant", Serif, 12, grey, pad, row2 - rh, 40, rh, TextAnchor.LowerLeft);
+            var due = UIKit.LabelAt(box, DayAndDate(t.Delai), Title, 19, DueRed, pad + 38, row2 - rh, w - 2 * pad - 38, rh, TextAnchor.LowerLeft, FontStyle.Bold);
             due.horizontalOverflow = HorizontalWrapMode.Overflow;
-            while (due.fontSize > 11 && UIKit.FitWidth(due) > w - 2 * pad - 38) due.fontSize--;
-            UIKit.LabelAt(box, "Places", Ui, 11, grey, pad, 84, 44, 26, TextAnchor.MiddleLeft);
-            UIKit.LabelAt(box, t.Places.ToString(), Serif, 18, Ink, pad + 44, 84, 30, 26, TextAnchor.MiddleLeft);
-            if (t.NightsOnBench > 0) DepuisHier(box, pad, h - 18);
+            while (due.fontSize > 12 && UIKit.FitWidth(due) > w - 2 * pad - 60) due.fontSize--;
+            UIKit.LabelAt(box, "Places", Serif, 12, grey, pad, row3 - rh, 44, rh, TextAnchor.LowerLeft);
+            UIKit.LabelAt(box, t.Places.ToString(), Title, 19, Ink, pad + 44, row3 - rh, 30, rh, TextAnchor.LowerLeft, FontStyle.Bold);
+            if (t.NightsOnBench > 0) DepuisHier(box, w * 0.42f, row3 - 16);
 
-            // le tampon du prix
-            var stamp = UIKit.Node("Tampon du prix", box);
-            stamp.anchorMin = stamp.anchorMax = new Vector2(0, 1);
-            stamp.pivot = new Vector2(0.5f, 0.5f);
-            stamp.sizeDelta = new Vector2(48, 48);
-            stamp.anchoredPosition = new Vector2(w - 32, -(h - 30));
+            // le tampon du prix, en haut à droite
+            const float sz = 44;
+            var stamp = PlaceC(UIKit.Node("Tampon du prix", box), w - sz - 4, h * 0.2f, sz, sz);
             stamp.localEulerAngles = new Vector3(0, 0, 8);
             var stampArt = MelissaArt.Illustre("interface/comptoir/tampon_prix");
-            if (stampArt != null) UIKit.Stretch(MelissaArt.Image(stamp, stampArt, 0, 0, 48, 48, "Cercle").rectTransform);
+            if (stampArt != null) DrawAt(stamp, stampArt, Fit(stampArt, 0, 0, sz, sz), "Cercle");
             else
             {
                 var ring = UIKit.Stretch(UIKit.Node("Cercle", stamp)).gameObject.AddComponent<ShapeGraphic>();
-                ring.viewBox = new Rect(0, 0, 48, 48);
-                ring.Ring(new Vector2(24, 24), 22, DueRed, 2.2f);
+                ring.viewBox = new Rect(0, 0, sz, sz);
+                ring.Ring(new Vector2(sz / 2, sz / 2), sz / 2 - 2, DueRed, 2.2f);
             }
-            UIKit.LabelAt(stamp, t.Cas.billet + " F", Serif, 17, DueRed, 0, t.Prime > 0 ? 6 : 12, 48, 22, TextAnchor.MiddleCenter);
-            if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Serif, 13, DueRed, 0, 26, 48, 16, TextAnchor.MiddleCenter);
+            UIKit.LabelAt(stamp, t.Cas.billet + " F", Title, 20, DueRed, 0, t.Prime > 0 ? 4 : 9, sz, 24, TextAnchor.MiddleCenter, FontStyle.Bold);
+            if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Title, 14, DueRed, 0, 24, sz, 16, TextAnchor.MiddleCenter, FontStyle.Bold);
             UIKit.Stretch(UIKit.Rect(stamp, "Zone", Color.clear, true).rectTransform);
             var stampTip = Tip(box, StampText(t), stamp.anchoredPosition.x, -stamp.anchoredPosition.y - 28, Ink, true);
             stamp.gameObject.AddComponent<TipHover>().tip = stampTip.gameObject;
 
-            // l'enveloppe, sur le coin : elle rouvre la lettre
-            var env = UIKit.Node("Enveloppe", box);
-            env.anchorMin = env.anchorMax = new Vector2(0, 1);
-            env.pivot = new Vector2(0.5f, 0.5f);
-            env.sizeDelta = new Vector2(34, 26);
-            env.anchoredPosition = new Vector2(w - 12, -2);
-            env.localEulerAngles = new Vector3(0, 0, 12);
+            // l'enveloppe, bien visible dans le coin bas-droit : fermée tant que la lettre n'a jamais été lue, pâlie ensuite
+            const float ew = 46, eh = 36;
+            var env = PlaceC(UIKit.Node("Enveloppe", box), w - ew + 10, h - eh + 8, ew, eh);
+            env.localEulerAngles = new Vector3(0, 0, 10);
             UIKit.Stretch(UIKit.Rect(env, "Zone", Color.clear, true).rectTransform);
             var envArt = MelissaArt.Illustre("interface/comptoir/enveloppe");
-            if (envArt != null) DrawAt(env, envArt, Fit(envArt, -4, -4, 42, 34), "Dessin");
+            if (envArt != null) DrawAt(env, envArt, Fit(envArt, 0, 0, ew, eh), "Dessin");
             else
             {
                 var eg = UIKit.Stretch(UIKit.Node("Dessin", env)).gameObject.AddComponent<ShapeGraphic>();
@@ -516,29 +518,89 @@ namespace BureauCarbone
                 eg.Box(1.5f, 1.5f, 31, 23, LetterPaper, Ink, 2f);
                 eg.Polyline(new[] { new Vector2(2, 3), new Vector2(17, 15), new Vector2(32, 3) }, 2f, Ink);
             }
+            env.gameObject.AddComponent<CanvasGroup>().alpha = lettersRead.Contains(t) ? 0.45f : 1f;
+            var envBase = env.anchoredPosition;
             var ev = env.gameObject.AddComponent<TitleHover>();
             ev.enter = () => env.localScale = Vector3.one * 1.15f;
             ev.exit = () => env.localScale = Vector3.one;
-            ev.click = () => OpenLetterOf(t);
+            ev.click = () => ClickPerson(t);
             envelopes[t] = env.gameObject;
             env.gameObject.SetActive(!(letterOpen && Reading == t));
 
-            // au survol du bordereau : il grossit pour être lisible
-            var bh = Hover.On(box);
-            bh.scale = Reglages.BordereauSurvolTaille;
-            bh.offset = new Vector2(0, 8);
-
-            // au survol du voyageur : sa ville et sa date limite (sans le choisir) ; soulevé s'il peut monter dans le trajet survolé
-            var hv = Hover.On(group);
-            hv.offset = new Vector2(0, selected ? 4 : 6);
+            // au survol : le bordereau se soulève de 20 px avec une ombre douce, et l'enveloppe se soulève un peu ;
+            // la ville et la date limite du voyageur s'affichent (sans le choisir)
+            var hv = Hover.On(box);
+            hv.offset = new Vector2(0, 20);
+            hv.basePos = box.anchoredPosition;
             hv.toFront = true;
-            if (selected) group.anchoredPosition += new Vector2(0, 10);
-            hv.basePos = group.anchoredPosition;
+            hv.shadow = shadow;
             slipHovers[t] = hv;
             if (liftRoute != null && lifted.Contains(t)) hv.lift = Reglages.BordereauSouleve;
-            hv.onEnter = () => { KeepLift(t, true); if (s == null || ghost != null || hold.Card != null || hold.Pax != null || hold.DragFrom != null) return; hoverPax = t; RenderMap(); RenderCash(); };
-            hv.onExit = () => { KeepLift(t, false); if (hoverPax != t) return; hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); } };
-            Draggable(group, t);
+            hv.onEnter = () =>
+            {
+                if (env != null) env.anchoredPosition = envBase + new Vector2(0, 6);
+                KeepLift(t, true);
+                if (s == null || ghost != null || hold.Card != null || hold.Pax != null || hold.DragFrom != null) return;
+                hoverPax = t; RenderMap(); RenderCash();
+            };
+            hv.onExit = () =>
+            {
+                if (env != null) env.anchoredPosition = envBase;
+                KeepLift(t, false);
+                if (hoverPax != t) return;
+                hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); }
+            };
+            Draggable(box, t);
+        }
+
+        // Au bout du comptoir : la tasse, puis le bouton « Finir la journée » (pastille, en Caveat crème). Les deux finissent la journée.
+        void IlEndTurn()
+        {
+            string label = s.LastTurn ? "Finir l’époque" : "Finir la journée";
+            bool nothingLeft = s.Phase == Phase.Day && !s.Hand.Any(c => c.Playable && !s.CardUsed(c));
+            string sum = EndTurnSummary();
+
+            var cup = UIKit.Place(UIKit.Node("Tasse", endTurn), IlCup.x, IlCup.y, IlCup.width, IlCup.height);
+            UIKit.Stretch(UIKit.Rect(cup, "Zone", Color.clear, true).rectTransform);
+            var cupBody = UIKit.Node("Dessin de la tasse", cup);
+            cupBody.anchorMin = cupBody.anchorMax = new Vector2(0.5f, 0);
+            cupBody.pivot = new Vector2(0.5f, 0);
+            cupBody.sizeDelta = new Vector2(IlCup.width, IlCup.height);
+            cupBody.anchoredPosition = Vector2.zero;
+            var g = cupBody.gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, 110, 130);
+            foreach (float x in new[] { 34f, 52f, 70f })
+                g.Path("M" + x + " 62 C" + (x - 8) + " 52 " + (x + 8) + " 44 " + x + " 34 C" + (x - 8) + " 24 " + (x + 6) + " 16 " + x + " 8", Color.clear, Ink, 2.5f);
+            g.Ellipse(new Vector2(84, 92), 12, 14, Color.clear, Ink, 3);
+            var body = new[] { new Vector2(16, 70), new Vector2(80, 70), new Vector2(75, 126), new Vector2(21, 126) };
+            g.Polygon(body, Color.white);
+            g.Polyline(body, 3, Ink, 0, 0, true);
+            g.raycastTarget = false;
+            var hc = cup.gameObject.AddComponent<Hover>();
+            hc.target = cupBody;
+            hc.basePos = cupBody.anchoredPosition;
+            hc.scale = 1.06f;
+            hc.angle = 6f;
+            hc.tip = Tip(cup, sum, IlCup.width / 2, -4, Ink).gameObject;
+            hc.onClick = EndDay;
+
+            var zone = UIKit.Place(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), IlEndButton.x, IlEndButton.y, IlEndButton.width, IlEndButton.height);
+            if (nothingLeft) zone.gameObject.AddComponent<Beckon>();
+            UIKit.Stretch(UIKit.Rect(zone, "Zone", Color.clear, true).rectTransform);
+            var pill = MelissaArt.Illustre("interface/boutons/pastille");
+            if (pill != null) UIKit.Stretch(MelissaArt.Image(zone, pill, 0, 0, IlEndButton.width, IlEndButton.height, "Pastille").rectTransform);
+            else
+            {
+                var pg = UIKit.Shape(zone, "Pastille dessinée", 0, 0, IlEndButton.width, IlEndButton.height, new Rect(0, 0, IlEndButton.width, IlEndButton.height));
+                RoundBox(pg, 1.5f, 1.5f, IlEndButton.width - 3, IlEndButton.height - 3, IlEndButton.height / 2 - 2, Navy, 3);
+            }
+            var tx = UIKit.LabelAt(zone, label, Title, 30, Cream, 10, 0, IlEndButton.width - 20, IlEndButton.height, TextAnchor.MiddleCenter, FontStyle.Bold);
+            tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 16; tx.resizeTextMaxSize = 30;
+            var hb = Hover.On(zone);
+            hb.scale = 1.05f;
+            hb.offset = new Vector2(0, 3);
+            hb.tip = Tip(zone, sum, IlEndButton.width / 2, -4, Ink).gameObject;
+            hb.onClick = EndDay;
         }
 
         // La carte illustrée : les villes sur leurs places rondes ; tant que carte_1840.png manque, son nom sur l'aplat.

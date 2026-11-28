@@ -693,6 +693,8 @@ namespace BureauCarbone
                 if (!Wide) return letterOpen ? WaitingRoom.Counter(s) : null;
                 if (s.Phase != Phase.Day) return null;
                 if (reopened != null && s.Waiting.Contains(reopened)) return reopened;
+                // 1840 illustré (écran final) : pas de lettres le matin, elles s'ouvrent d'un clic sur le bordereau
+                if (Ill) return null;
                 return s.Waiting.Where(t => !lettersRead.Contains(t)).OrderBy(t => t.Uid).FirstOrDefault();
             }
         }
@@ -716,6 +718,7 @@ namespace BureauCarbone
             RenderRoom();
             RenderMap();
             RenderCash();
+            if (Ill) RenderHand();   // le voyageur choisi : ses tickets possibles
             var env = Wide ? (reader != null && envelopes.TryGetValue(reader, out var e) ? e : null) : envelope;
             if (node != null) node.gameObject.AddComponent<FoldAway>().target = env != null ? env.transform.position : node.position;
         }
@@ -726,6 +729,7 @@ namespace BureauCarbone
         {
             if (!Playing || t == null) return;
             if (Wide) reopened = t;
+            if (Ill) lettersRead.Add(t);
             letterOpen = true;
             RenderRoom();
             RenderMap();
@@ -1298,6 +1302,8 @@ namespace BureauCarbone
             WaitingRoom.Call(s, t); // une personne de la file cliquée passe au guichet
             // comptoir entier (refonte de 1840) : un clic choisit le voyageur, il le reste jusqu'au choix d'un autre
             selPax = Wide ? (s.Waiting.Contains(t) ? t : null) : selPax == t ? null : t;
+            // 1840 illustré (écran final) : un clic sur le bordereau choisit le voyageur et ouvre sa lettre
+            if (Ill && selPax == t && s.Phase == Phase.Day) { reopened = t; lettersRead.Add(t); letterOpen = true; }
             hoverPax = null;
             // pas de consigne à l'écran (23 nov.)
             Say(null);
@@ -2314,10 +2320,26 @@ namespace BureauCarbone
             return t;
         }
 
+        // Ce qui se passera ce soir (au survol de la tasse et du bouton « Finir la journée »).
+        string EndTurnSummary()
+        {
+            int ready = s.Routes.Count(r => r.Pax.Count > 0), empty = s.Routes.Count(r => r.Pax.Count == 0);
+            string sum = ready == 0 ? "Aucun trajet ne partira" : ready + (ready > 1 ? " trajets partiront" : " trajet partira") + " ce soir";
+            // refonte de 1840 (D) : un trajet vide reste sur la carte et attend des voyageurs
+            if (empty > 0) sum += " · " + empty + " vide" + (empty > 1 ? "s" : "") + (s.Era.trajetsRestent && !s.LastTurn ? " : reste" + (empty > 1 ? "nt" : "") + " sur la carte" : " : annulé" + (empty > 1 ? "s" : ""));
+            if (s.Trips.Count > 0) sum += " · en route : " + s.Trips.Count;
+            if (s.Transfers.Count > 0) sum += " · en correspondance : " + s.Transfers.Count;
+            if (s.LastTurn) sum = "Dernier jour : ceux qui attendent seront refusés · " + sum;
+            else if (s.NextOpenDay(s.Day) > s.Day + 1) sum = "Fin de la semaine · " + sum;
+            return sum;
+        }
+
         void RenderEndTurn()
         {
             UIKit.Clear(endTurn);
             if (s.Phase == Phase.End) return;
+            // 1840 illustré (28 nov., écran final) : la tasse et le bouton « Finir la journée » au bout du comptoir, l'encrier = le registre
+            if (Ill) { IlEndTurn(); CarnetWidget(); return; }
 
             // Café + « Finir la journée » : un seul bouton, l'étiquette sous la tasse, entre les tickets et la défausse ;
             // la tasse penche au survol
@@ -2356,15 +2378,7 @@ namespace BureauCarbone
             hv.basePos = crt.anchoredPosition;
             hv.scale = 1.06f;
             hv.angle = 6f;
-            int ready = s.Routes.Count(r => r.Pax.Count > 0), empty = s.Routes.Count(r => r.Pax.Count == 0);
-            string sum = ready == 0 ? "Aucun trajet ne partira" : ready + (ready > 1 ? " trajets partiront" : " trajet partira") + " ce soir";
-            // refonte de 1840 (D) : un trajet vide reste sur la carte et attend des voyageurs
-            if (empty > 0) sum += " · " + empty + " vide" + (empty > 1 ? "s" : "") + (s.Era.trajetsRestent && !s.LastTurn ? " : reste" + (empty > 1 ? "nt" : "") + " sur la carte" : " : annulé" + (empty > 1 ? "s" : ""));
-            if (s.Trips.Count > 0) sum += " · en route : " + s.Trips.Count;
-            if (s.Transfers.Count > 0) sum += " · en correspondance : " + s.Transfers.Count;
-            if (s.LastTurn) sum = "Dernier jour : ceux qui attendent seront refusés · " + sum;
-            else if (s.NextOpenDay(s.Day) > s.Day + 1) sum = "Fin de la semaine · " + sum;
-            hv.tip = Tip(zone, sum, ZoneW / 2, -4, Ink).gameObject;
+            hv.tip = Tip(zone, EndTurnSummary(), ZoneW / 2, -4, Ink).gameObject;
             hv.onClick = EndDay;
             CarnetWidget();
 
@@ -2992,11 +3006,15 @@ namespace BureauCarbone
         // Il sautille quand une ligne arrive, et une pastille compte les lignes pas encore lues.
         void CarnetWidget()
         {
-            const float w = 60, h = 80;
-            carnetRt = PlaceC(UIKit.Node("Carnet", endTurn), Ill ? 1298 : 1132, Ill ? 772 : 790, w, h);
+            float w = Ill ? IlInkwell.width : 60, h = Ill ? IlInkwell.height : 80;
+            carnetRt = PlaceC(UIKit.Node("Carnet", endTurn), Ill ? IlInkwell.x : 1132, Ill ? IlInkwell.y : 790, w, h);
             UIKit.Stretch(UIKit.Rect(carnetRt, "Zone", Color.clear, true).rectTransform);
             var body = UIKit.Stretch(UIKit.Node("Corps", carnetRt)); // c'est lui qui sautille
+            // 1840 illustré (écran final) : l'encrier est le registre
+            var inkwell = Ill ? MelissaArt.Illustre("interface/deco/encrier") : null;
             var bookArt = Desk("registre_ferme");
+            if (inkwell != null) DrawAt(body, inkwell, Fit(inkwell, 0, 0, w, h, 0.5f, 1f), "Encrier");
+            else
             if (bookArt != null)
             {
                 // 1960 : le registre dessiné du monde ; « Registre » écrit sur son étiquette
