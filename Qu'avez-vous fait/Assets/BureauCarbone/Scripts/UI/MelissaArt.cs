@@ -18,6 +18,9 @@ namespace BureauCarbone
         public Rect Info = new Rect(256, 302, 430, 484);
         public float PictureX = 740;
         public bool Provisoire;  // image provisoire (IA), en attendant le dessin de Melissa
+        // 28 nov. : pour un portrait, le centre de la tête dans la zone dessinée (fractions, depuis le haut à gauche) : les
+        // médaillons de la carte se cadrent dessus. Calculé au chargement (le milieu des pixels dessinés vers 30-50 % de la hauteur).
+        public Vector2 Head = new Vector2(0.5f, 0.45f);
     }
 
     // Les dessins de Melissa sont des fichiers 1920 x 1080 où l'élément est posé quelque part sur un fond
@@ -345,6 +348,7 @@ namespace BureauCarbone
             tex.Apply(true, true);
             // Les lignes de texture partent du bas : on remet l'origine en haut à gauche.
             var art = new Art { Tex = tex, Src = new Rect(minX, h - 1 - maxY, cw, ch), Provisoire = provisional };
+            art.Head = HeadOf(sub, cw, ch);
             if (provisional)
             {
                 var info = FindInfoBox(sub, cw, ch);
@@ -352,6 +356,32 @@ namespace BureauCarbone
                 art.PictureX = art.Info.xMax + 0.08f * cw;
             }
             return art;
+        }
+
+        // Le centre de la tête d'un buste : horizontalement, le milieu des pixels dessinés dans la bande à 30-50 % de la hauteur
+        // (la tête, sous un chignon ou un chapeau) ; verticalement, à 45 % (RÉGLAGE : MedaillonTete dans Reglages.cs).
+        static Vector2 HeadOf(Color32[] sub, int cw, int ch)
+        {
+            double sum = 0; int n = 0;
+            for (int f = 30; f <= 50; f += 2)
+            {
+                int row = ch - 1 - (int)(f / 100f * ch);
+                if (row < 0 || row >= ch) continue;
+                int lo = -1, hi = -1;
+                for (int x = 0; x < cw; x++)
+                    if (sub[row * cw + x].a > 8) { if (lo < 0) lo = x; hi = x; }
+                if (lo < 0) continue;
+                sum += (lo + hi) / 2.0; n++;
+            }
+            float hx = n > 0 ? (float)(sum / n / cw) : 0.5f;
+            return new Vector2(Mathf.Clamp01(hx), Reglages.MedaillonTete);
+        }
+
+        // Le visage d'un portrait dans un médaillon rond de diamètre m (parent : le masque), cadré sur la tête.
+        public static RawImage FaceIn(Transform mask, Art face, float m)
+        {
+            float ih = m / Reglages.MedaillonHauteurVue, iw = ih * face.Src.width / face.Src.height;
+            return Image(mask, face, m / 2 - face.Head.x * iw, m / 2 - face.Head.y * ih, iw, ih, "Visage");
         }
 
         static int Dist(Color32 a, Color32 b) => System.Math.Abs(a.r - b.r) + System.Math.Abs(a.g - b.g) + System.Math.Abs(a.b - b.b);

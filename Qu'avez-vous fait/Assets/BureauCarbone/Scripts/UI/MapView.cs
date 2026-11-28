@@ -810,12 +810,16 @@ namespace BureauCarbone
             // s'il va vers la gauche, penché comme la courbe, sans trop)
             if (Illustre) Heading(veh, LegPts(s.Era, cur), pos);
 
-            // les médaillons, au-dessus à droite du véhicule
-            float x = pos.x + 32, y = pos.y - 26;
+            // les médaillons, au-dessus à droite du véhicule (28 nov. : plus grands, avec l'état : à l'heure ou pas)
+            float D = Reglages.MedaillonCarte;
+            float vk = Illustre ? Reglages.VehiculeCarte : 1f;
+            float x = pos.x + 21 * vk + 5 + D / 2, y = pos.y - 14 * vk - D / 2 + 6;
             foreach (var t in pax)
             {
                 var traveler = t;
-                var m = Medallion(t, x, y, 22, col);
+                int stop = legs.FindIndex(l => l.To == t.Ville);
+                bool onTime = stop >= 0 && legs[stop].Dep + legs[stop].Days - 1 <= t.Delai;
+                var m = Medallion(t, x, y, D, col, onTime);
                 var mh = m.gameObject.AddComponent<TitleHover>();
                 var mpos = new Vector2(x, y);
                 mh.enter = () => { HoverTrip?.Invoke(legs, traveler.Ville, traveler); ShowTip(TripTip?.Invoke(legs, traveler), mpos); };
@@ -829,12 +833,12 @@ namespace BureauCarbone
                     p.End = e => PaxDrag?.Invoke(planned, traveler, e, 2);
                 }
                 if (dim) m.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
-                x += 25;
+                x += D + 4;
             }
             if (planned == null) return;
             for (int k = used; k < seats; k++)
             {
-                var free = Node("Place libre", x - 4, y + 2, 14, 14);
+                var free = Node("Place libre", x - D / 2 + 7, y, 14, 14);
                 var g = UIKit.Stretch(UIKit.Node("Rond", free)).gameObject.AddComponent<ShapeGraphic>();
                 g.viewBox = new Rect(0, 0, 14, 14);
                 g.Circle(new Vector2(7, 7), 6, new Color(1, 1, 1, 0.85f));
@@ -920,27 +924,42 @@ namespace BureauCarbone
             return rt;
         }
 
-        // Le médaillon d'un voyageur : son portrait dans un rond, cerné de la couleur de son trajet.
-        RectTransform Medallion(Traveler t, float x, float y, float d, Color ring)
+        // Le médaillon d'un voyageur : son portrait dans un rond, cerné de la couleur de son trajet. 28 nov. (soir) : plus
+        // grand, cadré sur le visage ; un liseré d'état autour (vert : à l'heure ; rouge : en retard ou pas jusqu'à sa ville) ;
+        // un groupe porte son nombre de places (« ×4 ») sur une pastille.
+        RectTransform Medallion(Traveler t, float x, float y, float d, Color ring, bool? onTime = null)
         {
             var rt = Node("Médaillon de " + t.Who, x, y, d, d);
             var g = UIKit.Stretch(UIKit.Node("Rond", rt)).gameObject.AddComponent<ShapeGraphic>();
             g.viewBox = new Rect(0, 0, d, d);
-            g.Circle(new Vector2(d / 2, d / 2), d / 2 - 1, Color.white);
-            g.Ring(new Vector2(d / 2, d / 2), d / 2 - 1.5f, ring, 2.5f);
+            if (onTime != null) g.Circle(new Vector2(d / 2, d / 2), d / 2, onTime.Value ? Reglages.MedaillonALHeure : Reglages.MedaillonEnRetard);
+            float r0 = onTime != null ? d / 2 - 2.5f : d / 2 - 1;
+            g.Circle(new Vector2(d / 2, d / 2), r0, Color.white);
+            g.Ring(new Vector2(d / 2, d / 2), r0 - 1.5f, ring, 3f);
             g.raycastTarget = true;
             var face = FaceOf?.Invoke(t);
             if (face != null)
             {
-                float m = d - 5;
-                var mask = UIKit.Stretch(UIKit.Node("Masque", rt), 2.5f, 2.5f, 2.5f, 2.5f);
+                float inset = d / 2 - r0 + 3f, m = d - 2 * inset;
+                var mask = UIKit.Stretch(UIKit.Node("Masque", rt), inset, inset, inset, inset);
                 var mg = mask.gameObject.AddComponent<ShapeGraphic>();
                 mg.viewBox = new Rect(0, 0, m, m);
                 mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
                 mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-                float iw = m * 1.5f, ih = iw * face.Src.height / face.Src.width;
-                var img = MelissaArt.Image(mask, face, (m - iw) / 2, -m * 0.12f, iw, ih, "Visage");
-                img.raycastTarget = false;
+                MelissaArt.FaceIn(mask, face, m).raycastTarget = false;
+            }
+            if (t.Places > 1)
+            {
+                // la pastille du groupe, en bas à droite : « ×4 »
+                float bw = 22, bh = 15;
+                var b = UIKit.Place(UIKit.Node("Places", rt), d - bw + 6, d - bh + 3, bw, bh);
+                var bg = UIKit.Stretch(UIKit.Node("Fond", b)).gameObject.AddComponent<ShapeGraphic>();
+                bg.viewBox = new Rect(0, 0, bw, bh);
+                bg.Box(0.5f, 0.5f, bw - 1, bh - 1, th.Ink, th.Ink, 0);
+                bg.raycastTarget = false;
+                var tx = UIKit.Label(b, "×" + t.Places, FontLib.Get(FontLib.Inter), 11, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+                UIKit.Stretch(tx.rectTransform);
+                tx.raycastTarget = false;
             }
             return rt;
         }
@@ -948,22 +967,23 @@ namespace BureauCarbone
         // Il attend sa correspondance (24 nov.) : son médaillon posé à la ville, avec une petite valise, et un anneau bleu qui pulse.
         void Waiting(Traveler t, Vector2 c, int j)
         {
-            float x = c.x + 24 + j * 26, y = c.y - 22;
-            var pulse = Node("Attente de " + t.Who, x, y, 34, 34);
+            float D = Reglages.MedaillonCarte, P = D + 12;
+            float x = c.x + 18 + D / 2 + j * (D + 6), y = c.y - 12 - D / 2;
+            var pulse = Node("Attente de " + t.Who, x, y, P, P);
             var pg = UIKit.Stretch(UIKit.Node("Anneau", pulse)).gameObject.AddComponent<ShapeGraphic>();
-            pg.viewBox = new Rect(0, 0, 34, 34);
-            pg.Ring(new Vector2(17, 17), 15, FocusBlue, 2.5f);
+            pg.viewBox = new Rect(0, 0, P, P);
+            pg.Ring(new Vector2(P / 2, P / 2), P / 2 - 2, FocusBlue, 2.5f);
             pg.raycastTarget = false;
             pulse.gameObject.AddComponent<Pulse>();
-            var m = Medallion(t, x, y, 22, FocusBlue);
+            var m = Medallion(t, x, y, Reglages.MedaillonCarte, FocusBlue);
             if (Suitcase != null)
             {
-                var suit = Node("Valise", x + 7, y + 5, 18, 15);
+                var suit = Node("Valise", x + D / 2 - 3, y + D / 2 - 4, 18, 15);
                 MelissaArt.Image(suit, Suitcase, 0, 0, 18, 15, "Dessin");
             }
             else
             {
-                var suit = Node("Valise", x + 9, y + 9, 13, 10);
+                var suit = Node("Valise", x + D / 2 - 1, y + D / 2 - 1, 13, 10);
                 var sg = UIKit.Stretch(UIKit.Node("Dessin", suit)).gameObject.AddComponent<ShapeGraphic>();
                 sg.viewBox = new Rect(0, 0, 13, 10);
                 sg.Box(1, 3, 11, 6.5f, EraTheme.Hex("#8A6A44"), th.Ink, 1.3f);

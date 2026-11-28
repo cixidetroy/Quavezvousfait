@@ -1759,8 +1759,7 @@ namespace BureauCarbone
                 mg.viewBox = new Rect(0, 0, m, m);
                 mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
                 mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-                float iw = m * 1.5f, ih = iw * face.Src.height / face.Src.width;
-                MelissaArt.Image(mask, face, (m - iw) / 2, -m * 0.12f, iw, ih, "Visage");
+                MelissaArt.FaceIn(mask, face, m);
             }
             ghostOffset = Vector2.zero;
             return rt;
