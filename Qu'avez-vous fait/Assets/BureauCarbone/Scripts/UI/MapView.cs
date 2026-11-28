@@ -515,6 +515,7 @@ namespace BureauCarbone
                     // posé (24 nov.) : un tracé en pointillés à l'encre par-dessus le tronçon, jusqu'à la nuit
                     (Behind(l.Edge) ? routeBackG : routeG).Polyline(pts, 2.6f, dim ? Fade(th.Ink, 0.3f) : th.Ink, 6, 4);
                 }
+                LegVehicles(r, lanes, col, dim);
                 Convoy(r.Legs, r.Pax, Along(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), 0.3f),
                     r.Legs[0], col, dim, r, RouteBuilder.Seats(r, 0), r.Legs[0].Card.Seats);
             }
@@ -778,36 +779,7 @@ namespace BureauCarbone
         void Convoy(List<Leg> legs, IEnumerable<Traveler> pax, Vector2 pos, Leg cur, Color col, bool dim, Route planned, int used, int seats)
         {
             string dest = legs[legs.Count - 1].To;
-            var veh = Node(planned != null ? "Véhicule du trajet " + planned.Id : "Véhicule en route", pos.x, pos.y, 42, 28);
-            var side = VehicleArtOf?.Invoke(cur.Card);
-            var a = side == null ? ArtOf?.Invoke(cur.Card) : null;
-            if (side != null)
-            {
-                // 1960 : le petit véhicule dessiné, de profil, sans cadre (la zone reste cliquable)
-                UIKit.Stretch(UIKit.Rect(veh, "Zone", Color.clear, true).rectTransform);
-                float k2 = Mathf.Min(46f / side.Src.width, 26f / side.Src.height);
-                float dw = side.Src.width * k2, dh = side.Src.height * k2;
-                MelissaArt.Image(veh, side, (42 - dw) / 2, 25 - dh, dw, dh, "Dessin");
-            }
-            else if (a != null)
-            {
-                UIKit.Stretch(UIKit.Rect(veh, "Bord", th.Ink, true).rectTransform);
-                var img = UIKit.Stretch(UIKit.Node("Dessin", veh), 2, 2, 2, 2).gameObject.AddComponent<RawImage>();
-                img.texture = a.Tex;
-                float u0 = Mathf.Clamp01((a.PictureX - a.Src.x) / a.Src.width);
-                img.uvRect = new Rect(u0, 0.12f, 0.97f - u0, 0.76f);
-                img.raycastTarget = false;
-            }
-            else
-            {
-                UIKit.Stretch(UIKit.Rect(veh, "Bord", th.Ink, true).rectTransform);
-                UIKit.Stretch(UIKit.Rect(veh, "Fond", Color.white).rectTransform, 2, 2, 2, 2);
-                var g = UIKit.Stretch(UIKit.Node("Dessin", veh)).gameObject.AddComponent<ShapeGraphic>();
-                g.viewBox = new Rect(0, 0, 42, 28);
-                Vehicle(g, new Vector2(21, 14), cur.Card.T.type, col);
-            }
-            // une bande de la couleur du trajet, sous le véhicule
-            UIKit.Place(UIKit.Rect(veh, "Couleur", col).rectTransform, 0, 25, 42, 3);
+            var veh = VehicleNode(planned != null ? "Véhicule du trajet " + planned.Id : "Véhicule en route", cur.Card, pos, col);
             var hv = veh.gameObject.AddComponent<TitleHover>();
             hv.enter = () => { HoverTrip?.Invoke(legs, dest, null); ShowTip(TripTip?.Invoke(legs, null), pos); };
             hv.exit = () => { HoverTrip?.Invoke(null, null, null); HideTip(); };
@@ -823,7 +795,7 @@ namespace BureauCarbone
                     frame.raycastTarget = false;
                 }
                 // 27 nov. (bloc 3) : le bénéfice prévu, écrit petit sous le véhicule (refait à chaque montée ou descente)
-                if (RouteGain != null && planned.Pax.Count > 0) GainLabel(RouteGain(planned), pos + new Vector2(0, 25));
+                if (RouteGain != null && planned.Pax.Count > 0) GainLabel(RouteGain(planned), pos + new Vector2(0, Illustre ? 14 * Reglages.VehiculeCarte + 11 : 25));
                 vehPos[planned] = pos;
                 var p = Pointer.On(veh.gameObject);
                 p.Click = _ => VehicleClick?.Invoke(planned);
@@ -872,6 +844,68 @@ namespace BureauCarbone
                 Pointer.On(free.gameObject).Click = _ => SeatClick?.Invoke(route, null);
                 if (dim) free.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
                 x += 16;
+            }
+        }
+
+        // Le petit véhicule d'un ticket, centré sur pos, avec une bande de la couleur du trajet dessous. 28 nov. (soir) : sur la
+        // carte illustrée, plus grand (RÉGLAGE : Reglages.VehiculeCarte).
+        RectTransform VehicleNode(string name, Card card, Vector2 pos, Color col)
+        {
+            var veh = Node(name, pos.x, pos.y, 42, 28);
+            var cur = new Leg { Card = card };
+            var side = VehicleArtOf?.Invoke(cur.Card);
+            var a = side == null ? ArtOf?.Invoke(cur.Card) : null;
+            if (side != null)
+            {
+                // 1960 : le petit véhicule dessiné, de profil, sans cadre (la zone reste cliquable)
+                UIKit.Stretch(UIKit.Rect(veh, "Zone", Color.clear, true).rectTransform);
+                float k2 = Mathf.Min(46f / side.Src.width, 26f / side.Src.height);
+                float dw = side.Src.width * k2, dh = side.Src.height * k2;
+                MelissaArt.Image(veh, side, (42 - dw) / 2, 25 - dh, dw, dh, "Dessin");
+            }
+            else if (a != null)
+            {
+                UIKit.Stretch(UIKit.Rect(veh, "Bord", th.Ink, true).rectTransform);
+                var img = UIKit.Stretch(UIKit.Node("Dessin", veh), 2, 2, 2, 2).gameObject.AddComponent<RawImage>();
+                img.texture = a.Tex;
+                float u0 = Mathf.Clamp01((a.PictureX - a.Src.x) / a.Src.width);
+                img.uvRect = new Rect(u0, 0.12f, 0.97f - u0, 0.76f);
+                img.raycastTarget = false;
+            }
+            else
+            {
+                UIKit.Stretch(UIKit.Rect(veh, "Bord", th.Ink, true).rectTransform);
+                UIKit.Stretch(UIKit.Rect(veh, "Fond", Color.white).rectTransform, 2, 2, 2, 2);
+                var g = UIKit.Stretch(UIKit.Node("Dessin", veh)).gameObject.AddComponent<ShapeGraphic>();
+                g.viewBox = new Rect(0, 0, 42, 28);
+                Vehicle(g, new Vector2(21, 14), cur.Card.T.type, col);
+            }
+            // une bande de la couleur du trajet, sous le véhicule
+            UIKit.Place(UIKit.Rect(veh, "Couleur", col).rectTransform, 0, 25, 42, 3);
+            if (Illustre) veh.localScale = Vector3.one * Reglages.VehiculeCarte;
+            return veh;
+        }
+
+        // 28 nov. (soir, un ticket par tronçon) : les tickets suivants d'un trajet du jour ont leur propre véhicule, sur leur
+        // tronçon (au milieu). Survol : le trajet s'éclaire ; clic : le voyageur choisi monte dans le trajet.
+        void LegVehicles(Route r, Dictionary<Leg, float> lanes, Color col, bool dim)
+        {
+            for (int i = 1; i < r.Legs.Count; i++)
+            {
+                var l = r.Legs[i];
+                if (l.Card == r.Legs[i - 1].Card) continue;   // le même ticket sur plusieurs tronçons (hors 1840) : un seul véhicule
+                var pts = Offset(LegPts(s.Era, l), lanes.TryGetValue(l, out var lane) ? lane : 0);
+                var pos = Along(pts, 0.5f);
+                var veh = VehicleNode("Véhicule " + (i + 1) + " du trajet " + r.Id, l.Card, pos, col);
+                var legs = r.Legs;
+                string dest = legs[legs.Count - 1].To;
+                var hv = veh.gameObject.AddComponent<TitleHover>();
+                hv.enter = () => { HoverTrip?.Invoke(legs, dest, null); ShowTip(TripTip?.Invoke(legs, null), pos); };
+                hv.exit = () => { HoverTrip?.Invoke(null, null, null); HideTip(); };
+                var route = r;
+                Pointer.On(veh.gameObject).Click = _ => VehicleClick?.Invoke(route);
+                if (dim) veh.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
+                if (Illustre) Heading(veh, pts, pos);
             }
         }
 
@@ -1236,7 +1270,7 @@ namespace BureauCarbone
             float a = HeadingAngle(TangentAt(pts, pos), out bool mirrored);
             veh.localEulerAngles = new Vector3(0, 0, a);
             // retourné : tout le véhicule (son pivot est au centre), puis penché
-            if (mirrored) veh.localScale = new Vector3(-1, 1, 1);
+            if (mirrored) veh.localScale = new Vector3(-veh.localScale.x, veh.localScale.y, 1);
         }
 
         // Le trajet du jour dont le véhicule est sous le pointeur (clic droit : son ticket revient dans la main), sinon null.
