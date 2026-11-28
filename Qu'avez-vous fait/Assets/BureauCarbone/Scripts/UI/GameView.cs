@@ -438,11 +438,13 @@ namespace BureauCarbone
             var drawing = worldMap ?? (s.Era.id == "1840" || s.Era.id == "1960" || s.Era.id == "2020"
                 ? MelissaArt.Recolored("map", (EraTheme.Hex("#A2D086"), th.Land), (EraTheme.Hex("#86BAD0"), th.Sea))
                 : null);
-            map = new MapView(board, MapX, MapY, MapW, MapH, drawing, drawing != null ? MelissaArt.Get("legende") : null);
-            map.CitiesInArt = worldMap == null;
+            // 1840 illustré (28 nov.) : carte_1840.png, sans villes ni noms (le jeu pose les jetons) ; en attendant, un aplat
+            if (Ill) drawing = MelissaArt.Illustre("carte/carte_1840") ?? FlatArt(PlaceholderColor("carte/"));
+            map = new MapView(board, MapX, MapY, MapW, MapH, drawing, drawing != null ? MelissaArt.Get("legende") : null, Ill);
+            map.CitiesInArt = worldMap == null && !Ill;
             map.VehicleArtOf = c => c.Kind == CardKind.Transport && !string.IsNullOrEmpty(c.T.image) ? Decor("vehicules/" + c.T.image) : null;
             map.Suitcase = Decor("objets/valise");
-            map.FitCitiesToDrawing(s.Era);
+            if (Ill) IlMapPlaces(); else map.FitCitiesToDrawing(s.Era);
             map.Clicked = OnMapClick;
             map.Cut = (r, i) => { if (Playing) Apply(RouteBuilder.Cut(s, r, i)); };
             map.Unboard = (r, t) => { if (Playing) Apply(RouteBuilder.Unboard(s, r, t)); };
@@ -462,10 +464,14 @@ namespace BureauCarbone
             // plus de bandeau de consignes en bas de la carte (23 nov.) : le tuto sera repensé, sans texte à l'écran
             hintText = null;
 
-            top = UIKit.Place(UIKit.Node("Compteur", board), 1140, 4, 450, 40);
+            // 1840 illustré : le compteur devient la pioche, en bas à gauche
+            top = Ill ? UIKit.Place(UIKit.Node("Pioche", board), IlDraw.x, IlDraw.y, IlDraw.width, IlDraw.height)
+                : UIKit.Place(UIKit.Node("Compteur", board), 1140, 4, 450, 40);
             cash = UIKit.Place(UIKit.Node("Caisse", board), PanelX, PanelY, PanelW, PanelH);
+            // 1840 illustré : le bandeau du haut (titre, année, semainier, argent, Suie)
+            band = Ill ? UIKit.Stretch(UIKit.Node("Bandeau", board)) : null;
             room = UIKit.Stretch(UIKit.Node("Salle d’attente", board));
-            UIKit.Place(UIKit.Rect(board, "Comptoir", Ink).rectTransform, 0, 894, 1120, 3);
+            if (!Ill) UIKit.Place(UIKit.Rect(board, "Comptoir", Ink).rectTransform, 0, 894, 1120, 3);
             endTurn = UIKit.Stretch(UIKit.Node("Fin de journée", board));
             hand = UIKit.Stretch(UIKit.Node("Main", board));
             letterLayer = UIKit.Stretch(UIKit.Node("Lettre", board));
@@ -505,6 +511,7 @@ namespace BureauCarbone
 
         void Background()
         {
+            if (Ill) { IlBackground(); return; }
             Texture2D tex = th.Dots.a > 0 ? Halftone(th.Screen, th.Dots) : s.Era.id == "1840" ? CrumpledPaper(th.Screen) : null;
             if (tex == null) return;
             var img = UIKit.Stretch(UIKit.Node("Fond d’époque", board)).gameObject.AddComponent<RawImage>();
@@ -569,6 +576,7 @@ namespace BureauCarbone
         {
             UIKit.Clear(top);
             if (s.Phase == Phase.End) return;
+            if (Ill) { IlDrawPile(); return; }
             UIKit.LabelAt(top, "Cartes : " + s.Hand.Count(c => !s.CardUsed(c)) + "        Pioche : " + s.Draw.Count + "        Défausse : " + s.Discard.Count,
                 Hand, 30, Ink, 0, 0, 450, 36, TextAnchor.MiddleLeft, FontStyle.Bold);
             var line = UIKit.Rect(top, "Trait", new Color(Ink.r, Ink.g, Ink.b, 0.35f));
@@ -583,6 +591,8 @@ namespace BureauCarbone
             TrackCounter();
             RenderLetter();
             if (s.Phase == Phase.End) return;
+            // 1840 illustré : les voyageurs debout derrière le comptoir ; plus de banc à l’écran (28 nov.)
+            if (Wide && Ill) { IlCounterRow(); return; }
             if (Wide) { RenderCounterRow(); RenderBench(); return; }
             var front = WaitingRoom.Counter(s);
             var queue = s.Waiting.Where(t => !t.OnBench).ToList();
@@ -765,7 +775,7 @@ namespace BureauCarbone
             root.pivot = new Vector2(0.5f, 0.5f);
             root.sizeDelta = new Vector2(w, h);
             // près du comptoir (23 nov.) : le bas de la feuille au niveau du haut du bordereau, entre le bordereau et le voyageur
-            root.anchoredPosition = new Vector2(600, -(BubbleY - 8 - h / 2));
+            root.anchoredPosition = new Vector2(Ill ? MapX + MapW / 2 : 600, -((Ill ? IlCounter.y + 30 : BubbleY) - 8 - h / 2));
             root.localEulerAngles = new Vector3(0, 0, 1.5f);
             if (paperArt != null)
             {
@@ -1083,7 +1093,8 @@ namespace BureauCarbone
         // art : 1960, la pancarte dessinée du monde (son texte est dans le dessin), un peu plus haute que celle en carton
         void Sign(string text, float x, float y, float angle, bool enabled, Action onClick, Art art = null, string tip = null)
         {
-            float h = art != null ? 58 : 48, w = art != null ? h * art.Src.width / art.Src.height : 168;
+            // 1840 illustré (28 nov.) : la pancarte dessinée n'a pas de texte, le jeu l'écrit en Caveat dans sa zone vide (à droite)
+            float h = art != null ? (Ill ? 68 : 58) : (Ill ? 58 : 48), w = art != null ? h * art.Src.width / art.Src.height : (Ill ? 214 : 168);
             var rt = PlaceC(UIKit.Node(text, counter ?? room), x, y, w, h);
             var body = UIKit.Stretch(UIKit.Node("Pancarte", rt));
             body.localEulerAngles = new Vector3(0, 0, angle);
@@ -1091,13 +1102,18 @@ namespace BureauCarbone
             {
                 UIKit.Stretch(UIKit.Rect(body, "Zone", Color.clear, true).rectTransform);
                 UIKit.Stretch(MelissaArt.Image(body, art, 0, 0, w, h, "Dessin").rectTransform);
+                if (Ill)
+                {
+                    var tx = UIKit.LabelAt(body, text, Title, 30, Ink, w * 0.34f, 4, w * 0.62f, h - 8, TextAnchor.MiddleCenter, FontStyle.Bold);
+                    tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 16; tx.resizeTextMaxSize = 30;
+                }
             }
             else
             {
                 UIKit.Stretch(UIKit.Rect(body, "Ombre", new Color(0, 0, 0, 0.2f)).rectTransform, 3, 5, -3, -5);
                 UIKit.Stretch(UIKit.Rect(body, "Bord", Ink, true).rectTransform);
                 UIKit.Stretch(UIKit.Rect(body, "Carton", s.Era.id == "1840" ? Cardboard : Color.white).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
-                UIKit.LabelAt(body, text, Hand, 28, Ink, 6, 2, w - 12, h - 4, TextAnchor.MiddleCenter, FontStyle.Bold);
+                UIKit.LabelAt(body, text, Ill ? Title : Hand, Ill ? 32 : 28, Ink, 6, 2, w - 12, h - 4, TextAnchor.MiddleCenter, FontStyle.Bold);
             }
             // sur une ligne, écrit en entier : le texte rapetisse s'il le faut
             var hv = Hover.On(rt);
@@ -1329,8 +1345,11 @@ namespace BureauCarbone
             int n = shown.Count;
             // 4 tickets tiennent en entier ; au-delà, ils rétrécissent pour rester empilés sans se chevaucher
             float gap = TicketStep - TicketH;
-            float k = n <= 4 ? 1f : Mathf.Min(1f, (HandBottom - HandY - gap * (n - 1)) / (n * TicketH));
-            float th2 = TicketH * k, cx = HandX + TicketW / 2;
+            // 1840 illustré (28 nov.) : les 5 tickets empilés en entier dans la colonne de droite, à la largeur de la colonne
+            if (Ill) gap = 8;
+            float kMax = Ill ? IlHand.width / TicketW : 1f;
+            float k = n <= 4 && !Ill ? 1f : Mathf.Min(kMax, (HandBottom - HandY - gap * (n - 1)) / (n * TicketH));
+            float th2 = TicketH * k, cx = HandX + (Ill ? TicketW * k : TicketW) / 2;
             for (int i = 0; i < n; i++)
             {
                 var c = shown[i];
@@ -2097,6 +2116,7 @@ namespace BureauCarbone
         void RenderCash()
         {
             UIKit.Clear(cash);
+            if (Ill) IlBand();
             if (s.Phase == Phase.End) return;
             if (Desk("calendrier") != null) { RenderCash1960(); return; }
             var a = MelissaArt.Get("panneauG");
@@ -2114,7 +2134,8 @@ namespace BureauCarbone
             // 27 nov. (bloc 3) : à la place du « −2 », l'argent attendu au crayon : trajets préparés, voyages en route, et le
             // « reste » qui sert au contrôle d'achat
             PencilMoney(PanelW + 6, PanelH - 76, 110, 24, 20, TextAnchor.MiddleLeft);
-            int su = s.SuieCount;
+            // 1840 illustré : la Suie a sa pastille en haut à droite
+            int su = Ill ? 0 : s.SuieCount;
             if (su > 0)
             {
                 var blot = UIKit.Shape(cash, "Tache de suie", PanelW + 8, PanelH - 126, 44, 40, new Rect(0, 0, 44, 40));
@@ -2300,7 +2321,7 @@ namespace BureauCarbone
             // Café + « Finir la journée » : un seul bouton, l'étiquette sous la tasse, entre les tickets et la défausse ;
             // la tasse penche au survol
             const float ZoneW = 240, ZoneH = 144, CupW = 88, CupH = 104;
-            var zone = PlaceC(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), 1196, 752, ZoneW, ZoneH);
+            var zone = PlaceC(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), Ill ? 1356 : 1196, Ill ? 726 : 752, ZoneW, ZoneH);
             // playtest du 26 nov. : plus aucun ticket à poser, la tasse appelle doucement (sans texte)
             if (s.Phase == Phase.Day && !s.Hand.Any(c => c.Playable && !s.CardUsed(c))) zone.gameObject.AddComponent<Beckon>();
             UIKit.Stretch(UIKit.Rect(zone, "Zone", Color.clear, true).rectTransform);
@@ -2347,6 +2368,8 @@ namespace BureauCarbone
             CarnetWidget();
 
             // Pile « Défausse » : se soulève au survol, ouvre la fenêtre de la défausse
+            // 1840 illustré : la défausse, petite pile à côté de la pioche (en bas à gauche)
+            if (Ill) { IlDiscardPile(); return; }
             var pile = PlaceC(UIKit.Node("Défausse", endTurn), 1470, 770, 118, 118);
             UIKit.Stretch(UIKit.Rect(pile, "Zone", Color.clear, true).rectTransform);
             var under = UIKit.Shape(pile, "Carte du dessous", 12, 2, 96, 92, new Rect(0, 0, 96, 92));
@@ -2969,7 +2992,7 @@ namespace BureauCarbone
         void CarnetWidget()
         {
             const float w = 60, h = 80;
-            carnetRt = PlaceC(UIKit.Node("Carnet", endTurn), 1132, 790, w, h);
+            carnetRt = PlaceC(UIKit.Node("Carnet", endTurn), Ill ? 1298 : 1132, Ill ? 772 : 790, w, h);
             UIKit.Stretch(UIKit.Rect(carnetRt, "Zone", Color.clear, true).rectTransform);
             var body = UIKit.Stretch(UIKit.Node("Corps", carnetRt)); // c'est lui qui sautille
             var bookArt = Desk("registre_ferme");

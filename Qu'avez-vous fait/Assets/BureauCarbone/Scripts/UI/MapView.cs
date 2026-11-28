@@ -95,7 +95,7 @@ namespace BureauCarbone
         public MapView(Transform parent, float x, float y) : this(parent, x, y, W + 6, H + 6, null) { }
 
         // Le plateau garde son repère 838 x 488 ; il est agrandi pour remplir le cadre (w x h).
-        public MapView(Transform parent, float x, float y, float w, float h, Art drawing, Art legend = null)
+        public MapView(Transform parent, float x, float y, float w, float h, Art drawing, Art legend = null, bool legendRight = false)
         {
             art = drawing;
             frameW = w; frameH = h;
@@ -116,7 +116,8 @@ namespace BureauCarbone
             Inner = UIKit.Place(UIKit.Node("Plateau", Root), offX, offY, W, H);
             Inner.localScale = new Vector3(k, k, 1);
             Inner.gameObject.AddComponent<RectMask2D>();
-            if (art != null) Legend(Root, 16, h - 122 - 16);
+            // 1840 illustré (28 nov.) : la légende en bas à droite (Paris est en bas à gauche)
+            if (art != null) Legend(Root, legendRight ? w - 192 - 16 : 16, h - 122 - 16);
             var hit = UIKit.Rect(Inner, "Zone de clic", new Color(0, 0, 0, 0), true);
             UIKit.Stretch(hit.rectTransform);
             Pointer.On(hit.gameObject).Click = e => Clicked?.Invoke(e);
@@ -145,6 +146,19 @@ namespace BureauCarbone
                 var f = MelissaArt.Map(art, src, 0, 0, frameW, frameH);
                 v.x = (f.x - offX) / k;
                 v.y = (f.y - offY) / k;
+            }
+            foreach (var e in era.troncons) e.points = new List<PointData>();
+        }
+
+        // 1840 illustré (28 nov.) : les villes sur leur place ronde de carte_1840.png (VilleData.xIllustre, yIllustre : fraction de
+        // l'image, qui remplit le cadre) ; les tronçons y vont en courbe (EdgePts).
+        public void FitCitiesToFractions(EpoqueData era)
+        {
+            foreach (var v in era.villes)
+            {
+                if (v.xIllustre <= 0 && v.yIllustre <= 0) continue;
+                v.x = (v.xIllustre * frameW - offX) / k;
+                v.y = (v.yIllustre * frameH - offY) / k;
             }
             foreach (var e in era.troncons) e.points = new List<PointData>();
         }

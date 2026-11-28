@@ -17,6 +17,9 @@ namespace BureauCarbone
         public const float BordereauSouleve = 16f;
         // RÉGLAGE : après avoir quitté le trajet survolé, le temps pour aller cliquer un bordereau soulevé
         public const float BordereauSouleveDelai = 1.6f;
+
+        // RÉGLAGE (1840 illustré, 28 nov.) : le bordereau du comptoir grossit au survol, pour être lisible
+        public const float BordereauSurvolTaille = 1.6f;
         // RÉGLAGE : l'épaisseur du cadre vert d'un véhicule où le voyageur choisi peut monter
         public const float CadreVehiculeEpaisseur = 3f;
         // RÉGLAGE : la couleur de ce cadre
