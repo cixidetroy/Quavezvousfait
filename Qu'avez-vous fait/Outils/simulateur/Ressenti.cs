@@ -31,6 +31,11 @@ namespace BureauCarbone.Sim
         public int RandomCards, NoChoiceGames, NoChoiceDaySum, AwayCards, ChosenDays;
         public int ChosenCards, ChosenUnused, RandomUsed;   // le soir : cartes choisies le matin jamais posées, cartes au hasard posées
         public readonly int[] WeekRandom = new int[4];
+        // 28 nov. (soir), le lundi et le vendredi : la trésorerie de chaque jour ouvert, les achats
+        public readonly double[] MoneyByTurn = new double[12];
+        public int[] MoneyTurnCount = new int[12];
+        public int FirstMondayCanBuy, Spent, LeftAtEnd, ShopGames;
+        public readonly Dictionary<string, int> Bought = new Dictionary<string, int>();
 
         static string P(double a, double b) => b <= 0 ? "  –" : (100.0 * a / b).ToString("0") + " %";
         string G(double a) => (a / Games).ToString("0.0");
@@ -63,6 +68,15 @@ namespace BureauCarbone.Sim
             if (ChosenDays > 0)
                 Console.WriteLine("  REGRETS DU MATIN : cartes choisies jamais posées dans la journée " + P(ChosenUnused, ChosenCards) + " (" + G(ChosenUnused) + " par partie)"
                     + " ; cartes tirées au hasard qui ont servi " + P(RandomUsed, RandomCards));
+            if (ShopGames > 0)
+            {
+                var avg = Enumerable.Range(1, 9).Where(t => MoneyTurnCount[t] > 0).Select(t => (t, m: MoneyByTurn[t] / MoneyTurnCount[t])).ToList();
+                var low = avg.OrderBy(x => x.m).First();
+                Console.WriteLine("  ARGENT : trésorerie au matin des jours ouverts " + string.Join(" · ", avg.Select(x => "J" + x.t + " " + x.m.ToString("0")))
+                    + " F ; le plus bas : J" + low.t + " (" + low.m.ToString("0") + " F)");
+                Console.WriteLine("  ACHATS : le premier lundi, un achat possible dans " + P(FirstMondayCanBuy, ShopGames) + " des parties ; dépensé " + G(Spent) + " F par partie, il reste " + G(LeftAtEnd) + " F à la fin");
+                Console.WriteLine("  les plus achetés (part des parties) : " + string.Join(" · ", Bought.OrderByDescending(kv => kv.Value).Take(8).Select(kv => kv.Key + " " + P(kv.Value, ShopGames))));
+            }
             Console.WriteLine("  billets du soir pris " + G(EveningTaken) + ", jamais posés ensuite " + G(EveningNeverPlayed)
                 + " · jours où l'argent manque pour un ticket utile " + G(MoneyShort) + " · argent le plus bas de la partie " + (MinMoneySum / (double)Games).ToString("0") + " F");
         }
@@ -77,6 +91,8 @@ namespace BureauCarbone.Sim
         public bool CleanEvening;         // au billet du soir, préférer un ticket qui ne fume pas
         public bool CleanHand;            // main choisie : prendre le ticket à l'heure qui fume le moins (joueur soigneux)
         public int Mulligan;              // une fois par jour : défausser une carte et en piocher une (1 : une Suie aussi ; 2 : jamais une Suie)
+        public int Shop;                  // 28 nov. (soir) : 0 n'achète rien ; 1 pressé (tentations, Caisse en fer) ; 2 soigneux (contre la Suie, ramoneur)
+        bool firstMonday = true;
         readonly HashSet<int> played = new HashSet<int>(), eveningCards = new HashSet<int>();
         readonly Dictionary<Card, Traveler> usedFor = new Dictionary<Card, Traveler>();
         int minMoney = 999;
@@ -86,8 +102,18 @@ namespace BureauCarbone.Sim
         {
             F.Games++;
             int guard = 0;
+            if (Shop > 0) F.ShopGames++;
             while (s.Phase != Phase.End && guard++ < 100)
             {
+                if (s.Phase == Phase.Monday)
+                {
+                    if (Shop > 0 && firstMonday && s.Proposals.Any(p => p.Price <= s.Money)) F.FirstMondayCanBuy++;
+                    firstMonday = false;
+                    if (Shop > 0) Boutique.AutoShop(s, Shop == 2);
+                    DayFlow.Night(s);
+                    continue;
+                }
+                if (s.Phase == Phase.Day && s.Turn < 12) { F.MoneyByTurn[s.Turn] += s.Money; F.MoneyTurnCount[s.Turn]++; }
                 if (s.Phase == Phase.Day) Day(s, st);
                 else if (s.Phase == Phase.Evening || s.Phase == Phase.Deck)
                 {
@@ -96,6 +122,7 @@ namespace BureauCarbone.Sim
                         var pick = s.EveningPicks.OrderBy(c => CleanEvening ? c.Smoke : 0).ThenByDescending(c => c.Seats * c.Speed).First();
                         if (DayFlow.ChooseEvening(s, pick).Ok) { F.EveningTaken++; eveningCards.Add(pick.Uid); }
                     }
+                    if (Shop > 0 && Boutique.Shopping(s)) Boutique.AutoShop(s, Shop == 2);
                     if (s.Atelier != null)
                     {
                         if (BuyClean && s.SuieCount > 0 && s.Money >= 5)
@@ -110,6 +137,13 @@ namespace BureauCarbone.Sim
                 }
             }
             if (noChoice > 0) { F.NoChoiceGames++; F.NoChoiceDaySum += noChoice; }
+            if (Shop > 0)
+            {
+                F.Spent += s.Purchases.Sum(p => p.price);
+                F.LeftAtEnd += s.Money;
+                foreach (var n in s.Purchases.Select(p => p.name.StartsWith("Ligne") ? "Ligne " + p.name.Substring(6) : p.name).Distinct())
+                    F.Bought[n] = (F.Bought.TryGetValue(n, out var k) ? k : 0) + 1;
+            }
             F.EveningNeverPlayed += eveningCards.Count(u => !played.Contains(u));
             F.MinMoneySum += Math.Max(0, minMoney);
             foreach (var kv in s.Outcomes)
@@ -385,6 +419,13 @@ namespace BureauCarbone.Sim
                     Go("P6 en jeu, sans primes, pressé, un ticket par tronçon", (e, d) => NoPrimes(e));
                     Go("P6 en jeu, sans primes, soigneux, un ticket fait plusieurs tronçons (avant)", (e, d) => { NoPrimes(e); e.unTronconParTicket = false; }, r => { r.CleanHand = true; r.CleanEvening = true; });
                     Go("P6 en jeu, sans primes, soigneux, un ticket par tronçon", (e, d) => NoPrimes(e), r => { r.CleanHand = true; r.CleanEvening = true; });
+                    break;
+                case "argent":
+                    // 28 nov. (soir) : le lundi, le vendredi et l'argent, avec le deck modeste (le JSON tel quel)
+                    Go("sans achats, joueur pressé", null);
+                    Go("joueur pressé, achète (tentations, Caisse en fer)", null, r => r.Shop = 1);
+                    Go("joueur soigneux, achète (contre la Suie, ramoneur)", null, r => { r.Shop = 2; r.CleanHand = true; r.CleanEvening = true; });
+                    Go("joueur soigneux, achète, avec les primes (comparaison)", (e, d) => e.sansPrimes = false, r => { r.Shop = 2; r.CleanHand = true; r.CleanEvening = true; });
                     break;
                 case "main2":
                     Go("valeurs actuelles, main choisie, joueur soigneux (tickets et billet du soir propres)", null, r => { r.CleanHand = true; r.CleanEvening = true; });
