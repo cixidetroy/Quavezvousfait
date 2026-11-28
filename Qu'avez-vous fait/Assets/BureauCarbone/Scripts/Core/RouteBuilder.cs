@@ -41,6 +41,9 @@ namespace BureauCarbone
         public int Arrival;    // le soir où il arrive
         public bool OnTime;
         public int Spare;      // places qui restent après lui
+        // 28 nov. (un ticket par tronçon) : le ticket ne va que jusqu'à une gare sur le chemin (Station), pas jusqu'à sa ville
+        public bool Partial;
+        public string Station; // la gare d'arrivée du ticket (sa ville, ou l'étape)
     }
 
     // Pose des cartes sur la carte et montée des voyageurs. On pose un ticket sur n'importe quel tronçon, dans l'ordre qu'on
@@ -177,7 +180,8 @@ namespace BureauCarbone
         }
 
         static bool Usable(GameState s, Card card) => card != null && card.Kind == CardKind.Transport && !s.CardUsed(card);
-        static int Reachable(GameState s, Card card) => Math.Max(1, card.Speed + (s.ExpressNext ? 1 : 0));
+        // Combien de tronçons un ticket fait d'un coup : sa vitesse ; en 1840 (unTronconParTicket, 28 nov.), un seul.
+        static int Reachable(GameState s, Card card) => s.OneLegPerTicket ? 1 : Math.Max(1, card.Speed + (s.ExpressNext ? 1 : 0));
 
         // Les villes qu'on peut viser avec ce ticket : pour chacune, le plus court chemin depuis le point de départ le plus naturel.
         public static System.Collections.Generic.List<CardFit> CityFits(GameState s, Card card)
@@ -242,7 +246,16 @@ namespace BureauCarbone
                 if (a.Prepend) continue;
                 if (a.Route == null ? a.From != here : a.Route.Start != here) continue;
                 var reach = Reach(s, a.From, type, Reachable(s, card), a.Blocked);
-                if (!reach.TryGetValue(t.Ville, out var path) || path.Count == 0) continue;
+                bool partial = false;
+                if (!reach.TryGetValue(t.Ville, out var path) || path.Count == 0)
+                {
+                    // un ticket par tronçon (1840) : le premier tronçon du plus court chemin de son type vers sa ville
+                    if (!s.OneLegPerTicket) continue;
+                    var far = Reach(s, a.From, type, 99, a.Blocked);
+                    if (!far.TryGetValue(t.Ville, out var whole) || whole.Count == 0) continue;
+                    path = whole.Take(Reachable(s, card)).ToList();
+                    partial = true;
+                }
                 var f = FromPath(s, card, a, path);
                 if (!f.Ok) { lastWhy = f.Why; continue; }
                 int through = a.Route == null ? 0 : a.Route.Pax.Where(p => Stop(a.Route, p) == a.Route.Legs.Count).Sum(p => p.Places);
@@ -250,8 +263,12 @@ namespace BureauCarbone
                 if (a.Route != null && Enumerable.Range(0, a.Route.Legs.Count).Any(i => Seats(a.Route, i) + t.Places > a.Route.Legs[i].Card.Seats))
                 { lastWhy = "plus de place sur le trajet"; continue; }
                 int arrival = f.Dep + f.Days - 1;
-                if (best == null || arrival < best.Arrival || (arrival == best.Arrival && f.Path.Count < best.Fit.Path.Count))
-                    best = new TicketOffer { Ok = true, Fit = f, Arrival = arrival, OnTime = arrival <= t.Delai, Spare = card.Seats - through - t.Places };
+                // jusqu'à sa ville d'abord ; puis l'arrivée la plus tôt ; puis le moins de tronçons
+                bool better = best == null || (best.Partial && !partial)
+                    || (best.Partial == partial && (arrival < best.Arrival || (arrival == best.Arrival && f.Path.Count < best.Fit.Path.Count)));
+                if (better)
+                    best = new TicketOffer { Ok = true, Fit = f, Arrival = arrival, OnTime = !partial && arrival <= t.Delai, Spare = card.Seats - through - t.Places,
+                        Partial = partial, Station = f.To };
             }
             if (best != null) return best;
 
@@ -272,10 +289,19 @@ namespace BureauCarbone
             if (o == null || !o.Ok) return Result.No(o?.Why);
             var res = Apply(s, card, o.Fit);
             if (!res.Ok) return res;
+            if (o.Partial) return res;   // une étape : il montera quand le trajet ira jusqu'à sa ville
             var r = s.Routes.FirstOrDefault(x => x.Legs.Any(l => l.Card == card));
             if (r == null || r.Pax.Contains(t)) return res;   // une correspondance : il est déjà monté avec les autres
             var b = Board(s, t, r);
             return b.Ok ? Result.Yes(res.Message + " " + b.Message) : res;
+        }
+
+        // 28 nov. (le joueur fait monter) : le ticket se pose sur le chemin de l'offre, sans faire monter le voyageur.
+        public static Result PlaceOffer(GameState s, Card card, Traveler t)
+        {
+            var o = OfferFor(s, card, t);
+            if (o == null || !o.Ok) return Result.No(o?.Why);
+            return Apply(s, card, o.Fit);
         }
 
         // Le bout du tronçon le plus proche de Bruxelles (en nombre de tronçons) : le sens du morceau de trajet posé à part.

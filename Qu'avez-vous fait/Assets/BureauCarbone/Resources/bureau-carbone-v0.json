@@ -62,6 +62,7 @@
                          "cartesGardees":  0,
                          "trajetsRestent":  false,
                          "mainChoisie":  true,
+                         "unTronconParTicket":  true,
                          "comptoirEntier":  true,
                          "style1840":  "illustre",
                         "titre":  "Agence Vandermeulen · Bruxelles",

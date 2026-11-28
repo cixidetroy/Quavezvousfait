@@ -99,7 +99,7 @@ namespace BureauCarbone.Sim
             if (r != null) { RouteBuilder.Board(s, t, r); return; }
             // un ticket de la main
             var offers = s.FreeHand.Where(c => c.Kind == CardKind.Transport).Select(c => (c, o: RouteBuilder.OfferFor(s, c, t)))
-                .Where(p => p.o != null && p.o.Ok && (late || p.o.OnTime)).ToList();
+                .Where(p => p.o != null && p.o.Ok && !p.o.Partial && (late || p.o.OnTime)).ToList();
             if (offers.Count == 0) return;
             var best = offers.OrderBy(p => p.o.OnTime ? 0 : 1).ThenBy(p => p.c.Cost).ThenBy(p => p.o.Arrival).ThenByDescending(p => p.o.Spare).First();
             // en retard : seulement si ça rapporte (billet moins frais)

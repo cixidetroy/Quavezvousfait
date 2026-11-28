@@ -46,8 +46,11 @@ namespace BureauCarbone
             string text;
             if (o.Ok)
             {
-                string when = o.OnTime ? "à l’heure" : "<color=#" + ColorUtility.ToHtmlStringRGB(DueRed) + ">en retard</color>";
-                text = "arrive " + s.Era.Weekday(o.Arrival) + " soir\n" + when + (o.Spare > 0 ? " · +" + RouteBuilder.Places(o.Spare) : "");
+                // 28 nov. (soir) : la gare d'arrivée et le jour ; une étape (un ticket par tronçon) : « puis un autre ticket »
+                string when = o.Partial ? "puis un autre ticket"
+                    : o.OnTime ? "à l’heure" : "<color=#" + ColorUtility.ToHtmlStringRGB(DueRed) + ">en retard</color>";
+                text = s.Era.NomVille(o.Station) + " · " + s.Era.Weekday(o.Arrival) + " soir\n" + when
+                    + (!o.Partial && o.Spare > 0 ? " · +" + RouteBuilder.Places(o.Spare) : "");
             }
             else text = o.Why;
             float w = ticket.sizeDelta.x, h = ticket.sizeDelta.y;

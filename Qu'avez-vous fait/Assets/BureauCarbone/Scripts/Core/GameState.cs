@@ -291,6 +291,7 @@ namespace BureauCarbone
 
         // ---- « choisir sa main » (28 nov., 1840) : le matin, la main se compose dans tout le deck.
         public bool ChosenHand => Era != null && Era.mainChoisie;
+        public bool OneLegPerTicket => Era != null && Era.unTronconParTicket;
         public bool Composing;                                     // le matin, guichet fermé : le joueur compose sa main
         public readonly HashSet<Card> AtRandom = new HashSet<Card>(); // les cartes tirées au hasard ce matin (à cause de la Suie)
         // Un ticket parti avec son véhicule : le jour où il redevient disponible (le matin qui suit l'arrivée du véhicule).

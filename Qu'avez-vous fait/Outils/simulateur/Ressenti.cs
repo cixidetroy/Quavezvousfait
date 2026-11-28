@@ -209,7 +209,7 @@ namespace BureauCarbone.Sim
                 .Where(p => p.k.Ok && !p.k.WrongCity && (late || p.k.OnTime)).Select(p => p.x).FirstOrDefault();
             if (r != null) { RouteBuilder.Board(s, t, r); return true; }
             var offers = s.FreeHand.Where(c => c.Kind == CardKind.Transport).Select(c => (c, o: RouteBuilder.OfferFor(s, c, t)))
-                .Where(p => p.o != null && p.o.Ok && (late || p.o.OnTime)).ToList();
+                .Where(p => p.o != null && p.o.Ok && !p.o.Partial && (late || p.o.OnTime)).ToList();
             if (offers.Count > 0)
             {
                 var best = offers.OrderBy(p => p.o.OnTime ? 0 : 1).ThenBy(p => p.c.Cost).ThenBy(p => p.o.Arrival).ThenByDescending(p => p.o.Spare).First();
@@ -378,6 +378,13 @@ namespace BureauCarbone.Sim
                     Go("P6, sans primes, soigneux, 1 carte au hasard pour 2 Suie", (e, d) => { Proposals.P6(e, d); NoPrimes(e); }, r => { r.CleanHand = true; r.CleanEvening = true; });
                     Go("P6, sans primes, pressé, 1 carte au hasard pour 2 Suie", (e, d) => { Proposals.P6(e, d); NoPrimes(e); });
                     ReglageMain.SuieParHasard = 1;
+                    break;
+                case "troncon":
+                    // 28 nov. (soir) : un ticket par tronçon (le JSON est déjà en P6 ; sans primes), comparé à l'ancienne règle
+                    Go("P6 en jeu, sans primes, pressé, un ticket fait plusieurs tronçons (avant)", (e, d) => { NoPrimes(e); e.unTronconParTicket = false; });
+                    Go("P6 en jeu, sans primes, pressé, un ticket par tronçon", (e, d) => NoPrimes(e));
+                    Go("P6 en jeu, sans primes, soigneux, un ticket fait plusieurs tronçons (avant)", (e, d) => { NoPrimes(e); e.unTronconParTicket = false; }, r => { r.CleanHand = true; r.CleanEvening = true; });
+                    Go("P6 en jeu, sans primes, soigneux, un ticket par tronçon", (e, d) => NoPrimes(e), r => { r.CleanHand = true; r.CleanEvening = true; });
                     break;
                 case "main2":
                     Go("valeurs actuelles, main choisie, joueur soigneux (tickets et billet du soir propres)", null, r => { r.CleanHand = true; r.CleanEvening = true; });

@@ -140,6 +140,8 @@ namespace BureauCarbone
         // 28 nov. (« choisir sa main ») : le matin, on choisit sa main dans tout son deck ; chaque Suie tire une carte au hasard.
         // Plus de pioche ni de défausse ; la Suie ne prend plus de place dans la main. Réglages : ReglageMain (GameState.cs).
         public bool mainChoisie;
+        // 28 nov. (soir) : un ticket ne se pose que sur un seul tronçon ; la vitesse ne donne plus que les jours du tronçon.
+        public bool unTronconParTicket;
         // A : toute la journée au comptoir. Tous les bordereaux côte à côte, « Attendez un peu » retiré ; le soir, ceux qui ne
         // peuvent plus arriver à l'heure partent (refusés), les autres restent pour le lendemain.
         public bool comptoirEntier;

@@ -311,7 +311,7 @@ namespace BureauCarbone.Tests
         [Test]
         public void MessengerReachesEveryCityButLondon()
         {
-            var s = New1840();
+            var s = New1840(plusieursTroncons: true);
             var m = DayFlow.MakeCard(s, "cavalier");
             s.Deck.Add(m); s.Hand.Add(m);
             var reach = RouteBuilder.CityFits(s, m).Where(f => f.From == "bru").Select(f => f.Target).ToList();
@@ -330,7 +330,7 @@ namespace BureauCarbone.Tests
         [Test]
         public void OneTicketCoversSeveralLegs()
         {
-            var s = New1840();
+            var s = New1840(plusieursTroncons: true);
             var m = DayFlow.MakeCard(s, "cavalier");
             s.Deck.Add(m); s.Hand.Add(m);
             var far = RouteBuilder.CityFits(s, m).Where(f => f.From == "bru" && f.Path.Count >= 2).OrderByDescending(f => f.Path.Count).First();
@@ -347,6 +347,46 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(RouteBuilder.Cut(s, r, r.Legs.Count - 1).Ok);
             Assert.AreEqual(0, s.Routes.Count, "retiré, le ticket part en entier");
             Assert.IsFalse(s.CardUsed(m));
+        }
+
+        // 28 nov. (soir) : en 1840, un ticket ne fait qu'un tronçon. Le cavalier depuis Bruxelles ne va qu'aux villes voisines ;
+        // pour un voyageur plus loin, le ticket propose l'étape (« Anvers, puis un autre ticket ») ; deux voiliers emmènent
+        // les Janssens à Londres en 3 jours ; poser un ticket ne fait plus monter personne.
+        [Test]
+        public void OneTicketPerLegIn1840()
+        {
+            var s = New1840();
+            Assert.IsTrue(s.OneLegPerTicket);
+            var cav = DayFlow.MakeCard(s, "cavalier");
+            s.Deck.Add(cav); s.Hand.Add(cav);
+            var reach = RouteBuilder.CityFits(s, cav).Where(f => f.From == "bru").ToList();
+            Assert.IsTrue(reach.All(f => f.Path.Count == 1), "un seul tronçon par ticket");
+            CollectionAssert.AreEquivalent(s.Era.troncons.Where(e => e.type == "road" && e.Touche("bru")).Select(e => e.Autre("bru")).Distinct().ToList(),
+                reach.Select(f => f.Target).Distinct().ToList(), "les villes voisines par la route");
+
+            // les Janssens : Londres, 4 places, par l'eau (canal jusqu'à Anvers, puis la mer)
+            var cas = s.Era.cas.First(c => c.cle == "D15");
+            var jan = new Traveler { Uid = s.NextUid(), Cas = cas, Prime = cas.prime, Arrived = s.Day, Delai = cas.Echeance(s.Day) };
+            s.Waiting.Add(jan);
+            var v1 = DayFlow.MakeCard(s, "voilier"); var v2 = DayFlow.MakeCard(s, "voilier");
+            s.Deck.Add(v1); s.Hand.Add(v1); s.Deck.Add(v2); s.Hand.Add(v2);
+            var o1 = RouteBuilder.OfferFor(s, v1, jan);
+            Assert.IsTrue(o1.Ok && o1.Partial, "le voilier ne va que jusqu'à une étape");
+            Assert.AreEqual("anv", o1.Station);
+            Assert.IsFalse(o1.OnTime);
+            Assert.IsTrue(RouteBuilder.PlaceOffer(s, v1, jan).Ok);
+            Assert.IsFalse(s.Routes[0].Pax.Contains(jan), "poser ne fait pas monter");
+            var o2 = RouteBuilder.OfferFor(s, v2, jan);
+            Assert.IsTrue(o2.Ok && !o2.Partial, "le second voilier prolonge le trajet jusqu'à Londres");
+            Assert.AreEqual("lon", o2.Station);
+            Assert.IsTrue(o2.OnTime, "à l'heure : 1 + 2 jours, dans sa fenêtre de 4");
+            Assert.AreEqual(s.Day + 2, o2.Arrival);
+            Assert.IsTrue(RouteBuilder.PlaceOffer(s, v2, jan).Ok);
+            Assert.AreEqual(1, s.Routes.Count, "un seul trajet, deux tickets");
+            Assert.AreEqual(2, s.Routes[0].Legs.Count);
+            Assert.IsFalse(s.Routes[0].Pax.Contains(jan));
+            Assert.IsTrue(RouteBuilder.Board(s, jan, s.Routes[0]).Ok, "le joueur le fait monter");
+            Assert.AreEqual("lon", RouteBuilder.StopCity(s.Routes[0], jan));
         }
 
         // 24 nov. : on pose les tronçons dans l'ordre qu'on veut ; les morceaux qui se touchent se raccordent
@@ -766,10 +806,12 @@ namespace BureauCarbone.Tests
 
         // Sans tirage : chaque cas vient le jour de son champ « jour » (les tests de règles ont besoin de savoir qui est là).
         // trombone et trajet laissé (piste D) coupés le 27 nov. : les tests de ces règles les rallument avec pisteD
-        static GameState New1840(bool pisteD = false, bool pioche = false)
+        static GameState New1840(bool pisteD = false, bool pioche = false, bool plusieursTroncons = false)
         {
             var d = RealData();
             d.Epoque("1840").tirage = null;
+            // 28 nov. (soir) : un ticket par tronçon ; les tests de l'ancienne règle (un ticket sur plusieurs tronçons) la remettent
+            if (plusieursTroncons) d.Epoque("1840").unTronconParTicket = false;
             // 28 nov. : la main se choisit (mainChoisie) ; les tests de l'ancienne pioche (trombone, trajet laissé, Télégraphe) la remettent
             if (pisteD || pioche) d.Epoque("1840").mainChoisie = false;
             if (pisteD) { d.Epoque("1840").cartesGardees = 1; d.Epoque("1840").trajetsRestent = true; }
