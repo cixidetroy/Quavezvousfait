@@ -33,7 +33,9 @@ namespace BureauCarbone
         // il rentre dans son ticket en tant de secondes ; sur la carte, il ne penche pas plus que tant de degrés
         public const float VehiculeRoule = 0.5f;
         public const float VehiculeRentre = 0.25f;
-        public const float VehiculePenteMax = 35f;
+        public const float VehiculePenteMax = 20f;   // 29 nov. : 20° (avant 35°), assez pour des chevaux et un piéton
+        // RÉGLAGE (29 nov.) : la hauteur d'un véhicule plus haut que large (le Messager) dans sa case de 42 × 28 (avant : 26, il devenait minuscule)
+        public const float VehiculeHautMax = 38f;
         // RÉGLAGE (28 nov. (écran final)) : à partir de tant de Suie, la vue par la fenêtre (et celle de la fin de semaine) est enfumée
         public const int VueFumeeSeuil = 6;
         // RÉGLAGE : l'épaisseur du cadre vert d'un véhicule où le voyageur choisi peut monter
@@ -90,7 +92,7 @@ namespace BureauCarbone
         // RÉGLAGE : la croix au crayon sur le jour qui se termine (durée du tracé)
         public const float CroixDuree = 0.4f;
         // RÉGLAGE : le bilan de la nuit reste affiché tant de secondes (un clic le ferme avant)
-        public const float BilanNuitDuree = 5f;
+        public const float BilanNuitDuree = 3.5f;   // 29 nov. : moins de texte, moins long (avant : 5)
         // RÉGLAGE : la taille de l'écriture du bilan de la nuit
         public const int BilanNuitTaille = 28;
 

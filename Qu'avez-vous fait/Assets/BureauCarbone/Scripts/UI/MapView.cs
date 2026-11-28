@@ -863,7 +863,10 @@ namespace BureauCarbone
             {
                 // 1960 : le petit véhicule dessiné, de profil, sans cadre (la zone reste cliquable)
                 UIKit.Stretch(UIKit.Rect(veh, "Zone", Color.clear, true).rectTransform);
-                float k2 = Mathf.Min(46f / side.Src.width, 26f / side.Src.height);
+                // 29 nov. : un dessin plus haut que large (le Messager, un piéton) se règle par sa hauteur : il dépasse un peu de la case
+                // vers le haut au lieu de devenir minuscule (RÉGLAGE : Reglages.VehiculeHautMax)
+                bool tall = side.Src.height > side.Src.width;
+                float k2 = Mathf.Min((tall ? 60f : 46f) / side.Src.width, (tall ? Reglages.VehiculeHautMax : 26f) / side.Src.height);
                 float dw = side.Src.width * k2, dh = side.Src.height * k2;
                 MelissaArt.Image(veh, side, (42 - dw) / 2, 25 - dh, dw, dh, "Dessin");
             }
