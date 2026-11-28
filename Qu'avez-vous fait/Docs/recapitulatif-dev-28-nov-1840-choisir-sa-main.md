@@ -74,5 +74,5 @@ Ce que ça dit :
 
 ## À la fin
 
-- **Tests** : le code du jeu et les tests compilent (vérifié hors d'Unity). Les tests Unity ne sont pas encore lancés : Unity est ouvert. Nouveaux tests : `MorningHandIsChosenAndSuieDealsAtRandom`, `TicketComesBackTheMorningAfterItsVehicleArrives` (règles), `ChoosingTheHandInTheMorning` (écran, captures `main-1-casier`, `main-2-lettre`, `main-3-guichet-ouvert`). Les anciens tests de la pioche (trombone, trajet laissé, Télégraphe) gardent l'ancienne règle (`New1840(pioche: true)`).
+- **Tests** : tous verts (83 de règles, 8 d'écran). Trois tests ont dû être ajustés : l'accueil ouvre le guichet avant de finir la journée ; le test souris prend un voyageur d'une ville sans eau ; le tirage des dossiers admet des jours courts aux jours 8 et 9 (le hasard a changé). Nouveaux tests : `MorningHandIsChosenAndSuieDealsAtRandom`, `TicketComesBackTheMorningAfterItsVehicleArrives` (règles), `ChoosingTheHandInTheMorning` (écran, captures `main-1-casier`, `main-2-lettre`, `main-3-guichet-ouvert`). Les anciens tests de la pioche (trombone, trajet laissé, Télégraphe) gardent l'ancienne règle (`New1840(pioche: true)`).
 - Rien n'est poussé.
