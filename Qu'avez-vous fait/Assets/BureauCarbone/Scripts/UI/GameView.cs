@@ -68,7 +68,7 @@ namespace BureauCarbone
         Font Hand => FontLib.Get(FontLib.Caveat);
         // 28 nov. (écran final) : en 1840 illustré, l'écriture à la main reste en Caveat Regular, sans gras ajouté
         FontStyle HandStyle => Ill ? FontStyle.Normal : FontStyle.Bold;
-        bool Playing => s != null && s.Phase == Phase.Day && hold.Anim < 0 && !fading && !nightFlow && !boardFx && modal == null && s.Peek.Count == 0;
+        bool Playing => s != null && s.Phase == Phase.Day && !s.Composing && hold.Anim < 0 && !fading && !nightFlow && !boardFx && modal == null && s.Peek.Count == 0;
         Card armed;            // une action qui attend sa cible (Porte-voix : clique la personne)
         Workshop purging;      // le jeudi : la liste du deck est ouverte pour épurer
 
@@ -491,6 +491,8 @@ namespace BureauCarbone
         void RenderAll()
         {
             if (s == null || map == null) return;
+            // choisir sa main (28 nov.) : seul l'écran illustré a le casier ; ailleurs, la main se compose toute seule
+            if (s.Composing && !Ill) DayFlow.AutoCompose(s);
             RenderTop();
             RenderMap();
             RenderRoom();
@@ -1295,6 +1297,8 @@ namespace BureauCarbone
 
         public void ClickPerson(Traveler t)
         {
+            // le matin, guichet fermé (28 nov.) : un clic sur le bordereau ouvre seulement sa lettre
+            if (Ill && ChoosingNow && s.Waiting.Contains(t)) { selPax = t; reopened = t; lettersRead.Add(t); letterOpen = true; hoverPax = null; RenderAll(); return; }
             if (!Playing) return;
             selCard = null; hold.Card = null;
             if (armed != null) { var a = armed; armed = null; Apply(DayFlow.PlayAction(s, a, t)); return; }
@@ -1357,6 +1361,7 @@ namespace BureauCarbone
         {
             UIKit.Clear(hand);
             if (s.Phase == Phase.End) return;
+            if (Choosing && Ill) { IlComposeHand(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.)
             // 24 nov. : un ticket posé quitte la main (il revient si on le retire du trajet)
             var shown = s.Hand.Where(x => !s.CardUsed(x)).ToList();
             int n = shown.Count;

@@ -220,6 +220,82 @@ namespace BureauCarbone.Tests
             Shot("illustre-6-fin-de-semaine");
         }
 
+        // 28 nov. (« choisir sa main ») : le matin, guichet fermé, le casier à billets et la main à composer ; 3 Suie = 3 cartes au
+        // hasard ; une lettre se lit pendant le choix ; « Ouvrir le guichet » fait venir les voyageurs.
+        // Captures : main-1-casier, main-2-lettre, main-3-guichet-ouvert.
+        [UnityTest]
+        public IEnumerator ChoosingTheHandInTheMorning()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            yield return null;
+            var s = v.State;
+            Assume.That(s.Era.Illustre && s.ChosenHand, "1840 illustré, main choisie");
+            Assert.IsTrue(v.ComposingHand, "le premier matin : on compose sa main");
+            Assert.IsNotNull(v.FindByName("Casier à billets"));
+            Assert.IsNotNull(v.FindByName("Guichet fermé"));
+
+            // 3 Suie : le lendemain, 3 cartes tirées au hasard
+            DayFlow.FillHand(s);   // (rien n'est posé : pas de fumée en plus)
+            v.OpenCounterButton();
+            Assert.IsFalse(s.Composing);
+            for (int i = 0; i < 3; i++) s.Gain(s.MakeSuie());
+            v.EndDay();
+            yield return ThroughTheNight(v, null);
+            for (int i = 0; i < 5 && s.Phase != Phase.Day; i++) { v.GoToBed(); yield return ThroughTheNight(v, null); }
+            Assert.AreEqual(Phase.Day, s.Phase);
+            Assert.IsTrue(v.ComposingHand);
+            Assert.AreEqual(3, s.AtRandom.Count, "1 Suie = 1 carte au hasard");
+            Assert.IsTrue(s.Hand.All(c => c.Playable), "pas de carte Suie dans la main");
+            foreach (var t in s.Waiting)
+                Assert.IsNull(v.FindByName("Portrait de " + t.Who), "guichet fermé : pas de portraits");
+            Assert.IsNotNull(v.FindByName("Bordereau de " + s.Waiting[0].Who), "les bordereaux sont sur le comptoir");
+            Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
+
+            // un clic sur une case : le ticket rejoint la main ; un clic sur lui le repose
+            var pick = s.Available.First(c => c.Kind == CardKind.Transport);
+            v.PickTicket(pick);
+            Assert.IsTrue(s.Hand.Contains(pick));
+            v.PutTicketBack(pick);
+            Assert.IsFalse(s.Hand.Contains(pick));
+            v.PutTicketBack(s.AtRandom.First());
+            Assert.AreEqual(3, s.AtRandom.Count(c => s.Hand.Contains(c)), "une carte au hasard ne se repose pas");
+            v.PickTicket(pick);
+            v.OpenCounterButton();
+            Assert.IsTrue(v.ComposingHand, "la main n'est pas complète : le guichet reste fermé");
+            for (int i = 0; i < 20; i++) yield return null;
+            Shot("main-1-casier");
+
+            // la lettre se lit pendant le choix
+            var t0 = s.Waiting.First();
+            v.ClickPerson(t0);
+            yield return null;
+            Assert.IsTrue(v.LetterOpen, "un clic sur le bordereau ouvre la lettre");
+            for (int i = 0; i < 10; i++) yield return null;
+            Shot("main-2-lettre");
+            v.Escape();
+            for (int i = 0; i < 30; i++) yield return null;
+            Assert.IsFalse(v.LetterOpen);
+            Assert.IsTrue(v.ComposingHand, "on choisit toujours");
+
+            // la main complète : « Ouvrir le guichet »
+            v.PickTicket(s.Available.First());
+            Assert.AreEqual(s.HandTarget, s.Hand.Count);
+            v.OpenCounterButton();
+            Assert.IsFalse(v.ComposingHand, "le guichet est ouvert");
+            Assert.IsFalse(s.Composing);
+            for (int i = 0; i < 20; i++) yield return null;
+            Assert.IsNull(v.FindByName("Casier à billets"), "le casier laisse la place à la fenêtre et aux pancartes");
+            Assert.IsNotNull(v.FindByName("Portrait de " + t0.Who), "les voyageurs sont arrivés");
+            Shot("main-3-guichet-ouvert");
+        }
+
         // Triche F8 / Maj+F8 : passer d'une époque à l'autre ; le sort des familles décide de leur variante.
         [UnityTest]
         public IEnumerator CheatCodeChangesEra()
@@ -258,6 +334,9 @@ namespace BureauCarbone.Tests
         // Comme un joueur : pour chaque voyageur, une carte posée au clic sur un tronçon depuis Bruxelles, puis le voyageur au clic sur le trajet.
         static void PlayDay(GameView v, GameState s)
         {
+            // main choisie (28 nov.) : le matin, guichet fermé, on compose sa main puis on ouvre le guichet
+            if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); }
+            if (s.Composing) { DayFlow.AutoCompose(s); v.Refresh(); }
             // refonte de 1840 (comptoir entier) : on lit les lettres de tous les voyageurs du jour, l'une après l'autre
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
             Assert.IsFalse(v.LetterOpen, "toutes les lettres sont lues");

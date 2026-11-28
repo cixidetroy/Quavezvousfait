@@ -236,6 +236,7 @@ namespace BureauCarbone.Tests
             yield return null;
             var s = v.State;
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            if (s.Composing) { DayFlow.AutoCompose(s); v.Refresh(); }   // main choisie (28 nov.) : composée, guichet ouvert
             var cav = DayFlow.MakeCard(s, "cavalier");
             s.Deck.Add(cav); s.Hand.Add(cav);
             s.Money += 20;

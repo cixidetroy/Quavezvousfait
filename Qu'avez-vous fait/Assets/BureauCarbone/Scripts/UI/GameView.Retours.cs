@@ -110,7 +110,9 @@ namespace BureauCarbone
             if (cg == null) cg = rt.gameObject.AddComponent<CanvasGroup>();   // (pas de ?? : Unity a ses propres « null »)
             float alpha = cg.alpha;
             cg.alpha = 0;
-            var from = LocalOf(top) + new Vector2(40, 0);   // le compteur « Pioche » en haut de la main
+            // la pile (le hasard), ou la case du casier d'où l'on vient de la prendre (main choisie, 28 nov.)
+            var from = pickFrom.TryGetValue(c, out var pf) ? pf : LocalOf(top) + new Vector2(40, 0);
+            pickFrom.Remove(c);
             ctl.StartCoroutine(FlyCard(c, from, () => rt != null ? LocalOf(rt) : (Vector2?)null, arriving++ * Reglages.CarteVolEcart + 0.15f,
                 () => { if (cg != null) cg.alpha = alpha; }));
         }

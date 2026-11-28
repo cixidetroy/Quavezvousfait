@@ -76,5 +76,13 @@ namespace BureauCarbone
         public const float BilanNuitDuree = 5f;
         // RÉGLAGE : la taille de l'écriture du bilan de la nuit
         public const int BilanNuitTaille = 28;
+
+        // ---- choisir sa main (28 nov., 1840). La taille de la main et le nombre de Suie par carte au hasard sont des règles :
+        // ReglageMain, dans Scripts/Core/GameState.cs.
+
+        // RÉGLAGE : la main du matin. false = un ticket par place (séparé) ; true = un ticket par transport, avec un badge « ×2 » (regroupé)
+        public static bool MainRegroupee = false;
+        // RÉGLAGE : un ticket tiré au hasard (Suie) est un peu grisé, jusqu'à cette opacité
+        public const float TicketHasardOpacite = 0.8f;
     }
 }

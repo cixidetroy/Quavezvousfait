@@ -1,0 +1,279 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace BureauCarbone
+{
+    // « Choisir sa main » (28 nov., 1840, maquette piste 5 « le casier cliquable ») : le matin, guichet fermé, le joueur compose
+    // sa main. À gauche, le casier à billets (une case par transport) remplace la fenêtre et les pancartes ; à droite, la main
+    // se remplit d'un clic sur une case. Les portraits n'arrivent qu'à l'ouverture du guichet ; les bordereaux sont déjà là,
+    // et un clic ouvre leur lettre. Les règles : DayFlow.TakeInHand, PutBack, OpenCounter ; les réglages : ReglageMain (Core)
+    // et Reglages.MainRegroupee, Reglages.TicketHasardOpacite.
+    public partial class GameView
+    {
+        // le matin, avant l'ouverture du guichet (écran illustré seulement : l'ancien écran compose la main tout seul)
+        bool Choosing => s != null && s.Phase == Phase.Day && s.Composing;
+        bool ChoosingNow => Choosing && hold.Anim < 0 && !fading && !nightFlow && !boardFx && modal == null;
+
+        // pour les tests : le matin de composition, un clic sur une case du casier, le bouton « Ouvrir le guichet »
+        public bool ComposingHand => Choosing;
+        public void PickTicket(Card c) { if (ChoosingNow) Apply(DayFlow.TakeInHand(s, c)); }
+        public void PutTicketBack(Card c) { if (ChoosingNow) Apply(DayFlow.PutBack(s, c)); }
+        public void OpenCounterButton() => OpenTheCounter();
+
+        // d'où vole une carte qu'on vient de prendre (la case du casier), pour RegisterTicket
+        readonly Dictionary<Card, Vector2> pickFrom = new Dictionary<Card, Vector2>();
+
+        static readonly Rect IlCasier = new Rect(12, 96, 306, 684);    // à la place de la fenêtre et des pancartes
+        static readonly Color CasierWood = EraTheme.Hex("#7A5532"), CasierCell = EraTheme.Hex("#4E3520"), CasierGold = EraTheme.Hex("#F2C14E");
+
+        // Une case du casier : les cartes d'un même transport (ou d'une même action), avec les mêmes améliorations.
+        class CasierRow
+        {
+            public string Key;
+            public List<Card> Cards = new List<Card>();
+            public int Own, Random, InHand, Away, Free;
+        }
+
+        static string CasierKey(Card c) =>
+            (c.Kind == CardKind.Transport ? "t:" + c.T.cle : "a:" + c.A.cle) + (c.Mods.Count > 0 ? "+" + string.Join(",", c.Mods.OrderBy(m => m)) : "");
+
+        List<CasierRow> CasierRows()
+        {
+            var order = s.Era.transports.Select(t => t.cle).ToList();
+            return s.Deck.Where(c => c.Playable).GroupBy(CasierKey)
+                .Select(g => new CasierRow
+                {
+                    Key = g.Key, Cards = g.ToList(), Own = g.Count(),
+                    Random = g.Count(c => s.AtRandom.Contains(c)),
+                    InHand = g.Count(c => s.Hand.Contains(c) && !s.AtRandom.Contains(c)),
+                    Away = g.Count(c => s.IsAway(c)),
+                    Free = g.Count(c => !s.Hand.Contains(c) && !s.IsAway(c)),
+                })
+                .OrderBy(r => r.Cards[0].Kind == CardKind.Transport ? 0 : 1)
+                .ThenBy(r => r.Cards[0].Kind == CardKind.Transport ? order.IndexOf(r.Cards[0].T.cle) : 0)
+                .ThenBy(r => r.Key).ToList();
+        }
+
+        // ---- le casier à billets, à gauche
+
+        void IlCasierView()
+        {
+            var r = IlCasier;
+            var root = UIKit.Place(UIKit.Node("Casier à billets", room), r.x, r.y, r.width, r.height);
+            UIKit.Stretch(UIKit.Rect(root, "Zone", Color.clear, true).rectTransform);
+            var bg = UIKit.Shape(root, "Bois du casier", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
+            RoundBox(bg, 2, 2, r.width - 4, r.height - 4, 8, CasierWood, 4);
+            bg.raycastTarget = false;
+
+            int random = s.AtRandom.Count, slots = Mathf.Max(0, s.HandTarget - random), picked = s.Hand.Count - random;
+            bool full = s.Hand.Count >= s.HandTarget;
+            UIKit.LabelAt(root, "Le casier à billets", Title, 30, Cream, 0, 6, r.width, 34, TextAnchor.MiddleCenter, FontStyle.Normal);
+            UIKit.LabelAt(root, "au hasard (Suie) : " + random + " · choisis : " + picked + " / " + slots, Hand, 21, CasierGold,
+                0, 40, r.width, 24, TextAnchor.MiddleCenter, FontStyle.Normal).name = "Compte";
+
+            // les cases : la hauteur s'adapte au nombre de transports
+            var rows = CasierRows();
+            const float top = 70, bottomBtn = 64, pad = 8, gap = 5;
+            float avail = r.height - top - bottomBtn - pad;
+            float rh = rows.Count == 0 ? 0 : Mathf.Min(74, (avail - gap * (rows.Count - 1)) / rows.Count);
+            for (int i = 0; i < rows.Count; i++)
+                CasierCellView(root, rows[i], pad, top + i * (rh + gap), r.width - 2 * pad, rh, !full);
+
+            // en bas : « Ouvrir le guichet », actif seulement quand la main est complète
+            float bw = r.width - 2 * pad - 20, bh = 50, by = r.height - bh - 10;
+            var btn = UIKit.Place(UIKit.Node("Ouvrir le guichet", root), (r.width - bw) / 2, by, bw, bh);
+            UIKit.Stretch(UIKit.Rect(btn, "Zone", Color.clear, true).rectTransform);
+            var pill = MelissaArt.Illustre("interface/boutons/pastille");
+            if (pill != null) UIKit.Stretch(MelissaArt.Image(btn, pill, 0, 0, bw, bh, "Pastille").rectTransform);
+            else
+            {
+                var pg = UIKit.Shape(btn, "Pastille dessinée", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
+                RoundBox(pg, 1.5f, 1.5f, bw - 3, bh - 3, bh / 2 - 2, Navy, 3);
+            }
+            UIKit.LabelAt(btn, "Ouvrir le guichet", Title, 30, Cream, 6, 0, bw - 12, bh, TextAnchor.MiddleCenter, FontStyle.Normal);
+            var hb = Hover.On(btn);
+            if (full)
+            {
+                hb.scale = 1.05f;
+                hb.offset = new Vector2(0, 3);
+                hb.onClick = OpenTheCounter;
+                btn.gameObject.AddComponent<Beckon>();
+            }
+            else
+            {
+                Group(btn.gameObject).alpha = 0.45f;
+                int missing = s.HandTarget - s.Hand.Count;
+                hb.tip = Tip(btn, "Choisis encore " + missing + (missing > 1 ? " tickets" : " ticket"), bw / 2, -4, Ink, true).gameObject;
+            }
+        }
+
+        void CasierCellView(RectTransform root, CasierRow row, float x, float y, float w, float h, bool canTake)
+        {
+            var cell = UIKit.Place(UIKit.Node("Case " + row.Cards[0].Name, root), x, y, w, h);
+            var g = UIKit.Shape(cell, "Case", 0, 0, w, h, new Rect(0, 0, w, h));
+            g.Box(1, 1, w - 2, h - 2, CasierCell, Ink, 2);
+            UIKit.Stretch(UIKit.Rect(cell, "Zone", Color.clear, true).rectTransform);
+
+            // l'image du ticket (une seule par transport), réduite
+            var c0 = row.Cards.FirstOrDefault(c => !s.Hand.Contains(c) && !s.IsAway(c)) ?? row.Cards[0];
+            float k = Mathf.Min((h - 8) / TicketH, 150f / TicketW), tw = TicketW * k, th = TicketH * k;
+            var tk = Ticket(cell, c0, 5 + tw / 2 - TicketW / 2, h / 2 - TicketH / 2, TicketW, TicketH, false, null);
+            tk.localScale = Vector3.one * k;   // le ticket se réduit autour de son centre
+            foreach (var gr in tk.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
+
+            // « ×2 libre » en gros ; en petit : possédés, au hasard, en route, en main
+            float tx = 5 + tw + 8, tww = w - tx - 4;
+            UIKit.LabelAt(cell, "×" + row.Free + " libre", Title, h >= 60 ? 26 : 22, Cream, tx, 2, tww, h * 0.48f, TextAnchor.LowerLeft, FontStyle.Normal);
+            var parts = new List<string>();
+            if (row.Random > 0) parts.Add(row.Random + " hasard");
+            if (row.Away > 0) parts.Add(row.Away + " en route");
+            if (row.InHand > 0) parts.Add(row.InHand + " en main");
+            var info = UIKit.LabelAt(cell, "sur " + row.Own + " possédé" + (row.Own > 1 ? "s" : "") + (parts.Count > 0 ? "\n" + string.Join(" · ", parts) : ""),
+                Hand, h >= 60 ? 16 : 14, CasierGold, tx, h * 0.48f, tww, h * 0.52f, TextAnchor.UpperLeft, FontStyle.Normal);
+            info.lineSpacing = 0.85f;
+            info.horizontalOverflow = HorizontalWrapMode.Overflow;
+
+            // un ticket rentre le matin qui suit l'arrivée de son véhicule : on le dit au survol
+            var back = row.Cards.Where(s.IsAway).Select(s.BackDay).OrderBy(d => d).ToList();
+            string tip = back.Count > 0 ? "En route : revient " + string.Join(", ", back.Distinct().Select(d => s.Era.Weekday(d) + " matin")) : null;
+
+            bool can = canTake && row.Free > 0;
+            var hv = Hover.On(cell);
+            if (tip != null) hv.tip = Tip(cell, tip, w / 2, -4, Ink, true).gameObject;
+            if (!can) { Group(cell.gameObject).alpha = 0.45f; return; }
+            hv.scale = 1.03f;
+            hv.offset = new Vector2(4, 0);
+            var card = c0;
+            hv.onClick = () =>
+            {
+                if (!ChoosingNow) return;
+                pickFrom[card] = LocalOf(cell) + new Vector2(-w / 2 + 5 + tw / 2, 0);
+                Apply(DayFlow.TakeInHand(s, card));
+            };
+        }
+
+        void OpenTheCounter()
+        {
+            if (!ChoosingNow) return;
+            selPax = null; hoverPax = null;
+            if (letterOpen) CloseLetter();
+            Apply(DayFlow.OpenCounter(s));
+        }
+
+        // Le guichet fermé : un écriteau sur le mur du hall, à la place des voyageurs.
+        void IlClosedSign()
+        {
+            float w = 430, h = 54, x = IlWall.center.x - w / 2, y = IlWall.y + 70;
+            var sign = PlaceC(UIKit.Node("Guichet fermé", room), x, y, w, h);
+            sign.localEulerAngles = new Vector3(0, 0, 2);
+            var g = UIKit.Stretch(UIKit.Node("Écriteau", sign)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, w, h);
+            g.Box(1.5f, 1.5f, w - 3, h - 3, Cream, WoodDark, 3);
+            g.raycastTarget = false;
+            UIKit.LabelAt(sign, "Guichet fermé · on prépare la journée", Title, 30, Ink, 8, 0, w - 16, h, TextAnchor.MiddleCenter, FontStyle.Normal);
+        }
+
+        // ---- la main en composition, dans la colonne des tickets
+
+        void IlComposeHand()
+        {
+            int target = s.HandTarget;
+            bool grouped = Reglages.MainRegroupee;
+            // ce qui s'affiche, de haut en bas : les cartes au hasard, puis les cartes choisies, puis les places libres
+            var cards = s.Hand.Where(c => s.AtRandom.Contains(c)).Concat(s.Hand.Where(c => !s.AtRandom.Contains(c))).ToList();
+            var entries = grouped
+                ? cards.GroupBy(CasierKey).Select(gr => gr.ToList()).ToList()
+                : cards.Select(c => new List<Card> { c }).ToList();
+            int empties = Mathf.Max(0, target - cards.Count);
+            int n = Mathf.Max(1, entries.Count + empties);
+            float gap = IlTicketGap, kMax = IlHand.width / TicketW;
+            float k = Mathf.Min(kMax, (HandBottom - HandY - gap * (n - 1)) / (n * TicketH));
+            float th2 = TicketH * k, tw2 = TicketW * k, cx = HandX + tw2 / 2;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                var c = e[0];
+                int rnd = e.Count(x => s.AtRandom.Contains(x)), chosen = e.Count - rnd;
+                float cy = HandY + i * (th2 + gap) + th2 / 2;
+                var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, false, null);
+                rt.localScale = Vector3.one * k;
+                TicketFrame(rt, k);
+                if (chosen == 0) DimTicket(rt, Reglages.TicketHasardOpacite);   // tiré au hasard : un peu grisé
+                if (rnd > 0) HandTag(rt, chosen == 0 ? "au hasard" : "dont " + rnd + " au hasard", false);
+                if (chosen > 0) HandTag(rt, "− reposer", true);
+                if (e.Count > 1) CountBadge(rt, e.Count);
+                foreach (var x in e) RegisterTicket(x, rt);
+                if (chosen == 0) continue;
+                var hv = Hover.On(rt);
+                hv.offset = new Vector2(-10, 0);
+                hv.scale = 1.04f;
+                var back = e.Last(x => !s.AtRandom.Contains(x));
+                hv.onClick = () => { if (ChoosingNow) Apply(DayFlow.PutBack(s, back)); };
+            }
+            for (int j = 0; j < empties; j++)
+            {
+                int i = entries.Count + j;
+                float y = HandY + i * (th2 + gap);
+                var place = UIKit.Place(UIKit.Node("Place libre", hand), HandX, y, tw2, th2);
+                var g = UIKit.Stretch(UIKit.Node("Pointillés", place)).gameObject.AddComponent<ShapeGraphic>();
+                g.viewBox = new Rect(0, 0, tw2, th2);
+                var pts = new[] { new Vector2(3, 3), new Vector2(tw2 - 3, 3), new Vector2(tw2 - 3, th2 - 3), new Vector2(3, th2 - 3) };
+                g.Polyline(pts, 3, Cream, 10, 7, true);
+                g.raycastTarget = false;
+                UIKit.LabelAt(place, "place libre", Hand, 28, Cream, 0, 0, tw2, th2, TextAnchor.MiddleCenter, FontStyle.Normal);
+            }
+        }
+
+        // Une étiquette sur un ticket de la main : « au hasard » (en bas à droite, sombre) ou « − reposer » (en haut à gauche, papier).
+        void HandTag(RectTransform ticket, string text, bool putBack)
+        {
+            const int size = 30;
+            float w = 18 * text.Length + 20, h = 42;
+            var tag = UIKit.Node("Étiquette " + text, ticket);
+            tag.anchorMin = tag.anchorMax = new Vector2(0, 1);
+            tag.pivot = new Vector2(0, 1);
+            tag.sizeDelta = new Vector2(w, h);
+            tag.anchoredPosition = putBack ? new Vector2(14, -10) : new Vector2(TicketW - w - 14, -(TicketH - h - 10));
+            var g = UIKit.Stretch(UIKit.Node("Fond", tag)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, w, h);
+            g.Box(1, 1, w - 2, h - 2, putBack ? Cream : EraTheme.Hex("#3A3532"), putBack ? WoodDark : Color.clear, putBack ? 3 : 0);
+            g.raycastTarget = false;
+            UIKit.LabelAt(tag, text, Hand, size, putBack ? Ink : Cream, 0, 0, w, h, TextAnchor.MiddleCenter, FontStyle.Normal).raycastTarget = false;
+        }
+
+        // Le badge « ×2 » d'un ticket regroupé (réglage MainRegroupee).
+        void CountBadge(RectTransform ticket, int n)
+        {
+            const float d = 64;
+            var b = UIKit.Node("Badge ×" + n, ticket);
+            b.anchorMin = b.anchorMax = new Vector2(0, 1);
+            b.pivot = new Vector2(0.5f, 0.5f);
+            b.sizeDelta = new Vector2(d, d);
+            b.anchoredPosition = new Vector2(TicketW - d / 2 - 12, -d / 2 - 8);
+            var g = UIKit.Stretch(UIKit.Node("Rond", b)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, d, d);
+            g.Disc(new Vector2(d / 2, d / 2), d / 2 - 2, EraTheme.Hex("#E8C547"), WoodDark, 4);
+            g.raycastTarget = false;
+            UIKit.LabelAt(b, "×" + n, Title, 40, Ink, 0, 0, d, d, TextAnchor.MiddleCenter, FontStyle.Normal);
+        }
+
+        // Le petit signe « il y a plus à lire » sur l'enveloppe d'une lettre pas encore lue : un « + » dans un rond.
+        static void EnvelopePlus(RectTransform env)
+        {
+            const float d = 18;
+            var p = UIKit.Node("Plus à lire", env);
+            p.anchorMin = p.anchorMax = new Vector2(1, 1);
+            p.pivot = new Vector2(0.5f, 0.5f);
+            p.sizeDelta = new Vector2(d, d);
+            p.anchoredPosition = new Vector2(-2, -2);
+            var g = UIKit.Stretch(UIKit.Node("Rond", p)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, d, d);
+            g.Disc(new Vector2(d / 2, d / 2), d / 2 - 1, DueRed, Color.clear, 0);
+            g.Line(new Vector2(5, d / 2), new Vector2(d - 5, d / 2), 2.2f, Color.white);
+            g.Line(new Vector2(d / 2, 5), new Vector2(d / 2, d - 5), 2.2f, Color.white);
+            g.raycastTarget = false;
+        }
+    }
+}

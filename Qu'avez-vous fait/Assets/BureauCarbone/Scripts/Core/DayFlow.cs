@@ -271,6 +271,14 @@ namespace BureauCarbone
         public static void AutoCompose(GameState s)
         {
             if (!s.Composing) return;
+            FillHand(s);
+            OpenCounter(s);
+        }
+
+        // Remplir la main comme AutoCompose, sans ouvrir le guichet (tests de l'interface).
+        public static void FillHand(GameState s)
+        {
+            if (!s.Composing) return;
             foreach (var t in s.Waiting.OrderBy(x => x.Delai).ToList())
             {
                 if (s.Hand.Count >= s.HandTarget) break;
@@ -286,7 +294,6 @@ namespace BureauCarbone
                 if (s.Hand.Count >= s.HandTarget) break;
                 TakeInHand(s, c);
             }
-            OpenCounter(s);
         }
 
         // Le jour où un ticket posé sur ce trajet redevient disponible : le matin qui suit l'arrivée de son véhicule au bout de

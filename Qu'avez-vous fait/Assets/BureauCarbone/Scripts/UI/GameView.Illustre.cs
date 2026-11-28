@@ -401,7 +401,9 @@ namespace BureauCarbone
             float cw = w - IlPileDx * (IlPileCards - 1), ch = back != null ? cw * back.Src.height / back.Src.width : cw * 0.38f;
             // le centre de la carte du dessous ; les autres montent vers la droite
             var c0 = new Vector2(cw / 2, h - ch / 2 - 4);
-            int shown = Mathf.Clamp(s.Draw.Count, 1, IlPileCards);
+            // main choisie (28 nov.) : la pile ne sert plus qu'à tirer au hasard ; son nombre = les cartes disponibles
+            int pile = s.ChosenHand ? s.Available.Count() : s.Draw.Count;
+            int shown = Mathf.Clamp(pile, 1, IlPileCards);
             UIKit.Stretch(UIKit.Rect(top, "Zone", Color.clear, true).rectTransform);
             for (int i = 0; i < shown; i++)
             {
@@ -415,7 +417,7 @@ namespace BureauCarbone
                     UIKit.Stretch(UIKit.Rect(card, "Bord", Ink).rectTransform);
                     UIKit.Stretch(UIKit.Rect(card, "Dos", PlaceholderColor("cartes/")).rectTransform, 2, 2, 2, 2);
                 }
-                if (s.Draw.Count == 0) card.gameObject.AddComponent<CanvasGroup>().alpha = 0.3f;   // pioche vide : la place reste
+                if (pile == 0) card.gameObject.AddComponent<CanvasGroup>().alpha = 0.3f;   // pioche vide : la place reste
             }
             // la pastille ronde crème, sur la carte du dessus
             var topC = c0 + new Vector2((shown - 1) * IlPileDx, -(shown - 1) * IlPileDy);
@@ -425,11 +427,11 @@ namespace BureauCarbone
             g.viewBox = new Rect(0, 0, d, d);
             g.Disc(new Vector2(d / 2, d / 2), d / 2 - 1.5f, Cream, Ink, 2.2f);
             g.raycastTarget = false;
-            var t = UIKit.LabelAt(badge, s.Draw.Count.ToString(), Title, 26, Ink, 0, 0, d, d, TextAnchor.MiddleCenter, FontStyle.Normal);
+            var t = UIKit.LabelAt(badge, pile.ToString(), Title, 26, Ink, 0, 0, d, d, TextAnchor.MiddleCenter, FontStyle.Normal);
             t.name = "Nombre";
             var hv = top.GetComponent<Hover>();   // la pioche reste d'un rendu à l'autre : un seul survol
             if (hv == null) hv = Hover.On(top);
-            hv.tip = Tip(top, "Pioche : " + s.Draw.Count + " · défausse : " + s.Discard.Count, w / 2, -4, Ink, true).gameObject;
+            hv.tip = Tip(top, s.ChosenHand ? "Disponibles : " + pile + " · en route : " + s.Deck.Count(s.IsAway) : "Pioche : " + s.Draw.Count + " · défausse : " + s.Discard.Count, w / 2, -4, Ink, true).gameObject;
         }
 
         // ---- le comptoir (bloc 2 de l'écran final) : les voyageurs en buste devant le mur du hall, le bas caché par le comptoir ;
@@ -498,13 +500,17 @@ namespace BureauCarbone
 
             // derrière le comptoir : les bustes (le voyageur lu reste éclairé au-dessus du voile)
             var faces = UIKit.Stretch(UIKit.Node("Voyageurs", room));
-            for (int i = 0; i < n; i++) IlBust(row[i], xs[i], row[i] == reading && litLayer != null ? litLayer : faces);
+            // le matin, guichet fermé (28 nov.) : pas de portraits ; le casier remplace la fenêtre et les pancartes
+            bool closed = Choosing;
+            if (!closed)
+                for (int i = 0; i < n; i++) IlBust(row[i], xs[i], row[i] == reading && litLayer != null ? litLayer : faces);
             IlDesk(room);
             Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
-            IlSigns(sel);
+            if (closed) { IlCasierView(); IlClosedSign(); }
+            else IlSigns(sel);
             if (n == 0)
             {
-                if (s.Phase == Phase.Day && !letterOpen)
+                if (s.Phase == Phase.Day && !letterOpen && !closed)
                     UIKit.LabelAt(room, "Personne au guichet : tout le monde est servi.", Hand, 30, Ink, IlWall.x, IlWall.y + 50, IlWall.width, 60, TextAnchor.MiddleCenter, FontStyle.Normal);
                 return;
             }
@@ -609,6 +615,7 @@ namespace BureauCarbone
                 eg.Polyline(new[] { new Vector2(2, 3), new Vector2(17, 15), new Vector2(32, 3) }, 2f, Ink);
             }
             env.gameObject.AddComponent<CanvasGroup>().alpha = lettersRead.Contains(t) ? 0.45f : 1f;
+            if (!lettersRead.Contains(t)) EnvelopePlus(env);   // 28 nov. : il y a plus à lire
             var envBase = env.anchoredPosition;
             var ev = env.gameObject.AddComponent<TitleHover>();
             ev.enter = () => env.localScale = Vector3.one * 1.15f;
@@ -685,9 +692,12 @@ namespace BureauCarbone
             hc.angle = 6f;
             hc.tip = Tip(cup, sum, IlCup.width / 2, -4, Ink).gameObject;
             hc.onClick = EndDay;
+            // le matin, pendant le choix de la main (28 nov.) : la journée n'a pas commencé, la tasse et le bouton sont pâlis
+            bool composing = Choosing;
+            if (composing) { Group(cup.gameObject).alpha = 0.45f; hc.onClick = null; hc.tip = null; }
 
             var zone = UIKit.Place(UIKit.Node(s.LastTurn ? "Fin de l’époque" : "Fin de la journée", endTurn), IlEndButton.x, IlEndButton.y, IlEndButton.width, IlEndButton.height);
-            if (nothingLeft) zone.gameObject.AddComponent<Beckon>();
+            if (nothingLeft && !composing) zone.gameObject.AddComponent<Beckon>();
             UIKit.Stretch(UIKit.Rect(zone, "Zone", Color.clear, true).rectTransform);
             var pill = MelissaArt.Illustre("interface/boutons/pastille");
             if (pill != null) UIKit.Stretch(MelissaArt.Image(zone, pill, 0, 0, IlEndButton.width, IlEndButton.height, "Pastille").rectTransform);
@@ -703,6 +713,12 @@ namespace BureauCarbone
             hb.offset = new Vector2(0, 3);
             hb.tip = Tip(zone, sum, IlEndButton.width / 2, -4, Ink).gameObject;
             hb.onClick = EndDay;
+            if (composing)
+            {
+                Group(zone.gameObject).alpha = 0.45f;
+                hb.onClick = null;
+                hb.tip = Tip(zone, "Ouvre d’abord le guichet", IlEndButton.width / 2, -4, Ink, true).gameObject;
+            }
         }
 
         // La carte illustrée : les villes sur leurs places rondes ; tant que carte_1840.png manque, son nom sur l'aplat.
