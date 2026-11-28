@@ -265,6 +265,9 @@ namespace BureauCarbone
         // Semaine en cours (les jours fermés comptent pour la semaine du dernier jour ouvert ; le lundi, pour la semaine qui commence).
         public int Week => WeekOf(Math.Max(1, Turn));
 
+        // 28 nov. (soir) : les voyageurs refusés par choix (« Oust »), à part des refus faute de solution : un refus n'est pas un échec
+        public readonly HashSet<string> Declined = new HashSet<string>();
+
         public void Record(Traveler t, string outcome)
         {
             if (!Outcomes.ContainsKey(t.Cas.cle)) Outcomes[t.Cas.cle] = outcome;

@@ -18,7 +18,10 @@ namespace BureauCarbone
         int smokeShown = -1; // le jour où le fondu vers la vue enfumée a déjà été joué
 
         int CountIssue(string issue) => s.Carnet.Count(e => e.Issue == issue);
-        int CountFailed() => s.Outcomes.Values.Count(o => o == Issue.Refuse || o == Issue.Parti || o == Issue.MauvaiseVille);
+        // 28 nov. (soir) : un refus choisi (« Oust ») n'est pas un échec : il est compté à part
+        int CountFailed() => s.Outcomes.Count(kv => (kv.Value == Issue.Refuse && !s.Declined.Contains(kv.Key)) || kv.Value == Issue.Parti || kv.Value == Issue.MauvaiseVille);
+        int CountDeclined() => s.Declined.Count;
+        int snapDeclined;
 
         // Au premier rendu d'une nouvelle semaine : ce qu'il y a déjà.
         void WeekSnapshot()
@@ -26,7 +29,7 @@ namespace BureauCarbone
             if (s == null || s.Phase != Phase.Day || s.Week == weekSnap) return;
             weekSnap = s.Week;
             snapMoney = s.Money; snapSuie = s.SuieCount;
-            snapOnTime = CountIssue(Issue.ATemps); snapLate = CountIssue(Issue.EnRetard); snapFailed = CountFailed();
+            snapOnTime = CountIssue(Issue.ATemps); snapLate = CountIssue(Issue.EnRetard); snapFailed = CountFailed(); snapDeclined = CountDeclined();
         }
 
         bool WeekScreenDue => Ill && s.Phase == Phase.Deck && weekSeen != s.Day;
@@ -84,14 +87,16 @@ namespace BureauCarbone
             UIKit.Place(UIKit.Rect(sheet, "Trait", Ink).rectTransform, pad, 44, w - 2 * pad, 1.5f);
 
             int onTime = CountIssue(Issue.ATemps) - snapOnTime, late = CountIssue(Issue.EnRetard) - snapLate, failed = CountFailed() - snapFailed;
+            int declined = CountDeclined() - snapDeclined;
             int money = s.Money - snapMoney, suie = s.SuieCount - snapSuie;
-            if (weekSnap != s.Week) { onTime = CountIssue(Issue.ATemps); late = CountIssue(Issue.EnRetard); failed = CountFailed(); money = 0; suie = 0; }
+            if (weekSnap != s.Week) { onTime = CountIssue(Issue.ATemps); late = CountIssue(Issue.EnRetard); failed = CountFailed(); declined = CountDeclined(); money = 0; suie = 0; }
             var green = EraTheme.Hex("#3F7A34");
             var rows = new (string label, string value, Color ink)[]
             {
                 ("Voyageurs à l’heure", onTime.ToString(), green),
                 ("En retard", late.ToString(), DueRed),
                 ("Non réalisés", failed.ToString(), EraTheme.Hex("#555555")),
+                ("Refusés (ton choix)", declined.ToString(), Ink),
                 ("Argent de la semaine", (money >= 0 ? "+" : "") + money + " F", Ink),
                 ("Suie de la semaine", (suie > 0 ? "+" : "") + suie, Ink),
             };

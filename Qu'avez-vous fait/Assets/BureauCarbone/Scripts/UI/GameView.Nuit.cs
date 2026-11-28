@@ -216,7 +216,7 @@ namespace BureauCarbone
             if (Instant || skipNight || snap == null) yield break;
             int billets = Since(Caisse.Billets), frais = Since(Caisse.Frais), bonus = Since(Caisse.Bonus);
             var refused = s.Outcomes.Where(kv => kv.Value == Issue.Refuse && !snap.Refused.Contains(kv.Key))
-                .Select(kv => s.Era.cas.FirstOrDefault(c => c.cle == kv.Key)?.qui ?? kv.Key).ToList();
+                .Select(kv => (who: s.Era.cas.FirstOrDefault(c => c.cle == kv.Key)?.qui ?? kv.Key, declined: s.Declined.Contains(kv.Key))).ToList();
             int departed = snap.Departing.Count;
             if (fresh.Count == 0 && billets == 0 && frais == 0 && refused.Count == 0 && s.Trips.Count == 0) yield break;
 
@@ -230,7 +230,8 @@ namespace BureauCarbone
             lines.Add(("Frais", Signed(frais) + " F", Ink));
             int enRoute = s.Trips.Count;
             if (enRoute > 0) lines.Add(("Encore en route", enRoute + (enRoute > 1 ? " voyageurs" : " voyageur") + " · bonus à venir +" + EnRouteGain() + " F", Ink));
-            foreach (var who in refused) lines.Add(("Voyage non réalisé", who, DueRed));
+            // 28 nov. (soir) : un refus choisi (« Oust ») n'est pas un échec : à l'encre, avec ce qu'il devient
+            foreach (var (who, declined) in refused) lines.Add(declined ? ("Refusé (ton choix)", who, Ink) : ("Voyage non réalisé", who, DueRed));
 
             int size = Reglages.BilanNuitTaille, rowH = size + 10;
             float w = 640, h = 70 + rowH * lines.Count + 62;

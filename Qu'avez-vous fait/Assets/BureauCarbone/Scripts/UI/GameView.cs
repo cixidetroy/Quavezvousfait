@@ -2825,6 +2825,9 @@ namespace BureauCarbone
             bed.name = "Bouton " + NightButton();
         }
 
+        // 28 nov. (soir) : la famille a été refusée par choix (« Oust »), pas ratée faute de solution
+        bool FamilyDeclined(string fil) => s.Era.cas.Any(c => c.fil == fil && s.Declined.Contains(c.cle));
+
         // Ce que fera le bouton du soir ou de l'atelier. Playtest du 26 nov. : plus de « Pause · mardi », qu'on ne comprenait pas :
         // depuis l'atelier, on rouvre le guichet le mardi suivant.
         string NightButton()
@@ -3366,11 +3369,11 @@ namespace BureauCarbone
                 var dot = UIKit.Shape(c, "Famille", 16, y + 2, 22, 22, new Rect(0, 0, 22, 22));
                 dot.Disc(new Vector2(11, 11), 10, EraTheme.Family(fil), ok ? th.Good : th.Bad, 3);
                 var fam = s.Era.familles.Find(x => x.cle == fil);
-                UIKit.LabelAt(c, (f?.Who ?? "Famille " + (fam?.nom ?? fil)) + (ok ? " · réussi" : " · raté"), Ui, 12, ok ? th.Good : th.Bad, 46, y, 320, 16, TextAnchor.UpperLeft, FontStyle.Bold);
+                UIKit.LabelAt(c, (f?.Who ?? "Famille " + (fam?.nom ?? fil)) + (ok ? " · réussi" : FamilyDeclined(fil) ? " · refusé (ton choix)" : " · raté"), Ui, 12, ok ? th.Good : FamilyDeclined(fil) ? th.Muted : th.Bad, 46, y, 320, 16, TextAnchor.UpperLeft, FontStyle.Bold);
                 var tx = UIKit.LabelAt(c, f?.Text ?? "", th.TextFont, 15, th.Ink, 46, y + 16, 320, 44);
                 y += 26 + Mathf.Max(20, UIKit.FitHeight(tx, 320));
             }
-            UIKit.LabelAt(c, "À l’heure : " + s.Delivered + " · en retard : " + s.Late + " · mauvaise ville : " + s.Astray + " · refusés : " + s.Refused
+            UIKit.LabelAt(c, "À l’heure : " + s.Delivered + " · en retard : " + s.Late + " · mauvaise ville : " + s.Astray + " · refusés (ton choix) : " + s.Declined.Count + " · non réalisés : " + (s.Refused - s.Declined.Count)
                 + (s.Lost > 0 ? " · repartis : " + s.Lost : "") + "\nSuie dans le deck : " + s.SuieCount + " · arbres restants sur la carte : " + Mathf.Max(0, s.Era.arbres.Count - Mathf.RoundToInt(s.SuieCount * 1.6f)),
                 Ui, 12, th.Muted, 16, y + 6, 360, 40);
             if (!final) UIKit.LabelAt(c, "La carte reste telle que tu l’as laissée.", Ui, 12, th.Muted, 16, 500, 360, 20);

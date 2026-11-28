@@ -184,6 +184,21 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(6, s.HandSize, "le grand tiroir : 6 tickets");
         }
 
+        // 28 nov. (soir) : « Oust » est un choix (compté à part), un refus faute de solution n'en est pas un
+        [Test]
+        public void OustIsAChoiceNotAFailure()
+        {
+            var s = Monday();
+            Boutique.OpenWeek(s);
+            var t = s.Waiting[0];
+            Assert.IsTrue(WaitingRoom.Refuse(s, t).Ok);
+            Assert.AreEqual(Issue.Refuse, s.Outcomes[t.Cas.cle], "dans les archives, c'est toujours un refus (les échos de 1960)");
+            CollectionAssert.Contains(s.Declined, t.Cas.cle, "un refus choisi");
+            while (s.Phase != Phase.End) { if (s.Phase == Phase.Day) DayFlow.Evening(s); else DayFlow.Night(s); }
+            Assert.Greater(s.Refused, 1, "les autres, jamais servis, sont refusés faute de solution");
+            Assert.AreEqual(1, s.Declined.Count, "seul le refus choisi compte comme un choix");
+        }
+
         [Test]
         public void ModestDeckAndPassageTo1960KeepsTheUpgrade()
         {
