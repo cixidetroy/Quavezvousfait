@@ -268,15 +268,16 @@ namespace BureauCarbone
         // Pour les robots (tests, simulateur) : composer la main après avoir lu les bordereaux. Pour chaque voyageur, du plus
         // pressé au moins pressé, le ticket disponible qui le fait arriver à l'heure (le plus tôt, puis le plus petit) ; les
         // places qui restent : les tickets les plus rapides, puis les plus grands. Puis le guichet s'ouvre.
-        public static void AutoCompose(GameState s)
+        public static void AutoCompose(GameState s, bool clean = false)
         {
             if (!s.Composing) return;
-            FillHand(s);
+            FillHand(s, clean);
             OpenCounter(s);
         }
 
-        // Remplir la main comme AutoCompose, sans ouvrir le guichet (tests de l'interface).
-        public static void FillHand(GameState s)
+        // Remplir la main comme AutoCompose, sans ouvrir le guichet (tests de l'interface). clean : un joueur soigneux, qui prend
+        // le ticket à l'heure qui fume le moins (puis le plus tôt arrivé), et complète avec les plus propres.
+        public static void FillHand(GameState s, bool clean = false)
         {
             if (!s.Composing) return;
             foreach (var t in s.Waiting.OrderBy(x => x.Delai).ToList())
@@ -285,10 +286,10 @@ namespace BureauCarbone
                 if (s.Hand.Any(c => c.Kind == CardKind.Transport && (RouteBuilder.OfferFor(s, c, t)?.OnTime ?? false))) continue;
                 var best = s.Available.Where(c => c.Kind == CardKind.Transport)
                     .Select(c => (c, o: RouteBuilder.OfferFor(s, c, t))).Where(x => x.o != null && x.o.Ok && x.o.OnTime)
-                    .OrderBy(x => x.o.Arrival).ThenBy(x => x.o.Spare).Select(x => x.c).FirstOrDefault();
+                    .OrderBy(x => clean ? x.c.Smoke : 0).ThenBy(x => x.o.Arrival).ThenBy(x => x.o.Spare).Select(x => x.c).FirstOrDefault();
                 if (best != null) TakeInHand(s, best);
             }
-            foreach (var c in s.Available.OrderByDescending(c => c.Kind == CardKind.Transport ? c.Speed : 0)
+            foreach (var c in s.Available.OrderBy(c => clean ? c.Smoke : 0).ThenByDescending(c => c.Kind == CardKind.Transport ? c.Speed : 0)
                          .ThenByDescending(c => c.Kind == CardKind.Transport ? c.Seats : 0).ToList())
             {
                 if (s.Hand.Count >= s.HandTarget) break;

@@ -2,7 +2,7 @@
 # Simulateur d'équilibrage de 1840 : les vraies règles (Assets/BureauCarbone/Scripts/Core) jouées par un robot, hors d'Unity.
 # Compiler : sh Outils/simulateur/build.sh   (depuis le dossier du projet Unity ; Visual Studio 2022 requis pour csc)
 # Lancer :   Outils/simulateur/sim.exe Assets/BureauCarbone/Resources/bureau-carbone-v0.json base
-#            (jeux : base, ressenti, ressenti2, ressenti3, ressenti4, messager, prop, prop3, prop5, prop6, prop6s, prop6l, succ:<ville>, near:<ville>, p5near:<ville>)
+#            (jeux : base, main, main2, ressenti, ressenti2, ressenti3, ressenti4, messager, prop, prop3, prop5, prop6, prop6s, prop6l, succ:<ville>, near:<ville>, p5near:<ville>)
 cd "$(dirname "$0")"
 T=$(pwd -W 2>/dev/null || pwd)
 CSC=$(ls "/c/Program Files/Microsoft Visual Studio/2022/"*/MSBuild/Current/Bin/Roslyn/csc.exe | head -1)

@@ -25,7 +25,7 @@ namespace BureauCarbone
         // d'où vole une carte qu'on vient de prendre (la case du casier), pour RegisterTicket
         readonly Dictionary<Card, Vector2> pickFrom = new Dictionary<Card, Vector2>();
 
-        static readonly Rect IlCasier = new Rect(12, 96, 306, 684);    // à la place de la fenêtre et des pancartes
+        static readonly Rect IlCasier = new Rect(12, 150, 306, 630);   // devant la fenêtre et les pancartes, sous le ruban « 1840 »
         static readonly Color CasierWood = EraTheme.Hex("#7A5532"), CasierCell = EraTheme.Hex("#4E3520"), CasierGold = EraTheme.Hex("#F2C14E");
 
         // Une case du casier : les cartes d'un même transport (ou d'une même action), avec les mêmes améliorations.

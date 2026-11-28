@@ -29,6 +29,7 @@ namespace BureauCarbone.Sim
             {
                 if (s.Phase == Phase.Day)
                 {
+                    DayFlow.AutoCompose(s);   // main choisie (28 nov.)
                     Arrivals(s);
                     var people = s.Waiting.Where(t => !t.OnBench).Concat(s.Transfers.Where(t => t.Ready <= s.Day))
                         .OrderByDescending(t => t.Cas.billet + t.Prime).ToList();

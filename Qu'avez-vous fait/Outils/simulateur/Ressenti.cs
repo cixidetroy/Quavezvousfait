@@ -27,6 +27,9 @@ namespace BureauCarbone.Sim
         // l'argent
         public int MoneyShort, MinMoneySum;
         public readonly int[] WeekBlocked = new int[4], WeekWants = new int[4], WeekSuie = new int[4], WeekSlots = new int[4];
+        // main choisie (28 nov.) : les cartes tirées au hasard, le premier jour sans aucun choix, les tickets en route le matin
+        public int RandomCards, NoChoiceGames, NoChoiceDaySum, AwayCards, ChosenDays;
+        public readonly int[] WeekRandom = new int[4];
 
         static string P(double a, double b) => b <= 0 ? "  –" : (100.0 * a / b).ToString("0") + " %";
         string G(double a) => (a / Games).ToString("0.0");
@@ -52,6 +55,10 @@ namespace BureauCarbone.Sim
                 + " (montés exprès en chaîne : " + G(Chains) + ") ; depuis une correspondance " + G(FromTransfer) + " ; places occupées " + P(SeatsUsed, SeatsOffered));
             Console.WriteLine("  à l'heure selon la distance (tronçons depuis Bruxelles) : " + string.Join(" · ", ByHops.OrderBy(k => k.Key).Select(k => k.Key + " tr. " + P(k.Value[1], k.Value[0]) + " (" + G(k.Value[0]) + "/partie)")));
             if (Mulligans > 0) Console.WriteLine("  défausser-repiocher : utilisé " + G(Mulligans) + " fois, a débloqué " + G(MulliganHelped) + " voyageurs");
+            if (ChosenDays > 0)
+                Console.WriteLine("  MAIN CHOISIE : cartes tirées au hasard par semaine (par partie) " + string.Join(" · ", Enumerable.Range(1, 3).Select(w => "S" + w + " " + G(WeekRandom[w])))
+                    + " ; plus aucune carte au choix : " + P(NoChoiceGames, Games) + " des parties, à partir du jour ouvert " + (NoChoiceGames > 0 ? (NoChoiceDaySum / (double)NoChoiceGames).ToString("0.0") : "–") + " en moyenne (sur 9)"
+                    + " ; tickets en route le matin " + (AwayCards / (double)ChosenDays).ToString("0.0"));
             Console.WriteLine("  billets du soir pris " + G(EveningTaken) + ", jamais posés ensuite " + G(EveningNeverPlayed)
                 + " · jours où l'argent manque pour un ticket utile " + G(MoneyShort) + " · argent le plus bas de la partie " + (MinMoneySum / (double)Games).ToString("0") + " F");
         }
@@ -64,10 +71,12 @@ namespace BureauCarbone.Sim
         public bool Chain = true;         // monter deux tickets à la suite pour un voyageur lointain
         public bool BuyClean;             // l'argent sert : retirer une Suie au jeudi (service, 5 F)
         public bool CleanEvening;         // au billet du soir, préférer un ticket qui ne fume pas
+        public bool CleanHand;            // main choisie : prendre le ticket à l'heure qui fume le moins (joueur soigneux)
         public int Mulligan;              // une fois par jour : défausser une carte et en piocher une (1 : une Suie aussi ; 2 : jamais une Suie)
         readonly HashSet<int> played = new HashSet<int>(), eveningCards = new HashSet<int>();
         readonly Dictionary<Card, Traveler> usedFor = new Dictionary<Card, Traveler>();
         int minMoney = 999;
+        int noChoice;   // main choisie : le premier jour ouvert où toute la main est tirée au hasard
 
         public override void Play(GameState s, Stats st)
         {
@@ -96,6 +105,7 @@ namespace BureauCarbone.Sim
                     DayFlow.Night(s);
                 }
             }
+            if (noChoice > 0) { F.NoChoiceGames++; F.NoChoiceDaySum += noChoice; }
             F.EveningNeverPlayed += eveningCards.Count(u => !played.Contains(u));
             F.MinMoneySum += Math.Max(0, minMoney);
             foreach (var kv in s.Outcomes)
@@ -114,7 +124,16 @@ namespace BureauCarbone.Sim
             int week = Math.Min(3, s.WeekOf(s.Turn));
             minMoney = Math.Min(minMoney, s.Money);
             F.Days++;
-            int suie = s.Hand.Count(c => c.Kind == CardKind.Suie);
+            if (s.ChosenHand)
+            {
+                // le matin : les cartes tirées au hasard (Suie), puis le robot compose sa main après avoir lu les bordereaux
+                F.ChosenDays++;
+                F.RandomCards += s.AtRandom.Count; F.WeekRandom[week] += s.AtRandom.Count;
+                F.AwayCards += s.Deck.Count(c => s.IsAway(c));
+                if (!s.Composing && noChoice == 0) noChoice = s.Turn;
+                DayFlow.AutoCompose(s, CleanHand);
+            }
+            int suie = s.ChosenHand ? s.AtRandom.Count : s.Hand.Count(c => c.Kind == CardKind.Suie);
             F.HandSlots += s.Hand.Count; F.SuieInHand += suie; if (suie > 0) F.DaysWithSuie++;
             F.WeekSuie[week] += suie; F.WeekSlots[week] += s.Hand.Count;
             F.DeckCards += s.Deck.Count; F.SuieInDeck += s.SuieCount;
@@ -236,7 +255,7 @@ namespace BureauCarbone.Sim
         void Diagnose(GameState s, Traveler t, bool suieInHand)
         {
             var hand = s.FreeHand.Where(c => c.Kind == CardKind.Transport).ToList();
-            var elsewhere = s.Draw.Concat(s.Discard).Where(c => c.Kind == CardKind.Transport).ToList();
+            var elsewhere = (s.ChosenHand ? s.Available : s.Draw.Concat(s.Discard)).Where(c => c.Kind == CardKind.Transport).ToList();
             if (elsewhere.Any(c => Works(s, c, t))) { F.ByDraw++; if (suieInHand) F.ByDrawWithSuie++; }
             else if (!hand.Concat(usedFor.Keys).Any(c => Works(s, Clone(s, c), t))) F.NoCardAnywhere++;
             if (!hand.Any(c => Reaches(s, c.T.type, t))) F.NoTerrain++;
@@ -328,6 +347,20 @@ namespace BureauCarbone.Sim
                     Go("P6, sans primes, défausser-repiocher 1 carte par jour (Suie comprise)", (e, d) => { Proposals.P6(e, d); NoPrimes(e); }, r => r.Mulligan = 1);
                     Go("P6, sans primes, défausser-repiocher 1 carte par jour (pas une Suie)", (e, d) => { Proposals.P6(e, d); NoPrimes(e); }, r => r.Mulligan = 2);
                     Go("P6, sans primes, main de 6 + défausser-repiocher (pas une Suie) + billet propre", (e, d) => { Proposals.P6(e, d); NoPrimes(e); e.main = 6; }, r => { r.Mulligan = 2; r.CleanEvening = true; });
+                    break;
+                case "main":
+                    // 28 nov. : « choisir sa main » (bloc 4 du prompt), comparé à l'ancienne pioche
+                    Go("valeurs actuelles, ancienne pioche", (e, d) => e.mainChoisie = false);
+                    Go("valeurs actuelles, main choisie", null);
+                    Go("P6, ancienne pioche", (e, d) => { Proposals.P6(e, d); e.mainChoisie = false; });
+                    Go("P6, main choisie", (e, d) => Proposals.P6(e, d));
+                    break;
+                case "main2":
+                    Go("valeurs actuelles, main choisie, joueur soigneux (tickets et billet du soir propres)", null, r => { r.CleanHand = true; r.CleanEvening = true; });
+                    Go("P6, main choisie, joueur soigneux", (e, d) => Proposals.P6(e, d), r => { r.CleanHand = true; r.CleanEvening = true; });
+                    ReglageMain.SuieParHasard = 2;
+                    Go("P6, main choisie, joueur soigneux, 1 carte au hasard pour 2 Suie", (e, d) => Proposals.P6(e, d), r => { r.CleanHand = true; r.CleanEvening = true; });
+                    ReglageMain.SuieParHasard = 1;
                     break;
                 case "ressenti3":
                     Go("P6, sans primes, l'argent retire une Suie le jeudi (5 F)", (e, d) => { Proposals.P6(e, d); NoPrimes(e); }, r => r.BuyClean = true);

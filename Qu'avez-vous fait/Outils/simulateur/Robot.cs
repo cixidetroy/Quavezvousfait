@@ -17,6 +17,7 @@ namespace BureauCarbone.Sim
             {
                 if (s.Phase == Phase.Day)
                 {
+                    DayFlow.AutoCompose(s);   // main choisie (28 nov.)
                     foreach (var a in s.Hand.Where(c => c.Kind == CardKind.Action && c.A.effet == "draw").ToList()) DayFlow.PlayAction(s, a);
                     foreach (var t in s.Waiting.OrderByDescending(x => x.Prime).ToList())
                     {
