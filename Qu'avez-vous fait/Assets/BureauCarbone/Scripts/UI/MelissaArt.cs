@@ -373,7 +373,7 @@ namespace BureauCarbone
                 if (lo < 0) continue;
                 sum += (lo + hi) / 2.0; n++;
             }
-            float hx = n > 0 ? (float)(sum / n / cw) : 0.5f;
+            float hx = (n > 0 ? (float)(sum / n / cw) : 0.5f) + Reglages.MedaillonDecalage;
             return new Vector2(Mathf.Clamp01(hx), Reglages.MedaillonTete);
         }
 

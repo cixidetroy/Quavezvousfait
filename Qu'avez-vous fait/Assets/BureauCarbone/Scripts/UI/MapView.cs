@@ -516,7 +516,7 @@ namespace BureauCarbone
                     (Behind(l.Edge) ? routeBackG : routeG).Polyline(pts, 2.6f, dim ? Fade(th.Ink, 0.3f) : th.Ink, 6, 4);
                 }
                 LegVehicles(r, lanes, col, dim);
-                Convoy(r.Legs, r.Pax, Along(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), 0.3f),
+                Convoy(r.Legs, r.Pax, Along(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), Illustre ? Reglages.VehiculePlace : 0.3f),
                     r.Legs[0], col, dim, r, RouteBuilder.Seats(r, 0), r.Legs[0].Card.Seats);
             }
 

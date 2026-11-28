@@ -39,15 +39,19 @@ namespace BureauCarbone
         // RÉGLAGE : l'épaisseur du cadre vert d'un véhicule où le voyageur choisi peut monter
         public const float CadreVehiculeEpaisseur = 3f;
         // RÉGLAGE (28 nov., soir) : sur la carte illustrée, les véhicules sont agrandis de tant (avant : 1)
-        public const float VehiculeCarte = 1.5f;
+        public const float VehiculeCarte = 2f;
+        // RÉGLAGE (28 nov., soir) : sur la carte illustrée, le véhicule d'un trajet du jour est posé à tant de son premier tronçon (0 : la ville de départ, 1 : l'arrivée ; avant : 0,3)
+        public const float VehiculePlace = 0.5f;
 
         // ---- 28 nov. (soir) : les médaillons des passagers sur la carte
         // RÉGLAGE : le diamètre d'un médaillon sur la carte (avant : 22)
-        public const float MedaillonCarte = 32f;
+        public const float MedaillonCarte = 48f;
         // RÉGLAGE : la part de la hauteur du buste visible dans le rond (plus petit = visage plus gros)
-        public const float MedaillonHauteurVue = 0.5f;
+        public const float MedaillonHauteurVue = 0.62f;
         // RÉGLAGE : la hauteur du centre du visage dans le buste (fraction depuis le haut)
-        public const float MedaillonTete = 0.45f;
+        public const float MedaillonTete = 0.47f;
+        // RÉGLAGE : le visage est un peu à gauche du milieu de la tête (portraits de trois quarts) : décalage en fraction de la largeur
+        public const float MedaillonDecalage = -0.06f;
         // RÉGLAGE : le liseré d'état autour du médaillon : à l'heure, en retard (ou pas jusqu'à sa ville)
         public static readonly Color MedaillonALHeure = new Color(0.20f, 0.55f, 0.25f);
         public static readonly Color MedaillonEnRetard = new Color(0.75f, 0.15f, 0.12f);

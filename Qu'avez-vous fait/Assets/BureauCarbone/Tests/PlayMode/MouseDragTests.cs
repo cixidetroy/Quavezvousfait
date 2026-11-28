@@ -181,11 +181,16 @@ namespace BureauCarbone.Tests
             var voi = DayFlow.MakeCard(s, "voilier");
             s.Deck.Add(voi); s.Hand.Add(voi);
             s.Money += 20;   // les deux cavaliers ont vidé la caisse du test
-            other.OnBench = false;
-            WaitingRoom.Call(s, other);
+            // 28 nov. (soir, un ticket par tronçon) : le voilier propose une étape vers toute ville où mène l'eau ; un voyageur
+            // pour Paris (pas d'eau) le rend impossible
+            var cp = s.Era.cas.First(c => c.ville == "par");
+            var dry = new Traveler { Uid = s.NextUid(), Cas = cp, Prime = cp.prime, Arrived = s.Day, Delai = cp.Echeance(s.Day) };
+            s.Waiting.Add(dry);
+            WaitingRoom.Call(s, dry);
             v.Refresh();
             yield return null;
-            Assert.IsFalse(RouteBuilder.OfferFor(s, voi, other).Ok, "le voilier ne va pas chez " + other.Who);
+            for (int i = 0; v.LetterOpen && i < 10; i++) { v.Escape(); yield return null; }   // sa lettre s'est ouverte
+            Assert.IsFalse(RouteBuilder.OfferFor(s, voi, dry).Ok, "le voilier ne va pas à Paris");
             yield return Click(GameView.ScreenCenter(v.FindByName("Carte Voilier")));
             Assert.AreEqual(2, s.Routes.Count, "un ticket impossible ne se pose pas tout seul");
             for (int i = 0; i < 3; i++) yield return null;
@@ -290,6 +295,10 @@ namespace BureauCarbone.Tests
             yield return Click(GameView.ScreenCenter(v.FindByName("Véhicule du trajet " + s.Routes[0].Id)));
             Assert.IsTrue(s.Routes[0].Pax.Contains(t), "un clic sur le véhicule : le voyageur choisi monte");
             while (v.Busy) yield return null;
+            Move(mouse.position, new Vector2(20, 20));   // la souris loin du véhicule (pas d'étiquette)
+            for (int i = 0; i < 20; i++) yield return null;
+            UiFlowTests.Shot("illustre-2c-monte");   // 28 nov. (soir) : le médaillon cadré sur le visage, le véhicule agrandi
+            for (int i = 0; i < 3; i++) yield return null;
 
             // 2. on retire le trajet (clic droit sur son véhicule : le ticket revient dans la main), puis un clic sur le ticket
             yield return RightClick(v.MapToScreen(VehicleSpot(s, s.Routes[0])));
@@ -322,6 +331,6 @@ namespace BureauCarbone.Tests
         }
 
         // Là où MapView.Convoy dessine le véhicule d'un trajet du jour : à 30 % de son premier tronçon.
-        static Vector2 VehicleSpot(GameState s, Route r) => MapView.Along(MapView.LegPts(s.Era, r.Legs[0]), 0.3f);
+        static Vector2 VehicleSpot(GameState s, Route r) => MapView.Along(MapView.LegPts(s.Era, r.Legs[0]), Reglages.VehiculePlace);   // écran illustré
     }
 }

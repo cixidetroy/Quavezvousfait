@@ -84,9 +84,9 @@ namespace BureauCarbone
             rolling = true; skipRoll = false;
             var leg = r.Legs[0];
             var pts = MapView.LegPts(s.Era, leg);
-            // jusqu'à sa place : là où MapView.Convoy le dessine (30 % du premier tronçon)
+            // jusqu'à sa place : là où MapView.Convoy le dessine (Reglages.VehiculePlace du premier tronçon)
             var path = new List<Vector2>();
-            float stop = 0.3f;
+            float stop = Ill ? Reglages.VehiculePlace : 0.3f;
             for (int i = 0; i <= 12; i++) path.Add(MapView.Along(pts, stop * i / 12f));
             var local = path.Select(p => map.PlateauTo(dragLayer, p)).ToList();
             Vector2 from = g.anchoredPosition;
