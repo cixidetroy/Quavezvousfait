@@ -746,8 +746,8 @@ namespace BureauCarbone
             veil.gameObject.AddComponent<TitleHover>().click = CloseLetter;
             litLayer = UIKit.Stretch(UIKit.Node("Éclairé", letterLayer));
             // la date limite reste visible sur le calendrier
-            var cr = CalendarRect();
-            Calendar(litLayer, new Rect(PanelX + cr.x, PanelY + cr.y, cr.width, cr.height), true);
+            var cr = CalendarRect();   // (1840 illustré : la date limite est entourée sur le semainier)
+            if (!Ill) Calendar(litLayer, new Rect(PanelX + cr.x, PanelY + cr.y, cr.width, cr.height), true);
 
             float w = 720, pad = 30;
             // 2020 : les échos des époques passées, seulement ce qui a réellement été enregistré, en italique sous la demande
@@ -777,7 +777,7 @@ namespace BureauCarbone
             root.pivot = new Vector2(0.5f, 0.5f);
             root.sizeDelta = new Vector2(w, h);
             // près du comptoir (23 nov.) : le bas de la feuille au niveau du haut du bordereau, entre le bordereau et le voyageur
-            root.anchoredPosition = new Vector2(Ill ? MapX + MapW / 2 : 600, -((Ill ? IlCounter.y + 30 : BubbleY) - 8 - h / 2));
+            root.anchoredPosition = new Vector2(Ill ? MapX + MapW / 2 : 600, -((Ill ? Mathf.Min(IlCounterTop - 60, MapY + MapH / 2 + 8 + h / 2) : BubbleY) - 8 - h / 2));
             root.localEulerAngles = new Vector3(0, 0, 1.5f);
             if (paperArt != null)
             {
@@ -1348,7 +1348,7 @@ namespace BureauCarbone
             // 4 tickets tiennent en entier ; au-delà, ils rétrécissent pour rester empilés sans se chevaucher
             float gap = TicketStep - TicketH;
             // 1840 illustré (28 nov.) : les 5 tickets empilés en entier dans la colonne de droite, à la largeur de la colonne
-            if (Ill) gap = 8;
+            if (Ill) gap = IlTicketGap;
             float kMax = Ill ? IlHand.width / TicketW : 1f;
             float k = n <= 4 && !Ill ? 1f : Mathf.Min(kMax, (HandBottom - HandY - gap * (n - 1)) / (n * TicketH));
             float th2 = TicketH * k, cx = HandX + (Ill ? TicketW * k : TicketW) / 2;
@@ -1363,6 +1363,7 @@ namespace BureauCarbone
                 var offer = OfferOf(c);
                 var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, offer == null && (used || poor), offer != null ? null : used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
                 rt.localScale = Vector3.one * k;
+                if (Ill) TicketFrame(rt, k);
                 if (offer != null) TicketNote(rt, offer, selCard == null);
                 if (sel)
                 {
@@ -2116,7 +2117,7 @@ namespace BureauCarbone
         void RenderCash()
         {
             UIKit.Clear(cash);
-            if (Ill) IlBand();
+            if (Ill) { IlBand(); return; }   // 28 nov. (écran final) : plus de calendrier du mois ni de caisse sous la fenêtre
             if (s.Phase == Phase.End) return;
             if (Desk("calendrier") != null) { RenderCash1960(); return; }
             var a = MelissaArt.Get("panneauG");
@@ -2369,7 +2370,7 @@ namespace BureauCarbone
 
             // Pile « Défausse » : se soulève au survol, ouvre la fenêtre de la défausse
             // 1840 illustré : la défausse, petite pile à côté de la pioche (en bas à gauche)
-            if (Ill) { IlDiscardPile(); return; }
+            if (Ill) return;   // 28 nov. (écran final) : la défausse n’est plus affichée (son nombre, au survol de la pioche)
             var pile = PlaceC(UIKit.Node("Défausse", endTurn), 1470, 770, 118, 118);
             UIKit.Stretch(UIKit.Rect(pile, "Zone", Color.clear, true).rectTransform);
             var under = UIKit.Shape(pile, "Carte du dessous", 12, 2, 96, 92, new Rect(0, 0, 96, 92));

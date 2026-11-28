@@ -98,7 +98,7 @@ namespace BureauCarbone
 
         Vector2 LocalOf(RectTransform rt) => dragLayer.InverseTransformPoint(rt.TransformPoint(rt.rect.center));
 
-        RectTransform PileRt => endTurn != null ? endTurn.Find("Défausse") as RectTransform : null;
+        RectTransform PileRt => Ill ? top : endTurn != null ? endTurn.Find("Défausse") as RectTransform : null;   // 1840 illustré : la pioche
 
         // Un ticket vient d'être dessiné dans la main : s'il n'y était pas au rendu d'avant, il arrive de la pioche.
         void RegisterTicket(Card c, RectTransform rt)

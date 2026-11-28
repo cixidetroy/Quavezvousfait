@@ -101,10 +101,63 @@ namespace BureauCarbone
             int slash = path.LastIndexOf('/');
             string dir = slash >= 0 ? "/" + path.Substring(0, slash) : "", name = path.Substring(slash + 1);
             var tex = Load("Provisoire/1840-illustre" + dir, name);
-            bool full = path.StartsWith("carte/") || path.StartsWith("interface/vue/") || path == "interface/fond_bureau" || path == "interface/comptoir/comptoir";
+            // pris tels quels : la carte (sauf les monuments, détourés et rognés, voir Art.Src), les vues, le fond, le mur du hall
+            bool full = (path.StartsWith("carte/") && !path.StartsWith("carte/monuments/")) || path.StartsWith("interface/vue/")
+                || path == "fond_bureau" || path == "interface/fond_bureau" || path == "interface/comptoir/mur_hall";
             if (tex != null) a = full ? new Art { Tex = tex, Src = new Rect(0, 0, tex.width, tex.height), Provisoire = true } : Crop(tex, null, true);
             cache[key] = a;
             return a;
+        }
+
+        // 28 nov. (écran final de 1840) : la vue derrière les vitres de la fenêtre. Les vitres sont les zones transparentes du
+        // cadre qui ne touchent pas son bord (l'extérieur de l'arche, lui, touche le bord) : la vue n'est gardée que là.
+        public static Art Through(Art frame, Art view)
+        {
+            if (frame == null || view == null) return null;
+            string key = "vitres|" + frame.Tex.GetInstanceID() + "|" + view.Tex.GetInstanceID();
+            if (cache.TryGetValue(key, out var a)) return a;
+            int w = frame.Tex.width, h = frame.Tex.height;
+            var fp = ReadAll(frame.Tex, w, h);
+            var vp = ReadAll(view.Tex, w, h);   // la vue étirée à la taille du cadre
+            var outside = new bool[fp.Length];
+            var todo = new Queue<int>();
+            void Seed(int i) { if (!outside[i] && fp[i].a < 128) { outside[i] = true; todo.Enqueue(i); } }
+            for (int x = 0; x < w; x++) { Seed(x); Seed((h - 1) * w + x); }
+            for (int y = 0; y < h; y++) { Seed(y * w); Seed(y * w + w - 1); }
+            while (todo.Count > 0)
+            {
+                int i = todo.Dequeue(), x = i % w;
+                if (x > 0) Seed(i - 1);
+                if (x < w - 1) Seed(i + 1);
+                if (i >= w) Seed(i - w);
+                if (i < (h - 1) * w) Seed(i + w);
+            }
+            var px = new Color32[fp.Length];
+            for (int i = 0; i < px.Length; i++)
+                px[i] = !outside[i] && fp[i].a < 250 ? vp[i] : new Color32(0, 0, 0, 0);
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = "Vue par la fenêtre", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            a = new Art { Tex = tex, Src = frame.Src, Provisoire = true };
+            cache[key] = a;
+            return a;
+        }
+
+        // Les pixels d'une texture (lisible ou non), à la taille demandée (copie par le GPU).
+        static Color32[] ReadAll(Texture src, int w, int h)
+        {
+            var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            Graphics.Blit(src, rt);
+            var prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            t.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            t.Apply(false);
+            RenderTexture.active = prev;
+            RenderTexture.ReleaseTemporary(rt);
+            var px = t.GetPixels32();
+            Object.Destroy(t);
+            return px;
         }
 
         static Texture2D Load(string folder, string name)
@@ -239,6 +292,8 @@ namespace BureauCarbone
         static void ClearBackground(Color32[] px, int w, int h)
         {
             var corners = new[] { px[0], px[w - 1], px[(h - 1) * w], px[h * w - 1] };
+            // déjà détourée (coins transparents) : rien à faire
+            if (corners.All(c => c.a < 16)) return;
             var bg = new Color32((byte)corners.Average(c => c.r), (byte)corners.Average(c => c.g), (byte)corners.Average(c => c.b), 255);
             if (bg.r + bg.g + bg.b < 3 * 170) return; // fond sombre : on ne touche à rien
             const int tol = 72;

@@ -119,7 +119,7 @@ namespace BureauCarbone
             // 1840 illustré (28 nov.) : sa propre légende, en bas à droite (Paris est en bas à gauche)
             Illustre = illustre;
             if (art != null && !illustre) Legend(Root, 16, h - 122 - 16);
-            if (illustre) IlLegend(Root, w - 176 - 14, h - 112 - 14);
+            // 28 nov. (écran final) : plus de légende sur la carte illustrée
             var hit = UIKit.Rect(Inner, "Zone de clic", new Color(0, 0, 0, 0), true);
             UIKit.Stretch(hit.rectTransform);
             Pointer.On(hit.gameObject).Click = e => Clicked?.Invoke(e);

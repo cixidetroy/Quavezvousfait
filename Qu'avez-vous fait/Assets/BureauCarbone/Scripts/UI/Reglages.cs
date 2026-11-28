@@ -30,6 +30,8 @@ namespace BureauCarbone
         public const float VehiculeRoule = 0.5f;
         public const float VehiculeRentre = 0.25f;
         public const float VehiculePenteMax = 35f;
+        // RÉGLAGE (28 nov. (écran final)) : à partir de tant de Suie, la vue par la fenêtre (et celle de la fin de semaine) est enfumée
+        public const int VueFumeeSeuil = 6;
         // RÉGLAGE : l'épaisseur du cadre vert d'un véhicule où le voyageur choisi peut monter
         public const float CadreVehiculeEpaisseur = 3f;
         // RÉGLAGE : la couleur de ce cadre
