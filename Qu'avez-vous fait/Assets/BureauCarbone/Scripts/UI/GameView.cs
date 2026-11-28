@@ -447,7 +447,8 @@ namespace BureauCarbone
             map = new MapView(board, MapX, MapY, MapW, MapH, drawing, drawing != null ? MelissaArt.Get("legende") : null, Ill);
             map.CitiesInArt = worldMap == null && !Ill;
             // 1840 illustré (28 nov.) : vehicules/<nom du transport>.png
-            map.VehicleArtOf = c => c.Kind != CardKind.Transport ? null : Ill ? IlluArt("vehicules/" + c.T.nom)
+            // écran final : sans image du véhicule, le véhicule détouré dans l'illustration du ticket
+            map.VehicleArtOf = c => c.Kind != CardKind.Transport ? null : Ill ? (IlluArt("vehicules/" + c.T.nom) ?? MelissaArt.Cutout(TicketArt(c)))
                 : !string.IsNullOrEmpty(c.T.image) ? Decor("vehicules/" + c.T.image) : null;
             map.Suitcase = Decor("objets/valise");
             if (Ill) IlMapPlaces(); else map.FitCitiesToDrawing(s.Era);
@@ -1382,7 +1383,7 @@ namespace BureauCarbone
                     var sh = rt.Find("Ombre")?.GetComponent<Graphic>();
                     if (sh != null) sh.color = new Color(0, 0, 0, 0.3f);
                 }
-                else if (selCard != null) Group(rt.gameObject).alpha = 0.55f;   // les autres tickets pâlissent
+                else if (selCard != null) DimTicket(rt, 0.55f);   // les autres tickets pâlissent
                 // playtest du 26 nov. : une Suie qui vient d'arriver dans la main lâche un nuage de fumée
                 if (c.Kind == CardKind.Suie && suieSeen.Add(c) && !Instant) SootPuff(rt, TicketW, TicketH);
                 // refonte de 1840 (D) : le trombone, pour garder la carte demain
@@ -1662,7 +1663,7 @@ namespace BureauCarbone
                 var tg = UIKit.MakeBox(rt, "Repère", w - 190, h - 36, 170, 26, th.Hi, th.Ink, 2, 0, th.Ink);
                 UIKit.Stretch(UIKit.Label(tg.Content, tag, Ui, 13, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
             }
-            if (dim) rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.55f;
+            if (dim) DimTicket(rt, 0.55f);
             return rt;
         }
 

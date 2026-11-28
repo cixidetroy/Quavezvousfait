@@ -330,6 +330,19 @@ namespace BureauCarbone
             g.Ring(p + new Vector2(4, -2), 3.2f, Ink, 1.8f);
         }
 
+        // Un ticket qu'on ne peut pas jouer : il pâlit. En illustré, le cadre jaune derrière le ferait paraître délavé : le
+        // ticket est assombri par un voile (sa note reste lisible, par-dessus).
+        void DimTicket(RectTransform ticket, float alpha)
+        {
+            if (!Ill) { Group(ticket.gameObject).alpha = alpha; return; }
+            if (ticket.Find("Voile") != null) return;
+            var veil = UIKit.Rect(ticket, "Voile", new Color(0.16f, 0.10f, 0.05f, (1 - alpha) * 0.85f));
+            UIKit.Stretch(veil.rectTransform);
+            veil.raycastTarget = false;
+            var note = ticket.Find("Note pour le voyageur");
+            if (note != null) veil.transform.SetSiblingIndex(note.GetSiblingIndex());
+        }
+
         // Le cadre jaune derrière chaque ticket (interface/cadre_ticket.png), 12 px plus large de chaque côté ; il bouge avec lui.
         void TicketFrame(RectTransform ticket, float k)
         {

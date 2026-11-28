@@ -143,6 +143,72 @@ namespace BureauCarbone
             return a;
         }
 
+        // 28 nov. (écran final de 1840) : en attendant les images vehicules/<transport>.png, le véhicule détouré dans l'illustration
+        // du ticket. Le fond (ciel, nuages, sol) est effacé de proche en proche depuis les bords de l'illustration : le remplissage
+        // passe d'un pixel à son voisin s'ils se ressemblent et qu'il n'est pas sombre ; les traits d'encre du dessin l'arrêtent.
+        // Null si presque rien ne reste (le jeu garde alors la vignette du ticket).
+        public static Art Cutout(Art ticket)
+        {
+            if (ticket == null || ticket.Tex == null) return null;
+            string key = "detoure|" + ticket.Tex.GetInstanceID();
+            if (cache.TryGetValue(key, out var a)) return a;
+            float u0 = Mathf.Clamp01((ticket.PictureX - ticket.Src.x) / ticket.Src.width), u1 = 0.97f, v0 = 0.12f, v1 = 0.88f;
+            float pw = (u1 - u0) * ticket.Tex.width, ph = (v1 - v0) * ticket.Tex.height;
+            float scale = Mathf.Min(1f, 360f / Mathf.Max(1, pw));
+            int w = Mathf.Max(8, Mathf.RoundToInt(pw * scale)), h = Mathf.Max(8, Mathf.RoundToInt(ph * scale));
+            var px = ReadRegion(ticket.Tex, w, h, new Vector2(u1 - u0, v1 - v0), new Vector2(u0, v0));
+            int Lum(Color32 c) => (c.r * 3 + c.g * 6 + c.b) / 10;
+            var gone = new bool[px.Length];
+            var todo = new Queue<int>();
+            void Seed(int i) { if (!gone[i] && Lum(px[i]) > 70) { gone[i] = true; todo.Enqueue(i); } }
+            for (int x = 0; x < w; x++) { Seed(x); Seed((h - 1) * w + x); }
+            for (int y = 0; y < h; y++) { Seed(y * w); Seed(y * w + w - 1); }
+            while (todo.Count > 0)
+            {
+                int i = todo.Dequeue(), x = i % w;
+                void Spread(int j) { if (!gone[j] && Lum(px[j]) > 70 && Dist(px[i], px[j]) < 46) { gone[j] = true; todo.Enqueue(j); } }
+                if (x > 0) Spread(i - 1);
+                if (x < w - 1) Spread(i + 1);
+                if (i >= w) Spread(i - w);
+                if (i < (h - 1) * w) Spread(i + w);
+            }
+            int minX = w, minY = h, maxX = -1, maxY = -1, kept = 0;
+            for (int i = 0; i < px.Length; i++)
+            {
+                if (gone[i] || px[i].a < 16) { px[i] = new Color32(0, 0, 0, 0); continue; }
+                kept++;
+                int x = i % w, y = i / w;
+                if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+            }
+            if (kept < px.Length * 0.04f || maxX < 0) { cache[key] = null; return null; }
+            int cw = maxX - minX + 1, ch = maxY - minY + 1;
+            var sub = new Color32[cw * ch];
+            for (int y = 0; y < ch; y++) System.Array.Copy(px, (minY + y) * w + minX, sub, y * cw, cw);
+            var tex = new Texture2D(cw, ch, TextureFormat.RGBA32, true) { name = "Véhicule détouré", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            tex.SetPixels32(sub);
+            tex.Apply(true, true);
+            a = new Art { Tex = tex, Src = new Rect(0, 0, cw, ch), Provisoire = true };
+            cache[key] = a;
+            return a;
+        }
+
+        // Une partie d'une texture (scale, offset en coordonnées de texture, origine en bas à gauche), à la taille demandée.
+        static Color32[] ReadRegion(Texture src, int w, int h, Vector2 scale, Vector2 offset)
+        {
+            var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            Graphics.Blit(src, rt, scale, offset);
+            var prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            t.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            t.Apply(false);
+            RenderTexture.active = prev;
+            RenderTexture.ReleaseTemporary(rt);
+            var px = t.GetPixels32();
+            Object.Destroy(t);
+            return px;
+        }
+
         // Les pixels d'une texture (lisible ou non), à la taille demandée (copie par le GPU).
         // Les vues (interface/vue/*) : la fenêtre occupe le haut de l'image (69 %), le mur crème est dessous.
         public const float ViewWindowPart = 0.69f;

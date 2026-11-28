@@ -66,7 +66,7 @@ namespace BureauCarbone
             tx.lineSpacing = 0.85f;
             tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = Reglages.NoteTicketTaille;
             tx.raycastTarget = false;
-            if (!o.Ok && dimIfImpossible) Group(ticket.gameObject).alpha = Reglages.TicketImpossibleOpacite;
+            if (!o.Ok && dimIfImpossible) DimTicket(ticket, Reglages.TicketImpossibleOpacite);
         }
 
         // Un clic sur un ticket possible : le plus court chemin jusqu'à la ville du voyageur choisi, et il monte.
