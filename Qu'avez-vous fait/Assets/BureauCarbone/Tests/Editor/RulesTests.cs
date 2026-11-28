@@ -306,13 +306,13 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(5, RouteBuilder.Arrival(s, r, "ost"));
         }
 
-        // 24 nov. : un ticket va jusqu'à « vitesse » tronçons de son type ; le messager (vitesse 3) atteint depuis Bruxelles
-        // toutes les villes sauf Londres (exemple du document « poser un ticket »)
+        // 24 nov. : un ticket va jusqu'à « vitesse » tronçons de son type ; un ticket de route de vitesse 3 (le cavalier depuis P6,
+        // 28 nov. ; avant : le messager) atteint depuis Bruxelles toutes les villes sauf Londres (exemple du document « poser un ticket »)
         [Test]
         public void MessengerReachesEveryCityButLondon()
         {
             var s = New1840();
-            var m = DayFlow.MakeCard(s, "messager");
+            var m = DayFlow.MakeCard(s, "cavalier");
             s.Deck.Add(m); s.Hand.Add(m);
             var reach = RouteBuilder.CityFits(s, m).Where(f => f.From == "bru").Select(f => f.Target).ToList();
             var all = s.Era.villes.Select(v => v.cle).Where(c => c != "bru" && c != "lon").ToList();
@@ -331,7 +331,7 @@ namespace BureauCarbone.Tests
         public void OneTicketCoversSeveralLegs()
         {
             var s = New1840();
-            var m = DayFlow.MakeCard(s, "messager");
+            var m = DayFlow.MakeCard(s, "cavalier");
             s.Deck.Add(m); s.Hand.Add(m);
             var far = RouteBuilder.CityFits(s, m).Where(f => f.From == "bru" && f.Path.Count >= 2).OrderByDescending(f => f.Path.Count).First();
             int len = far.Path.Sum(e => System.Math.Max(1, e.longueur));
@@ -664,23 +664,22 @@ namespace BureauCarbone.Tests
         {
             var d = RealData();
             var e = d.Epoque("1840");
-            // le deck de 1840 (23 nov.) : un seul deck de départ, 2 cavaliers, 2 messagers, 2 voiliers, 1 rare et 1 action au hasard
+            // le deck de 1840 (23 nov.) : un seul deck de départ ; P6 (28 nov.) : les 2 messagers retirés deviennent 2 malles-postes (provisoire)
             CollectionAssert.AreEqual(new[] { "Le bureau" }, e.decks.Select(x => x.nom).ToArray());
-            CollectionAssert.AreEqual(new[] { "cavalier", "cavalier", "messager", "messager", "voilier", "voilier", "?rare", "?telegraphe|portevoix|express" }, e.decks[0].cartes);
+            CollectionAssert.AreEqual(new[] { "cavalier", "cavalier", "malle", "malle", "voilier", "voilier", "?rare", "?telegraphe|portevoix|express" }, e.decks[0].cartes);
             Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), "rareté sur chaque carte");
-            CollectionAssert.AreEquivalent(new[] { "cavalier", "messager", "voilier" }, e.transports.Where(c => c.rarete == "commune").Select(c => c.cle).ToArray());
-            CollectionAssert.AreEquivalent(new[] { "diligence", "malle", "vapeur", "train" }, e.transports.Where(c => c.rarete == "rare").Select(c => c.cle).ToArray());
+            CollectionAssert.AreEquivalent(new[] { "cavalier", "malle", "diligence", "voilier" }, e.transports.Where(c => c.rarete == "commune").Select(c => c.cle).ToArray());
+            CollectionAssert.AreEquivalent(new[] { "vapeur", "train" }, e.transports.Where(c => c.rarete == "rare").Select(c => c.cle).ToArray());
             var stats = e.transports.ToDictionary(c => c.cle, c => c.type + " " + c.vitesse + " " + c.places + " " + c.cout + " " + c.fumee);
-            Assert.AreEqual("road 2 1 2 0", stats["cavalier"]);
-            Assert.AreEqual("road 3 1 4 0", stats["messager"]);
-            Assert.AreEqual("sea 1 4 3 0", stats["voilier"]);
-            Assert.AreEqual("road 1 3 2 0", stats["diligence"]);
-            Assert.AreEqual("road 2 2 4 0", stats["malle"]);
+            Assert.AreEqual("road 3 1 3 0", stats["cavalier"]);   // P6 (28 nov.)
+            Assert.IsFalse(stats.ContainsKey("messager"), "P6 : le messager est retiré");
+            Assert.AreEqual("sea 1 4 2 0", stats["voilier"]);
+            Assert.AreEqual("road 1 4 2 0", stats["diligence"]);
+            Assert.AreEqual("road 2 2 2 0", stats["malle"]);
             Assert.AreEqual("sea 2 4 2 2", stats["vapeur"]);
-            Assert.AreEqual("rail 3 6 2 2", stats["train"]);
+            Assert.AreEqual("rail 3 6 3 2", stats["train"]);
             var mods = e.transports.ToDictionary(c => c.cle, c => c.ameliorationA + "/" + c.ameliorationB);
             Assert.AreEqual("vitesse/cout", mods["cavalier"]);
-            Assert.AreEqual("places/cout", mods["messager"]);
             Assert.AreEqual("vitesse/cout", mods["voilier"]);
             Assert.AreEqual("vitesse/places", mods["diligence"]);
             Assert.AreEqual("vitesse/cout", mods["malle"]);
@@ -967,7 +966,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(3, Case(s, "D02").Delai, "Agathe (J+2) : mercredi");
             Assert.AreEqual(7, Case(s, "D13").Delai, "Verhaegen (J+6) : dimanche");
 
-            // Peeters : cavalier Bruxelles–Gand, 2 étapes à vitesse 2 = 1 jour : parti mardi soir, arrivé mardi → à l'heure
+            // Peeters : cavalier Bruxelles–Gand, 2 étapes à vitesse 3 (P6) = 1 jour : parti mardi soir, arrivé mardi → à l'heure
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("bru-gan-r")).Ok);
             var fit = RouteBuilder.CheckPax(s, peeters, s.Routes[0]);
             Assert.AreEqual(2, fit.Arrival);
@@ -975,7 +974,7 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(RouteBuilder.Board(s, peeters, s.Routes[0]).Ok);
             int money = s.Money;
             DayFlow.Evening(s);
-            Assert.AreEqual(money + 2 - 2 + 10, s.Money, "billet 2 F au départ, cavalier −2 F, bonus 10 F le soir même");
+            Assert.AreEqual(money + 2 - 3 + 10, s.Money, "billet 2 F au départ, cavalier −3 F (P6), bonus 10 F le soir même");
             Assert.AreEqual(Issue.ATemps, s.Outcomes["D01"]);
             Assert.IsTrue(s.Fates["mar"].Ok, "écho 1960 : Peeters arrivé à temps");
 
@@ -994,13 +993,13 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(4, emile.Arrived);
             Assert.AreEqual(7, emile.Delai, "au plus tard dimanche");
             Assert.AreEqual("au plus tard dimanche", s.Era.Deadline(emile.Delai));
-            // messager Bruxelles–Lille (3 étapes, 1 jour) puis Lille–Paris (5 étapes, 2 jours) : arrivée samedi
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-lil-r")).Ok);
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("lil-par-r")).Ok);
+            // cavalier (vitesse 3, P6) Bruxelles–Lille (3 étapes, 1 jour) puis Lille–Paris (4 étapes, 2 jours) : arrivée samedi
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("bru-lil-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("lil-par-r")).Ok);
             Assert.IsTrue(RouteBuilder.Board(s, emile, s.Routes[0]).Ok);
             int money = s.Money;
             DayFlow.Evening(s);
-            Assert.AreEqual(money + 8 - 8, s.Money, "billet 8 F encaissé au départ, deux messagers −8 F");
+            Assert.AreEqual(money + 8 - 6, s.Money, "billet 8 F encaissé au départ, deux cavaliers −6 F");
             Assert.AreEqual(6, s.Trips.Single().ArrivalDay, "samedi");
             DayFlow.Night(s); // → vendredi
             Assert.AreEqual(1, s.Trips.Count, "encore en route le vendredi");
@@ -1026,8 +1025,8 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.Waiting.Contains(emile), "Émile revient mardi");
             Assert.AreEqual(14 - 5, emile.Prime, "5 nuits (jeudi → mardi), −1 F chacune");
             Assert.AreEqual(7, emile.Delai, "le délai ne bouge pas");
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-lil-r")).Ok);
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("lil-par-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("bru-lil-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("lil-par-r")).Ok);
             Assert.IsFalse(RouteBuilder.CheckPax(s, emile, s.Routes[0]).OnTime, "dimanche est passé : en retard");
         }
 
@@ -1081,7 +1080,7 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(RouteBuilder.Board(s, marie, r).Ok, "le cavalier n'a qu'une place");
             int money = s.Money;
             DayFlow.Evening(s);
-            Assert.AreEqual(money + 2 - 2, s.Money, "billet 2 F, cavalier −2 F, pas de bonus");
+            Assert.AreEqual(money + 2 - 3, s.Money, "billet 2 F, cavalier −3 F (P6), pas de bonus");
             Assert.IsFalse(s.Outcomes.ContainsKey("D02"), "pas encore d'issue : elle attend à Anvers");
             CollectionAssert.Contains(s.Transfers, agathe);
             Assert.AreEqual("anv", agathe.At);
@@ -1119,7 +1118,7 @@ namespace BureauCarbone.Tests
 
             int money = s.Money;
             DayFlow.Evening(s);
-            Assert.AreEqual(money - 2 + 5, s.Money, "pas de second billet, cavalier −2 F, bonus +5 F");
+            Assert.AreEqual(money - 3 + 5, s.Money, "pas de second billet, cavalier −3 F (P6), bonus +5 F");
             Assert.AreEqual(Issue.ATemps, s.Outcomes["D02"]);
         }
 
@@ -1204,17 +1203,17 @@ namespace BureauCarbone.Tests
             var s = New1840();
             SkipTo(s, 9);
             var oscar = Case(s, "D28");   // Ostende, fenêtre 2 : vendredi
-            // diligences Bruxelles–Gand (2 j) puis Gand–Ostende (3 j) : arrivée le jour 22, en retard
+            // diligences Bruxelles–Gand (2 j) puis Gand–Ostende (2 j depuis P6) : arrivée le jour 21, en retard
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r")).Ok);
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r")).Ok, "pas de limite de date pour prolonger");
             Assert.IsTrue(RouteBuilder.Board(s, oscar, s.Routes[0]).Ok);
             DayFlow.Evening(s);
             DayFlow.Night(s);
             Assert.AreEqual(Phase.Deck, s.Phase);
-            Assert.AreEqual(3, DayFlow.NightLength(s), "du vendredi 20 au lundi 23 : jusqu'à l'arrivée d'Oscar");
+            Assert.AreEqual(2, DayFlow.NightLength(s), "du vendredi 20 au dimanche 22 : jusqu'à l'arrivée d'Oscar");
             DayFlow.Night(s);
             Assert.AreEqual(Phase.End, s.Phase);
-            Assert.AreEqual(22, s.Day);
+            Assert.AreEqual(21, s.Day);
             Assert.AreEqual(Issue.EnRetard, s.Outcomes["D28"]);
         }
 
@@ -1241,7 +1240,7 @@ namespace BureauCarbone.Tests
                 var keys = s.Deck.Select(Key).ToList();
                 Assert.AreEqual(8, keys.Count);
                 Assert.AreEqual(2, keys.Count(k => k == "cavalier"));
-                Assert.AreEqual(2, keys.Count(k => k == "messager"));
+                Assert.AreEqual(2, keys.Count(k => k == "malle"), "P6 (provisoire) : 2 malles-postes à la place des messagers");
                 Assert.AreEqual(2, keys.Count(k => k == "voilier"));
                 var rare = s.Deck.Where(c => c.Kind == CardKind.Transport && c.T.rarete == "rare").ToList();
                 Assert.AreEqual(1, rare.Count, "graine " + seed + " : une rare");
@@ -1250,7 +1249,7 @@ namespace BureauCarbone.Tests
                 Assert.AreEqual(1, act.Count, "graine " + seed + " : une action");
                 actions.Add(act[0].A.cle);
             }
-            CollectionAssert.AreEquivalent(new[] { "diligence", "malle", "vapeur", "train" }, rares.ToArray(), "chaque rare peut sortir");
+            CollectionAssert.AreEquivalent(new[] { "vapeur", "train" }, rares.ToArray(), "chaque rare peut sortir (P6 : il ne reste que 2 rares)");
             CollectionAssert.AreEquivalent(new[] { "telegraphe", "portevoix", "express" }, actions.ToArray(), "pas de Ramoneur (à revoir)");
             Assert.AreEqual(0, GameDataLoader.Validate(d).Count(w => w.Contains("deck")), string.Join("\n", GameDataLoader.Validate(d)));
         }
@@ -1299,26 +1298,26 @@ namespace BureauCarbone.Tests
         {
             var s = New1840();
             var cav = InHandOrGive(s, "cavalier");
-            var edge = s.Era.troncons.First(e => e.type == "road" && e.Touche("bru") && s.EdgeOpen(e) && RouteBuilder.LegDays(e.longueur, 2) > RouteBuilder.LegDays(e.longueur, 3));
+            var edge = s.Era.troncons.First(e => e.type == "road" && s.EdgeOpen(e) && RouteBuilder.LegDays(e.longueur, 3) > RouteBuilder.LegDays(e.longueur, 4));   // P6 : cavalier vitesse 3
             int before = RouteBuilder.Check(s, cav, edge).Days;
             cav.Mods.Add(Mod.Vitesse);
-            Assert.AreEqual(3, cav.Speed);
-            Assert.AreEqual(RouteBuilder.LegDays(edge.longueur, 3), RouteBuilder.Check(s, cav, edge).Days);
+            Assert.AreEqual(4, cav.Speed);
+            Assert.AreEqual(RouteBuilder.LegDays(edge.longueur, 4), RouteBuilder.Check(s, cav, edge).Days);
             Assert.Less(RouteBuilder.Check(s, cav, edge).Days, before, "−1 jour");
             cav.Mods.Add(Mod.Cout);
-            Assert.AreEqual(1, cav.Cost);
+            Assert.AreEqual(2, cav.Cost, "3 F − 1");
             Assert.IsFalse(DayFlow.Upgradable(s).Contains(cav), "2 emplacements : la carte est pleine");
 
             var c2 = DayFlow.MakeCard(s, "cavalier");
             c2.Mods.Add(Mod.Cout); c2.Mods.Add(Mod.Cout);
-            Assert.AreEqual(0, c2.Cost, "le même effet 2 fois : 0 F");
-            c2.Mods.Add(Mod.Cout);
+            Assert.AreEqual(1, c2.Cost, "le même effet 2 fois : −2 F");
+            c2.Mods.Add(Mod.Cout); c2.Mods.Add(Mod.Cout);
             Assert.AreEqual(0, c2.Cost, "jamais moins de 0 F");
 
             var train = DayFlow.MakeCard(s, "train");
             train.Mods.Add(Mod.Fumee); train.Mods.Add(Mod.Fumee);
             Assert.AreEqual(0, train.Smoke, "un train amélioré 2 fois en −1 polluant ne fume plus");
-            var mes = DayFlow.MakeCard(s, "messager");
+            var mes = DayFlow.MakeCard(s, "cavalier");
             mes.Mods.Add(Mod.Places);
             Assert.AreEqual(2, mes.Seats);
         }

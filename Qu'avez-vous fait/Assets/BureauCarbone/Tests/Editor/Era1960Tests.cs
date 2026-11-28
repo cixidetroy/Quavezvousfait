@@ -134,7 +134,7 @@ namespace BureauCarbone.Tests
             var d = Data();
             var p = DayFlow.NewGame(d, "1840", "Le bureau", new Dictionary<string, string>(), 3);
             foreach (var c in p.Deck.ToList()) p.Remove(c);
-            foreach (var k in new[] { "diligence", "cavalier", "messager", "malle", "voilier", "vapeur", "train", "telegraphe" }) p.Deck.Add(DayFlow.MakeCard(p, k));
+            foreach (var k in new[] { "diligence", "cavalier", "malle", "voilier", "vapeur", "train", "telegraphe" }) p.Deck.Add(DayFlow.MakeCard(p, k));
             p.Deck.First(c => c.Kind == CardKind.Transport && c.T.cle == "cavalier").Mods.Add(Mod.Vitesse);
             p.Deck.Add(p.MakeSuie());
             p.Upgrades.Add("bru-lie-t");
@@ -143,7 +143,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual("1960", s.Era.id);
             Assert.AreEqual("Ouverture", s.Monde.nom);
             var names = s.Deck.Select(c => c.Name).OrderBy(n => n).ToArray();
-            CollectionAssert.AreEqual(new[] { "Avion à réaction", "Car-ferry", "Car-ferry", "Suie", "Train de nuit", "Train électrique", "Train électrique", "Télégraphe", "Voiture" }.OrderBy(n => n).ToArray(), names);
+            CollectionAssert.AreEqual(new[] { "Car-ferry", "Car-ferry", "Suie", "Train de nuit", "Train électrique", "Train électrique", "Télégraphe", "Voiture" }.OrderBy(n => n).ToArray(), names);
             Assert.AreEqual(4, s.Deck.First(c => c.Name == "Voiture").Speed, "le cavalier amélioré (+1 vitesse) devient une voiture améliorée");
             Assert.AreEqual(s.P.argentDepart + s.P.argentMatin, s.Money, "l'argent ne passe pas");
             Assert.AreEqual(s.Deck.Count, s.Hand.Count + s.Draw.Count + s.Discard.Count);
