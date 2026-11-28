@@ -20,6 +20,16 @@ namespace BureauCarbone
 
         // RÉGLAGE (1840 illustré, 28 nov.) : le bordereau du comptoir grossit au survol, pour être lisible
         public const float BordereauSurvolTaille = 1.6f;
+        // RÉGLAGE (1840 illustré) : le creux des tronçons courbes, en fraction de leur longueur (10 à 15 %), et leur finesse
+        public const float CourbeCreux = 0.12f;
+        public const int CourbePoints = 24;
+        // RÉGLAGE (1840 illustré) : l’épaisseur des bandes rail, route, eau sur la carte (repère de la carte, 838 de large)
+        public const float BandeEpaisseur = 9f;
+        // RÉGLAGE (28 nov., glisser le véhicule) : le véhicule lâché roule jusqu’à sa place en tant de secondes ; lâché ailleurs,
+        // il rentre dans son ticket en tant de secondes ; sur la carte, il ne penche pas plus que tant de degrés
+        public const float VehiculeRoule = 0.5f;
+        public const float VehiculeRentre = 0.25f;
+        public const float VehiculePenteMax = 35f;
         // RÉGLAGE : l'épaisseur du cadre vert d'un véhicule où le voyageur choisi peut monter
         public const float CadreVehiculeEpaisseur = 3f;
         // RÉGLAGE : la couleur de ce cadre

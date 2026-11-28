@@ -95,7 +95,7 @@ namespace BureauCarbone
         public MapView(Transform parent, float x, float y) : this(parent, x, y, W + 6, H + 6, null) { }
 
         // Le plateau garde son repère 838 x 488 ; il est agrandi pour remplir le cadre (w x h).
-        public MapView(Transform parent, float x, float y, float w, float h, Art drawing, Art legend = null, bool legendRight = false)
+        public MapView(Transform parent, float x, float y, float w, float h, Art drawing, Art legend = null, bool illustre = false)
         {
             art = drawing;
             frameW = w; frameH = h;
@@ -116,14 +116,17 @@ namespace BureauCarbone
             Inner = UIKit.Place(UIKit.Node("Plateau", Root), offX, offY, W, H);
             Inner.localScale = new Vector3(k, k, 1);
             Inner.gameObject.AddComponent<RectMask2D>();
-            // 1840 illustré (28 nov.) : la légende en bas à droite (Paris est en bas à gauche)
-            if (art != null) Legend(Root, legendRight ? w - 192 - 16 : 16, h - 122 - 16);
+            // 1840 illustré (28 nov.) : sa propre légende, en bas à droite (Paris est en bas à gauche)
+            Illustre = illustre;
+            if (art != null && !illustre) Legend(Root, 16, h - 122 - 16);
+            if (illustre) IlLegend(Root, w - 176 - 14, h - 112 - 14);
             var hit = UIKit.Rect(Inner, "Zone de clic", new Color(0, 0, 0, 0), true);
             UIKit.Stretch(hit.rectTransform);
             Pointer.On(hit.gameObject).Click = e => Clicked?.Invoke(e);
             var vb = new Rect(0, 0, W, H);
             baseG = UIKit.Shape(Inner, "Fond de carte", 0, 0, W, H, vb);
             edgeG = UIKit.Shape(Inner, "Tronçons", 0, 0, W, H, vb);
+            if (illustre) edgeStrips = UIKit.Stretch(UIKit.Node("Tronçons illustrés", Inner));
             nameBg = UIKit.Stretch(UIKit.Node("Fond des noms", Inner));
             routeG = UIKit.Shape(Inner, "Trajets", 0, 0, W, H, vb);
             litG = UIKit.Shape(Inner, "Trajet survolé", 0, 0, W, H, vb);
@@ -176,8 +179,35 @@ namespace BureauCarbone
             if (e.points != null && e.points.Count >= 2) return e.points.Select(p => new Vector2(p.x, p.y)).ToList();
             Vector2 a = City(era, e.a), b = City(era, e.b), d = b - a;
             float len = Mathf.Max(0.001f, d.magnitude);
+            if (era.id == "1840" && era.Illustre) return Offset(Curve(e, a, b), e.decalage);
             var n = new Vector2(-d.y / len, d.x / len) * e.decalage;
             return new List<Vector2> { a + n, b + n };
+        }
+
+        // 1840 illustré (28 nov.) : le tronçon en courbe douce, une courbe de Bézier quadratique dont le point de contrôle est
+        // décalé du milieu de « creux × longueur ». Le côté alterne d'une paire de villes à l'autre (pour éviter les croisements) ;
+        // les tronçons de types différents entre les deux mêmes villes ont la même courbe, côte à côte (decalage).
+        // TronconData.courbe, s'il n'est pas nul, donne le creux et son côté pour ce tronçon.
+        static List<Vector2> Curve(TronconData e, Vector2 a, Vector2 b)
+        {
+            // dans le sens a → b de la paire triée, pour que deux tronçons des mêmes villes aient la même courbe
+            bool flip = string.CompareOrdinal(e.a, e.b) > 0;
+            Vector2 p0 = flip ? b : a, p2 = flip ? a : b, d = p2 - p0;
+            float len = Mathf.Max(0.001f, d.magnitude);
+            string pair = flip ? e.b + e.a : e.a + e.b;
+            int sum = 0;
+            foreach (char ch in pair) sum += ch;
+            float bend = e.courbe != 0 ? e.courbe : (sum % 2 == 0 ? 1 : -1) * Reglages.CourbeCreux;
+            var p1 = (p0 + p2) / 2 + new Vector2(-d.y / len, d.x / len) * bend * len;
+            var pts = new List<Vector2>(Reglages.CourbePoints + 1);
+            for (int i = 0; i <= Reglages.CourbePoints; i++)
+            {
+                float t = i / (float)Reglages.CourbePoints, u = 1 - t;
+                pts.Add(u * u * p0 + 2 * u * t * p1 + t * t * p2);
+            }
+            // toujours dans le sens a → b du tronçon (LegPts le retourne pour le sens du voyage)
+            if (flip) pts.Reverse();
+            return pts;
         }
 
         // Tracé d'un tronçon dans le sens du voyage.
@@ -328,6 +358,7 @@ namespace BureauCarbone
             vehPos.Clear();
             var era = s.Era;
             foreach (var g in new[] { baseG, edgeG, routeG, litG, targetG, cityG, tripG }) g.Clear();
+            foreach (var st in strips.Values) st.Clear();
             UIKit.Clear(labels);
             border.color = art != null ? Color.clear : th.Ink;
             int su = s.SuieCount;
@@ -468,10 +499,12 @@ namespace BureauCarbone
                     // les cartes de 1960 n'ont ni villes ni noms : tous les ronds (Bruxelles en carré, comme sur la carte de Melissa)
                     if (!InDrawing(v.cle))
                     {
-                        if (big) cityG.Box(c.x - 8, c.y - 8, 16, 16, Color.white, th.Ink, 3.5f);
+                        // 1840 illustré (28 nov.) : un jeton crème sur chaque place, Bruxelles plus grand et rouge
+                        if (Illustre) { if (big) cityG.Disc(c, 11, BruRed, th.Ink, 2.5f); else cityG.Disc(c, 8, TokenCream, th.Ink, 2.2f); }
+                        else if (big) cityG.Box(c.x - 8, c.y - 8, 16, 16, Color.white, th.Ink, 3.5f);
                         else cityG.Disc(c, 7, Color.white, th.Ink, 2.5f);
                     }
-                    if (unreachable) cityG.Circle(c, 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
+                    if (unreachable) cityG.Circle(c, Illustre ? (big ? 13 : 10) : 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
                     names.Add((v.nom, v.x, v.y, focus ? FocusMark : new Color(th.Land.r, th.Land.g, th.Land.b, 1f), unreachable ? 0.3f : 1f, InDrawing(v.cle)));
                     // le dessin a déjà les villes et leurs noms
                     continue;
@@ -492,7 +525,7 @@ namespace BureauCarbone
                     mark.transform.SetSiblingIndex(t.transform.GetSiblingIndex());
                 }
             }
-            DrawNames(names);
+            if (Illustre) IlNames(names); else DrawNames(names);
 
             // voyageurs en route : un convoi par trajet parti (ceux qui sont partis ensemble), qui avance chaque nuit
             foreach (var g in s.Trips.GroupBy(tr => tr.Color + "|" + tr.T0 + "|" + tr.Legs[0].Edge.cle))
@@ -564,7 +597,9 @@ namespace BureauCarbone
         {
             var pts = EdgePts(s.Era, e);
             // les tronçons sont en couleur à toutes les époques (consignes du 20 nov.)
-            DrawEdgeAsLegend(pts, e.type, alpha, locked, width);
+            // 1840 illustré : la bande de son terrain répétée le long de la courbe
+            if (Illustre) StyledEdge(edgeG, MapStrip, pts, EdgeKind(e), alpha * (locked ? 0.6f : 1f), width);
+            else DrawEdgeAsLegend(pts, e.type, alpha, locked, width);
             if (locked && priceBadge)
             {
                 var mid = Along(pts, 0.5f);
@@ -720,6 +755,11 @@ namespace BureauCarbone
                 p.End = e => VehicleDrag?.Invoke(planned, e, 2);
             }
             if (dim) veh.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
+            // 28 nov. : pendant qu'il roule jusqu'à sa place (GameView.RollFx), le véhicule posé reste caché
+            if (planned != null && planned == HiddenVehicle) Group(veh).alpha = 0;
+            // 1840 illustré : le véhicule tourné dans le sens de la marche (de profil, il regarde vers la droite : retourné
+            // s'il va vers la gauche, penché comme la courbe, sans trop)
+            if (Illustre) Heading(veh, LegPts(s.Era, cur), pos);
 
             // les médaillons, au-dessus à droite du véhicule
             float x = pos.x + 32, y = pos.y - 26;
@@ -1073,6 +1113,229 @@ namespace BureauCarbone
             rt.name = "Mise en garde";
             rt.gameObject.AddComponent<FadeAway>().hold = Reglages.MiseEnGardeDuree;
         }
+        // ================================================================ 1840 illustré (28 nov.)
+
+        public bool Illustre;
+        public Route HiddenVehicle;   // 28 nov. : le véhicule qui roule jusqu'à sa place n'est pas encore dessiné
+        RectTransform edgeStrips;
+
+        static CanvasGroup Group(RectTransform rt)
+        {
+            var cg = rt.GetComponent<CanvasGroup>();
+            return cg != null ? cg : rt.gameObject.AddComponent<CanvasGroup>();
+        }
+
+        // La direction du tracé au plus près de « at » (repère du plateau, y vers le bas).
+        public static Vector2 TangentAt(List<Vector2> pts, Vector2 at)
+        {
+            int best = 1;
+            float bd = float.MaxValue;
+            for (int i = 1; i < pts.Count; i++)
+            {
+                float d = Vector2.Distance((pts[i - 1] + pts[i]) / 2, at);
+                if (d < bd) { bd = d; best = i; }
+            }
+            var dir = pts[best] - pts[best - 1];
+            return dir.sqrMagnitude > 1e-6f ? dir.normalized : Vector2.right;
+        }
+
+        // L'angle (en degrés, pour l'interface : y vers le haut) d'un véhicule de profil qui suit « dir », et s'il est retourné.
+        public static float HeadingAngle(Vector2 dir, out bool mirrored)
+        {
+            mirrored = dir.x < 0;
+            var d = mirrored ? -dir : dir;
+            return Mathf.Clamp(Mathf.Atan2(-d.y, d.x) * Mathf.Rad2Deg, -Reglages.VehiculePenteMax, Reglages.VehiculePenteMax);
+        }
+
+        static void Heading(RectTransform veh, List<Vector2> pts, Vector2 pos)
+        {
+            float a = HeadingAngle(TangentAt(pts, pos), out bool mirrored);
+            veh.localEulerAngles = new Vector3(0, 0, a);
+            // retourné : tout le véhicule (son pivot est au centre), puis penché
+            if (mirrored) veh.localScale = new Vector3(-1, 1, 1);
+        }
+
+        // Le trajet du jour dont le véhicule est sous le pointeur (clic droit : son ticket revient dans la main), sinon null.
+        public Route VehicleAt(Vector2 screen)
+        {
+            if (!ToSvg(screen, out var q)) return null;
+            Route best = null;
+            float bd = 26;
+            foreach (var kv in vehPos)
+            {
+                float d = Vector2.Distance(kv.Value, q);
+                if (d < bd) { bd = d; best = kv.Key; }
+            }
+            return best;
+        }
+
+        // Un point du plateau, dans le repère local de « layer » (pour une animation posée au-dessus de la carte).
+        public Vector2 PlateauTo(RectTransform layer, Vector2 p) =>
+            layer.InverseTransformPoint(Inner.TransformPoint(new Vector3(Inner.rect.xMin + p.x, Inner.rect.yMax - p.y, 0)));
+        readonly Dictionary<string, StripGraphic> strips = new Dictionary<string, StripGraphic>();
+        Dictionary<string, Vector2> ilNamePos;   // où s'écrit le nom de chaque ville (calculé une fois : la carte ne bouge pas)
+        static readonly Color BruRed = EraTheme.Hex("#B23A2E"), TokenCream = EraTheme.Hex("#F6EBD0");
+
+        // Le terrain d'un tronçon, et le nom de sa bande (carte/trajets/<nom>.png) : l'eau vers Londres est la mer, l'autre le canal.
+        static string EdgeKind(TronconData e) =>
+            e.type == "rail" ? "rail" : e.type == "sea" ? (e.Touche("lon") ? "eau_mer" : "eau_canal") : "route";
+
+        // La bande de ce terrain, sur la carte (une par image, sous les trajets posés). Null tant que l'image n'existe pas.
+        StripGraphic MapStrip(string kind) => StripIn(edgeStrips, strips, kind, new Rect(0, 0, W, H));
+
+        static StripGraphic StripIn(RectTransform parent, Dictionary<string, StripGraphic> cache, string kind, Rect vb)
+        {
+            if (parent == null) return null;
+            if (cache.TryGetValue(kind, out var st)) return st;
+            var art = MelissaArt.Illustre("carte/trajets/" + kind);
+            if (art == null) { cache[kind] = null; return null; }
+            art.Tex.wrapMode = TextureWrapMode.Repeat;
+            var rt = UIKit.Stretch(UIKit.Node("Bande " + kind, parent));
+            st = rt.gameObject.AddComponent<StripGraphic>();
+            st.viewBox = vb;
+            st.tex = art.Tex;
+            cache[kind] = st;
+            return st;
+        }
+
+        // Un tronçon de ce terrain : la bande de l'image répétée le long du tracé, ou en attendant les images, un dessin simple :
+        // rail prune à traverses, route double trait vert, mer en tirets blancs, canal en bande bleue. w : plus épais (possible).
+        static void StyledEdge(ShapeGraphic g, Func<string, StripGraphic> strip, List<Vector2> pts, string kind, float alpha, float w)
+        {
+            var st = strip?.Invoke(kind);
+            if (st != null) { st.Add(pts, Reglages.BandeEpaisseur * w, new Color(1, 1, 1, alpha)); return; }
+            switch (kind)
+            {
+                case "rail":
+                    for (float d = 0, len = Length(pts); d <= len; d += 7)
+                    {
+                        var (p, n) = PointAndNormal(pts, d / len);
+                        g.Line(p + n * 4.5f * w, p - n * 4.5f * w, 1.8f * w, Fade(EraTheme.Hex("#7A5030"), alpha));
+                    }
+                    g.Polyline(Offset(pts, 2.6f * w), 1.7f * w, Fade(EraTheme.Hex("#5A2A3A"), alpha));
+                    g.Polyline(Offset(pts, -2.6f * w), 1.7f * w, Fade(EraTheme.Hex("#5A2A3A"), alpha));
+                    break;
+                case "route":
+                    g.Polyline(pts, 6.4f * w, Fade(EraTheme.Hex("#A9CF7A"), alpha));
+                    g.Polyline(Offset(pts, 3.2f * w), 1.5f * w, Fade(EraTheme.Hex("#3F7A34"), alpha));
+                    g.Polyline(Offset(pts, -3.2f * w), 1.5f * w, Fade(EraTheme.Hex("#3F7A34"), alpha));
+                    g.Polyline(pts, 1f * w, Fade(TokenCream, alpha), 2.5f, 4);
+                    break;
+                case "eau_mer":
+                    g.Polyline(pts, 4.6f * w, Fade(EraTheme.Hex("#1F4E79"), alpha), 9, 6);
+                    g.Polyline(pts, 2.8f * w, Fade(Color.white, alpha), 9, 6);
+                    break;
+                default:   // eau_canal
+                    g.Polyline(pts, 6.4f * w, Fade(EraTheme.Hex("#1F4E79"), alpha));
+                    g.Polyline(pts, 4f * w, Fade(EraTheme.Hex("#8FC3E0"), alpha));
+                    g.Polyline(pts, 1f * w, Fade(Color.white, alpha), 2, 6);
+                    break;
+            }
+        }
+
+        static float Length(List<Vector2> p)
+        {
+            float tot = 0;
+            for (int i = 1; i < p.Count; i++) tot += Vector2.Distance(p[i - 1], p[i]);
+            return Mathf.Max(0.001f, tot);
+        }
+
+        // Le point à la fraction f du tracé, et la normale du tracé à cet endroit.
+        static (Vector2 p, Vector2 n) PointAndNormal(List<Vector2> pts, float f)
+        {
+            var p = Along(pts, f);
+            var q = Along(pts, Mathf.Min(1, f + 0.01f));
+            var r = Along(pts, Mathf.Max(0, f - 0.01f));
+            var dir = (q - r).sqrMagnitude > 1e-6f ? (q - r).normalized : Vector2.right;
+            return (p, new Vector2(-dir.y, dir.x));
+        }
+
+        // La légende de la carte illustrée, en bas à droite : Rail, Route, Eau, dessinés comme sur la carte.
+        void IlLegend(Transform parent, float x, float y)
+        {
+            const float w = 176, h = 112;
+            var root = UIKit.Place(UIKit.Node("Légende", parent), x, y, w, h);
+            var g = UIKit.Shape(root, "Papier", 0, 0, w, h, new Rect(0, 0, w, h));
+            g.Box(1.5f, 1.5f, w - 3, h - 3, TokenCream, EraTheme.Hex("#111111"), 2.5f);
+            var lines = UIKit.Shape(root, "Exemples", 0, 0, w, h, new Rect(0, 0, w, h));
+            var legendStrips = new Dictionary<string, StripGraphic>();
+            var stripsNode = UIKit.Stretch(UIKit.Node("Bandes", root));
+            var font = FontLib.Get(FontLib.IMFell);
+            string[] kinds = { "rail", "route", "eau_canal" }, names = { "Rail", "Route", "Eau" };
+            for (int i = 0; i < 3; i++)
+            {
+                float ly = 22 + i * 32;
+                var pts = new List<Vector2> { new Vector2(14, ly), new Vector2(76, ly) };
+                StyledEdge(lines, k => StripIn(stripsNode, legendStrips, k, new Rect(0, 0, w, h)), pts, kinds[i], 1f, 1.3f);
+                UIKit.LabelAt(root, names[i], font, 22, EraTheme.Hex("#111111"), 88, ly - 15, 84, 30, TextAnchor.MiddleLeft);
+            }
+        }
+
+        // Les noms des villes sur une petite étiquette crème, en IM Fell English, du côté où elle ne cache aucun tronçon.
+        void IlNames(List<(string name, float x, float y, Color bg, float alpha, bool drawn)> names)
+        {
+            string key = string.Join("|", names.Select(n => n.name + "@" + n.x + "," + n.y + ":" + ColorUtility.ToHtmlStringRGBA(n.bg) + n.alpha));
+            if (key == namesKey) return;
+            namesKey = key;
+            UIKit.Clear(nameBg);
+            UIKit.Clear(nameText);
+            var font = FontLib.Get(FontLib.IMFell);
+            if (ilNamePos == null) ilNamePos = new Dictionary<string, Vector2>();
+            var edges = s.Era.troncons.Select(e => EdgePts(s.Era, e)).ToList();
+            foreach (var n in names)
+            {
+                bool big = n.name == s.Era.NomVille("bru");
+                int size = big ? 23 : 19;
+                float tw = UIKit.TextWidth(n.name, font, size) + 14, th2 = big ? 28 : 24;
+                if (!ilNamePos.TryGetValue(n.name, out var at))
+                {
+                    at = BestNameSpot(new Vector2(n.x, n.y), tw, th2, big ? 15 : 12, edges);
+                    ilNamePos[n.name] = at;
+                }
+                bool focus = n.bg == FocusMark;
+                var g = UIKit.Shape(nameText, "Étiquette de " + n.name, at.x - tw / 2, at.y - th2 / 2, tw, th2, new Rect(0, 0, tw, th2));
+                var pts = new List<Vector2>();
+                RoundRect(pts, 1.5f, 1.5f, tw - 3, th2 - 3, 6);
+                g.Polygon(pts, Fade(focus ? FocusMark : big ? BruRed : TokenCream, n.alpha));
+                g.Polyline(pts, 2f, Fade(EraTheme.Hex("#111111"), n.alpha), 0, 0, true);
+                var t = UIKit.LabelAt(nameText, n.name, font, size, Fade(big && !focus ? TokenCream : EraTheme.Hex("#111111"), n.alpha), at.x - tw / 2, at.y - th2 / 2, tw, th2, TextAnchor.MiddleCenter);
+                t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            }
+        }
+
+        // Dessous, dessus, à droite, à gauche, puis en biais : la place la plus loin de tous les tronçons, dans le cadre.
+        static Vector2 BestNameSpot(Vector2 c, float w, float h, float r, List<List<Vector2>> edges)
+        {
+            float dx = r + w / 2 + 2, dy = r + h / 2 + 2;
+            var spots = new[] { new Vector2(0, dy), new Vector2(0, -dy), new Vector2(dx, 0), new Vector2(-dx, 0),
+                new Vector2(dx * 0.8f, dy), new Vector2(-dx * 0.8f, dy), new Vector2(dx * 0.8f, -dy), new Vector2(-dx * 0.8f, -dy) };
+            Vector2 best = c + spots[0];
+            float bestScore = float.MinValue;
+            foreach (var o in spots)
+            {
+                var p = c + o;
+                float score = float.MaxValue;
+                for (int i = 0; i <= 4; i++)
+                    for (int j = 0; j <= 2; j++)
+                    {
+                        var q = p + new Vector2((i / 4f - 0.5f) * w, (j / 2f - 0.5f) * h);
+                        foreach (var e in edges) score = Mathf.Min(score, Distance(e, q, Vector2.zero, 0));
+                    }
+                // hors du cadre : à éviter
+                if (p.x - w / 2 < 2 || p.x + w / 2 > W - 2 || p.y - h / 2 < 2 || p.y + h / 2 > H - 2) score -= 1000;
+                // assez loin de tout tronçon, toutes les places se valent : on préfère la première (dessous)
+                score = Mathf.Min(score, 14);
+                if (score > bestScore + 0.5f) { bestScore = score; best = p; }
+            }
+            return best;
+        }
+
+        static void RoundRect(List<Vector2> pts, float x, float y, float w, float h, float r)
+        {
+            foreach (var (cx, cy, a0) in new[] { (x + w - r, y + r, 270f), (x + w - r, y + h - r, 0f), (x + r, y + h - r, 90f), (x + r, y + r, 180f) })
+                for (int k = 0; k <= 6; k++) { float a = (a0 + k * 15f) * Mathf.Deg2Rad; pts.Add(new Vector2(cx + Mathf.Cos(a) * r, cy + Mathf.Sin(a) * r)); }
+        }
+
         static Color Fade(Color c, float a) => new Color(c.r, c.g, c.b, c.a * a);
 
         // Bleu = où (23 nov.) : le cercle et le surlignage de la ville du voyageur au guichet.
