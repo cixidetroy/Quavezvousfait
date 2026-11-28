@@ -140,6 +140,10 @@ namespace BureauCarbone
         // A : toute la journée au comptoir. Tous les bordereaux côte à côte, « Attendez un peu » retiré ; le soir, ceux qui ne
         // peuvent plus arriver à l'heure partent (refusés), les autres restent pour le lendemain.
         public bool comptoirEntier;
+        // 28 nov. : l'écran de 1840. "melissa" (l'écran d'avant) ou "illustre" (fond, carte, comptoir et panneaux illustrés,
+        // images dans Resources/Provisoire/1840-illustre/). Vide : "melissa".
+        public string style1840;
+        public bool Illustre => style1840 == "illustre";
 
         public VilleData Ville(string cle) => villes.Find(v => v.cle == cle);
         public MondeData Monde(string cle) => mondes.Find(m => m.cle == cle || m.id == cle || m.nom == cle);
@@ -179,6 +183,9 @@ namespace BureauCarbone
         public bool etiquetteAGauche;
         public float decalageEtiquette;
         public bool etranger;      // Lille, Paris, Londres : hors de Belgique (signaux de 2020)
+        // 1840 illustré (28 nov.) : le centre de sa place ronde sur carte_1840.png, en fraction de la largeur et de la hauteur
+        // de l'image (0,61 = 61 %). 0 : pas de place sur la carte illustrée.
+        public float xIllustre, yIllustre;
     }
 
     // Un monde de 1960 (récap du 26 nov.) : Essor (A), Ouverture (B), Enracinement (C).
@@ -272,6 +279,9 @@ namespace BureauCarbone
         public bool provisoire;    // tronçon de la carte de test de 2020, en attendant la vraie carte
         public float decalage;     // écart du tracé quand deux tronçons relient les mêmes villes
         public List<PointData> points = new List<PointData>(); // tracé courbe ; vide = ligne droite
+        // 1840 illustré (28 nov.) : le creux de la courbe, en fraction de la longueur, d'un côté (+) ou de l'autre (−) ;
+        // 0 : le réglage commun, côté alterné (MapView.Courbe)
+        public float courbe;
         public int amelioration;   // > 0 : ligne à acheter au comptoir, à ce prix
         public int lundi;          // > 0 : ligne du lundi (26 nov.), ouverte le lundi de cette semaine, gratuite ; avant, elle n'existe pas
 

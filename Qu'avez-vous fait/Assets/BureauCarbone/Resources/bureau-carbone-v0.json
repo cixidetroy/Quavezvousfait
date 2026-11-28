@@ -62,6 +62,7 @@
                          "cartesGardees":  0,
                          "trajetsRestent":  false,
                          "comptoirEntier":  true,
+                         "style1840":  "melissa",
                         "titre":  "Agence Vandermeulen · Bruxelles",
                         "style":  "Noir et blanc, encre",
                         "intro":  "Trois semaines de mars 1840. Le guichet ouvre le mardi, le mercredi et le jeudi ; le vendredi, on retravaille le deck ; le lundi et le week-end, l’agence est fermée, mais les voyageurs en route avancent et les délais courent. Le train vient d’arriver en Belgique : il va vite, il ne coûte presque rien… et il fume.",
@@ -103,7 +104,9 @@
                                            "y":  272,
                                            "etiquetteAGauche":  false,
                                            "decalageEtiquette":  0,
-                                           "etranger":  false
+                                           "etranger":  false,
+                                           "xIllustre":  0.61,
+                                           "yIllustre":  0.58
                                        },
                                        {
                                            "cle":  "anv",
@@ -112,7 +115,9 @@
                                            "y":  124,
                                            "etiquetteAGauche":  false,
                                            "decalageEtiquette":  0,
-                                           "etranger":  false
+                                           "etranger":  false,
+                                           "xIllustre":  0.79,
+                                           "yIllustre":  0.22
                                        },
                                        {
                                            "cle":  "gan",
@@ -121,7 +126,9 @@
                                            "y":  214,
                                            "etiquetteAGauche":  false,
                                            "decalageEtiquette":  0,
-                                           "etranger":  false
+                                           "etranger":  false,
+                                           "xIllustre":  0.58,
+                                           "yIllustre":  0.34
                                        },
                                        {
                                            "cle":  "ost",
@@ -130,7 +137,9 @@
                                            "y":  182,
                                            "etiquetteAGauche":  true,
                                            "decalageEtiquette":  0,
-                                           "etranger":  false
+                                           "etranger":  false,
+                                           "xIllustre":  0.31,
+                                           "yIllustre":  0.33
                                        },
                                        {
                                            "cle":  "lie",
@@ -139,7 +148,9 @@
                                            "y":  300,
                                            "etiquetteAGauche":  false,
                                            "decalageEtiquette":  0,
-                                           "etranger":  false
+                                           "etranger":  false,
+                                           "xIllustre":  0.93,
+                                           "yIllustre":  0.49
                                        },
                                        {
                                            "cle":  "nam",
@@ -148,7 +159,9 @@
                                            "y":  380,
                                            "etiquetteAGauche":  false,
                                            "decalageEtiquette":  0,
-                                           "etranger":  false
+                                           "etranger":  false,
+                                           "xIllustre":  0.71,
+                                           "yIllustre":  0.82
                                        },
                                        {
                                            "cle":  "lil",
@@ -157,7 +170,9 @@
                                            "y":  332,
                                            "etiquetteAGauche":  true,
                                            "decalageEtiquette":  0,
-                                           "etranger":  true
+                                           "etranger":  true,
+                                           "xIllustre":  0.21,
+                                           "yIllustre":  0.63
                                        },
                                        {
                                            "cle":  "par",
@@ -166,7 +181,9 @@
                                            "y":  452,
                                            "etiquetteAGauche":  true,
                                            "decalageEtiquette":  0,
-                                           "etranger":  true
+                                           "etranger":  true,
+                                           "xIllustre":  0.12,
+                                           "yIllustre":  0.93
                                        },
                                        {
                                            "cle":  "lon",
@@ -175,7 +192,9 @@
                                            "y":  98,
                                            "etiquetteAGauche":  true,
                                            "decalageEtiquette":  0,
-                                           "etranger":  true
+                                           "etranger":  true,
+                                           "xIllustre":  0.07,
+                                           "yIllustre":  0.19
                                        }
                                    ],
                         "troncons":  [

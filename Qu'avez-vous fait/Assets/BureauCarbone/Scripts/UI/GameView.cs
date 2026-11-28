@@ -18,10 +18,19 @@ namespace BureauCarbone
         const float SW = 1600, SH = 900;   // scène
         const float W = 1280, H = 720;     // repère des maquettes (menu, accueil, soir, fin)
         // zones de l'écran de jeu (consignes du 20 nov., coin en haut à gauche)
-        const float MapX = 12, MapY = 10, MapW = 1092, MapH = 606;
-        const float HandX = 1140, HandY = 46, TicketW = 446, TicketH = 168, TicketStep = 178, HandBottom = 748;
+        // 28 nov. : en 1840 illustré, d'autres places (GameView.Illustre.cs, d'après montage-1840-fenetre.png)
+        float MapX => Ill ? IlMap.x : 12;
+        float MapY => Ill ? IlMap.y : 10;
+        float MapW => Ill ? IlMap.width : 1092;
+        float MapH => Ill ? IlMap.height : 606;
+        float HandX => Ill ? IlHand.x : 1140;
+        float HandY => Ill ? IlHand.y : 46;
+        float HandBottom => Ill ? IlHand.yMax : 748;
+        const float TicketW = 446, TicketH = 168, TicketStep = 178;
         const float BubbleX = 352, BubbleY = 628, BubbleW = 247, BubbleH = 266;
-        const float PanelX = 12, PanelY = 640, PanelW = 222, PanelH = 224;
+        float PanelX => Ill ? IlPanel.x : 12;
+        float PanelY => Ill ? IlPanel.y : 640;
+        const float PanelW = 222, PanelH = 224;
 
         static readonly Color Ink = EraTheme.Hex("#111111");
 
@@ -1184,7 +1193,8 @@ namespace BureauCarbone
 
         // Les dessins des voyageurs (12 visages de Melissa) : choisi à l'arrivée selon le type du cas (femme, homme, fille,
         // garçon), jamais deux fois le même dans la salle et sur les trajets du jour (GameState.AssignFace).
-        Art Face(Traveler t) => MelissaArt.Get("perso/" + s.AssignFace(t) + th.Portraits);
+        // 1840 illustré (28 nov.) : les portraits en couleur
+        Art Face(Traveler t) => MelissaArt.Get("perso/" + s.AssignFace(t) + (Ill ? "C" : th.Portraits));
 
         // ---- 1960 (26 nov.) : les visuels du monde joué (Essor, Ouverture, Enracinement), Melissa d'abord, sinon le provisoire
         // (Resources/Melissa/1960/<chemin>, puis Resources/Provisoire/1960/<chemin>). Hors de 1960 : null, l'écran garde ses dessins.

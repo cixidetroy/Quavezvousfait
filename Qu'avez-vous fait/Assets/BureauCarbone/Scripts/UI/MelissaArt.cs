@@ -91,6 +91,22 @@ namespace BureauCarbone
             return a;
         }
 
+        // 1840 illustré (28 nov.) : Resources/Provisoire/1840-illustre/<chemin>. Null tant que Sophie ne l'a pas encore généré :
+        // l'écran dessine alors une forme de remplacement (GameView.Illu). Le fond, la carte, le comptoir et les bandes des
+        // trajets remplissent leur fichier : pris tels quels. Les objets (posés sur un fond blanc) : fond rendu transparent, recadrés.
+        public static Art Illustre(string path)
+        {
+            string key = "illustre|" + path;
+            if (cache.TryGetValue(key, out var a)) return a;
+            int slash = path.LastIndexOf('/');
+            string dir = slash >= 0 ? "/" + path.Substring(0, slash) : "", name = path.Substring(slash + 1);
+            var tex = Load("Provisoire/1840-illustre" + dir, name);
+            bool full = path.StartsWith("carte/") || path.StartsWith("interface/vue/") || path == "interface/fond_bureau" || path == "interface/comptoir/comptoir";
+            if (tex != null) a = full ? new Art { Tex = tex, Src = new Rect(0, 0, tex.width, tex.height), Provisoire = true } : Crop(tex, null, true);
+            cache[key] = a;
+            return a;
+        }
+
         static Texture2D Load(string folder, string name)
         {
             var tex = Resources.Load<Texture2D>(folder + "/" + name);
