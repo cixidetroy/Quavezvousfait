@@ -19,7 +19,7 @@ Chaque ticket posé sur la carte y montre son véhicule, sur son tronçon. Depui
 - **Taille à l'écran** : environ 60 x 40 pixels sur la carte. La silhouette doit se lire à cette taille : contour épais, peu de détails, couleurs franches qui se détachent du vert et du bleu de la carte.
 - **Pas d'ombre au sol ni de décor** : le jeu met dessous une petite bande de la couleur du trajet.
 - La fumée du Bateau à vapeur et du Train aide à voir ceux qui donnent de la Suie : elle peut être appuyée.
-- Le Messager est retiré : son dessin n'est plus nécessaire.
+- Le Messager est revenu (deck modeste, 28 nov. au soir) : `vehicules/messager.png` (3 de vitesse, 1 place), un messager à cheval, plus léger que le Cavalier.
 - Les fichiers provisoires actuels sont dans `Resources/Provisoire/1840-illustre/vehicules/`. Attention, le Cavalier y est nommé `cvalier.png` (faute de frappe), et le Train `trainvapeur`.png` (avec une apostrophe).
 
 ## 2. Les icônes de la case des tickets
