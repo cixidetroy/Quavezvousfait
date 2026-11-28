@@ -84,7 +84,8 @@ namespace BureauCarbone.Tests
                 yield return null;
             }
             // au guichet, quelqu'un qui ne va pas à Anvers : sinon il monterait tout seul à la pose du ticket
-            var other = s.Waiting.First(t => t != marie && t.Ville != "anv");
+            var other = s.Waiting.Where(t => t != marie && t.Ville != "anv")
+                .OrderBy(t => { int i = System.Array.IndexOf(new[] { "par", "lie", "lil", "nam" }, t.Ville); return i < 0 ? 9 : i; }).First();   // de préférence une ville sans eau (étape 4 ter)
             // Marie juste derrière lui : la file n'affiche que 3 personnes
             WaitingRoom.Call(s, marie);
             WaitingRoom.Call(s, other);

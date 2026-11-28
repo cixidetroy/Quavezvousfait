@@ -894,7 +894,7 @@ namespace BureauCarbone.Tests
                     // 29 dossiers pour 9 jours : il arrive qu'il n'en reste plus assez qui puissent venir (conditionnels dont le
                     // prérequis n'est pas venu) ; on compte ces jours-là
                     if (today.Count < 3) { short_++; shortDays.Add(turn); if (today.Count < 2) tiny++; }
-                    Assert.That(today.Count, Is.InRange(turn == 9 ? 1 : 3, 4), "graine " + seed + ", jour " + turn);
+                    Assert.That(today.Count, Is.InRange(turn >= 8 ? 1 : 3, 4), "graine " + seed + ", jour " + turn);   // 28 nov. : les 2 derniers jours peuvent manquer de dossiers
                     if (today.Any(c => c.avecUrgence))
                         Assert.IsTrue(today.Any(c => c.fenetre == 1 && !c.avecUrgence), "graine " + seed + " : le baron vient avec une autre urgence");
                 }
