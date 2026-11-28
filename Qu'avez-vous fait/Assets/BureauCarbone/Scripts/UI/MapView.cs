@@ -125,6 +125,14 @@ namespace BureauCarbone
             Pointer.On(hit.gameObject).Click = e => Clicked?.Invoke(e);
             var vb = new Rect(0, 0, W, H);
             baseG = UIKit.Shape(Inner, "Fond de carte", 0, 0, W, H, vb);
+            if (illustre)
+            {
+                // écran final (28 nov.) : ce qui passe derrière un monument, puis les calques des monuments
+                backG = UIKit.Shape(Inner, "Tronçons derrière", 0, 0, W, H, vb);
+                backStrips = UIKit.Stretch(UIKit.Node("Tronçons illustrés derrière", Inner));
+                routeBackG = UIKit.Shape(Inner, "Trajets derrière", 0, 0, W, H, vb);
+                monuments = UIKit.Stretch(UIKit.Node("Monuments", Inner));
+            }
             edgeG = UIKit.Shape(Inner, "Tronçons", 0, 0, W, H, vb);
             if (illustre) edgeStrips = UIKit.Stretch(UIKit.Node("Tronçons illustrés", Inner));
             nameBg = UIKit.Stretch(UIKit.Node("Fond des noms", Inner));
@@ -153,17 +161,69 @@ namespace BureauCarbone
             foreach (var e in era.troncons) e.points = new List<PointData>();
         }
 
-        // 1840 illustré (28 nov.) : les villes sur leur place ronde de carte_1840.png (VilleData.xIllustre, yIllustre : fraction de
-        // l'image, qui remplit le cadre) ; les tronçons y vont en courbe (EdgePts).
+        // 1840 illustré : les villes au pied de leur monument sur carte_1840.png (VilleData.xIllustre, yIllustre : fraction de
+        // l'image, qui remplit le cadre), où se pose leur étiquette. Écran final (28 nov.) : les calques des monuments par-dessus
+        // la carte, et les tronçons dessinés sur la carte (TronconData.bezierIllustre) ; les autres vont en courbe automatique.
         public void FitCitiesToFractions(EpoqueData era)
         {
             foreach (var v in era.villes)
             {
                 if (v.xIllustre <= 0 && v.yIllustre <= 0) continue;
-                v.x = (v.xIllustre * frameW - offX) / k;
-                v.y = (v.yIllustre * frameH - offY) / k;
+                var p = FromImage(v.xIllustre, v.yIllustre);
+                v.x = p.x; v.y = p.y;
+                // la zone visée par l'aimant : l'étiquette, et le monument au-dessus
+                v.zoneX0 = v.x - 40; v.zoneX1 = v.x + 40; v.zoneY0 = v.y - 16; v.zoneY1 = v.y + 16;
             }
-            foreach (var e in era.troncons) e.points = new List<PointData>();
+            foreach (var e in era.troncons)
+            {
+                e.points = new List<PointData>();
+                if (e.bezierIllustre == null || e.bezierIllustre.Count < 6) continue;
+                var b = e.bezierIllustre;
+                Vector2 p0 = FromImage(b[0] / 100f, b[1] / 100f), p1 = FromImage(b[2] / 100f, b[3] / 100f), p2 = FromImage(b[4] / 100f, b[5] / 100f);
+                if (e.decalageIllustre != 0)
+                {
+                    // deux tronçons qui partagent leur point de contrôle (rail et canal Anvers–Bruxelles) : côte à côte
+                    var d = (p2 - p0).normalized;
+                    p1 += new Vector2(-d.y, d.x) * e.decalageIllustre * ImageToPlateau;
+                }
+                int n = Reglages.CourbePoints;
+                for (int i = 0; i <= n; i++)
+                {
+                    float t = i / (float)n, u = 1 - t;
+                    var q = u * u * p0 + 2 * u * t * p1 + t * t * p2;
+                    e.points.Add(new PointData { x = q.x, y = q.y });
+                }
+            }
+            DrawMonuments(era);
+        }
+
+        // Un point de carte_1840.png (en fraction de l'image) dans le repère du plateau.
+        Vector2 FromImage(float fx, float fy) => new Vector2((fx * frameW - offX) / k, (fy * frameH - offY) / k);
+
+        // Taille de l'image de la carte (celle des calques des monuments, et des coordonnées de carte_coords.json).
+        Vector2 MapImageSize => art != null && art.Src.width > 100 ? new Vector2(art.Src.width, art.Src.height) : new Vector2(1663, 945);
+        float ImageToPlateau => frameW / MapImageSize.x / k;
+
+        // Les calques des monuments (carte/monuments/<ville>.png), à leur place sur la carte : les tronçons qui passent derrière
+        // sont dessinés avant eux. La zone visée par l'aimant s'étend à tout le monument.
+        void DrawMonuments(EpoqueData era)
+        {
+            if (monuments == null) return;
+            UIKit.Clear(monuments);
+            var size = MapImageSize;
+            foreach (var v in era.villes)
+            {
+                if (string.IsNullOrEmpty(v.monument)) continue;
+                var a = MelissaArt.Illustre("carte/monuments/" + v.monument);
+                if (a == null) continue;
+                // le calque est rogné à son dessin (Art.Src) : on garde sa place dans le fichier d'origine
+                var tl = FromImage(v.xMonument + a.Src.x / size.x, v.yMonument + a.Src.y / size.y);
+                var br = FromImage(v.xMonument + a.Src.xMax / size.x, v.yMonument + a.Src.yMax / size.y);
+                var img = MelissaArt.Image(monuments, a, tl.x, tl.y, br.x - tl.x, br.y - tl.y, "Monument de " + v.nom);
+                img.raycastTarget = false;
+                v.zoneX0 = Mathf.Min(v.zoneX0, tl.x); v.zoneX1 = Mathf.Max(v.zoneX1, br.x);
+                v.zoneY0 = Mathf.Min(v.zoneY0, tl.y); v.zoneY1 = Mathf.Max(v.zoneY1, br.y);
+            }
         }
 
         // ---------------------------------------------------------------- géométrie
@@ -302,11 +362,21 @@ namespace BureauCarbone
             foreach (var t in targets ?? Targets(s, c))
             {
                 // un tronçon se vise par son milieu : près d'une ville, c'est la ville qu'on vise (ses tronçons passent tous par elle)
-                float d = t.IsEdge ? EdgeDistance(s, t.Edge, q, 24) : Mathf.Max(0, Vector2.Distance(City(s.Era, t.City), q) - 8);
+                float d = t.IsEdge ? EdgeDistance(s, t.Edge, q, 24) : CityDistance(s.Era, t.City, q);
                 if (d > (t.IsEdge ? edgeR : cityR) || d >= bd) continue;
                 best = t; bd = d;
             }
             return best;
+        }
+
+        // Distance à une ville : à son rond (8 unités autour) ; sur la carte illustrée, au monument et à son étiquette.
+        static float CityDistance(EpoqueData era, string city, Vector2 q)
+        {
+            var v = era.Ville(city);
+            float d = Mathf.Max(0, Vector2.Distance(City(era, city), q) - 8);
+            if (v == null || !era.Illustre || v.zoneX1 <= v.zoneX0) return d;
+            float dx = Mathf.Max(0, Mathf.Max(v.zoneX0 - q.x, q.x - v.zoneX1)), dy = Mathf.Max(0, Mathf.Max(v.zoneY0 - q.y, q.y - v.zoneY1));
+            return Mathf.Min(d, Mathf.Sqrt(dx * dx + dy * dy));
         }
 
         // Distance au tronçon, sans ses bouts (à moins de « dead » unités de l'une de ses villes).
@@ -358,7 +428,9 @@ namespace BureauCarbone
             vehPos.Clear();
             var era = s.Era;
             foreach (var g in new[] { baseG, edgeG, routeG, litG, targetG, cityG, tripG }) g.Clear();
-            foreach (var st in strips.Values) st.Clear();
+            foreach (var st in strips.Values) st?.Clear();
+            foreach (var st in stripsBack.Values) st?.Clear();
+            backG?.Clear(); routeBackG?.Clear();
             UIKit.Clear(labels);
             border.color = art != null ? Color.clear : th.Ink;
             int su = s.SuieCount;
@@ -440,7 +512,7 @@ namespace BureauCarbone
                     if (fit != null && fit.Ok) routeG.Polyline(pts, h.HoverRoute == r ? 16 : 12, Fade(fit.WrongCity ? th.Bad : col, h.HoverRoute == r ? 0.45f : 0.25f));
                     if (h.Flash == l.Edge.cle) routeG.Polyline(pts, 12, Fade(th.Ink, 0.6f));
                     // posé (24 nov.) : un tracé en pointillés à l'encre par-dessus le tronçon, jusqu'à la nuit
-                    routeG.Polyline(pts, 2.6f, dim ? Fade(th.Ink, 0.3f) : th.Ink, 6, 4);
+                    (Behind(l.Edge) ? routeBackG : routeG).Polyline(pts, 2.6f, dim ? Fade(th.Ink, 0.3f) : th.Ink, 6, 4);
                 }
                 Convoy(r.Legs, r.Pax, Along(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), 0.3f),
                     r.Legs[0], col, dim, r, RouteBuilder.Seats(r, 0), r.Legs[0].Card.Seats);
@@ -473,7 +545,7 @@ namespace BureauCarbone
                 bool big = v.cle == "bru", isEnd = h.Pax != null && h.Pax.Ville == v.cle;
                 if (isEnd) cityG.Ring(c, 20, th.Hi, 4);
                 bool focus = h.Focus == v.cle && !isEnd;
-                if (focus)
+                if (focus && !(Illustre && art != null))   // (écran final : l'étiquette passe en bleu)
                 {
                     // la destination du voyageur au guichet : un cercle bleu (pas de date sur la carte)
                     // quand un ticket est tenu, il passe à l'extérieur : le rond du ticket se trace à l'intérieur
@@ -500,11 +572,11 @@ namespace BureauCarbone
                     if (!InDrawing(v.cle))
                     {
                         // 1840 illustré (28 nov.) : un jeton crème sur chaque place, Bruxelles plus grand et rouge
-                        if (Illustre) { if (big) cityG.Disc(c, 11, BruRed, th.Ink, 2.5f); else cityG.Disc(c, 8, TokenCream, th.Ink, 2.2f); }
+                        if (Illustre) { }   // écran final (28 nov.) : plus de jetons, le monument et son étiquette
                         else if (big) cityG.Box(c.x - 8, c.y - 8, 16, 16, Color.white, th.Ink, 3.5f);
                         else cityG.Disc(c, 7, Color.white, th.Ink, 2.5f);
                     }
-                    if (unreachable) cityG.Circle(c, Illustre ? (big ? 13 : 10) : 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
+                    if (unreachable && !Illustre) cityG.Circle(c, 10, new Color(th.Land.r, th.Land.g, th.Land.b, 0.7f));
                     names.Add((v.nom, v.x, v.y, focus ? FocusMark : new Color(th.Land.r, th.Land.g, th.Land.b, 1f), unreachable ? 0.3f : 1f, InDrawing(v.cle)));
                     // le dessin a déjà les villes et leurs noms
                     continue;
@@ -515,7 +587,7 @@ namespace BureauCarbone
                     v.etiquetteAGauche ? TextAnchor.LowerRight : TextAnchor.LowerLeft);
                 var o = t.gameObject.AddComponent<Outline>();
                 o.effectColor = th.Paper; o.effectDistance = new Vector2(1.5f, -1.5f);
-                if (focus)
+                if (focus && !(Illustre && art != null))   // (écran final : l'étiquette passe en bleu)
                 {
                     // le nom surligné en bleu clair, derrière le texte
                     t.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -598,7 +670,8 @@ namespace BureauCarbone
             var pts = EdgePts(s.Era, e);
             // les tronçons sont en couleur à toutes les époques (consignes du 20 nov.)
             // 1840 illustré : la bande de son terrain répétée le long de la courbe
-            if (Illustre) StyledEdge(edgeG, MapStrip, pts, EdgeKind(e), alpha * (locked ? 0.6f : 1f), width);
+            if (Illustre && Behind(e)) StyledEdge(backG, BackStrip, pts, EdgeKind(e), alpha * (locked ? 0.6f : 1f), width);
+            else if (Illustre) StyledEdge(edgeG, MapStrip, pts, EdgeKind(e), alpha * (locked ? 0.6f : 1f), width);
             else DrawEdgeAsLegend(pts, e.type, alpha, locked, width);
             if (locked && priceBadge)
             {
@@ -1118,6 +1191,13 @@ namespace BureauCarbone
         public bool Illustre;
         public Route HiddenVehicle;   // 28 nov. : le véhicule qui roule jusqu'à sa place n'est pas encore dessiné
         RectTransform edgeStrips;
+        // écran final (28 nov.) : ce qui passe derrière les monuments, et les calques des monuments
+        ShapeGraphic backG, routeBackG;
+        RectTransform backStrips, monuments;
+        readonly Dictionary<string, StripGraphic> stripsBack = new Dictionary<string, StripGraphic>();
+        StripGraphic BackStrip(string kind) => StripIn(backStrips, stripsBack, kind, new Rect(0, 0, W, H));
+        // Un tronçon qui passe derrière un monument (il part vers le haut, derrière la ville)
+        bool Behind(TronconData e) => Illustre && !string.IsNullOrEmpty(e.derriere);
 
         static CanvasGroup Group(RectTransform rt)
         {
@@ -1178,7 +1258,7 @@ namespace BureauCarbone
 
         // Le terrain d'un tronçon, et le nom de sa bande (carte/trajets/<nom>.png) : l'eau vers Londres est la mer, l'autre le canal.
         static string EdgeKind(TronconData e) =>
-            e.type == "rail" ? "rail" : e.type == "sea" ? (e.Touche("lon") ? "eau_mer" : "eau_canal") : "route";
+            e.type == "rail" ? "rail" : e.type == "sea" ? "eau_canal" : "route";   // écran final : la mer prend la bande du canal
 
         // La bande de ce terrain, sur la carte (une par image, sous les trajets posés). Null tant que l'image n'existe pas.
         StripGraphic MapStrip(string kind) => StripIn(edgeStrips, strips, kind, new Rect(0, 0, W, H));
@@ -1289,7 +1369,8 @@ namespace BureauCarbone
                 float tw = UIKit.TextWidth(n.name, font, size) + 14, th2 = big ? 28 : 24;
                 if (!ilNamePos.TryGetValue(n.name, out var at))
                 {
-                    at = BestNameSpot(new Vector2(n.x, n.y), tw, th2, big ? 15 : 12, edges);
+                    // écran final (28 nov.) : l'étiquette est posée au pied du monument, centrée
+                    at = new Vector2(n.x, n.y);
                     ilNamePos[n.name] = at;
                 }
                 bool focus = n.bg == FocusMark;

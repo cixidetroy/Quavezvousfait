@@ -186,6 +186,11 @@ namespace BureauCarbone
         // 1840 illustré (28 nov.) : le centre de sa place ronde sur carte_1840.png, en fraction de la largeur et de la hauteur
         // de l'image (0,61 = 61 %). 0 : pas de place sur la carte illustrée.
         public float xIllustre, yIllustre;
+        // écran final (28 nov.) : xIllustre, yIllustre est le centre du pied du monument, où se pose l'étiquette ; le calque du
+        // monument (carte/monuments/<monument>.png) a son coin haut-gauche en (xMonument, yMonument), en fraction de l'image
+        public string monument;
+        public float xMonument, yMonument;
+        [NonSerialized] public float zoneX0, zoneY0, zoneX1, zoneY1;   // le monument et son étiquette, repère du plateau (l'aimant les vise)
     }
 
     // Un monde de 1960 (récap du 26 nov.) : Essor (A), Ouverture (B), Enracinement (C).
@@ -282,6 +287,12 @@ namespace BureauCarbone
         // 1840 illustré (28 nov.) : le creux de la courbe, en fraction de la longueur, d'un côté (+) ou de l'autre (−) ;
         // 0 : le réglage commun, côté alterné (MapView.Courbe)
         public float courbe;
+        // 1840 illustré, écran final (28 nov.) : la courbe dessinée sur carte_1840.png (départ x, y ; contrôle x, y ; arrivée x, y,
+        // en % de l'image, dans le sens a → b), le monument (clé de la ville) devant lequel il passe, et l'écart du point de
+        // contrôle (px de l'image) entre deux tronçons qui partagent leur courbe. Vide : la courbe automatique (MapView.Curve).
+        public List<float> bezierIllustre = new List<float>();
+        public string derriere;
+        public float decalageIllustre;
         public int amelioration;   // > 0 : ligne à acheter au comptoir, à ce prix
         public int lundi;          // > 0 : ligne du lundi (26 nov.), ouverte le lundi de cette semaine, gratuite ; avant, elle n'existe pas
 
