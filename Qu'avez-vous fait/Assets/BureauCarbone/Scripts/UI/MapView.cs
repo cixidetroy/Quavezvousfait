@@ -15,6 +15,7 @@ namespace BureauCarbone
         public string HoverEdge;
         public Route HoverRoute;
         public string Focus;    // la ville du voyageur au guichet : cercle bleu, nom surligné en bleu
+        public string Spot;     // 1840 illustré : la ville du voyageur survolé (étiquette plus grande, liseré doré, carte pâlie)
         public string HoverCity; // la ville accrochée par l'aimant quand on tient un ticket (son tronçon : HoverEdge)
         public CityTarget Hooked;            // la cible accrochée (ville ou tronçon)
         public List<CityTarget> Targets;     // ce qu'on peut viser avec le ticket tenu (calculé au rendu)
@@ -597,6 +598,9 @@ namespace BureauCarbone
                     mark.transform.SetSiblingIndex(t.transform.GetSiblingIndex());
                 }
             }
+            spotName = Illustre && h.Spot != null ? era.NomVille(h.Spot) : null;
+            // la ville du voyageur survolé s'allume : le reste de la carte pâlit un peu (les étiquettes restent par-dessus)
+            if (spotName != null) litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.3f), Color.clear, 0);
             if (Illustre) IlNames(names); else DrawNames(names);
 
             // voyageurs en route : un convoi par trajet parti (ceux qui sont partis ensemble), qui avance chaque nuit
@@ -1253,6 +1257,7 @@ namespace BureauCarbone
         public Vector2 PlateauTo(RectTransform layer, Vector2 p) =>
             layer.InverseTransformPoint(Inner.TransformPoint(new Vector3(Inner.rect.xMin + p.x, Inner.rect.yMax - p.y, 0)));
         readonly Dictionary<string, StripGraphic> strips = new Dictionary<string, StripGraphic>();
+        string spotName;   // le nom de la ville du voyageur survolé (étiquette allumée)
         Dictionary<string, Vector2> ilNamePos;   // où s'écrit le nom de chaque ville (calculé une fois : la carte ne bouge pas)
         static readonly Color BruRed = EraTheme.Hex("#B23A2E"), TokenCream = EraTheme.Hex("#F6EBD0");
 
@@ -1354,7 +1359,7 @@ namespace BureauCarbone
         // Les noms des villes sur une petite étiquette crème, en IM Fell English, du côté où elle ne cache aucun tronçon.
         void IlNames(List<(string name, float x, float y, Color bg, float alpha, bool drawn)> names)
         {
-            string key = string.Join("|", names.Select(n => n.name + "@" + n.x + "," + n.y + ":" + ColorUtility.ToHtmlStringRGBA(n.bg) + n.alpha));
+            string key = spotName + "|" + string.Join("|", names.Select(n => n.name + "@" + n.x + "," + n.y + ":" + ColorUtility.ToHtmlStringRGBA(n.bg) + n.alpha));
             if (key == namesKey) return;
             namesKey = key;
             UIKit.Clear(nameBg);
@@ -1373,12 +1378,13 @@ namespace BureauCarbone
                     at = new Vector2(n.x, n.y);
                     ilNamePos[n.name] = at;
                 }
-                bool focus = n.bg == FocusMark;
+                bool focus = n.bg == FocusMark, spot = n.name == spotName;
+                if (spot) { size = Mathf.RoundToInt(size * 1.15f); tw = UIKit.TextWidth(n.name, font, size) + 20; th2 *= 1.15f; }
                 var g = UIKit.Shape(nameText, "Étiquette de " + n.name, at.x - tw / 2, at.y - th2 / 2, tw, th2, new Rect(0, 0, tw, th2));
                 var pts = new List<Vector2>();
                 RoundRect(pts, 1.5f, 1.5f, tw - 3, th2 - 3, 6);
                 g.Polygon(pts, Fade(focus ? FocusMark : big ? BruRed : TokenCream, n.alpha));
-                g.Polyline(pts, 2f, Fade(EraTheme.Hex("#111111"), n.alpha), 0, 0, true);
+                g.Polyline(pts, spot ? 3.5f : 2f, spot ? Gold : Fade(EraTheme.Hex("#111111"), n.alpha), 0, 0, true);
                 var t = UIKit.LabelAt(nameText, n.name, font, size, Fade(big && !focus ? TokenCream : EraTheme.Hex("#111111"), n.alpha), at.x - tw / 2, at.y - th2 / 2, tw, th2, TextAnchor.MiddleCenter);
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;
             }

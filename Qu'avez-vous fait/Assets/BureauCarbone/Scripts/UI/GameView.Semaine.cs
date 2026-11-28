@@ -96,8 +96,8 @@ namespace BureauCarbone
             for (int i = 0; i < rows.Length; i++)
             {
                 float y = 52 + i * rh;
-                UIKit.LabelAt(sheet, rows[i].label, Hand, 26, Ink, pad + 8, y, w * 0.6f, rh, TextAnchor.MiddleLeft, FontStyle.Bold);
-                UIKit.LabelAt(sheet, rows[i].value, Hand, 28, rows[i].ink, w - pad - 160, y, 152, rh, TextAnchor.MiddleRight, FontStyle.Bold).name = rows[i].label;
+                UIKit.LabelAt(sheet, rows[i].label, Hand, 26, Ink, pad + 8, y, w * 0.6f, rh, TextAnchor.MiddleLeft, FontStyle.Normal);
+                UIKit.LabelAt(sheet, rows[i].value, Hand, 28, rows[i].ink, w - pad - 160, y, 152, rh, TextAnchor.MiddleRight, FontStyle.Normal).name = rows[i].label;
             }
         }
 
@@ -108,9 +108,9 @@ namespace BureauCarbone
             UIKit.Stretch(UIKit.Rect(p, "Ombre", new Color(0, 0, 0, 0.18f)).rectTransform, 4, 5, -4, -5);
             UIKit.Stretch(UIKit.Rect(p, "Bord", Ink).rectTransform);
             UIKit.Stretch(UIKit.Rect(p, "Carton", Cardboard).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
-            UIKit.LabelAt(p, title, Title, 32, Brick, 12, 6, r.width - 24, 42, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.LabelAt(p, title, Title, 32, Brick, 12, 6, r.width - 24, 42, TextAnchor.MiddleCenter, FontStyle.Normal);
             float bh = button != null ? 56 : 0;
-            var t = UIKit.LabelAt(p, text, Hand, 24, Ink, 18, 50, r.width - 36, r.height - 60 - bh, TextAnchor.UpperCenter, FontStyle.Bold);
+            var t = UIKit.LabelAt(p, text, Hand, 24, Ink, 18, 50, r.width - 36, r.height - 60 - bh, TextAnchor.UpperCenter, FontStyle.Normal);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = 24;
             if (button == null) return;
             float bw = r.width - 60;
@@ -123,7 +123,7 @@ namespace BureauCarbone
                 var g = UIKit.Shape(b, "Pastille dessinée", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
                 RoundBox(g, 1.5f, 1.5f, bw - 3, bh - 3, bh / 2 - 2, Navy, 3);
             }
-            var bt = UIKit.LabelAt(b, button, Title, 28, Cream, 8, 0, bw - 16, bh, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var bt = UIKit.LabelAt(b, button, Title, 28, Cream, 8, 0, bw - 16, bh, TextAnchor.MiddleCenter, FontStyle.Normal);
             bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 14; bt.resizeTextMaxSize = 28;
             var hv = Hover.On(b);
             hv.scale = 1.05f;

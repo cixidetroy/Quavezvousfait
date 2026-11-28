@@ -61,7 +61,7 @@ namespace BureauCarbone
             UIKit.Stretch(UIKit.Rect(note, "Ombre", new Color(0, 0, 0, 0.18f)).rectTransform, 2, 3, -2, -3);
             UIKit.Stretch(UIKit.Rect(note, "Bord", Ink).rectTransform);
             UIKit.Stretch(UIKit.Rect(note, "Papier", LetterPaper).rectTransform, 1.5f, 1.5f, 1.5f, 1.5f);
-            var tx = UIKit.LabelAt(note, text, Hand, Reglages.NoteTicketTaille, Ink, 8, 0, nw - 16, nh, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var tx = UIKit.LabelAt(note, text, Hand, Reglages.NoteTicketTaille, Ink, 8, 0, nw - 16, nh, TextAnchor.MiddleCenter, HandStyle);
             tx.supportRichText = true;
             tx.lineSpacing = 0.85f;
             tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = Reglages.NoteTicketTaille;

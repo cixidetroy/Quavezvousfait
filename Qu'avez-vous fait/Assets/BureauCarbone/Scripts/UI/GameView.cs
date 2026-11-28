@@ -66,6 +66,8 @@ namespace BureauCarbone
 
         Font Ui => FontLib.Get(FontLib.Inter);
         Font Hand => FontLib.Get(FontLib.Caveat);
+        // 28 nov. (écran final) : en 1840 illustré, l'écriture à la main reste en Caveat Regular, sans gras ajouté
+        FontStyle HandStyle => Ill ? FontStyle.Normal : FontStyle.Bold;
         bool Playing => s != null && s.Phase == Phase.Day && hold.Anim < 0 && !fading && !nightFlow && !boardFx && modal == null && s.Peek.Count == 0;
         Card armed;            // une action qui attend sa cible (Porte-voix : clique la personne)
         Workshop purging;      // le jeudi : la liste du deck est ouverte pour épurer
@@ -507,6 +509,8 @@ namespace BureauCarbone
             // refonte de 1840 : au survol d'un bordereau, la ville du voyageur survolé
             if (hoverPax != null && !s.Waiting.Contains(hoverPax)) hoverPax = null;
             hold.Focus = s.Phase == Phase.Day && !letterOpen ? (hoverPax ?? WaitingRoom.Counter(s))?.Ville : null;
+            // 1840 illustré : au survol d'un voyageur, sa ville s'allume (étiquette dorée, le reste pâlit)
+            hold.Spot = Ill && s.Phase == Phase.Day && !letterOpen && hoverPax != null ? hoverPax.Ville : null;
             hold.Joinable = JoinableRoutes();
             hold.Chosen = Chosen;
             map.Render(s, th, hold);
@@ -1644,7 +1648,7 @@ namespace BureauCarbone
                 var ink = c.Kind == CardKind.Suie ? Color.white : Ink;
                 string text = c.Kind == CardKind.Suie ? "Injouable. Elle prend une place dans ta main."
                     : c.Kind == CardKind.Action ? c.A.texte : TypeNames.Nom(c.T.type) + " · le dessin arrive.";
-                UIKit.LabelAt(rt, c.Name, Hand, 38, ink, 160, 14, w - 176, 46, TextAnchor.MiddleLeft, FontStyle.Bold);
+                UIKit.LabelAt(rt, c.Name, Hand, 38, ink, 160, 14, w - 176, 46, TextAnchor.MiddleLeft, HandStyle);
                 var tx = UIKit.LabelAt(rt, text, Hand, 24, ink, 160, 60, w - 176, h - 74);
                 tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = 24;
             }
@@ -1653,7 +1657,7 @@ namespace BureauCarbone
             string stats = c.Kind == CardKind.Transport
                 ? c.Name + (c.Mods.Count > 0 ? " " + new string('*', c.Mods.Count) : "") + "\n" + c.Cost + " F · " + RouteBuilder.Places(c.Seats) + "\nvitesse " + c.Speed + "\n" + (c.Smoke > 0 ? "fume " + c.Smoke : "propre")
                 : c.Kind == CardKind.Action ? "Action\n" + c.Cost + " F" : "Suie";
-            var st = UIKit.LabelAt(rt, stats, Hand, 22, Ink, info.x + 6, info.y + 4, info.width - 12, info.height - 8, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var st = UIKit.LabelAt(rt, stats, Hand, 22, Ink, info.x + 6, info.y + 4, info.width - 12, info.height - 8, TextAnchor.MiddleCenter, HandStyle);
             st.lineSpacing = 0.9f;
             st.resizeTextForBestFit = true; st.resizeTextMinSize = 12; st.resizeTextMaxSize = 22;
             st.verticalOverflow = VerticalWrapMode.Truncate;
@@ -3517,10 +3521,10 @@ namespace BureauCarbone
         // paper : petit papier crème à bord brun, comme l'étiquette « arrive … » de la carte (tampon du prix, 26 nov.)
         RectTransform Tip(RectTransform parent, string text, float x, float y, Color border, bool paper = false)
         {
-            float w = UIKit.TextWidth(text, Hand, 22, FontStyle.Bold) + 28;
+            float w = UIKit.TextWidth(text, Hand, 22, HandStyle) + 28;
             var box = UIKit.MakeBox(parent, "Étiquette", x - w / 2, y - 34, w, 32, paper ? EraTheme.Hex("#F6EFDF") : Color.white,
                 paper ? EraTheme.Hex("#7A5A3A") : border, paper ? 1.5f : 2, 0, Ink);
-            var t = UIKit.Label(box.Content, text, Hand, 22, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var t = UIKit.Label(box.Content, text, Hand, 22, Ink, TextAnchor.MiddleCenter, HandStyle);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             UIKit.Stretch(t.rectTransform);
             foreach (var g in box.Root.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;

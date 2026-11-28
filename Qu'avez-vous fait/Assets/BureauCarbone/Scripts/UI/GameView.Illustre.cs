@@ -102,12 +102,15 @@ namespace BureauCarbone
             // la fenêtre : la vue derrière les vitres, puis le cadre
             windowView = UIKit.Place(UIKit.Node("Vitres", board), IlWindow.x, IlWindow.y, IlWindow.width, IlWindow.height);
             IlWindowView();
+            // le mur du hall, derrière les voyageurs : à ses proportions (pas étiré), calé en bas de sa place et sous la carte, pour
+            // qu'on voie ses boiseries et pas seulement le haut crème
+            var wall = MelissaArt.Illustre("interface/comptoir/mur_hall");
+            float wallH = wall != null ? IlWall.width * wall.Src.height / wall.Src.width : IlWall.height;
+            Illu(board, "interface/comptoir/mur_hall", IlWall.x, IlWall.yMax - wallH, IlWall.width, wallH, "Mur du hall", true);
             // le cadre de bois foncé de la carte (la carte se pose dedans)
             var fr = UIKit.Shape(board, "Cadre de la carte", IlMap.x - 8, IlMap.y - 8, IlMap.width + 16, IlMap.height + 16, new Rect(0, 0, IlMap.width + 16, IlMap.height + 16));
             fr.Box(0, 0, IlMap.width + 16, IlMap.height + 16, WoodDark, Ink, 2.5f);
             fr.Box(5, 5, IlMap.width + 6, IlMap.height + 6, EraTheme.Hex("#5A3820"), Color.clear, 0);
-            // le mur du hall, derrière les voyageurs
-            Illu(board, "interface/comptoir/mur_hall", IlWall.x, IlWall.y, IlWall.width, IlWall.height, "Mur du hall", true);
         }
 
         // La vue (claire, ou enfumée à partir de Reglages.VueFumeeSeuil de Suie) derrière les vitres du cadre de la fenêtre.
@@ -171,7 +174,7 @@ namespace BureauCarbone
             Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");
             if (titre == null)
             {
-                var title = UIKit.LabelAt(band, "Le Bureau\nCarbone", Title, 34, TitleInk, IlTitle.x + 10, IlTitle.y + 4, IlTitle.width - 20, IlTitle.height - 8, TextAnchor.MiddleCenter, FontStyle.Bold);
+                var title = UIKit.LabelAt(band, "Le Bureau\nCarbone", Title, 34, TitleInk, IlTitle.x + 10, IlTitle.y + 4, IlTitle.width - 20, IlTitle.height - 8, TextAnchor.MiddleCenter, FontStyle.Normal);
                 title.lineSpacing = 0.78f;
                 title.resizeTextForBestFit = true; title.resizeTextMinSize = 16; title.resizeTextMaxSize = 34;
             }
@@ -184,7 +187,7 @@ namespace BureauCarbone
                 var pts = new[] { new Vector2(0, 0), new Vector2(w, 0), new Vector2(w - 16, h / 2), new Vector2(w, h), new Vector2(0, h), new Vector2(16, h / 2) };
                 rib.Polygon(pts, Brick);
                 rib.Polyline(pts, 2.5f, Ink, 0, 0, true);
-                UIKit.LabelAt(band, s.Era.id, Title, 40, Cream, IlYear.x, IlYear.y, IlYear.width, IlYear.height, TextAnchor.MiddleCenter, FontStyle.Bold);
+                UIKit.LabelAt(band, s.Era.id, Title, 40, Cream, IlYear.x, IlYear.y, IlYear.width, IlYear.height, TextAnchor.MiddleCenter, FontStyle.Normal);
             }
 
             Semainier(IlWeeks);
@@ -220,12 +223,12 @@ namespace BureauCarbone
                         g.Disc(new Vector2(23 + dx, 26 + dy), rr, EraTheme.Hex("#8A8A8A"), Color.clear, 0);
             }
             // le texte en Caveat crème, dans la pastille
-            var main = UIKit.LabelAt(root, text, Title, 30, Cream, isz + ix + 4, 0, r.width - (isz + ix + 4) - 10, r.height, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var main = UIKit.LabelAt(root, text, Title, 30, Cream, isz + ix + 4, 0, r.width - (isz + ix + 4) - 10, r.height, TextAnchor.MiddleCenter, FontStyle.Normal);
             main.horizontalOverflow = HorizontalWrapMode.Overflow; main.verticalOverflow = VerticalWrapMode.Overflow;
             if (sub != null)
             {
                 // ce que rapportent les trajets préparés, au crayon sous la pastille
-                var t = UIKit.LabelAt(root, sub, Hand, 20, Cream, 0, r.height + 1, r.width, 22, TextAnchor.MiddleCenter, FontStyle.Bold);
+                var t = UIKit.LabelAt(root, sub, Hand, 20, Cream, 0, r.height + 1, r.width, 22, TextAnchor.MiddleCenter, FontStyle.Normal);
                 t.name = "Trajets au crayon";
                 t.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.6f);
             }
@@ -252,7 +255,7 @@ namespace BureauCarbone
                 float bx, bw, cy, ch;
                 if (art != null)
                 {
-                    bx = r.width * SemaineX[w]; bw = r.width * SemaineW; cy = r.height * 0.48f; ch = r.height * 0.38f;
+                    bx = 0; bw = r.width; cy = r.height * JourY0; ch = r.height * (JourY1 - JourY0);
                 }
                 else
                 {
@@ -261,19 +264,19 @@ namespace BureauCarbone
                     var paper = UIKit.Shape(root, "Semaine " + (w + 1), bx, 0, bw, r.height, new Rect(0, 0, bw, r.height));
                     paper.Box(1.5f, 1.5f, bw - 3, r.height - 3, Cream, Ink, 2.5f);
                     paper.transform.SetSiblingIndex(marks.transform.GetSiblingIndex());
-                    UIKit.LabelAt(root, "Semaine " + (w + 1), Title, 24, Brick, bx, 2, bw, 28, TextAnchor.MiddleCenter, FontStyle.Bold);
+                    UIKit.LabelAt(root, "Semaine " + (w + 1), Title, 24, Brick, bx, 2, bw, 28, TextAnchor.MiddleCenter, FontStyle.Normal);
                 }
                 for (int j = 0; j < 5; j++)
                 {
                     int d = 1 + 7 * w + j;
                     if (d > era.dates.Count) continue;
-                    float cw = art != null ? bw * 0.15f : (bw - 12) / 5f;
-                    float x = art != null ? bx + bw * JourX[j] - cw / 2 : bx + 6 + j * cw;
+                    float cw = art != null ? r.width * JourW : (bw - 12) / 5f;
+                    float x = art != null ? r.width * JourX[w, j] - cw / 2 : bx + 6 + j * cw;
                     var c = new Vector2(x + cw / 2, cy + ch / 2);
                     bool open = s.IsOpen(d);
                     if (d == s.Day && s.Phase != Phase.End)
                     {
-                        var hi = UIKit.Rect(root, "Aujourd’hui", art != null ? new Color(Today.r, Today.g, Today.b, 0.5f) : Today);
+                        var hi = UIKit.Rect(root, "Aujourd’hui", art != null ? new Color(Today.r, Today.g, Today.b, 0.62f) : Today);
                         UIKit.Place(hi.rectTransform, x + 1, cy, cw - 2, ch);
                         if (art == null) hi.transform.SetSiblingIndex(marks.transform.GetSiblingIndex());
                     }
@@ -300,7 +303,7 @@ namespace BureauCarbone
                         marks.Line(c + new Vector2(-hx, -hx), c + Vector2.Lerp(new Vector2(-hx, -hx), new Vector2(hx, hx), k1), 1.8f, Pencil);
                         if (k2 > 0) marks.Line(c + new Vector2(hx, -hx), c + Vector2.Lerp(new Vector2(hx, -hx), new Vector2(-hx, hx), k2), 1.8f, Pencil);
                     }
-                    if (d == due) marks.Polyline(Oval(c, cw * 0.56f, ch * 0.62f, 0.12f), 2.4f, DueRed, 0, 0, false);
+                    if (d == due) marks.Polyline(Oval(c, cw * 0.62f, ch * 0.78f, 0.1f), 2.4f, DueRed, 0, 0, false);
                     if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.5f, ch * 0.55f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
                     if (d == calEstimate)
                     {
@@ -312,10 +315,13 @@ namespace BureauCarbone
             marks.transform.SetAsLastSibling();
         }
 
-        // Dans semainier.png (790 x 75) : le début et la largeur de chaque semaine, et le centre de chaque jour dans sa semaine.
-        static readonly float[] SemaineX = { 0f, 268f / 790, 531f / 790 };
-        const float SemaineW = 259f / 790;
-        static readonly float[] JourX = { 0.214f, 0.374f, 0.534f, 0.687f, 0.844f };
+        // Dans semainier.png (790 x 75), mesuré sur l'image : le centre de chaque mot « Lun … Ven » (px), sa largeur, et la
+        // hauteur de la ligne des jours. Le jeu ne réécrit pas les jours : il pose seulement ses marques sur les mots.
+        static readonly float[,] JourX = {
+            { 60.5f / 790, 103.5f / 790, 147f / 790, 179f / 790, 218f / 790 },
+            { 323.5f / 790, 362.5f / 790, 402f / 790, 434.5f / 790, 475.5f / 790 },
+            { 585f / 790, 625.5f / 790, 665f / 790, 698f / 790, 738f / 790 } };
+        const float JourW = 34f / 790, JourY0 = 38f / 75, JourY1 = 62f / 75;
 
         static void Rails(ShapeGraphic g, Vector2 p)
         {
@@ -391,7 +397,7 @@ namespace BureauCarbone
             g.viewBox = new Rect(0, 0, d, d);
             g.Disc(new Vector2(d / 2, d / 2), d / 2 - 1.5f, Cream, Ink, 2.2f);
             g.raycastTarget = false;
-            var t = UIKit.LabelAt(badge, s.Draw.Count.ToString(), Title, 26, Ink, 0, 0, d, d, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var t = UIKit.LabelAt(badge, s.Draw.Count.ToString(), Title, 26, Ink, 0, 0, d, d, TextAnchor.MiddleCenter, FontStyle.Normal);
             t.name = "Nombre";
             var hv = top.GetComponent<Hover>();   // la pioche reste d'un rendu à l'autre : un seul survol
             if (hv == null) hv = Hover.On(top);
@@ -438,7 +444,7 @@ namespace BureauCarbone
             {
                 UIKit.Stretch(UIKit.Rect(rt, "Bord", Ink).rectTransform);
                 UIKit.Stretch(UIKit.Rect(rt, "Carton", Cardboard).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
-                UIKit.LabelAt(rt, text, Title, 34, Ink, 6, 2, w - 12, h - 4, TextAnchor.MiddleCenter, FontStyle.Bold);
+                UIKit.LabelAt(rt, text, Title, 34, Ink, 6, 2, w - 12, h - 4, TextAnchor.MiddleCenter, FontStyle.Normal);
             }
             var hv = Hover.On(rt);
             hv.scale = 1.04f;
@@ -471,7 +477,7 @@ namespace BureauCarbone
             if (n == 0)
             {
                 if (s.Phase == Phase.Day && !letterOpen)
-                    UIKit.LabelAt(room, "Personne au guichet : tout le monde est servi.", Hand, 30, Ink, IlWall.x, IlWall.y + 50, IlWall.width, 60, TextAnchor.MiddleCenter, FontStyle.Bold);
+                    UIKit.LabelAt(room, "Personne au guichet : tout le monde est servi.", Hand, 30, Ink, IlWall.x, IlWall.y + 50, IlWall.width, 60, TextAnchor.MiddleCenter, FontStyle.Normal);
                 return;
             }
             // les bordereaux, le choisi par-dessus les autres
@@ -490,6 +496,9 @@ namespace BureauCarbone
             var r = Fit(a, cx - IlBustW / 2, bottom - IlBustH, IlBustW, IlBustH, 0.5f, 1f);
             var face = DrawAt(parent, a, r, "Portrait de " + t.Who);
             face.raycastTarget = true;
+            var fh = face.gameObject.AddComponent<TitleHover>();
+            fh.enter = () => { if (s == null || ghost != null || hold.Card != null || hold.Pax != null) return; hoverPax = t; RenderMap(); RenderCash(); };
+            fh.exit = () => { if (hoverPax != t) return; hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); } };
             Draggable(face.rectTransform, t);
         }
 
@@ -532,11 +541,11 @@ namespace BureauCarbone
             }
             Line(t.Who, Serif, 18, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, h * 0.22f - rh, w - 2 * pad, FontStyle.Normal, 11);
             Line("Pour", Serif, 13, grey, pad, row1 - rh, 40);
-            Line(s.Era.NomVille(t.Ville), Title, 28, CityRing, pad + 38, row1 - rh + 2, w - 2 * pad - 38 - 46, FontStyle.Bold, 16);
+            Line(s.Era.NomVille(t.Ville), Hand, 30, CityRing, pad + 38, row1 - rh + 2, w - 2 * pad - 38 - 46, FontStyle.Normal, 16);
             Line("Avant", Serif, 13, grey, pad, row2 - rh, 40);
-            Line(DayAndDate(t.Delai), Title, 23, DueRed, pad + 42, row2 - rh + 2, w - 2 * pad - 42 - 20, FontStyle.Bold, 14);
+            Line(DayAndDate(t.Delai), Hand, 25, DueRed, pad + 42, row2 - rh + 2, w - 2 * pad - 42 - 20, FontStyle.Normal, 14);
             Line("Places", Serif, 13, grey, pad, row3 - rh, 48);
-            Line(t.Places.ToString(), Title, 23, Ink, pad + 50, row3 - rh + 2, 30, FontStyle.Bold);
+            Line(t.Places.ToString(), Hand, 25, Ink, pad + 50, row3 - rh + 2, 30, FontStyle.Normal);
             if (t.NightsOnBench > 0) DepuisHier(box, w * 0.42f, row3 - 16);
 
             // le tampon du prix, en haut à droite
@@ -551,8 +560,8 @@ namespace BureauCarbone
                 ring.viewBox = new Rect(0, 0, sz, sz);
                 ring.Ring(new Vector2(sz / 2, sz / 2), sz / 2 - 2, DueRed, 2.2f);
             }
-            UIKit.LabelAt(stamp, t.Cas.billet + " F", Title, 20, DueRed, 0, t.Prime > 0 ? 4 : 9, sz, 24, TextAnchor.MiddleCenter, FontStyle.Bold);
-            if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Title, 14, DueRed, 0, 24, sz, 16, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.LabelAt(stamp, t.Cas.billet + " F", Hand, 22, DueRed, 0, t.Prime > 0 ? 4 : 9, sz, 24, TextAnchor.MiddleCenter, FontStyle.Normal);
+            if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Hand, 16, DueRed, 0, 24, sz, 16, TextAnchor.MiddleCenter, FontStyle.Normal);
             UIKit.Stretch(UIKit.Rect(stamp, "Zone", Color.clear, true).rectTransform);
             var stampTip = Tip(box, StampText(t), stamp.anchoredPosition.x, -stamp.anchoredPosition.y - 28, Ink, true);
             stamp.gameObject.AddComponent<TipHover>().tip = stampTip.gameObject;
@@ -620,15 +629,27 @@ namespace BureauCarbone
             cupBody.pivot = new Vector2(0.5f, 0);
             cupBody.sizeDelta = new Vector2(IlCup.width, IlCup.height);
             cupBody.anchoredPosition = Vector2.zero;
-            var g = cupBody.gameObject.AddComponent<ShapeGraphic>();
-            g.viewBox = new Rect(0, 0, 110, 130);
-            foreach (float x in new[] { 34f, 52f, 70f })
-                g.Path("M" + x + " 62 C" + (x - 8) + " 52 " + (x + 8) + " 44 " + x + " 34 C" + (x - 8) + " 24 " + (x + 6) + " 16 " + x + " 8", Color.clear, Ink, 2.5f);
-            g.Ellipse(new Vector2(84, 92), 12, 14, Color.clear, Ink, 3);
-            var body = new[] { new Vector2(16, 70), new Vector2(80, 70), new Vector2(75, 126), new Vector2(21, 126) };
-            g.Polygon(body, Color.white);
-            g.Polyline(body, 3, Ink, 0, 0, true);
-            g.raycastTarget = false;
+            // la tasse de Melissa (Melissa/tasse.png) ; sans elle, une tasse dessinée
+            var cupArt = MelissaArt.Get("tasse");
+            if (cupArt != null)
+            {
+                var ci = MelissaArt.Image(cupBody, cupArt, 0, 0, IlCup.width, IlCup.height, "Dessin");
+                var fit = Fit(cupArt, 0, 0, IlCup.width, IlCup.height, 0.5f, 1f);
+                UIKit.Place(ci.rectTransform, fit.x, fit.y, fit.width, fit.height);
+                ci.raycastTarget = false;
+            }
+            else
+            {
+                var g = cupBody.gameObject.AddComponent<ShapeGraphic>();
+                g.viewBox = new Rect(0, 0, 110, 130);
+                foreach (float x in new[] { 34f, 52f, 70f })
+                    g.Path("M" + x + " 62 C" + (x - 8) + " 52 " + (x + 8) + " 44 " + x + " 34 C" + (x - 8) + " 24 " + (x + 6) + " 16 " + x + " 8", Color.clear, Ink, 2.5f);
+                g.Ellipse(new Vector2(84, 92), 12, 14, Color.clear, Ink, 3);
+                var body = new[] { new Vector2(16, 70), new Vector2(80, 70), new Vector2(75, 126), new Vector2(21, 126) };
+                g.Polygon(body, Color.white);
+                g.Polyline(body, 3, Ink, 0, 0, true);
+                g.raycastTarget = false;
+            }
             var hc = cup.gameObject.AddComponent<Hover>();
             hc.target = cupBody;
             hc.basePos = cupBody.anchoredPosition;
@@ -647,7 +668,7 @@ namespace BureauCarbone
                 var pg = UIKit.Shape(zone, "Pastille dessinée", 0, 0, IlEndButton.width, IlEndButton.height, new Rect(0, 0, IlEndButton.width, IlEndButton.height));
                 RoundBox(pg, 1.5f, 1.5f, IlEndButton.width - 3, IlEndButton.height - 3, IlEndButton.height / 2 - 2, Navy, 3);
             }
-            var tx = UIKit.LabelAt(zone, label, Title, 30, Cream, 10, 0, IlEndButton.width - 20, IlEndButton.height, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var tx = UIKit.LabelAt(zone, label, Title, 30, Cream, 10, 0, IlEndButton.width - 20, IlEndButton.height, TextAnchor.MiddleCenter, FontStyle.Normal);
             tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 16; tx.resizeTextMaxSize = 30;
             var hb = Hover.On(zone);
             hb.scale = 1.05f;
