@@ -165,6 +165,7 @@ namespace BureauCarbone
             if (band == null) return;
             UIKit.Clear(band);
             IlWindowView();
+            WeekSnapshot();
             // le titre (son texte est dans l'image), et le ruban « 1840 » posé sur son coin bas-droit, au-dessus de la fenêtre
             var titre = MelissaArt.Illustre("interface/titre");
             Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");

@@ -391,6 +391,7 @@ namespace BureauCarbone
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
             lettersRead.Clear(); lastFront = null; letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
+            weekSnap = -1; weekSeen = -1; smokeShown = -1; windowShown = null;   // écran final de 1840
             carnetShown = false;
             BuildBoard();
             Say(null); // pas de consigne à l'écran (23 nov.) : le tuto sera repensé, sans texte
@@ -2615,7 +2616,7 @@ namespace BureauCarbone
             UIKit.Clear(overlay);
             if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0) EveningChoicePanel();
             else if (s.Phase == Phase.Evening && s.ShopOpen && hold.Anim < 0) Evening();   // le comptoir du soir (1960, 2020)
-            else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) { if (s.Atelier != null) WorkshopScreen(); else Evening(); }   // l'atelier
+            else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) { if (WeekScreenDue) WeekScreen(); else if (s.Atelier != null) WorkshopScreen(); else Evening(); }   // la fin de semaine (1840 illustré), puis l'atelier
             else if (s.Phase == Phase.End) End();
             else if (s.Phase == Phase.Day && s.Peek.Count > 0) PeekPanel();
         }
