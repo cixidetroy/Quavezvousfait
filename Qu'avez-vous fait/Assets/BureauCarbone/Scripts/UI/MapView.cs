@@ -600,8 +600,8 @@ namespace BureauCarbone
                 }
             }
             spotName = Illustre && h.Spot != null ? era.NomVille(h.Spot) : null;
-            // la ville du voyageur survolé s'allume : le reste de la carte pâlit un peu (les étiquettes restent par-dessus)
-            if (spotName != null) litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.3f), Color.clear, 0);
+            // la ville du voyageur survolé s'allume (29 nov. : seulement elle, un anneau doré ; le reste de la carte ne pâlit plus)
+            if (spotName != null) { var sc = City(era, h.Spot); litG.Ring(sc, 22, Gold, 4); litG.Ring(sc, 30, Fade(Gold, 0.45f), 3); }
             if (Illustre) IlNames(names); else DrawNames(names);
 
             // voyageurs en route : un convoi par trajet parti (ceux qui sont partis ensemble), qui avance chaque nuit
