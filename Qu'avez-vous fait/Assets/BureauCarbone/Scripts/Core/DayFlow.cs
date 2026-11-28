@@ -39,8 +39,8 @@ namespace BureauCarbone
         // Le premier matin : pioche mélangée, calendrier, lignes du premier lundi, argent de départ.
         static void Start(GameState s)
         {
-            s.Draw.AddRange(s.Deck);
-            s.Shuffle(s.Draw);
+            // main choisie (28 nov.) : pas de pioche, tout le deck reste disponible
+            if (!s.ChosenHand) { s.Draw.AddRange(s.Deck); s.Shuffle(s.Draw); }
             s.OpenDays.AddRange(s.Era.JoursOuverts(s.P.journees));
             if (s.OpenDays.Count == 0) s.OpenDays.Add(1);
             s.Day = s.OpenDays[0];
@@ -50,7 +50,7 @@ namespace BureauCarbone
             if (!string.IsNullOrEmpty(top))
             {
                 var c = MakeCard(s, top);
-                if (c != null) { s.Deck.Add(c); s.Draw.Add(c); } // on pioche par la fin : c'est la première carte tirée
+                if (c != null) { s.Deck.Add(c); if (!s.ChosenHand) s.Draw.Add(c); } // on pioche par la fin : c'est la première carte tirée
             }
             s.Money = s.P.argentDepart;
             Morning(s);
@@ -211,6 +211,7 @@ namespace BureauCarbone
             s.CalmTonight = false;
             s.BenchBonus = 0;
             WaitingRoom.Wake(s);
+            if (s.ChosenHand) { DealAtRandom(s); WaitingRoom.Morning(s); return; }
             // on pioche jusqu'à avoir une main pleine (refonte de 1840 : 5 cartes) ; la carte gardée hier compte, pas les tickets
             // restés sur la carte
             for (int guard = 0; s.FreeHand.Count() < s.HandSize && guard < 50; guard++)
@@ -220,11 +221,84 @@ namespace BureauCarbone
             WaitingRoom.Morning(s);
         }
 
+        // ---------------------------------------------------------------- choisir sa main (28 nov., 1840)
+
+        // Le matin : la main est vide (le soir, tout est revenu au deck) ; une carte au hasard par Suie, parmi les cartes
+        // disponibles ; puis, guichet fermé, le joueur choisit les autres (TakeInHand, PutBack) et ouvre le guichet (OpenCounter).
+        static void DealAtRandom(GameState s)
+        {
+            s.Hand.Clear();
+            s.AtRandom.Clear();
+            foreach (var c in s.Away.Where(kv => kv.Value <= s.Day).Select(kv => kv.Key).ToList()) s.Away.Remove(c);
+            var pool = s.Available.ToList();
+            s.Shuffle(pool);
+            int n = Math.Min(s.RandomCount, pool.Count);
+            for (int i = 0; i < n; i++) { s.AddToHand(pool[i]); s.AtRandom.Add(pool[i]); }
+            s.Composing = s.Hand.Count < s.HandTarget;
+        }
+
+        // Prendre une carte disponible dans sa main (le matin, guichet fermé).
+        public static Result TakeInHand(GameState s, Card c)
+        {
+            if (!s.Composing || c == null || !s.Available.Contains(c)) return Result.No(null);
+            if (s.Hand.Count >= s.HandSize) return Result.No("Ta main est complète : repose un ticket pour en prendre un autre.");
+            s.AddToHand(c);
+            return Result.Yes(null);
+        }
+
+        // Reposer une carte choisie (pas une carte tirée au hasard).
+        public static Result PutBack(GameState s, Card c)
+        {
+            if (!s.Composing || c == null || !s.Hand.Contains(c)) return Result.No(null);
+            if (s.AtRandom.Contains(c)) return Result.No("Une carte tirée au hasard (Suie) reste dans la main.");
+            s.Hand.Remove(c);
+            return Result.Yes(null);
+        }
+
+        // Ouvrir le guichet : seulement avec une main complète. Les voyageurs arrivent, la journée commence.
+        public static Result OpenCounter(GameState s)
+        {
+            if (!s.Composing) return Result.No(null);
+            int missing = s.HandTarget - s.Hand.Count;
+            if (missing > 0) return Result.No("Choisis encore " + missing + (missing > 1 ? " tickets." : " ticket."));
+            s.Composing = false;
+            return Result.Yes(null);
+        }
+
+        // Pour les robots (tests, simulateur) : composer la main après avoir lu les bordereaux. Pour chaque voyageur, du plus
+        // pressé au moins pressé, le ticket disponible qui le fait arriver à l'heure (le plus tôt, puis le plus petit) ; les
+        // places qui restent : les tickets les plus rapides, puis les plus grands. Puis le guichet s'ouvre.
+        public static void AutoCompose(GameState s)
+        {
+            if (!s.Composing) return;
+            foreach (var t in s.Waiting.OrderBy(x => x.Delai).ToList())
+            {
+                if (s.Hand.Count >= s.HandTarget) break;
+                if (s.Hand.Any(c => c.Kind == CardKind.Transport && (RouteBuilder.OfferFor(s, c, t)?.OnTime ?? false))) continue;
+                var best = s.Available.Where(c => c.Kind == CardKind.Transport)
+                    .Select(c => (c, o: RouteBuilder.OfferFor(s, c, t))).Where(x => x.o != null && x.o.Ok && x.o.OnTime)
+                    .OrderBy(x => x.o.Arrival).ThenBy(x => x.o.Spare).Select(x => x.c).FirstOrDefault();
+                if (best != null) TakeInHand(s, best);
+            }
+            foreach (var c in s.Available.OrderByDescending(c => c.Kind == CardKind.Transport ? c.Speed : 0)
+                         .ThenByDescending(c => c.Kind == CardKind.Transport ? c.Seats : 0).ToList())
+            {
+                if (s.Hand.Count >= s.HandTarget) break;
+                TakeInHand(s, c);
+            }
+            OpenCounter(s);
+        }
+
+        // Le jour où un ticket posé sur ce trajet redevient disponible : le matin qui suit l'arrivée de son véhicule au bout de
+        // ses tronçons (proposé le 28 nov., accepté par Sophie).
+        static int BackDayOf(Route r, Card c) =>
+            Math.Max(r.StartDay, r.Legs.Where(l => l.Card == c).Select(l => l.Dep + l.Days - 1).DefaultIfEmpty(r.StartDay).Max()) + 1;
+
         // Le trombone (refonte de 1840) : garder une carte de la main pour le lendemain. Un nouveau clic l'enlève ; au-delà du
-        // nombre permis, le trombone passe sur la nouvelle carte.
+        // nombre permis, le trombone passe sur la nouvelle carte. Main choisie : plus de trombone.
         public static Result Keep(GameState s, Card c)
         {
-            if (s.Era.cartesGardees <= 0 || s.Phase != Phase.Day || c == null || !s.Hand.Contains(c) || s.CardUsed(c)) return Result.No(null);
+            if (s.ChosenHand || s.Era.cartesGardees <= 0 || s.Phase != Phase.Day || c == null || !s.Hand.Contains(c) || s.CardUsed(c)) return Result.No(null);
             if (s.Kept.Remove(c)) return Result.Yes(c.Name + " partira à la défausse ce soir.");
             if (!c.Playable) return Result.No("On ne garde qu’un ticket ou une action.");
             while (s.Kept.Count >= s.Era.cartesGardees) s.Kept.Remove(s.Kept.First());
@@ -315,7 +389,7 @@ namespace BureauCarbone
         {
             s.Cash(Caisse.Actions, -card.Cost);
             s.Hand.Remove(card);
-            s.Discard.Add(card);
+            if (!s.ChosenHand) s.Discard.Add(card);
         }
 
         // Télégraphe : la carte gardée va en main, l'autre à la défausse.
@@ -347,8 +421,10 @@ namespace BureauCarbone
             WaitingRoom.Evening(s);
             DropPeek(s);
             // la main va à la défausse, sauf la carte gardée (trombone) et les tickets des trajets restés sur la carte
+            // main choisie (28 nov.) : les cartes non jouées reviennent simplement dans le deck (pas de défausse)
+            s.Composing = false;
             var stay = s.LastTurn ? new HashSet<Card>() : new HashSet<Card>(s.Hand.Where(c => s.Kept.Contains(c) || s.CardUsed(c)));
-            s.Discard.AddRange(s.Hand.Where(c => !stay.Contains(c)));
+            if (!s.ChosenHand) s.Discard.AddRange(s.Hand.Where(c => !stay.Contains(c)));
             s.Hand.RemoveAll(c => !stay.Contains(c));
             s.Kept.Clear();
             s.Phase = Phase.Evening;
@@ -429,7 +505,8 @@ namespace BureauCarbone
                 int routeSuie = 0;
                 foreach (var l in r.Legs)
                 {
-                    if (s.Hand.Remove(l.Card)) s.Discard.Add(l.Card);
+                    // main choisie : le ticket part avec son véhicule et revient le matin qui suit son arrivée
+                    if (s.Hand.Remove(l.Card)) { if (s.ChosenHand) s.Away[l.Card] = BackDayOf(r, l.Card); else s.Discard.Add(l.Card); }
                     int suie = smoked.Add(l.Card) ? l.Card.Smoke * s.P.suieParFumee : 0;
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
@@ -462,7 +539,7 @@ namespace BureauCarbone
             {
                 // les tickets des trajets annulés quittent la main (le dernier soir, tout part à la défausse)
                 foreach (var c in s.Routes.SelectMany(r => r.Legs).Select(l => l.Card).Distinct().ToList())
-                    if (s.Hand.Remove(c)) s.Discard.Add(c);
+                    if (s.Hand.Remove(c) && !s.ChosenHand) s.Discard.Add(c);
                 s.Routes.Clear();
             }
         }

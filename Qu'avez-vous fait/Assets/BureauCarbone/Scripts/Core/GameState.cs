@@ -285,9 +285,24 @@ namespace BureauCarbone
         public int StartMoney => Money - Ledger.Values.Sum();
 
         // Refonte de 1840 (essai 1) : la main du matin, les cartes gardées pour le lendemain (trombone).
-        public int HandSize => Era.main > 0 ? Era.main : P.pioche;
+        public int HandSize => ChosenHand ? ReglageMain.Taille : Era.main > 0 ? Era.main : P.pioche;
         public readonly HashSet<Card> Kept = new HashSet<Card>();
         public IEnumerable<Card> FreeHand => Hand.Where(c => !CardUsed(c));
+
+        // ---- « choisir sa main » (28 nov., 1840) : le matin, la main se compose dans tout le deck.
+        public bool ChosenHand => Era != null && Era.mainChoisie;
+        public bool Composing;                                     // le matin, guichet fermé : le joueur compose sa main
+        public readonly HashSet<Card> AtRandom = new HashSet<Card>(); // les cartes tirées au hasard ce matin (à cause de la Suie)
+        // Un ticket parti avec son véhicule : le jour où il redevient disponible (le matin qui suit l'arrivée du véhicule).
+        public readonly Dictionary<Card, int> Away = new Dictionary<Card, int>();
+        public bool IsAway(Card c) => Away.TryGetValue(c, out var d) && d > Day;
+        public int BackDay(Card c) => Away.TryGetValue(c, out var d) ? d : 0;
+        // Les cartes qu'on peut prendre ce matin : tout le deck jouable, sauf la main et les tickets en route.
+        public IEnumerable<Card> Available => Deck.Where(c => c.Playable && !Hand.Contains(c) && !IsAway(c));
+        // Cartes tirées au hasard ce matin : une par ReglageMain.SuieParHasard Suie, sans plafond (au plus la main entière).
+        public int RandomCount => Math.Min(HandSize, SuieCount / Math.Max(1, ReglageMain.SuieParHasard));
+        // La main complète : 5 cartes, ou moins s'il n'y a pas assez de cartes disponibles.
+        public int HandTarget => Math.Min(HandSize, Hand.Count + Available.Count());
 
         public int PlannedCost => Routes.Sum(r => r.Cost);
         public int FreeMoney => Money - PlannedCost;
@@ -304,14 +319,14 @@ namespace BureauCarbone
         public void Gain(Card c)
         {
             Deck.Add(c);
-            Discard.Add(c);
+            if (!ChosenHand) Discard.Add(c);   // main choisie : pas de défausse, la carte est dans le deck, disponible
         }
 
         // Retire une carte du deck pour toujours, où qu'elle soit.
         public void Remove(Card c)
         {
             bool owned = Deck.Remove(c);
-            Draw.Remove(c); Discard.Remove(c); Hand.Remove(c); Peek.Remove(c); Kept.Remove(c);
+            Draw.Remove(c); Discard.Remove(c); Hand.Remove(c); Peek.Remove(c); Kept.Remove(c); AtRandom.Remove(c); Away.Remove(c);
             if (owned && c.Kind == CardKind.Suie) Futures.SuieRemoved(this);
         }
 
@@ -396,5 +411,12 @@ namespace BureauCarbone
         // mais reste fermée tant qu'elle n'est pas achetée. Les deux, une fois ouvertes, sont dans Upgrades.
         public bool EdgeExists(TronconData e) => e.lundi <= 0 || Upgrades.Contains(e.cle);
         public bool EdgeOpen(TronconData e) => (e.amelioration <= 0 && e.lundi <= 0) || Upgrades.Contains(e.cle);
+    }
+
+    // « Choisir sa main » (28 nov., 1840, réglage d'époque mainChoisie) : les valeurs de la règle, à un seul endroit.
+    public static class ReglageMain
+    {
+        public static int Taille = 5;          // RÉGLAGE : cartes dans la main
+        public static int SuieParHasard = 1;   // RÉGLAGE : nombre de Suie pour une carte tirée au hasard (1 Suie = 1 carte)
     }
 }

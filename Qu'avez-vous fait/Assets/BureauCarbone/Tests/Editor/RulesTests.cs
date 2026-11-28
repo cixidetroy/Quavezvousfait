@@ -767,10 +767,12 @@ namespace BureauCarbone.Tests
 
         // Sans tirage : chaque cas vient le jour de son champ « jour » (les tests de règles ont besoin de savoir qui est là).
         // trombone et trajet laissé (piste D) coupés le 27 nov. : les tests de ces règles les rallument avec pisteD
-        static GameState New1840(bool pisteD = false)
+        static GameState New1840(bool pisteD = false, bool pioche = false)
         {
             var d = RealData();
             d.Epoque("1840").tirage = null;
+            // 28 nov. : la main se choisit (mainChoisie) ; les tests de l'ancienne pioche (trombone, trajet laissé, Télégraphe) la remettent
+            if (pisteD || pioche) d.Epoque("1840").mainChoisie = false;
             if (pisteD) { d.Epoque("1840").cartesGardees = 1; d.Epoque("1840").trajetsRestent = true; }
             var s = DayFlow.NewGame(d, "1840", "Le bureau", new Dictionary<string, string>(), 11);
             s.Money = 200; // les tests ne dépendent pas de la caisse
@@ -794,7 +796,7 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(DayFlow.ChooseEvening(s, DayFlow.MakeCard(s, "cavalier")).Ok, "seulement un des 3 billets");
             Assert.IsTrue(DayFlow.ChooseEvening(s, pick).Ok);
             Assert.AreEqual(deck + 1, s.Deck.Count);
-            Assert.IsTrue(s.Discard.Contains(pick), "le billet rejoint le deck par la défausse");
+            Assert.IsTrue(s.Deck.Contains(pick) && !s.Hand.Contains(pick), "le billet rejoint le deck (main choisie : disponible dès demain matin)");
             Assert.AreEqual(0, s.EveningPicks.Count);
             Assert.IsFalse(DayFlow.ChooseEvening(s, null).Ok, "un seul choix par soir");
 
@@ -1272,7 +1274,7 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(DayFlow.Pick(s, pick).Ok);
             Assert.IsFalse(DayFlow.Pick(s, w.Picks[0]).Ok, "une seule carte ajoutée");
             Assert.AreEqual(n, s.Deck.Count);
-            Assert.IsTrue(s.Discard.Contains(pick), "la carte ajoutée arrive dans la défausse");
+            Assert.IsTrue(s.Available.Contains(pick), "la carte ajoutée est disponible (main choisie : pas de défausse)");
             int money = s.Money;
             DayFlow.Night(s);
             Assert.AreEqual(Phase.Day, s.Phase);
@@ -1324,7 +1326,7 @@ namespace BureauCarbone.Tests
         [Test]
         public void TelegraphePeeksTwoAndKeepsOne()
         {
-            var s = New1840();
+            var s = New1840(pioche: true);
             var tg = InHandOrGiveAction(s, "telegraphe");
             int pile = s.Draw.Count;
             Assert.IsTrue(DayFlow.PlayAction(s, tg).Ok);
@@ -1354,7 +1356,7 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(DayFlow.PlayAction(s, pv, t).Ok);
             Assert.AreEqual(delai + 1, t.Delai);
             Assert.AreEqual(money - pv.Cost, s.Money);
-            Assert.IsTrue(s.Discard.Contains(pv));
+            Assert.IsFalse(s.Hand.Contains(pv), "jouée, elle quitte la main");
         }
 
         // Partie automatique : un robot simple joue chaque époque, avec chaque deck et chaque variante.
@@ -1429,6 +1431,95 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.Hand.Contains(kept), "elle est encore là le lendemain");
             Assert.AreEqual(5, s.Hand.Count, "on pioche jusqu'à 5");
             Assert.AreEqual(0, s.Kept.Count, "le trombone est à remettre chaque jour");
+        }
+
+        // ---------------------------------------------------------------- choisir sa main (28 nov.)
+
+        static void NextMorning(GameState s)
+        {
+            DayFlow.Evening(s);
+            DayFlow.Night(s);
+            if (s.Phase == Phase.Deck) DayFlow.Night(s);
+        }
+
+        // Le matin, la main se compose dans tout le deck : 1 Suie = 1 carte au hasard ; la Suie ne prend pas de place dans la main.
+        [Test]
+        public void MorningHandIsChosenAndSuieDealsAtRandom()
+        {
+            var s = New1840();
+            Assert.IsTrue(s.ChosenHand);
+            Assert.AreEqual(0, s.Draw.Count + s.Discard.Count, "plus de pioche ni de défausse");
+            Assert.AreEqual(0, s.SuieCount);
+            Assert.AreEqual(0, s.Hand.Count, "sans Suie, rien n'est tiré au hasard");
+            Assert.IsTrue(s.Composing, "guichet fermé : on compose sa main");
+            Assert.AreEqual(5, s.HandTarget);
+            Assert.IsFalse(DayFlow.OpenCounter(s).Ok, "la main n'est pas complète");
+            var picks = s.Available.Take(5).ToList();
+            foreach (var c in picks) Assert.IsTrue(DayFlow.TakeInHand(s, c).Ok);
+            Assert.IsFalse(DayFlow.TakeInHand(s, s.Available.FirstOrDefault()).Ok, "5 cartes au plus");
+            Assert.IsTrue(DayFlow.PutBack(s, picks[0]).Ok, "une carte choisie se repose");
+            Assert.IsTrue(s.Available.Contains(picks[0]));
+            Assert.IsFalse(DayFlow.OpenCounter(s).Ok);
+            Assert.IsTrue(DayFlow.TakeInHand(s, picks[0]).Ok);
+            Assert.IsTrue(DayFlow.OpenCounter(s).Ok);
+            Assert.IsFalse(s.Composing);
+            Assert.IsFalse(DayFlow.TakeInHand(s, s.Available.FirstOrDefault()).Ok, "on ne change pas sa main pendant la journée");
+
+            // 3 Suie : 3 cartes au hasard le lendemain, qui ne se reposent pas ; le soir, tout revient dans le deck
+            for (int i = 0; i < 3; i++) s.Gain(s.MakeSuie());
+            int deck = s.Deck.Count;
+            NextMorning(s);
+            Assert.AreEqual(deck, s.Deck.Count);
+            Assert.AreEqual(3, s.Hand.Count);
+            Assert.AreEqual(3, s.AtRandom.Count);
+            Assert.IsTrue(s.Hand.All(c => c.Playable), "pas de carte Suie dans la main");
+            Assert.IsFalse(DayFlow.PutBack(s, s.Hand[0]).Ok, "une carte tirée au hasard reste");
+            Assert.IsTrue(s.Composing);
+
+            // 5 Suie ou plus : toute la main est tirée au hasard, il n'y a rien à choisir
+            for (int i = 0; i < 4; i++) s.Gain(s.MakeSuie());
+            NextMorning(s);
+            Assert.AreEqual(5, s.Hand.Count);
+            Assert.AreEqual(5, s.AtRandom.Count);
+            Assert.IsFalse(s.Composing);
+        }
+
+        // Un ticket parti avec son véhicule revient le matin qui suit l'arrivée ; moins de cartes disponibles : main plus petite.
+        [Test]
+        public void TicketComesBackTheMorningAfterItsVehicleArrives()
+        {
+            var s = New1840();
+            s.Waiting.Clear();
+            var dil = s.Deck.FirstOrDefault(c => c.Kind == CardKind.Transport && c.T.cle == "diligence") ?? DayFlow.MakeCard(s, "diligence");
+            if (!s.Deck.Contains(dil)) s.Deck.Add(dil);
+            Assert.IsTrue(DayFlow.TakeInHand(s, dil).Ok);
+            // la ville la plus lointaine qu'elle peut servir
+            Traveler far = null; TicketOffer best = null;
+            foreach (var c in s.Era.cas.Where(x => x.places <= dil.Seats).GroupBy(x => x.ville).Select(g => g.First()))
+            {
+                var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = 0, Arrived = s.Day, Delai = s.Day + 20 };
+                var o = RouteBuilder.OfferFor(s, dil, t);
+                if (o != null && o.Ok && (best == null || o.Arrival > best.Arrival)) { far = t; best = o; }
+            }
+            Assume.That(best != null && best.Arrival > s.Day, "une ville à plus d'un jour en diligence");
+            s.Waiting.Add(far);
+            Assert.IsTrue(RouteBuilder.PlaceFor(s, dil, far).Ok);
+            DayFlow.Evening(s);
+            Assert.AreEqual(best.Arrival + 1, s.BackDay(dil), "revient le matin qui suit l'arrivée");
+            Assert.IsFalse(s.Hand.Contains(dil));
+            Assert.AreEqual(0, s.Discard.Count);
+            DayFlow.Night(s);
+            if (s.Phase == Phase.Deck) DayFlow.Night(s);
+            Assert.AreEqual(s.Day < best.Arrival + 1, !s.Available.Contains(dil), "en route : pas disponible");
+            while (s.Day < best.Arrival + 1 && s.Phase != Phase.End) NextMorning(s);
+            if (s.Phase != Phase.End) Assert.IsTrue(s.Available.Contains(dil) || s.Hand.Contains(dil), "revenu");
+
+            // moins de 5 cartes disponibles : la main est plus petite
+            var small = New1840();
+            foreach (var c in small.Deck.Where(c => c.Playable).Skip(3).ToList()) small.Remove(c);
+            Assert.AreEqual(3, small.HandTarget);
+            foreach (var c in small.Available.ToList()) DayFlow.TakeInHand(small, c);
+            Assert.IsTrue(DayFlow.OpenCounter(small).Ok, "3 cartes suffisent");
         }
 
         // D : un trajet posé sans passager reste sur la carte, sans rien payer ; il part (et se paie) le soir où quelqu'un y monte.
@@ -1634,6 +1725,7 @@ namespace BureauCarbone.Tests
                 if (stop != null && stop(s)) return;
                 if (s.Phase == Phase.Day)
                 {
+                    DayFlow.AutoCompose(s);   // main choisie (28 nov.) : composer sa main après avoir lu les bordereaux
                     foreach (var a in s.Hand.Where(c => c.Kind == CardKind.Action && c.A.effet == "draw").ToList()) DayFlow.PlayAction(s, a);
                     foreach (var t in s.Waiting.OrderByDescending(x => x.Prime).ToList())
                     {

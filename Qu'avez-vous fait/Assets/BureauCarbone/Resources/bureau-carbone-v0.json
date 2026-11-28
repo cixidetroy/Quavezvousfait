@@ -61,6 +61,7 @@
                          "main":  5,
                          "cartesGardees":  0,
                          "trajetsRestent":  false,
+                         "mainChoisie":  true,
                          "comptoirEntier":  true,
                          "style1840":  "illustre",
                         "titre":  "Agence Vandermeulen · Bruxelles",

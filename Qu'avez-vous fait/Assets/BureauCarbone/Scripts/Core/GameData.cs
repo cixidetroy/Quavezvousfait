@@ -137,6 +137,9 @@ namespace BureauCarbone
         public int main;              // D : cartes en main chaque matin (on pioche jusqu'à ce nombre) ; 0 = parametres.pioche
         public int cartesGardees;     // D : cartes qu'on peut garder le soir pour le lendemain (trombone)
         public bool trajetsRestent;   // D : un trajet posé sans passager reste sur la carte au lieu d'être annulé le soir
+        // 28 nov. (« choisir sa main ») : le matin, on choisit sa main dans tout son deck ; chaque Suie tire une carte au hasard.
+        // Plus de pioche ni de défausse ; la Suie ne prend plus de place dans la main. Réglages : ReglageMain (GameState.cs).
+        public bool mainChoisie;
         // A : toute la journée au comptoir. Tous les bordereaux côte à côte, « Attendez un peu » retiré ; le soir, ceux qui ne
         // peuvent plus arriver à l'heure partent (refusés), les autres restent pour le lendemain.
         public bool comptoirEntier;
