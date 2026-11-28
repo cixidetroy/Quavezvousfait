@@ -71,6 +71,7 @@ namespace BureauCarbone.Tests
             var dil = DayFlow.MakeCard(s, "diligence");
             s.Deck.Add(dil);
             s.Hand.Add(dil);
+            s.Money = System.Math.Max(s.Money, 30);   // 29 nov. : la diligence coûte 4 F, on commence à 0 F
             v.Refresh();
             yield return null;
 

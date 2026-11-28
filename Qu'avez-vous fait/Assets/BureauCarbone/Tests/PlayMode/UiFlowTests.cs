@@ -249,13 +249,13 @@ namespace BureauCarbone.Tests
             DayFlow.FillHand(s);   // (rien n'est posé : pas de fumée en plus)
             v.OpenCounterButton();
             Assert.IsFalse(s.Composing);
-            for (int i = 0; i < 3; i++) s.Gain(s.MakeSuie());
+            for (int i = 0; i < 2; i++) s.Gain(s.MakeSuie());   // 29 nov. : 2 (la main est de 4)
             v.EndDay();
             yield return ThroughTheNight(v, null);
             for (int i = 0; i < 5 && s.Phase != Phase.Day; i++) { v.GoToBed(); yield return ThroughTheNight(v, null); }
             Assert.AreEqual(Phase.Day, s.Phase);
             Assert.IsTrue(v.ComposingHand);
-            Assert.AreEqual(3, s.AtRandom.Count, "1 Suie = 1 carte au hasard");
+            Assert.AreEqual(2, s.AtRandom.Count, "1 Suie = 1 carte au hasard");
             Assert.IsTrue(s.Hand.All(c => c.Playable), "pas de carte Suie dans la main");
             foreach (var t in s.Waiting)
                 Assert.IsNull(v.FindByName("Portrait de " + t.Who), "guichet fermé : pas de portraits");
@@ -269,7 +269,7 @@ namespace BureauCarbone.Tests
             v.PutTicketBack(pick);
             Assert.IsFalse(s.Hand.Contains(pick));
             v.PutTicketBack(s.AtRandom.First());
-            Assert.AreEqual(3, s.AtRandom.Count(c => s.Hand.Contains(c)), "une carte au hasard ne se repose pas");
+            Assert.AreEqual(2, s.AtRandom.Count(c => s.Hand.Contains(c)), "une carte au hasard ne se repose pas");
             v.PickTicket(pick);
             v.OpenCounterButton();
             Assert.IsTrue(v.ComposingHand, "la main n'est pas complète : le guichet reste fermé");
