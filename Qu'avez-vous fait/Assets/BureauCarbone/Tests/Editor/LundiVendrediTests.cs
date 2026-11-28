@@ -18,8 +18,14 @@ namespace BureauCarbone.Tests
             return d;
         }
 
-        // Une partie au lundi de la semaine 1 (avant le premier matin).
-        static GameState Monday() => DayFlow.NewGame(Data(), "1840", "Le bureau", new Dictionary<string, string>(), 11);
+        // Une partie au lundi de la semaine 2 (29 nov. : pas d'achats le premier lundi).
+        static GameState Monday()
+        {
+            var s = DayFlow.NewGame(Data(), "1840", "Le bureau", new Dictionary<string, string>(), 11);
+            for (int guard = 0; s.Phase != Phase.Monday && guard < 30; guard++) { if (s.Phase == Phase.Day) DayFlow.Evening(s); else DayFlow.Night(s); }
+            Assert.AreEqual(Phase.Monday, s.Phase);
+            return s;
+        }
 
         static Proposal Offer(GameState s, string kind, string key = null) =>
             s.Proposals.FirstOrDefault(p => p.Kind == kind && (key == null || p.Obj?.cle == key || p.Card?.A.cle == key || p.Up?.mod == key));
@@ -44,28 +50,34 @@ namespace BureauCarbone.Tests
         }
 
         [Test]
-        public void TheGameStartsOnMondayWithFifteenFrancs()
+        public void NoShopOnTheFirstMondayThenTheLineOfWeekTwo()
         {
-            var s = Monday();
-            Assert.AreEqual(Phase.Monday, s.Phase, "la partie commence par le lundi des achats");
-            Assert.AreEqual(1, s.Day);
-            Assert.AreEqual(15, s.Money);
+            // 29 nov. (Sophie) : la partie commence au premier matin, avec 0 F ; 3 F chaque matin ; la main de 4
+            var s = DayFlow.NewGame(Data(), "1840", "Le bureau", new Dictionary<string, string>(), 11);
+            Assert.AreEqual(Phase.Day, s.Phase, "pas d'achats le premier lundi");
+            Assert.AreEqual(2, s.Day, "le premier matin, mardi");
+            Assert.AreEqual(3, s.Money, "0 F au départ, 3 F le matin");
+            Assert.AreEqual(4, s.HandSize);
+            Assert.AreEqual(6, s.Deck.Count, "6 tickets au départ");
+            Assert.IsTrue(s.Waiting.All(t => t.Prime == 0), "plus de primes en 1840 (Sophie, 28 nov.)");
+            for (int guard = 0; s.Phase != Phase.Monday && guard < 30; guard++) { if (s.Phase == Phase.Day) DayFlow.Evening(s); else DayFlow.Night(s); }
+            Assert.AreEqual(8, s.Day, "le lundi de la semaine 2");
             Assert.AreEqual(2, s.Proposals.Count(p => p.Kind == Proposal.Objet), "2 objets");
             var line = Offer(s, Proposal.Ligne);
-            Assert.IsNotNull(line, "la ligne de la semaine");
-            Assert.AreEqual("gan-ost-s", line.Edge.cle);
+            Assert.AreEqual("bru-lie-t", line.Edge.cle, "semaine 2 : Bruxelles–Liège en train");
+            Assert.AreEqual(18, line.Price);
             Assert.IsFalse(s.EdgeExists(line.Edge), "pas achetée, elle n'existe pas");
+            s.Money = 20;
             Assert.IsTrue(Boutique.Buy(s, line).Ok);
-            Assert.AreEqual(5, s.Money);
+            Assert.AreEqual(2, s.Money);
             Assert.IsTrue(s.EdgeOpen(line.Edge), "achetée, elle s'ouvre tout de suite");
             Assert.IsFalse(Boutique.Buy(s, line).Ok, "une seule fois");
-            Assert.AreEqual(("Ligne Gand–Ostende", 10), s.Purchases.Last(), "au registre");
+            Assert.AreEqual(("Ligne Bruxelles–Liège", 18), s.Purchases.Last(), "au registre");
             var dear = s.Proposals.First(p => !p.Sold && p.Price > s.Money);
             StringAssert.StartsWith("Il manque", Boutique.Buy(s, dear).Message);
             Boutique.OpenWeek(s);
             Assert.AreEqual(Phase.Day, s.Phase);
-            Assert.AreEqual(2, s.Day, "le premier matin, mardi");
-            Assert.IsTrue(s.Waiting.All(t => t.Prime == 0), "plus de primes en 1840 (Sophie, 28 nov.)");
+            Assert.AreEqual(9, s.Day);
         }
 
         [Test]
@@ -156,7 +168,7 @@ namespace BureauCarbone.Tests
         }
 
         [Test]
-        public void RamoneurRemovesOneSuieForTenFrancs()
+        public void RamoneurRemovesOneSuieForFifteenFrancs()
         {
             var s = Monday();
             Boutique.OpenWeek(s);
@@ -164,10 +176,10 @@ namespace BureauCarbone.Tests
             s.Gain(s.MakeSuie()); s.Gain(s.MakeSuie());
             s.Money = 25;
             var ram = Offer(s, Proposal.Ramoneur);
-            Assert.AreEqual(10, ram.Price);
+            Assert.AreEqual(15, ram.Price, "29 nov. : 15 F");
             Assert.IsTrue(Boutique.Buy(s, ram).Ok);
             Assert.AreEqual(1, s.SuieCount);
-            Assert.AreEqual(15, s.Money);
+            Assert.AreEqual(10, s.Money);
         }
 
         [Test]
@@ -179,9 +191,39 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(3, s.RandomCount, "1 Suie = 1 ticket au hasard");
             Boutique.Buy(s, ForceObject(s, Objet.Brosse));
             Assert.AreEqual(1, s.RandomCount, "la brosse : 2 Suie pour un ticket");
-            Assert.AreEqual(5, s.HandSize);
+            Assert.AreEqual(4, s.HandSize);
             Boutique.Buy(s, ForceObject(s, Objet.GrandTiroir));
-            Assert.AreEqual(6, s.HandSize, "le grand tiroir : 6 tickets");
+            Assert.AreEqual(5, s.HandSize, "le grand tiroir : un ticket de plus");
+        }
+
+        // 29 nov. : le véhicule regarde toujours vers sa destination. Le tracé d'un tronçon suit le sens du voyage (LegPts),
+        // pas l'ordre des villes du tronçon ; Bruxelles → Lille va vers la gauche (retourné), Bruxelles → Liège vers la droite.
+        [Test]
+        public void VehiclesFaceTheirDestination()
+        {
+            var era = Data().Epoque("1840");
+            foreach (var e in era.troncons)
+                foreach (var from in new[] { e.a, e.b })
+                {
+                    var leg = new Leg { Edge = e, From = from, To = e.Autre(from) };
+                    var pts = MapView.LegPts(era, leg);
+                    Vector2 a = MapView.City(era, from), b = MapView.City(era, leg.To);
+                    Assert.Less(Vector2.Distance(pts[0], a), Vector2.Distance(pts[0], b), e.cle + " depuis " + from + " : le tracé part de la ville de départ");
+                    Assert.Less(Vector2.Distance(pts[pts.Count - 1], b), Vector2.Distance(pts[pts.Count - 1], a), e.cle + " depuis " + from + " : il finit à l'arrivée");
+                }
+            bool Mirrored(string key, string from)
+            {
+                var e = era.Troncon(key);
+                var pts = MapView.LegPts(era, new Leg { Edge = e, From = from, To = e.Autre(from) });
+                float angle = MapView.HeadingAngle(MapView.TangentAt(pts, MapView.Along(pts, 0.5f)), out bool m);
+                Assert.LessOrEqual(Mathf.Abs(angle), Reglages.VehiculePenteMax + 0.01f, "pente au plus " + Reglages.VehiculePenteMax + "°");
+                return m;
+            }
+            Assert.IsTrue(Mirrored("bru-lil-r", "bru"), "Bruxelles → Lille : vers la gauche, retourné");
+            Assert.IsFalse(Mirrored("bru-lil-r", "lil"), "Lille → Bruxelles : vers la droite");
+            Assert.IsFalse(Mirrored("bru-lie-r", "bru"), "Bruxelles → Liège : vers la droite");
+            Assert.IsTrue(Mirrored("bru-lie-r", "lie"), "Liège → Bruxelles : vers la gauche, retourné");
+            Assert.AreEqual(20f, Reglages.VehiculePenteMax, "29 nov. : 20°");
         }
 
         // 28 nov. (soir) : « Oust » est un choix (compté à part), un refus faute de solution n'en est pas un

@@ -147,6 +147,8 @@ namespace BureauCarbone
         public bool lundiVendredi;
         public bool sansPrimes;          // plus de bonus à l'heure (Sophie, 28 nov.) : Prime = 0
         public int argentDepart = -1;    // F au début de la partie dans cette époque ; -1 : parametres.argentDepart
+        public int argentMatin = -1;     // F reçus chaque matin dans cette époque ; -1 : parametres.argentMatin (29 nov. : 3 en 1840)
+        public int tailleDeck;           // taille du deck de départ de cette époque ; 0 : parametres.tailleDeck (29 nov. : 6 en 1840)
         public int objetsLundi = 2;      // objets proposés chaque lundi
         public int prixRamoneur = 10;    // le ramoneur du vendredi : −1 Suie
         public List<ObjetData> objets = new List<ObjetData>();

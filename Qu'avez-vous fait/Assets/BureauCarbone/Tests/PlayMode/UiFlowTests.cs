@@ -32,7 +32,7 @@ namespace BureauCarbone.Tests
                 Shot(era + "-0-accueil");
                 v.StartGame();
                 yield return null;
-                if (v.MondayScreen) { Shot(era + "-lundi"); SkipMonday(v); yield return null; }   // 28 nov. (soir) : le lundi des achats
+                if (v.MondayScreen) { SkipMonday(v); yield return null; }   // (29 nov. : plus de lundi au départ)
                 var s = v.State;
                 Assert.AreEqual(s.OpenDays[0], s.Day, "on ouvre le premier jour ouvert (le mardi)");
 
@@ -219,8 +219,7 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             Assert.IsNotNull(v.FindByName("Fin de la semaine"), "l'écran de fin de semaine s'ouvre avant l'atelier");
-            Assert.IsNotNull(v.FindByName("Vendredi · l’agence change"), "28 nov. (soir) : le vendredi des achats");
-            Assert.IsNotNull(v.FindByName("Lundi · le monde change"));
+            Assert.IsNotNull(v.FindByName("Fiche 1"), "29 nov. : les propositions du vendredi sur la page de fin de semaine");
             Shot("illustre-6-fin-de-semaine");
         }
 
@@ -393,28 +392,40 @@ namespace BureauCarbone.Tests
             v.StartGame();
             yield return null;
             var s = v.State;
-            Assert.IsTrue(v.MondayScreen, "la partie commence par le lundi");
-            Assert.AreEqual(15, s.Money);
-            Assert.IsNotNull(v.FindByName("Le lundi"), "l'écran du lundi");
-            Assert.IsNotNull(v.FindByName("Bouton Ouvrir la semaine"));
-            Shot("lundi-1-ecran");
-            // un achat : la ligne de la semaine (10 F)
-            var line = s.Proposals.First(p => p.Kind == Proposal.Ligne);
-            Assert.IsTrue(Boutique.Buy(s, line).Ok);
-            v.Refresh();
-            yield return null;
-            Shot("lundi-2-ligne-achetee");
-            // trois objets sur le bureau (posés pour la capture)
-            foreach (var k in new[] { Objet.Harnais, Objet.Carnet, Objet.Fougere }) if (!s.HasObject(k)) s.Objects.Add(k);
-            v.OpenWeekButton();
-            yield return null;
+            // 29 nov. : pas d'achats le premier lundi ; 0 F au départ, la main de 4
+            Assert.IsFalse(v.MondayScreen, "la partie commence au premier matin");
+            Assert.AreEqual(Phase.Day, s.Phase);
+            Assert.AreEqual(4, s.HandSize);
+
+            // 29 nov. : trois véhicules sur la carte, dont un qui va vers la gauche (Bruxelles → Lille), et des passagers embarqués
             if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); }
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            s.Money = 60;
+            foreach (var (key, edge) in new[] { ("cavalier", "bru-lil-r"), ("diligence", "bru-lie-r"), ("messager", "bru-anv-r") })
+            {
+                var c = s.Deck.FirstOrDefault(x => x.T?.cle == key && !s.CardUsed(x)) ?? DayFlow.MakeCard(s, key);
+                if (!s.Deck.Contains(c)) s.Deck.Add(c);
+                if (!s.Hand.Contains(c)) s.AddToHand(c);
+                Assert.IsTrue(RouteBuilder.Place(s, c, s.Era.Troncon(edge)).Ok, key + " sur " + edge);
+            }
+            v.Refresh();
             for (int i = 0; i < 30; i++) yield return null;
-            Assert.IsNotNull(v.FindByName("Étagère des objets"), "les objets sont posés sur le bureau");
-            Assert.IsNotNull(v.FindByName("Objet Carnet de groupe"));
-            Shot("lundi-3-bureau-trois-objets");
-            // jusqu'au vendredi
+            Shot("vehicules-1-poses");
+            v.BoardAllButton();
+            foreach (var r in s.Routes.Where(r => r.Pax.Count == 0).ToList())
+            {
+                var t = s.Waiting.FirstOrDefault(x => RouteBuilder.CheckPax(s, x, r).Ok);
+                if (t != null) RouteBuilder.Board(s, t, r);
+            }
+            v.Refresh();
+            for (int i = 0; i < 30; i++) yield return null;
+            Shot("vehicules-2-passagers");
+            v.EndDay();
+            yield return ThroughTheNight(v, null);
+            for (int i = 0; i < 30; i++) yield return null;
+            Shot("vehicules-3-en-route");
+
+            // jusqu'au vendredi : les propositions sur la page de fin de semaine
             for (int guard = 0; s.Phase != Phase.Deck && guard < 10; guard++)
             {
                 if (s.Phase == Phase.Day) { if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); } v.EndDay(); yield return ThroughTheNight(v, null); }
@@ -422,15 +433,14 @@ namespace BureauCarbone.Tests
                 yield return null;
             }
             Assert.AreEqual(Phase.Deck, s.Phase);
-            Shot("vendredi-0-fin-de-semaine");
-            v.SkipWeekScreen();   // « Aller à l'atelier »
-            yield return null;
-            Assert.IsNotNull(v.FindByName("Le vendredi"), "l'écran du vendredi");
             s.Money = 40;
             v.Refresh();
             yield return null;
-            Shot("vendredi-1-ecran");
+            Assert.IsNotNull(v.FindByName("Fin de la semaine"), "l'atelier est sur la page de fin de semaine");
+            Assert.IsNotNull(v.FindByName("Fiche 1"));
+            Shot("vendredi-1-page");
             var up = s.Proposals.First(p => p.Kind == Proposal.Amelioration);
+            Assert.AreEqual(12, up.Price);
             Assert.IsTrue(Boutique.Buy(s, up).Ok);
             v.Refresh();
             yield return null;
@@ -441,18 +451,35 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             Shot("vendredi-3-ameliore");
-            // la semaine suivante : le ticket amélioré dans le casier (sa propre case, avec son macaron)
+
+            // le lundi de la semaine 2 : son écran
             v.GoToBed();
             yield return ThroughTheNight(v, null);
             yield return null;
-            Assert.IsTrue(v.MondayScreen);
-            v.OpenWeekButton();
+            Assert.IsTrue(v.MondayScreen, "le lundi de la semaine 2");
+            Assert.IsNotNull(v.FindByName("Le lundi"));
+            s.Money = 60;
+            v.Refresh();
             yield return null;
+            Shot("lundi-1-ecran");
+            var line = s.Proposals.First(p => p.Kind == Proposal.Ligne);
+            Assert.AreEqual("bru-lie-t", line.Edge.cle, "semaine 2 : Bruxelles–Liège en train");
+            Assert.IsTrue(Boutique.Buy(s, line).Ok);
+            foreach (var k in new[] { Objet.Harnais, Objet.Carnet, Objet.Fougere }) if (!s.HasObject(k)) s.Objects.Add(k);
+            v.Refresh();
+            yield return null;
+            Shot("lundi-2-achats");
+            v.OpenWeekButton();
             for (int i = 0; i < 30; i++) yield return null;
+            // le casier : le ticket amélioré dans sa propre case, avec son macaron
             Assert.IsTrue(v.ComposingHand, "le matin, le casier");
-            Assert.IsTrue(cav.Mods.Count == 1, "le macaron reste");
             Assert.IsNotNull(v.FindByName("Macaron " + up.Up.nom), "le macaron sur le ticket du casier");
             Shot("vendredi-4-casier-ticket-ameliore");
+            DayFlow.FillHand(s); v.OpenCounterButton();
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            for (int i = 0; i < 30; i++) yield return null;
+            Assert.IsNotNull(v.FindByName("Étagère des objets"), "les objets sont posés sur le bureau");
+            Shot("lundi-3-bureau-trois-objets");
         }
 
         // La nuit (23 nov.) : on referme le carnet qui s'ouvre la première fois, on passe le billet du soir,

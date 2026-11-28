@@ -312,6 +312,42 @@ namespace BureauCarbone
             EveningChoiceView.LightButton(root, "Annuler", SW / 2 - 90, 760, false, () => { swapFrom = null; RenderAll(); }, 180, 30);
         }
 
+        // ---------------------------------------------------------------- « Embarquer les passagers » (29 nov.)
+
+        // En bas à gauche de la carte : un clic fait monter chaque voyageur qui n'a qu'un seul trajet possible jusqu'à sa ville, à
+        // l'heure (RouteBuilder.BoardObvious). Pâli s'il n'y a personne ; au survol, combien monteront.
+        void IlBoardAllButton()
+        {
+            if (s.Phase != Phase.Day || s.Routes.Count == 0) return;
+            int n = RouteBuilder.ObviousBoardings(s).Count;
+            float bw = 300, bh = 46;
+            var btn = UIKit.Place(UIKit.Node("Embarquer les passagers", room), IlMap.x + 14, IlMap.yMax - bh - 12, bw, bh);
+            UIKit.Stretch(UIKit.Rect(btn, "Zone", Color.clear, true).rectTransform);
+            var g = UIKit.Shape(btn, "Pastille", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
+            RoundBox(g, 1.5f, 1.5f, bw - 3, bh - 3, bh / 2 - 2, EraTheme.Hex("#1F3B57"), 3);
+            UIKit.LabelAt(btn, "Embarquer les passagers", Title, 28, Cream, 6, 0, bw - 12, bh, TextAnchor.MiddleCenter);
+            var hv = Hover.On(btn);
+            if (n > 0)
+            {
+                hv.scale = 1.05f;
+                hv.tip = Tip(btn, n + (n > 1 ? " voyageurs n’ont" : " voyageur n’a") + " qu’un trajet possible", bw / 2, -4, Ink, true).gameObject;
+                hv.onClick = () =>
+                {
+                    if (!Playing) return;
+                    int k = RouteBuilder.BoardObvious(s);
+                    Apply(Result.Yes(k > 0 ? k + (k > 1 ? " passagers embarqués." : " passager embarqué.") : null));
+                };
+            }
+            else
+            {
+                btn.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
+                hv.tip = Tip(btn, "Personne n’a un seul trajet évident", bw / 2, -4, Ink, true).gameObject;
+            }
+        }
+
+        // Pour les tests et les captures.
+        public void BoardAllButton() { if (Playing) Apply(Result.Yes(RouteBuilder.BoardObvious(s) + " embarqués.")); }
+
         // ---------------------------------------------------------------- le macaron d'un ticket amélioré
 
         // Dans le coin du dessin du ticket : interface/macarons/<macaron>.png, sinon une pastille dorée avec le signe.

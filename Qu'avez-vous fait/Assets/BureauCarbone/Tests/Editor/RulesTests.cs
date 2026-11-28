@@ -685,7 +685,7 @@ namespace BureauCarbone.Tests
                     for (int day = 1; day <= e.JoursOuverts(d.parametres.journees).Count; day++)
                         Assert.GreaterOrEqual(e.cas.Count(c => c.jour == day && c.Present(all)), 2, e.id + " jour " + day + " : 2 ou 3 cas");
                 int decks = 1; // 1840 : un seul deck de départ (23 nov.) ; 1960, 2020 : celui de 1840, transformé
-                Assert.IsTrue(e.decks.Count == decks && e.decks.All(x => !x.provisoire && x.cartes.Count == 8), e.id + " : " + decks + " deck(s) de 8 cartes");
+                Assert.IsTrue(e.decks.Count == decks && e.decks.All(x => !x.provisoire && x.cartes.Count == (e.tailleDeck > 0 ? e.tailleDeck : 8)), e.id + " : " + decks + " deck(s) de départ (1840 : 6 cartes depuis le 29 nov.)");
                 Assert.IsFalse(e.actions.Any(a => a.effet == "plant"), e.id + " : Plantation retirée");
                 Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), e.id + " : rareté sur chaque carte");
                 Assert.IsTrue(e.actions.Where(a => a.effet == "calm").All(a => a.texte.Contains("ne perdent pas de prime")), e.id + " : nouveau Porte-voix");
@@ -706,7 +706,7 @@ namespace BureauCarbone.Tests
             var e = d.Epoque("1840");
             // le deck de 1840 (23 nov.) : un seul deck de départ ; deck modeste (28 nov. soir) : 8 tickets, rien qui fume, ni rare ni action
             CollectionAssert.AreEqual(new[] { "Le bureau" }, e.decks.Select(x => x.nom).ToArray());
-            CollectionAssert.AreEqual(new[] { "messager", "messager", "cavalier", "cavalier", "malle", "malle", "diligence", "voilier" }, e.decks[0].cartes);
+            CollectionAssert.AreEqual(new[] { "cavalier", "cavalier", "messager", "malle", "diligence", "voilier" }, e.decks[0].cartes);
             Assert.IsTrue(e.transports.All(c => !string.IsNullOrEmpty(c.rarete)) && e.actions.All(c => !string.IsNullOrEmpty(c.rarete)), "rareté sur chaque carte");
             CollectionAssert.AreEquivalent(new[] { "cavalier", "messager", "voilier" }, e.transports.Where(c => c.rarete == "commune").Select(c => c.cle).ToArray());
             CollectionAssert.AreEquivalent(new[] { "malle", "diligence", "vapeur", "train" }, e.transports.Where(c => c.rarete == "rare").Select(c => c.cle).ToArray());
@@ -745,7 +745,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(6, p.poidsRarete.commune);
             Assert.AreEqual(3, p.poidsRarete.peuCommune);
             Assert.AreEqual(1, p.poidsRarete.rare);
-            Assert.AreEqual(12, e.Troncon("bru-lie-t").amelioration, "28 nov. (soir) : ligne du lundi de la semaine 2, 12 F");
+            Assert.AreEqual(18, e.Troncon("bru-lie-t").amelioration, "ligne du lundi de la semaine 2 ; 29 nov. : 18 F");
             Assert.AreEqual(2, e.Troncon("bru-lie-t").lundiAchat);
             Assert.AreEqual(5, e.service.prix);
         }
@@ -1060,7 +1060,7 @@ namespace BureauCarbone.Tests
             DayFlow.Night(s); // → lundi (les achats, 28 nov. soir)
             DayFlow.Night(s); // → mardi
             Assert.AreEqual(Issue.ATemps, s.Outcomes["D08"]);
-            Assert.AreEqual(money + 14 + s.P.argentMatin, s.Money, "bonus 14 F gagné pendant la pause");
+            Assert.AreEqual(money + 14 + s.MorningMoney, s.Money, "bonus 14 F gagné pendant la pause");
             Assert.IsTrue(s.Night.Any(l => l.StartsWith(emile.Who + " : à l’heure")));
         }
 
@@ -1292,7 +1292,7 @@ namespace BureauCarbone.Tests
             {
                 var s = DayFlow.NewGame(d, "1840", "Le bureau", new Dictionary<string, string>(), seed);
                 var keys = s.Deck.Select(Key).OrderBy(k => k).ToList();
-                CollectionAssert.AreEqual(new[] { "cavalier", "cavalier", "diligence", "malle", "malle", "messager", "messager", "voilier" }, keys);
+                CollectionAssert.AreEqual(new[] { "cavalier", "cavalier", "diligence", "malle", "messager", "voilier" }, keys, "29 nov. : 6 tickets");
                 Assert.IsTrue(s.Deck.All(c => c.Smoke == 0), "rien qui fume");
                 Assert.AreEqual(0, s.Deck.Count(c => c.Kind == CardKind.Action), "pas de carte action");
             }
@@ -1323,7 +1323,7 @@ namespace BureauCarbone.Tests
             DayFlow.Night(s);
             Assert.AreEqual(Phase.Day, s.Phase);
             Assert.IsNull(s.Atelier);
-            Assert.AreEqual(money + s.P.argentMatin, s.Money, "l'atelier ne coûte rien");
+            Assert.AreEqual(money + s.MorningMoney, s.Money, "l'atelier ne coûte rien");
 
             // la semaine suivante : améliorer
             ToThursday(s);
@@ -1374,6 +1374,7 @@ namespace BureauCarbone.Tests
             // 28 nov. (soir) : le Télégraphe de 1840 ramène un véhicule ; l'effet « regarder 2 cartes » reste dans le code (1960, 2020)
             var tg = s.MakeAction(new ActionData { cle = "telegraphe", nom = "Télégraphe", effet = "peek", rarete = "commune" });
             s.Deck.Add(tg); s.AddToHand(tg);
+            for (int i = 0; i < 4; i++) { var c = DayFlow.MakeCard(s, "cavalier"); s.Deck.Add(c); s.Draw.Add(c); }   // 29 nov. : le deck de départ est plus petit
             int pile = s.Draw.Count;
             Assert.IsTrue(DayFlow.PlayAction(s, tg).Ok);
             Assert.AreEqual(2, s.Peek.Count, "on regarde 2 cartes");
@@ -1498,11 +1499,12 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(0, s.SuieCount);
             Assert.AreEqual(0, s.Hand.Count, "sans Suie, rien n'est tiré au hasard");
             Assert.IsTrue(s.Composing, "guichet fermé : on compose sa main");
-            Assert.AreEqual(5, s.HandTarget);
+            Assert.AreEqual(s.HandSize, s.HandTarget);
+            Assert.AreEqual(4, s.HandSize, "29 nov. : une main de 4");
             Assert.IsFalse(DayFlow.OpenCounter(s).Ok, "la main n'est pas complète");
-            var picks = s.Available.Take(5).ToList();
+            var picks = s.Available.Take(s.HandSize).ToList();
             foreach (var c in picks) Assert.IsTrue(DayFlow.TakeInHand(s, c).Ok);
-            Assert.IsFalse(DayFlow.TakeInHand(s, s.Available.FirstOrDefault()).Ok, "5 cartes au plus");
+            Assert.IsFalse(DayFlow.TakeInHand(s, s.Available.FirstOrDefault()).Ok, "4 cartes au plus");
             Assert.IsTrue(DayFlow.PutBack(s, picks[0]).Ok, "une carte choisie se repose");
             Assert.IsTrue(s.Available.Contains(picks[0]));
             Assert.IsFalse(DayFlow.OpenCounter(s).Ok);
@@ -1522,11 +1524,11 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(DayFlow.PutBack(s, s.Hand[0]).Ok, "une carte tirée au hasard reste");
             Assert.IsTrue(s.Composing);
 
-            // 5 Suie ou plus : toute la main est tirée au hasard, il n'y a rien à choisir
+            // autant de Suie que de places (ou plus) : toute la main est tirée au hasard, il n'y a rien à choisir
             for (int i = 0; i < 4; i++) s.Gain(s.MakeSuie());
             NextMorning(s);
-            Assert.AreEqual(5, s.Hand.Count);
-            Assert.AreEqual(5, s.AtRandom.Count);
+            Assert.AreEqual(s.HandTarget, s.Hand.Count);
+            Assert.AreEqual(s.Hand.Count, s.AtRandom.Count);
             Assert.IsFalse(s.Composing);
         }
 

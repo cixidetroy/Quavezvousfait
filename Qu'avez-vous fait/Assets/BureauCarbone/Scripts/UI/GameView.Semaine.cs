@@ -66,6 +66,9 @@ namespace BureauCarbone
             if (clear == null && fumee == null) Illu(root, "interface/vue/" + VueName(), vx, vy, vw, vh, "Vue");
 
             float top = vy + vh + 14, bh = SH - top - 16;
+            // 29 nov. (Sophie) : l'atelier dans la page, sous la vue de la ville : le bilan à gauche, les propositions du vendredi à
+            // côté, la caisse et « Fermer l'atelier » à droite (plus d'écran à part)
+            if (Boutique.On(s)) { FridayOnWeekPage(root, top, bh); return; }
             WeekSheet(root, new Rect(SW / 2 - 320, top, 640, bh));
             bool shop = Boutique.On(s);   // 28 nov. (soir) : le vendredi et le lundi des achats
             WeekPanel(root, new Rect(SW / 2 - 320 - 24 - 330, top + 14, 330, bh - 28), shop ? "Vendredi · l’agence change" : "Vendredi · l’atelier",
@@ -73,6 +76,40 @@ namespace BureauCarbone
                 "Aller à l’atelier", () => { weekSeen = s.Day; RenderOverlay(); });
             WeekPanel(root, new Rect(SW / 2 + 320 + 24, top + 14, 330, bh - 28), shop ? "Lundi · le monde change" : "Lundi · ce qui change",
                 shop ? (s.NextOpenDay(s.Day) > 0 ? "Deux objets pour le bureau et la ligne de la semaine, à acheter." : "La dernière semaine est finie : 1960 approche.") : MondayNews(), null, null);
+        }
+
+        // Le vendredi des achats, sur la page de fin de semaine (29 nov.).
+        void FridayOnWeekPage(RectTransform root, float top, float bh)
+        {
+            WeekSheet(root, new Rect(16, top, 400, bh));
+            var props = s.Proposals.ToList();
+            float k = Mathf.Min(0.6f, (bh - 4) / 470f), cw = 400 * k, gap = 22;
+            for (int i = 0; i < props.Count; i++)
+            {
+                var holder = UIKit.Place(UIKit.Node("Fiche " + (i + 1), root), 440 + i * (cw + gap), top, 400, 470);
+                holder.localScale = Vector3.one * k;
+                ShopCard(holder, props[i], 0, 0, 400, 470);
+            }
+            // la caisse et la sortie, à droite
+            float rx = 440 + props.Count * (cw + gap) + 6, rw = SW - rx - 16;
+            var cash = UIKit.Place(UIKit.Node("Caisse", root), rx, top + 10, rw, 60);
+            UIKit.Stretch(UIKit.Rect(cash, "Bord", Ink).rectTransform);
+            UIKit.Stretch(UIKit.Rect(cash, "Papier", SlipPaper).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+            UIKit.LabelAt(cash, "Caisse : " + s.Money + " F", Title, 36, Ink, 0, 0, rw, 60, TextAnchor.MiddleCenter);
+            string exit = s.NextOpenDay(s.Day) > 0 ? "Fermer l’atelier" : "Fin de l’époque";
+            var btn = UIKit.Place(UIKit.Node("Bouton " + exit, root), rx, top + bh - 70, rw, 56);
+            UIKit.Stretch(UIKit.Rect(btn, "Zone", Color.clear, true).rectTransform);
+            var g = UIKit.Shape(btn, "Pastille", 0, 0, rw, 56, new Rect(0, 0, rw, 56));
+            RoundBox(g, 1.5f, 1.5f, rw - 3, 53, 26, EraTheme.Hex("#1F3B57"), 3);
+            UIKit.LabelAt(btn, exit, Title, 32, Cream, 4, 0, rw - 8, 56, TextAnchor.MiddleCenter);
+            var hv = Hover.On(btn);
+            hv.scale = 1.05f;
+            hv.onClick = () =>
+            {
+                if (s.PendingUpgrade != null) { Say("Choisis d’abord le ticket à améliorer.", true); RenderMsg(); return; }
+                GoToBed();
+            };
+            if (s.PendingUpgrade != null) UpgradePicker(root);
         }
 
         // Le bilan court de la semaine, sur une feuille posée sur le mur.

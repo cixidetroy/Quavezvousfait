@@ -456,18 +456,23 @@ namespace BureauCarbone
         // « Revenez demain » et « Oust », sous la fenêtre (le texte est dans l'image). Pâlies tant que personne n'est choisi.
         void IlSigns(Traveler sel)
         {
-            bool on = sel != null && !letterOpen && s.Phase == Phase.Day;
-            IlSign("Revenez demain", "interface/panneaux/pancarte_demain", IlBenchSign, on && WaitingRoom.CanBench(s, sel, out _),
-                () => { if (Playing) Apply(WaitingRoom.ToBench(s, WaitingRoom.Counter(s))); }, on ? BenchTip(sel) : null);
+            // 29 nov. : la lettre ouverte, les pancartes restent éclairées au-dessus du voile et servent tout de suite (avant : le
+            // premier clic ne faisait que refermer la lettre) ; elles visent le voyageur dont on lit la lettre
+            bool reading = letterOpen && litLayer != null;
+            var target = reading ? (Reading ?? sel) : sel;
+            bool on = target != null && s.Phase == Phase.Day;
+            var parent = reading ? litLayer : room;
+            IlSign("Revenez demain", "interface/panneaux/pancarte_demain", IlBenchSign, on && WaitingRoom.CanBench(s, target, out _),
+                () => { if (letterOpen) CloseLetter(); if (Playing) { WaitingRoom.Call(s, target); Apply(WaitingRoom.ToBench(s, target)); } }, on ? BenchTip(target) : null, parent);
             IlSign("Oust", "interface/panneaux/pancarte_oust", IlOustSign, on,
-                () => { if (Playing) { StampSlip(WaitingRoom.Counter(s)); Apply(WaitingRoom.Refuse(s, WaitingRoom.Counter(s))); } }, on ? OustTip(sel) : null);
+                () => { if (letterOpen) CloseLetter(); if (Playing) { WaitingRoom.Call(s, target); StampSlip(target); Apply(WaitingRoom.Refuse(s, target)); } }, on ? OustTip(target) : null, parent);
         }
 
-        void IlSign(string text, string path, Rect r, bool enabled, System.Action onClick, string tip)
+        void IlSign(string text, string path, Rect r, bool enabled, System.Action onClick, string tip, Transform parent = null)
         {
             var art = MelissaArt.Illustre(path);
             float w = r.width, h = art != null ? w * art.Src.height / art.Src.width : w * 0.32f;
-            var rt = UIKit.Place(UIKit.Node(text, room), r.x, r.y, w, h);
+            var rt = UIKit.Place(UIKit.Node(text, parent ?? room), r.x, r.y, w, h);
             UIKit.Stretch(UIKit.Rect(rt, "Zone", Color.clear, true).rectTransform);
             if (art != null) UIKit.Stretch(MelissaArt.Image(rt, art, 0, 0, w, h, "Dessin").rectTransform);
             else
@@ -507,7 +512,7 @@ namespace BureauCarbone
             IlDesk(room);
             Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
             if (closed) { IlCasierView(); IlClosedSign(); }
-            else { IlSigns(sel); IlShelfView(); }   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
+            else { IlSigns(sel); IlShelfView(); IlBoardAllButton(); }   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
             if (n == 0)
             {
                 if (s.Phase == Phase.Day && !letterOpen && !closed)

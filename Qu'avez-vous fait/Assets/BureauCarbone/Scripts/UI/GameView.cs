@@ -2968,7 +2968,7 @@ namespace BureauCarbone
                 SaveBilan();
                 int arrived = s.Night.Count(l => l.Contains(" : à l’heure") || l.Contains(" : en retard") || l.Contains(" : mauvaise ville"));
                 if (s.Phase == Phase.Day && s.Day > from + 1)
-                    Say("Pendant la pause : " + (arrived == 0 ? "personne n’est arrivé." : arrived + " arrivée" + (arrived > 1 ? "s" : "") + ", bonus +" + (s.Money - money - s.P.argentMatin) + " F."));
+                    Say("Pendant la pause : " + (arrived == 0 ? "personne n’est arrivé." : arrived + " arrivée" + (arrived > 1 ? "s." : ".")));   // 29 nov. : plus de bonus
                 else Say(null);
                 RenderAll();
                 if (s.Phase != Phase.Deck) Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);

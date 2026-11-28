@@ -96,8 +96,8 @@ namespace BureauCarbone
                             if (DayFlow.CardName(e, x) == null) w.Add(p + "deck « " + dk.nom + " » : carte inconnue « " + x + " ».");
                     }
                     // un deck provisoire (les anciens packs) peut ne pas avoir la bonne taille
-                    if (!dk.provisoire && dk.cartes.Count != d.parametres.tailleDeck)
-                        w.Add(p + "deck « " + dk.nom + " » : " + dk.cartes.Count + " cartes au lieu de " + d.parametres.tailleDeck + ".");
+                    if (!dk.provisoire && dk.cartes.Count != (e.tailleDeck > 0 ? e.tailleDeck : d.parametres.tailleDeck))
+                        w.Add(p + "deck « " + dk.nom + " » : " + dk.cartes.Count + " cartes au lieu de " + (e.tailleDeck > 0 ? e.tailleDeck : d.parametres.tailleDeck) + ".");
                 }
                 if (e.cas.Select(c => c.cle).Distinct().Count() != e.cas.Count) w.Add(p + "deux dossiers ont la même clé.");
                 foreach (var c in e.cas)

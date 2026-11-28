@@ -316,6 +316,7 @@ namespace BureauCarbone
         // ---- « choisir sa main » (28 nov., 1840) : le matin, la main se compose dans tout le deck.
         public bool ChosenHand => Era != null && Era.mainChoisie;
         public bool OneLegPerTicket => Era != null && Era.unTronconParTicket;
+        public int MorningMoney => Era != null && Era.argentMatin >= 0 ? Era.argentMatin : P.argentMatin;   // 29 nov.
         public bool Composing;                                     // le matin, guichet fermé : le joueur compose sa main
         public readonly HashSet<Card> AtRandom = new HashSet<Card>(); // les cartes tirées au hasard ce matin (à cause de la Suie)
         // Un ticket parti avec son véhicule : le jour où il redevient disponible (le matin qui suit l'arrivée du véhicule).
@@ -453,7 +454,7 @@ namespace BureauCarbone
     // « Choisir sa main » (28 nov., 1840, réglage d'époque mainChoisie) : les valeurs de la règle, à un seul endroit.
     public static class ReglageMain
     {
-        public static int Taille = 5;          // RÉGLAGE : cartes dans la main
+        public static int Taille = 4;          // RÉGLAGE : cartes dans la main (29 nov. : 4, avant 5)
         public static int SuieParHasard = 1;   // RÉGLAGE : nombre de Suie pour une carte tirée au hasard (1 Suie = 1 carte)
     }
 }

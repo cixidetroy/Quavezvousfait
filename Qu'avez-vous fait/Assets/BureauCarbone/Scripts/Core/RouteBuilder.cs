@@ -282,6 +282,32 @@ namespace BureauCarbone
             return new TicketOffer { Why = why };
         }
 
+        // 29 nov. (Sophie) : « Embarquer les passagers ». Chaque voyageur qui attend (pas sur le banc) et pour qui un seul trajet
+        // posé va jusqu'à sa ville à l'heure y monte : le choix évident. S'il y a deux trajets possibles, ou aucun, il attend.
+        public static System.Collections.Generic.List<(Traveler t, Route r)> ObviousBoardings(GameState s)
+        {
+            var list = new System.Collections.Generic.List<(Traveler, Route)>();
+            foreach (var t in s.Waiting.Concat(s.Transfers).Where(x => !x.OnBench).ToList())
+            {
+                var fits = s.Routes.Where(r => { var k = CheckPax(s, t, r); return k.Ok && !k.WrongCity && k.OnTime; }).ToList();
+                if (fits.Count == 1) list.Add((t, fits[0]));
+            }
+            return list;
+        }
+
+        public static int BoardObvious(GameState s)
+        {
+            int n = 0;
+            // un par un : une place prise peut changer le choix des suivants
+            for (int guard = 0; guard < 50; guard++)
+            {
+                var next = ObviousBoardings(s).FirstOrDefault();
+                if (next.t == null || !Board(s, next.t, next.r).Ok) break;
+                n++;
+            }
+            return n;
+        }
+
         // Un clic sur un ticket possible : il se pose sur le chemin de l'offre et le voyageur monte.
         public static Result PlaceFor(GameState s, Card card, Traveler t)
         {

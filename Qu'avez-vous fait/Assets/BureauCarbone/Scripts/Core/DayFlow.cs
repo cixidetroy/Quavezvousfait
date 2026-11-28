@@ -53,8 +53,7 @@ namespace BureauCarbone
                 if (c != null) { s.Deck.Add(c); if (!s.ChosenHand) s.Draw.Add(c); } // on pioche par la fin : c'est la première carte tirée
             }
             s.Money = s.Era.argentDepart >= 0 ? s.Era.argentDepart : s.P.argentDepart;
-            // 28 nov. (soir) : la partie commence par le lundi de la semaine 1 (les achats), puis le premier matin
-            if (Boutique.On(s) && s.IsLineDay(s.Day - 1)) { s.Day--; Boutique.OpenMonday(s); return; }
+            // 29 nov. (Sophie) : pas d'achats le premier lundi ; la partie commence au premier matin, les achats au lundi de la semaine 2
             Morning(s);
         }
 
@@ -209,7 +208,7 @@ namespace BureauCarbone
         public static void Morning(GameState s)
         {
             s.Phase = Phase.Day;
-            s.Cash(Caisse.Matin, s.P.argentMatin);
+            s.Cash(Caisse.Matin, s.MorningMoney);
             if (s.HasObject(Objet.CaisseFer)) s.Cash(Caisse.Matin, 2);   // 28 nov. (soir) : la caisse en fer
             s.ExpressNext = false;
             s.CalmTonight = false;

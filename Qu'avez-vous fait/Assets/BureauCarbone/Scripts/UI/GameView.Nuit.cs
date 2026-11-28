@@ -112,13 +112,18 @@ namespace BureauCarbone
         // « Oust » : un tampon « Voyage non réalisé » là où était son bordereau.
         void StampSlip(Traveler t)
         {
-            if (Instant || t == null || !slots.TryGetValue(t, out var r)) return;
+            if (Instant || t == null || dragLayer == null) return;
+            // 29 nov. : posé sur le bordereau lui-même (avant : des coordonnées de l'ancien écran, il tombait ailleurs) ;
+            // « Refusé » : c'est le choix du joueur, pas un voyage raté
+            var slip = FindByName("Bordereau de " + t.Who);
+            if (slip == null && !slots.ContainsKey(t)) return;
             var font = Hand;
-            const string text = "Voyage non réalisé";
+            const string text = "Refusé";
             float w = UIKit.TextWidth(text, font, 24, FontStyle.Bold) + 22;
             var rt = UIKit.Place(UIKit.Node("Tampon " + text, dragLayer), 0, 0, w, 36);
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = new Vector2(r.center.x - SW / 2, SH / 2 - r.center.y);   // (le comptoir couvre toute la scène)
+            if (slip != null) rt.anchoredPosition = LocalOf(slip);
+            else { var r = slots[t]; rt.anchoredPosition = new Vector2(r.center.x - SW / 2, SH / 2 - r.center.y); }
             rt.localEulerAngles = new Vector3(0, 0, -9);
             UIKit.Stretch(UIKit.Rect(rt, "Papier", new Color(0.97f, 0.94f, 0.87f, 0.95f)).rectTransform, 2, 2, 2, 2);
             var g = UIKit.Stretch(UIKit.Node("Cadre", rt)).gameObject.AddComponent<ShapeGraphic>();
@@ -220,18 +225,14 @@ namespace BureauCarbone
             int departed = snap.Departing.Count;
             if (fresh.Count == 0 && billets == 0 && frais == 0 && refused.Count == 0 && s.Trips.Count == 0) yield break;
 
+            // 29 nov. (Sophie : « beaucoup beaucoup trop de texte ») : 3 ou 4 lignes courtes ; le détail est au registre
             var lines = new List<(string label, string value, Color ink)>();
-            int onTime = fresh.Count(e => e.Issue == Issue.ATemps), late = fresh.Count(e => e.Issue == Issue.EnRetard), astray = fresh.Count - onTime - late;
-            string detail = string.Join(", ", new[] { onTime > 0 ? onTime + " à l’heure" : null, late > 0 ? late + " en retard" : null, astray > 0 ? astray + " mauvaise ville" : null }.Where(x => x != null));
-            lines.Add(("Arrivées", fresh.Count + (detail.Length > 0 ? " (" + detail + ")" : ""), Ink));
-            if (departed > 0) lines.Add(("Départs", departed.ToString(), Ink));
-            lines.Add(("Billets", Signed(billets) + " F", Ink));
-            lines.Add(("Bonus", Signed(bonus) + " F", Ink));
-            lines.Add(("Frais", Signed(frais) + " F", Ink));
-            int enRoute = s.Trips.Count;
-            if (enRoute > 0) lines.Add(("Encore en route", enRoute + (enRoute > 1 ? " voyageurs" : " voyageur") + " · bonus à venir +" + EnRouteGain() + " F", Ink));
-            // 28 nov. (soir) : un refus choisi (« Oust ») n'est pas un échec : à l'encre, avec ce qu'il devient
-            foreach (var (who, declined) in refused) lines.Add(declined ? ("Refusé (ton choix)", who, Ink) : ("Voyage non réalisé", who, DueRed));
+            int onTime = fresh.Count(e => e.Issue == Issue.ATemps);
+            if (fresh.Count > 0) lines.Add(("Arrivés", fresh.Count + (onTime == fresh.Count ? ", à l’heure" : " (" + onTime + " à l’heure)"), Ink));
+            if (departed > 0) lines.Add(("Partis", departed.ToString(), Ink));
+            int declined = refused.Count(x => x.declined), failed = refused.Count - declined;
+            if (declined > 0) lines.Add(("Refusés (ton choix)", declined.ToString(), Ink));
+            if (failed > 0) lines.Add(("Non réalisés", failed.ToString(), DueRed));
 
             int size = Reglages.BilanNuitTaille, rowH = size + 10;
             float w = 640, h = 70 + rowH * lines.Count + 62;
@@ -254,7 +255,7 @@ namespace BureauCarbone
             }
             UIKit.Place(UIKit.Rect(bilanPanel, "Trait du total", Ink).rectTransform, 30, y + 6, w - 60, 2);
             int total = billets + bonus + frais;
-            UIKit.LabelAt(bilanPanel, "Total de la nuit", Hand, size + 4, Ink, 30, y + 12, 300, 44, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UIKit.LabelAt(bilanPanel, "Argent", Hand, size + 4, Ink, 30, y + 12, 300, 44, TextAnchor.MiddleLeft, FontStyle.Bold);
             UIKit.LabelAt(bilanPanel, Signed(total) + " F", Hand, size + 10, total >= 0 ? EraTheme.Hex("#3E7A2E") : DueRed, 300, y + 10, w - 330, 46, TextAnchor.MiddleRight, FontStyle.Bold);
             Hover.On(bilanPanel).onClick = CloseNightBilan;
             bilanOpen = true;
