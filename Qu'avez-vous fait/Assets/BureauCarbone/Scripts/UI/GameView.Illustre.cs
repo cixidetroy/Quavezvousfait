@@ -340,13 +340,48 @@ namespace BureauCarbone
             img.transform.SetAsFirstSibling();
         }
 
-        // La pioche, sous les tickets : les tickets en arrivent.
+        // La pioche, sous les tickets (bloc 4 de l'écran final) : une pile de 6 dos de ticket en diagonale, chacun décalé de
+        // 5 px à droite et 6 px vers le haut, penché d'environ 10°, avec une petite ombre. Pas de mot : le nombre de tickets
+        // restants dans une pastille ronde crème posée sur la pile. Au survol : la défausse (qui n'est plus affichée).
+        const int IlPileCards = 6;
+        const float IlPileDx = 5, IlPileDy = 6, IlPileAngle = -10;
+
         void IlDrawPile()
         {
             float w = IlDraw.width, h = IlDraw.height;
-            Illu(top, "cartes/dos_ticket", 0, 0, w, h, "Pile de la pioche");
-            var t = UIKit.LabelAt(top, s.Draw.Count.ToString(), Title, 28, Ink, 0, 0, w, h, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var back = MelissaArt.Illustre("cartes/dos_ticket");
+            float cw = w - IlPileDx * (IlPileCards - 1), ch = back != null ? cw * back.Src.height / back.Src.width : cw * 0.38f;
+            // le centre de la carte du dessous ; les autres montent vers la droite
+            var c0 = new Vector2(cw / 2, h - ch / 2 - 4);
+            int shown = Mathf.Clamp(s.Draw.Count, 1, IlPileCards);
+            UIKit.Stretch(UIKit.Rect(top, "Zone", Color.clear, true).rectTransform);
+            for (int i = 0; i < shown; i++)
+            {
+                var c = c0 + new Vector2(i * IlPileDx, -i * IlPileDy);
+                var card = PlaceC(UIKit.Node("Dos de ticket " + (i + 1), top), c.x - cw / 2, c.y - ch / 2, cw, ch);
+                card.localEulerAngles = new Vector3(0, 0, IlPileAngle);
+                if (i == 0) UIKit.Stretch(UIKit.Rect(card, "Ombre", new Color(0, 0, 0, 0.28f)).rectTransform, 3, 6, -5, -6);
+                if (back != null) UIKit.Stretch(MelissaArt.Image(card, back, 0, 0, cw, ch, "Dessin").rectTransform);
+                else
+                {
+                    UIKit.Stretch(UIKit.Rect(card, "Bord", Ink).rectTransform);
+                    UIKit.Stretch(UIKit.Rect(card, "Dos", PlaceholderColor("cartes/")).rectTransform, 2, 2, 2, 2);
+                }
+                if (s.Draw.Count == 0) card.gameObject.AddComponent<CanvasGroup>().alpha = 0.3f;   // pioche vide : la place reste
+            }
+            // la pastille ronde crème, sur la carte du dessus
+            var topC = c0 + new Vector2((shown - 1) * IlPileDx, -(shown - 1) * IlPileDy);
+            const float d = 40;
+            var badge = PlaceC(UIKit.Node("Pastille du nombre", top), topC.x - d / 2, topC.y - d / 2, d, d);
+            var g = UIKit.Stretch(UIKit.Node("Rond", badge)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, d, d);
+            g.Disc(new Vector2(d / 2, d / 2), d / 2 - 1.5f, Cream, Ink, 2.2f);
+            g.raycastTarget = false;
+            var t = UIKit.LabelAt(badge, s.Draw.Count.ToString(), Title, 26, Ink, 0, 0, d, d, TextAnchor.MiddleCenter, FontStyle.Bold);
             t.name = "Nombre";
+            var hv = top.GetComponent<Hover>();   // la pioche reste d'un rendu à l'autre : un seul survol
+            if (hv == null) hv = Hover.On(top);
+            hv.tip = Tip(top, "Pioche : " + s.Draw.Count + " · défausse : " + s.Discard.Count, w / 2, -4, Ink, true).gameObject;
         }
 
         // ---- le comptoir (bloc 2 de l'écran final) : les voyageurs en buste devant le mur du hall, le bas caché par le comptoir ;
