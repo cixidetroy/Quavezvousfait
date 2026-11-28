@@ -52,6 +52,8 @@ namespace BureauCarbone.Sim
                         string city = set.Substring(7);
                         Show("P5 + succursale de proximité à " + city, Program.Run((e, d) => Proposals.Proposition(e, 1, 6, d), N, seed => new Joueur(seed) { Branch = city, Near = true, Part = 1 }));
                     }
+                    else if (set.StartsWith("ressenti"))
+                        Ressentis.Run(set);
                     else if (set.StartsWith("prop"))
                         Proposals.Run(set);
                     break;
