@@ -316,6 +316,9 @@ namespace BureauCarbone
         // ---- pour les tests à la souris ----
         public void Refresh() => RenderAll();
 
+        // Pour les tests : le style de l'écran de 1840 ("melissa" ou "illustre"), avant StartGame.
+        public void UseStyle1840(string style) { var e = data.Epoque("1840"); if (e != null) e.style1840 = style; }
+
         public Vector2 MapToScreen(Vector2 svg)
         {
             var r = map.Inner.rect;

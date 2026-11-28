@@ -61,6 +61,7 @@ namespace BureauCarbone.Tests
             yield return null;
             var v = ctl.View;
             v.Choose("1840", null);
+            v.UseStyle1840("melissa");   // 28 nov. : ce test porte sur l'écran d'avant (lettres du matin, banc, caisse)
             v.StartGame();
             yield return null;
             var s = v.State;

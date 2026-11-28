@@ -135,8 +135,9 @@ namespace BureauCarbone.Tests
             }
         }
 
-        // 28 nov. : l'écran illustré de 1840 tourne même quand des images manquent (une forme de remplacement à leur place),
+        // 28 nov. : l'écran illustré de 1840 tourne même quand des images manquent (une forme de remplacement à leur place) ;
         // de la journée à la nuit ; captures « illustre-* » avec les images disponibles.
+        // écran final : le survol et le clic d'un bordereau, un trajet derrière Bruxelles, la fin de la semaine.
         [UnityTest]
         public IEnumerator IllustratedScreenPlaysWithMissingImages()
         {
@@ -152,25 +153,82 @@ namespace BureauCarbone.Tests
             var s = v.State;
             Assume.That(s.Era.Illustre, "1840 est en style « illustre » (réglage style1840)");
             Assert.IsNull(MelissaArt.Illustre("cartes/une_image_qui_n_existe_pas"), "une image absente : rien, sans erreur");
-            // chaque image absente a sa forme de remplacement à l'écran
-            foreach (var (path, node) in new[] { ("interface/comptoir/comptoir", "Comptoir"), ("cartes/pioche", "Pile de la pioche"),
-                ("interface/panneaux/cartouche_titre", "Cartouche du titre") })
+            // chaque image a son dessin à l'écran, ou sa forme de remplacement si elle manque
+            foreach (var (path, node) in new[] { ("interface/comptoir/comptoir", "Comptoir"), ("interface/titre", "Titre"),
+                ("interface/comptoir/mur_hall", "Mur du hall"), ("interface/deco/montre", "Montre") })
                 Assert.IsNotNull(v.FindByName(MelissaArt.Illustre(path) == null ? node + " (à venir)" : node), node + " : dessin ou remplacement");
-            Shot("illustre-0-lettre");
-            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
-            yield return null;
+            // écran final (28 nov.) : plus de lettres le matin ; la pioche, le semainier, la fenêtre ; plus de défausse ni de caisse
+            Assert.IsFalse(v.LetterOpen, "pas de lettre qui s'ouvre seule le matin");
             Assert.IsNotNull(v.FindByName("Semainier"), "le semainier");
-            Assert.IsNotNull(v.FindByName("Défausse"), "la défausse");
-            Assert.IsNotNull(v.FindByName("Vitres"), "la place de la vue, dans la fenêtre");
-            Shot("illustre-1-comptoir");
+            Assert.IsNotNull(v.FindByName("Pastille du nombre"), "la pioche et son nombre");
+            Assert.IsNotNull(v.FindByName("Vitres"), "la vue, dans la fenêtre");
+            Assert.IsNotNull(v.FindByName("Fin de la journée"), "le bouton « Finir la journée »");
+            Assert.IsNull(v.FindByName("Défausse"), "la défausse n'est plus affichée");
+            Shot("illustre-1-journee");
+
+            // le survol d'un bordereau : il se soulève
+            var t0 = s.Waiting.First();
+            var slip = v.FindByName("Bordereau de " + t0.Who);
+            Assert.IsNotNull(slip, "le bordereau du premier voyageur");
+            Assert.IsNotNull(slip.Find("Enveloppe"), "l'enveloppe est sur le bordereau");
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            var pe = new UnityEngine.EventSystems.PointerEventData(es);
+            UnityEngine.EventSystems.ExecuteEvents.Execute(slip.gameObject, pe, UnityEngine.EventSystems.ExecuteEvents.pointerEnterHandler);
+            for (int i = 0; i < 20; i++) yield return null;
+            Shot("illustre-2-survol-bordereau");
+            UnityEngine.EventSystems.ExecuteEvents.Execute(slip.gameObject, pe, UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
+            yield return null;
+
+            // un clic sur le bordereau : le voyageur est choisi et sa lettre s'ouvre ; refermée, l'enveloppe pâlit
+            v.ClickPerson(t0);
+            yield return null;
+            Assert.IsTrue(v.LetterOpen, "un clic sur le bordereau ouvre la lettre");
+            Assert.IsNotNull(v.FindByName("Lettre de " + t0.Who));
+            Shot("illustre-3-lettre");
+            v.Escape();
+            for (int i = 0; i < 30; i++) yield return null;
+            Assert.IsFalse(v.LetterOpen, "un clic ailleurs la referme");
+            var env = v.FindByName("Bordereau de " + t0.Who)?.Find("Enveloppe");
+            Assert.IsNotNull(env);
+            Assert.Less(env.GetComponent<CanvasGroup>().alpha, 1f, "la lettre lue : l'enveloppe pâlit");
+
+            // un trajet posé qui passe derrière Bruxelles : le rail Anvers–Bruxelles
+            var rail = s.Era.Troncon("bru-anv-t");
+            Assert.AreEqual("bru", rail.derriere, "le rail d'Anvers passe derrière le monument de Bruxelles");
+            var train = DayFlow.MakeCard(s, "train");
+            if (train != null)
+            {
+                s.Deck.Add(train); s.Hand.Add(train);
+                s.Money += 20;
+                RouteBuilder.Place(s, train, rail);
+                v.Refresh();
+                for (int i = 0; i < 5; i++) yield return null;
+                Shot("illustre-4-derriere-bruxelles");
+            }
+
             PlayDay(v, s);
             yield return null;
-            Shot("illustre-2-trajets");
             v.EndDay();
             yield return ThroughTheNight(v, null);
             yield return null;
-            Shot("illustre-3-lendemain");
+            Shot("illustre-5-lendemain");
             Assert.AreEqual(Phase.Day, s.Phase, "le lendemain matin");
+
+            // jusqu'au jeudi soir : l'écran de fin de semaine, avant l'atelier
+            for (int guard = 0; s.Phase == Phase.Day && guard < 10; guard++)
+            {
+                PlayDay(v, s);
+                v.EndDay();
+                yield return ThroughTheNight(v, null);
+                yield return null;
+            }
+            Assert.AreEqual(Phase.Deck, s.Phase, "la fin de la semaine");
+            v.Refresh();
+            yield return null;
+            Assert.IsNotNull(v.FindByName("Fin de la semaine"), "l'écran de fin de semaine s'ouvre avant l'atelier");
+            Assert.IsNotNull(v.FindByName("Vendredi · l’atelier"));
+            Assert.IsNotNull(v.FindByName("Lundi · ce qui change"));
+            Shot("illustre-6-fin-de-semaine");
         }
 
         // Triche F8 / Maj+F8 : passer d'une époque à l'autre ; le sort des familles décide de leur variante.
@@ -233,11 +291,13 @@ namespace BureauCarbone.Tests
                 if (route == null)
                 {
                     v.ClickPerson(t);
+                    for (int i = 0; v.LetterOpen && i < 5; i++) v.Escape();
                     v.ClickBench();
                     continue;
                 }
                 var leg = route.Legs[0];
                 v.ClickPerson(t);
+                for (int i = 0; v.LetterOpen && i < 5; i++) v.Escape();   // 1840 illustré : le clic a ouvert sa lettre
                 v.ClickMapAt(MapView.Along(MapView.EdgePts(s.Era, leg.Edge), 0.6f));
             }
         }
