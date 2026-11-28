@@ -59,7 +59,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(5, s.Money);
             Assert.IsTrue(s.EdgeOpen(line.Edge), "achetée, elle s'ouvre tout de suite");
             Assert.IsFalse(Boutique.Buy(s, line).Ok, "une seule fois");
-            Assert.AreEqual("Ligne Gand–Ostende : −10 F", s.Purchases.Last(), "au registre");
+            Assert.AreEqual(("Ligne Gand–Ostende", 10), s.Purchases.Last(), "au registre");
             var dear = s.Proposals.First(p => !p.Sold && p.Price > s.Money);
             StringAssert.StartsWith("Il manque", Boutique.Buy(s, dear).Message);
             Boutique.OpenWeek(s);

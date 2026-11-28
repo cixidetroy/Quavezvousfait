@@ -64,9 +64,12 @@ namespace BureauCarbone
 
             float top = vy + vh + 14, bh = SH - top - 16;
             WeekSheet(root, new Rect(SW / 2 - 320, top, 640, bh));
-            WeekPanel(root, new Rect(SW / 2 - 320 - 24 - 330, top + 14, 330, bh - 28), "Vendredi · l’atelier",
-                "Améliorer, épurer ou ajouter un ticket à ton paquet.", "Aller à l’atelier", () => { weekSeen = s.Day; RenderOverlay(); });
-            WeekPanel(root, new Rect(SW / 2 + 320 + 24, top + 14, 330, bh - 28), "Lundi · ce qui change", MondayNews(), null, null);
+            bool shop = Boutique.On(s);   // 28 nov. (soir) : le vendredi et le lundi des achats
+            WeekPanel(root, new Rect(SW / 2 - 320 - 24 - 330, top + 14, 330, bh - 28), shop ? "Vendredi · l’agence change" : "Vendredi · l’atelier",
+                shop ? "Une carte spéciale, une amélioration de ticket, le ramoneur." : "Améliorer, épurer ou ajouter un ticket à ton paquet.",
+                "Aller à l’atelier", () => { weekSeen = s.Day; RenderOverlay(); });
+            WeekPanel(root, new Rect(SW / 2 + 320 + 24, top + 14, 330, bh - 28), shop ? "Lundi · le monde change" : "Lundi · ce qui change",
+                shop ? (s.NextOpenDay(s.Day) > 0 ? "Deux objets pour le bureau et la ligne de la semaine, à acheter." : "La dernière semaine est finie : 1960 approche.") : MondayNews(), null, null);
         }
 
         // Le bilan court de la semaine, sur une feuille posée sur le mur.

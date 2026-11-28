@@ -929,6 +929,7 @@ namespace BureauCarbone.Tests
             for (int seed = 1; seed <= 300; seed++)
             {
                 var s = DayFlow.NewGame(d, "1840", "Le bureau", new Dictionary<string, string>(), seed);
+                if (s.Phase == Phase.Monday) Boutique.OpenWeek(s);   // 28 nov. (soir) : le premier matin vient après le lundi des achats
                 firstDays.Add(string.Join(",", s.Waiting.Select(t => t.Cas.id).OrderBy(x => x)));
                 while (s.Phase != Phase.End)
                 {

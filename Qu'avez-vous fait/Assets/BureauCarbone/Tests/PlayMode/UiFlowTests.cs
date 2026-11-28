@@ -32,6 +32,7 @@ namespace BureauCarbone.Tests
                 Shot(era + "-0-accueil");
                 v.StartGame();
                 yield return null;
+                if (v.MondayScreen) { Shot(era + "-lundi"); SkipMonday(v); yield return null; }   // 28 nov. (soir) : le lundi des achats
                 var s = v.State;
                 Assert.AreEqual(s.OpenDays[0], s.Day, "on ouvre le premier jour ouvert (le mardi)");
 
@@ -40,6 +41,7 @@ namespace BureauCarbone.Tests
                 bool deckShot = false;
                 while (s.Phase != Phase.End && guard++ < 60)
                 {
+                    if (s.Phase == Phase.Monday) { SkipMonday(v); yield return null; continue; }
                     if (s.Phase == Phase.Day)
                     {
                         Assert.IsTrue(s.IsOpen(s.Day), "le guichet n'ouvre qu'un jour ouvert");
@@ -107,6 +109,7 @@ namespace BureauCarbone.Tests
             {
                 v.Choose("1960", null, world);
                 v.StartGame();
+                SkipMonday(v);   // 28 nov. (soir) : le lundi des achats
                 yield return null;
                 var s = v.State;
                 Assert.AreEqual(name, s.Monde.nom.ToLowerInvariant());
@@ -149,6 +152,7 @@ namespace BureauCarbone.Tests
             v.Instant = true;
             v.Choose("1840", null);
             v.StartGame();
+            SkipMonday(v);   // 28 nov. (soir) : le lundi des achats
             yield return null;
             var s = v.State;
             Assume.That(s.Era.Illustre, "1840 est en style « illustre » (réglage style1840)");
@@ -215,8 +219,8 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             Assert.IsNotNull(v.FindByName("Fin de la semaine"), "l'écran de fin de semaine s'ouvre avant l'atelier");
-            Assert.IsNotNull(v.FindByName("Vendredi · l’atelier"));
-            Assert.IsNotNull(v.FindByName("Lundi · ce qui change"));
+            Assert.IsNotNull(v.FindByName("Vendredi · l’agence change"), "28 nov. (soir) : le vendredi des achats");
+            Assert.IsNotNull(v.FindByName("Lundi · le monde change"));
             Shot("illustre-6-fin-de-semaine");
         }
 
@@ -234,6 +238,7 @@ namespace BureauCarbone.Tests
             v.Instant = true;
             v.Choose("1840", null);
             v.StartGame();
+            SkipMonday(v);   // 28 nov. (soir) : le lundi des achats
             yield return null;
             var s = v.State;
             Assume.That(s.Era.Illustre && s.ChosenHand, "1840 illustré, main choisie");
@@ -307,6 +312,7 @@ namespace BureauCarbone.Tests
             var v = ctl.View;
             v.Choose("1840", "Le bureau");
             v.StartGame();
+            SkipMonday(v);   // 28 nov. (soir) : le lundi des achats
             yield return null;
             v.State.Fates["vdb"] = new Fate { Ok = true };
             v.State.Fates["mar"] = new Fate { Ok = false };
@@ -368,6 +374,85 @@ namespace BureauCarbone.Tests
                 for (int i = 0; v.LetterOpen && i < 5; i++) v.Escape();   // 1840 illustré : le clic a ouvert sa lettre
                 v.ClickMapAt(MapView.Along(MapView.EdgePts(s.Era, leg.Edge), 0.6f));
             }
+        }
+
+        // 28 nov. (soir) : la partie (et chaque semaine) commence par le lundi des achats : on ouvre la semaine sans rien acheter.
+        public static void SkipMonday(GameView v) { if (v.MondayScreen) v.OpenWeekButton(); }
+
+        // 28 nov. (soir) : l'écran du lundi, l'écran du vendredi, le bureau avec 3 objets posés, un ticket amélioré dans le casier.
+        [UnityTest]
+        public IEnumerator MondayAndFridayShops()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            yield return null;
+            var s = v.State;
+            Assert.IsTrue(v.MondayScreen, "la partie commence par le lundi");
+            Assert.AreEqual(15, s.Money);
+            Assert.IsNotNull(v.FindByName("Le lundi"), "l'écran du lundi");
+            Assert.IsNotNull(v.FindByName("Bouton Ouvrir la semaine"));
+            Shot("lundi-1-ecran");
+            // un achat : la ligne de la semaine (10 F)
+            var line = s.Proposals.First(p => p.Kind == Proposal.Ligne);
+            Assert.IsTrue(Boutique.Buy(s, line).Ok);
+            v.Refresh();
+            yield return null;
+            Shot("lundi-2-ligne-achetee");
+            // trois objets sur le bureau (posés pour la capture)
+            foreach (var k in new[] { Objet.Harnais, Objet.Carnet, Objet.Fougere }) if (!s.HasObject(k)) s.Objects.Add(k);
+            v.OpenWeekButton();
+            yield return null;
+            if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); }
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            for (int i = 0; i < 30; i++) yield return null;
+            Assert.IsNotNull(v.FindByName("Étagère des objets"), "les objets sont posés sur le bureau");
+            Assert.IsNotNull(v.FindByName("Objet Carnet de groupe"));
+            Shot("lundi-3-bureau-trois-objets");
+            // jusqu'au vendredi
+            for (int guard = 0; s.Phase != Phase.Deck && guard < 10; guard++)
+            {
+                if (s.Phase == Phase.Day) { if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); } v.EndDay(); yield return ThroughTheNight(v, null); }
+                else { v.GoToBed(); yield return ThroughTheNight(v, null); }
+                yield return null;
+            }
+            Assert.AreEqual(Phase.Deck, s.Phase);
+            Shot("vendredi-0-fin-de-semaine");
+            v.SkipWeekScreen();   // « Aller à l'atelier »
+            yield return null;
+            Assert.IsNotNull(v.FindByName("Le vendredi"), "l'écran du vendredi");
+            s.Money = 40;
+            v.Refresh();
+            yield return null;
+            Shot("vendredi-1-ecran");
+            var up = s.Proposals.First(p => p.Kind == Proposal.Amelioration);
+            Assert.IsTrue(Boutique.Buy(s, up).Ok);
+            v.Refresh();
+            yield return null;
+            Assert.IsNotNull(v.FindByName("Choisir le ticket"), "le joueur choisit le ticket à améliorer");
+            Shot("vendredi-2-choisir-le-ticket");
+            var cav = s.Deck.First(c => c.T?.cle == "cavalier" && c.Mods.Count == 0);
+            Assert.IsTrue(Boutique.Improve(s, cav).Ok);
+            v.Refresh();
+            yield return null;
+            Shot("vendredi-3-ameliore");
+            // la semaine suivante : le ticket amélioré dans le casier (sa propre case, avec son macaron)
+            v.GoToBed();
+            yield return ThroughTheNight(v, null);
+            yield return null;
+            Assert.IsTrue(v.MondayScreen);
+            v.OpenWeekButton();
+            yield return null;
+            for (int i = 0; i < 30; i++) yield return null;
+            Assert.IsTrue(v.ComposingHand, "le matin, le casier");
+            Assert.IsTrue(cav.Mods.Count == 1, "le macaron reste");
+            Assert.IsNotNull(v.FindByName("Macaron " + up.Up.nom), "le macaron sur le ticket du casier");
+            Shot("vendredi-4-casier-ticket-ameliore");
         }
 
         // La nuit (23 nov.) : on referme le carnet qui s'ouvre la première fois, on passe le billet du soir,

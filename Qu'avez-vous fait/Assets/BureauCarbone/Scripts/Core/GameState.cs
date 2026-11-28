@@ -442,7 +442,7 @@ namespace BureauCarbone
         public readonly List<Proposal> Proposals = new List<Proposal>();             // les 3 propositions du lundi ou du vendredi
         public AmeliorationData PendingUpgrade;                                      // achetée, le joueur choisit son ticket
         public bool WeekSmoked;                                                      // un départ a fumé cette semaine (Balance)
-        public readonly List<string> Purchases = new List<string>();                 // « Caisse en fer : −10 F » (le registre)
+        public readonly List<(string name, int price)> Purchases = new List<(string name, int price)>();   // « Caisse en fer : −10 F » (le registre)
         public List<CasData> Tomorrow;                                               // Courrier de la veille : les cas du lendemain
 
     }

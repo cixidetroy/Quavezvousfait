@@ -63,6 +63,7 @@ namespace BureauCarbone.Tests
             v.Choose("1840", null);
             v.UseStyle1840("melissa");   // 28 nov. : ce test porte sur l'écran d'avant (lettres du matin, banc, caisse)
             v.StartGame();
+            UiFlowTests.SkipMonday(v);   // 28 nov. (soir) : le lundi des achats
             yield return null;
             var s = v.State;
 
@@ -245,6 +246,7 @@ namespace BureauCarbone.Tests
             var v = ctl.View;
             v.Choose("1840", null);
             v.StartGame();
+            UiFlowTests.SkipMonday(v);   // 28 nov. (soir) : le lundi des achats
             yield return null;
             var s = v.State;
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();

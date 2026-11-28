@@ -90,6 +90,7 @@ namespace BureauCarbone.Tests
 
             // le soir (24 nov.) : un billet parmi 3 ; un clic le choisit, « Passer » devient « Valider »
             var s = v.State;
+            UiFlowTests.SkipMonday(v);   // 28 nov. (soir) : la partie commence par le lundi des achats
             if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); }   // main choisie (28 nov.) : ouvrir le guichet d'abord
             v.EndDay();
             // la nuit sur la carte, puis la page du choix (le carnet s'ouvre la première fois qu'un trajet arrive)

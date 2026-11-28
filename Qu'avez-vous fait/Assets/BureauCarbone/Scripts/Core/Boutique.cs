@@ -128,7 +128,7 @@ namespace BureauCarbone
             if (p.Kind == Proposal.Ramoneur && s.SuieCount == 0) return Result.No("Il n’y a pas de Suie à retirer.");
             s.Cash(Caisse.Achats, -p.Price);
             p.Sold = true;
-            s.Purchases.Add(p.Name + " : −" + p.Price + " F");
+            s.Purchases.Add((p.Name, p.Price));
             switch (p.Kind)
             {
                 case Proposal.Objet:

@@ -126,6 +126,8 @@ namespace BureauCarbone
         void ClickVehicle(Route r)
         {
             if (!Playing || r == null) return;
+            // 28 nov. (soir) : une carte spéciale attend son trajet (Express, Billet de groupe, Raccourci, Réquisition, Charbon rationné)
+            if (armed != null && Boutique.OnRoute(armed)) { var a = armed; armed = null; Apply(Boutique.PlayOnRoute(s, a, r)); return; }
             var t = Chosen;
             if (t == null) return;
             var k = RouteBuilder.CheckPax(s, t, r);

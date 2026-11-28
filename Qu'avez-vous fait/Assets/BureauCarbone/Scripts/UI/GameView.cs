@@ -1408,7 +1408,7 @@ namespace BureauCarbone
                 var p = Pointer.On(rt.gameObject);
                 var card = c;
                 // un ticket possible pour le voyageur choisi se pose d'un clic ; les autres se soulèvent (pose libre)
-                p.Click = _ => { if (offer != null && offer.Ok && selCard == null) PlaceForChosen(card); else ClickCard(card); };
+                p.Click = _ => { if (UseArmedObject(card)) return; if (offer != null && offer.Ok && selCard == null) PlaceForChosen(card); else ClickCard(card); };
                 if (offer != null && offer.Ok)
                 {
                     hv.onEnter = () => PreviewOffer(card, offer);
@@ -1623,7 +1623,7 @@ namespace BureauCarbone
         RectTransform Ticket(Transform parent, Card c, float x, float y, float w, float h, bool dim, string tag)
         {
             var rt = PlaceC(UIKit.Node("Carte " + c.Name, parent), x, y, w, h);
-            var art = TicketArt(c);
+            var art = TicketArt(c) ?? SpecialArt(c);
             Rect info; // case de gauche, en repère du ticket
             if (art != null)
             {
@@ -1669,6 +1669,7 @@ namespace BureauCarbone
                 st.verticalOverflow = VerticalWrapMode.Truncate;
             }
 
+            Macaron(rt, c, w, h);   // 28 nov. (soir) : un ticket amélioré porte son macaron
             if (tag != null)
             {
                 var tg = UIKit.MakeBox(rt, "Repère", w - 190, h - 36, 170, 26, th.Hi, th.Ink, 2, 0, th.Ink);
@@ -2077,6 +2078,12 @@ namespace BureauCarbone
                     break;
                 case CardKind.Action:
                     selCard = null; hold.Card = null;
+                    if (Boutique.OnRoute(c))
+                    {
+                        armed = armed == c ? null : c;
+                        Say(armed != null ? c.Name + " : clique le véhicule d’un trajet posé aujourd’hui." : null);
+                        break;
+                    }
                     if (DayFlow.NeedsTarget(c))
                     {
                         armed = armed == c ? null : c;
@@ -2529,6 +2536,24 @@ namespace BureauCarbone
                 c => { Apply(DayFlow.ChooseEvening(s, c)); FlyPickToDiscard(c); },
                 () => Apply(DayFlow.ChooseEvening(s, null)),
                 OpenDeck);
+            // 28 nov. (soir) : le courrier de la veille, les fiches des voyageurs du lendemain
+            if (s.Tomorrow != null && s.Tomorrow.Count > 0)
+            {
+                int day = s.NextOpenDay(s.Day);
+                var lines = s.Tomorrow.Select(c => c.qui + " · " + s.Era.NomVille(c.ville) + " · " + c.places + (c.places > 1 ? " places" : " place")
+                    + " · " + s.Era.Deadline(c.Echeance(day))).ToList();
+                float h = 64 + 34 * lines.Count;
+                var box = UIKit.Place(UIKit.Node("Courrier de la veille", root), 30, 250, 470, h);
+                box.localEulerAngles = new Vector3(0, 0, 1.5f);
+                UIKit.Stretch(UIKit.Rect(box, "Bord", Ink).rectTransform);
+                UIKit.Stretch(UIKit.Rect(box, "Papier", LetterPaper).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+                UIKit.LabelAt(box, "Courrier de la veille · demain", Title, 32, Ink, 14, 8, 440, 44, TextAnchor.MiddleLeft);
+                for (int i = 0; i < lines.Count; i++)
+                {
+                    var t = UIKit.LabelAt(box, lines[i], Hand, 22, Ink, 16, 56 + 34 * i, 440, 32, TextAnchor.MiddleLeft, HandStyle);
+                    t.resizeTextForBestFit = true; t.resizeTextMinSize = 12; t.resizeTextMaxSize = 22;
+                }
+            }
         }
 
         // Le deck entier, dans la même fenêtre que la défausse.
@@ -2626,7 +2651,9 @@ namespace BureauCarbone
             UIKit.Clear(overlay);
             if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0) EveningChoicePanel();
             else if (s.Phase == Phase.Evening && s.ShopOpen && hold.Anim < 0) Evening();   // le comptoir du soir (1960, 2020)
-            else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) { if (WeekScreenDue) WeekScreen(); else if (s.Atelier != null) WorkshopScreen(); else Evening(); }   // la fin de semaine (1840 illustré), puis l'atelier
+            else if (s.Phase == Phase.Monday && !nightFlow && !weekOpening) ShopScreen();   // 28 nov. (soir) : le lundi des achats
+            else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) { if (WeekScreenDue) WeekScreen(); else if (ShopDue) ShopScreen(); else if (s.Atelier != null) WorkshopScreen(); else Evening(); }
+            else if (s.Phase == Phase.Day && swapFrom != null) SwapPicker();   // l'indicateur des horaires   // la fin de semaine (1840 illustré), puis l'atelier
             else if (s.Phase == Phase.End) End();
             else if (s.Phase == Phase.Day && s.Peek.Count > 0) PeekPanel();
         }
@@ -2804,6 +2831,7 @@ namespace BureauCarbone
         {
             int target = DayFlow.NightTarget(s);
             if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return "Vers l’atelier";
+            if (s.Phase == Phase.Deck && Boutique.On(s) && s.NextOpenDay(s.Day) > 0) return "Fermer l’atelier";   // 28 nov. (soir) : vers le lundi des achats
             if (s.IsOpen(target)) return target == s.Day + 1 ? "Au lit" : "Rouvrir " + DayAndDate(target);
             return "Fin de l’époque";
         }
@@ -3241,7 +3269,10 @@ namespace BureauCarbone
             if (travel != arrivals) l.Add(("Partis, pas encore arrivés (billet − frais)", travel - arrivals));
             if (s.Ledgered(Caisse.Prime) != 0) l.Add(("Cartes Prime", s.Ledgered(Caisse.Prime)));
             if (s.Ledgered(Caisse.Actions) != 0) l.Add(("Actions jouées", s.Ledgered(Caisse.Actions)));
-            if (s.Ledgered(Caisse.Achats) != 0) l.Add(("Achats (cartes, lignes, service)", s.Ledgered(Caisse.Achats)));
+            // 28 nov. (soir) : chaque achat du lundi et du vendredi a sa ligne (« Caisse en fer : −10 F »)
+            foreach (var (name, price) in s.Purchases) l.Add((name, -price));
+            int other = s.Ledgered(Caisse.Achats) + s.Purchases.Sum(x => x.price);
+            if (other != 0) l.Add(("Achats (cartes, lignes, service)", other));
             return l;
         }
 

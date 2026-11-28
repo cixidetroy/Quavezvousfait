@@ -205,7 +205,19 @@ namespace BureauCarbone
                 if (chosen > 0) HandTag(rt, "− reposer", true);
                 if (e.Count > 1) CountBadge(rt, e.Count);
                 foreach (var x in e) RegisterTicket(x, rt);
-                if (chosen == 0) continue;
+                if (chosen == 0)
+                {
+                    // 28 nov. (soir) : la pièce porte-bonheur, une fois par matin : ce ticket repart, un autre est tiré
+                    if (s.ObjectReady(Objet.Piece))
+                    {
+                        HandTag(rt, "pièce : relancer", true);
+                        var rh = Hover.On(rt);
+                        rh.offset = new Vector2(-10, 0);
+                        rh.scale = 1.04f;
+                        rh.onClick = () => { if (ChoosingNow) Apply(Boutique.Reroll(s, c)); };
+                    }
+                    continue;
+                }
                 var hv = Hover.On(rt);
                 hv.offset = new Vector2(-10, 0);
                 hv.scale = 1.04f;

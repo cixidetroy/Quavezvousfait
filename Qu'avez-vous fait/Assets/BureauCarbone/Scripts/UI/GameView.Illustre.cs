@@ -507,7 +507,7 @@ namespace BureauCarbone
             IlDesk(room);
             Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
             if (closed) { IlCasierView(); IlClosedSign(); }
-            else IlSigns(sel);
+            else { IlSigns(sel); IlShelfView(); }   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
             if (n == 0)
             {
                 if (s.Phase == Phase.Day && !letterOpen && !closed)
