@@ -29,6 +29,7 @@ namespace BureauCarbone.Sim
         public readonly int[] WeekBlocked = new int[4], WeekWants = new int[4], WeekSuie = new int[4], WeekSlots = new int[4];
         // main choisie (28 nov.) : les cartes tirées au hasard, le premier jour sans aucun choix, les tickets en route le matin
         public int RandomCards, NoChoiceGames, NoChoiceDaySum, AwayCards, ChosenDays;
+        public int ChosenCards, ChosenUnused, RandomUsed;   // le soir : cartes choisies le matin jamais posées, cartes au hasard posées
         public readonly int[] WeekRandom = new int[4];
 
         static string P(double a, double b) => b <= 0 ? "  –" : (100.0 * a / b).ToString("0") + " %";
@@ -59,6 +60,9 @@ namespace BureauCarbone.Sim
                 Console.WriteLine("  MAIN CHOISIE : cartes tirées au hasard par semaine (par partie) " + string.Join(" · ", Enumerable.Range(1, 3).Select(w => "S" + w + " " + G(WeekRandom[w])))
                     + " ; plus aucune carte au choix : " + P(NoChoiceGames, Games) + " des parties, à partir du jour ouvert " + (NoChoiceGames > 0 ? (NoChoiceDaySum / (double)NoChoiceGames).ToString("0.0") : "–") + " en moyenne (sur 9)"
                     + " ; tickets en route le matin " + (AwayCards / (double)ChosenDays).ToString("0.0"));
+            if (ChosenDays > 0)
+                Console.WriteLine("  REGRETS DU MATIN : cartes choisies jamais posées dans la journée " + P(ChosenUnused, ChosenCards) + " (" + G(ChosenUnused) + " par partie)"
+                    + " ; cartes tirées au hasard qui ont servi " + P(RandomUsed, RandomCards));
             Console.WriteLine("  billets du soir pris " + G(EveningTaken) + ", jamais posés ensuite " + G(EveningNeverPlayed)
                 + " · jours où l'argent manque pour un ticket utile " + G(MoneyShort) + " · argent le plus bas de la partie " + (MinMoneySum / (double)Games).ToString("0") + " F");
         }
@@ -184,6 +188,14 @@ namespace BureauCarbone.Sim
                 if (r.Start != "bru") F.FromTransfer++;
                 foreach (var l in r.Legs) played.Add(l.Card.Uid);
                 for (int i = 0; i < r.Legs.Count; i++) { F.SeatsOffered += r.Legs[i].Card.Seats; F.SeatsUsed += RouteBuilder.Seats(r, i); }
+            }
+            if (s.ChosenHand)
+            {
+                var used = new HashSet<Card>(s.Routes.Where(x => x.Pax.Count > 0).SelectMany(x => x.Legs).Select(l => l.Card));
+                var chosen = s.Hand.Concat(used).Distinct().Where(c => !s.AtRandom.Contains(c)).ToList();
+                F.ChosenCards += chosen.Count;
+                F.ChosenUnused += chosen.Count(c => !used.Contains(c) && !(c.Kind == CardKind.Action && !s.Hand.Contains(c)));
+                F.RandomUsed += s.AtRandom.Count(c => used.Contains(c) || (c.Kind == CardKind.Action && !s.Hand.Contains(c)));
             }
             Count(s, st);
             DayFlow.Evening(s);
@@ -354,6 +366,18 @@ namespace BureauCarbone.Sim
                     Go("valeurs actuelles, main choisie", null);
                     Go("P6, ancienne pioche", (e, d) => { Proposals.P6(e, d); e.mainChoisie = false; });
                     Go("P6, main choisie", (e, d) => Proposals.P6(e, d));
+                    break;
+                case "ressenti5":
+                    // 28 nov. : les mesures du ressenti refaites avec la main choisie, sans primes
+                    Go("valeurs actuelles, sans primes, joueur pressé", (e, d) => NoPrimes(e));
+                    Go("valeurs actuelles, sans primes, joueur soigneux", (e, d) => NoPrimes(e), r => { r.CleanHand = true; r.CleanEvening = true; });
+                    Go("P6, sans primes, joueur pressé", (e, d) => { Proposals.P6(e, d); NoPrimes(e); });
+                    Go("P6, sans primes, joueur soigneux", (e, d) => { Proposals.P6(e, d); NoPrimes(e); }, r => { r.CleanHand = true; r.CleanEvening = true; });
+                    Go("P6, sans primes, soigneux, personne n'est refusé le soir", (e, d) => { Proposals.P6(e, d); NoPrimes(e); e.comptoirEntier = false; }, r => { r.CleanHand = true; r.CleanEvening = true; });
+                    ReglageMain.SuieParHasard = 2;
+                    Go("P6, sans primes, soigneux, 1 carte au hasard pour 2 Suie", (e, d) => { Proposals.P6(e, d); NoPrimes(e); }, r => { r.CleanHand = true; r.CleanEvening = true; });
+                    Go("P6, sans primes, pressé, 1 carte au hasard pour 2 Suie", (e, d) => { Proposals.P6(e, d); NoPrimes(e); });
+                    ReglageMain.SuieParHasard = 1;
                     break;
                 case "main2":
                     Go("valeurs actuelles, main choisie, joueur soigneux (tickets et billet du soir propres)", null, r => { r.CleanHand = true; r.CleanEvening = true; });

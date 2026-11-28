@@ -119,3 +119,30 @@ Ce sont des changements de règles : rien n'est appliqué sans ton accord.
 - Au billet du soir, il prend le ticket le plus gros (places × vitesse). Un vrai joueur choisit mieux.
 - Les « regrets » sont une approximation : un ticket posé pour un voyageur aurait servi un autre, qui pouvait attendre demain.
 - 150 parties par réglage : un écart de moins de 2 points n'est pas significatif.
+
+## Suite : le ressenti avec la main choisie (28 nov., soir)
+
+*Mêmes mesures, refaites après le passage à « choisir sa main » (1 Suie = 1 carte au hasard), sans primes, 150 parties par ligne. Lancer : `sim.exe <json> ressenti5`. Deux joueurs : **pressé** (le ticket qui arrive le plus tôt, souvent le train) et **soigneux** (le ticket à l'heure qui fume le moins ; billet du soir propre).*
+
+| Réglage | À l'heure | Bloqué | Solution dans le deck, pas choisie | Suie à la fin | Plus aucun choix | Argent à la fin |
+|---|---|---|---|---|---|---|
+| Ancienne pioche, tel quel (pour mémoire) | 70 % | 42 % | 8,7 | 12 | – | 105 F |
+| Tel quel, pressé | 80 % | 31 % | 4,4 | 17 | toutes les parties, dès le jour 4,8 | 118 F |
+| Tel quel, soigneux | 83 % | 25 % | 0,8 | 4 | 29 % des parties, dès le jour 7,7 | 96 F |
+| P6, pressé | 83 % | 26 % | 5,5 | 17 | toutes, dès le jour 4,7 | 127 F |
+| **P6, soigneux** | **93 %** | **13 %** | 1,4 | 5 | 50 %, dès le jour 7,5 | 137 F |
+| P6, soigneux, personne n'est refusé le soir | 93 % (97 % servis) | 22 % | 1,4 | 6 | 51 %, dès le jour 7,4 | 141 F |
+| **P6, soigneux, 1 carte au hasard pour 2 Suie** | **95 %** | **9 %** | 0,4 | 5 | 3 %, dès le jour 8,8 | 137 F |
+| P6, pressé, 1 carte au hasard pour 2 Suie | 85 % | 24 % | 4,8 | 17 | 99 %, dès le jour 6,5 | 128 F |
+
+- **Bloqué** : de 42 % (pioche) à 25–31 % tel quel, 13 % avec P6 et un joueur soigneux. Le blocage « la solution était dans le deck » tombe sous 1,5 fois par partie pour le soigneux ; chez le pressé, il revient (4 à 5 fois) parce que sa main est tirée au hasard dès la semaine 2.
+- **Ce qui bloque encore** : tel quel, surtout « aucun ticket du deck ne le peut » (5 à 7 fois : le deck de départ n'a pas ce qu'il faut) ; avec P6, le terrain (pas d'eau, pas de rail en main) et la Suie.
+- **Regrets dans la journée** : rares (0,2 à 1 par partie), moins qu'avec la pioche.
+- **Regrets du matin** (nouveau) : environ la moitié des cartes choisies ne sont pas posées dans la journée. Le robot remplit toutes les places, même sans besoin : ce n'est pas un vrai regret, mais cela montre qu'**il y a plus de places que de besoins** les jours calmes. La moitié des cartes tirées au hasard servent quand même.
+- **Envies** : sous 1 par partie avec P6 ; tel quel, le soigneux voudrait souvent plus de places (2,2) ou +1 vitesse (1,6), parce qu'il évite le train.
+- **Places occupées** : 75 % chez le soigneux tel quel (il prend des tickets à la taille des groupes), 53 à 56 % chez le pressé.
+- **Plusieurs tronçons** : un trajet sur trois, presque toujours d'un seul ticket ; les villes à 2 tronçons passent de 59 % (pioche) à 73 % tel quel et 93 % avec P6 + soigneux.
+- **La pollution** : c'est maintenant le cœur du ressenti. Le pressé finit à 17 Suie et sa main est entièrement tirée au hasard dès le milieu de la semaine 2 ; le soigneux reste à 4–5 Suie. Le choix entre vite et propre est très lisible.
+- **Personne n'est refusé le soir** : 97 % servis au lieu de 94 %, mais plus de blocages comptés (les mêmes voyageurs restent et reviennent).
+- **L'argent** (sans primes) : 96 à 141 F à la fin, toujours sans usage. Le soigneux dépense plus en frais (tickets propres plus chers) : 70 F contre 58 F.
+- **Limites** : le robot ne joue pas les cartes action ; « regrets du matin » compte aussi les places remplies sans besoin.
