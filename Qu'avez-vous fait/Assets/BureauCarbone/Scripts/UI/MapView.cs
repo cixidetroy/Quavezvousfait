@@ -1365,8 +1365,8 @@ namespace BureauCarbone
             foreach (var n in names)
             {
                 bool big = n.name == s.Era.NomVille("bru");
-                int size = big ? 23 : 19;
-                float tw = UIKit.TextWidth(n.name, font, size) + 14, th2 = big ? 28 : 24;
+                int size = big ? 28 : 24;
+                float tw = UIKit.TextWidth(n.name, font, size) + 16, th2 = big ? 34 : 30;
                 if (!ilNamePos.TryGetValue(n.name, out var at))
                 {
                     // écran final (28 nov.) : l'étiquette est posée au pied du monument, centrée

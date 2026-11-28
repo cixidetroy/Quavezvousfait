@@ -221,7 +221,7 @@ namespace BureauCarbone
             }
             // le texte en Caveat crème, dans la pastille
             var main = UIKit.LabelAt(root, text, Title, 30, Cream, isz + ix + 4, 0, r.width - (isz + ix + 4) - 10, r.height, TextAnchor.MiddleCenter, FontStyle.Bold);
-            main.resizeTextForBestFit = true; main.resizeTextMinSize = 14; main.resizeTextMaxSize = 30;
+            main.horizontalOverflow = HorizontalWrapMode.Overflow; main.verticalOverflow = VerticalWrapMode.Overflow;
             if (sub != null)
             {
                 // ce que rapportent les trajets préparés, au crayon sous la pastille
@@ -507,19 +507,23 @@ namespace BureauCarbone
             // les lignes du bordereau dessiné : le nom au-dessus du trait (0–24 %), puis trois lignes pointillées (45, 65, 85 %)
             float pad = w * 0.06f, row1 = h * 0.45f, row2 = h * 0.65f, row3 = h * 0.85f, rh = h * 0.2f;
             var grey = EraTheme.Hex("#555555");
-            var head = UIKit.LabelAt(box, t.Who, Serif, 17, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, h * 0.02f, w - 2 * pad, h * 0.22f, TextAnchor.LowerLeft);
-            head.horizontalOverflow = HorizontalWrapMode.Overflow;
-            while (head.fontSize > 10 && UIKit.FitWidth(head) > w - 2 * pad) head.fontSize--;
-            UIKit.LabelAt(box, "Pour", Serif, 12, grey, pad, row1 - rh, 40, rh, TextAnchor.LowerLeft);
-            var city = UIKit.LabelAt(box, s.Era.NomVille(t.Ville), Title, 24, CityRing, pad + 34, row1 - rh - 2, w * 0.5f, rh + 2, TextAnchor.LowerLeft, FontStyle.Bold);
-            city.horizontalOverflow = HorizontalWrapMode.Overflow;
-            while (city.fontSize > 14 && UIKit.FitWidth(city) > w * 0.5f) city.fontSize--;
-            UIKit.LabelAt(box, "Avant", Serif, 12, grey, pad, row2 - rh, 40, rh, TextAnchor.LowerLeft);
-            var due = UIKit.LabelAt(box, DayAndDate(t.Delai), Title, 19, DueRed, pad + 38, row2 - rh, w - 2 * pad - 38, rh, TextAnchor.LowerLeft, FontStyle.Bold);
-            due.horizontalOverflow = HorizontalWrapMode.Overflow;
-            while (due.fontSize > 12 && UIKit.FitWidth(due) > w - 2 * pad - 60) due.fontSize--;
-            UIKit.LabelAt(box, "Places", Serif, 12, grey, pad, row3 - rh, 44, rh, TextAnchor.LowerLeft);
-            UIKit.LabelAt(box, t.Places.ToString(), Title, 19, Ink, pad + 44, row3 - rh, 30, rh, TextAnchor.LowerLeft, FontStyle.Bold);
+            // le texte déborde de sa ligne plutôt que d'être coupé ; il rapetisse seulement s'il est trop long
+            Text Line(string text, Font font, int size, Color col, float x, float y, float lw, FontStyle st = FontStyle.Normal, int min = 0)
+            {
+                var l = UIKit.LabelAt(box, text, font, size, col, x, y, lw, rh, TextAnchor.LowerLeft, st);
+                l.horizontalOverflow = HorizontalWrapMode.Overflow;
+                l.verticalOverflow = VerticalWrapMode.Overflow;
+                int chars = Mathf.Max(1, text.Length);
+                if (min > 0) l.fontSize = Mathf.Clamp(Mathf.FloorToInt(lw / (chars * 0.42f)), min, size);
+                return l;
+            }
+            Line(t.Who, Serif, 18, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, h * 0.22f - rh, w - 2 * pad, FontStyle.Normal, 11);
+            Line("Pour", Serif, 13, grey, pad, row1 - rh, 40);
+            Line(s.Era.NomVille(t.Ville), Title, 28, CityRing, pad + 38, row1 - rh + 2, w - 2 * pad - 38 - 46, FontStyle.Bold, 16);
+            Line("Avant", Serif, 13, grey, pad, row2 - rh, 40);
+            Line(DayAndDate(t.Delai), Title, 23, DueRed, pad + 42, row2 - rh + 2, w - 2 * pad - 42 - 20, FontStyle.Bold, 14);
+            Line("Places", Serif, 13, grey, pad, row3 - rh, 48);
+            Line(t.Places.ToString(), Title, 23, Ink, pad + 50, row3 - rh + 2, 30, FontStyle.Bold);
             if (t.NightsOnBench > 0) DepuisHier(box, w * 0.42f, row3 - 16);
 
             // le tampon du prix, en haut à droite

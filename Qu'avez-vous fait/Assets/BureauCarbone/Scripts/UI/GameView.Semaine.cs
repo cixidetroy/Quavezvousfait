@@ -33,32 +33,40 @@ namespace BureauCarbone
 
         void WeekScreen()
         {
-            var root = UIKit.Stretch(UIKit.Node("Fin de la semaine", overlay));
+            // la scène de 1600 x 900, à l'échelle de l'écran (comme l'atelier)
+            var root = UIKit.Place(UIKit.Node("Fin de la semaine", overlay), 0, 0, SW, SH);
+            root.localScale = Vector3.one * (W / SW);
             var wall = EraTheme.Hex("#F3E6CC");
-            UIKit.Stretch(UIKit.Rect(root, "Mur", wall, true).rectTransform);
+            UIKit.Place(UIKit.Rect(root, "Mur", wall, true).rectTransform, -20, -20, SW + 40, SH + 40);
 
-            // la vue : 3:2, à la hauteur de l'écran (la fenêtre dans les deux tiers du haut, le mur crème en bas)
-            float vh = SH, vw = vh * 1.5f, vx = (SW - vw) / 2;
+            // la vue : seulement sa fenêtre (le haut de l'image), en haut de l'écran ; le mur crème dessous
+            const float part = MelissaArt.ViewWindowPart;
+            float vw = 1240, vh = vw / 1.5f * part, vx = (SW - vw) / 2, vy = 8;
             bool smoky = s.SuieCount >= Reglages.VueFumeeSeuil;
             var clear = MelissaArt.Illustre("interface/vue/vue_1840_claire");
             var fumee = MelissaArt.Illustre("interface/vue/vue_1840_fumee");
             bool crossing = smoky && snapSuie < Reglages.VueFumeeSeuil && weekSnap == s.Week && smokeShown != s.Day;
-            if (clear != null && (!smoky || crossing)) MelissaArt.Image(root, clear, vx, 0, vw, vh, "Vue claire");
+            RawImage View(Art a, string name)
+            {
+                var img = MelissaArt.Image(root, a, vx, vy, vw, vh, name);
+                img.uvRect = new Rect(0, 1 - part, 1, part);
+                return img;
+            }
+            if (clear != null && (!smoky || crossing)) View(clear, "Vue claire");
             if (fumee != null && smoky)
             {
-                var img = MelissaArt.Image(root, fumee, vx, 0, vw, vh, "Vue enfumée");
+                var img = View(fumee, "Vue enfumée");
                 // le seuil passé cette semaine : la vue s'enfume sous les yeux du joueur
                 if (crossing && !Instant) ctl.StartCoroutine(FadeIn(img.gameObject.AddComponent<CanvasGroup>(), 2.5f));
                 if (crossing) smokeShown = s.Day;
             }
-            if (clear == null && fumee == null)
-                Illu(root, "interface/vue/" + VueName(), vx, 0, vw, vh * 0.66f, "Vue");
+            if (clear == null && fumee == null) Illu(root, "interface/vue/" + VueName(), vx, vy, vw, vh, "Vue");
 
-            float top = vh * 0.67f, bh = SH - top - 18;
-            WeekSheet(root, new Rect(SW / 2 - 330, top + 8, 660, bh));
-            WeekPanel(root, new Rect(SW / 2 - 330 - 24 - 330, top + 22, 330, bh - 28), "Vendredi · l’atelier",
+            float top = vy + vh + 14, bh = SH - top - 16;
+            WeekSheet(root, new Rect(SW / 2 - 320, top, 640, bh));
+            WeekPanel(root, new Rect(SW / 2 - 320 - 24 - 330, top + 14, 330, bh - 28), "Vendredi · l’atelier",
                 "Améliorer, épurer ou ajouter un ticket à ton paquet.", "Aller à l’atelier", () => { weekSeen = s.Day; RenderOverlay(); });
-            WeekPanel(root, new Rect(SW / 2 + 330 + 24, top + 22, 330, bh - 28), "Lundi · ce qui change", MondayNews(), null, null);
+            WeekPanel(root, new Rect(SW / 2 + 320 + 24, top + 14, 330, bh - 28), "Lundi · ce qui change", MondayNews(), null, null);
         }
 
         // Le bilan court de la semaine, sur une feuille posée sur le mur.

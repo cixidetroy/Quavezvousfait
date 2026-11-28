@@ -166,20 +166,9 @@ namespace BureauCarbone.Tests
             Assert.IsNull(v.FindByName("Défausse"), "la défausse n'est plus affichée");
             Shot("illustre-1-journee");
 
-            // le survol d'un bordereau : il se soulève
-            var t0 = s.Waiting.First();
-            var slip = v.FindByName("Bordereau de " + t0.Who);
-            Assert.IsNotNull(slip, "le bordereau du premier voyageur");
-            Assert.IsNotNull(slip.Find("Enveloppe"), "l'enveloppe est sur le bordereau");
-            var es = UnityEngine.EventSystems.EventSystem.current;
-            var pe = new UnityEngine.EventSystems.PointerEventData(es);
-            UnityEngine.EventSystems.ExecuteEvents.Execute(slip.gameObject, pe, UnityEngine.EventSystems.ExecuteEvents.pointerEnterHandler);
-            for (int i = 0; i < 20; i++) yield return null;
-            Shot("illustre-2-survol-bordereau");
-            UnityEngine.EventSystems.ExecuteEvents.Execute(slip.gameObject, pe, UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
-            yield return null;
-
             // un clic sur le bordereau : le voyageur est choisi et sa lettre s'ouvre ; refermée, l'enveloppe pâlit
+            var t0 = s.Waiting.First();
+            Assert.IsNotNull(v.FindByName("Bordereau de " + t0.Who)?.Find("Enveloppe"), "l'enveloppe est sur le bordereau");
             v.ClickPerson(t0);
             yield return null;
             Assert.IsTrue(v.LetterOpen, "un clic sur le bordereau ouvre la lettre");

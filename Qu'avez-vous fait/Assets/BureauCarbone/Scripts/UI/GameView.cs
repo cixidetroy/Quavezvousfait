@@ -394,7 +394,7 @@ namespace BureauCarbone
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
             lettersRead.Clear(); lastFront = null; letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
-            weekSnap = -1; weekSeen = -1; smokeShown = -1; windowShown = null;   // écran final de 1840
+            weekSnap = -1; weekSeen = -1; smokeShown = -1; windowShown = null; crossK = -1;   // écran final de 1840
             carnetShown = false;
             BuildBoard();
             Say(null); // pas de consigne à l'écran (23 nov.) : le tuto sera repensé, sans texte

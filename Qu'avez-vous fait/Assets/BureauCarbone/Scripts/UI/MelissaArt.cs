@@ -118,7 +118,7 @@ namespace BureauCarbone
             if (cache.TryGetValue(key, out var a)) return a;
             int w = frame.Tex.width, h = frame.Tex.height;
             var fp = ReadAll(frame.Tex, w, h);
-            var vp = ReadAll(view.Tex, w, h);   // la vue étirée à la taille du cadre
+            var vp = ReadAll(view.Tex, w, h, ViewWindowPart);   // la fenêtre de la vue, étirée à la taille du cadre
             var outside = new bool[fp.Length];
             var todo = new Queue<int>();
             void Seed(int i) { if (!outside[i] && fp[i].a < 128) { outside[i] = true; todo.Enqueue(i); } }
@@ -144,10 +144,13 @@ namespace BureauCarbone
         }
 
         // Les pixels d'une texture (lisible ou non), à la taille demandée (copie par le GPU).
-        static Color32[] ReadAll(Texture src, int w, int h)
+        // Les vues (interface/vue/*) : la fenêtre occupe le haut de l'image (69 %), le mur crème est dessous.
+        public const float ViewWindowPart = 0.69f;
+
+        static Color32[] ReadAll(Texture src, int w, int h, float topPart = 1f)
         {
             var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-            Graphics.Blit(src, rt);
+            Graphics.Blit(src, rt, new Vector2(1, topPart), new Vector2(0, 1 - topPart));
             var prev = RenderTexture.active;
             RenderTexture.active = rt;
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false);

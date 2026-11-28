@@ -236,15 +236,29 @@ namespace BureauCarbone.Tests
             yield return null;
             var s = v.State;
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
-            // un voyageur qui va loin de Bruxelles (Paris, Liège, Lille…), choisi au comptoir
-            var t = s.Waiting.FirstOrDefault(x => x.Ville != "bru") ?? s.Waiting.First();
-            WaitingRoom.Call(s, t);
             var cav = DayFlow.MakeCard(s, "cavalier");
             s.Deck.Add(cav); s.Hand.Add(cav);
             s.Money += 20;
+            // un voyageur que le cavalier peut emmener (les cas du jour sont tirés au hasard : sinon, on en fait venir un)
+            var t = s.Waiting.FirstOrDefault(x => x.Ville != "bru" && RouteBuilder.OfferFor(s, cav, x).Ok);
+            foreach (var c in s.Era.cas.Where(x => x.ville != "bru"))
+            {
+                if (t != null) break;
+                var nx = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = c.Echeance(s.Day) };
+                s.Waiting.Add(nx);
+                if (RouteBuilder.OfferFor(s, cav, nx).Ok) t = nx; else s.Waiting.Remove(nx);
+            }
+            Assert.IsNotNull(t, "un voyageur que le cavalier peut emmener");
+            WaitingRoom.Call(s, t);
             v.Refresh();
             for (int i = 0; i < 20; i++) yield return null;
-            Assume.That(RouteBuilder.OfferFor(s, cav, t).Ok, "le cavalier peut emmener " + t.Who);
+            // 28 nov. (écran final) : la souris sur un bordereau, il se soulève (capture « illustre-2-survol-bordereau »)
+            var slipUi = v.FindByName("Bordereau de " + t.Who);
+            Assert.IsNotNull(slipUi, "le bordereau du voyageur choisi");
+            Move(mouse.position, GameView.ScreenCenter(slipUi));
+            for (int i = 0; i < 30; i++) yield return null;
+            UiFlowTests.Shot("illustre-2-survol-bordereau");
+            for (int i = 0; i < 3; i++) yield return null;   // la capture change le canevas pendant une image
 
             // 1. glisser le ticket : son véhicule part, lâché sur la ville du voyageur
             yield return Drag(GameView.ScreenCenter(v.FindByName("Carte Cavalier")), v.MapToScreen(MapView.City(s.Era, t.Ville) + new Vector2(6, 4)), "glisser-vehicule");
@@ -252,8 +266,12 @@ namespace BureauCarbone.Tests
             var dragged = s.Routes[0].Legs.Select(l => l.Edge.cle).ToList();
             Assert.AreEqual(t.Ville, s.Routes[0].End, "jusqu'à la ville du voyageur");
             Assert.IsTrue(s.Routes[0].Pax.Contains(t), "le voyageur choisi est monté");
-            Assert.IsFalse(s.Hand.Any(c => c == cav && !s.CardUsed(c)), "le ticket a quitté la main");
-            for (int i = 0; i < 40; i++) yield return null;   // le véhicule roule jusqu'à sa place
+            // (la main peut avoir deux Cavaliers : on suit celui que le trajet a pris)
+            var usedCard = s.Routes[0].Legs[0].Card;
+            Assert.AreEqual("cavalier", usedCard.T.cle, "c'est un cavalier qui est posé");
+            Assert.IsTrue(s.CardUsed(usedCard), "le ticket a quitté la main");
+            // le véhicule roule jusqu'à sa place, le voyageur monte (animations en temps réel)
+            for (float t1 = Time.unscaledTime; Time.unscaledTime - t1 < 2f || v.Busy;) yield return null;
             Assert.IsNotNull(v.FindByName("Véhicule du trajet " + s.Routes[0].Id), "le véhicule est sur son trajet");
 
             // 2. on retire le trajet (clic droit sur son véhicule : le ticket revient dans la main), puis un clic sur le ticket

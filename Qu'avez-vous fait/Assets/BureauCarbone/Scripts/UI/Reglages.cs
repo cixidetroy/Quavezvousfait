@@ -24,7 +24,7 @@ namespace BureauCarbone
         public const float CourbeCreux = 0.12f;
         public const int CourbePoints = 24;
         // RÉGLAGE (1840 illustré) : l’épaisseur des bandes rail, route, eau sur la carte (repère de la carte, 838 de large)
-        public const float BandeEpaisseur = 9f;
+        public const float BandeEpaisseur = 13f;
         // RÉGLAGE (28 nov., glisser le véhicule) : le véhicule lâché roule jusqu’à sa place en tant de secondes ; lâché ailleurs,
         // il rentre dans son ticket en tant de secondes ; sur la carte, il ne penche pas plus que tant de degrés
         public const float VehiculeRoule = 0.5f;
