@@ -11,8 +11,12 @@ namespace BureauCarbone
 
         // RÉGLAGE : la petite étiquette écrite sur le ticket pour le voyageur choisi (taille de l'écriture)
         public const int NoteTicketTaille = 24;
-        // RÉGLAGE : un ticket qui ne peut pas emmener le voyageur choisi pâlit jusqu'à cette opacité
-        public const float TicketImpossibleOpacite = 0.55f;
+        // RÉGLAGE : un ticket qui ne peut pas emmener le voyageur choisi pâlit jusqu'à cette opacité (retouches du 28 nov. : 0,8)
+        public const float TicketImpossibleOpacite = 0.8f;
+        // RÉGLAGE : en 1840 illustré, le gris posé sur un ticket impossible (sa force vient de l'opacité ci-dessus)
+        public static readonly UnityEngine.Color TicketImpossibleGris = new UnityEngine.Color(0.45f, 0.44f, 0.42f);
+        // RÉGLAGE : la raison écrite sous un ticket impossible, en rouge foncé
+        public static readonly UnityEngine.Color TicketImpossibleRaison = new UnityEngine.Color(0.50f, 0.13f, 0.11f);
         // RÉGLAGE : au survol d'un trajet posé, les bordereaux qui peuvent y monter se soulèvent de tant de pixels
         public const float BordereauSouleve = 16f;
         // RÉGLAGE : après avoir quitté le trajet survolé, le temps pour aller cliquer un bordereau soulevé

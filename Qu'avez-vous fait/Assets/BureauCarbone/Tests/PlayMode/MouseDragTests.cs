@@ -259,6 +259,11 @@ namespace BureauCarbone.Tests
             for (int i = 0; i < 30; i++) yield return null;
             UiFlowTests.Shot("illustre-2-survol-bordereau");
             for (int i = 0; i < 3; i++) yield return null;   // la capture change le canevas pendant une image
+            // retouches du 28 nov. : la souris sur le ticket, son trajet en aperçu et la coche d'arrivée sur le semainier
+            Move(mouse.position, GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
+            for (int i = 0; i < 30; i++) yield return null;
+            UiFlowTests.Shot("illustre-2b-survol-ticket");
+            for (int i = 0; i < 3; i++) yield return null;
 
             // 1. glisser le ticket : son véhicule part, lâché sur la ville du voyageur
             yield return Drag(GameView.ScreenCenter(v.FindByName("Carte Cavalier")), v.MapToScreen(MapView.City(s.Era, t.Ville) + new Vector2(6, 4)), "glisser-vehicule");

@@ -236,8 +236,9 @@ namespace BureauCarbone
         }
 
         // Le semainier : 3 semaines × Lun Mar Mer Jeu Ven. Les rails sur le lundi (les lignes du lundi), la clé sur le vendredi
-        // (le deck) ; aujourd'hui surligné ; la date limite du voyageur choisi (ou survolé) entourée en rouge ; le jour d'arrivée
-        // du ticket survolé au crayon ; les jours passés barrés au crayon. Mêmes marques que le calendrier du mois.
+        // (le deck). Sur le dessin (retouches du 28 nov.) : aujourd'hui entouré à l'encre foncée ; la date limite du voyageur choisi
+        // (ou survolé) : un fanion rouge au-dessus du jour ; le jour d'arrivée du ticket survolé : une coche au crayon dessous ;
+        // les jours passés barrés au crayon.
         void Semainier(Rect r)
         {
             var root = UIKit.Place(UIKit.Node("Semainier", band), r.x, r.y, r.width, r.height);
@@ -274,7 +275,10 @@ namespace BureauCarbone
                     float x = art != null ? r.width * JourX[w, j] - cw / 2 : bx + 6 + j * cw;
                     var c = new Vector2(x + cw / 2, cy + ch / 2);
                     bool open = s.IsOpen(d);
-                    if (d == s.Day && s.Phase != Phase.End)
+                    // retouches du 28 nov. : sur le dessin, aujourd'hui est un rond à l'encre foncée (plus de surlignage jaune)
+                    if (d == s.Day && s.Phase != Phase.End && art != null)
+                        marks.Polyline(Oval(c, cw * 0.66f, ch * 0.86f, 0.08f), 2.2f, Ink, 0, 0, false);
+                    else if (d == s.Day && s.Phase != Phase.End)
                     {
                         var hi = UIKit.Rect(root, "Aujourd’hui", art != null ? new Color(Today.r, Today.g, Today.b, 0.62f) : Today);
                         UIKit.Place(hi.rectTransform, x + 1, cy, cw - 2, ch);
@@ -303,6 +307,15 @@ namespace BureauCarbone
                         marks.Line(c + new Vector2(-hx, -hx), c + Vector2.Lerp(new Vector2(-hx, -hx), new Vector2(hx, hx), k1), 1.8f, Pencil);
                         if (k2 > 0) marks.Line(c + new Vector2(hx, -hx), c + Vector2.Lerp(new Vector2(hx, -hx), new Vector2(-hx, hx), k2), 1.8f, Pencil);
                     }
+                    if (art != null)
+                    {
+                        // la date limite : un petit fanion rouge planté au-dessus du jour ; le jour d'arrivée du ticket survolé :
+                        // une coche au crayon sous le jour (juste à côté si c'est aussi le jour du fanion)
+                        if (d == due) Fanion(marks, new Vector2(c.x, cy + 1));
+                        if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.5f, ch * 0.55f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
+                        if (d == calEstimate) Coche(marks, new Vector2(c.x + (d == due ? cw * 0.55f : 0), cy + ch + 5));
+                        continue;
+                    }
                     if (d == due) marks.Polyline(Oval(c, cw * 0.62f, ch * 0.78f, 0.1f), 2.4f, DueRed, 0, 0, false);
                     if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.5f, ch * 0.55f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
                     if (d == calEstimate)
@@ -323,6 +336,20 @@ namespace BureauCarbone
             { 585f / 790, 625.5f / 790, 665f / 790, 698f / 790, 738f / 790 } };
         const float JourW = 34f / 790, JourY0 = 38f / 75, JourY1 = 62f / 75;
 
+        // Le fanion de la date limite, comme une épingle : la hampe part du haut du mot (foot) et monte, le drapeau rouge en haut.
+        static void Fanion(ShapeGraphic g, Vector2 foot)
+        {
+            var top = foot + new Vector2(0, -17);
+            g.Line(foot, top, 1.6f, Ink);
+            g.Polygon(new[] { top, top + new Vector2(12, 3.5f), top + new Vector2(0, 7.5f) }, DueRed);
+            g.Polyline(new[] { top, top + new Vector2(12, 3.5f), top + new Vector2(0, 7.5f) }, 1f, new Color(0.35f, 0.08f, 0.06f), 0, 0, true);
+            g.Disc(foot, 1.8f, Ink, Color.clear, 0);
+        }
+
+        // La coche au crayon du jour d'arrivée (p : le creux de la coche).
+        static void Coche(ShapeGraphic g, Vector2 p) =>
+            g.Polyline(new[] { p + new Vector2(-4.5f, -3.5f), p, p + new Vector2(7, -9) }, 1.8f, Pencil, 0, 0, false);
+
         static void Rails(ShapeGraphic g, Vector2 p)
         {
             g.Line(p + new Vector2(0, 2), p + new Vector2(12, 2), 1.4f, EraTheme.Hex("#5A2A3A"));
@@ -337,12 +364,13 @@ namespace BureauCarbone
         }
 
         // Un ticket qu'on ne peut pas jouer : il pâlit. En illustré, le cadre jaune derrière le ferait paraître délavé : le
-        // ticket est assombri par un voile (sa note reste lisible, par-dessus).
+        // ticket est légèrement grisé par un voile (sa note reste lisible, par-dessus). Retouches du 28 nov. : gris, pas brun.
         void DimTicket(RectTransform ticket, float alpha)
         {
             if (!Ill) { Group(ticket.gameObject).alpha = alpha; return; }
             if (ticket.Find("Voile") != null) return;
-            var veil = UIKit.Rect(ticket, "Voile", new Color(0.16f, 0.10f, 0.05f, (1 - alpha) * 0.85f));
+            var g = Reglages.TicketImpossibleGris;
+            var veil = UIKit.Rect(ticket, "Voile", new Color(g.r, g.g, g.b, 1 - alpha));
             UIKit.Stretch(veil.rectTransform);
             veil.raycastTarget = false;
             var note = ticket.Find("Note pour le voyageur");
