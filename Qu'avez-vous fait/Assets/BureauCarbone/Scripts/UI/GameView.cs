@@ -1658,14 +1658,16 @@ namespace BureauCarbone
                 tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = 24;
             }
 
-            // caractéristiques
-            string stats = c.Kind == CardKind.Transport
-                ? c.Name + (c.Mods.Count > 0 ? " " + new string('*', c.Mods.Count) : "") + "\n" + c.Cost + " F · " + RouteBuilder.Places(c.Seats) + "\nvitesse " + c.Speed + "\n" + (c.Smoke > 0 ? "fume " + c.Smoke : "propre")
-                : c.Kind == CardKind.Action ? "Action\n" + c.Cost + " F" : "Suie";
-            var st = UIKit.LabelAt(rt, stats, Hand, 22, Ink, info.x + 6, info.y + 4, info.width - 12, info.height - 8, TextAnchor.MiddleCenter, HandStyle);
-            st.lineSpacing = 0.9f;
-            st.resizeTextForBestFit = true; st.resizeTextMinSize = 12; st.resizeTextMaxSize = 22;
-            st.verticalOverflow = VerticalWrapMode.Truncate;
+            // caractéristiques : 28 nov. (soir), pour un transport, quatre icônes et leurs chiffres, sans le nom (TicketStats)
+            if (c.Kind == CardKind.Transport) TicketStats(rt, c, info);
+            else
+            {
+                string stats = c.Kind == CardKind.Action ? "Action\n" + c.Cost + " F" : "Suie";
+                var st = UIKit.LabelAt(rt, stats, Hand, 22, Ink, info.x + 6, info.y + 4, info.width - 12, info.height - 8, TextAnchor.MiddleCenter, HandStyle);
+                st.lineSpacing = 0.9f;
+                st.resizeTextForBestFit = true; st.resizeTextMinSize = 12; st.resizeTextMaxSize = 22;
+                st.verticalOverflow = VerticalWrapMode.Truncate;
+            }
 
             if (tag != null)
             {
