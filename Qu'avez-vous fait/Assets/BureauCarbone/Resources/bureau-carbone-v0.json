@@ -530,27 +530,27 @@
                                      ],
                         "transports":  [
                                            {
-                                               "reglage":  "P6, 28 nov.",
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
                                                "cle":  "diligence",
                                                "nom":  "Diligence",
                                                "type":  "road",
                                                "vitesse":  1,
-                                               "places":  4,
+                                               "places":  3,
                                                "cout":  2,
                                                "fumee":  0,
                                                "comptoir":  5,
-                                               "rarete":  "commune",
+                                               "rarete":  "rare",
                                                "ameliorationA":  "vitesse",
                                                "ameliorationB":  "places"
                                            },
                                            {
-                                               "reglage":  "P6, 28 nov.",
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
                                                "cle":  "cavalier",
                                                "nom":  "Cavalier",
                                                "type":  "road",
-                                               "vitesse":  3,
+                                               "vitesse":  2,
                                                "places":  1,
-                                               "cout":  3,
+                                               "cout":  2,
                                                "fumee":  0,
                                                "comptoir":  4,
                                                "rarete":  "commune",
@@ -558,27 +558,41 @@
                                                "ameliorationB":  "cout"
                                            },
                                            {
-                                               "reglage":  "P6, 28 nov.",
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
+                                               "cle":  "messager",
+                                               "nom":  "Messager",
+                                               "type":  "road",
+                                               "vitesse":  3,
+                                               "places":  1,
+                                               "cout":  4,
+                                               "fumee":  0,
+                                               "comptoir":  7,
+                                               "rarete":  "commune",
+                                               "ameliorationA":  "places",
+                                               "ameliorationB":  "cout"
+                                           },
+                                           {
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
                                                "cle":  "malle",
                                                "nom":  "Malle-poste",
                                                "type":  "road",
                                                "vitesse":  2,
                                                "places":  2,
-                                               "cout":  2,
+                                               "cout":  4,
                                                "fumee":  0,
                                                "comptoir":  7,
-                                               "rarete":  "commune",
+                                               "rarete":  "rare",
                                                "ameliorationA":  "vitesse",
                                                "ameliorationB":  "cout"
                                            },
                                            {
-                                               "reglage":  "P6, 28 nov.",
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
                                                "cle":  "voilier",
                                                "nom":  "Voilier",
                                                "type":  "sea",
                                                "vitesse":  1,
                                                "places":  4,
-                                               "cout":  2,
+                                               "cout":  3,
                                                "fumee":  0,
                                                "comptoir":  6,
                                                "rarete":  "commune",
@@ -586,6 +600,7 @@
                                                "ameliorationB":  "cout"
                                            },
                                            {
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
                                                "cle":  "vapeur",
                                                "nom":  "Bateau à vapeur",
                                                "type":  "sea",
@@ -599,13 +614,13 @@
                                                "ameliorationB":  "vitesse"
                                            },
                                            {
-                                               "reglage":  "P6, 28 nov.",
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
                                                "cle":  "train",
                                                "nom":  "Train à vapeur",
                                                "type":  "rail",
                                                "vitesse":  3,
                                                "places":  6,
-                                               "cout":  3,
+                                               "cout":  2,
                                                "fumee":  2,
                                                "comptoir":  5,
                                                "rarete":  "rare",
@@ -1664,18 +1679,18 @@
                         "decks":  [
                                       {
                                           "nom":  "Le bureau",
-                                          "description":  "Le deck de 1840 : 2 cavaliers, 2 malles-postes, 2 voiliers, une rare et une action tirées au hasard.",
+                                          "description":  "Le deck de 1840 : 2 messagers, 2 cavaliers, 2 malles-postes, 1 diligence, 1 voilier. Rien qui fume.",
                                           "provisoire":  false,
-                                          "reglage":  "PROVISOIRE, 28 nov. : 2 malles-postes à la place des 2 messagers retirés",
+                                          "reglage":  "deck modeste, 28 nov.",
                                           "cartes":  [
+                                                         "messager",
+                                                         "messager",
                                                          "cavalier",
                                                          "cavalier",
                                                          "malle",
                                                          "malle",
-                                                         "voilier",
-                                                         "voilier",
-                                                         "?rare",
-                                                         "?telegraphe|portevoix|express"
+                                                         "diligence",
+                                                         "voilier"
                                                      ]
                                       }
                                   ],
