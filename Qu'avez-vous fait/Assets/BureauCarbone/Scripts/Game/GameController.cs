@@ -59,7 +59,8 @@ namespace BureauCarbone
             // un clic passe la petite séquence d'un voyageur qui monte (24 nov.)
             if (view != null && left && !leftWasDown) view.SkipFx();
             // clic droit : reposer le ticket soulevé (comme Échap)
-            if (view != null && right && !rightWasDown) view.Escape();
+            // 28 nov. : sur un véhicule posé, son ticket revient dans la main ; ailleurs, annuler
+            if (view != null && right && !rightWasDown) view.RightClick(mouse.position.ReadValue());
             leftWasDown = left; rightWasDown = right;
             // ticket soulevé (deux clics) : l'aimant suit la souris
             view?.Tick();

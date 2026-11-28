@@ -218,5 +218,68 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(Issue.Refuse, s.Outcomes[chosen.Cas.cle]);
             UiFlowTests.Shot("souris-6-oust");
         }
+
+        // 28 nov. (bloc 4, glisser le véhicule) : le véhicule d'un ticket glissé sur la ville du voyageur choisi donne le même
+        // trajet (mêmes tronçons, le voyageur monte) qu'un clic sur ce ticket.
+        [UnityTest]
+        public IEnumerator DraggingTheVehicleToACityGivesTheSameRouteAsAClick()
+        {
+            foreach (var c in Object.FindObjectsByType<GameController>(FindObjectsSortMode.None)) Object.Destroy(c.gameObject);
+            foreach (var es in Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None)) Object.Destroy(es.gameObject);
+            yield return null;
+            var ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Choose("1840", null);
+            v.StartGame();
+            yield return null;
+            var s = v.State;
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            // un voyageur qui va loin de Bruxelles (Paris, Liège, Lille…), choisi au comptoir
+            var t = s.Waiting.FirstOrDefault(x => x.Ville != "bru") ?? s.Waiting.First();
+            WaitingRoom.Call(s, t);
+            var cav = DayFlow.MakeCard(s, "cavalier");
+            s.Deck.Add(cav); s.Hand.Add(cav);
+            s.Money += 20;
+            v.Refresh();
+            for (int i = 0; i < 20; i++) yield return null;
+            Assume.That(RouteBuilder.OfferFor(s, cav, t).Ok, "le cavalier peut emmener " + t.Who);
+
+            // 1. glisser le ticket : son véhicule part, lâché sur la ville du voyageur
+            yield return Drag(GameView.ScreenCenter(v.FindByName("Carte Cavalier")), v.MapToScreen(MapView.City(s.Era, t.Ville) + new Vector2(6, 4)), "glisser-vehicule");
+            Assert.AreEqual(1, s.Routes.Count, "le trajet est posé");
+            var dragged = s.Routes[0].Legs.Select(l => l.Edge.cle).ToList();
+            Assert.AreEqual(t.Ville, s.Routes[0].End, "jusqu'à la ville du voyageur");
+            Assert.IsTrue(s.Routes[0].Pax.Contains(t), "le voyageur choisi est monté");
+            Assert.IsFalse(s.Hand.Any(c => c == cav && !s.CardUsed(c)), "le ticket a quitté la main");
+            for (int i = 0; i < 40; i++) yield return null;   // le véhicule roule jusqu'à sa place
+            Assert.IsNotNull(v.FindByName("Véhicule du trajet " + s.Routes[0].Id), "le véhicule est sur son trajet");
+
+            // 2. on retire le trajet (clic droit sur son véhicule : le ticket revient dans la main), puis un clic sur le ticket
+            yield return RightClick(v.MapToScreen(VehicleSpot(s, s.Routes[0])));
+            Assert.AreEqual(0, s.Routes.Count, "clic droit sur le véhicule : le trajet est retiré");
+            Assert.IsTrue(s.Waiting.Contains(t), "le voyageur revient au comptoir");
+            WaitingRoom.Call(s, t);
+            v.Refresh();
+            for (int i = 0; i < 3; i++) yield return null;
+            yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
+            Assert.AreEqual(1, s.Routes.Count, "un clic pose le même ticket");
+            CollectionAssert.AreEqual(dragged, s.Routes[0].Legs.Select(l => l.Edge.cle).ToList(), "même trajet par le glisser et par le clic");
+            Assert.IsTrue(s.Routes[0].Pax.Contains(t));
+            while (v.Busy) yield return null;
+        }
+
+        IEnumerator RightClick(Vector2 at)
+        {
+            for (int i = 0; i < 10 && (mouse.position.ReadValue() - at).sqrMagnitude >= 1; i++) { currentTime += 1; Move(mouse.position, at); yield return null; yield return null; }
+            Press(mouse.rightButton);
+            yield return null;
+            Release(mouse.rightButton);
+            yield return null;
+            yield return null;
+        }
+
+        // Là où MapView.Convoy dessine le véhicule d'un trajet du jour : à 30 % de son premier tronçon.
+        static Vector2 VehicleSpot(GameState s, Route r) => MapView.Along(MapView.LegPts(s.Era, r.Legs[0]), 0.3f);
     }
 }

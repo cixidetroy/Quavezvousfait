@@ -442,7 +442,9 @@ namespace BureauCarbone
             if (Ill) drawing = MelissaArt.Illustre("carte/carte_1840") ?? FlatArt(PlaceholderColor("carte/"));
             map = new MapView(board, MapX, MapY, MapW, MapH, drawing, drawing != null ? MelissaArt.Get("legende") : null, Ill);
             map.CitiesInArt = worldMap == null && !Ill;
-            map.VehicleArtOf = c => c.Kind == CardKind.Transport && !string.IsNullOrEmpty(c.T.image) ? Decor("vehicules/" + c.T.image) : null;
+            // 1840 illustré (28 nov.) : vehicules/<nom du transport>.png
+            map.VehicleArtOf = c => c.Kind != CardKind.Transport ? null : Ill ? IlluArt("vehicules/" + c.T.nom)
+                : !string.IsNullOrEmpty(c.T.image) ? Decor("vehicules/" + c.T.image) : null;
             map.Suitcase = Decor("objets/valise");
             if (Ill) IlMapPlaces(); else map.FitCitiesToDrawing(s.Era);
             map.Clicked = OnMapClick;
@@ -1401,8 +1403,10 @@ namespace BureauCarbone
                         hold.LiftTime = Time.unscaledTime;
                         hv.hold = true;
                         dragSource = Dim(rt.gameObject);
-                        // une petite vignette (son dessin), en haut à droite du curseur : elle ne cache pas la ville visée
-                        ghost = Vignette(card);
+                        // 28 nov. : c'est son petit véhicule qui part (son dessin, sinon la vignette du ticket), en haut à droite du
+                        // curseur : il ne cache pas la ville visée ; le ticket reste pâle dans la main
+                        ghost = VehicleGhost(card);
+                        ghostHome = rt;
                         var gs = ghost.sizeDelta * ghost.localScale.x;
                         ghostOffset = new Vector2(gs.x / 2 + 16, gs.y / 2 + 16);
                         MoveGhost(e);
@@ -1418,11 +1422,7 @@ namespace BureauCarbone
                     p.End = e =>
                     {
                         if (hold.Card != card) return;
-                        var target = hooked;
-                        EndDrag();
-                        // hors d'une ville possible : la vignette revient dans la main
-                        if (target != null) { nopeCard = card; Apply(PlaceOn(card, target)); }
-                        else RenderAll();
+                        DropVehicle(card, hooked);
                     };
                 }
                 RegisterTicket(c, rt);   // bloc 4 : un ticket qui vient d'arriver glisse depuis la pioche
@@ -1817,7 +1817,7 @@ namespace BureauCarbone
             ctl.StartCoroutine(BoardFxRun(t, r));
         }
 
-        public void SkipFx() { if (boardFx) skipFx = true; SkipNightStep(); }
+        public void SkipFx() { if (boardFx) skipFx = true; if (rolling) skipRoll = true; SkipNightStep(); }
         const float DepartPause = 1f;
 
         IEnumerator BoardFxRun(Traveler t, Route r)

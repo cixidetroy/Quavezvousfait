@@ -135,6 +135,44 @@ namespace BureauCarbone.Tests
             }
         }
 
+        // 28 nov. : l'écran illustré de 1840 tourne même quand des images manquent (une forme de remplacement à leur place),
+        // de la journée à la nuit ; captures « illustre-* » avec les images disponibles.
+        [UnityTest]
+        public IEnumerator IllustratedScreenPlaysWithMissingImages()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            yield return null;
+            var s = v.State;
+            Assume.That(s.Era.Illustre, "1840 est en style « illustre » (réglage style1840)");
+            Assert.IsNull(MelissaArt.Illustre("cartes/une_image_qui_n_existe_pas"), "une image absente : rien, sans erreur");
+            // chaque image absente a sa forme de remplacement à l'écran
+            foreach (var (path, node) in new[] { ("interface/comptoir/comptoir", "Comptoir"), ("cartes/pioche", "Pile de la pioche"),
+                ("interface/panneaux/cartouche_titre", "Cartouche du titre") })
+                Assert.IsNotNull(v.FindByName(MelissaArt.Illustre(path) == null ? node + " (à venir)" : node), node + " : dessin ou remplacement");
+            Shot("illustre-0-lettre");
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            yield return null;
+            Assert.IsNotNull(v.FindByName("Semainier"), "le semainier");
+            Assert.IsNotNull(v.FindByName("Défausse"), "la défausse");
+            Assert.IsNotNull(v.FindByName("Vitres"), "la place de la vue, dans la fenêtre");
+            Shot("illustre-1-comptoir");
+            PlayDay(v, s);
+            yield return null;
+            Shot("illustre-2-trajets");
+            v.EndDay();
+            yield return ThroughTheNight(v, null);
+            yield return null;
+            Shot("illustre-3-lendemain");
+            Assert.AreEqual(Phase.Day, s.Phase, "le lendemain matin");
+        }
+
         // Triche F8 / Maj+F8 : passer d'une époque à l'autre ; le sort des familles décide de leur variante.
         [UnityTest]
         public IEnumerator CheatCodeChangesEra()
