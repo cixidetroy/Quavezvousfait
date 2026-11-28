@@ -594,13 +594,13 @@
                                      ],
                         "transports":  [
                                            {
-                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
+                                               "reglage":  "29 nov. (option b) : la calèche rouge va vite (avant 1 · 3 · 2 F)",
                                                "cle":  "diligence",
                                                "nom":  "Diligence",
                                                "type":  "road",
-                                               "vitesse":  1,
+                                               "vitesse":  3,
                                                "places":  3,
-                                               "cout":  2,
+                                               "cout":  4,
                                                "fumee":  0,
                                                "comptoir":  5,
                                                "rarete":  "rare",
@@ -622,13 +622,13 @@
                                                "ameliorationB":  "cout"
                                            },
                                            {
-                                               "reglage":  "deck modeste, 28 nov. (valeurs d'avant P6)",
+                                               "reglage":  "29 nov. (option b) : le piéton est lent et bon marché (avant 3 · 1 · 4 F)",
                                                "cle":  "messager",
                                                "nom":  "Messager",
                                                "type":  "road",
-                                               "vitesse":  3,
+                                               "vitesse":  1,
                                                "places":  1,
-                                               "cout":  4,
+                                               "cout":  1,
                                                "fumee":  0,
                                                "comptoir":  7,
                                                "rarete":  "commune",

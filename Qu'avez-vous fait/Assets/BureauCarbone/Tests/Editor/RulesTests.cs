@@ -713,9 +713,9 @@ namespace BureauCarbone.Tests
             var stats = e.transports.ToDictionary(c => c.cle, c => c.type + " " + c.vitesse + " " + c.places + " " + c.cout + " " + c.fumee);
             // deck modeste (28 nov. soir) : les valeurs d'avant P6, le messager revient
             Assert.AreEqual("road 2 1 2 0", stats["cavalier"]);
-            Assert.AreEqual("road 3 1 4 0", stats["messager"]);
+            Assert.AreEqual("road 1 1 1 0", stats["messager"], "29 nov. (option b) : le piéton");
             Assert.AreEqual("sea 1 4 3 0", stats["voilier"]);
-            Assert.AreEqual("road 1 3 2 0", stats["diligence"]);
+            Assert.AreEqual("road 3 3 4 0", stats["diligence"], "29 nov. (option b) : la calèche rouge");
             Assert.AreEqual("road 2 2 4 0", stats["malle"]);
             Assert.AreEqual("sea 2 4 2 2", stats["vapeur"]);
             Assert.AreEqual("rail 3 6 2 2", stats["train"]);
@@ -1183,7 +1183,7 @@ namespace BureauCarbone.Tests
         {
             var s = New1840();
             var agathe = Case(s, "D02");
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-anv-r")).Ok); // 2 jours : arrive mercredi
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-anv-r")).Ok); // 2 jours : arrive mercredi
             Assert.IsTrue(RouteBuilder.Board(s, agathe, s.Routes[0]).Ok);
             DayFlow.Evening(s);
             DayFlow.Night(s);
@@ -1200,8 +1200,8 @@ namespace BureauCarbone.Tests
         {
             var s = New1840();
             var agathe = Case(s, "D02");  // Gand
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r")).Ok);
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-gan-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("gan-ost-r")).Ok);
             var r = s.Routes[0];
             Assert.IsTrue(RouteBuilder.Board(s, agathe, r).Ok);
             Assert.AreEqual("gan", RouteBuilder.StopCity(r, agathe));
@@ -1235,7 +1235,7 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.LastTurn);
             var lucie = Case(s, "D27");   // Anvers, fenêtre 2
             var oscar = Case(s, "D28");   // Ostende
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-anv-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-anv-r")).Ok);
             Assert.IsTrue(RouteBuilder.Board(s, lucie, s.Routes[0]).Ok);
             Assert.IsTrue(WaitingRoom.ToBench(s, oscar).Ok);
             int waiting = s.Waiting.Count, refusedBefore = s.Refused;
@@ -1243,7 +1243,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(0, s.Waiting.Count, "plus personne n'attend");
             Assert.AreEqual(Issue.Refuse, s.Outcomes["D28"], "Oscar, sur le banc : refusé");
             Assert.AreEqual(waiting, s.Refused - refusedBefore, "tous ceux qui attendaient, banc et file compris");
-            Assert.AreEqual(1, s.Trips.Count, "Lucie est en route (diligence : 2 jours)");
+            Assert.AreEqual(1, s.Trips.Count, "Lucie est en route (messager : 2 jours)");
             DayFlow.Night(s);
             Assert.AreEqual(Phase.Deck, s.Phase, "vendredi : dernier réaménagement du deck avant 1960");
             Assert.AreEqual(Issue.ATemps, s.Outcomes["D27"], "arrivée vendredi, à l'heure (fenêtre 2 : jeudi ou vendredi)");
@@ -1258,9 +1258,9 @@ namespace BureauCarbone.Tests
             var s = New1840();
             SkipTo(s, 9);
             var oscar = Case(s, "D28");   // Ostende, fenêtre 2 : vendredi
-            // diligences Bruxelles–Gand (2 j) puis Gand–Ostende (2 j depuis P6) : arrivée le jour 21, en retard
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r")).Ok);
-            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("gan-ost-r")).Ok, "pas de limite de date pour prolonger");
+            // messagers (vitesse 1, 29 nov.) Bruxelles–Gand (2 j) puis Gand–Ostende (2 j depuis P6) : arrivée le jour 21, en retard
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("bru-gan-r")).Ok);
+            Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "messager"), s.Era.Troncon("gan-ost-r")).Ok, "pas de limite de date pour prolonger");
             Assert.IsTrue(RouteBuilder.Board(s, oscar, s.Routes[0]).Ok);
             DayFlow.Evening(s);
             DayFlow.Night(s);
