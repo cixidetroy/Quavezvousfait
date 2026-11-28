@@ -260,7 +260,7 @@ namespace BureauCarbone
                 if (!f.Ok) { lastWhy = f.Why; continue; }
                 int through = a.Route == null ? 0 : a.Route.Pax.Where(p => Stop(a.Route, p) == a.Route.Legs.Count).Sum(p => p.Places);
                 if (through + t.Places > card.Seats) { lastWhy = "plus de place sur le trajet"; continue; }
-                if (a.Route != null && Enumerable.Range(0, a.Route.Legs.Count).Any(i => Seats(a.Route, i) + t.Places > a.Route.Legs[i].Card.Seats))
+                if (a.Route != null && Enumerable.Range(0, a.Route.Legs.Count).Any(i => Seats(a.Route, i) + t.Places > a.Route.Legs[i].Seats))
                 { lastWhy = "plus de place sur le trajet"; continue; }
                 int arrival = f.Dep + f.Days - 1;
                 // jusqu'à sa ville d'abord ; puis l'arrivée la plus tôt ; puis le moins de tronçons
@@ -330,6 +330,15 @@ namespace BureauCarbone
             foreach (var l in r.Legs) { l.Dep = dep; dep += l.Days; }
         }
 
+        // 28 nov. (soir) : après une carte spéciale (Express, Réquisition, Raccourci), les jours des tronçons touchés sont refaits.
+        public static void Retime(Route r)
+        {
+            foreach (var l in r.Legs)
+                if (l.Boost != 0 || l.Shortcut)
+                    l.Days = Math.Max(1, LegDays(l.Edge.longueur, l.Card.Speed + l.Boost) - (l.Shortcut ? 1 : 0));
+            Recompute(r);
+        }
+
         // Deux morceaux qui se touchent (la fin de l'un est le début de l'autre, sans passager) n'en font plus qu'un.
         static void MergeTouching(GameState s)
         {
@@ -343,7 +352,7 @@ namespace BureauCarbone
                     if (b == null) continue;
                     // ceux qui vont au bout de « a » continueront sur « b » : il faut qu'ils y tiennent
                     int through = a.Pax.Where(p => Stop(a, p) == a.Legs.Count).Sum(p => p.Places);
-                    if (b.Legs.Any(l => l.Card.Seats < through)) continue;
+                    if (b.Legs.Any(l => l.Seats < through)) continue;
                     a.Legs.AddRange(b.Legs);
                     s.Routes.Remove(b);
                     Recompute(a);
@@ -484,7 +493,7 @@ namespace BureauCarbone
             int idx = Stop(r, t);
             for (int i = 0; i < idx; i++)
             {
-                int cap = r.Legs[i].Card.Seats;
+                int cap = r.Legs[i].Seats;
                 if (Seats(r, i) + t.Places > cap)
                     return new PaxFit { Why = r.Legs[i].Card.Name + " est plein (" + Places(cap) + ")" + (t.Places > 1 ? " : il en faut " + t.Places + ", le groupe part entier." : ".") };
             }

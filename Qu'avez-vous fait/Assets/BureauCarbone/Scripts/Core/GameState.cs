@@ -16,13 +16,27 @@ namespace BureauCarbone
 
         // Améliorations du jeudi (Mod.Vitesse, Cout, Places, Fumee), 2 au plus ; le même effet peut revenir.
         public readonly List<string> Mods = new List<string>();
+        // 28 nov. (soir) : la partie à laquelle la carte appartient (ses objets posés sur le bureau changent ses chiffres) ;
+        // les bonus du jour (Carnet de groupe, Chronomètre de poche), remis à 0 le soir.
+        public GameState Owner;
+        public int DaySeats, DaySpeed;
+        bool Has(string o) => Owner != null && Owner.HasObject(o);
+        public bool IsTrain => Kind == CardKind.Transport && T.type == "rail";
+        public bool IsSteam => Kind == CardKind.Transport && (T.type == "rail" || (T.type == "sea" && T.fumee > 0));   // trains et vapeurs
+        bool IsRoad => Kind == CardKind.Transport && T.type == "road";
+        bool IsSail => Kind == CardKind.Transport && T.type == "sea" && T.fumee == 0;
 
         public string Name => Kind == CardKind.Transport ? T.nom : Kind == CardKind.Action ? A.nom : Kind == CardKind.Suie ? "Suie" : "Prime";
         int ModCount(string m) => Mods.Count(x => x == m);
-        public int Cost => Kind == CardKind.Transport ? Math.Max(0, T.cout - ModCount(Mod.Cout)) : Kind == CardKind.Action ? A.cout : 0;
-        public int Speed => Kind == CardKind.Transport ? T.vitesse + ModCount(Mod.Vitesse) : 0;
-        public int Seats => Kind == CardKind.Transport ? T.places + ModCount(Mod.Places) : 0;
-        public int Smoke => Kind == CardKind.Transport ? Math.Max(0, T.fumee - ModCount(Mod.Fumee)) : 0;
+        public int Cost => Kind == CardKind.Transport ? Math.Max(0, T.cout - ModCount(Mod.Cout)
+                - (IsSteam && Has(Objet.ContratCharbon) ? 1 : 0) - (IsTrain && Has(Objet.Exclusivite) ? 1 : 0) + (IsRoad && Has(Objet.Exclusivite) ? 1 : 0))
+            : Kind == CardKind.Action ? A.cout : 0;
+        public int Speed => Kind == CardKind.Transport ? T.vitesse + ModCount(Mod.Vitesse) + DaySpeed
+            + (IsSail && Has(Objet.Boussole) ? 1 : 0) + (IsSteam && Has(Objet.Chaudiere) ? 1 : 0) : 0;
+        public int Seats => Kind == CardKind.Transport ? T.places + ModCount(Mod.Places) + DaySeats
+            + (IsRoad && Has(Objet.Harnais) ? 1 : 0) + (IsTrain && Has(Objet.Wagon) ? 2 : 0) : 0;
+        public int Smoke => Kind == CardKind.Transport ? Math.Max(0, T.fumee - ModCount(Mod.Fumee))
+            + (IsSteam && Has(Objet.Chaudiere) ? 1 : 0) + (IsTrain && Has(Objet.Wagon) ? 1 : 0) : 0;
         public bool Playable => Kind == CardKind.Transport || Kind == CardKind.Action;
 
         // Les 2 améliorations que propose la carte (vides pour une action ou une Suie).
@@ -73,6 +87,13 @@ namespace BureauCarbone
         public int Days;  // jours de trajet de ce tronçon
         public int Dep;   // jour de départ de ce tronçon
         public int Cost;
+        // 28 nov. (soir) : les cartes spéciales jouées sur ce tronçon
+        public int Boost;        // + vitesse (Express, Réquisition)
+        public int ExtraSeats;   // + places (Billet de groupe)
+        public int ExtraSmoke;   // + Suie au départ (Réquisition)
+        public bool NoSmoke;     // pas de Suie au départ (Charbon rationné)
+        public bool Shortcut;    // −1 jour (Raccourci)
+        public int Seats => (Card != null ? Card.Seats : 0) + ExtraSeats;
     }
 
     public class Route
@@ -155,7 +176,7 @@ namespace BureauCarbone
     }
 
     // Day : guichet ouvert ; Evening : le soir d'un jour ouvert ; Deck : le jeudi, réaménagement du deck ; End : fin de l'époque.
-    public enum Phase { Day, Evening, Deck, End }
+    public enum Phase { Day, Evening, Deck, End, Monday }   // Monday (28 nov. soir) : le lundi, avant le premier matin de la semaine
 
     public class Result
     {
@@ -285,7 +306,7 @@ namespace BureauCarbone
         public int StartMoney => Money - Ledger.Values.Sum();
 
         // Refonte de 1840 (essai 1) : la main du matin, les cartes gardées pour le lendemain (trombone).
-        public int HandSize => ChosenHand ? ReglageMain.Taille : Era.main > 0 ? Era.main : P.pioche;
+        public int HandSize => ChosenHand ? ReglageMain.Taille + (HasObject(Objet.GrandTiroir) ? 1 : 0) : Era.main > 0 ? Era.main : P.pioche;
         public readonly HashSet<Card> Kept = new HashSet<Card>();
         public IEnumerable<Card> FreeHand => Hand.Where(c => !CardUsed(c));
 
@@ -301,7 +322,7 @@ namespace BureauCarbone
         // Les cartes qu'on peut prendre ce matin : tout le deck jouable, sauf la main et les tickets en route.
         public IEnumerable<Card> Available => Deck.Where(c => c.Playable && !Hand.Contains(c) && !IsAway(c));
         // Cartes tirées au hasard ce matin : une par ReglageMain.SuieParHasard Suie, sans plafond (au plus la main entière).
-        public int RandomCount => Math.Min(HandSize, SuieCount / Math.Max(1, ReglageMain.SuieParHasard));
+        public int RandomCount => Math.Min(HandSize, SuieCount / Math.Max(1, HasObject(Objet.Brosse) ? 2 : ReglageMain.SuieParHasard));
         // La main complète : 5 cartes, ou moins s'il n'y a pas assez de cartes disponibles.
         public int HandTarget => Math.Min(HandSize, Hand.Count + Available.Count());
 
@@ -311,8 +332,8 @@ namespace BureauCarbone
         public IEnumerable<Traveler> Bench => Waiting.Where(t => t.OnBench);
         public bool CardUsed(Card c) => Routes.Any(r => r.Legs.Any(l => l.Card == c));
 
-        public Card MakeTransport(TransportData t) => new Card { Uid = NextUid(), Kind = CardKind.Transport, T = t };
-        public Card MakeAction(ActionData a) => new Card { Uid = NextUid(), Kind = CardKind.Action, A = a };
+        public Card MakeTransport(TransportData t) => new Card { Uid = NextUid(), Kind = CardKind.Transport, T = t, Owner = this };
+        public Card MakeAction(ActionData a) => new Card { Uid = NextUid(), Kind = CardKind.Action, A = a, Owner = this };
         public Card MakeSuie() => new Card { Uid = NextUid(), Kind = CardKind.Suie };
         public Card MakePrime(string from) => new Card { Uid = NextUid(), Kind = CardKind.Prime, From = from };
 
@@ -410,8 +431,20 @@ namespace BureauCarbone
 
         // Une ligne du lundi n'existe pas avant son lundi (ni sur la carte, ni pour poser un ticket) ; une ligne à acheter existe,
         // mais reste fermée tant qu'elle n'est pas achetée. Les deux, une fois ouvertes, sont dans Upgrades.
-        public bool EdgeExists(TronconData e) => e.lundi <= 0 || Upgrades.Contains(e.cle);
-        public bool EdgeOpen(TronconData e) => (e.amelioration <= 0 && e.lundi <= 0) || Upgrades.Contains(e.cle);
+        public bool EdgeExists(TronconData e) => (e.lundi <= 0 && e.lundiAchat <= 0) || Upgrades.Contains(e.cle);
+        public bool EdgeOpen(TronconData e) => (e.amelioration <= 0 && e.lundi <= 0 && e.lundiAchat <= 0) || Upgrades.Contains(e.cle);
+
+        // ---- le lundi et le vendredi (28 nov. soir, Core/Boutique.cs)
+        public readonly List<string> Objects = new List<string>();                  // les objets posés sur le bureau, dans l'ordre d'achat
+        public readonly Dictionary<string, int> ObjectUsed = new Dictionary<string, int>(); // objet « une fois par jour » → jour d'usage
+        public bool HasObject(string o) => Objects.Contains(o);
+        public bool ObjectReady(string o) => HasObject(o) && !(ObjectUsed.TryGetValue(o, out var d) && d == Day);
+        public readonly List<Proposal> Proposals = new List<Proposal>();             // les 3 propositions du lundi ou du vendredi
+        public AmeliorationData PendingUpgrade;                                      // achetée, le joueur choisit son ticket
+        public bool WeekSmoked;                                                      // un départ a fumé cette semaine (Balance)
+        public readonly List<string> Purchases = new List<string>();                 // « Caisse en fer : −10 F » (le registre)
+        public List<CasData> Tomorrow;                                               // Courrier de la veille : les cas du lendemain
+
     }
 
     // « Choisir sa main » (28 nov., 1840, réglage d'époque mainChoisie) : les valeurs de la règle, à un seul endroit.

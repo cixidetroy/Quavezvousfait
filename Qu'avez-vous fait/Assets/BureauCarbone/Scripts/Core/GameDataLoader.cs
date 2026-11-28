@@ -10,7 +10,7 @@ namespace BureauCarbone
     {
         static readonly string[] Types = { "road", "rail", "sea", "air", "tram", "space", "gallery" };
         static readonly string[] Signals = { "", "rapide-suie", "epure-polluant", "propre-epure", "etranger", "international-rentable", "partage", "partage-interieur", "air", "tram", "dossiers" };
-        static readonly string[] Effects = { "draw", "peek", "clean", "plant", "calm", "delay", "express" };
+        static readonly string[] Effects = { "draw", "peek", "clean", "plant", "calm", "delay", "express", "rappel", "vitesse", "groupe", "raccourci", "requisition", "rationne" };
 
         // vide = pas encore donnée (comptée comme commune)
         static bool Rarete(string r) => string.IsNullOrEmpty(r) || r == "commune" || r == "peu commune" || r == "rare";

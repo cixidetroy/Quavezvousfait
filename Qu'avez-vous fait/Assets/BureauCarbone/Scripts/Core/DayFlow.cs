@@ -52,7 +52,9 @@ namespace BureauCarbone
                 var c = MakeCard(s, top);
                 if (c != null) { s.Deck.Add(c); if (!s.ChosenHand) s.Draw.Add(c); } // on pioche par la fin : c'est la première carte tirée
             }
-            s.Money = s.P.argentDepart;
+            s.Money = s.Era.argentDepart >= 0 ? s.Era.argentDepart : s.P.argentDepart;
+            // 28 nov. (soir) : la partie commence par le lundi de la semaine 1 (les achats), puis le premier matin
+            if (Boutique.On(s) && s.IsLineDay(s.Day - 1)) { s.Day--; Boutique.OpenMonday(s); return; }
             Morning(s);
         }
 
@@ -119,7 +121,7 @@ namespace BureauCarbone
             foreach (var o in prev.Outcomes) s.History[prev.Era.id + ":" + (prev.Era.cas.Find(c => c.cle == o.Key)?.id ?? o.Key)] = o.Value;
             foreach (var a in prev.ArcStates) s.History[prev.Era.id + ":arc:" + a.Key] = a.Value;
             // les lignes ouvertes restent sur la carte
-            foreach (var e in prev.Era.troncons.Where(x => (x.amelioration > 0 || x.lundi > 0) && prev.EdgeOpen(x)))
+            foreach (var e in prev.Era.troncons.Where(x => (x.amelioration > 0 || x.lundi > 0 || x.lundiAchat > 0) && prev.EdgeOpen(x)))
             {
                 var same = era.Troncon(e.cle);
                 if (same != null) { s.Upgrades.Add(e.cle); continue; }
@@ -138,7 +140,8 @@ namespace BureauCarbone
                         var t = era.transports.Find(x => x.cle == key);
                         if (t == null) continue; // pas de correspondance dans ce monde
                         n = s.MakeTransport(t);
-                        n.Mods.AddRange(c.Mods);
+                        // 28 nov. (soir) : l'amélioration suit son ticket ; « moins de fumée » sur un transport qui ne fume pas disparaît
+                        n.Mods.AddRange(c.Mods.Where(md => md != Mod.Fumee || t.fumee > 0));
                         break;
                     }
                     case CardKind.Action: n = s.MakeAction(era.actions.Find(a => a.cle == c.A.cle) ?? c.A); break;
@@ -207,6 +210,7 @@ namespace BureauCarbone
         {
             s.Phase = Phase.Day;
             s.Cash(Caisse.Matin, s.P.argentMatin);
+            if (s.HasObject(Objet.CaisseFer)) s.Cash(Caisse.Matin, 2);   // 28 nov. (soir) : la caisse en fer
             s.ExpressNext = false;
             s.CalmTonight = false;
             s.BenchBonus = 0;
@@ -328,6 +332,8 @@ namespace BureauCarbone
             if (s.Phase != Phase.Day || card == null || card.Kind != CardKind.Action || !s.Hand.Contains(card)) return Result.No(null);
             if (s.FreeMoney < card.Cost) return Result.No("Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F).");
             if (s.Peek.Count > 0) return Result.No("Choisis d’abord la carte du Télégraphe.");
+            if (Boutique.OnRoute(card)) return Result.No(card.Name + " : clique ensuite le véhicule d’un trajet posé aujourd’hui.");
+            if (card.A.effet == "rappel") return Boutique.Recall(s, card);
             string msg;
             switch (card.A.effet)
             {
@@ -397,6 +403,7 @@ namespace BureauCarbone
         {
             s.Cash(Caisse.Actions, -card.Cost);
             s.Hand.Remove(card);
+            if (card.A != null && card.A.usageUnique) { s.Remove(card); return; }   // 28 nov. (soir) : usage unique
             if (!s.ChosenHand) s.Discard.Add(card);
         }
 
@@ -436,6 +443,11 @@ namespace BureauCarbone
             s.Hand.RemoveAll(c => !stay.Contains(c));
             s.Kept.Clear();
             s.Phase = Phase.Evening;
+            foreach (var c in s.Deck) { c.DaySeats = 0; c.DaySpeed = 0; }
+            // 28 nov. (soir) : le courrier de la veille, les cas du prochain jour ouvert tirés dès ce soir
+            s.Tomorrow = null;
+            int nextTurn = s.Turn + 1;
+            if (s.HasObject(Objet.Courrier) && !s.LastTurn && TirageData.Actif(s.Era)) s.Tomorrow = WaitingRoom.Draw(s, nextTurn);
             s.ShopOpen = false;
             s.Shop.Clear();
             if (!HasCalendar(s) && !s.LastTurn) OpenShop(s);
@@ -515,7 +527,8 @@ namespace BureauCarbone
                 {
                     // main choisie : le ticket part avec son véhicule et revient le matin qui suit son arrivée
                     if (s.Hand.Remove(l.Card)) { if (s.ChosenHand) s.Away[l.Card] = BackDayOf(r, l.Card); else s.Discard.Add(l.Card); }
-                    int suie = smoked.Add(l.Card) ? l.Card.Smoke * s.P.suieParFumee : 0;
+                    int suie = l.NoSmoke ? 0 : (smoked.Add(l.Card) ? l.Card.Smoke * s.P.suieParFumee : 0) + l.ExtraSmoke;
+                    if (suie > 0) s.WeekSmoked = true;
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
                     routeSuie += suie;
@@ -632,7 +645,7 @@ namespace BureauCarbone
         }
 
         // Améliorations : une ligne (Bruxelles–Liège en 1840…) qui n'existe qu'une fois achetée. Prix provisoire.
-        public static IEnumerable<TronconData> UpgradesForSale(GameState s) => s.Era.troncons.Where(e => e.amelioration > 0 && !s.Upgrades.Contains(e.cle));
+        public static IEnumerable<TronconData> UpgradesForSale(GameState s) => s.Era.troncons.Where(e => e.amelioration > 0 && e.lundiAchat <= 0 && !s.Upgrades.Contains(e.cle));
 
         // ---------------------------------------------------------------- le jeudi : l'atelier du deck (deck de 1840, 23 nov.)
 
@@ -721,6 +734,8 @@ namespace BureauCarbone
         {
             if (s.Phase == Phase.Evening && s.IsDeckDay(s.Day + 1)) return s.Day + 1;
             int next = s.NextOpenDay(s.Day);
+            // 28 nov. (soir) : depuis le vendredi, on s'arrête au lundi des achats
+            if (Boutique.On(s) && s.Phase == Phase.Deck && next > 0 && s.IsLineDay(next - 1) && next - 1 > s.Day) return next - 1;
             if (next > 0) return next;
             return Math.Max(s.Day, s.Trips.Count > 0 ? s.Trips.Max(t => t.ArrivalDay) : s.Day);
         }
@@ -733,6 +748,7 @@ namespace BureauCarbone
         // Puis : le matin d'un jour ouvert, le jeudi du deck, ou la fin de l'époque. s.Night garde ce qui s'est passé.
         public static void Night(GameState s)
         {
+            if (s.Phase == Phase.Monday) { Boutique.OpenWeek(s); return; }   // 28 nov. (soir) : depuis le lundi, la semaine s'ouvre
             if (s.Phase != Phase.Evening && s.Phase != Phase.Deck) return;
             int target = NightTarget(s);
             s.ShopOpen = false;
@@ -742,6 +758,20 @@ namespace BureauCarbone
             s.Shop.Clear();
             s.Night.Clear();
             s.NewLines.Clear();
+            if (s.Phase == Phase.Deck) Boutique.SettlePending(s);
+            s.Proposals.Clear();
+            PassDays(s, target);
+            if (ending) { Finish(s); return; }
+            if (Boutique.On(s) && s.IsLineDay(s.Day)) { Boutique.OpenMonday(s); return; }   // 28 nov. (soir) : le lundi des achats
+            if (s.IsOpen(s.Day)) { Morning(s); return; }
+            s.Phase = Phase.Deck; // le jeudi : l'atelier du deck (on n'achète plus de cartes)
+            if (Boutique.On(s)) Boutique.OpenFriday(s);   // 28 nov. (soir) : le vendredi des achats, à la place de l'atelier
+            else OpenWorkshop(s);
+        }
+
+        // Les jours passent un par un jusqu'à « target » : le banc, les arrivées des jours fermés, les lignes gratuites du lundi.
+        public static void PassDays(GameState s, int target)
+        {
             while (s.Day < target)
             {
                 WaitingRoom.Night(s);
@@ -750,10 +780,6 @@ namespace BureauCarbone
                 // le lundi : une ligne s'ouvre pour la semaine qui commence
                 if (s.IsLineDay(s.Day)) OpenLines(s, s.WeekOf(s.Turn + 1));
             }
-            if (ending) { Finish(s); return; }
-            if (s.IsOpen(s.Day)) { Morning(s); return; }
-            s.Phase = Phase.Deck; // le jeudi : l'atelier du deck (on n'achète plus de cartes)
-            OpenWorkshop(s);
         }
 
         // Après le dernier jour et l'arrivée de tous les trajets. Par sécurité, ce qui resterait est clos.

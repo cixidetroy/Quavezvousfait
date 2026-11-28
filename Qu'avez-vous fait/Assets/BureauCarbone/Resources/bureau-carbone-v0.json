@@ -63,6 +63,37 @@
                          "trajetsRestent":  false,
                          "mainChoisie":  true,
                          "unTronconParTicket":  true,
+                         "lundiVendredi":  true,
+                         "sansPrimes":  true,
+                         "argentDepart":  15,
+                         "objetsLundi":  2,
+                         "prixRamoneur":  10,
+                         "reglageLundiVendredi":  "lundi-vendredi, 28 nov. : argent de départ, objets du lundi, améliorations et cartes spéciales du vendredi, ramoneur (prix de départ, à tester)",
+                         "objets":  [
+                                        { "cle": "brosse_ramoneur", "nom": "Brosse de ramoneur", "fichier": "brosse_ramoneur", "texte": "Il faut 2 Suie (au lieu d’1) pour un ticket tiré au hasard.", "prix": 12, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "fougere", "nom": "Fougère en pot", "fichier": "fougere", "texte": "Chaque vendredi, −1 Suie.", "prix": 10, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "piece_porte_bonheur", "nom": "Pièce porte-bonheur", "fichier": "piece_porte_bonheur", "texte": "Une fois par matin : un ticket tiré au hasard repart, un autre est tiré.", "prix": 8, "parJour": true, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "balance", "nom": "Balance du comptable", "fichier": "balance", "texte": "Une semaine sans aucun départ qui fume : −2 Suie le vendredi.", "prix": 8, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "grand_tiroir", "nom": "Grand tiroir", "fichier": "grand_tiroir", "texte": "La main passe à 6 tickets.", "prix": 15, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "indicateur_horaires", "nom": "Indicateur des horaires", "fichier": "indicateur_horaires", "texte": "Une fois par jour : échanger un ticket de la main (pas encore posé) contre un ticket libre du casier.", "prix": 10, "parJour": true, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "courrier_veille", "nom": "Courrier de la veille", "fichier": "courrier_veille", "texte": "Le soir, on voit les fiches des voyageurs du lendemain.", "prix": 8, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "carnet_groupe", "nom": "Carnet de groupe", "fichier": "carnet_groupe", "texte": "Une fois par jour : clic sur le carnet, puis sur un ticket de la main : +1 place pour la journée.", "prix": 10, "parJour": true, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "chronometre", "nom": "Chronomètre de poche", "fichier": "chronometre", "texte": "Une fois par jour : clic sur le chronomètre, puis sur un ticket qui ne fume pas : +1 vitesse pour la journée.", "prix": 10, "parJour": true, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "harnais", "nom": "Harnais renforcé", "fichier": "harnais", "texte": "Tous les transports de route : +1 place.", "prix": 12, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "boussole", "nom": "Boussole marine", "fichier": "boussole", "texte": "Tous les voiliers : +1 vitesse.", "prix": 8, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "caisse_fer", "nom": "Caisse en fer", "fichier": "caisse_fer", "texte": "+2 F chaque matin de jeu.", "prix": 10, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "chaudiere", "nom": "Chaudière neuve", "fichier": "chaudiere", "texte": "Trains et vapeurs : +1 vitesse, mais +1 Suie à chaque départ.", "prix": 8, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "contrat_charbon", "nom": "Contrat de charbon", "fichier": "contrat_charbon", "texte": "Trains et vapeurs : −1 F de frais.", "prix": 6, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "wagon", "nom": "Wagon supplémentaire", "fichier": "wagon", "texte": "Trains : +2 places, mais +1 Suie à chaque départ.", "prix": 8, "parJour": false, "reglage": "lundi-vendredi, 28 nov." },
+                                        { "cle": "exclusivite", "nom": "Exclusivité ferroviaire", "fichier": "exclusivite", "texte": "Trains −1 F, transports de route +1 F.", "prix": 6, "parJour": false, "reglage": "lundi-vendredi, 28 nov." }
+                                    ],
+                         "ameliorations":  [
+                                               { "mod": "vitesse", "nom": "Vitesse améliorée", "macaron": "macaron_vitesse", "texte": "+1 vitesse, pour un ticket.", "prix": 8, "trainsEtVapeurs": false, "reglage": "lundi-vendredi, 28 nov." },
+                                               { "mod": "places", "nom": "Capacité augmentée", "macaron": "macaron_places", "texte": "+1 place, pour un ticket.", "prix": 8, "trainsEtVapeurs": false, "reglage": "lundi-vendredi, 28 nov." },
+                                               { "mod": "cout", "nom": "Entretien optimisé", "macaron": "macaron_frais", "texte": "−1 F de frais, pour un ticket.", "prix": 8, "trainsEtVapeurs": false, "reglage": "lundi-vendredi, 28 nov." },
+                                               { "mod": "fumee", "nom": "Combustion améliorée", "macaron": "macaron_fumee", "texte": "−1 Suie à chaque départ, pour un train ou un vapeur.", "prix": 8, "trainsEtVapeurs": true, "reglage": "lundi-vendredi, 28 nov." }
+                                           ],
+                         "speciales":  [ "telegraphe", "express", "billet_groupe", "raccourci", "requisition", "charbon_rationne" ],
                          "comptoirEntier":  true,
                          "style1840":  "illustre",
                         "titre":  "Agence Vandermeulen · Bruxelles",
@@ -334,7 +365,37 @@
                                              "points":  [
 
                                                         ],
-                                             "amelioration":  8
+                                             "amelioration":  12,
+                                             "lundiAchat":  2,
+                                             "reglage":  "lundi-vendredi, 28 nov. : ligne du lundi, semaine 2 (avant : 8 F le soir)"
+                                         },
+                                         {
+                                             "reglage":  "lundi-vendredi, 28 nov. : ligne du lundi, semaine 1",
+                                             "cle":  "gan-ost-s",
+                                             "a":  "gan",
+                                             "b":  "ost",
+                                             "type":  "sea",
+                                             "longueur":  3,
+                                             "decalage":  -8,
+                                             "points":  [
+
+                                                        ],
+                                             "amelioration":  10,
+                                             "lundiAchat":  1
+                                         },
+                                         {
+                                             "reglage":  "lundi-vendredi, 28 nov. : ligne du lundi, semaine 3",
+                                             "cle":  "anv-ost-s",
+                                             "a":  "anv",
+                                             "b":  "ost",
+                                             "type":  "sea",
+                                             "longueur":  2,
+                                             "decalage":  0,
+                                             "points":  [
+
+                                                        ],
+                                             "amelioration":  10,
+                                             "lundiAchat":  3
                                          },
                                          {
                                              "cle":  "bru-nam-r",
@@ -632,11 +693,13 @@
                                         {
                                             "cle":  "telegraphe",
                                             "nom":  "Télégraphe",
-                                            "effet":  "peek",
-                                            "texte":  "Regarde 2 cartes de ta pioche, garde-en 1.",
+                                            "effet":  "rappel",
+                                            "texte":  "Un véhicule en route revient tout de suite : son ticket entre dans ta main. Le voyage continue.",
                                             "cout":  0,
-                                            "comptoir":  3,
-                                            "rarete":  "commune"
+                                            "comptoir":  2,
+                                            "rarete":  "commune",
+                                            "usageUnique":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov. (avant : regarde 2 cartes de ta pioche, garde-en 1)"
                                         },
                                         {
                                             "cle":  "ramoneur",
@@ -645,7 +708,9 @@
                                             "texte":  "Retire une Suie de ton deck, pour toujours.",
                                             "cout":  2,
                                             "comptoir":  4,
-                                            "rarete":  "rare"
+                                            "rarete":  "rare",
+                                            "desactivee":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov. : plus proposée (le ramoneur du vendredi la remplace)"
                                         },
                                         {
                                             "cle":  "portevoix",
@@ -654,16 +719,64 @@
                                             "texte":  "Une personne peut arriver un jour plus tard.",
                                             "cout":  2,
                                             "comptoir":  4,
-                                            "rarete":  "peu commune"
+                                            "rarete":  "peu commune",
+                                            "desactivee":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov. : plus proposée"
                                         },
                                         {
                                             "cle":  "express",
                                             "nom":  "Express",
-                                            "effet":  "express",
-                                            "texte":  "Le prochain tronçon que tu poses : vitesse +1.",
+                                            "effet":  "vitesse",
+                                            "texte":  "+1 vitesse pour un trajet posé aujourd’hui.",
                                             "cout":  0,
                                             "comptoir":  3,
-                                            "rarete":  "peu commune"
+                                            "rarete":  "peu commune",
+                                            "usageUnique":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov. (avant : le prochain tronçon posé)"
+                                        },
+                                        {
+                                            "cle":  "billet_groupe",
+                                            "nom":  "Billet de groupe",
+                                            "effet":  "groupe",
+                                            "texte":  "+2 places pour un trajet posé aujourd’hui.",
+                                            "cout":  0,
+                                            "comptoir":  3,
+                                            "rarete":  "commune",
+                                            "usageUnique":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov."
+                                        },
+                                        {
+                                            "cle":  "raccourci",
+                                            "nom":  "Raccourci",
+                                            "effet":  "raccourci",
+                                            "texte":  "Un tronçon de route d’un trajet posé aujourd’hui : un jour de moins (1 jour au moins).",
+                                            "cout":  0,
+                                            "comptoir":  3,
+                                            "rarete":  "commune",
+                                            "usageUnique":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov. (Sophie : −1 jour sur un tronçon de route)"
+                                        },
+                                        {
+                                            "cle":  "requisition",
+                                            "nom":  "Réquisition",
+                                            "effet":  "requisition",
+                                            "texte":  "Un train ou un vapeur posé aujourd’hui : +2 vitesse, mais +2 Suie.",
+                                            "cout":  0,
+                                            "comptoir":  2,
+                                            "rarete":  "commune",
+                                            "usageUnique":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov."
+                                        },
+                                        {
+                                            "cle":  "charbon_rationne",
+                                            "nom":  "Charbon rationné",
+                                            "effet":  "rationne",
+                                            "texte":  "Un départ de train ou de vapeur ne produit aucune Suie.",
+                                            "cout":  0,
+                                            "comptoir":  4,
+                                            "rarete":  "commune",
+                                            "usageUnique":  true,
+                                            "reglage":  "lundi-vendredi, 28 nov."
                                         }
                                     ],
                         "service":  {

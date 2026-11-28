@@ -142,6 +142,16 @@ namespace BureauCarbone
         public bool mainChoisie;
         // 28 nov. (soir) : un ticket ne se pose que sur un seul tronçon ; la vitesse ne donne plus que les jours du tronçon.
         public bool unTronconParTicket;
+        // 28 nov. (soir, « le lundi, le vendredi et l'argent ») : le lundi, on achète des objets et la ligne de la semaine ; le
+        // vendredi, une carte spéciale, une amélioration ou un ramonage (à la place de l'atelier). Voir Core/Boutique.cs.
+        public bool lundiVendredi;
+        public bool sansPrimes;          // plus de bonus à l'heure (Sophie, 28 nov.) : Prime = 0
+        public int argentDepart = -1;    // F au début de la partie dans cette époque ; -1 : parametres.argentDepart
+        public int objetsLundi = 2;      // objets proposés chaque lundi
+        public int prixRamoneur = 10;    // le ramoneur du vendredi : −1 Suie
+        public List<ObjetData> objets = new List<ObjetData>();
+        public List<AmeliorationData> ameliorations = new List<AmeliorationData>();
+        public List<string> speciales = new List<string>();   // les cartes spéciales proposées le vendredi (clés d'actions)
         // A : toute la journée au comptoir. Tous les bordereaux côte à côte, « Attendez un peu » retiré ; le soir, ceux qui ne
         // peuvent plus arriver à l'heure partent (refusés), les autres restent pour le lendemain.
         public bool comptoirEntier;
@@ -300,6 +310,7 @@ namespace BureauCarbone
         public float decalageIllustre;
         public int amelioration;   // > 0 : ligne à acheter au comptoir, à ce prix
         public int lundi;          // > 0 : ligne du lundi (26 nov.), ouverte le lundi de cette semaine, gratuite ; avant, elle n'existe pas
+        public int lundiAchat;     // > 0 (28 nov. soir) : ligne proposée à l'achat le lundi de cette semaine (prix : amelioration) ; pas achetée : elle n'existe pas
 
         public string Autre(string ville) => a == ville ? b : (b == ville ? a : null);
         public bool Touche(string ville) => a == ville || b == ville;
@@ -359,6 +370,8 @@ namespace BureauCarbone
         public string texte;
         public int cout, comptoir;
         public string rarete;
+        public bool usageUnique;   // 28 nov. (soir) : carte spéciale ; jouée, elle quitte le deck
+        public bool desactivee;    // 28 nov. (soir) : ancienne carte action, plus proposée (code gardé)
     }
 
     [Serializable]

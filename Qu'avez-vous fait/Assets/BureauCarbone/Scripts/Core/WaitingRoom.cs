@@ -13,11 +13,13 @@ namespace BureauCarbone
         public static void Morning(GameState s)
         {
             int turn = s.Turn;
-            var today = TirageData.Actif(s.Era) ? Draw(s, turn) : s.Era.cas.Where(c => c.jour == turn && c.Present(s.Variants)).ToList();
+            // 28 nov. (soir) : le courrier de la veille a déjà tiré les cas du jour hier soir
+            var today = s.Tomorrow ?? (TirageData.Actif(s.Era) ? Draw(s, turn) : s.Era.cas.Where(c => c.jour == turn && c.Present(s.Variants)).ToList());
+            s.Tomorrow = null;
             foreach (var c in today)
             {
                 s.Presented[c.cle] = turn;
-                var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = c.Echeance(s.Day) };
+                var t = new Traveler { Uid = s.NextUid(), Cas = c, Prime = s.Era.sansPrimes ? 0 : c.prime, Arrived = s.Day, Delai = c.Echeance(s.Day) };
                 s.Waiting.Add(t);
                 s.AssignFace(t);
             }
