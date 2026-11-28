@@ -160,12 +160,18 @@ namespace BureauCarbone.Tests
             Assume.That(RouteBuilder.OfferFor(s, tele, marie).Ok);
             var note = v.FindByName("Carte Cavalier")?.Find("Note pour le voyageur");
             Assert.IsNotNull(note, "le ticket dit ce qu'il ferait pour Marie");
-            StringAssert.StartsWith("arrive ", note.GetComponentInChildren<UnityEngine.UI.Text>().text);
+            StringAssert.Contains(" soir", note.GetComponentInChildren<UnityEngine.UI.Text>().text);   // « Anvers · mardi soir »
             UiFlowTests.Shot("souris-4a-tickets-pour-marie");
             for (int i = 0; i < 3; i++) yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
             Assert.AreEqual(2, s.Routes.Count, "le cavalier est posé d'un clic");
             Assert.AreEqual(marie.Ville, s.Routes[1].End, "jusqu'à la ville de Marie");
+            // 28 nov. (soir) : elle ne monte pas toute seule ; un clic sur le véhicule la fait monter
+            Assert.IsFalse(s.Routes[1].Pax.Contains(marie), "Marie ne monte pas toute seule");
+            yield return null;
+            var veh = v.FindByName("Véhicule du trajet " + s.Routes[1].Id);
+            Assert.IsNotNull(veh, "le véhicule du cavalier est sur la carte");
+            yield return Click(GameView.ScreenCenter(veh));
             Assert.IsTrue(s.Routes[1].Pax.Contains(marie), "et Marie est montée");
             UiFlowTests.Shot("souris-4b-un-clic");
             while (v.Busy) yield return null; // la petite séquence quand la voyageuse monte
@@ -242,13 +248,13 @@ namespace BureauCarbone.Tests
             s.Deck.Add(cav); s.Hand.Add(cav);
             s.Money += 20;
             // un voyageur que le cavalier peut emmener (les cas du jour sont tirés au hasard : sinon, on en fait venir un)
-            var t = s.Waiting.FirstOrDefault(x => x.Ville != "bru" && RouteBuilder.OfferFor(s, cav, x).Ok);
+            var t = s.Waiting.FirstOrDefault(x => x.Ville != "bru" && Full(RouteBuilder.OfferFor(s, cav, x)));
             foreach (var c in s.Era.cas.Where(x => x.ville != "bru"))
             {
                 if (t != null) break;
                 var nx = new Traveler { Uid = s.NextUid(), Cas = c, Prime = c.prime, Arrived = s.Day, Delai = c.Echeance(s.Day) };
                 s.Waiting.Add(nx);
-                if (RouteBuilder.OfferFor(s, cav, nx).Ok) t = nx; else s.Waiting.Remove(nx);
+                if (Full(RouteBuilder.OfferFor(s, cav, nx))) t = nx; else s.Waiting.Remove(nx);
             }
             Assert.IsNotNull(t, "un voyageur que le cavalier peut emmener");
             WaitingRoom.Call(s, t);
@@ -272,7 +278,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, s.Routes.Count, "le trajet est posé");
             var dragged = s.Routes[0].Legs.Select(l => l.Edge.cle).ToList();
             Assert.AreEqual(t.Ville, s.Routes[0].End, "jusqu'à la ville du voyageur");
-            Assert.IsTrue(s.Routes[0].Pax.Contains(t), "le voyageur choisi est monté");
+            Assert.IsFalse(s.Routes[0].Pax.Contains(t), "28 nov. (soir) : le voyageur ne monte pas tout seul");
             // (la main peut avoir deux Cavaliers : on suit celui que le trajet a pris)
             var usedCard = s.Routes[0].Legs[0].Card;
             Assert.AreEqual("cavalier", usedCard.T.cle, "c'est un cavalier qui est posé");
@@ -280,6 +286,10 @@ namespace BureauCarbone.Tests
             // le véhicule roule jusqu'à sa place, le voyageur monte (animations en temps réel)
             for (float t1 = Time.unscaledTime; Time.unscaledTime - t1 < 2f || v.Busy;) yield return null;
             Assert.IsNotNull(v.FindByName("Véhicule du trajet " + s.Routes[0].Id), "le véhicule est sur son trajet");
+            // le joueur le fait monter : un clic sur le véhicule (le voyageur choisi)
+            yield return Click(GameView.ScreenCenter(v.FindByName("Véhicule du trajet " + s.Routes[0].Id)));
+            Assert.IsTrue(s.Routes[0].Pax.Contains(t), "un clic sur le véhicule : le voyageur choisi monte");
+            while (v.Busy) yield return null;
 
             // 2. on retire le trajet (clic droit sur son véhicule : le ticket revient dans la main), puis un clic sur le ticket
             yield return RightClick(v.MapToScreen(VehicleSpot(s, s.Routes[0])));
@@ -291,9 +301,15 @@ namespace BureauCarbone.Tests
             yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
             Assert.AreEqual(1, s.Routes.Count, "un clic pose le même ticket");
             CollectionAssert.AreEqual(dragged, s.Routes[0].Legs.Select(l => l.Edge.cle).ToList(), "même trajet par le glisser et par le clic");
+            Assert.IsFalse(s.Routes[0].Pax.Contains(t), "posé, mais pas encore monté");
+            yield return null;
+            yield return Click(GameView.ScreenCenter(v.FindByName("Véhicule du trajet " + s.Routes[0].Id)));
             Assert.IsTrue(s.Routes[0].Pax.Contains(t));
             while (v.Busy) yield return null;
         }
+
+        // une offre qui va jusqu'à sa ville (pas une étape : un ticket par tronçon, 28 nov.)
+        static bool Full(TicketOffer o) => o != null && o.Ok && !o.Partial;
 
         IEnumerator RightClick(Vector2 at)
         {

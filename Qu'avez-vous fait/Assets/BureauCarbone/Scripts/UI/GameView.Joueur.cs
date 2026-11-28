@@ -74,7 +74,9 @@ namespace BureauCarbone
             if (!o.Ok && dimIfImpossible) DimTicket(ticket, Reglages.TicketImpossibleOpacite);
         }
 
-        // Un clic sur un ticket possible : le plus court chemin jusqu'à la ville du voyageur choisi, et il monte.
+        // Un clic sur un ticket possible : il se pose sur le chemin vers la ville du voyageur choisi (jusqu'à sa ville, ou
+        // une étape). 28 nov. : le voyageur ne monte plus tout seul ; le joueur le fait monter (glisser son bordereau sur le
+        // trajet, ou cliquer sur le véhicule).
         void PlaceForChosen(Card c)
         {
             if (!Playing) return;
@@ -84,15 +86,8 @@ namespace BureauCarbone
             PreviewOffer(null, null);
             var path = o.Fit.Path.ToList();
             nopeCard = c;
-            int? gain0 = GainBefore(o.Fit.Route);
-            var res = RouteBuilder.PlaceFor(s, c, t);
-            if (res.Ok)
-            {
-                foreach (var e in path) InkTap(e);
-                if (!s.Waiting.Contains(t)) pendingBoard = t;
-                selPax = null;
-                NoteBoarded(s.Routes.FirstOrDefault(r => r.Pax.Contains(t)), gain0);
-            }
+            var res = RouteBuilder.PlaceOffer(s, c, t);
+            if (res.Ok) foreach (var e in path) InkTap(e);
             Apply(res);
         }
 

@@ -1988,13 +1988,9 @@ namespace BureauCarbone
         Result PlaceOn(Card card, CityTarget t)
         {
             if (t.Locked) return Result.No("La ligne " + s.Era.NomVille(t.Edge.a) + "–" + s.Era.NomVille(t.Edge.b) + " n’existe pas encore : elle s’achète le vendredi (" + t.Edge.amelioration + " F).");
-            var front = WaitingRoom.Counter(s);
-            var r = RouteBuilder.PlaceAndBoard(s, card, t.Fit);
-            if (r.Ok)
-            {
-                foreach (var e in t.Fit.Path) InkTap(e);
-                if (front != null && !s.Waiting.Contains(front)) { pendingBoard = front; pendingWarn = front; }   // la personne du guichet est montée toute seule
-            }
+            // 28 nov. : la pose seule ; le joueur fait monter le voyageur ensuite (bordereau glissé, ou clic sur le véhicule)
+            var r = RouteBuilder.PlaceFit(s, card, t.Fit);
+            if (r.Ok) foreach (var e in t.Fit.Path) InkTap(e);
             return r;
         }
 
