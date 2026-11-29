@@ -314,23 +314,29 @@ namespace BureauCarbone
 
         // ---------------------------------------------------------------- « Embarquer les passagers » (29 nov.)
 
-        // En bas à gauche de la carte : un clic fait monter chaque voyageur qui n'a qu'un seul trajet possible jusqu'à sa ville, à
-        // l'heure (RouteBuilder.BoardObvious). Pâli s'il n'y a personne ; au survol, combien monteront.
+        // Un clic fait monter chaque voyageur qui n'a qu'un seul trajet possible jusqu'à sa ville, à l'heure
+        // (RouteBuilder.BoardObvious). 29 nov. (Sophie) : c'est la montre à gousset du comptoir, sans texte ; elle bat doucement
+        // quand quelqu'un peut monter ; au survol, ce qu'elle fait et combien monteront.
+        bool BoardWatch => s != null && s.Phase == Phase.Day && s.Routes.Count > 0;
+
         void IlBoardAllButton()
         {
-            if (s.Phase != Phase.Day || s.Routes.Count == 0) return;
+            if (!BoardWatch) return;
             int n = RouteBuilder.ObviousBoardings(s).Count;
-            float bw = 300, bh = 46;
-            var btn = UIKit.Place(UIKit.Node("Embarquer les passagers", room), IlMap.x + 14, IlMap.yMax - bh - 12, bw, bh);
+            float bw = IlWatch.width, bh = IlWatch.height;
+            var btn = UIKit.Node("Embarquer les passagers", room);
+            btn.anchorMin = btn.anchorMax = new Vector2(0, 1);
+            btn.pivot = new Vector2(0.5f, 0.5f);   // elle bat autour de son centre
+            btn.sizeDelta = new Vector2(bw, bh);
+            btn.anchoredPosition = new Vector2(IlWatch.x + bw / 2, -(IlWatch.y + bh / 2));
+            Illu(btn, "interface/deco/montre", 0, 0, bw, bh, "Montre", false, 0.5f, 1f);
             UIKit.Stretch(UIKit.Rect(btn, "Zone", Color.clear, true).rectTransform);
-            var g = UIKit.Shape(btn, "Pastille", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
-            RoundBox(g, 1.5f, 1.5f, bw - 3, bh - 3, bh / 2 - 2, EraTheme.Hex("#1F3B57"), 3);
-            UIKit.LabelAt(btn, "Embarquer les passagers", Title, 28, Cream, 6, 0, bw - 12, bh, TextAnchor.MiddleCenter);
             var hv = Hover.On(btn);
             if (n > 0)
             {
-                hv.scale = 1.05f;
-                hv.tip = Tip(btn, n + (n > 1 ? " voyageurs n’ont" : " voyageur n’a") + " qu’un trajet possible", bw / 2, -4, Ink, true).gameObject;
+                hv.scale = 1.1f;
+                btn.gameObject.AddComponent<Beckon>();
+                hv.tip = Tip(btn, "Embarquer les passagers : " + n + (n > 1 ? " voyageurs n’ont" : " voyageur n’a") + " qu’un trajet possible", bw / 2, -4, Ink, true).gameObject;
                 hv.onClick = () =>
                 {
                     if (!Playing) return;
@@ -340,8 +346,7 @@ namespace BureauCarbone
             }
             else
             {
-                btn.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
-                hv.tip = Tip(btn, "Personne n’a un seul trajet évident", bw / 2, -4, Ink, true).gameObject;
+                hv.tip = Tip(btn, "Embarquer les passagers : personne n’a un seul trajet évident", bw / 2, -4, Ink, true).gameObject;
             }
         }
 
