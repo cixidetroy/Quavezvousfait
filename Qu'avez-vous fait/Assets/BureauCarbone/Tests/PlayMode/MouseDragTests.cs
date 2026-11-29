@@ -168,8 +168,13 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(said.StartsWith("arrive ") || said.Contains(" soir"), said);   // « arrive mardi », ou « Anvers · mardi soir »
             UiFlowTests.Shot("souris-4a-tickets-pour-marie");
             for (int i = 0; i < 3; i++) yield return null;
+            // 29 nov. (Sophie : « trop restrictif ») : le clic soulève le ticket même pour la voyageuse choisie ; un clic sur sa
+            // ville le pose (il aurait pu aller ailleurs)
             yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
-            Assert.AreEqual(2, s.Routes.Count, "le cavalier est posé d'un clic");
+            Assert.AreEqual(1, s.Routes.Count, "le clic soulève le ticket, il ne se pose pas tout seul");
+            for (int i = 0; i < 3; i++) yield return null;
+            yield return Click(v.MapToScreen(MapView.City(s.Era, marie.Ville)));
+            Assert.AreEqual(2, s.Routes.Count, "le cavalier est posé sur la ville de Marie");
             Assert.AreEqual(marie.Ville, s.Routes[1].End, "jusqu'à la ville de Marie");
             // 28 nov. (soir) : elle ne monte pas toute seule ; un clic sur le véhicule la fait monter
             Assert.IsFalse(s.Routes[1].Pax.Contains(marie), "Marie ne monte pas toute seule");
@@ -313,8 +318,12 @@ namespace BureauCarbone.Tests
             WaitingRoom.Call(s, t);
             v.Refresh();
             for (int i = 0; i < 3; i++) yield return null;
+            // 29 nov. : un clic soulève le ticket, un clic sur la ville le pose
             yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));
-            Assert.AreEqual(1, s.Routes.Count, "un clic pose le même ticket");
+            Assert.AreEqual(0, s.Routes.Count, "le clic soulève seulement le ticket");
+            for (int i = 0; i < 3; i++) yield return null;
+            yield return Click(v.MapToScreen(MapView.City(s.Era, t.Ville) + new Vector2(6, 4)));
+            Assert.AreEqual(1, s.Routes.Count, "deux clics posent le même ticket");
             CollectionAssert.AreEqual(dragged, s.Routes[0].Legs.Select(l => l.Edge.cle).ToList(), "même trajet par le glisser et par le clic");
             Assert.IsFalse(s.Routes[0].Pax.Contains(t), "posé, mais pas encore monté");
             yield return null;

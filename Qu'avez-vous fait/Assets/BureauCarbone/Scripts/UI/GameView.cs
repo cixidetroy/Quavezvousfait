@@ -1411,8 +1411,9 @@ namespace BureauCarbone
 
                 var p = Pointer.On(rt.gameObject);
                 var card = c;
-                // un ticket possible pour le voyageur choisi se pose d'un clic ; les autres se soulèvent (pose libre)
-                p.Click = _ => { if (UseArmedObject(card)) return; if (offer != null && offer.Ok && selCard == null) PlaceForChosen(card); else ClickCard(card); };
+                // 29 nov. (Sophie : « trop restrictif ») : un clic soulève toujours le ticket, voyageur choisi ou non, et le joueur
+                // le pose où il veut ; l’étiquette « arrive … » et l’aperçu au survol disent seulement ce qu’il ferait pour ce voyageur
+                p.Click = _ => { if (UseArmedObject(card)) return; ClickCard(card); };
                 if (offer != null && offer.Ok)
                 {
                     hv.onEnter = () => PreviewOffer(card, offer);
