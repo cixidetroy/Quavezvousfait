@@ -87,7 +87,9 @@ namespace BureauCarbone
                 : null;
 
             const float w = 420, pad = 16, seat = 34;
-            float h = pad + 34 + 28 + 10 + seat + 12 + (perLeg != null ? 24 : 0) + lines.Count * 26 + 12 + 40 + pad;
+            var lineFont = FontLib.Get(FontLib.Inter);
+            var lineH = lines.Select(l => 24f * Mathf.Max(1, Mathf.CeilToInt(UIKit.TextWidth(l.text, lineFont, 18, FontStyle.Bold) / (w - 2 * pad - 4)))).ToList();
+            float h = pad + 34 + 28 + 10 + seat + 12 + (perLeg != null ? 24 : 0) + lineH.Sum() + lines.Count * 4 + 12 + 40 + pad;
             var lp = map.PlateauTo(tripLayer, vp);
             float x = Mathf.Clamp(lp.x + 70, -SW / 2 + 10, SW / 2 - w - 10), y = Mathf.Clamp(lp.y + h / 2, -SH / 2 + h + 10, SH / 2 - 10);
             var card = UIKit.Node("Fiche", tripCardRoot);
@@ -140,11 +142,11 @@ namespace BureauCarbone
                 pl.horizontalOverflow = HorizontalWrapMode.Overflow;
                 cy += 24;
             }
-            foreach (var (text, ink) in lines)
+            for (int i = 0; i < lines.Count; i++)
             {
-                var l = UIKit.LabelAt(card, text, Hand, 24, ink, pad, cy, w - 2 * pad, 26, TextAnchor.MiddleLeft, FontStyle.Bold);
-                l.horizontalOverflow = HorizontalWrapMode.Overflow;
-                cy += 26;
+                var l = UIKit.LabelAt(card, lines[i].text, lineFont, 18, lines[i].ink, pad, cy, w - 2 * pad, lineH[i], TextAnchor.UpperLeft, FontStyle.Bold);
+                l.horizontalOverflow = HorizontalWrapMode.Wrap;
+                cy += lineH[i] + 4;
             }
             cy += 12;
             var rr = r;

@@ -1451,7 +1451,7 @@ namespace BureauCarbone
                     {
                         if (hold.Card != card) return;
                         MoveGhost(e);
-                        if (Hook(card, e.position)) RenderMap();
+                        if (Hook(card, e.position)) { RenderMap(); if (Ill) RenderCash(); }   // 29 nov. (soir, bloc 5) : la barre d'aperçu du semainier
                     };
                     p.End = e =>
                     {
@@ -2065,7 +2065,7 @@ namespace BureauCarbone
             if (!Playing || selCard == null || ghost != null || map == null) return;
             var m = UnityEngine.InputSystem.Mouse.current;
             if (m == null) return;
-            if (Hook(selCard, m.position.ReadValue())) RenderMap();
+            if (Hook(selCard, m.position.ReadValue())) { RenderMap(); if (Ill) RenderCash(); }
         }
 
         // La vignette du glisser : le dessin du ticket (cheval, voilier…), sans sa case de chiffres.

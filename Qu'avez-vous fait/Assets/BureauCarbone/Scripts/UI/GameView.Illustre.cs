@@ -251,6 +251,8 @@ namespace BureauCarbone
             string[] days = { "Lun", "Mar", "Mer", "Jeu", "Ven" };
             var marks = UIKit.Shape(root, "Marques", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
             var dayFoot = new Dictionary<int, Vector2>();
+            var dayC = new Dictionary<int, Vector2>();   // 29 nov. (soir, bloc 5) : le centre de chaque jour (barres d'arrivée)
+            float rowY = 0, dayW = 0;
             for (int w = 0; w < 3; w++)
             {
                 // le dessin a déjà « Semaine n » et « Lun · Mar · Mer · Jeu · Ven » : on ne marque que les jours
@@ -313,6 +315,7 @@ namespace BureauCarbone
                         // la date limite : un petit fanion rouge planté au-dessus du jour ; le jour d'arrivée du ticket survolé :
                         // une coche au crayon sous le jour (juste à côté si c'est aussi le jour du fanion)
                         dayFoot[d] = new Vector2(c.x, cy + 1);   // 29 nov. : les fanions se plantent après la boucle
+                        dayC[d] = c; rowY = cy + ch; dayW = cw;
                         if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.5f, ch * 0.55f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
                         if (d == calEstimate) Coche(marks, new Vector2(c.x + (d == due ? cw * 0.55f : 0), cy + ch + 5));
                         continue;
@@ -326,8 +329,10 @@ namespace BureauCarbone
                     }
                 }
             }
+            if (art != null) SemainierBars(marks, root, dayC, rowY, dayW);
             marks.transform.SetAsLastSibling();
             if (art != null) Fanions(root, dayFoot);
+            if (art != null) SemainierClick(root);
         }
 
         // 29 nov. (Sophie, bloc 6) : un fanion par demande du jour, planté au-dessus de son jour limite, dès que les fiches
