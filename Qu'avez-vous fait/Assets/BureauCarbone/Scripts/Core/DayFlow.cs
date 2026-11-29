@@ -261,12 +261,12 @@ namespace BureauCarbone
             return Result.Yes(null);
         }
 
-        // Ouvrir le guichet : seulement avec une main complète. Les voyageurs arrivent, la journée commence.
+        // Ouvrir le guichet : la journée commence. 29 nov. (soir, Sophie) : on peut ouvrir avec moins de tickets que la main pleine,
+        // pourvu qu'il y en ait au moins un (avant : seulement avec une main complète).
         public static Result OpenCounter(GameState s)
         {
             if (!s.Composing) return Result.No(null);
-            int missing = s.HandTarget - s.Hand.Count;
-            if (missing > 0) return Result.No("Choisis encore " + missing + (missing > 1 ? " tickets." : " ticket."));
+            if (s.Hand.Count == 0) return Result.No("Choisis au moins un ticket.");
             s.Composing = false;
             return Result.Yes(null);
         }

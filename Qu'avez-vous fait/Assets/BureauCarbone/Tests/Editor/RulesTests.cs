@@ -1501,13 +1501,13 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.Composing, "guichet fermé : on compose sa main");
             Assert.AreEqual(s.HandSize, s.HandTarget);
             Assert.AreEqual(4, s.HandSize, "29 nov. : une main de 4");
-            Assert.IsFalse(DayFlow.OpenCounter(s).Ok, "la main n'est pas complète");
+            Assert.IsFalse(DayFlow.OpenCounter(s).Ok, "main vide : on ne peut pas ouvrir");
             var picks = s.Available.Take(s.HandSize).ToList();
             foreach (var c in picks) Assert.IsTrue(DayFlow.TakeInHand(s, c).Ok);
             Assert.IsFalse(DayFlow.TakeInHand(s, s.Available.FirstOrDefault()).Ok, "4 cartes au plus");
             Assert.IsTrue(DayFlow.PutBack(s, picks[0]).Ok, "une carte choisie se repose");
             Assert.IsTrue(s.Available.Contains(picks[0]));
-            Assert.IsFalse(DayFlow.OpenCounter(s).Ok);
+            // 29 nov. (soir, Sophie) : avec 3 tickets sur 4, on pourrait déjà ouvrir le guichet (pas fait ici : on complète la main)
             Assert.IsTrue(DayFlow.TakeInHand(s, picks[0]).Ok);
             Assert.IsTrue(DayFlow.OpenCounter(s).Ok);
             Assert.IsFalse(s.Composing);
