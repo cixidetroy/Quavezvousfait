@@ -176,13 +176,13 @@ namespace BureauCarbone.Tests
             yield return Click(v.MapToScreen(MapView.City(s.Era, marie.Ville)));
             Assert.AreEqual(2, s.Routes.Count, "le cavalier est posé sur la ville de Marie");
             Assert.AreEqual(marie.Ville, s.Routes[1].End, "jusqu'à la ville de Marie");
-            // 28 nov. (soir) : elle ne monte pas toute seule ; un clic sur le véhicule la fait monter
-            Assert.IsFalse(s.Routes[1].Pax.Contains(marie), "Marie ne monte pas toute seule");
+            // 29 nov. (soir, Sophie) : la voyageuse choisie monte toute seule quand le trajet va jusqu'à sa ville
+            Assert.IsTrue(s.Routes[1].Pax.Contains(marie), "Marie, choisie, monte toute seule");
             yield return null;
             var veh = v.FindByName("Véhicule du trajet " + s.Routes[1].Id);
             Assert.IsNotNull(veh, "le véhicule du cavalier est sur la carte");
             yield return Click(GameView.ScreenCenter(veh));
-            Assert.IsTrue(s.Routes[1].Pax.Contains(marie), "et Marie est montée");
+            Assert.IsTrue(s.Routes[1].Pax.Contains(marie), "Marie reste à bord");
             UiFlowTests.Shot("souris-4b-un-clic");
             while (v.Busy) yield return null; // la petite séquence quand la voyageuse monte
 
@@ -294,7 +294,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(1, s.Routes.Count, "le trajet est posé");
             var dragged = s.Routes[0].Legs.Select(l => l.Edge.cle).ToList();
             Assert.AreEqual(t.Ville, s.Routes[0].End, "jusqu'à la ville du voyageur");
-            Assert.IsFalse(s.Routes[0].Pax.Contains(t), "28 nov. (soir) : le voyageur ne monte pas tout seul");
+            Assert.IsTrue(s.Routes[0].Pax.Contains(t), "29 nov. (soir) : le voyageur choisi monte tout seul");
             // (la main peut avoir deux Cavaliers : on suit celui que le trajet a pris)
             var usedCard = s.Routes[0].Legs[0].Card;
             Assert.AreEqual("cavalier", usedCard.T.cle, "c'est un cavalier qui est posé");
@@ -302,9 +302,9 @@ namespace BureauCarbone.Tests
             // le véhicule roule jusqu'à sa place, le voyageur monte (animations en temps réel)
             for (float t1 = Time.unscaledTime; Time.unscaledTime - t1 < 2f || v.Busy;) yield return null;
             Assert.IsNotNull(v.FindByName("Véhicule du trajet " + s.Routes[0].Id), "le véhicule est sur son trajet");
-            // le joueur le fait monter : un clic sur le véhicule (le voyageur choisi)
+            // un clic sur le véhicule : il est déjà à bord, rien ne change
             yield return Click(GameView.ScreenCenter(v.FindByName("Véhicule du trajet " + s.Routes[0].Id)));
-            Assert.IsTrue(s.Routes[0].Pax.Contains(t), "un clic sur le véhicule : le voyageur choisi monte");
+            Assert.IsTrue(s.Routes[0].Pax.Contains(t), "un clic sur le véhicule : le voyageur reste à bord");
             while (v.Busy) yield return null;
             Move(mouse.position, new Vector2(20, 20));   // la souris loin du véhicule (pas d'étiquette)
             for (int i = 0; i < 20; i++) yield return null;
@@ -325,7 +325,7 @@ namespace BureauCarbone.Tests
             yield return Click(v.MapToScreen(MapView.City(s.Era, t.Ville) + new Vector2(6, 4)));
             Assert.AreEqual(1, s.Routes.Count, "deux clics posent le même ticket");
             CollectionAssert.AreEqual(dragged, s.Routes[0].Legs.Select(l => l.Edge.cle).ToList(), "même trajet par le glisser et par le clic");
-            Assert.IsFalse(s.Routes[0].Pax.Contains(t), "posé, mais pas encore monté");
+            Assert.IsTrue(s.Routes[0].Pax.Contains(t), "posé, et le voyageur choisi monté");
             yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Véhicule du trajet " + s.Routes[0].Id)));
             Assert.IsTrue(s.Routes[0].Pax.Contains(t));

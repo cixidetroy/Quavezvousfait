@@ -1859,7 +1859,9 @@ namespace BureauCarbone
         // le comptoir ; son médaillon vole du comptoir jusqu'au véhicule. Puis le suivant entre. Environ 1 s ; un clic passe.
         void BoardFx(Traveler t, Route r)
         {
-            if (t == null || r == null || boardFx || Instant) return;
+            // 29 nov. (soir, Sophie) : plus de séquence en 1840 illustré (« l'animation chelou qui fait descendre la tête ») :
+            // le voyageur monte tout de suite ; le véhicule garde son petit signe (le gain qui monte, « Complet ! »)
+            if (t == null || r == null || boardFx || Instant || Ill) return;
             ctl.StartCoroutine(BoardFxRun(t, r));
         }
 
@@ -2014,8 +2016,21 @@ namespace BureauCarbone
         {
             if (t.Locked) return Result.No("La ligne " + s.Era.NomVille(t.Edge.a) + "–" + s.Era.NomVille(t.Edge.b) + " n’existe pas encore : elle s’achète le vendredi (" + t.Edge.amelioration + " F).");
             // 28 nov. : la pose seule ; le joueur fait monter le voyageur ensuite (bordereau glissé, ou clic sur le véhicule)
+            // 29 nov. (soir, Sophie) : sauf le voyageur choisi, qui monte tout seul si le trajet passe par sa ville et a la place.
+            // Personne d'autre ne monte automatiquement.
+            var chosen = Chosen;
             var r = RouteBuilder.PlaceFit(s, card, t.Fit);
             if (r.Ok) foreach (var e in t.Fit.Path) InkTap(e);
+            if (r.Ok && chosen != null && s.Waiting.Contains(chosen))
+            {
+                var last = t.Fit.Path.Count > 0 ? t.Fit.Path[t.Fit.Path.Count - 1] : null;
+                var route = s.Routes.FirstOrDefault(x => x.Legs.Any(l => l.Card == card && l.Edge == last));
+                if (route != null)
+                {
+                    var k = RouteBuilder.CheckPax(s, chosen, route);
+                    if (k.Ok && !k.WrongCity) BoardFront(chosen, route);
+                }
+            }
             return r;
         }
 
