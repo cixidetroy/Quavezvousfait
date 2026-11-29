@@ -721,7 +721,7 @@
                                             "cle":  "express",
                                             "nom":  "Express",
                                             "effet":  "vitesse",
-                                            "texte":  "+1 vitesse pour un trajet posé aujourd’hui.",
+                                            "texte":  "+1 vitesse pour chaque ticket d’un trajet posé aujourd’hui.",
                                             "cout":  0,
                                             "comptoir":  5,
                                             "rarete":  "peu commune",
