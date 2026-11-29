@@ -80,6 +80,15 @@ namespace BureauCarbone
         // RÉGLAGE : la taille de la date écrite sous le médaillon (repère de la carte : environ deux tiers à l'écran)
         public const int DemandeDateTaille = 22;
 
+        // ---- 29 nov. (soir), bloc 4 : les sièges sous chaque véhicule posé
+        // RÉGLAGE : le diamètre d'un siège, et la taille du compte « 1/2 » (repère de la carte)
+        public const float SiegeTaille = 15f;
+        public const int SiegeChiffre = 17;
+
+        // ---- 29 nov. (soir), bloc 3 : le fil rouge vers la ville du voyageur choisi
+        // RÉGLAGE : l'épaisseur du fil (repère de la carte)
+        public const float FilEpaisseur = 5.5f;
+
         // ---- bloc 2 : prévisualiser les conséquences
 
         // RÉGLAGE : combien de temps reste une mise en garde (« descendra à Lille », « en retard ») avant de s'effacer

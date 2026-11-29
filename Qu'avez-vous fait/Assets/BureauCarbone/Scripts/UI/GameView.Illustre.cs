@@ -532,9 +532,41 @@ namespace BureauCarbone
             bool on = target != null && s.Phase == Phase.Day;
             var parent = reading ? litLayer : room;
             IlSign("Revenez demain", "interface/panneaux/pancarte_demain", IlBenchSign, on && WaitingRoom.CanBench(s, target, out _),
-                () => { if (letterOpen) CloseLetter(); if (Playing) { WaitingRoom.Call(s, target); Apply(WaitingRoom.ToBench(s, target)); } }, on ? BenchTip(target) : null, parent);
+                () => SignBench(target), on ? BenchTip(target) : null, parent);
             IlSign("Oust", "interface/panneaux/pancarte_oust", IlOustSign, on,
-                () => { if (letterOpen) CloseLetter(); if (Playing) { WaitingRoom.Call(s, target); StampSlip(target); Apply(WaitingRoom.Refuse(s, target)); } }, on ? OustTip(target) : null, parent);
+                () => SignOust(target), on ? OustTip(target) : null, parent);
+        }
+
+        // Les deux pancartes (au clic, ou un voyageur glissé dessus, 29 nov. soir).
+        void SignBench(Traveler t)
+        {
+            if (letterOpen) CloseLetter();
+            if (!Playing || t == null || !s.Waiting.Contains(t)) { RenderAll(); return; }
+            if (!WaitingRoom.CanBench(s, t, out _)) { RenderAll(); return; }
+            WaitingRoom.Call(s, t);
+            Apply(WaitingRoom.ToBench(s, t));
+        }
+
+        void SignOust(Traveler t)
+        {
+            if (letterOpen) CloseLetter();
+            if (!Playing || t == null || !s.Waiting.Contains(t)) { RenderAll(); return; }
+            WaitingRoom.Call(s, t);
+            StampSlip(t);
+            Apply(WaitingRoom.Refuse(s, t));
+        }
+
+        // La pancarte sous le pointeur, à la fin d'un glisser (son nom), ou null.
+        string SignUnder(UnityEngine.EventSystems.PointerEventData e)
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            if (es == null) return null;
+            var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+            es.RaycastAll(e, hits);
+            foreach (var h in hits)
+                for (var tr = h.gameObject.transform; tr != null; tr = tr.parent)
+                    if (tr.name == "Revenez demain" || tr.name == "Oust") return tr.name;
+            return null;
         }
 
         void IlSign(string text, string path, Rect r, bool enabled, System.Action onClick, string tip, Transform parent = null)

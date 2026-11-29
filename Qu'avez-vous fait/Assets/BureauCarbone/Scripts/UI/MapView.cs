@@ -519,7 +519,7 @@ namespace BureauCarbone
                 }
                 LegVehicles(r, lanes, col, dim);
                 Convoy(r.Legs, r.Pax, Along(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), Illustre ? Reglages.VehiculePlace : 0.3f),
-                    r.Legs[0], col, dim, r, RouteBuilder.Seats(r, 0), r.Legs[0].Card.Seats);
+                    r.Legs[0], col, dim, r, RouteBuilder.Seats(r, 0), r.Legs[0].Seats);   // 29 nov. (soir) : Leg.Seats compte le Billet de groupe
             }
 
 
@@ -528,11 +528,24 @@ namespace BureauCarbone
             if (holdingCard && h.Hooked != null)
             {
                 var c = City(era, h.Hooked.City);
+                // 29 nov. (soir, bloc 3) : l'aperçu avant de lâcher : le véhicule du ticket posé sur le chemin, et une seule étiquette
+                // « Malle-poste · 2 places · 3 F — arrive jeu. 5 » (+ « à l'heure » / « en retard » pour le voyageur choisi)
                 string text = h.Hooked.Locked ? "à acheter · " + h.Hooked.Fit.Path.Where(e => !s.EdgeOpen(e)).Sum(e => e.amelioration) + " F"
-                    : "arrive " + era.Weekday(h.Hooked.Fit.Dep + h.Hooked.Fit.Days - 1) + " soir"
+                    : h.Card.Name + " · " + h.Card.Seats + (h.Card.Seats > 1 ? " places" : " place") + " · " + h.Card.Cost + " F — arrive "
+                        + ShortDay(h.Hooked.Fit.Dep + h.Hooked.Fit.Days - 1)
                         + (h.Card.Smoke > 0 ? " · +" + h.Card.Smoke * s.P.suieParFumee + " Suie" : "")   // playtest du 26 nov. : la Suie se voit à la pose
-                        + (h.Hooked.Locked ? "" : ChosenNote(h.Hooked.Fit, h.Chosen));
+                        + ChosenNote(h.Hooked.Fit, h.Chosen);
                 PaperLabel(text, c, c.x < City(era, "bru").x);
+                if (!h.Hooked.Locked && h.Hooked.Fit.Path.Count > 0)
+                {
+                    var pp = PathPts(h.Hooked.Fit);
+                    var vp = Along(pp, 0.5f);
+                    var pv = VehicleNode("Aperçu du véhicule", h.Card, vp, StateColor(h.Card.T.type));
+                    var cg = Group(pv);
+                    cg.alpha = 0.8f;
+                    cg.blocksRaycasts = false;
+                    if (Illustre) Heading(pv, pp, vp);
+                }
             }
             DrawTargets(s, th, h, Time.unscaledTime);
             // correspondances (24 nov.) : à la ville où il descend, le médaillon du voyageur, une petite valise, un anneau bleu qui pulse
@@ -812,7 +825,7 @@ namespace BureauCarbone
                     frame.raycastTarget = false;
                 }
                 // 27 nov. (bloc 3) : le bénéfice prévu, écrit petit sous le véhicule (refait à chaque montée ou descente)
-                if (RouteGain != null && planned.Pax.Count > 0) GainLabel(RouteGain(planned), pos + new Vector2(0, Illustre ? 14 * Reglages.VehiculeCarte + 11 : 25));
+                if (RouteGain != null && planned.Pax.Count > 0) GainLabel(RouteGain(planned), pos + new Vector2(0, (Illustre ? 14 * Reglages.VehiculeCarte + 11 : 25) + Reglages.SiegeTaille + 10));   // sous la rangée des sièges
                 vehPos[planned] = pos;
                 var p = Pointer.On(veh.gameObject);
                 p.Click = _ => VehicleClick?.Invoke(planned);
@@ -853,19 +866,41 @@ namespace BureauCarbone
                 x += D + 4;
             }
             if (planned == null) return;
-            for (int k = used; k < seats; k++)
+            // 29 nov. (soir, bloc 4) : sous le véhicule, la rangée des sièges de son tronçon (pris : pleins ; libres : pointillés,
+            // dorés si le voyageur choisi peut y monter) et « 1/2 » ; un clic sur la rangée fait monter (comme avant les ronds)
+            SeatRow(planned, 0, pos, joinable, dim);
+        }
+
+        // La rangée des sièges d'un véhicule posé (tronçon legIndex du trajet r), centrée sous le véhicule. Un passager occupe
+        // une place sur chaque tronçon jusqu'à sa ville (RouteBuilder.Seats) ; les places du ticket comptent le Billet de groupe.
+        void SeatRow(Route r, int legIndex, Vector2 pos, bool joinable, bool dim)
+        {
+            int cap = r.Legs[legIndex].Seats, used = Mathf.Min(cap, RouteBuilder.Seats(r, legIndex));
+            if (cap <= 0) return;
+            float vk = Illustre ? Reglages.VehiculeCarte : 1f, d = Reglages.SiegeTaille, gap = 4;
+            var font = FontLib.Get(FontLib.Inter);
+            var ink = EraTheme.Hex("#111111");
+            string count = used + "/" + cap;
+            float cw = UIKit.TextWidth(count, font, Reglages.SiegeChiffre, FontStyle.Bold) + 6;
+            float w = 6 + cap * d + (cap - 1) * gap + 4 + cw, h = d + 6;
+            var row = Node("Sièges du trajet " + r.Id + " (" + (legIndex + 1) + ")", pos.x, pos.y + 14 * vk + 4 + h / 2, w, h);
+            var g = UIKit.Stretch(UIKit.Node("Rangée", row)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, w, h);
+            g.Box(0.5f, 0.5f, w - 1, h - 1, new Color(TokenCream.r, TokenCream.g, TokenCream.b, 0.95f), ink, 1.2f);
+            for (int k = 0; k < cap; k++)
             {
-                var free = Node("Place libre", x - D / 2 + 7, y, 14, 14);
-                var g = UIKit.Stretch(UIKit.Node("Rond", free)).gameObject.AddComponent<ShapeGraphic>();
-                g.viewBox = new Rect(0, 0, 14, 14);
-                g.Circle(new Vector2(7, 7), 6, new Color(1, 1, 1, 0.85f));
-                g.Ring(new Vector2(7, 7), 6, joinable ? Reglages.Dore : col, joinable ? 2.6f : 2);   // 29 nov. (soir) : libre pour le voyageur choisi → doré
-                g.raycastTarget = true;
-                var route = planned;
-                Pointer.On(free.gameObject).Click = _ => SeatClick?.Invoke(route, null);
-                if (dim) free.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
-                x += 16;
+                var c = new Vector2(6 + d / 2 + k * (d + gap), h / 2);
+                if (k < used) { g.Circle(c, d / 2, ink); continue; }
+                var ring = new List<Vector2>();
+                for (int i = 0; i < 20; i++) { float a = i / 20f * Mathf.PI * 2; ring.Add(c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (d / 2 - 1)); }
+                g.Polyline(ring, joinable ? 2.4f : 1.6f, joinable ? Reglages.Dore : ink, 2.6f, 2f, true);
             }
+            g.raycastTarget = true;
+            var tx = UIKit.LabelAt(row, count, font, Reglages.SiegeChiffre, ink, w - cw - 2, 0, cw, h, TextAnchor.MiddleCenter, FontStyle.Bold);
+            tx.raycastTarget = false;
+            var route = r;
+            if (used < cap) Pointer.On(row.gameObject).Click = _ => SeatClick?.Invoke(route, null);
+            if (dim) Group(row).alpha = 0.45f;
         }
 
         // Le petit véhicule d'un ticket, centré sur pos, avec une bande de la couleur du trajet dessous. 28 nov. (soir) : sur la
@@ -930,6 +965,7 @@ namespace BureauCarbone
                 Pointer.On(veh.gameObject).Click = _ => VehicleClick?.Invoke(route);
                 if (dim) veh.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
                 if (Illustre) Heading(veh, pts, pos);
+                SeatRow(r, i, pos, hh != null && hh.Joinable != null && hh.Joinable.Contains(r), dim);   // 29 nov. (soir, bloc 4)
             }
         }
 
@@ -1067,6 +1103,7 @@ namespace BureauCarbone
                     }
                 // hors du cadre visible (le bas de la carte est rogné par le cadre de l'écran illustré) : à éviter
                 if (p.x - w / 2 < 12 || p.x + w / 2 > W - 12 || p.y - h / 2 < 10 || p.y + h / 2 > H - (Illustre ? 44 : 6)) score -= 1000;
+                score -= o.magnitude / 25f;   // plus près de sa ville, mieux c'est
                 if (score > bestScore + 0.5f) { bestScore = score; best = p; }
             }
             return best;
@@ -1097,6 +1134,7 @@ namespace BureauCarbone
                 veil.Circle(new Vector2(D / 2, D / 2), D / 2 - 1, new Color(TokenCream.r, TokenCream.g, TokenCream.b, 1 - Reglages.MedaillonReserve));
                 veil.raycastTarget = false;
             }
+            if (reserved) Group(m).blocksRaycasts = false;   // déjà à bord : il ne retient pas la souris
             var traveler = t;
             var hv = m.gameObject.AddComponent<TitleHover>();
             var tip = t.Who + " · pour " + s.Era.NomVille(t.Ville) + (t.Places > 1 ? " · " + t.Places + " places" : "")
@@ -1104,7 +1142,6 @@ namespace BureauCarbone
             hv.enter = () => ShowTip(tip, new Vector2(x, y - D / 2));
             hv.exit = HideTip;
             if (!reserved) Pointer.On(m.gameObject).Click = _ => DemandClick?.Invoke(traveler);
-                score -= o.magnitude / 25f;   // plus près de sa ville, mieux c'est
         }
 
         // « mer. 4 » : le jour en trois lettres et son numéro.
@@ -1134,7 +1171,6 @@ namespace BureauCarbone
             }
             else
             {
-            if (reserved) Group(m).blocksRaycasts = false;   // déjà à bord : il ne retient pas la souris
                 var suit = Node("Valise", x + D / 2 - 1, y + D / 2 - 1, 13, 10);
                 var sg = UIKit.Stretch(UIKit.Node("Dessin", suit)).gameObject.AddComponent<ShapeGraphic>();
                 sg.viewBox = new Rect(0, 0, 13, 10);
@@ -1203,6 +1239,79 @@ namespace BureauCarbone
                 targetG.Circle(c, 14, Fade(hk.Locked ? th.Muted : col, 0.2f));
                 targetG.Polyline(PenRound(c, 15, 40, 1f), 3.2f, hk.Locked ? th.Muted : Reglages.Dore);
             }
+            // 29 nov. (soir, bloc 3) : au bout d'un trajet posé que ce ticket peut prolonger, un petit « + » doré
+            foreach (var end in h.Targets.Where(x => x.Fit.Route != null).Select(x => x.Fit.Route.End).Distinct())
+            {
+                var c = City(s.Era, end);
+                var o = Illustre && art != null ? NameOval(end) : new Vector2(12, 12);
+                var p = c + new Vector2(o.x - 2, -o.y + 2);
+                targetG.Circle(p, 10, th.Ink);
+                targetG.Circle(p, 8.5f, Reglages.Dore);
+                targetG.Line(p + new Vector2(-4.5f, 0), p + new Vector2(4.5f, 0), 2.6f, Color.white);
+                targetG.Line(p + new Vector2(0, -4.5f), p + new Vector2(0, 4.5f), 2.6f, Color.white);
+            }
+        }
+
+        // 29 nov. (soir, bloc 3) : le fil rouge du voyageur choisi. Des pointillés rouges qui avancent, de Bruxelles (ou de sa
+        // ville de correspondance) jusqu'à sa ville, par le plus court chemin, tous terrains confondus. Il montre « où », il ne
+        // pose rien. Redessiné à chaque image (calque à part) ; le chemin est calculé depuis les tronçons de la carte.
+        ShapeGraphic threadG;
+        string threadKey;
+        List<Vector2> threadPts;
+        static readonly Color ThreadRed = EraTheme.Hex("#B3261E");
+
+        public void DrawThread(GameState state, Traveler t, float now)
+        {
+            if (state == null) return;
+            s = state;
+            if (threadG == null)
+            {
+                threadG = UIKit.Shape(Inner, "Fil du voyageur", 0, 0, W, H, new Rect(0, 0, W, H));
+                threadG.transform.SetSiblingIndex(targetG.transform.GetSiblingIndex() + 1);
+                threadG.raycastTarget = false;
+            }
+            threadG.Clear();
+            if (t == null || s.Phase != Phase.Day) { threadKey = null; return; }
+            string from = t.At ?? "bru", key = s.Era.id + ":" + from + ">" + t.Ville;
+            if (key != threadKey) { threadKey = key; threadPts = ShortestPts(from, t.Ville); }
+            if (threadPts == null || threadPts.Count < 2) return;
+            MovingDashes(threadPts, now / 0.9f, ThreadRed, threadG, Reglages.FilEpaisseur, 12, 7);
+        }
+
+        // Le plus court chemin (longueur des tronçons) entre deux villes, en points de la carte.
+        List<Vector2> ShortestPts(string from, string to)
+        {
+            if (from == to) return null;
+            var edges = s.Era.troncons.Where(e => s.EdgeExists(e)).ToList();
+            var dist = new Dictionary<string, float> { [from] = 0 };
+            var prev = new Dictionary<string, TronconData>();
+            var todo = new HashSet<string>(s.Era.villes.Select(v => v.cle));
+            while (todo.Count > 0)
+            {
+                string u = null;
+                foreach (var c in todo) if (dist.ContainsKey(c) && (u == null || dist[c] < dist[u])) u = c;
+                if (u == null || u == to) break;
+                todo.Remove(u);
+                foreach (var e in edges.Where(e => e.a == u || e.b == u))
+                {
+                    string v = e.a == u ? e.b : e.a;
+                    float d = dist[u] + Mathf.Max(1, e.longueur);
+                    if (!dist.ContainsKey(v) || d < dist[v]) { dist[v] = d; prev[v] = e; }
+                }
+            }
+            if (!prev.ContainsKey(to)) return null;
+            var chain = new List<(TronconData e, string end)>();
+            for (string c = to; c != from; ) { var e = prev[c]; chain.Add((e, c)); c = e.a == c ? e.b : e.a; }
+            chain.Reverse();
+            var pts = new List<Vector2>();
+            foreach (var (e, end) in chain)
+            {
+                var p = EdgePts(s.Era, e);
+                if (e.a == end) p.Reverse();   // de l'autre bout vers « end »
+                if (pts.Count > 0) p.RemoveAt(0);
+                pts.AddRange(p);
+            }
+            return pts;
         }
 
         // Les demi-axes d'un ovale autour de l'étiquette du nom d'une ville (carte illustrée), calculés depuis le nom.
@@ -1247,9 +1356,9 @@ namespace BureauCarbone
         }
 
         // Des pointillés fins à l'encre qui avancent le long du chemin (phase : 1 = un motif entier).
-        void MovingDashes(List<Vector2> pts, float phase, Color ink)
+        void MovingDashes(List<Vector2> pts, float phase, Color ink, ShapeGraphic g = null, float width = 1.6f, float dash = 6, float gap = 5)
         {
-            const float dash = 6, gap = 5;
+            if (g == null) g = targetG;
             float period = dash + gap, off = Mathf.Repeat(phase, 1f) * period, along = 0;
             for (int i = 1; i < pts.Count; i++)
             {
@@ -1258,7 +1367,7 @@ namespace BureauCarbone
                 for (float d = -((along - off) % period + period) % period; d < len; d += period)
                 {
                     float s0 = Mathf.Max(0, d), s1 = Mathf.Min(len, d + dash);
-                    if (s1 > s0) targetG.Line(Vector2.Lerp(a, b, s0 / len), Vector2.Lerp(a, b, s1 / len), 1.6f, ink);
+                    if (s1 > s0) g.Line(Vector2.Lerp(a, b, s0 / len), Vector2.Lerp(a, b, s1 / len), width, ink);
                 }
                 along += len;
             }
@@ -1319,6 +1428,7 @@ namespace BureauCarbone
         // ---- 27 nov., bloc 4 : les retours immédiats sur la carte, sur un calque qui n'est jamais redessiné
 
         readonly Dictionary<Route, Vector2> vehPos = new Dictionary<Route, Vector2>();
+        public bool VehiclePos(Route r, out Vector2 p) => vehPos.TryGetValue(r, out p);   // 29 nov. (soir) : pour la fiche du trajet
 
         // Véhicule plein : un anneau doré s'allume sur chaque médaillon, l'un après l'autre, puis « Complet ! » à la main.
         public void FullFx(Route r)

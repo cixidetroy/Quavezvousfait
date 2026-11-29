@@ -505,6 +505,7 @@ namespace BureauCarbone
             RenderEndTurn();
             RenderOverlay();
             RenderMsg();
+            RenderTripCard();   // 29 nov. (soir, bloc 4) : la fiche du véhicule ouvert, refaite (ou repliée)
         }
 
         void RenderMap()
@@ -1288,13 +1289,16 @@ namespace BureauCarbone
                 if (map.ToSvg(e.position, out var q)) hr = MapView.NearestRoute(s, t, q, 40);
                 if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); }
             };
-            // on ne glisse que vers un trajet : le banc, c'est le bouton « Revenez demain »
+            // vers un trajet ; 29 nov. (soir, bloc 3) : ou, en 1840 illustré, sur la pancarte « Revenez demain » ou « Oust »
             p.End = e =>
             {
                 if (hold.Pax != t) return;
                 var r = hold.HoverRoute;
+                string sign = Ill ? SignUnder(e) : null;
                 EndDrag();
                 if (r != null) Apply(BoardFront(t, r));
+                else if (sign == "Revenez demain") SignBench(t);
+                else if (sign == "Oust") SignOust(t);
                 else RenderAll();
             };
         }
@@ -2052,6 +2056,11 @@ namespace BureauCarbone
         {
             // tant qu'un ticket est tenu, les ronds à la plume se dessinent et les pointillés avancent
             if (hold.Card != null && map != null && s != null) map.DrawTargets(s, th, hold, Time.unscaledTime);
+            // 29 nov. (soir, bloc 3) : le fil rouge vers la ville du voyageur choisi (ou survolé), tant qu'on ne tient rien
+            if (map != null && s != null)
+                map.DrawThread(s, s.Phase == Phase.Day && hold.Card == null && hold.Pax == null && ghost == null && !nightFlow
+                    ? (letterOpen ? Reading : hoverPax ?? Chosen) : null, Time.unscaledTime);
+            TickTripCard();
             TickLift();
             if (!Playing || selCard == null || ghost != null || map == null) return;
             var m = UnityEngine.InputSystem.Mouse.current;
@@ -3536,6 +3545,7 @@ namespace BureauCarbone
 
         public void Escape()
         {
+            if (tripCard != null) { CloseTripCard(); return; }
             if (bilanOpen) { CloseNightBilan(); return; }
             if (modal != null) { CloseModal(); return; }
             if (letterOpen) { CloseLetter(); return; }

@@ -186,12 +186,15 @@ namespace BureauCarbone
                 float t = 0;
                 while (t < len)
                 {
+                    // 29 nov. (soir) : la phase reste dans [0, période) et le pas jamais nul (avant : sur un long pointillé, l'arrondi
+                    // donnait un pas de 0 et la boucle ne finissait plus)
                     float period = dash + gap, inPeriod = phase % period;
-                    bool on = inPeriod < dash;
+                    bool on = inPeriod < dash - 1e-4f;
                     float step = Mathf.Min(len - t, on ? dash - inPeriod : period - inPeriod);
+                    if (step < 1e-4f) step = Mathf.Min(len - t, 1e-3f);
                     if (on) EmitSegment(vh, Vector2.Lerp(a, b, t / len), Vector2.Lerp(a, b, (t + step) / len), w, c);
                     t += step;
-                    phase += step;
+                    phase = (phase + step) % period;
                 }
             }
             // petites rondelles aux jointures pour éviter les trous

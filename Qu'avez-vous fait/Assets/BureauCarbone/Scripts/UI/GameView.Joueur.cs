@@ -197,9 +197,12 @@ namespace BureauCarbone
             // 28 nov. (soir) : une carte spéciale attend son trajet (Express, Billet de groupe, Raccourci, Réquisition, Charbon rationné)
             if (armed != null && Boutique.OnRoute(armed)) { var a = armed; armed = null; Apply(Boutique.PlayOnRoute(s, a, r)); return; }
             var t = Chosen;
-            if (t == null) return;
+            // 29 nov. (soir, bloc 4) : le voyageur choisi monte s'il peut, puis la fiche du véhicule s'ouvre (1840 illustré)
+            if (Ill) tripCard = r;
+            if (Ill) tripCardFrame = Time.frameCount;
+            if (t == null) { if (Ill) RenderTripCard(); return; }
             var k = RouteBuilder.CheckPax(s, t, r);
-            if (!k.Ok || k.WrongCity) return;
+            if (!k.Ok || k.WrongCity) { if (Ill) RenderTripCard(); return; }
             selPax = null;
             Apply(BoardFront(t, r));
         }
