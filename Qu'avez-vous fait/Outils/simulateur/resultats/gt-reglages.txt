@@ -1,0 +1,533 @@
+# Bloc 10 — trois réglages complets — 300 parties par réglage et par robot
+
+### 1 · Les longs courriers
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 30,6 | 25,0 (82 %) | 0,6 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 5,0 | 8,5 · 14,7 | 15,4 (2–29) | 99 % | 1 % | 0 % |
+| Soigneux | 30,6 | 27,3 (89 %) | 0,1 | 1,9 (0,0 · 1,9 · 0,0 · 0,0) | 1,3 | 9,9 · 16,2 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Casanier | 30,6 | 19,7 (65 %) | 0,2 | 9,0 (9,0 · 0,0 · 0,0 · 0,0) | 1,6 | 2,7 · 2,7 | 11,4 (2–22) | 98 % | 2 % | 0 % |
+| Scrupuleux | 30,6 | 25,2 (82 %) | 0,2 | 4,2 (0,0 · 0,8 · 3,4 · 0,0) | 1,1 | 10,1 · 16,9 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Voyageur | 30,7 | 25,3 (82 %) | 0,6 | 0,8 (0,0 · 0,0 · 0,0 · 0,8) | 4,1 | 11,1 · 19,1 | 13,5 (3–26) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 25,6 | 45 % | 38 % | 16 % | 1 % | 11 j | 1 % | 15 % | 24 % | 25 % | 18 % | 10 % | 6 % | 18 % | 21 % | 31 % | 30 % |
+| Soigneux | 27,4 | 24 % | 52 % | 23 % | 1 % | 11 j | 2 % | 7 % | 22 % | 25 % | 26 % | 11 % | 7 % | 16 % | 18 % | 35 % | 32 % |
+| Casanier | 19,9 | 39 % | 58 % | 3 % | 0 % | 4 j | 0 % | 11 % | 27 % | 34 % | 26 % | 2 % | 0 % | 21 % | 24 % | 37 % | 18 % |
+| Scrupuleux | 25,3 | 23 % | 49 % | 27 % | 1 % | 9 j | 3 % | 7 % | 22 % | 24 % | 24 % | 12 % | 8 % | 14 % | 18 % | 35 % | 32 % |
+| Voyageur | 25,9 | 34 % | 39 % | 23 % | 3 % | 9 j | 2 % | 11 % | 24 % | 25 % | 21 % | 9 % | 8 % | 17 % | 21 % | 26 % | 36 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 2,2 · 100 % | 5,5 · 100 % | 2,1 · 79 % | 7,3 · 60 % | 4,0 · 67 % | 1,5 · 63 % | 7,0 · 37 % |
+| Soigneux | 7,8 · 98 % | 9,1 · 98 % | 1,8 · 93 % | 9,4 · 64 % | 6,0 · 64 % | jamais | jamais |
+| Casanier | 5,2 · 100 % | 4,0 · 100 % | 1,3 · 87 % | 4,0 · 56 % | 0,1 · 28 % | 0,2 · 29 % | 5,8 · 37 % |
+| Scrupuleux | 8,0 · 98 % | 9,3 · 98 % | 1,7 · 91 % | 7,8 · 64 % | 6,2 · 66 % | jamais | jamais |
+| Voyageur | 5,1 · 100 % | 5,8 · 100 % | 1,9 · 79 % | 6,4 · 55 % | 4,7 · 67 % | 1,4 · 66 % | 6,5 · 40 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 26,6 (3,0) | 0,0 | 14,2 (28 %) | 0,0 | 5,4 | 1,2 | 10,8 | 0,0 |
+| Soigneux | 17,4 (1,0) | 0,0 | 14,3 (32 %) | 0,0 | 3,0 | 2,1 | 9,9 | 0,2 |
+| Casanier | 4,5 (1,4) | 0,0 | 13,7 (57 %) | 0,2 | 0,7 | 1,1 | 10,9 | 0,0 |
+| Scrupuleux | 14,6 (0,8) | 0,0 | 14,2 (36 %) | 0,0 | 2,6 | 2,1 | 9,9 | 0,2 |
+| Voyageur | 16,0 (2,1) | 0,0 | 13,6 (33 %) | 0,0 | 2,7 | 2,2 | 9,8 | 0,5 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 139 | 27 | -78 | -86 | 6 (0–21) | 2,1 (34 F) | 0,0 (8 F) | 2,5 (41 F) | 0,1 (9 F) | 2,1 (32 F) | 38 % | 20 % |
+| Soigneux | 149 | 27 | -87 | -78 | 16 (0–52) | 2,0 (35 F) | 0,4 (17 F) | 2,0 (45 F) | 0,8 (25 F) | 1,7 (33 F) | 19 % | 53 % |
+| Casanier | 73 | 27 | -46 | -55 | 4 (0–14) | 1,2 (19 F) | 0,0 (3 F) | 1,8 (26 F) | 0,0 (5 F) | 1,5 (22 F) | 40 % | 0 % |
+| Scrupuleux | 139 | 27 | -82 | -75 | 15 (0–55) | 2,0 (35 F) | 0,4 (16 F) | 1,9 (42 F) | 0,7 (23 F) | 1,7 (31 F) | 20 % | 52 % |
+| Voyageur | 153 | 27 | -79 | -100 | 6 (0–14) | 2,7 (45 F) | 0,1 (10 F) | 2,7 (46 F) | 0,2 (11 F) | 2,0 (31 F) | 33 % | 36 % |
+
+Jour par jour (matin des 9 jours ouverts) :
+
+| Robot | Mesure | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 | J9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | caisse (F) | 8 | 12 | 25 | 10 | 20 | 29 | 10 | 21 | 27 |
+| Pressé | Suie dans le deck | 0,0 | 0,0 | 1,3 | 3,3 | 5,2 | 7,3 | 9,2 | 11,1 | 13,2 |
+| Pressé | tickets tirés au hasard | 0,0 | 0,0 | 1,3 | 3,1 | 4,1 | 4,7 | 4,9 | 4,9 | 5,0 |
+| Pressé | tickets en route | 0,0 | 0,9 | 2,2 | 0,1 | 1,7 | 2,7 | 0,3 | 1,3 | 1,8 |
+| Pressé | tickets libres | 8,0 | 8,1 | 7,8 | 10,9 | 10,3 | 10,3 | 13,7 | 13,7 | 14,2 |
+| Pressé | blocages | 1,3 | 1,5 | 2,7 | 3,4 | 3,4 | 4,7 | 3,7 | 3,1 | 2,9 |
+| Pressé | refus choisis | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Pressé | refus subis | 0,0 | 0,0 | 0,0 | 0,0 | 0,1 | 1,4 | 0,6 | 0,3 | 2,6 |
+| Soigneux | caisse (F) | 8 | 15 | 27 | 13 | 23 | 35 | 12 | 23 | 29 |
+| Soigneux | Suie dans le deck | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Soigneux | tickets tirés au hasard | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Soigneux | tickets en route | 0,0 | 2,0 | 3,6 | 0,3 | 3,0 | 4,3 | 0,3 | 2,6 | 3,2 |
+| Soigneux | tickets libres | 8,0 | 7,0 | 6,4 | 10,7 | 9,0 | 8,7 | 13,7 | 12,4 | 12,8 |
+| Soigneux | blocages | 1,1 | 1,3 | 2,5 | 3,0 | 2,1 | 3,1 | 2,2 | 1,5 | 0,7 |
+| Soigneux | refus choisis | 0,0 | 0,0 | 0,0 | 0,5 | 0,2 | 0,8 | 0,1 | 0,4 | 0,0 |
+| Soigneux | refus subis | 0,0 | 0,0 | 0,0 | 0,0 | 0,1 | 0,1 | 0,4 | 0,1 | 0,6 |
+| Casanier | caisse (F) | 8 | 12 | 18 | 6 | 12 | 19 | 8 | 14 | 20 |
+| Casanier | Suie dans le deck | 0,0 | 0,0 | 0,5 | 2,1 | 2,9 | 4,6 | 6,4 | 7,9 | 9,7 |
+| Casanier | tickets tirés au hasard | 0,0 | 0,0 | 0,5 | 2,0 | 2,7 | 3,7 | 4,4 | 4,7 | 4,9 |
+| Casanier | tickets en route | 0,0 | 1,4 | 2,2 | 0,0 | 1,2 | 1,9 | 0,0 | 1,3 | 1,7 |
+| Casanier | tickets libres | 8,0 | 7,6 | 7,8 | 11,0 | 10,8 | 11,1 | 14,0 | 13,7 | 14,3 |
+| Casanier | blocages | 0,1 | 0,0 | 0,0 | 0,2 | 0,4 | 0,4 | 1,1 | 1,2 | 1,2 |
+| Casanier | refus choisis | 1,4 | 1,2 | 2,4 | 1,4 | 0,5 | 2,0 | 0,0 | 0,0 | 0,0 |
+| Casanier | refus subis | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,1 | 0,2 | 0,2 | 1,1 |
+| Scrupuleux | caisse (F) | 8 | 15 | 27 | 13 | 23 | 35 | 12 | 23 | 29 |
+| Scrupuleux | Suie dans le deck | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Scrupuleux | tickets tirés au hasard | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Scrupuleux | tickets en route | 0,0 | 2,0 | 3,6 | 0,3 | 3,0 | 4,3 | 0,3 | 2,7 | 3,2 |
+| Scrupuleux | tickets libres | 8,0 | 7,0 | 6,4 | 10,7 | 9,0 | 8,7 | 13,7 | 12,3 | 12,8 |
+| Scrupuleux | blocages | 1,0 | 1,3 | 2,5 | 2,7 | 1,7 | 2,0 | 1,8 | 1,1 | 0,6 |
+| Scrupuleux | refus choisis | 0,0 | 0,0 | 0,0 | 0,6 | 0,5 | 1,5 | 0,4 | 0,6 | 0,5 |
+| Scrupuleux | refus subis | 0,0 | 0,0 | 0,0 | 0,0 | 0,1 | 0,1 | 0,4 | 0,1 | 0,5 |
+| Voyageur | caisse (F) | 8 | 18 | 33 | 11 | 25 | 35 | 10 | 21 | 28 |
+| Voyageur | Suie dans le deck | 0,0 | 0,0 | 1,3 | 1,9 | 3,5 | 5,9 | 7,9 | 9,7 | 11,7 |
+| Voyageur | tickets tirés au hasard | 0,0 | 0,0 | 1,3 | 1,8 | 3,2 | 4,5 | 4,8 | 4,9 | 5,0 |
+| Voyageur | tickets en route | 0,0 | 2,0 | 4,4 | 0,6 | 3,1 | 4,4 | 0,7 | 2,1 | 2,0 |
+| Voyageur | tickets libres | 8,0 | 7,0 | 5,6 | 10,4 | 8,9 | 8,6 | 13,3 | 12,9 | 14,0 |
+| Voyageur | blocages | 1,0 | 0,7 | 1,9 | 2,4 | 1,5 | 2,9 | 2,3 | 1,8 | 1,6 |
+| Voyageur | refus choisis | 0,0 | 0,0 | 0,0 | 0,1 | 0,1 | 0,6 | 0,0 | 0,0 | 0,0 |
+| Voyageur | refus subis | 0,2 | 0,0 | 0,1 | 0,7 | 0,1 | 0,6 | 0,6 | 0,3 | 1,4 |
+
+Les 5 achats les plus fréquents (part des parties) :
+
+- Pressé : Le ramoneur 78 % · Vitesse améliorée 63 % · Entretien optimisé 55 % · Combustion améliorée 54 % · Capacité augmentée 52 % ; les moins pris : Chaudière neuve 1 % · Wagon supplémentaire 1 % · Boussole marine 0 %
+- Soigneux : Entretien optimisé 69 % · Capacité augmentée 67 % · Réquisition 41 % · Raccourci 40 % · Charbon rationné 40 % ; les moins pris : Carnet de groupe 3 % · Caisse en fer 2 % · Indicateur des horaires 2 %
+- Casanier : Combustion améliorée 52 % · Capacité augmentée 51 % · Entretien optimisé 49 % · Vitesse améliorée 45 % · Réquisition 29 % ; les moins pris : Charbon rationné 24 % · Express 18 % · Le ramoneur 2 %
+- Scrupuleux : Capacité augmentée 69 % · Entretien optimisé 68 % · Réquisition 43 % · Télégraphe 42 % · Billet de groupe 38 % ; les moins pris : Grand tiroir 3 % · Caisse en fer 2 % · Indicateur des horaires 2 %
+- Voyageur : Le ramoneur 97 % · Combustion améliorée 63 % · Capacité augmentée 57 % · Vitesse améliorée 56 % · Entretien optimisé 54 % ; les moins pris : Boussole marine 3 % · Wagon supplémentaire 3 % · Caisse en fer 2 %
+
+Cas par cas (les 5 robots ensemble ; refus choisis à part) :
+
+| Cas | Ville | Places | Délai | Vient | À l'heure | En retard | Refus choisi | Refus subi | Jours de voyage | Ticket le plus fréquent | Arrive sam.–dim. |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| D01 | Gand | 1 | 1 j | 97 % | 95 % | 1 % | 0 % | 4 % | 1,0 | cavalier (55 %) | 0 % |
+| D02 | Gand | 1 | 2 j | 94 % | 99 % | 0 % | 0 % | 1 % | 1,5 | messager (45 %) | 0 % |
+| D12 | Anvers | 1 | 2 j | 94 % | 100 % | 0 % | 0 % | 0 % | 1,4 | messager (44 %) | 0 % |
+| D13 | Paris | 2 | 12 j | 100 % | 66 % | 0 % | 20 % | 14 % | 3,7 | diligence+diligence (68 %) | 63 % |
+| D03 | Gand | 1 | 2 j | 67 % | 99 % | 0 % | 0 % | 1 % | 1,4 | messager (41 %) | 0 % |
+| D04 | Londres | 3 | 8 j | 100 % | 51 % | 6 % | 34 % | 9 % | 3,8 | diligence+voilier (39 %) | 78 % |
+| D07 | Lille | 1 | 2 j | 94 % | 96 % | 1 % | 0 % | 3 % | 1,7 | cavalier (65 %) | 0 % |
+| D14 | Ostende | 2 | 6 j | 100 % | 84 % | 1 % | 0 % | 15 % | 2,0 | malle+diligence (63 %) | 1 % |
+| D05 | Londres | 1 | 6 j | 100 % | 50 % | 2 % | 20 % | 28 % | 4,0 | voilier+voilier (25 %) | 69 % |
+| D08 | Paris | 1 | 10 j | 100 % | 75 % | 0 % | 20 % | 5 % | 5,3 | messager+cavalier (23 %) | 45 % |
+| D10 | Gand | 3 | 1 j | 95 % | 91 % | 0 % | 0 % | 9 % | 1,0 | diligence (64 %) | 0 % |
+| D20 | Namur | 1 | 1 j | 72 % | 51 % | 8 % | 20 % | 21 % | 1,2 | diligence (87 %) | 2 % |
+| D06 | Gand | 6 | 6 j | 100 % | 39 % | 0 % | 51 % | 10 % | 1,0 | train (100 %) | 0 % |
+| D09 | Paris | 1 | 10 j | 100 % | 57 % | 1 % | 20 % | 22 % | 4,4 | diligence+diligence (39 %) | 55 % |
+| D11 | Gand | 1 | 3 j | 100 % | 96 % | 0 % | 3 % | 1 % | 1,4 | messager (36 %) | 0 % |
+| D15 | Londres | 4 | 9 j | 100 % | 40 % | 5 % | 38 % | 18 % | 3,7 | voilier+voilier (47 %) | 44 % |
+| D21 | Liège | 1 | 3 j | 98 % | 91 % | 1 % | 0 % | 8 % | 2,0 | cavalier (64 %) | 1 % |
+| D23 | Lille | 1 | 3 j | 92 % | 97 % | 0 % | 0 % | 3 % | 2,1 | messager (43 %) | 8 % |
+| D17 | Liège | 1 | 3 j | 69 % | 65 % | 1 % | 20 % | 14 % | 2,0 | diligence (45 %) | 1 % |
+| D22 | Liège | 1 | 4 j | 68 % | 83 % | 0 % | 0 % | 16 % | 2,5 | diligence (41 %) | 21 % |
+| D24 | Namur | 1 | 3 j | 95 % | 95 % | 0 % | 0 % | 5 % | 2,2 | messager (47 %) | 5 % |
+| D16 | Ostende | 1 | 4 j | 94 % | 85 % | 1 % | 0 % | 14 % | 2,8 | messager+messager (18 %) | 13 % |
+| D18 | Liège | 2 | 7 j | 100 % | 65 % | 2 % | 20 % | 13 % | 2,0 | diligence (80 %) | 0 % |
+| D19 | Anvers | 1 | 1 j | 95 % | 98 % | 0 % | 0 % | 2 % | 1,0 | cavalier (49 %) | 0 % |
+| D25 | Anvers | 1 | 1 j | 70 % | 98 % | 0 % | 0 % | 1 % | 1,0 | train (44 %) | 0 % |
+| D26 | Liège | 1 | 3 j | 90 % | 85 % | 3 % | 0 % | 12 % | 2,0 | cavalier (46 %) | 1 % |
+| D29 | Lille | 1 | 4 j | 92 % | 97 % | 0 % | 0 % | 3 % | 2,0 | diligence (36 %) | 7 % |
+| D27 | Anvers | 1 | 2 j | 94 % | 100 % | 0 % | 0 % | 0 % | 1,4 | messager (42 %) | 0 % |
+| D28 | Ostende | 1 | 4 j | 94 % | 83 % | 0 % | 0 % | 17 % | 2,7 | messager+messager (15 %) | 12 % |
+| E2 | Londres | 3 | 8 j | 100 % | 78 % | 0 % | 20 % | 2 % | 3,9 | voilier+voilier (46 %) | 92 % |
+| E3 | Paris | 1 | 10 j | 100 % | 68 % | 2 % | 20 % | 10 % | 5,9 | diligence+diligence (29 %) | 37 % |
+| E5 | Londres | 2 | 12 j | 100 % | 75 % | 0 % | 23 % | 2 % | 3,9 | voilier+voilier (61 %) | 22 % |
+| E7 | Namur | 1 | 9 j | 100 % | 100 % | 0 % | 0 % | 0 % | 2,2 | messager (43 %) | 2 % |
+
+### Cascade — 1 · Les longs courriers
+
+Dans chaque case : Essor · Ouverture · Enracinement (les 5 robots ensemble), puis le lien = moyenne de (Pressé en Essor, Voyageur en Ouverture, Soigneux en Enracinement).
+
+Étranger compté par cas (la règle du jeu) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 |
+| 4 | 59 · 41 · 0 — 33 | 59 · 41 · 0 — 33 | 59 · 40 · 0 — 33 | 59 · 40 · 0 — 33 | 59 · 40 · 0 — 33 |
+| 5 | 59 · 41 · 0 — 33 | 59 · 41 · 0 — 33 | 59 · 40 · 1 — 33 | 59 · 40 · 1 — 33 | 59 · 40 · 1 — 34 |
+| 6 | 58 · 42 · 0 — 34 | 58 · 42 · 0 — 34 | 58 · 41 · 1 — 34 | 58 · 41 · 1 — 34 | 58 · 41 · 1 — 34 |
+| 7 | 56 · 44 · 0 — 34 | 56 · 43 · 1 — 34 | 56 · 41 · 3 — 34 | 56 · 41 · 3 — 34 | 56 · 41 · 3 — 34 |
+| 8 | 54 · 46 · 0 — 34 | 54 · 45 · 1 — 34 | 54 · 43 · 3 — 34 | 54 · 43 · 3 — 34 | 54 · 43 · 3 — 34 |
+
+Étranger compté par places (pas dans le jeu aujourd'hui) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 33 |
+| 4 | 59 · 41 · 0 — 33 | 59 · 41 · 0 — 33 | 59 · 40 · 0 — 33 | 59 · 40 · 0 — 33 | 59 · 40 · 0 — 33 |
+| 5 | 59 · 41 · 0 — 33 | 59 · 41 · 0 — 33 | 59 · 40 · 1 — 33 | 59 · 40 · 1 — 33 | 59 · 40 · 1 — 33 |
+| 6 | 58 · 42 · 0 — 34 | 58 · 42 · 0 — 34 | 58 · 41 · 1 — 34 | 58 · 41 · 1 — 34 | 58 · 41 · 1 — 34 |
+| 7 | 56 · 44 · 0 — 34 | 56 · 43 · 1 — 34 | 56 · 41 · 3 — 34 | 56 · 41 · 3 — 34 | 56 · 41 · 3 — 34 |
+| 8 | 54 · 46 · 0 — 34 | 54 · 45 · 1 — 34 | 54 · 43 · 3 — 34 | 54 · 43 · 3 — 34 | 54 · 43 · 3 — 34 |
+
+Les 5 meilleurs couples (lien + part du monde le plus rare) :
+
+- Suie 8, étranger 6 cas : 54 · 43 · 3, lien 34 (Pressé 94·6·0 ; Soigneux 0·100·0 ; Casanier 85·0·15 ; Scrupuleux 0·100·0 ; Voyageur 92·8·0)
+- Suie 8, étranger 4 cas : 54 · 43 · 3, lien 34 (Pressé 94·6·0 ; Soigneux 0·100·0 ; Casanier 85·0·15 ; Scrupuleux 0·100·0 ; Voyageur 92·8·0)
+- Suie 8, étranger 5 cas : 54 · 43 · 3, lien 34 (Pressé 94·6·0 ; Soigneux 0·100·0 ; Casanier 85·0·15 ; Scrupuleux 0·100·0 ; Voyageur 92·8·0)
+- Suie 8, étranger 4 places : 54 · 43 · 3, lien 34 (Pressé 94·6·0 ; Soigneux 0·100·0 ; Casanier 85·0·15 ; Scrupuleux 0·100·0 ; Voyageur 92·8·0)
+- Suie 8, étranger 5 places : 54 · 43 · 3, lien 34 (Pressé 94·6·0 ; Soigneux 0·100·0 ; Casanier 85·0·15 ; Scrupuleux 0·100·0 ; Voyageur 92·8·0)
+
+### 2 · Tout est plus loin
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 19,9 (71 %) | 0,4 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 7,8 | 4,4 · 5,9 | 13,0 (3–28) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 20,3 (72 %) | 0,5 | 1,1 (0,0 · 1,1 · 0,0 · 0,0) | 6,1 | 5,2 · 6,9 | 0,0 (0–0) | 0 % | 98 % | 2 % |
+| Casanier | 28,0 | 18,3 (65 %) | 0,2 | 5,8 (5,8 · 0,0 · 0,0 · 0,0) | 3,7 | 2,8 · 2,8 | 11,4 (2–22) | 100 % | 0 % | 0 % |
+| Scrupuleux | 28,1 | 18,8 (67 %) | 0,3 | 3,8 (0,0 · 0,2 · 3,6 · 0,0) | 5,2 | 5,4 · 7,3 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Voyageur | 28,1 | 20,0 (71 %) | 0,3 | 0,2 (0,0 · 0,0 · 0,0 · 0,2) | 7,6 | 7,0 · 11,0 | 12,7 (4–29) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 20,4 | 35 % | 54 % | 10 % | 1 % | 8 j | 1 % | 9 % | 23 % | 33 % | 21 % | 8 % | 5 % | 18 % | 1 % | 68 % | 12 % |
+| Soigneux | 20,9 | 22 % | 53 % | 24 % | 1 % | 9 j | 2 % | 6 % | 11 % | 29 % | 30 % | 13 % | 8 % | 18 % | 1 % | 68 % | 14 % |
+| Casanier | 18,5 | 36 % | 58 % | 6 % | 0 % | 5 j | 0 % | 8 % | 19 % | 38 % | 26 % | 7 % | 1 % | 18 % | 2 % | 73 % | 7 % |
+| Scrupuleux | 19,1 | 24 % | 48 % | 27 % | 1 % | 9 j | 3 % | 6 % | 11 % | 29 % | 29 % | 13 % | 9 % | 18 % | 1 % | 65 % | 16 % |
+| Voyageur | 20,3 | 31 % | 45 % | 22 % | 2 % | 7 j | 3 % | 8 % | 15 % | 29 % | 24 % | 13 % | 8 % | 15 % | 2 % | 57 % | 25 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,4 · 100 % | 4,7 · 100 % | 1,1 · 70 % | 5,7 · 55 % | 0,6 · 58 % | 1,1 · 50 % | 5,9 · 38 % |
+| Soigneux | 3,8 · 99 % | 7,2 · 100 % | 1,6 · 81 % | 9,1 · 54 % | 1,6 · 51 % | jamais | jamais |
+| Casanier | 2,3 · 100 % | 4,5 · 100 % | 0,7 · 68 % | 4,3 · 54 % | 0,0 · 25 % | 0,4 · 27 % | 5,6 · 35 % |
+| Scrupuleux | 3,7 · 100 % | 7,1 · 100 % | 1,3 · 81 % | 8,4 · 52 % | 1,7 · 53 % | jamais | jamais |
+| Voyageur | 2,4 · 100 % | 4,9 · 100 % | 1,6 · 78 % | 5,2 · 55 % | 1,3 · 71 % | 1,3 · 60 % | 5,7 · 41 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 23,1 (5,0) | 0,0 | 8,4 (20 %) | 0,2 | 5,7 | 1,0 | 9,0 | 0,1 |
+| Soigneux | 20,8 (2,9) | 0,0 | 8,0 (19 %) | 0,1 | 4,6 | 1,7 | 8,3 | 0,2 |
+| Casanier | 8,5 (3,4) | 0,0 | 10,2 (38 %) | 0,3 | 1,9 | 1,0 | 9,0 | 0,1 |
+| Scrupuleux | 17,9 (2,9) | 0,0 | 7,7 (21 %) | 0,1 | 4,3 | 1,7 | 8,3 | 0,2 |
+| Voyageur | 19,2 (4,8) | 0,0 | 8,7 (22 %) | 0,2 | 4,5 | 1,4 | 8,6 | 0,2 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 84 | 27 | -53 | -52 | 7 (0–29) | 1,5 (17 F) | 0,1 (4 F) | 1,9 (23 F) | 0,1 (5 F) | 2,2 (27 F) | 38 % | 12 % |
+| Soigneux | 86 | 27 | -65 | -36 | 12 (0–38) | 1,3 (14 F) | 0,1 (6 F) | 1,6 (20 F) | 0,4 (10 F) | 1,8 (24 F) | 31 % | 35 % |
+| Casanier | 64 | 27 | -43 | -42 | 6 (0–14) | 1,4 (15 F) | 0,0 (3 F) | 1,6 (18 F) | 0,1 (4 F) | 1,9 (22 F) | 39 % | 3 % |
+| Scrupuleux | 77 | 27 | -61 | -33 | 10 (0–49) | 1,1 (11 F) | 0,1 (5 F) | 1,6 (19 F) | 0,4 (9 F) | 1,7 (22 F) | 33 % | 29 % |
+| Voyageur | 105 | 27 | -57 | -68 | 7 (0–25) | 2,3 (27 F) | 0,1 (6 F) | 2,3 (29 F) | 0,2 (7 F) | 2,3 (29 F) | 33 % | 26 % |
+
+Jour par jour (matin des 9 jours ouverts) :
+
+| Robot | Mesure | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 | J9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | caisse (F) | 3 | 7 | 12 | 6 | 12 | 19 | 8 | 13 | 21 |
+| Pressé | Suie dans le deck | 0,0 | 0,0 | 1,0 | 2,8 | 4,4 | 6,1 | 7,9 | 9,4 | 11,2 |
+| Pressé | tickets tirés au hasard | 0,0 | 0,0 | 1,0 | 2,6 | 3,3 | 3,8 | 3,9 | 4,0 | 4,0 |
+| Pressé | tickets en route | 0,0 | 1,1 | 1,7 | 0,0 | 1,2 | 2,0 | 0,1 | 1,1 | 1,9 |
+| Pressé | tickets libres | 6,0 | 5,9 | 6,3 | 9,0 | 8,8 | 9,0 | 11,9 | 11,9 | 12,1 |
+| Pressé | blocages | 2,1 | 2,5 | 2,7 | 2,7 | 2,7 | 2,6 | 2,3 | 2,6 | 2,9 |
+| Pressé | refus choisis | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Pressé | refus subis | 0,6 | 0,1 | 1,1 | 0,6 | 0,3 | 1,5 | 0,5 | 0,3 | 2,8 |
+| Soigneux | caisse (F) | 3 | 8 | 12 | 8 | 13 | 19 | 8 | 13 | 20 |
+| Soigneux | Suie dans le deck | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Soigneux | tickets tirés au hasard | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Soigneux | tickets en route | 0,0 | 1,3 | 2,5 | 0,0 | 2,1 | 3,8 | 0,0 | 1,8 | 3,9 |
+| Soigneux | tickets libres | 6,0 | 5,7 | 5,5 | 9,0 | 7,9 | 7,2 | 12,0 | 11,2 | 10,1 |
+| Soigneux | blocages | 2,1 | 2,7 | 3,2 | 2,6 | 2,2 | 2,0 | 2,2 | 2,0 | 1,9 |
+| Soigneux | refus choisis | 0,0 | 0,0 | 0,1 | 0,2 | 0,1 | 0,1 | 0,2 | 0,2 | 0,2 |
+| Soigneux | refus subis | 0,5 | 0,1 | 1,4 | 0,7 | 0,4 | 0,8 | 0,5 | 0,3 | 1,6 |
+| Casanier | caisse (F) | 3 | 7 | 13 | 6 | 12 | 17 | 7 | 12 | 18 |
+| Casanier | Suie dans le deck | 0,0 | 0,0 | 0,9 | 2,6 | 4,0 | 5,5 | 7,3 | 8,3 | 9,8 |
+| Casanier | tickets tirés au hasard | 0,0 | 0,0 | 0,9 | 2,4 | 3,2 | 3,7 | 3,9 | 4,0 | 4,0 |
+| Casanier | tickets en route | 0,0 | 1,1 | 2,2 | 0,0 | 1,3 | 2,1 | 0,0 | 0,9 | 1,6 |
+| Casanier | tickets libres | 6,0 | 5,9 | 5,8 | 9,0 | 8,7 | 8,9 | 12,0 | 12,1 | 12,4 |
+| Casanier | blocages | 1,4 | 1,1 | 0,9 | 0,6 | 0,7 | 0,7 | 0,9 | 1,1 | 1,2 |
+| Casanier | refus choisis | 0,7 | 0,7 | 0,7 | 0,6 | 0,6 | 0,6 | 0,7 | 0,7 | 0,6 |
+| Casanier | refus subis | 0,6 | 0,1 | 0,8 | 0,2 | 0,1 | 0,7 | 0,1 | 0,1 | 1,1 |
+| Scrupuleux | caisse (F) | 3 | 7 | 11 | 7 | 12 | 17 | 8 | 13 | 19 |
+| Scrupuleux | Suie dans le deck | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Scrupuleux | tickets tirés au hasard | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Scrupuleux | tickets en route | 0,0 | 1,2 | 2,5 | 0,0 | 1,9 | 3,7 | 0,1 | 1,8 | 3,7 |
+| Scrupuleux | tickets libres | 6,0 | 5,8 | 5,5 | 9,0 | 8,1 | 7,4 | 12,0 | 11,2 | 10,3 |
+| Scrupuleux | blocages | 1,8 | 2,4 | 2,8 | 2,4 | 2,0 | 1,8 | 1,8 | 1,5 | 1,3 |
+| Scrupuleux | refus choisis | 0,3 | 0,3 | 0,3 | 0,4 | 0,4 | 0,3 | 0,5 | 0,6 | 0,7 |
+| Scrupuleux | refus subis | 0,4 | 0,0 | 1,2 | 0,7 | 0,3 | 0,7 | 0,4 | 0,2 | 1,3 |
+| Voyageur | caisse (F) | 3 | 8 | 18 | 8 | 16 | 24 | 8 | 14 | 23 |
+| Voyageur | Suie dans le deck | 0,0 | 0,0 | 0,9 | 2,5 | 3,9 | 5,7 | 7,6 | 9,0 | 10,9 |
+| Voyageur | tickets tirés au hasard | 0,0 | 0,0 | 0,9 | 2,3 | 3,1 | 3,7 | 3,9 | 4,0 | 4,0 |
+| Voyageur | tickets en route | 0,0 | 1,3 | 2,8 | 0,1 | 1,7 | 3,1 | 0,0 | 1,3 | 2,3 |
+| Voyageur | tickets libres | 6,0 | 5,7 | 5,2 | 9,0 | 8,3 | 7,9 | 12,0 | 11,7 | 11,7 |
+| Voyageur | blocages | 2,1 | 2,5 | 2,4 | 1,5 | 1,7 | 1,8 | 1,9 | 2,4 | 2,8 |
+| Voyageur | refus choisis | 0,0 | 0,0 | 0,1 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Voyageur | refus subis | 0,6 | 0,2 | 1,8 | 0,4 | 0,2 | 1,1 | 0,4 | 0,2 | 2,7 |
+
+Les 5 achats les plus fréquents (part des parties) :
+
+- Pressé : Capacité augmentée 54 % · Entretien optimisé 53 % · Vitesse améliorée 53 % · Le ramoneur 51 % · Combustion améliorée 51 % ; les moins pris : Chaudière neuve 2 % · Ligne Anvers–Ostende 0 % · Wagon supplémentaire 0 %
+- Soigneux : Capacité augmentée 59 % · Entretien optimisé 57 % · Réquisition 41 % · Raccourci 39 % · Télégraphe 38 % ; les moins pris : Grand tiroir 1 % · Carnet de groupe 1 % · Caisse en fer 0 %
+- Casanier : Vitesse améliorée 53 % · Capacité augmentée 50 % · Combustion améliorée 50 % · Entretien optimisé 49 % · Télégraphe 38 % ; les moins pris : Chaudière neuve 1 % · Exclusivité ferroviaire 1 % · Boussole marine 0 %
+- Scrupuleux : Capacité augmentée 57 % · Entretien optimisé 52 % · Raccourci 42 % · Express 39 % · Réquisition 38 % ; les moins pris : Harnais renforcé 1 % · Grand tiroir 0 % · Indicateur des horaires 0 %
+- Voyageur : Le ramoneur 81 % · Capacité augmentée 59 % · Vitesse améliorée 58 % · Combustion améliorée 55 % · Entretien optimisé 51 % ; les moins pris : Ligne Anvers–Ostende 1 % · Caisse en fer 0 % · Grand tiroir 0 %
+
+Cas par cas (les 5 robots ensemble ; refus choisis à part) :
+
+| Cas | Ville | Places | Délai | Vient | À l'heure | En retard | Refus choisi | Refus subi | Jours de voyage | Ticket le plus fréquent | Arrive sam.–dim. |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| D01 | Gand | 1 | 1 j | 100 % | 70 % | 4 % | 0 % | 26 % | 1,1 | diligence (55 %) | 0 % |
+| D02 | Gand | 1 | 4 j | 99 % | 95 % | 0 % | 0 % | 5 % | 1,8 | messager (27 %) | 3 % |
+| D12 | Anvers | 1 | 4 j | 100 % | 95 % | 0 % | 1 % | 4 % | 1,8 | messager (28 %) | 3 % |
+| D13 | Paris | 2 | 12 j | 99 % | 44 % | 0 % | 20 % | 36 % | 4,1 | malle+diligence (76 %) | 86 % |
+| D03 | Gand | 1 | 4 j | 93 % | 93 % | 0 % | 0 % | 7 % | 1,7 | train (31 %) | 4 % |
+| D04 | Londres | 3 | 6 j | 100 % | 42 % | 0 % | 20 % | 38 % | 3,9 | diligence+voilier (35 %) | 81 % |
+| D07 | Lille | 1 | 4 j | 99 % | 93 % | 0 % | 0 % | 7 % | 2,7 | cavalier (45 %) | 11 % |
+| D14 | Ostende | 2 | 6 j | 99 % | 43 % | 1 % | 0 % | 56 % | 2,5 | diligence+diligence (36 %) | 27 % |
+| D05 | Londres | 1 | 6 j | 95 % | 42 % | 1 % | 20 % | 37 % | 4,2 | diligence+voilier (23 %) | 68 % |
+| D08 | Paris | 1 | 8 j | 100 % | 38 % | 4 % | 20 % | 39 % | 5,6 | cavalier+messager (30 %) | 39 % |
+| D10 | Gand | 3 | 1 j | 100 % | 74 % | 0 % | 0 % | 26 % | 1,0 | diligence (61 %) | 0 % |
+| D20 | Namur | 1 | 1 j | 74 % | 0 % | 23 % | 20 % | 57 % | 2,7 | cavalier (56 %) | 17 % |
+| D06 | Gand | 6 | 4 j | 95 % | 42 % | 0 % | 40 % | 19 % | 1,0 | train (100 %) | 0 % |
+| D09 | Paris | 1 | 6 j | 93 % | 39 % | 2 % | 20 % | 39 % | 4,6 | cavalier+diligence (33 %) | 77 % |
+| D11 | Gand | 1 | 6 j | 100 % | 95 % | 0 % | 0 % | 5 % | 1,5 | diligence (34 %) | 4 % |
+| D15 | Londres | 4 | 8 j | 99 % | 18 % | 1 % | 27 % | 55 % | 3,8 | train+voilier (32 %) | 68 % |
+| D21 | Liège | 1 | 4 j | 100 % | 90 % | 0 % | 0 % | 10 % | 2,7 | cavalier (66 %) | 19 % |
+| D23 | Lille | 1 | 4 j | 96 % | 91 % | 0 % | 0 % | 9 % | 2,6 | cavalier (37 %) | 16 % |
+| D17 | Liège | 1 | 4 j | 93 % | 66 % | 1 % | 20 % | 13 % | 2,5 | diligence (51 %) | 16 % |
+| D22 | Liège | 1 | 4 j | 93 % | 85 % | 0 % | 0 % | 14 % | 2,6 | cavalier (48 %) | 20 % |
+| D24 | Namur | 1 | 4 j | 100 % | 90 % | 0 % | 0 % | 10 % | 2,7 | cavalier (44 %) | 10 % |
+| D16 | Ostende | 1 | 4 j | 100 % | 68 % | 1 % | 0 % | 32 % | 2,9 | cavalier+diligence (20 %) | 32 % |
+| D18 | Liège | 2 | 4 j | 100 % | 67 % | 0 % | 20 % | 13 % | 2,1 | diligence (86 %) | 8 % |
+| D19 | Anvers | 1 | 1 j | 100 % | 77 % | 3 % | 0 % | 20 % | 1,1 | diligence (45 %) | 0 % |
+| D25 | Anvers | 1 | 1 j | 91 % | 94 % | 1 % | 1 % | 5 % | 1,0 | diligence (47 %) | 0 % |
+| D26 | Liège | 1 | 4 j | 93 % | 87 % | 1 % | 0 % | 13 % | 2,6 | cavalier (53 %) | 23 % |
+| D29 | Lille | 1 | 4 j | 99 % | 92 % | 0 % | 0 % | 8 % | 2,5 | cavalier (40 %) | 11 % |
+| D27 | Anvers | 1 | 4 j | 99 % | 94 % | 0 % | 1 % | 4 % | 1,8 | train (27 %) | 2 % |
+| D28 | Ostende | 1 | 4 j | 100 % | 71 % | 1 % | 0 % | 28 % | 2,9 | cavalier+diligence (21 %) | 30 % |
+
+### Cascade — 2 · Tout est plus loin
+
+Dans chaque case : Essor · Ouverture · Enracinement (les 5 robots ensemble), puis le lien = moyenne de (Pressé en Essor, Voyageur en Ouverture, Soigneux en Enracinement).
+
+Étranger compté par cas (la règle du jeu) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 34 | 60 · 40 · 1 — 34 | 60 · 37 · 3 — 36 | 60 · 31 · 9 — 42 | 60 · 18 · 22 — 52 |
+| 4 | 60 · 40 · 0 — 33 | 60 · 40 · 1 — 34 | 60 · 37 · 3 — 36 | 60 · 31 · 9 — 42 | 60 · 18 · 22 — 52 |
+| 5 | 59 · 40 · 0 — 34 | 59 · 40 · 1 — 34 | 59 · 37 · 3 — 36 | 59 · 31 · 10 — 42 | 59 · 18 · 22 — 52 |
+| 6 | 59 · 41 · 0 — 34 | 59 · 41 · 1 — 34 | 59 · 38 · 3 — 37 | 59 · 31 · 10 — 42 | 59 · 19 · 23 — 52 |
+| 7 | 56 · 44 · 0 — 34 | 56 · 44 · 1 — 34 | 56 · 39 · 5 — 37 | 56 · 32 · 12 — 42 | 56 · 20 · 25 — 52 |
+| 8 | 54 · 46 · 0 — 34 | 54 · 46 · 1 — 35 | 54 · 41 · 6 — 37 | 54 · 34 · 13 — 42 | 54 · 21 · 26 — 52 |
+
+Étranger compté par places (pas dans le jeu aujourd'hui) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 34 | 60 · 40 · 0 — 34 | 60 · 38 · 2 — 35 | 60 · 35 · 5 — 38 | 60 · 30 · 10 — 41 |
+| 4 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 34 | 60 · 38 · 2 — 35 | 60 · 35 · 5 — 38 | 60 · 30 · 10 — 41 |
+| 5 | 59 · 40 · 0 — 34 | 59 · 40 · 0 — 34 | 59 · 38 · 2 — 35 | 59 · 35 · 6 — 38 | 59 · 30 · 10 — 41 |
+| 6 | 59 · 41 · 0 — 34 | 59 · 41 · 0 — 34 | 59 · 39 · 3 — 36 | 59 · 35 · 6 — 38 | 59 · 31 · 10 — 41 |
+| 7 | 56 · 44 · 0 — 34 | 56 · 44 · 1 — 34 | 56 · 40 · 4 — 36 | 56 · 37 · 8 — 38 | 56 · 32 · 12 — 41 |
+| 8 | 54 · 46 · 0 — 34 | 54 · 46 · 1 — 34 | 54 · 42 · 5 — 36 | 54 · 38 · 8 — 39 | 54 · 33 · 13 — 42 |
+
+Les 5 meilleurs couples (lien + part du monde le plus rare) :
+
+- Suie 8, étranger 6 cas : 54 · 21 · 26, lien 52 (Pressé 91·2·7 ; Soigneux 0·44·56 ; Casanier 88·0·12 ; Scrupuleux 0·47·53 ; Voyageur 89·10·1)
+- Suie 7, étranger 6 cas : 56 · 20 · 25, lien 52 (Pressé 94·1·5 ; Soigneux 0·44·56 ; Casanier 90·0·10 ; Scrupuleux 0·47·53 ; Voyageur 94·6·1)
+- Suie 6, étranger 6 cas : 59 · 19 · 23, lien 52 (Pressé 99·0·1 ; Soigneux 0·44·56 ; Casanier 97·0·3 ; Scrupuleux 0·47·53 ; Voyageur 98·2·0)
+- Suie 5, étranger 6 cas : 59 · 18 · 22, lien 52 (Pressé 100·0·0 ; Soigneux 0·44·56 ; Casanier 98·0·2 ; Scrupuleux 0·47·53 ; Voyageur 100·0·0)
+- Suie 3, étranger 6 cas : 60 · 18 · 22, lien 52 (Pressé 100·0·0 ; Soigneux 0·44·56 ; Casanier 100·0·0 ; Scrupuleux 0·47·53 ; Voyageur 100·0·0)
+
+### 3 · Le guichet débordé
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,8 | 19,5 (68 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 9,0 | 3,9 · 5,2 | 9,0 (2–20) | 97 % | 3 % | 0 % |
+| Soigneux | 28,8 | 19,9 (69 %) | 0,2 | 1,2 (0,0 · 1,2 · 0,0 · 0,0) | 7,5 | 4,6 · 5,7 | 0,0 (0–0) | 0 % | 95 % | 5 % |
+| Casanier | 28,8 | 18,4 (64 %) | 0,3 | 6,0 (6,0 · 0,0 · 0,0 · 0,0) | 4,1 | 2,8 · 2,8 | 6,5 (0–18) | 86 % | 13 % | 1 % |
+| Scrupuleux | 28,8 | 18,2 (63 %) | 0,1 | 4,0 (0,0 · 0,2 · 3,8 · 0,0) | 6,5 | 4,8 · 6,1 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Voyageur | 28,8 | 19,3 (67 %) | 0,3 | 1,6 (0,0 · 0,0 · 0,0 · 1,6) | 7,6 | 7,3 · 10,9 | 9,1 (2–18) | 97 % | 3 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 19,8 | 51 % | 49 % | 1 % | 0 % | 5 j | 0 % | 15 % | 28 % | 36 % | 17 % | 3 % | 0 % | 23 % | 22 % | 55 % | 0 % |
+| Soigneux | 20,1 | 38 % | 60 % | 1 % | 0 % | 7 j | 0 % | 11 % | 25 % | 37 % | 20 % | 5 % | 0 % | 22 % | 15 % | 61 % | 1 % |
+| Casanier | 18,7 | 48 % | 52 % | 0 % | 0 % | 4 j | 0 % | 14 % | 32 % | 35 % | 16 % | 2 % | 0 % | 23 % | 13 % | 64 % | 0 % |
+| Scrupuleux | 18,3 | 39 % | 59 % | 2 % | 0 % | 7 j | 0 % | 11 % | 25 % | 37 % | 20 % | 7 % | 0 % | 21 % | 13 % | 65 % | 1 % |
+| Voyageur | 19,7 | 43 % | 52 % | 6 % | 0 % | 5 j | 0 % | 12 % | 22 % | 35 % | 19 % | 10 % | 1 % | 19 % | 16 % | 56 % | 9 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,8 · 100 % | 7,3 · 100 % | 1,0 · 71 % | 4,6 · 53 % | 0,9 · 58 % | 0,6 · 57 % | 4,0 · 47 % |
+| Soigneux | 3,8 · 100 % | 10,2 · 100 % | 1,1 · 81 % | 5,8 · 59 % | 1,7 · 51 % | jamais | jamais |
+| Casanier | 3,1 · 100 % | 7,5 · 100 % | 0,6 · 71 % | 3,5 · 56 % | 0,1 · 25 % | 0,0 · 25 % | 3,3 · 51 % |
+| Scrupuleux | 3,9 · 100 % | 10,3 · 100 % | 0,9 · 83 % | 4,7 · 57 % | 1,8 · 51 % | jamais | jamais |
+| Voyageur | 2,5 · 100 % | 6,0 · 100 % | 1,4 · 75 % | 4,9 · 59 % | 1,5 · 70 % | 0,8 · 60 % | 4,0 · 49 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 23,2 (7,3) | 0,0 | 7,8 (18 %) | 0,8 | 5,0 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 20,3 (3,5) | 0,0 | 7,6 (19 %) | 1,1 | 4,6 | 1,2 | 8,8 | 0,0 |
+| Casanier | 10,6 (4,9) | 0,0 | 10,0 (35 %) | 1,3 | 3,8 | 0,7 | 9,3 | 0,0 |
+| Scrupuleux | 16,9 (3,0) | 0,0 | 7,9 (22 %) | 1,2 | 4,5 | 1,1 | 8,9 | 0,0 |
+| Voyageur | 21,5 (7,2) | 0,0 | 7,7 (19 %) | 0,9 | 4,7 | 1,1 | 8,9 | 0,1 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 80 | 27 | -55 | -48 | 5 (0–13) | 1,3 (18 F) | 0,0 (4 F) | 1,6 (24 F) | 0,0 (5 F) | 1,4 (20 F) | 41 % | 2 % |
+| Soigneux | 77 | 27 | -56 | -40 | 8 (0–30) | 1,0 (15 F) | 0,0 (6 F) | 1,4 (24 F) | 0,1 (9 F) | 1,3 (21 F) | 37 % | 15 % |
+| Casanier | 64 | 27 | -44 | -42 | 4 (0–12) | 1,1 (16 F) | 0,0 (5 F) | 1,4 (21 F) | 0,0 (5 F) | 1,3 (19 F) | 42 % | 0 % |
+| Scrupuleux | 68 | 27 | -52 | -35 | 8 (0–37) | 1,0 (13 F) | 0,0 (5 F) | 1,3 (21 F) | 0,1 (8 F) | 1,2 (21 F) | 39 % | 11 % |
+| Voyageur | 101 | 27 | -58 | -65 | 4 (0–14) | 1,9 (30 F) | 0,0 (5 F) | 2,0 (30 F) | 0,0 (6 F) | 1,4 (21 F) | 40 % | 7 % |
+
+Jour par jour (matin des 9 jours ouverts) :
+
+| Robot | Mesure | J1 | J2 | J3 | J4 | J5 | J6 | J7 | J8 | J9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | caisse (F) | 3 | 7 | 13 | 7 | 13 | 19 | 8 | 14 | 19 |
+| Pressé | Suie dans le deck | 0,0 | 0,0 | 0,5 | 2,1 | 3,0 | 4,7 | 6,7 | 7,7 | 8,7 |
+| Pressé | tickets tirés au hasard | 0,0 | 0,0 | 0,5 | 2,1 | 2,6 | 3,4 | 3,8 | 3,9 | 3,9 |
+| Pressé | tickets en route | 0,0 | 1,0 | 1,4 | 0,0 | 1,0 | 1,5 | 0,0 | 0,8 | 0,9 |
+| Pressé | tickets libres | 6,0 | 6,0 | 6,6 | 9,0 | 9,0 | 9,5 | 12,0 | 12,2 | 13,1 |
+| Pressé | blocages | 2,7 | 4,0 | 4,7 | 2,0 | 2,9 | 3,4 | 2,0 | 0,9 | 0,6 |
+| Pressé | refus choisis | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Pressé | refus subis | 0,4 | 0,0 | 4,3 | 0,2 | 0,2 | 3,2 | 0,2 | 0,1 | 0,4 |
+| Soigneux | caisse (F) | 3 | 7 | 13 | 9 | 15 | 20 | 10 | 16 | 21 |
+| Soigneux | Suie dans le deck | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Soigneux | tickets tirés au hasard | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Soigneux | tickets en route | 0,0 | 1,0 | 1,7 | 0,0 | 1,7 | 2,4 | 0,0 | 1,9 | 1,8 |
+| Soigneux | tickets libres | 6,0 | 6,0 | 6,3 | 9,0 | 8,3 | 8,6 | 12,0 | 11,1 | 12,2 |
+| Soigneux | blocages | 2,7 | 4,0 | 4,8 | 1,8 | 2,4 | 2,7 | 1,5 | 0,2 | 0,1 |
+| Soigneux | refus choisis | 0,0 | 0,1 | 0,3 | 0,2 | 0,2 | 0,2 | 0,3 | 0,0 | 0,0 |
+| Soigneux | refus subis | 0,4 | 0,0 | 4,1 | 0,2 | 0,2 | 2,3 | 0,1 | 0,1 | 0,0 |
+| Casanier | caisse (F) | 3 | 7 | 12 | 8 | 13 | 18 | 8 | 14 | 18 |
+| Casanier | Suie dans le deck | 0,0 | 0,0 | 0,4 | 1,6 | 2,3 | 3,6 | 5,0 | 5,9 | 6,5 |
+| Casanier | tickets tirés au hasard | 0,0 | 0,0 | 0,4 | 1,5 | 2,0 | 2,9 | 3,4 | 3,6 | 3,7 |
+| Casanier | tickets en route | 0,0 | 1,1 | 1,1 | 0,0 | 1,4 | 1,3 | 0,0 | 0,9 | 0,7 |
+| Casanier | tickets libres | 6,0 | 5,9 | 6,9 | 9,0 | 8,6 | 9,7 | 12,0 | 12,1 | 13,3 |
+| Casanier | blocages | 1,7 | 2,2 | 2,1 | 0,8 | 1,1 | 1,4 | 1,0 | 0,2 | 0,2 |
+| Casanier | refus choisis | 0,9 | 0,9 | 0,9 | 0,9 | 0,8 | 0,8 | 0,8 | 0,1 | 0,0 |
+| Casanier | refus subis | 0,4 | 0,1 | 2,0 | 0,1 | 0,0 | 1,3 | 0,1 | 0,0 | 0,1 |
+| Scrupuleux | caisse (F) | 3 | 7 | 11 | 8 | 13 | 18 | 9 | 15 | 20 |
+| Scrupuleux | Suie dans le deck | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Scrupuleux | tickets tirés au hasard | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
+| Scrupuleux | tickets en route | 0,0 | 1,0 | 1,6 | 0,0 | 1,7 | 2,4 | 0,0 | 1,8 | 1,7 |
+| Scrupuleux | tickets libres | 6,0 | 6,0 | 6,4 | 9,0 | 8,3 | 8,6 | 12,0 | 11,2 | 12,3 |
+| Scrupuleux | blocages | 2,3 | 3,5 | 4,2 | 1,5 | 2,0 | 2,1 | 1,0 | 0,2 | 0,1 |
+| Scrupuleux | refus choisis | 0,4 | 0,4 | 0,7 | 0,5 | 0,6 | 0,7 | 0,7 | 0,1 | 0,0 |
+| Scrupuleux | refus subis | 0,3 | 0,0 | 3,7 | 0,2 | 0,2 | 1,9 | 0,1 | 0,1 | 0,0 |
+| Voyageur | caisse (F) | 3 | 8 | 18 | 8 | 16 | 25 | 9 | 15 | 20 |
+| Voyageur | Suie dans le deck | 0,0 | 0,0 | 0,8 | 2,3 | 3,2 | 4,9 | 6,9 | 8,0 | 8,8 |
+| Voyageur | tickets tirés au hasard | 0,0 | 0,0 | 0,8 | 2,2 | 2,8 | 3,5 | 3,8 | 3,9 | 4,0 |
+| Voyageur | tickets en route | 0,0 | 1,2 | 2,3 | 0,0 | 1,7 | 2,5 | 0,0 | 1,1 | 1,2 |
+| Voyageur | tickets libres | 6,0 | 5,8 | 5,7 | 9,0 | 8,3 | 8,6 | 12,0 | 11,9 | 12,8 |
+| Voyageur | blocages | 2,7 | 4,1 | 4,2 | 1,8 | 2,6 | 3,0 | 1,9 | 0,7 | 0,5 |
+| Voyageur | refus choisis | 0,0 | 0,0 | 0,6 | 0,1 | 0,3 | 0,5 | 0,1 | 0,0 | 0,0 |
+| Voyageur | refus subis | 0,5 | 0,3 | 3,6 | 0,2 | 0,1 | 2,3 | 0,2 | 0,0 | 0,4 |
+
+Les 5 achats les plus fréquents (part des parties) :
+
+- Pressé : Combustion améliorée 42 % · Capacité augmentée 41 % · Vitesse améliorée 39 % · Télégraphe 36 % · Entretien optimisé 36 % ; les moins pris : Charbon rationné 22 % · Le ramoneur 8 % · Exclusivité ferroviaire 0 %
+- Soigneux : Capacité augmentée 53 % · Entretien optimisé 47 % · Télégraphe 37 % · Réquisition 37 % · Express 34 % ; les moins pris : Fougère en pot 1 % · Pièce porte-bonheur 1 % · Grand tiroir 0 %
+- Casanier : Vitesse améliorée 37 % · Entretien optimisé 36 % · Combustion améliorée 36 % · Capacité augmentée 34 % · Réquisition 31 % ; les moins pris : Express 27 % · Raccourci 27 % · Charbon rationné 26 %
+- Scrupuleux : Capacité augmentée 42 % · Réquisition 40 % · Raccourci 40 % · Entretien optimisé 38 % · Télégraphe 36 % ; les moins pris : Brosse de ramoneur 0 % · Chronomètre de poche 0 % · Courrier de la veille 0 %
+- Voyageur : Capacité augmentée 56 % · Vitesse améliorée 50 % · Entretien optimisé 48 % · Combustion améliorée 46 % · Express 36 % ; les moins pris : Le ramoneur 25 % · Exclusivité ferroviaire 1 % · Chaudière neuve 0 %
+
+Cas par cas (les 5 robots ensemble ; refus choisis à part) :
+
+| Cas | Ville | Places | Délai | Vient | À l'heure | En retard | Refus choisi | Refus subi | Jours de voyage | Ticket le plus fréquent | Arrive sam.–dim. |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| D01 | Gand | 1 | 1 j | 100 % | 90 % | 1 % | 2 % | 8 % | 1,0 | cavalier (81 %) | 0 % |
+| D02 | Gand | 1 | 3 j | 100 % | 85 % | 0 % | 4 % | 10 % | 1,3 | cavalier (37 %) | 0 % |
+| D12 | Anvers | 1 | 3 j | 100 % | 88 % | 0 % | 2 % | 9 % | 1,3 | messager (34 %) | 0 % |
+| D13 | Paris | 2 | 7 j | 100 % | 20 % | 1 % | 20 % | 59 % | 3,0 | diligence+diligence (64 %) | 49 % |
+| D03 | Gand | 1 | 3 j | 100 % | 86 % | 0 % | 4 % | 10 % | 1,3 | messager (29 %) | 0 % |
+| D04 | Londres | 3 | 4 j | 100 % | 33 % | 0 % | 28 % | 38 % | 2,8 | diligence+voilier (34 %) | 31 % |
+| D07 | Lille | 1 | 3 j | 100 % | 89 % | 0 % | 0 % | 11 % | 2,1 | messager (37 %) | 7 % |
+| D14 | Ostende | 2 | 4 j | 100 % | 45 % | 0 % | 0 % | 55 % | 2,1 | malle+diligence (48 %) | 3 % |
+| D05 | Londres | 1 | 4 j | 100 % | 43 % | 0 % | 21 % | 36 % | 2,8 | cavalier+voilier (36 %) | 18 % |
+| D08 | Paris | 1 | 5 j | 100 % | 36 % | 0 % | 20 % | 44 % | 3,9 | messager+cavalier (31 %) | 82 % |
+| D10 | Gand | 3 | 1 j | 100 % | 69 % | 0 % | 2 % | 29 % | 1,0 | diligence (58 %) | 0 % |
+| D20 | Namur | 1 | 1 j | 79 % | 42 % | 5 % | 20 % | 34 % | 1,2 | diligence (90 %) | 1 % |
+| D06 | Gand | 6 | 3 j | 100 % | 45 % | 0 % | 47 % | 9 % | 1,0 | train (100 %) | 0 % |
+| D09 | Paris | 1 | 4 j | 100 % | 43 % | 4 % | 20 % | 33 % | 3,3 | diligence+cavalier (49 %) | 36 % |
+| D11 | Gand | 1 | 4 j | 100 % | 75 % | 0 % | 7 % | 18 % | 1,2 | train (34 %) | 0 % |
+| D15 | Londres | 4 | 5 j | 100 % | 19 % | 0 % | 20 % | 61 % | 2,7 | train+voilier (41 %) | 39 % |
+| D21 | Liège | 1 | 3 j | 100 % | 78 % | 2 % | 0 % | 21 % | 2,0 | cavalier (66 %) | 0 % |
+| D23 | Lille | 1 | 3 j | 100 % | 90 % | 0 % | 0 % | 9 % | 2,0 | messager (34 %) | 7 % |
+| D17 | Liège | 1 | 3 j | 100 % | 63 % | 2 % | 20 % | 15 % | 2,0 | cavalier (46 %) | 1 % |
+| D22 | Liège | 1 | 3 j | 100 % | 79 % | 1 % | 0 % | 20 % | 2,0 | cavalier (54 %) | 1 % |
+| D24 | Namur | 1 | 3 j | 100 % | 83 % | 0 % | 0 % | 17 % | 2,0 | messager (34 %) | 5 % |
+| D16 | Ostende | 1 | 3 j | 100 % | 57 % | 1 % | 0 % | 42 % | 2,4 | cavalier+messager (29 %) | 4 % |
+| D18 | Liège | 2 | 3 j | 100 % | 51 % | 2 % | 20 % | 27 % | 2,0 | diligence (88 %) | 0 % |
+| D19 | Anvers | 1 | 1 j | 100 % | 94 % | 1 % | 1 % | 4 % | 1,0 | cavalier (84 %) | 0 % |
+| D25 | Anvers | 1 | 1 j | 100 % | 96 % | 1 % | 0 % | 3 % | 1,0 | cavalier (76 %) | 0 % |
+| D26 | Liège | 1 | 3 j | 100 % | 83 % | 1 % | 0 % | 16 % | 2,0 | cavalier (55 %) | 1 % |
+| D29 | Lille | 1 | 3 j | 100 % | 87 % | 0 % | 0 % | 13 % | 1,9 | diligence (37 %) | 7 % |
+| D27 | Anvers | 1 | 3 j | 100 % | 88 % | 0 % | 3 % | 9 % | 1,3 | cavalier (30 %) | 0 % |
+| D28 | Ostende | 1 | 3 j | 100 % | 57 % | 1 % | 0 % | 42 % | 2,4 | cavalier+messager (30 %) | 5 % |
+
+### Cascade — 3 · Le guichet débordé
+
+Dans chaque case : Essor · Ouverture · Enracinement (les 5 robots ensemble), puis le lien = moyenne de (Pressé en Essor, Voyageur en Ouverture, Soigneux en Enracinement).
+
+Étranger compté par cas (la règle du jeu) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 57 · 43 · 0 — 33 | 57 · 42 · 1 — 35 | 57 · 35 · 8 — 38 | 57 · 23 · 20 — 49 | 57 · 10 · 33 — 59 |
+| 4 | 56 · 44 · 0 — 33 | 56 · 43 · 1 — 35 | 56 · 36 · 8 — 39 | 56 · 23 · 21 — 49 | 56 · 11 · 33 — 60 |
+| 5 | 50 · 50 · 0 — 34 | 50 · 48 · 2 — 35 | 50 · 38 · 12 — 39 | 50 · 25 · 25 — 49 | 50 · 12 · 38 — 60 |
+| 6 | 48 · 52 · 0 — 34 | 48 · 50 · 2 — 36 | 48 · 40 · 13 — 39 | 48 · 27 · 26 — 50 | 48 · 13 · 39 — 60 |
+| 7 | 38 · 61 · 0 — 33 | 38 · 59 · 3 — 34 | 38 · 44 · 18 — 38 | 38 · 30 · 32 — 49 | 38 · 16 · 46 — 59 |
+| 8 | 36 · 64 · 0 — 34 | 36 · 61 · 3 — 36 | 36 · 45 · 18 — 40 | 36 · 31 · 33 — 50 | 36 · 17 · 47 — 60 |
+
+Étranger compté par places (pas dans le jeu aujourd'hui) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 57 · 43 · 0 — 33 | 57 · 42 · 1 — 35 | 57 · 36 · 7 — 38 | 57 · 29 · 15 — 44 | 57 · 22 · 22 — 50 |
+| 4 | 56 · 44 · 0 — 33 | 56 · 43 · 1 — 35 | 56 · 36 · 7 — 38 | 56 · 29 · 15 — 44 | 56 · 22 · 22 — 50 |
+| 5 | 50 · 50 · 0 — 34 | 50 · 48 · 2 — 35 | 50 · 38 · 11 — 38 | 50 · 31 · 19 — 45 | 50 · 24 · 26 — 51 |
+| 6 | 48 · 52 · 0 — 34 | 48 · 50 · 2 — 36 | 48 · 41 · 12 — 39 | 48 · 33 · 20 — 45 | 48 · 26 · 26 — 51 |
+| 7 | 38 · 61 · 0 — 33 | 38 · 59 · 3 — 34 | 38 · 45 · 17 — 37 | 38 · 36 · 25 — 44 | 38 · 29 · 33 — 50 |
+| 8 | 36 · 64 · 0 — 34 | 36 · 61 · 3 — 36 | 36 · 47 · 17 — 39 | 36 · 38 · 26 — 45 | 36 · 30 · 33 — 51 |
+
+Les 5 meilleurs couples (lien + part du monde le plus rare) :
+
+- Suie 8, étranger 6 places : 36 · 30 · 33, lien 51 (Pressé 70·13·16 ; Soigneux 0·49·51 ; Casanier 43·0·57 ; Scrupuleux 0·58·42 ; Voyageur 67·32·0)
+- Suie 8, étranger 5 cas : 36 · 31 · 33, lien 50 (Pressé 70·11·19 ; Soigneux 0·53·47 ; Casanier 43·0·57 ; Scrupuleux 0·60·40 ; Voyageur 67·33·0)
+- Suie 7, étranger 6 places : 38 · 29 · 33, lien 50 (Pressé 73·12·15 ; Soigneux 0·49·51 ; Casanier 45·0·55 ; Scrupuleux 0·58·42 ; Voyageur 74·25·0)
+- Suie 7, étranger 5 cas : 38 · 30 · 32, lien 49 (Pressé 73·10·17 ; Soigneux 0·53·47 ; Casanier 45·0·55 ; Scrupuleux 0·60·40 ; Voyageur 74·26·0)
+- Suie 8, étranger 6 cas : 36 · 17 · 47, lien 60 (Pressé 70·4·26 ; Soigneux 0·21·79 ; Casanier 43·0·57 ; Scrupuleux 0·28·72 ; Voyageur 67·32·0)
+
+## Bloc 10 — trois réglages complets : une ligne par réglage (les 5 robots ensemble)
+
+| Réglage | 1 jour | 2–3 j | 4–6 j | 7 j et + | Arrivées sam.–dim. | Poses Messager + Voilier | Poses Train + Vapeur | Blocages (dont faute d'argent) | Vrais choix | Refus choisis | Refus subis | À l'heure | En route le matin | Matins sans choix | Suie à la fin | Reste (F) | Rien de payable | Tout payable | Essor · Ouverture · Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 · Les longs courriers | 33 % | 47 % | 19 % | 2 % | 15 % | 33 % | 15 % | 15,8 (1,6) | 14,0 | 3,2 | 2,6 | 80 % | 1,8 | 0,2 | 8,1 | 9 | 30 % | 32 % | 59 · 41 · 0 |
+| 2 · Tout est plus loin | 29 % | 52 % | 18 % | 1 % | 17 % | 18 % | 19 % | 17,9 (3,8) | 8,6 | 2,2 | 6,1 | 69 % | 1,4 | 0,1 | 7,4 | 8 | 35 % | 21 % | 60 · 40 · 1 |
+| 3 · Le guichet débordé | 44 % | 54 % | 2 % | 0 % | 6 % | 20 % | 12 % | 18,5 (5,2) | 8,2 | 2,6 | 6,9 | 66 % | 1,0 | 0,0 | 4,9 | 6 | 40 % | 7 % | 56 · 43 · 1 |
+

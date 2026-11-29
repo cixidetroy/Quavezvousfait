@@ -1,0 +1,871 @@
+﻿reglage,robot,cas,ville,places,delai,pct_venu,jour_ouvert_moyen,pct_a_l_heure,pct_en_retard,pct_refus_choisi,pct_refus_subi,pct_mauvaise_ville,pct_vrai_choix,jours_voyage_moyen,ticket_le_plus_frequent,pct_ce_ticket,arr_lun,arr_mar,arr_mer,arr_jeu,arr_ven,arr_sam,arr_dim
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D01,gan,1,1,100,4.13,95.33,0.33,0,4.33,0,63.67,1,train,52.96,0,35.54,38.68,25.78,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D02,gan,1,2,99.67,4.1,98.66,0,0,1.34,0,65.55,1.08,train,45.42,0,31.86,37.29,30.17,0.68,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D12,anv,1,2,99.33,4.17,98.66,0,0,1.34,0,75.84,1.05,train,51.02,0,32.65,35.71,31.63,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D13,par,2,10,99.33,4.09,16.11,1.01,0,82.89,0,2.35,2.98,diligence+diligence,86.27,0,0,1.96,19.61,43.14,33.33,1.96
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D03,gan,1,2,94.33,6.53,98.59,0,0,1.41,0,71.73,1.02,train,60.93,0,23.66,34.77,41.22,0.36,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D04,lon,3,8,100,4.06,32.67,4.33,0,63,0,12.67,2.32,train+vapeur,38.74,0,0,24.32,35.14,25.23,15.32,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D07,lil,1,3,99.33,4.24,92.95,0,0,7.05,0,39.26,1.72,diligence,50.9,0,6.86,32.13,45.49,11.19,4.33,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D14,ost,2,5,99.67,3.78,45.82,0,0,54.18,0,15.38,2.05,train+train,36.5,0,0,4.38,24.09,67.15,4.38,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D05,lon,1,6,96.33,6.74,39.1,1.73,0,59.17,0,13.49,2.49,train+vapeur,30.51,0,0,8.47,31.36,37.29,19.49,3.39
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D10,gan,3,1,99.67,4.1,78.26,0,0,21.74,0,40.47,1,train,70.51,0,24.79,42.74,32.48,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D20,nam,1,1,74.67,5.32,59.82,10.71,0,29.46,0,0.45,1.25,diligence,84.81,0,17.72,39.24,35.44,5.7,1.9,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D06,gan,6,3,96.33,6.97,67.47,0,0,32.53,0,7.61,1,train,100,0,12.82,31.28,55.9,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D09,par,1,6,91.67,6.61,21.45,1.82,0,76.73,0,8.36,3.58,diligence+diligence,40.62,12.5,0,0,9.38,23.44,45.31,9.38
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D15,lon,4,9,99.33,4.37,28.19,2.01,0,69.8,0,9.06,2.26,voilier+vapeur,34.44,0,0,15.56,37.78,41.11,5.56,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D21,lie,1,3,100,4.33,88.67,2.33,0,9,0,45.67,2.03,cavalier,69.6,0,0.37,20.15,45.79,31.87,0,1.83
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,39.38,1.59,diligence,55.56,0,7.28,28.74,37.93,19.92,6.13,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D17,lie,1,3,92.67,6.76,85.25,1.08,0,13.67,0,36.33,2.01,cavalier,47.5,0,0,18.75,34.58,45.83,0,0.83
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D22,lie,1,3,91.33,6.73,78.47,4.01,0,17.52,0,35.4,2.08,cavalier,51.77,0,0.44,23.01,30.97,41.15,0,4.42
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D16,ost,1,4,99.67,4.2,71.91,0,0,28.09,0,30.1,2.29,train+train,20,0,0,6.51,33.02,51.16,6.98,2.33
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D18,lie,2,4,100,4.19,76,0,0,24,0,12,2,diligence,82.89,0,0,10.09,42.98,46.93,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.58,0,37.2,31.06,31.74,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D25,anv,1,1,92,6.42,97.46,0,0,2.54,0,85.87,1,train,70.26,0,23.42,36.8,39.78,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D26,lie,1,3,89,6.6,86.52,0.75,0,12.73,0,30.71,2.02,diligence,45.06,0,0,21.89,32.19,45.06,0,0.86
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D29,lil,1,3,98.67,5.83,86.82,0,0,13.18,0,46.28,1.54,diligence,55.64,0,10.89,27.24,41.25,17.9,2.72,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Pressé,D28,ost,1,4,99.33,4.29,73.83,0.34,0,25.84,0,31.21,2.29,train+train,16.29,0.45,0,7.24,33.48,47.96,9.5,1.36
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.47,0,36.51,31.95,31.54,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D02,gan,1,2,99.67,4.14,89.63,0,7.02,3.34,0,47.83,1.26,train,43.66,0,17.54,49.25,30.6,2.61,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,58.25,1.23,train,46.48,0,17.61,48.24,32.04,2.11,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D13,par,2,10,98.67,4.11,71.62,0,0,28.38,0,46.62,3,diligence+diligence,50.94,0,0,0.47,10.38,34.43,54.72,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D03,gan,1,2,91.33,6.55,88.69,0,7.3,4.01,0,43.43,1.14,train,55.97,0,16.87,38.68,41.15,3.29,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D04,lon,3,8,100,4.05,78.33,2.67,0,19,0,33,2.56,train+voilier,46.91,0,0,11.11,24.69,41.56,22.63,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.79,0,3.16,17.89,55.44,19.3,4.21,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D14,ost,2,5,100,3.88,33.33,0,0,66.67,0,6.33,2.05,train+train,45,0,0,10,29,58,3,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D05,lon,1,6,95.67,6.59,62.72,1.39,0,35.89,0,39.72,2.57,train+vapeur,29.35,0,0,9.78,25,44.02,18.48,2.72
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D08,par,1,7,100,4.16,93,0.33,0,6.67,0,91,4.25,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.43,18.57
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D10,gan,3,1,99.67,4.35,60.54,0,3.68,35.79,0,23.75,1,train,70.72,0,22.1,39.23,38.67,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D20,nam,1,1,78.33,5.3,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,22.03,42.37,32.2,1.69,1.69,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D06,gan,6,3,93.33,6.86,54.29,0,30,15.71,0,6.79,1,train,100,0,15.79,34.87,49.34,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D09,par,1,6,91.33,6.5,78.83,0,0,21.17,0,65.69,3.67,diligence+cavalier,39.35,8.33,0,0,4.17,28.7,46.3,12.5
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.67,0,29.1,0,20.07,2.5,train+voilier,50,0,0,13.21,29.25,38.21,19.34,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,36.84,37.72,0,1.32
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D23,lil,1,3,95,6.61,93.33,0,0,6.67,0,58.95,1.85,diligence,37.97,0,4.51,18.8,50.38,20.68,5.64,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D17,lie,1,3,92,6.63,66.67,1.81,0,31.52,0,15.94,2.02,diligence,49.74,0,1.06,18.52,39.68,39.15,0,1.59
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D22,lie,1,3,90.33,6.71,64.21,0.74,0,35.06,0,16.97,1.99,diligence,42.05,0,0,20.45,38.07,41.48,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D24,nam,1,3,99.33,4.32,77.18,0.67,0,22.15,0,22.82,1.85,diligence,37.07,0,3.88,25.86,48.28,18.1,3.88,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D16,ost,1,4,100,3.98,49.33,0.33,0,50.33,0,16.67,2.21,train+train,27.52,0,0,9.4,32.21,49.66,8.05,0.67
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D18,lie,2,4,100,4.05,58,0,0,42,0,6.67,1.99,diligence,74.71,0,0,11.49,41.38,47.13,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D19,anv,1,1,100,4.24,87.67,0,1.33,11,0,45.67,1,train,54.37,0,36.5,36.12,27.38,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D25,anv,1,1,92,6.88,92.75,0,1.81,5.43,0,53.99,1,train,74.61,0,23.05,35.55,41.41,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D26,lie,1,3,94.33,6.59,66.78,2.47,0,30.74,0,18.02,2.03,diligence,46.94,0,0.51,12.76,41.33,43.37,0,2.04
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.66,1.93,cavalier,37.19,0,3.86,22.81,45.96,20,7.37,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D27,anv,1,2,99.67,4.36,94.31,0,3.34,2.34,0,48.49,1.16,train,54.96,0,19.5,42.91,34.75,2.84,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Voyageur,D28,ost,1,4,99.67,4.24,44.82,1,0,54.18,0,11.37,2.18,train+train,27.74,0,0,11.68,32.85,51.82,1.46,2.19
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D01,gan,1,1,100,4.12,93.2,0.53,0.67,5.6,0,51.33,1.01,cavalier,63.94,0,35.85,36.27,27.81,0.07,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D02,gan,1,2,99.47,4.17,97.45,0,1.41,1.14,0,69.1,1.36,messager,36.45,0,13.34,51.99,28.06,6.6,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.26,1.4,messager,40.41,0,12.24,51.77,28.37,7.62,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D13,par,2,10,99.47,4.14,41.15,0.27,20.11,38.47,0,11.53,3.03,diligence+diligence,75.4,0.16,0,0.32,17.96,40.61,39.16,1.78
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D03,gan,1,2,92.67,6.54,97.12,0,1.44,1.44,0,72.3,1.3,train,32.59,0,11.7,41.93,36.67,9.7,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D04,lon,3,8,100,4.12,32.47,1.4,34.07,32.07,0,9.33,2.63,train+voilier,28.35,0,0,11.02,30.12,31.89,26.97,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D07,lil,1,3,99.6,4.18,94.78,0.13,0,5.09,0,56.63,2.1,cavalier,38.72,0,2.33,21.3,50.07,18.48,7.83,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D14,ost,2,5,99.73,3.88,46.99,0,0,53.01,0,15.78,2.18,malle+diligence,41.68,0,0,5.12,20.77,61.45,12.38,0.28
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D05,lon,1,6,95.47,6.79,39.8,0.7,19.69,39.8,0,15.01,2.88,cavalier+voilier,21.38,0,0,4.83,18.45,38.28,31.9,6.55
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D08,par,1,7,100,4.18,43.8,2.07,20,34.13,0,29.53,4.04,messager+cavalier,29.94,9.74,0.73,0.73,3.34,21.37,43.75,20.35
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D10,gan,3,1,99.8,4.16,74.95,0,0.73,24.32,0,19.77,1,diligence,61.5,0,23.44,42.42,34.14,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D20,nam,1,1,75.27,5.25,45.17,8.24,20.02,26.57,0,1.24,1.24,diligence,84.58,0,16.25,38.81,40.96,2.99,1,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D06,gan,6,3,95.07,6.88,38.29,0,46.21,15.5,0,4.49,1,train,100,0,14.65,32.6,52.75,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D09,par,1,6,91.8,6.68,41.68,1.31,19.97,37.04,0,22.8,3.77,diligence+diligence,30.24,10.14,0.51,0,3.89,25.34,44.76,15.37
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D15,lon,4,9,99.53,4.28,27.93,0.54,44.47,27.06,0,5.89,2.59,train+voilier,30.35,0,0,10.12,34.82,38.59,16.47,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D21,lie,1,3,100,4.19,87.47,1.93,0,10.6,0,34.93,2.01,cavalier,68.98,0,0.07,25.58,40.12,33.41,0,0.82
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D23,lil,1,3,95.07,6.8,94.39,0.21,0,5.4,0,55.89,1.95,cavalier,33.58,0,3.04,19.64,45.81,22.83,8.67,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D17,lie,1,3,92.93,6.64,66,0.93,20.01,13.06,0,24.61,2.01,cavalier,48.45,0,0.21,18.86,36.33,43.73,0,0.86
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D22,lie,1,3,92.07,6.67,82.91,1.16,0,15.93,0,34.69,2.01,cavalier,58.14,0,0.09,21.79,34.71,42.46,0,0.95
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D24,nam,1,3,99.2,4.21,91.73,0.2,0,8.06,0,41.67,2.01,cavalier,39.11,0,3.51,24.63,49.71,15.64,6.51,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D16,ost,1,4,99.67,4.13,67.42,0.33,0,32.24,0,28.7,2.45,cavalier+cavalier,18.07,0.39,0,5.43,32.58,45.8,13.43,2.37
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D18,lie,2,4,100,4.04,59.33,0,20,20.67,0,8,2,diligence,84.72,0,0.11,11.12,44.16,44.61,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D19,anv,1,1,100,4.16,96.4,0.4,0.27,2.93,0,74.53,1,cavalier,54.48,0,36.43,33.4,30.17,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D25,anv,1,1,91.07,6.58,97.58,0.22,0.37,1.83,0,79.14,1,train,43.79,0,24.18,34.58,41.24,0,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D26,lie,1,3,93.13,6.65,84.61,1.15,0,14.24,0,32.36,2.01,cavalier,56.51,0,0.08,22.29,34.64,42.15,0,0.83
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D29,lil,1,3,99.07,5.86,94.28,0.13,0,5.59,0,60.09,1.98,cavalier,36.92,0,3.78,20.03,45.97,21.24,8.98,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.21,1.33,messager,33.17,0,14.82,47.04,29.23,8.91,0,0
+Profil C (selon la distance) (distances et deck d'aujourd'hui),Tous,D28,ost,1,4,99.53,4.2,68.25,0.54,0,31.21,0,28,2.44,cavalier+messager,16.36,0.19,0.19,4.97,31.26,44.11,16.26,3.02
+Paris et Londres plus loin,Pressé,D01,gan,1,1,100,4.14,96,0.33,0,3.67,0,63,1,train,51.56,0,36.33,38.75,24.91,0,0,0
+Paris et Londres plus loin,Pressé,D02,gan,1,2,100,4.12,99,0,0,1,0,65,1.08,train,45.45,0,34.01,35.35,30.3,0.34,0,0
+Paris et Londres plus loin,Pressé,D12,anv,1,2,99.67,4.16,98.33,0,0,1.67,0,76.25,1.05,train,50,0,34.01,35.71,30.27,0,0,0
+Paris et Londres plus loin,Pressé,D13,par,2,10,99,4.08,13.8,1.35,0,84.85,0,2.02,3.24,diligence+diligence,91.11,2.22,0,0,17.78,42.22,31.11,6.67
+Paris et Londres plus loin,Pressé,D03,gan,1,2,93.67,6.53,98.93,0,0,1.07,0,75.09,1.01,train,60.79,0,24.1,34.53,41.01,0.36,0,0
+Paris et Londres plus loin,Pressé,D04,lon,3,8,100,4.05,22.33,6.33,0,71.33,0,7,3.41,train+vapeur,33.72,2.33,0,0,15.12,23.26,37.21,22.09
+Paris et Londres plus loin,Pressé,D07,lil,1,3,99.67,4.21,90.3,0.33,0,9.36,0,39.46,1.71,diligence,51.66,0,8.12,33.21,42.8,11.07,4.8,0
+Paris et Londres plus loin,Pressé,D14,ost,2,5,99.67,3.77,46.49,0,0,53.51,0,17.39,2.04,train+train,36.69,0,0,5.04,21.58,69.78,3.6,0
+Paris et Londres plus loin,Pressé,D05,lon,1,6,96.67,6.72,38.97,0.69,0,60.34,0,14.83,3.5,train+vapeur,33.04,2.61,0,0,7.83,26.96,45.22,17.39
+Paris et Londres plus loin,Pressé,D08,par,1,7,100,4.14,30,1.33,0,68.67,0,15.67,4.5,diligence+diligence,25.53,22.34,8.51,0,6.38,7.45,20.21,35.11
+Paris et Londres plus loin,Pressé,D10,gan,3,1,99.67,4.14,77.59,0,0,22.41,0,38.8,1,train,72.41,0,25,43.1,31.9,0,0,0
+Paris et Londres plus loin,Pressé,D20,nam,1,1,75.33,5.39,56.19,10.18,0,33.63,0,0,1.24,diligence,84.67,0,18,39.33,36,4.67,2,0
+Paris et Londres plus loin,Pressé,D06,gan,6,3,95.33,6.95,66.43,0,0,33.57,0,7.69,1,train,100,0,14.21,31.58,54.21,0,0,0
+Paris et Londres plus loin,Pressé,D09,par,1,6,91.67,6.59,20.36,2.55,0,77.09,0,5.82,4.13,diligence+diligence,49.21,9.52,6.35,0,7.94,14.29,25.4,36.51
+Paris et Londres plus loin,Pressé,D11,gan,1,3,100,5.31,93,0,0,7,0,36,1.09,train,58.42,0,16.85,25.81,55.56,1.79,0,0
+Paris et Londres plus loin,Pressé,D15,lon,4,9,99.33,4.37,15.44,5.03,0,79.53,0,6.38,3.21,voilier+vapeur,45.9,0,0,0,9.84,29.51,50.82,9.84
+Paris et Londres plus loin,Pressé,D21,lie,1,3,100,4.3,90,2,0,8,0,49,2.03,cavalier,69.93,0,0.36,19.2,47.1,31.52,0,1.81
+Paris et Londres plus loin,Pressé,D23,lil,1,3,97,6.9,87.63,0.34,0,12.03,0,38.49,1.59,diligence,55.47,0,7.81,26.17,39.45,19.92,6.64,0
+Paris et Londres plus loin,Pressé,D17,lie,1,3,92.33,6.75,84.12,1.44,0,14.44,0,34.3,2.02,cavalier,48.1,0,0,18.99,37.13,42.62,0,1.27
+Paris et Londres plus loin,Pressé,D22,lie,1,3,93,6.68,81,2.15,0,16.85,0,36.56,2.04,cavalier,52.59,0,0.43,23.71,37.07,36.21,0,2.59
+Paris et Londres plus loin,Pressé,D24,nam,1,3,99.67,4.12,90.3,0.33,0,9.36,0,30.1,1.77,diligence,44.28,0,7.75,30.63,47.97,11.07,2.58,0
+Paris et Londres plus loin,Pressé,D16,ost,1,4,99.67,4.19,70.57,0,0,29.43,0,29.77,2.29,train+train,19.91,0,0,6.16,35.07,49.76,6.64,2.37
+Paris et Londres plus loin,Pressé,D18,lie,2,4,100,4.21,79,0,0,21,0,12.67,2,diligence,82.7,0,0,10.55,42.62,46.84,0,0
+Paris et Londres plus loin,Pressé,D19,anv,1,1,100,4.13,97,0,0,3,0,73.67,1,train,53.95,0,37.11,31.27,31.62,0,0,0
+Paris et Londres plus loin,Pressé,D25,anv,1,1,90.67,6.4,97.06,0,0,2.94,0,85.29,1,train,69.32,0,24.24,37.5,38.26,0,0,0
+Paris et Londres plus loin,Pressé,D26,lie,1,3,89,6.66,88.01,0.75,0,11.24,0,31.09,2.02,diligence,45.15,0,0,19.41,34.6,45.15,0,0.84
+Paris et Londres plus loin,Pressé,D29,lil,1,3,97,5.85,85.91,0.34,0,13.75,0,45.02,1.55,diligence,55.78,0,10.76,25.9,42.23,17.93,3.19,0
+Paris et Londres plus loin,Pressé,D27,anv,1,2,99.33,4.17,98.99,0,0,1.01,0,73.49,1.07,train,51.19,0,26.1,39.66,33.9,0.34,0,0
+Paris et Londres plus loin,Pressé,D28,ost,1,4,99.33,4.27,76.17,0.34,0,23.49,0,33.22,2.29,train+train,16.67,0.44,0,7.89,34.21,45.61,10.09,1.75
+Paris et Londres plus loin,Soigneux,D01,gan,1,1,100,4.2,95.67,1.33,0,3,0,46.33,1.01,cavalier,92.44,0,35.05,36.08,28.52,0.34,0,0
+Paris et Londres plus loin,Soigneux,D02,gan,1,2,99,4.17,99.66,0,0,0.34,0,75.42,1.54,messager,53.72,0,2.7,59.46,26.69,11.15,0,0
+Paris et Londres plus loin,Soigneux,D12,anv,1,2,99.33,4.15,99.66,0,0,0.34,0,88.93,1.63,messager,62.96,0,1.01,60.61,24.92,13.47,0,0
+Paris et Londres plus loin,Soigneux,D13,par,2,10,99.67,4.16,49.5,1.67,0,48.83,0,8.7,3.36,diligence+diligence,90.2,3.27,0,0,15.69,35.29,34.64,11.11
+Paris et Londres plus loin,Soigneux,D03,gan,1,2,89.67,6.44,99.63,0,0,0.37,0,80.67,1.54,messager,53.73,0,0.75,45.9,37.31,16.04,0,0
+Paris et Londres plus loin,Soigneux,D04,lon,3,8,100,4.19,17.33,0.33,19.33,63,0,0.33,3.98,diligence+voilier,52.83,0,0,0,1.89,11.32,30.19,56.6
+Paris et Londres plus loin,Soigneux,D07,lil,1,3,100,4.15,94.67,0.33,0,5,0,52.67,2.26,cavalier,44.56,0,0.7,19.65,49.12,18.95,11.58,0
+Paris et Londres plus loin,Soigneux,D14,ost,2,5,99.67,3.94,53.51,0,0,46.49,0,19.4,2.38,malle+diligence,77.5,0,0,3.12,16.25,56.88,22.5,1.25
+Paris et Londres plus loin,Soigneux,D05,lon,1,6,96.33,6.92,44.29,0.69,0,55.02,0,6.92,4.27,cavalier+voilier,29.23,10,0,0,0,8.46,36.15,45.38
+Paris et Londres plus loin,Soigneux,D08,par,1,7,100,4.14,43,4.67,0,52.33,0,15.67,4.52,diligence+diligence,37.76,23.78,5.59,0.7,2.1,22.38,18.88,26.57
+Paris et Londres plus loin,Soigneux,D10,gan,3,1,100,4.13,78,0,0,22,0,4.33,1,diligence,100,0,21.79,46.15,32.05,0,0,0
+Paris et Londres plus loin,Soigneux,D20,nam,1,1,76,5.28,75.44,11.84,0,12.72,0,4.82,1.24,diligence,86.43,0,16.58,36.68,46.23,0.5,0,0
+Paris et Londres plus loin,Soigneux,D06,gan,6,3,96,6.9,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Soigneux,D09,par,1,6,94,6.62,50,3.9,0,46.1,0,13.83,4.48,diligence+diligence,42.76,20.39,5.26,0.66,2.63,12.5,28.95,29.61
+Paris et Londres plus loin,Soigneux,D11,gan,1,3,100,5.31,95.67,0,0,4.33,0,43.33,1.38,messager,37.63,0,8.01,31.71,44.25,16.03,0,0
+Paris et Londres plus loin,Soigneux,D15,lon,4,9,99.33,4.25,10.07,0.67,43.29,45.97,0,0,3.94,voilier+voilier,90.62,0,0,0,3.12,21.88,46.88,28.12
+Paris et Londres plus loin,Soigneux,D21,lie,1,3,100,4.24,95.33,0.67,0,4,0,35,2.01,cavalier,80.9,0,0,30.56,39.24,29.86,0,0.35
+Paris et Londres plus loin,Soigneux,D23,lil,1,3,94,6.8,97.87,0,0,2.13,0,61.7,2.19,messager,41.67,0,0.36,15.58,47.1,22.46,14.49,0
+Paris et Londres plus loin,Soigneux,D17,lie,1,3,91.33,6.61,97.81,0.73,0,1.46,0,47.08,2.01,cavalier,66.3,0,0,20.74,32.96,45.56,0,0.74
+Paris et Londres plus loin,Soigneux,D22,lie,1,3,93,6.68,97.13,0.36,0,2.51,0,41.22,2.01,cavalier,72.06,0,0,22.43,37.87,39.34,0,0.37
+Paris et Londres plus loin,Soigneux,D24,nam,1,3,99,4.24,95.96,0,0,4.04,0,54.55,2.14,cavalier,42.46,0,0.35,22.11,49.47,18.25,9.82,0
+Paris et Londres plus loin,Soigneux,D16,ost,1,4,99.33,4.14,73.49,0,0,26.51,0,36.91,2.68,cavalier+cavalier,31.96,0,0,3.2,28.77,45.66,18.72,3.65
+Paris et Londres plus loin,Soigneux,D18,lie,2,4,100,3.96,85.33,0,0,14.67,0,10.33,2,diligence,91.41,0,0,15.62,44.92,39.45,0,0
+Paris et Londres plus loin,Soigneux,D19,anv,1,1,100,4.12,97.33,1.33,0,1.33,0,83,1.01,cavalier,93.58,0,37.16,33.11,29.73,0,0,0
+Paris et Londres plus loin,Soigneux,D25,anv,1,1,92.67,6.59,99.64,0.36,0,0,0,77.7,1,cavalier,93.17,0,24.1,31.29,44.6,0,0,0
+Paris et Londres plus loin,Soigneux,D26,lie,1,3,93,6.57,97.85,0,0,2.15,0,39.43,2,cavalier,71.43,0,0,30.4,33.7,35.9,0,0
+Paris et Londres plus loin,Soigneux,D29,lil,1,3,97.67,5.91,96.59,0,0,3.41,0,60.07,2.19,messager,41.7,0,0.35,17.31,48.41,19.79,14.13,0
+Paris et Londres plus loin,Soigneux,D27,anv,1,2,100,4.23,99.33,0,0,0.67,0,85.33,1.52,messager,51.68,0,6.38,53.02,25.5,15.1,0,0
+Paris et Londres plus loin,Soigneux,D28,ost,1,4,100,4.16,72,0.67,0,27.33,0,32.67,2.57,cavalier+cavalier,27.52,0.46,0.46,2.75,28.44,41.74,20.18,5.96
+Paris et Londres plus loin,Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+Paris et Londres plus loin,Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+Paris et Londres plus loin,Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+Paris et Londres plus loin,Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+Paris et Londres plus loin,Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+Paris et Londres plus loin,Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+Paris et Londres plus loin,Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Paris et Londres plus loin,Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+Paris et Londres plus loin,Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+Paris et Londres plus loin,Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Paris et Londres plus loin,Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+Paris et Londres plus loin,Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+Paris et Londres plus loin,Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+Paris et Londres plus loin,Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+Paris et Londres plus loin,Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+Paris et Londres plus loin,Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+Paris et Londres plus loin,Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+Paris et Londres plus loin,Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+Paris et Londres plus loin,Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+Paris et Londres plus loin,Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+Paris et Londres plus loin,Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+Paris et Londres plus loin,Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+Paris et Londres plus loin,Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+Paris et Londres plus loin,Scrupuleux,D01,gan,1,1,100,4.08,97.67,1,0,1.33,0,49,1.01,cavalier,93.92,0,36.49,37.16,26.35,0,0,0
+Paris et Londres plus loin,Scrupuleux,D02,gan,1,2,99,4.18,99.66,0,0,0.34,0,75.08,1.59,messager,58.78,0,2.03,60.47,25.34,12.16,0,0
+Paris et Londres plus loin,Scrupuleux,D12,anv,1,2,100,4.15,99.67,0,0,0.33,0,89,1.64,messager,64.21,0,1,58.19,27.76,13.04,0,0
+Paris et Londres plus loin,Scrupuleux,D13,par,2,10,99.33,4.15,50.34,2.01,0,47.65,0,10.07,3.28,diligence+diligence,93.59,2.56,0.64,0,17.31,37.18,35.9,6.41
+Paris et Londres plus loin,Scrupuleux,D03,gan,1,2,94.33,6.55,99.65,0,0,0.35,0,81.98,1.55,messager,54.61,0,2.13,47.87,31.56,18.44,0,0
+Paris et Londres plus loin,Scrupuleux,D04,lon,3,8,100,4.1,24,1.33,19.33,55.33,0,1,4,diligence+voilier,51.32,0,0,0,0,13.16,32.89,53.95
+Paris et Londres plus loin,Scrupuleux,D07,lil,1,3,100,4.22,95.33,0.33,0,4.33,0,53,2.26,cavalier,43.9,0,0.7,18.82,50.87,18.12,11.5,0
+Paris et Londres plus loin,Scrupuleux,D14,ost,2,5,99.33,3.9,54.36,0,0,45.64,0,23.83,2.3,malle+diligence,80.25,0,0,5.56,14.81,61.11,18.52,0
+Paris et Londres plus loin,Scrupuleux,D05,lon,1,6,95,6.8,54.39,0.7,0,44.91,0,15.44,4.24,cavalier+voilier,35.03,7.01,0,0,0,7.01,36.31,49.68
+Paris et Londres plus loin,Scrupuleux,D08,par,1,7,100,4.25,49.67,3.33,0,47,0,23.67,4.68,diligence+diligence,28.93,22.64,6.92,1.26,3.14,13.84,20.75,31.45
+Paris et Londres plus loin,Scrupuleux,D10,gan,3,1,100,4.23,80.33,0,0,19.67,0,2.33,1,diligence,100,0,25.73,36.1,38.17,0,0,0
+Paris et Londres plus loin,Scrupuleux,D20,nam,1,1,75.67,5.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Scrupuleux,D06,gan,6,3,95.67,6.86,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Scrupuleux,D09,par,1,6,91.67,6.77,57.82,1.45,0,40.73,0,18.55,4.48,diligence+diligence,36.81,19.02,6.13,0,1.23,11.04,25.15,37.42
+Paris et Londres plus loin,Scrupuleux,D11,gan,1,3,100,5.34,97,0,0,3,0,50.33,1.38,messager,37.8,0,6.53,29.55,48.45,15.46,0,0
+Paris et Londres plus loin,Scrupuleux,D15,lon,4,9,99.33,4.08,10.4,1.01,47.99,40.6,0,0.34,4,voilier+voilier,91.18,0,0,0,0,17.65,47.06,35.29
+Paris et Londres plus loin,Scrupuleux,D21,lie,1,3,100,4.13,95,0,0,5,0,35.33,2,cavalier,79.65,0,0,27.72,41.4,30.88,0,0
+Paris et Londres plus loin,Scrupuleux,D23,lil,1,3,94.67,6.85,99.65,0,0,0.35,0,64.08,2.15,messager,39.58,0,0.71,16.96,48.76,19.79,13.78,0
+Paris et Londres plus loin,Scrupuleux,D17,lie,1,3,91.33,6.55,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Scrupuleux,D22,lie,1,3,92.33,6.61,97.47,0,0,2.53,0,45.85,2,cavalier,77.41,0,0,21.85,36.3,41.85,0,0
+Paris et Londres plus loin,Scrupuleux,D24,nam,1,3,99.33,4.15,96.31,0,0,3.69,0,49.66,2.2,cavalier,41.46,0,0.35,20.91,53.66,15.33,9.76,0
+Paris et Londres plus loin,Scrupuleux,D16,ost,1,4,99.67,4.23,79.26,0.33,0,20.4,0,34.45,2.65,cavalier+cavalier,34.45,0.42,0,3.36,31.93,42.02,21.01,1.26
+Paris et Londres plus loin,Scrupuleux,D18,lie,2,4,100,3.97,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres plus loin,Scrupuleux,D19,anv,1,1,100,4.14,99,0.67,0,0.33,0,89.33,1.01,cavalier,93.31,0,37.12,34.78,28.09,0,0,0
+Paris et Londres plus loin,Scrupuleux,D25,anv,1,1,90.67,6.54,99.26,0,0,0.74,0,81.62,1,cavalier,92.96,0,22.22,34.44,43.33,0,0,0
+Paris et Londres plus loin,Scrupuleux,D26,lie,1,3,93.67,6.79,98.93,0,0,1.07,0,46.62,2,cavalier,78.78,0,0,25.54,35.61,38.85,0,0
+Paris et Londres plus loin,Scrupuleux,D29,lil,1,3,98.33,5.86,97.63,0,0,2.37,0,65.08,2.16,messager,40.97,0,1.04,18.4,48.61,16.67,15.28,0
+Paris et Londres plus loin,Scrupuleux,D27,anv,1,2,99.33,4.29,100,0,0,0,0,88.93,1.53,messager,53.36,0,6.71,53.02,24.5,15.77,0,0
+Paris et Londres plus loin,Scrupuleux,D28,ost,1,4,100,4.24,77,1,0,22,0,35.67,2.71,cavalier+cavalier,28.63,0.85,0.43,2.56,27.78,38.03,26.07,4.27
+Paris et Londres plus loin,Voyageur,D01,gan,1,1,100,4.05,81.33,0.67,2.67,15.33,0,33.67,1.01,train,47.15,0,32.11,36.18,31.71,0,0,0
+Paris et Londres plus loin,Voyageur,D02,gan,1,2,99.67,4.15,90.97,0,6.35,2.68,0,44.82,1.26,train,40.44,0,16.54,44.49,35.66,3.31,0,0
+Paris et Londres plus loin,Voyageur,D12,anv,1,2,100,3.99,96,0,2,2,0,56.33,1.24,train,46.88,0,18.75,47.57,31.94,1.74,0,0
+Paris et Londres plus loin,Voyageur,D13,par,2,10,100,4.14,69.33,0,0,30.67,0,62.33,3.49,diligence+diligence,51.44,0,0,0,9.62,14.42,49.04,26.92
+Paris et Londres plus loin,Voyageur,D03,gan,1,2,93.33,6.61,88.93,0,6.79,4.29,0,43.57,1.12,train,57.83,0,16.87,37.75,41.37,4.02,0,0
+Paris et Londres plus loin,Voyageur,D04,lon,3,8,100,4.05,76.67,2,0,21.33,0,32.33,3.58,train+voilier,45.34,0,0,0,10.59,24.58,42.8,22.03
+Paris et Londres plus loin,Voyageur,D07,lil,1,3,98.67,4.12,95.27,0.34,0,4.39,0,66.55,2.16,messager,37.1,0,2.47,15.19,52.65,21.2,8.48,0
+Paris et Londres plus loin,Voyageur,D14,ost,2,5,99.67,3.87,31.1,0.67,0,68.23,0,5.35,2.14,train+train,45.26,2.11,1.05,14.74,24.21,54.74,3.16,0
+Paris et Londres plus loin,Voyageur,D05,lon,1,6,96.33,6.65,61.25,0.69,0,38.06,0,48.1,3.61,train+voilier,20.67,3.35,0,1.12,8.38,25.7,43.58,17.88
+Paris et Londres plus loin,Voyageur,D08,par,1,7,100,4.19,91.33,0,0,8.67,0,90,5.22,messager+cavalier,46.35,18.25,8.03,0,0.73,3.28,12.77,56.93
+Paris et Londres plus loin,Voyageur,D10,gan,3,1,100,4.31,60.67,0,4,35.33,0,25,1,train,73.08,0,26.37,34.62,39.01,0,0,0
+Paris et Londres plus loin,Voyageur,D20,nam,1,1,77.33,5.22,37.5,6.47,0,56.03,0,0.86,1.19,diligence,85.29,0,19.61,50.98,24.51,2.94,1.96,0
+Paris et Londres plus loin,Voyageur,D06,gan,6,3,94.67,6.78,57.04,0,26.76,16.2,0,7.04,1,train,100,0,20.99,27.16,51.85,0,0,0
+Paris et Londres plus loin,Voyageur,D09,par,1,6,92,6.55,77.17,0,0,22.83,0,64.86,4.44,cavalier+diligence,40.38,12.21,3.76,0,0.94,5.63,40.85,36.62
+Paris et Londres plus loin,Voyageur,D11,gan,1,3,100,5.32,83,0,12,5,0,26.67,1.11,train,59.04,0,17.67,26.1,53.82,2.41,0,0
+Paris et Londres plus loin,Voyageur,D15,lon,4,9,99,4.38,68.69,1.01,0,30.3,0,19.19,3.47,train+voilier,46.38,0,0,0.48,12.56,29.47,35.75,21.74
+Paris et Londres plus loin,Voyageur,D21,lie,1,3,100,4.18,71.33,3,0,25.67,0,21.33,2.03,cavalier,55.16,0,0,26.91,36.77,34.98,0,1.35
+Paris et Londres plus loin,Voyageur,D23,lil,1,3,96,6.76,92.36,0.69,0,6.94,0,56.94,1.83,diligence,38.06,0,4.48,22.39,41.04,23.13,8.96,0
+Paris et Londres plus loin,Voyageur,D17,lie,1,3,93,6.76,63.44,0,0,36.56,0,13.26,1.99,diligence,42.94,0,0.56,17.51,37.29,44.63,0,0
+Paris et Londres plus loin,Voyageur,D22,lie,1,3,92.67,6.83,59.35,1.44,0,39.21,0,18.35,2,diligence,42.6,0,0,19.53,39.05,40.83,0,0.59
+Paris et Londres plus loin,Voyageur,D24,nam,1,3,99,4.3,69.7,0,0,30.3,0,20.88,1.97,cavalier,37.2,0,3.86,24.15,45.89,21.74,4.35,0
+Paris et Londres plus loin,Voyageur,D16,ost,1,4,99,4.05,45.12,1.01,0,53.87,0,14.81,2.23,train+train,32.85,0,2.19,5.84,31.39,56.93,3.65,0
+Paris et Londres plus loin,Voyageur,D18,lie,2,4,100,4.12,52.33,0,0,47.67,0,6.67,2,diligence,71.97,0,0,12.74,40.13,47.13,0,0
+Paris et Londres plus loin,Voyageur,D19,anv,1,1,100,4.2,88,0,0.33,11.67,0,44.67,1,train,54.92,0,35.23,33.71,31.06,0,0,0
+Paris et Londres plus loin,Voyageur,D25,anv,1,1,93,6.84,91.76,0,2.87,5.38,0,53.41,1,train,71.09,0,24.61,35.16,40.23,0,0,0
+Paris et Londres plus loin,Voyageur,D26,lie,1,3,91,6.58,62.27,1.83,0,35.9,0,16.48,2.03,diligence,45.14,0,0,15.43,38.29,44.57,0,1.71
+Paris et Londres plus loin,Voyageur,D29,lil,1,3,98.33,5.82,93.22,0,0,6.78,0,63.73,1.91,cavalier,42.91,0,4.73,23.64,46.55,19.27,5.82,0
+Paris et Londres plus loin,Voyageur,D27,anv,1,2,98.33,4.16,93.56,0,3.73,2.71,0,48.81,1.16,train,52.54,0,18.48,45.29,33.7,2.54,0,0
+Paris et Londres plus loin,Voyageur,D28,ost,1,4,99.67,4.21,46.82,0.67,0,52.51,0,13.71,2.21,train+train,29.58,0,1.41,8.45,35.21,50.7,4.23,0
+Paris et Londres plus loin,Tous,D01,gan,1,1,100,4.1,93.47,0.67,0.53,5.33,0,50.8,1.01,cavalier,64.31,0,35.41,36.9,27.62,0.07,0,0
+Paris et Londres plus loin,Tous,D02,gan,1,2,99.47,4.16,97.79,0,1.27,0.94,0,68.1,1.36,messager,36.12,0,13.71,50.31,29.4,6.58,0,0
+Paris et Londres plus loin,Tous,D12,anv,1,2,99.6,4.11,98.73,0,0.4,0.87,0,80.99,1.41,messager,40.81,0,12.81,51.59,28,7.59,0,0
+Paris et Londres plus loin,Tous,D13,par,2,10,99.6,4.14,36.61,1,20.08,42.3,0,16.67,3.38,diligence+diligence,76.87,1.78,0.18,0,14.06,28.65,40.04,15.3
+Paris et Londres plus loin,Tous,D03,gan,1,2,92.67,6.54,97.19,0,1.37,1.44,0,72.52,1.3,train,33.09,0,11.92,41.45,37.16,9.47,0,0
+Paris et Londres plus loin,Tous,D04,lon,3,8,100,4.12,28.07,2,27.73,42.2,0,8.13,3.67,train+voilier,29.93,0.44,0,0,8.65,20.84,38.58,31.49
+Paris et Londres plus loin,Tous,D07,lil,1,3,99.47,4.15,94.5,0.27,0,5.23,0,55.7,2.12,cavalier,38.83,0,2.55,21,48.87,18.74,8.84,0
+Paris et Londres plus loin,Tous,D14,ost,2,5,99.53,3.87,46.75,0.13,0,53.11,0,16.28,2.19,malle+diligence,41.57,0.29,0.14,6.71,19.86,61.43,11.29,0.29
+Paris et Londres plus loin,Tous,D05,lon,1,6,95.67,6.79,39.93,0.56,19.65,39.86,0,17.14,3.91,cavalier+voilier,21.69,5.68,0,0.34,4.13,17.04,40.28,32.53
+Paris et Londres plus loin,Tous,D08,par,1,7,100,4.18,42.8,1.87,20,35.33,0,29,4.84,messager+cavalier,30,21.04,7.31,0.45,2.39,10.45,17.01,41.34
+Paris et Londres plus loin,Tous,D10,gan,3,1,99.93,4.16,74.65,0,0.8,24.55,0,19.68,1,diligence,60.68,0,24.66,41.02,34.32,0,0,0
+Paris et Londres plus loin,Tous,D20,nam,1,1,75.67,5.26,43.35,8.28,20,28.37,0,1.23,1.24,diligence,83.96,0,16.38,39.59,39.93,3.07,1.02,0
+Paris et Londres plus loin,Tous,D06,gan,6,3,95.13,6.86,38.61,0,45.62,15.77,0,4.56,1,train,100,0,16.7,30.49,52.81,0,0,0
+Paris et Londres plus loin,Tous,D09,par,1,6,92.2,6.66,41.14,1.59,19.88,37.38,0,20.61,4.43,diligence+diligence,31.47,15.91,5.08,0.17,2.2,9.81,31.81,35.03
+Paris et Londres plus loin,Tous,D11,gan,1,3,100,5.34,93.53,0,2.4,4.07,0,45.07,1.23,train,33.36,0,12.12,27.8,51.1,8.98,0,0
+Paris et Londres plus loin,Tous,D15,lon,4,9,99.33,4.26,20.87,1.54,38.32,39.26,0,5.17,3.52,train+voilier,32.63,0,0,0.3,9.88,27.54,40.72,21.56
+Paris et Londres plus loin,Tous,D21,lie,1,3,100,4.19,87.47,1.8,0,10.73,0,34.47,2.01,cavalier,69.9,0,0.07,25.69,40.93,32.49,0,0.82
+Paris et Londres plus loin,Tous,D23,lil,1,3,95.4,6.84,94.13,0.35,0,5.52,0,56.32,1.94,diligence,34.17,0,3.33,20.34,43.64,22.56,10.13,0
+Paris et Londres plus loin,Tous,D17,lie,1,3,92.47,6.63,65.1,0.65,19.75,14.49,0,24.01,2.01,cavalier,50.33,0,0.11,19.08,35.75,44.41,0,0.66
+Paris et Londres plus loin,Tous,D22,lie,1,3,92.6,6.69,82.43,0.94,0,16.63,0,34.27,2.01,cavalier,59.41,0,0.09,22.02,36.96,40.24,0,0.69
+Paris et Londres plus loin,Tous,D24,nam,1,3,99.2,4.21,90.19,0.07,0,9.74,0,42.61,2.04,cavalier,40.51,0,3.05,24.5,49.22,16.53,6.7,0
+Paris et Londres plus loin,Tous,D16,ost,1,4,99.47,4.15,67.02,0.47,0,32.51,0,28.55,2.46,cavalier+cavalier,19.27,0.4,0.3,5.36,32.47,46.38,13.01,2.09
+Paris et Londres plus loin,Tous,D18,lie,2,4,100,4.07,58.93,0,20,21.07,0,8.33,2,diligence,84.05,0,0.11,12.22,43.21,44.46,0,0
+Paris et Londres plus loin,Tous,D19,anv,1,1,100,4.15,96.27,0.4,0.07,3.27,0,73.87,1,cavalier,54.48,0,36.48,33.17,30.34,0,0,0
+Paris et Londres plus loin,Tous,D25,anv,1,1,91.87,6.58,97.53,0.07,0.58,1.81,0,78.52,1,cavalier,43.27,0,24.39,34.28,41.34,0,0,0
+Paris et Londres plus loin,Tous,D26,lie,1,3,92.07,6.69,84.07,1.01,0,14.92,0,31.35,2.01,cavalier,56.85,0,0,22.64,35.32,41.28,0,0.77
+Paris et Londres plus loin,Tous,D29,lil,1,3,98.2,5.87,93.96,0.14,0,5.91,0,58.93,1.95,cavalier,36.8,0,4.04,21.14,45.89,20.06,8.87,0
+Paris et Londres plus loin,Tous,D27,anv,1,2,99.4,4.23,98.39,0,0.74,0.87,0,77.8,1.33,messager,33.4,0,14.38,47.78,29.18,8.66,0,0
+Paris et Londres plus loin,Tous,D28,ost,1,4,99.8,4.21,69,0.6,0,30.39,0,28.39,2.45,cavalier+messager,16.12,0.38,0.38,5.28,31.19,43.76,16.12,2.88
+Toutes les distances + 1,Pressé,D01,gan,1,1,100,4.28,71,3,0,26,0,33,1.08,train,64.41,0,21.17,45.05,31.53,1.35,0.9,0
+Toutes les distances + 1,Pressé,D02,gan,1,2,99.33,4.17,97.32,0,0,2.68,0,55.7,1.22,train,52.76,0,16.9,52.41,29.31,1.38,0,0
+Toutes les distances + 1,Pressé,D12,anv,1,2,99.33,4.13,99.66,0,0,0.34,0,68.79,1.24,train,44.44,0,21.89,44.78,29.97,3.37,0,0
+Toutes les distances + 1,Pressé,D13,par,2,10,99.67,4.11,5.02,0.67,0,94.31,0,2.34,4.35,diligence+diligence,58.82,5.88,0,0,0,23.53,17.65,52.94
+Toutes les distances + 1,Pressé,D03,gan,1,2,92.67,6.67,98.56,0.36,0,1.08,0,63.67,1.15,train,60,0,19.27,28.36,46.55,5.45,0.36,0
+Toutes les distances + 1,Pressé,D04,lon,3,8,100,3.95,26.33,7.67,0,66,0,3.33,3.59,train+voilier,31.37,1.96,0,0,11.76,17.65,36.27,32.35
+Toutes les distances + 1,Pressé,D07,lil,1,3,99.33,4.11,85.91,1.34,0,12.75,0,37.25,2.03,cavalier,76.15,0,0,24.62,46.15,27.69,0,1.54
+Toutes les distances + 1,Pressé,D14,ost,2,5,99,3.97,46.46,0.34,0,53.2,0,11.11,2.21,train+train,29.5,0,0.72,7.91,23.02,56.12,10.07,2.16
+Toutes les distances + 1,Pressé,D05,lon,1,6,93.33,6.56,43.93,2.14,0,53.93,0,11.07,3.87,train+vapeur,26.36,8.53,3.1,0,7.75,17.05,29.46,34.11
+Toutes les distances + 1,Pressé,D08,par,1,7,100,4.23,27.33,2.33,0,70.33,0,11,5.78,cavalier+messager,31.46,43.82,16.85,7.87,1.12,4.49,7.87,17.98
+Toutes les distances + 1,Pressé,D10,gan,3,1,100,4.19,79.33,0,0,20.67,0,34,1,train,70.17,0,22.69,42.86,34.45,0,0,0
+Toutes les distances + 1,Pressé,D20,nam,1,1,74.33,5.39,0.45,31.84,0,67.71,0,0,2.96,messager,48.61,0,0,23.61,20.83,18.06,23.61,13.89
+Toutes les distances + 1,Pressé,D06,gan,6,3,94,6.69,76.24,0,0,23.76,0,7.09,1,train,100,0,20.47,35.35,44.19,0,0,0
+Toutes les distances + 1,Pressé,D09,par,1,6,91,6.75,14.29,1.47,0,84.25,0,7.69,4.84,cavalier+diligence,25.58,20.93,4.65,0,2.33,2.33,18.6,51.16
+Toutes les distances + 1,Pressé,D11,gan,1,3,100,5.31,96.33,0,0,3.67,0,43,1.34,train,58.82,0,12.46,24.22,51.21,6.57,5.54,0
+Toutes les distances + 1,Pressé,D15,lon,4,9,99.33,4.14,21.14,3.02,0,75.84,0,0.67,3.5,train+voilier,29.17,0,0,0,27.78,15.28,25,31.94
+Toutes les distances + 1,Pressé,D21,lie,1,3,100,4.27,83.67,5.33,0,11,0,24.67,2.52,diligence,56.93,4.49,0,11.24,39.7,32.96,11.61,0
+Toutes les distances + 1,Pressé,D23,lil,1,3,95.33,6.68,73.43,5.24,0,21.33,0,30.77,2.13,cavalier,58.67,0,0.44,11.56,32.89,48.44,0,6.67
+Toutes les distances + 1,Pressé,D17,lie,1,3,91.67,6.92,79.27,7.27,0,13.45,0,21.82,2.49,diligence,61.76,5.46,0,10.08,29.41,41.18,13.87,0
+Toutes les distances + 1,Pressé,D22,lie,1,3,92.67,6.75,78.78,6.47,0,14.75,0,23.02,2.38,diligence,68.35,2.95,0,7.17,37.13,41.35,11.39,0
+Toutes les distances + 1,Pressé,D24,nam,1,3,98.67,4.11,83.78,2.7,0,13.51,0,31.08,2.05,cavalier,74.61,0,0.78,25.39,41.02,29.69,0,3.12
+Toutes les distances + 1,Pressé,D16,ost,1,4,99.67,4.18,60.54,1,0,38.46,0,23.08,2.53,train+train,25,0.54,1.09,2.72,23.91,51.63,14.13,5.98
+Toutes les distances + 1,Pressé,D18,lie,2,4,100,3.88,79.67,0.33,0,20,0,25.67,2.17,diligence,83.33,0,0,6.67,35.42,47.92,10,0
+Toutes les distances + 1,Pressé,D19,anv,1,1,100,4.28,81,0.67,0,18.33,0,48,1.02,train,68.16,0,24.49,39.18,36.33,0,0,0
+Toutes les distances + 1,Pressé,D25,anv,1,1,91,6.56,93.77,1.83,0,4.4,0,52.38,1.04,train,69.35,0,27.2,30.65,41.38,0.77,0,0
+Toutes les distances + 1,Pressé,D26,lie,1,3,94,6.71,80.5,3.55,0,15.96,0,23.76,2.4,diligence,65.82,2.95,0,14.35,29.54,37.55,15.61,0
+Toutes les distances + 1,Pressé,D29,lil,1,3,99,5.91,87.54,2.02,0,10.44,0,35.69,2.03,cavalier,59.02,0,0,24.81,37.22,36.09,0,1.88
+Toutes les distances + 1,Pressé,D27,anv,1,2,99.33,4.2,98.32,0,0,1.68,0,63.09,1.22,train,46.42,0,17.06,49.49,29.69,3.75,0,0
+Toutes les distances + 1,Pressé,D28,ost,1,4,99.33,4.15,67.45,1.01,0,31.54,0,24.83,2.44,train+train,26.96,0,1.47,5.88,23.53,53.43,10.29,5.39
+Toutes les distances + 1,Soigneux,D01,gan,1,1,100,4.12,71.33,18.67,0,10,0,5,1.41,diligence,79.26,0,16.67,36.67,42.59,0.74,3.33,0
+Toutes les distances + 1,Soigneux,D02,gan,1,2,100,4.17,96.67,1,0,2.33,0,34,1.74,cavalier,71.67,0,1.71,51.19,30.03,16.04,1.02,0
+Toutes les distances + 1,Soigneux,D12,anv,1,2,99,4.19,98.99,0.67,0,0.34,0,75.42,1.85,cavalier,73.99,0,2.7,41.55,31.42,23.65,0.68,0
+Toutes les distances + 1,Soigneux,D13,par,2,10,99.67,4.26,16.39,3.34,0,80.27,0,9.03,4.47,malle+diligence,55.93,22.03,6.78,0,0,22.03,13.56,35.59
+Toutes les distances + 1,Soigneux,D03,gan,1,2,93.33,6.65,98.21,0.71,0,1.07,0,51.07,1.78,cavalier,74.73,0,0.36,36.46,34.3,28.16,0.72,0
+Toutes les distances + 1,Soigneux,D04,lon,3,8,100,4.06,18,0.67,22.33,59,0,1,4.52,voilier+voilier,55.36,26.79,0,0,0,8.93,19.64,44.64
+Toutes les distances + 1,Soigneux,D07,lil,1,3,100,4.18,92,2.33,0,5.67,0,26,2.04,cavalier,69.26,0,0,22.61,44.88,30.39,0,2.12
+Toutes les distances + 1,Soigneux,D14,ost,2,5,99.33,4.01,44.97,0,0,55.03,0,10.4,2.63,diligence+diligence,73.88,0,0,2.99,11.94,47.76,23.88,13.43
+Toutes les distances + 1,Soigneux,D05,lon,1,6,94,6.64,43.26,1.42,0,55.32,0,10.28,5.02,messager+voilier,44.44,26.98,10.32,0,0,4.76,12.7,45.24
+Toutes les distances + 1,Soigneux,D08,par,1,7,100,3.94,39.33,8,0,52.67,0,15.67,6.25,cavalier+messager,33.8,50,15.49,12.68,2.11,1.41,3.52,14.79
+Toutes les distances + 1,Soigneux,D10,gan,3,1,99.33,4.27,78.52,0,0,21.48,0,2.68,1,diligence,100,0,25.21,41.88,32.91,0,0,0
+Toutes les distances + 1,Soigneux,D20,nam,1,1,76.33,5.43,0,58.08,0,41.92,0,0,3.74,messager,87.22,0,0,1.5,6.02,53.38,21.8,17.29
+Toutes les distances + 1,Soigneux,D06,gan,6,3,94,6.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Soigneux,D09,par,1,6,94,6.46,45.04,4.61,0,50.35,0,22.34,5.1,diligence+diligence,22.86,24.29,7.14,2.86,0,2.14,19.29,44.29
+Toutes les distances + 1,Soigneux,D11,gan,1,3,100,5.43,97.67,0,0,2.33,0,48.33,2.44,messager,68.26,0,1.02,6.48,33.45,20.48,38.57,0
+Toutes les distances + 1,Soigneux,D15,lon,4,9,99.67,4.32,7.36,0,47.49,45.15,0,0,4.95,voilier+voilier,95.45,40.91,0,0,0,4.55,22.73,31.82
+Toutes les distances + 1,Soigneux,D21,lie,1,3,100,4.27,89.67,6.33,0,4,0,27,2.85,cavalier,67.71,5.21,0,0.35,47.57,29.51,17.36,0
+Toutes les distances + 1,Soigneux,D23,lil,1,3,96.67,6.61,96.9,1.03,0,2.07,0,36.9,2.02,cavalier,61.62,0,0,22.18,31.34,45.42,0,1.06
+Toutes les distances + 1,Soigneux,D17,lie,1,3,93,6.75,94.62,2.51,0,2.87,0,34.05,2.62,cavalier,52.03,2.58,0,0,38.75,37.64,21.03,0
+Toutes les distances + 1,Soigneux,D22,lie,1,3,92.67,6.67,96.4,1.44,0,2.16,0,32.37,2.59,cavalier,51.47,1.47,0,0,40.44,40.81,17.28,0
+Toutes les distances + 1,Soigneux,D24,nam,1,3,99.33,4.34,92.62,2.68,0,4.7,0,21.14,2.06,cavalier,67.96,0,0,27.46,35.56,34.15,0,2.82
+Toutes les distances + 1,Soigneux,D16,ost,1,4,99.33,4.15,57.72,3.02,0,39.26,0,15.44,3.06,diligence+diligence,42.54,1.1,1.1,0,12.71,48.62,23.76,12.71
+Toutes les distances + 1,Soigneux,D18,lie,2,4,100,3.99,84.33,0,0,15.67,0,6.33,2.08,diligence,91.7,0,0,14.62,40.32,38.74,6.32,0
+Toutes les distances + 1,Soigneux,D19,anv,1,1,100,4.17,75.33,15,0,9.67,0,2.67,1.32,diligence,82.29,0,22.51,31.73,42.8,1.48,1.48,0
+Toutes les distances + 1,Soigneux,D25,anv,1,1,92.33,6.56,94.95,2.17,0,2.89,0,10.11,1.04,diligence,96.65,0,24.91,32.34,41.64,0.74,0.37,0
+Toutes les distances + 1,Soigneux,D26,lie,1,3,91.33,6.5,96.72,1.82,0,1.46,0,32.48,2.65,cavalier,58.15,1.85,0,0.37,46.67,28.15,22.96,0
+Toutes les distances + 1,Soigneux,D29,lil,1,3,99.33,6,91.61,1.68,0,6.71,0,33.89,2.04,cavalier,64.03,0,0,24.1,29.86,44.24,0,1.8
+Toutes les distances + 1,Soigneux,D27,anv,1,2,99.33,4.13,96.31,0,0,3.69,0,70.13,1.78,cavalier,65.51,0,3.48,41.11,32.06,23.34,0,0
+Toutes les distances + 1,Soigneux,D28,ost,1,4,100,4.17,61.67,2.33,0,36,0,13.33,3.19,diligence+diligence,32.81,0.52,1.04,0.52,6.25,47.92,26.04,17.71
+Toutes les distances + 1,Casanier,D01,gan,1,1,100,4.32,71,3,0,26,0,32.67,1.08,train,62.61,0,20.72,38.74,38.74,1.35,0.45,0
+Toutes les distances + 1,Casanier,D02,gan,1,2,99,4.06,96.3,1.01,0,2.69,0,65.66,1.38,train,48.44,0,13.84,48.1,31.49,5.88,0.69,0
+Toutes les distances + 1,Casanier,D12,anv,1,2,100,4.18,100,0,0,0,0,77,1.31,train,56,0,20.33,42.67,33.33,3.67,0,0
+Toutes les distances + 1,Casanier,D13,par,2,10,100,4.09,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Casanier,D03,gan,1,2,90,6.57,97.78,0.37,0,1.85,0,71.11,1.29,train,60.38,0,15.85,30.57,43.77,9.81,0,0
+Toutes les distances + 1,Casanier,D04,lon,3,8,100,4.09,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Casanier,D07,lil,1,3,99.33,4.05,94.3,2.01,0,3.69,0,50.67,2.02,cavalier,72.82,0,0,24.04,40.07,34.84,0,1.05
+Toutes les distances + 1,Casanier,D14,ost,2,5,99.67,4.06,39.13,0.67,0,60.2,0,10.37,2.39,train+train,33.61,0,0,5.04,18.49,50.42,17.65,8.4
+Toutes les distances + 1,Casanier,D05,lon,1,6,95.33,6.74,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Casanier,D08,par,1,7,100,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Casanier,D10,gan,3,1,98.67,4.12,75,0,0,25,0,29.05,1,train,57.66,0,22.07,43.69,34.23,0,0,0
+Toutes les distances + 1,Casanier,D20,nam,1,1,74.33,5.3,0,32.29,0,67.71,0,0,2.86,cavalier,52.78,0,0,23.61,23.61,20.83,16.67,15.28
+Toutes les distances + 1,Casanier,D06,gan,6,3,95.67,6.89,66.9,0,0,33.1,0,6.97,1,train,100,0,20.31,32.81,46.88,0,0,0
+Toutes les distances + 1,Casanier,D09,par,1,6,92,6.8,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Casanier,D11,gan,1,3,100,5.33,99.67,0,0,0.33,0,74.67,1.91,train,40.8,0,6.35,12.37,48.83,15.05,17.39,0
+Toutes les distances + 1,Casanier,D15,lon,4,9,99.67,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Casanier,D21,lie,1,3,100,4.12,78.67,6,0,15.33,0,26.33,2.56,cavalier,48.03,1.57,0,2.36,43.7,33.86,18.5,0
+Toutes les distances + 1,Casanier,D23,lil,1,3,96,6.8,90.97,2.43,0,6.6,0,46.53,2.04,cavalier,52.04,0,0.74,20.07,31.23,45.72,0,2.23
+Toutes les distances + 1,Casanier,D17,lie,1,3,92.33,6.73,74.73,3.97,0,21.3,0,21.3,2.51,diligence,54.13,2.75,0,4.13,33.49,42.66,16.97,0
+Toutes les distances + 1,Casanier,D22,lie,1,3,92.67,6.76,76.26,3.6,0,20.14,0,23.02,2.54,diligence,48.65,1.35,0,2.25,35.14,40.54,20.72,0
+Toutes les distances + 1,Casanier,D24,nam,1,3,99.33,4.14,93.96,0.67,0,5.37,0,42.62,2.01,cavalier,72.34,0,0.35,28.37,44.68,25.89,0,0.71
+Toutes les distances + 1,Casanier,D16,ost,1,4,99,4.17,44.11,1.68,0,54.21,0,8.75,2.99,train+train,22.06,0,0.74,2.21,13.97,43.38,18.38,21.32
+Toutes les distances + 1,Casanier,D18,lie,2,4,100,3.95,83,0.67,0,16.33,0,26,2.08,diligence,92.03,0,0,5.98,37.45,52.99,3.59,0
+Toutes les distances + 1,Casanier,D19,anv,1,1,100,4.14,82,0.33,0,17.67,0,52.33,1.01,train,75.71,0,26.32,38.87,34.82,0,0,0
+Toutes les distances + 1,Casanier,D25,anv,1,1,95,6.64,97.19,0,0,2.81,0,57.89,1,train,71.12,0,24.91,35.74,39.35,0,0,0
+Toutes les distances + 1,Casanier,D26,lie,1,3,95,6.71,76.49,4.91,0,18.6,0,17.89,2.54,diligence,52.59,3.45,0,4.74,32.76,40.52,18.53,0
+Toutes les distances + 1,Casanier,D29,lil,1,3,99,5.88,93.27,2.36,0,4.38,0,48.48,2.04,cavalier,57.04,0,0.7,22.18,36.62,38.38,0,2.11
+Toutes les distances + 1,Casanier,D27,anv,1,2,99,4.12,100,0,0,0,0,77.1,1.24,train,59.93,0,19.53,47.47,31.65,1.35,0,0
+Toutes les distances + 1,Casanier,D28,ost,1,4,99.67,4.15,45.48,1.34,0,53.18,0,15.05,2.62,train+train,34.29,0,0.71,7.14,19.29,46.43,12.14,14.29
+Toutes les distances + 1,Scrupuleux,D01,gan,1,1,100,4.2,72.33,21,0,6.67,0,2.67,1.45,diligence,77.5,0,18.57,31.79,46.07,0.71,2.86,0
+Toutes les distances + 1,Scrupuleux,D02,gan,1,2,99.33,4.1,97.65,1.01,0,1.34,0,30.54,1.71,cavalier,69.05,0,1.7,47.62,31.97,17.69,1.02,0
+Toutes les distances + 1,Scrupuleux,D12,anv,1,2,99.67,4.22,98.33,1,0,0.67,0,76.92,1.86,cavalier,73.74,0,2.36,40.4,32.32,23.91,1.01,0
+Toutes les distances + 1,Scrupuleux,D13,par,2,10,99.67,4.22,19.06,2.34,0,78.6,0,12.37,4.36,malle+diligence,71.88,23.44,3.12,0,0,21.88,17.19,34.38
+Toutes les distances + 1,Scrupuleux,D03,gan,1,2,92,6.55,98.19,0.36,0,1.45,0,37.32,1.74,cavalier,72.79,0,0.37,39.34,37.13,22.79,0.37,0
+Toutes les distances + 1,Scrupuleux,D04,lon,3,8,100,4.06,17,1,21,61,0,1.33,4.69,voilier+voilier,68.52,37.04,0,0,0,1.85,20.37,40.74
+Toutes les distances + 1,Scrupuleux,D07,lil,1,3,99,4.19,91.58,3.37,0,5.05,0,27.61,2.07,cavalier,73.05,0,0,23.76,41.13,31.56,0,3.55
+Toutes les distances + 1,Scrupuleux,D14,ost,2,5,99,4.07,43.77,0,0,56.23,0,14.14,2.54,diligence+diligence,84.62,0,0,1.54,20,51.54,17.69,9.23
+Toutes les distances + 1,Scrupuleux,D05,lon,1,6,95.33,6.65,47.9,0.7,0,51.4,0,10.49,5.22,messager+voilier,48.92,30.22,15.83,0,0,2.16,6.47,45.32
+Toutes les distances + 1,Scrupuleux,D08,par,1,7,100,3.94,40.67,7.33,0,52,0,18,6.22,messager+diligence,32.64,47.92,21.53,6.94,2.78,1.39,3.47,15.97
+Toutes les distances + 1,Scrupuleux,D10,gan,3,1,99,4.23,79.8,0,0,20.2,0,1.35,1,diligence,100,0,25.32,40.93,33.76,0,0,0
+Toutes les distances + 1,Scrupuleux,D20,nam,1,1,72.67,5.35,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Scrupuleux,D06,gan,6,3,95,6.98,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Scrupuleux,D09,par,1,6,93.33,6.44,48.93,7.14,0,43.93,0,23.21,5.27,messager+diligence,25.48,22.93,9.55,4.46,0.64,2.55,17.2,42.68
+Toutes les distances + 1,Scrupuleux,D11,gan,1,3,100,5.41,98.33,0,0,1.67,0,52,2.45,messager,68.14,0,1.02,5.76,33.56,21.36,38.31,0
+Toutes les distances + 1,Scrupuleux,D15,lon,4,9,99.67,4.26,9.03,0,46.15,44.82,0,0,4.93,voilier+voilier,92.59,44.44,0,0,0,0,11.11,44.44
+Toutes les distances + 1,Scrupuleux,D21,lie,1,3,100,4.41,88,8,0,4,0,22,2.88,cavalier,66.32,6.6,0,0.35,45.83,30.9,16.32,0
+Toutes les distances + 1,Scrupuleux,D23,lil,1,3,94.33,6.69,95.76,2.12,0,2.12,0,33.57,2.04,cavalier,60.29,0,0,18.77,36.46,42.96,0,1.81
+Toutes les distances + 1,Scrupuleux,D17,lie,1,3,92,6.81,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Scrupuleux,D22,lie,1,3,92.33,6.67,97.47,1.08,0,1.44,0,33.57,2.66,cavalier,62.64,0.73,0,0,34.8,37.73,26.74,0
+Toutes les distances + 1,Scrupuleux,D24,nam,1,3,99,4.18,92.26,4.38,0,3.37,0,24.58,2.09,cavalier,73.52,0,0,29.97,35.54,29.97,0,4.53
+Toutes les distances + 1,Scrupuleux,D16,ost,1,4,100,4.21,64.33,2,0,33.67,0,16,3.09,diligence+diligence,38.19,0.5,1.01,0,10.55,54.27,21.61,12.06
+Toutes les distances + 1,Scrupuleux,D18,lie,2,4,100,4.01,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Toutes les distances + 1,Scrupuleux,D19,anv,1,1,100,4.02,75.33,19.67,0,5,0,2,1.41,diligence,78.95,0,16.49,32.28,48.42,0.7,2.11,0
+Toutes les distances + 1,Scrupuleux,D25,anv,1,1,92.33,6.48,94.58,3.25,0,2.17,0,6.5,1.07,diligence,95.94,0,23.62,31,43.17,1.11,1.11,0
+Toutes les distances + 1,Scrupuleux,D26,lie,1,3,91.67,6.5,96.36,1.82,0,1.82,0,34.18,2.71,cavalier,63.33,1.85,0,0.74,40,36.67,20.74,0
+Toutes les distances + 1,Scrupuleux,D29,lil,1,3,99.67,5.91,91.3,1.67,0,7.02,0,33.44,2.04,cavalier,71.58,0,0,24.46,36.33,37.41,0,1.8
+Toutes les distances + 1,Scrupuleux,D27,anv,1,2,99.67,4.22,95.99,0,0,4.01,0,67.22,1.79,cavalier,67.25,0,2.09,41.81,33.1,23,0,0
+Toutes les distances + 1,Scrupuleux,D28,ost,1,4,99,4.19,62.29,3.37,0,34.34,0,14.81,3.15,diligence+diligence,40.51,1.03,1.54,0.51,8.21,49.74,20.51,18.46
+Toutes les distances + 1,Voyageur,D01,gan,1,1,100,4.09,55,2.33,0,42.67,0,19,1.07,train,70.93,0,24.42,34.88,37.79,2.33,0.58,0
+Toutes les distances + 1,Voyageur,D02,gan,1,2,99.33,4.07,85.91,0.67,0,13.42,0,37.92,1.34,train,52.71,0,15.12,43.8,36.05,4.65,0.39,0
+Toutes les distances + 1,Voyageur,D12,anv,1,2,99,4.15,94.61,0.34,2.69,2.36,0,37.71,1.3,train,52.48,0,16.67,46.1,28.37,8.87,0,0
+Toutes les distances + 1,Voyageur,D13,par,2,10,100,4.23,64.33,1,0,34.67,0,58.33,3.99,malle+diligence,69.9,0.51,0,0,1.02,10.2,27.55,60.71
+Toutes les distances + 1,Voyageur,D03,gan,1,2,92.67,6.55,87.41,0.36,0,12.23,0,41.37,1.19,train,64.34,0,18.03,32.79,41.8,7.38,0,0
+Toutes les distances + 1,Voyageur,D04,lon,3,8,100,4.03,71.33,3.67,0,25,0,28.67,3.63,train+voilier,42.22,0,0,0.44,9.78,18.22,44.89,26.67
+Toutes les distances + 1,Voyageur,D07,lil,1,3,99,4.1,92.26,1.68,0,6.06,0,42.09,2.03,cavalier,71.68,0,0,30.47,36.92,31.18,0,1.43
+Toutes les distances + 1,Voyageur,D14,ost,2,5,99.33,3.93,23.49,0.67,0,75.84,0,2.68,2.18,train+train,55.56,0,1.39,5.56,23.61,62.5,4.17,2.78
+Toutes les distances + 1,Voyageur,D05,lon,1,6,94.33,6.75,67.14,0,0,32.86,0,51.94,4.07,train+voilier,33.16,13.68,3.68,0,4.21,20,31.58,26.84
+Toutes les distances + 1,Voyageur,D08,par,1,7,100,4.29,91.67,0.33,0,8,0,61.67,6.2,cavalier+messager,57.97,37.32,22.46,15.58,0,2.54,7.97,14.13
+Toutes les distances + 1,Voyageur,D10,gan,3,1,99.33,4.08,61.07,0,0,38.93,0,21.14,1,train,72.53,0,20.33,41.76,37.91,0,0,0
+Toutes les distances + 1,Voyageur,D20,nam,1,1,73,5.19,1.37,21.46,0,77.17,0,0,2.82,cavalier,44,0,2,28,14,22,18,16
+Toutes les distances + 1,Voyageur,D06,gan,6,3,96.33,6.97,61.59,0,0,38.41,0,7.61,1,train,100,0,11.8,29.78,58.43,0,0,0
+Toutes les distances + 1,Voyageur,D09,par,1,6,91.33,6.56,70.07,1.09,0,28.83,0,61.31,4.49,cavalier+diligence,45.13,11.79,3.59,0.51,0.51,7.18,39.49,36.92
+Toutes les distances + 1,Voyageur,D11,gan,1,3,100,5.42,88,0,0,12,0,27.33,1.54,train,53.41,0,10.23,16.67,50.38,12.5,10.23,0
+Toutes les distances + 1,Voyageur,D15,lon,4,9,99.67,4.16,66.22,0.67,0,33.11,0,6.35,3.6,train+voilier,47,0,0,0,11.5,21,43.5,24
+Toutes les distances + 1,Voyageur,D21,lie,1,3,100,4.22,57.67,7.67,0,34.67,0,15,2.7,cavalier,45.92,5.1,0,2.55,42.86,29.08,20.41,0
+Toutes les distances + 1,Voyageur,D23,lil,1,3,96.33,6.76,87.2,4.5,0,8.3,0,43.25,2.06,cavalier,48.68,0,0.38,20,35.09,40.75,0,3.77
+Toutes les distances + 1,Voyageur,D17,lie,1,3,93.67,6.84,55.87,6.76,0,37.37,0,8.54,2.61,diligence,52.84,6.82,0,6.25,31.82,39.2,15.91,0
+Toutes les distances + 1,Voyageur,D22,lie,1,3,93.33,6.8,65,3.57,0,31.43,0,11.07,2.58,diligence,48.96,3.65,0,4.17,35.94,35.94,20.31,0
+Toutes les distances + 1,Voyageur,D24,nam,1,3,99,4.22,63.64,3.03,0,33.33,0,12.12,2.08,cavalier,65.66,0,0,29.29,34.85,31.82,0,4.04
+Toutes les distances + 1,Voyageur,D16,ost,1,4,99,4.25,35.02,1.01,0,63.97,0,9.09,2.48,train+train,39.25,0,0.93,8.41,14.95,57.01,14.02,4.67
+Toutes les distances + 1,Voyageur,D18,lie,2,4,100,3.95,52,0.33,0,47.67,0,9.33,2.17,diligence,83.44,0,0,8.28,34.39,48.41,8.92,0
+Toutes les distances + 1,Voyageur,D19,anv,1,1,100,4.24,71,2,2.33,24.67,0,26.67,1.05,train,74.43,0,24.66,41.55,32.42,0.46,0.91,0
+Toutes les distances + 1,Voyageur,D25,anv,1,1,93,6.6,86.02,2.51,2.51,8.96,0,35.84,1.05,train,77.73,0,21.86,34.01,42.51,0.81,0.81,0
+Toutes les distances + 1,Voyageur,D26,lie,1,3,92.33,6.68,55.96,6.5,0,37.55,0,10.11,2.64,diligence,48.55,6.36,0,6.36,34.68,35.84,16.76,0
+Toutes les distances + 1,Voyageur,D29,lil,1,3,99.33,6,87.58,3.02,0,9.4,0,41.95,2.02,cavalier,54.07,0,0.74,26.3,31.48,39.63,0,1.85
+Toutes les distances + 1,Voyageur,D27,anv,1,2,99.67,4.08,94.31,0,1,4.68,0,37.79,1.29,train,51.77,0,19.86,40.07,35.46,4.61,0,0
+Toutes les distances + 1,Voyageur,D28,ost,1,4,100,3.99,36.67,1.67,0,61.67,0,10,2.56,train+train,34.78,0,2.61,9.57,20,46.96,12.17,8.7
+Toutes les distances + 1,Tous,D01,gan,1,1,100,4.2,68.13,9.6,0,22.27,0,18.47,1.24,diligence,53,0,19.9,37.22,39.88,1.2,1.8,0
+Toutes les distances + 1,Tous,D02,gan,1,2,99.4,4.11,94.77,0.74,0,4.49,0,44.74,1.48,cavalier,46,0,9.69,48.74,31.67,9.27,0.63,0
+Toutes les distances + 1,Tous,D12,anv,1,2,99.4,4.17,98.32,0.4,0.54,0.74,0,67.2,1.51,cavalier,44.57,0,12.77,43.07,31.11,12.7,0.34,0
+Toutes les distances + 1,Tous,D13,par,2,10,99.8,4.18,20.98,1.47,20.04,57.52,0,16.43,4.16,malle+diligence,66.07,8.93,1.79,0,0.6,15.18,22.62,50.89
+Toutes les distances + 1,Tous,D03,gan,1,2,92.13,6.6,96.02,0.43,0,3.55,0,52.82,1.44,cavalier,41.34,0,10.58,33.53,40.66,14.93,0.3,0
+Toutes les distances + 1,Tous,D04,lon,3,8,100,4.04,26.53,2.6,28.67,42.2,0,6.87,3.86,train+voilier,29.06,8.47,0,0.23,7.78,14.87,36.61,32.04
+Toutes les distances + 1,Tous,D07,lil,1,3,99.33,4.13,91.21,2.15,0,6.64,0,36.71,2.04,cavalier,72.54,0,0,25.09,41.77,31.2,0,1.94
+Toutes les distances + 1,Tous,D14,ost,2,5,99.27,4.01,39.56,0.34,0,60.11,0,9.74,2.41,diligence+diligence,42.59,0,0.34,4.55,19.02,52.86,15.66,7.58
+Toutes les distances + 1,Tous,D05,lon,1,6,94.47,6.67,40.37,0.85,20.18,38.6,0,16.73,4.51,messager+voilier,25.86,19.35,7.88,0,3.08,11.82,21.06,36.82
+Toutes les distances + 1,Tous,D08,par,1,7,100,4.13,39.8,3.6,20,36.6,0,21.27,6.16,cavalier+messager,42.7,43.32,19.97,11.98,1.23,2.3,5.99,15.21
+Toutes les distances + 1,Tous,D10,gan,3,1,99.27,4.18,74.75,0,0,25.25,0,17.66,1,diligence,61.64,0,23.27,42.23,34.5,0,0,0
+Toutes les distances + 1,Tous,D20,nam,1,1,74.13,5.33,0.36,29.05,19.6,50.99,0,0,3.24,messager,62.39,0,0.31,15.29,14.37,33.64,20.49,15.9
+Toutes les distances + 1,Tous,D06,gan,6,3,95,6.89,41.05,0,39.79,19.16,0,4.35,1,train,100,0,17.78,32.82,49.4,0,0,0
+Toutes les distances + 1,Tous,D09,par,1,6,92.33,6.6,35.74,2.89,19.93,41.44,0,22.89,4.91,cavalier+diligence,25.42,19.07,6.36,2.24,0.56,4.11,25.98,41.68
+Toutes les distances + 1,Tous,D11,gan,1,3,100,5.38,96,0,0,4,0,49.07,1.95,messager,42.29,0,6.11,12.99,43.33,15.28,22.29,0
+Toutes les distances + 1,Tous,D15,lon,4,9,99.6,4.21,20.75,0.74,38.76,39.76,0,1.41,3.79,train+voilier,35.83,6.54,0,0,13.4,16.82,35.2,28.04
+Toutes les distances + 1,Tous,D21,lie,1,3,100,4.26,79.53,6.67,0,13.8,0,23,2.71,cavalier,53.21,4.64,0,3.33,44.08,31.32,16.63,0
+Toutes les distances + 1,Tous,D23,lil,1,3,95.73,6.71,88.86,3.06,0,8.08,0,38.23,2.05,cavalier,56.29,0,0.3,18.79,33.41,44.55,0,2.95
+Toutes les distances + 1,Tous,D17,lie,1,3,92.53,6.81,60.95,4.11,19.88,15.06,0,17.15,2.56,diligence,52.71,4.21,0,4.87,33.67,40.09,17.17,0
+Toutes les distances + 1,Tous,D22,lie,1,3,92.73,6.73,82.75,3.24,0,14.02,0,24.59,2.55,diligence,48.49,1.92,0,2.51,36.79,39.38,19.4,0
+Toutes les distances + 1,Tous,D24,nam,1,3,99.07,4.2,85.26,2.69,0,12.05,0,26.31,2.06,cavalier,71.08,0,0.23,28.08,38.49,30.22,0,2.98
+Toutes les distances + 1,Tous,D16,ost,1,4,99.4,4.19,52.38,1.74,0,45.88,0,14.49,2.86,diligence+diligence,22.8,0.5,0.99,2.11,15.24,50.93,18.84,11.4
+Toutes les distances + 1,Tous,D18,lie,2,4,100,3.96,59.8,0.27,20,19.93,0,13.47,2.12,diligence,88.12,0,0,8.99,37.18,46.84,6.99,0
+Toutes les distances + 1,Tous,D19,anv,1,1,100,4.17,76.93,7.53,0.47,15.07,0,26.33,1.18,diligence,43.73,0,22.65,36.39,39.46,0.55,0.95,0
+Toutes les distances + 1,Tous,D25,anv,1,1,92.73,6.57,93.31,1.94,0.5,4.24,0,32.64,1.04,diligence,46.57,0,24.53,32.75,41.58,0.68,0.45,0
+Toutes les distances + 1,Tous,D26,lie,1,3,92.87,6.62,81.12,3.73,0,15.15,0,23.62,2.59,diligence,47.04,3.05,0,4.99,37.23,35.53,19.2,0
+Toutes les distances + 1,Tous,D29,lil,1,3,99.27,5.94,90.26,2.15,0,7.59,0,38.68,2.03,cavalier,61.19,0,0.29,24.35,34.3,39.17,0,1.89
+Toutes les distances + 1,Tous,D27,anv,1,2,99.4,4.15,96.98,0,0.2,2.82,0,63.04,1.46,cavalier,39.28,0,12.45,44.05,32.37,11.13,0,0
+Toutes les distances + 1,Tous,D28,ost,1,4,99.6,4.13,54.69,1.94,0,43.37,0,15.6,2.82,diligence+diligence,22.46,0.35,1.42,4.14,14.89,49.29,16.78,13.12
+Deck de départ de 8 (28 nov.),Pressé,D01,gan,1,1,100,4.59,94.67,0.67,0,4.67,0,57,1.01,train,53.15,0,36.71,32.17,30.77,0.35,0,0
+Deck de départ de 8 (28 nov.),Pressé,D02,gan,1,2,99.33,3.96,99.33,0,0,0.67,0,69.13,1.09,train,42.57,0,29.73,43.58,26.01,0.68,0,0
+Deck de départ de 8 (28 nov.),Pressé,D12,anv,1,2,99,4.17,99.66,0,0,0.34,0,78.45,1.05,train,46.62,0,34.12,43.92,21.28,0.68,0,0
+Deck de départ de 8 (28 nov.),Pressé,D13,par,2,10,99,3.99,12.12,1.01,0,86.87,0,0.34,3.1,diligence+diligence,69.23,5.13,0,0,25.64,33.33,35.9,0
+Deck de départ de 8 (28 nov.),Pressé,D03,gan,1,2,92,6.91,97.1,0.36,0,2.54,0,73.91,1.03,train,57.25,0,26.02,26.02,47.21,0.74,0,0
+Deck de départ de 8 (28 nov.),Pressé,D04,lon,3,8,100,3.99,26.33,4.33,0,69.33,0,6.33,2.4,train+vapeur,34.78,0,0,20.65,35.87,27.17,16.3,0
+Deck de départ de 8 (28 nov.),Pressé,D07,lil,1,3,99.33,4.11,93.62,0,0,6.38,0,42.95,1.95,diligence,36.2,0,3.58,26.88,43.37,21.15,5.02,0
+Deck de départ de 8 (28 nov.),Pressé,D14,ost,2,5,99,4.17,42.42,0,0,57.58,0,14.14,2.04,train+train,32.54,0,0,4.76,22.22,69.84,3.17,0
+Deck de départ de 8 (28 nov.),Pressé,D05,lon,1,6,95,6.73,32.98,1.05,0,65.96,0,7.72,2.71,train+voilier,29.9,0,0,11.34,20.62,37.11,23.71,7.22
+Deck de départ de 8 (28 nov.),Pressé,D08,par,1,7,100,4.17,37.67,3.33,0,59,0,22.67,4.62,messager+cavalier,26.83,13.01,11.38,1.63,2.44,11.38,35.77,24.39
+Deck de départ de 8 (28 nov.),Pressé,D10,gan,3,1,100,4.28,72.67,0,0,27.33,0,33.33,1,train,67.89,0,18.81,43.58,37.61,0,0,0
+Deck de départ de 8 (28 nov.),Pressé,D20,nam,1,1,75,5.2,56.89,12.89,0,30.22,0,0,1.32,diligence,81.53,0,17.83,34.39,36.94,4.46,6.37,0
+Deck de départ de 8 (28 nov.),Pressé,D06,gan,6,3,94,6.72,60.64,0,0,39.36,0,5.67,1,train,100,0,12.87,24.56,62.57,0,0,0
+Deck de départ de 8 (28 nov.),Pressé,D09,par,1,6,92,6.61,21.38,1.45,0,77.17,0,7.97,3.97,diligence+malle,30.16,7.94,4.76,0,6.35,22.22,44.44,14.29
+Deck de départ de 8 (28 nov.),Pressé,D11,gan,1,3,100,5.37,91.67,0,0,8.33,0,38,1.16,train,46.55,0,13.82,23.27,56.36,6.55,0,0
+Deck de départ de 8 (28 nov.),Pressé,D15,lon,4,9,99.67,4.09,28.09,1,0,70.9,0,6.02,2.31,train+vapeur,32.18,0,0,20.69,44.83,28.74,5.75,0
+Deck de départ de 8 (28 nov.),Pressé,D21,lie,1,3,100,3.99,92,1,0,7,0,39.67,2.01,cavalier,61.65,0,0,25.81,41.22,32.26,0,0.72
+Deck de départ de 8 (28 nov.),Pressé,D23,lil,1,3,93.67,6.68,89.32,0.36,0,10.32,0,42.35,1.8,diligence,44.05,0,7.94,22.62,38.1,22.62,8.73,0
+Deck de départ de 8 (28 nov.),Pressé,D17,lie,1,3,94,6.66,85.82,3.9,0,10.28,0,36.17,2.08,cavalier,39.53,0,0.4,16.6,34.78,43.87,0,4.35
+Deck de départ de 8 (28 nov.),Pressé,D22,lie,1,3,93,6.5,83.15,3.23,0,13.62,0,34.41,2.05,cavalier,42.32,0,0,17.84,33.2,45.64,0,3.32
+Deck de départ de 8 (28 nov.),Pressé,D24,nam,1,3,100,4.03,92.33,0,0,7.67,0,36,1.87,diligence,38.99,0,4.69,31.05,45.13,13,6.14,0
+Deck de départ de 8 (28 nov.),Pressé,D16,ost,1,4,100,4.18,74.67,0.33,0,25,0,38.67,2.31,train+train,16.44,0.44,0,4.44,32.89,50.22,10.22,1.78
+Deck de départ de 8 (28 nov.),Pressé,D18,lie,2,4,100,4.18,78.67,0,0,21.33,0,18,2,diligence,74.58,0,0,5.93,43.64,50.42,0,0
+Deck de départ de 8 (28 nov.),Pressé,D19,anv,1,1,100,4.3,96.33,0,0,3.67,0,72.67,1,train,50.52,0,34.6,30.8,34.6,0,0,0
+Deck de départ de 8 (28 nov.),Pressé,D25,anv,1,1,89.67,6.6,97.77,0,0,2.23,0,82.16,1,train,62.74,0,24.33,36.5,39.16,0,0,0
+Deck de départ de 8 (28 nov.),Pressé,D26,lie,1,3,92,6.74,78.26,3.99,0,17.75,0,27.17,2.09,diligence,39.65,0,0,18.5,34.8,41.85,0,4.85
+Deck de départ de 8 (28 nov.),Pressé,D29,lil,1,3,99,6.15,90.91,0,0,9.09,0,45.12,1.76,diligence,44.81,0,6.3,24.44,40.37,23.33,5.56,0
+Deck de départ de 8 (28 nov.),Pressé,D27,anv,1,2,99,3.82,99.66,0,0,0.34,0,68.69,1.11,train,40.2,0,30.41,42.23,26.35,1.01,0,0
+Deck de départ de 8 (28 nov.),Pressé,D28,ost,1,4,99,4.14,76.43,0.34,0,23.23,0,36.03,2.34,train+train,14.91,0.44,0,7.89,30.26,49.12,9.65,2.63
+Deck de départ de 8 (28 nov.),Soigneux,D01,gan,1,1,100,4.61,97.67,0.67,0,1.67,0,39,1.01,cavalier,91.86,0,36.27,32.2,31.53,0,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D02,gan,1,2,99.67,3.92,99.67,0,0,0.33,0,79.93,1.78,messager,77.52,0,0.34,46.98,39.26,13.42,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D12,anv,1,2,99,4.1,100,0,0,0,0,89.56,1.8,messager,80.47,0,0,41.08,36.7,22.22,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D13,par,2,10,100,4,58.33,1.67,0,40,0,4.67,3.06,diligence+diligence,90,1.11,0,0,27.78,37.78,30.56,2.78
+Deck de départ de 8 (28 nov.),Soigneux,D03,gan,1,2,88.33,6.86,99.62,0,0,0.38,0,85.28,1.79,messager,79.17,0,0.38,29.92,40.15,29.55,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D04,lon,3,8,100,3.9,25,0,42,33,0,0.33,2.91,diligence+voilier,58.67,0,0,4,29.33,30.67,36,0
+Deck de départ de 8 (28 nov.),Soigneux,D07,lil,1,3,100,4.2,96.33,0.33,0,3.33,0,56.33,2.6,messager,68.62,0,0.34,3.79,50,25.52,20.34,0
+Deck de départ de 8 (28 nov.),Soigneux,D14,ost,2,5,100,4.35,59.33,0,0,40.67,0,20,2.4,malle+diligence,72.47,0,0,3.37,14.04,56.74,24.16,1.69
+Deck de départ de 8 (28 nov.),Soigneux,D05,lon,1,6,95.67,6.54,37.28,0,0,62.72,0,6.62,3.48,messager+voilier,51.4,0,0,0,2.8,41.12,38.32,17.76
+Deck de départ de 8 (28 nov.),Soigneux,D08,par,1,7,100,4.2,54,5.33,0,40.67,0,26.67,4.68,diligence+diligence,24.16,25.84,5.06,1.12,4.49,9.55,30.9,23.03
+Deck de départ de 8 (28 nov.),Soigneux,D10,gan,3,1,99.67,4.21,77.93,0,0,22.07,0,6.02,1,diligence,100,0,24.03,40.77,35.19,0,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D20,nam,1,1,71.67,5.12,79.07,10.7,0,10.23,0,6.98,1.23,diligence,88.08,0,18.65,32.12,48.19,1.04,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D06,gan,6,3,97.67,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D09,par,1,6,91.33,6.65,52.55,4.38,0,43.07,0,16.79,4.13,diligence+diligence,38.46,17.31,1.28,0.64,6.41,16.67,39.74,17.95
+Deck de départ de 8 (28 nov.),Soigneux,D11,gan,1,3,100,5.39,93,0,0,7,0,47.33,1.52,messager,51.61,0,0.36,29.39,45.52,24.73,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D15,lon,4,9,99.67,4.12,22.41,0,60.2,17.39,0,1,2.85,voilier+voilier,82.09,0,0,4.48,34.33,43.28,17.91,0
+Deck de départ de 8 (28 nov.),Soigneux,D21,lie,1,3,100,3.98,97,0.67,0,2.33,0,27,2.01,cavalier,86.35,0,0,30.03,40.96,28.67,0,0.34
+Deck de départ de 8 (28 nov.),Soigneux,D23,lil,1,3,95.67,6.72,97.56,0,0,2.44,0,59.23,2.55,messager,66.07,0,0.36,3.57,38.93,32.5,24.64,0
+Deck de départ de 8 (28 nov.),Soigneux,D17,lie,1,3,92.67,6.71,98.2,0.36,0,1.44,0,36.69,2,cavalier,69.71,0,0,22.26,30.29,47.45,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D22,lie,1,3,95,6.66,96.49,0.35,0,3.16,0,42.46,2.01,cavalier,73.91,0,0,17.75,40.22,41.67,0,0.36
+Deck de départ de 8 (28 nov.),Soigneux,D24,nam,1,3,100,4.03,97.33,0,0,2.67,0,52.33,2.43,messager,59.59,0,1.03,8.56,59.93,19.52,10.96,0
+Deck de départ de 8 (28 nov.),Soigneux,D16,ost,1,4,99.33,4.31,78.52,1.01,0,20.47,0,36.58,2.99,messager+cavalier,27.85,0.84,0.42,0.84,10.55,58.23,21.94,7.17
+Deck de départ de 8 (28 nov.),Soigneux,D18,lie,2,4,100,4.17,88.33,0,0,11.67,0,8.67,2,diligence,89.43,0,0,10.57,43.77,45.66,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D19,anv,1,1,100,4.14,97.67,0.67,0,1.67,0,53.67,1.01,cavalier,94.92,0,33.22,34.92,31.86,0,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D25,anv,1,1,92.67,6.59,97.84,1.08,0,1.08,0,56.47,1.01,cavalier,93.82,0,26.91,38.55,34.55,0,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D26,lie,1,3,90,6.56,97.78,0.37,0,1.85,0,32.22,2.01,cavalier,73.96,0,0,24.91,30.57,44.15,0,0.38
+Deck de départ de 8 (28 nov.),Soigneux,D29,lil,1,3,99.33,6.11,97.99,0,0,2.01,0,53.36,2.43,messager,59.59,0,0,7.88,44.18,31.51,16.44,0
+Deck de départ de 8 (28 nov.),Soigneux,D27,anv,1,2,100,4.04,99.33,0,0,0.67,0,88,1.76,messager,75.5,0,0,56.38,31.54,12.08,0,0
+Deck de départ de 8 (28 nov.),Soigneux,D28,ost,1,4,99.33,4.09,78.52,0,0,21.48,0,37.92,2.8,messager+cavalier,29.91,0,0,0.43,12.82,61.97,20.94,3.85
+Deck de départ de 8 (28 nov.),Casanier,D01,gan,1,1,100,4.6,95.33,1,0,3.67,0,66,1.01,train,55.71,0,35.64,35.99,28.03,0.35,0,0
+Deck de départ de 8 (28 nov.),Casanier,D02,gan,1,2,100,4,100,0,0,0,0,70.67,1.56,messager,56.33,0,7.33,48.67,32,12,0,0
+Deck de départ de 8 (28 nov.),Casanier,D12,anv,1,2,99.67,4.06,100,0,0,0,0,82.94,1.59,messager,59.2,0,7.36,38.8,41.14,12.71,0,0
+Deck de départ de 8 (28 nov.),Casanier,D13,par,2,10,99.33,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D03,gan,1,2,91,6.81,100,0,0,0,0,79.12,1.36,train,37.73,0,17.22,32.23,38.83,11.72,0,0
+Deck de départ de 8 (28 nov.),Casanier,D04,lon,3,8,100,3.9,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D07,lil,1,3,100,4.01,96.67,0,0,3.33,0,64.67,2.43,messager,55.17,0,3.1,6.21,47.93,27.24,15.52,0
+Deck de départ de 8 (28 nov.),Casanier,D14,ost,2,5,100,4.22,54.67,0,0,45.33,0,15,2.07,train+train,29.27,0,0,6.71,18.9,67.68,6.71,0
+Deck de départ de 8 (28 nov.),Casanier,D05,lon,1,6,94.67,6.66,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D08,par,1,7,100,4.23,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D10,gan,3,1,99.67,4.12,74.92,0,0,25.08,0,33.11,1,train,64.29,0,21.88,38.39,39.73,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D20,nam,1,1,73.33,5.28,50,17.73,0,32.27,0,0.91,1.41,diligence,73.83,0,12.08,34.9,39.6,8.05,5.37,0
+Deck de départ de 8 (28 nov.),Casanier,D06,gan,6,3,95,6.64,71.93,0,0,28.07,0,6.67,1,train,100,0,18.54,32.68,48.78,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D09,par,1,6,91.67,6.65,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D11,gan,1,3,100,5.36,100,0,0,0,0,81,1.36,train,42,0,8.67,26.67,48.33,16.33,0,0
+Deck de départ de 8 (28 nov.),Casanier,D15,lon,4,9,100,4.01,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D21,lie,1,3,100,3.98,90,2.33,0,7.67,0,39.67,2.01,cavalier,66.43,0,0,30.32,41.88,27.08,0,0.72
+Deck de départ de 8 (28 nov.),Casanier,D23,lil,1,3,96,6.62,95.49,0,0,4.51,0,72.57,2.15,messager,36.36,0,4.36,14.91,40.73,25.82,14.18,0
+Deck de départ de 8 (28 nov.),Casanier,D17,lie,1,3,94,6.73,82.62,2.48,0,14.89,0,34.4,2.05,cavalier,40.42,0,0,19.17,37.08,41.25,0,2.5
+Deck de départ de 8 (28 nov.),Casanier,D22,lie,1,3,94.67,6.52,83.45,2.82,0,13.73,0,31.34,2.04,cavalier,39.18,0,0,23.27,31.43,42.86,0,2.45
+Deck de départ de 8 (28 nov.),Casanier,D24,nam,1,3,99.67,4.3,98.66,0,0,1.34,0,55.52,2.34,messager,51.86,0,3.05,9.83,54.58,23.05,9.49,0
+Deck de départ de 8 (28 nov.),Casanier,D16,ost,1,4,99,4.23,73.06,0.67,0,26.26,0,26.94,2.48,train+train,15.07,0.91,0,5.94,22.37,57.99,11.87,0.91
+Deck de départ de 8 (28 nov.),Casanier,D18,lie,2,4,100,4.23,84.33,0,0,15.67,0,19.67,2,diligence,83.79,0,0,9.49,46.64,43.87,0,0
+Deck de départ de 8 (28 nov.),Casanier,D19,anv,1,1,100,4.06,100,0,0,0,0,81.33,1,train,59,0,37.67,38,24.33,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D25,anv,1,1,94.33,6.68,100,0,0,0,0,92.23,1,train,70.67,0,21.55,35.34,43.11,0,0,0
+Deck de départ de 8 (28 nov.),Casanier,D26,lie,1,3,91,6.75,80.95,1.1,0,17.95,0,26.01,2.02,diligence,42.86,0,0,19.2,38.84,40.62,0,1.34
+Deck de départ de 8 (28 nov.),Casanier,D29,lil,1,3,99,6.23,96.63,0,0,3.37,0,72.73,2.26,messager,43.21,0,3.14,17.42,36.59,30.66,12.2,0
+Deck de départ de 8 (28 nov.),Casanier,D27,anv,1,2,99.33,4.05,100,0,0,0,0,79.19,1.58,messager,58.05,0,10.4,51.34,28.52,9.73,0,0
+Deck de départ de 8 (28 nov.),Casanier,D28,ost,1,4,100,4.32,74.67,1,0,24.33,0,34,2.57,train+train,14.54,0.44,0,3.52,24.67,55.95,12.33,3.08
+Deck de départ de 8 (28 nov.),Scrupuleux,D01,gan,1,1,100,4.6,98.67,1,0,0.33,0,38,1.01,cavalier,88.63,0,38.8,31.77,29.43,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D02,gan,1,2,100,3.99,100,0,0,0,0,81,1.76,messager,76,0,0.33,46.33,38.33,15,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D12,anv,1,2,99.33,4.15,100,0,0,0,0,89.93,1.82,messager,81.54,0,0,39.93,38.26,21.81,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D13,par,2,10,99.33,4.07,62.08,1.34,0,36.58,0,3.02,3.05,diligence+diligence,92.06,0,0,0,22.22,38.62,35.98,3.17
+Deck de départ de 8 (28 nov.),Scrupuleux,D03,gan,1,2,89.33,6.87,100,0,0,0,0,89.55,1.78,messager,78.36,0,0,31.72,41.79,26.49,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D04,lon,3,8,100,3.91,29.67,0,37.67,32.67,0,0.67,2.94,diligence+voilier,65.17,0,0,2.25,44.94,28.09,24.72,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D07,lil,1,3,99.67,4.1,96.32,0.33,0,3.34,0,59.53,2.54,messager,65.4,0,0.35,1.73,55.36,24.22,18.34,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D14,ost,2,5,100,4.26,66.33,0,0,33.67,0,24.33,2.43,malle+diligence,79.9,0,0,2.51,12.56,56.28,28.14,0.5
+Deck de départ de 8 (28 nov.),Scrupuleux,D05,lon,1,6,95.67,6.53,46.34,0,0,53.66,0,12.54,3.41,messager+voilier,42.11,0.75,0,0,7.52,33.08,42.86,15.79
+Deck de départ de 8 (28 nov.),Scrupuleux,D08,par,1,7,100,4.17,63.33,4,0,32.67,0,27.33,4.74,messager+cavalier,26.73,22.77,6.44,0.99,1.49,12.38,27.72,28.22
+Deck de départ de 8 (28 nov.),Scrupuleux,D10,gan,3,1,100,4.3,79.67,0,0,20.33,0,2,1,diligence,100,0,25.1,41,33.89,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D20,nam,1,1,71.67,5.27,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D06,gan,6,3,96.33,6.82,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D09,par,1,6,93,6.65,62.37,3.58,0,34.05,0,25.45,4.22,diligence+diligence,33.15,15.22,0.54,1.09,3.26,14.67,38.04,27.17
+Deck de départ de 8 (28 nov.),Scrupuleux,D11,gan,1,3,100,5.38,94.33,0,0,5.67,0,49.33,1.54,messager,54.42,0,0.71,28.62,46.29,24.38,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D15,lon,4,9,99.67,4.14,25.75,0,57.19,17.06,0,0.33,2.92,voilier+voilier,77.92,0,0,0,42.86,37.66,19.48,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D21,lie,1,3,100,3.95,96.67,0.67,0,2.67,0,28.33,2.01,cavalier,87.67,0,0,30.82,40.41,28.42,0,0.34
+Deck de départ de 8 (28 nov.),Scrupuleux,D23,lil,1,3,95.33,6.72,98.6,0,0,1.4,0,60.14,2.53,messager,64.54,0,0.71,3.19,39.01,30.5,26.6,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D17,lie,1,3,93.33,6.66,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D22,lie,1,3,93.67,6.6,97.15,0.36,0,2.49,0,41.28,2.01,cavalier,77.01,0,0,22.26,36.5,40.88,0,0.36
+Deck de départ de 8 (28 nov.),Scrupuleux,D24,nam,1,3,99.67,4.08,97.66,0,0,2.34,0,57.19,2.5,messager,62.33,0,1.03,5.14,57.88,23.97,11.99,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D16,ost,1,4,99.67,4.26,82.61,1.34,0,16.05,0,40.47,2.95,messager+cavalier,27.09,0.8,0.4,0.4,10.76,60.56,22.71,4.38
+Deck de départ de 8 (28 nov.),Scrupuleux,D18,lie,2,4,100,4.23,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D19,anv,1,1,100,4.08,98.67,1,0,0.33,0,57.67,1.01,cavalier,93.31,0,34.11,37.12,28.76,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D25,anv,1,1,92.33,6.45,100,0,0,0,0,58.12,1,cavalier,93.14,0,29.24,33.94,36.82,0,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D26,lie,1,3,91.67,6.71,98.55,0.73,0,0.73,0,41.09,2.01,cavalier,84.25,0,0,19.41,37.36,42.49,0,0.73
+Deck de départ de 8 (28 nov.),Scrupuleux,D29,lil,1,3,98.67,6.17,97.64,0,0,2.36,0,58.11,2.48,messager,61.94,0,0,5.54,48.79,29.41,16.26,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D27,anv,1,2,100,4.09,100,0,0,0,0,91,1.74,messager,74,0,0,57.33,29.67,13,0,0
+Deck de départ de 8 (28 nov.),Scrupuleux,D28,ost,1,4,99.67,4.1,83.95,0.67,0,15.38,0,41.47,2.91,messager+cavalier,28.06,0.4,0.4,0.4,15.42,53.75,24.9,4.74
+Deck de départ de 8 (28 nov.),Voyageur,D01,gan,1,1,100,4.6,82.67,0.33,4,13,0,39,1,train,53.41,0,34.14,34.94,30.92,0,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D02,gan,1,2,99,3.84,92.26,0,5.72,2.02,0,42.09,1.43,messager,43.43,0,5.84,52.19,36.5,5.47,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D12,anv,1,2,99.67,4.21,96.99,0,3.01,0,0,51.51,1.31,train,47.59,0,13.1,47.93,34.83,4.14,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D13,par,2,10,99.67,4.19,76.92,0.33,0,22.74,0,48.16,3.05,diligence+diligence,52.38,0.43,0,0,9.96,35.5,50.65,3.46
+Deck de départ de 8 (28 nov.),Voyageur,D03,gan,1,2,92.33,6.86,85.92,0,9.39,4.69,0,46.93,1.24,train,48.74,0,15.55,36.13,42.86,5.46,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D04,lon,3,8,100,3.95,70.33,1,0,28.67,0,25,2.56,train+voilier,46.73,0,0,14.95,26.17,40.65,18.22,0
+Deck de départ de 8 (28 nov.),Voyageur,D07,lil,1,3,99.67,4.18,97.66,0,0,2.34,0,70.9,2.4,messager,56.16,0,3.42,7.88,45.55,27.05,16.1,0
+Deck de départ de 8 (28 nov.),Voyageur,D14,ost,2,5,100,4.16,29.67,0.33,0,70,0,6.67,2.22,train+train,36.67,0,0,8.89,15.56,58.89,15.56,1.11
+Deck de départ de 8 (28 nov.),Voyageur,D05,lon,1,6,96.33,6.61,58.48,1.04,0,40.48,0,37.37,2.76,train+vapeur,26.74,0,0,9.88,24.42,33.14,27.91,4.65
+Deck de départ de 8 (28 nov.),Voyageur,D08,par,1,7,100,4.2,94.33,0,0,5.67,0,67,5.42,messager+messager,39.22,46.64,4.95,4.59,1.41,5.3,15.55,21.55
+Deck de départ de 8 (28 nov.),Voyageur,D10,gan,3,1,99.67,4.32,58.53,0,5.02,36.45,0,24.08,1,train,66.86,0,20.57,36,43.43,0,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D20,nam,1,1,73.33,5.3,42.73,6.82,0,50.45,0,0.45,1.19,diligence,86.24,0,11.01,39.45,44.95,4.59,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D06,gan,6,3,97,6.74,54.64,0,27.49,17.87,0,4.81,1,train,100,0,18.24,33.33,48.43,0,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D09,par,1,6,89.33,6.47,84.33,0,0,15.67,0,72.76,4.12,messager+cavalier,26.99,14.16,0,0,4.87,11.06,45.13,24.78
+Deck de départ de 8 (28 nov.),Voyageur,D11,gan,1,3,100,5.44,83.33,0,13.33,3.33,0,25.33,1.21,train,46.8,0,6.8,26,59.6,7.6,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D15,lon,4,9,99.67,3.92,67.56,0.67,0,31.77,0,15.05,2.56,train+voilier,55.88,0,0,12.75,35.29,35.29,16.67,0
+Deck de départ de 8 (28 nov.),Voyageur,D21,lie,1,3,100,4.12,81.33,3.33,0,15.33,0,20.67,2.02,cavalier,61.81,0,0.39,28.35,39.37,30.31,0,1.57
+Deck de départ de 8 (28 nov.),Voyageur,D23,lil,1,3,96,6.68,92.36,0,0,7.64,0,68.06,2.03,messager,33.83,0,4.14,18.05,42.11,21.43,14.29,0
+Deck de départ de 8 (28 nov.),Voyageur,D17,lie,1,3,93.67,6.87,70.11,1.42,0,28.47,0,17.79,2.02,diligence,37.81,0,0,19.9,30.85,47.76,0,1.49
+Deck de départ de 8 (28 nov.),Voyageur,D22,lie,1,3,93.33,6.52,69.64,3.93,0,26.43,0,16.79,2.06,diligence,44.17,0,0,20.39,33.01,43.2,0,3.4
+Deck de départ de 8 (28 nov.),Voyageur,D24,nam,1,3,99.67,4.2,79.26,0,0,20.74,0,20.74,2.04,messager,36.71,0,2.95,23.63,54.85,15.61,2.95,0
+Deck de départ de 8 (28 nov.),Voyageur,D16,ost,1,4,99.67,4.09,48.83,0.67,0,50.5,0,13.71,2.42,train+train,20.95,0,0,6.08,24.32,58.78,8.78,2.03
+Deck de départ de 8 (28 nov.),Voyageur,D18,lie,2,4,100,4.19,67.67,0,0,32.33,0,12.33,1.99,diligence,70.44,0,0,11.82,34.98,53.2,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D19,anv,1,1,100,4.37,89,0.67,1.33,9,0,44.33,1.01,train,52.79,0,33.46,35.32,31.23,0,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D25,anv,1,1,88,6.61,93.94,0.38,0.76,4.92,0,54.17,1,train,67.87,0,26.51,33.73,39.76,0,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D26,lie,1,3,90.33,6.55,70.48,1.48,0,28.04,0,16.61,2.01,diligence,41.54,0,0.51,17.95,31.28,49.23,0,1.03
+Deck de départ de 8 (28 nov.),Voyageur,D29,lil,1,3,98.33,6.12,97.29,0,0,2.71,0,77.29,2.22,messager,44.6,0,3.83,15.33,40.07,27.53,13.24,0
+Deck de départ de 8 (28 nov.),Voyageur,D27,anv,1,2,99,3.96,94.95,0,4.38,0.67,0,47.47,1.32,train,40.07,0,12.41,52.48,31.21,3.9,0,0
+Deck de départ de 8 (28 nov.),Voyageur,D28,ost,1,4,99.67,4.02,50.84,0,0,49.16,0,16.05,2.38,train+train,15.79,0,0,1.97,28.95,55.92,11.84,1.32
+Deck de départ de 8 (28 nov.),Tous,D01,gan,1,1,100,4.6,93.8,0.73,0.8,4.67,0,47.8,1.01,cavalier,58.67,0,36.39,33.36,30.11,0.14,0,0
+Deck de départ de 8 (28 nov.),Tous,D02,gan,1,2,99.6,3.94,98.26,0,1.14,0.6,0,68.61,1.53,messager,52.79,0,8.72,47.48,34.4,9.4,0,0
+Deck de départ de 8 (28 nov.),Tous,D12,anv,1,2,99.33,4.14,99.33,0,0.6,0.07,0,78.46,1.52,messager,51.69,0,10.88,42.3,34.46,12.36,0,0
+Deck de départ de 8 (28 nov.),Tous,D13,par,2,10,99.47,4.09,41.96,0.87,19.97,37.2,0,11.26,3.05,diligence+diligence,75.74,0.78,0,0,19.56,36.93,39.75,2.97
+Deck de départ de 8 (28 nov.),Tous,D03,gan,1,2,90.6,6.86,96.47,0.07,1.91,1.55,0,74.76,1.44,messager,44.28,0,11.81,31.1,42.15,14.94,0,0
+Deck de départ de 8 (28 nov.),Tous,D04,lon,3,8,100,3.93,30.27,1.07,35.93,32.73,0,6.47,2.66,train+voilier,27.45,0,0,11.91,32.13,34.04,21.91,0
+Deck de départ de 8 (28 nov.),Tous,D07,lil,1,3,99.73,4.12,96.12,0.13,0,3.74,0,58.89,2.39,messager,55.42,0,2.15,9.17,48.47,25.07,15.14,0
+Deck de départ de 8 (28 nov.),Tous,D14,ost,2,5,99.8,4.23,50.5,0.07,0,49.43,0,16.03,2.26,malle+diligence,46.63,0,0,4.76,16.25,61.43,16.91,0.66
+Deck de départ de 8 (28 nov.),Tous,D05,lon,1,6,95.47,6.61,35.13,0.42,19.83,44.62,0,12.92,3.07,messager+voilier,30.06,0.2,0,5.5,14.73,35.56,33.2,10.81
+Deck de départ de 8 (28 nov.),Tous,D08,par,1,7,100,4.2,49.87,2.53,20,27.6,0,28.73,4.95,messager+cavalier,26.08,30.53,6.36,2.42,2.29,9.03,25.32,24.05
+Deck de départ de 8 (28 nov.),Tous,D10,gan,3,1,99.8,4.25,72.75,0,1,26.25,0,19.71,1,diligence,62.44,0,22.22,40.13,37.65,0,0,0
+Deck de départ de 8 (28 nov.),Tous,D20,nam,1,1,73,5.24,45.84,9.68,19.63,24.84,0,1.64,1.29,diligence,82.57,0,15.46,34.7,42.6,4.28,2.96,0
+Deck de départ de 8 (28 nov.),Tous,D06,gan,6,3,96,6.76,37.15,0,45.97,16.88,0,3.4,1,train,100,0,16.64,30.28,53.08,0,0,0
+Deck de départ de 8 (28 nov.),Tous,D09,par,1,6,91.47,6.6,43.95,1.9,20.04,34.11,0,24.34,4.14,messager+cavalier,26.71,14.63,0.95,0.48,4.93,14.63,41.65,22.73
+Deck de départ de 8 (28 nov.),Tous,D11,gan,1,3,100,5.39,92.47,0,2.67,4.87,0,48.2,1.36,messager,36.27,0,6.06,26.82,50.97,16.15,0,0
+Deck de départ de 8 (28 nov.),Tous,D15,lon,4,9,99.73,4.06,28.74,0.33,43.52,27.41,0,4.48,2.62,train+voilier,32.41,0,0,10.8,38.39,35.63,15.17,0
+Deck de départ de 8 (28 nov.),Tous,D21,lie,1,3,100,4.01,91.4,1.6,0,7,0,31.07,2.01,cavalier,73.26,0,0.07,29.1,40.79,29.32,0,0.72
+Deck de départ de 8 (28 nov.),Tous,D23,lil,1,3,95.33,6.69,94.69,0.07,0,5.24,0,60.56,2.22,messager,45.54,0,3.39,12.18,39.78,26.72,17.93,0
+Deck de départ de 8 (28 nov.),Tous,D17,lie,1,3,93.53,6.73,67.36,1.64,19.96,11.05,0,25.02,2.04,cavalier,47.31,0,0.1,19.52,33.26,45.04,0,2.07
+Deck de départ de 8 (28 nov.),Tous,D22,lie,1,3,93.93,6.56,86.02,2.13,0,11.85,0,33.29,2.03,cavalier,54.27,0,0,20.29,35.1,42.75,0,1.85
+Deck de départ de 8 (28 nov.),Tous,D24,nam,1,3,99.8,4.13,93.05,0,0,6.95,0,44.36,2.25,messager,48.03,0,2.51,15.15,54.56,19.24,8.54,0
+Deck de départ de 8 (28 nov.),Tous,D16,ost,1,4,99.53,4.22,71.53,0.8,0,27.66,0,31.28,2.66,messager+cavalier,16.85,0.65,0.19,3.24,19.54,57.13,15.83,3.43
+Deck de départ de 8 (28 nov.),Tous,D18,lie,2,4,100,4.2,63.8,0,20,16.2,0,11.73,2,diligence,80.25,0,0,9.4,42.63,47.96,0,0
+Deck de départ de 8 (28 nov.),Tous,D19,anv,1,1,100,4.19,96.33,0.47,0.27,2.93,0,61.93,1,cavalier,55.3,0,34.64,35.26,30.1,0,0,0
+Deck de départ de 8 (28 nov.),Tous,D25,anv,1,1,91.4,6.58,97.96,0.29,0.15,1.6,0,68.78,1,cavalier,45.88,0,25.69,35.63,38.68,0,0,0
+Deck de départ de 8 (28 nov.),Tous,D26,lie,1,3,91,6.66,85.2,1.54,0,13.26,0,28.64,2.03,cavalier,55.74,0,0.08,20.19,34.63,43.5,0,1.6
+Deck de départ de 8 (28 nov.),Tous,D29,lil,1,3,98.87,6.16,96.09,0,0,3.91,0,61.29,2.24,messager,46.39,0,2.6,13.96,42.04,28.56,12.84,0
+Deck de départ de 8 (28 nov.),Tous,D27,anv,1,2,99.47,3.99,98.79,0,0.87,0.34,0,74.93,1.5,messager,50.34,0,10.58,51.97,29.44,8.01,0,0
+Deck de départ de 8 (28 nov.),Tous,D28,ost,1,4,99.53,4.14,72.87,0.4,0,26.72,0,33.09,2.62,messager+cavalier,16.82,0.27,0.09,2.83,21.76,55.3,16.45,3.29
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D01,gan,1,1,100,4.61,95.33,1,0,3.67,0,56,1.01,train,53.29,0,39.45,29.07,31.49,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D02,gan,1,2,99.67,3.96,99.33,0,0,0.67,0,69.23,1.1,train,44.11,0,29.97,42.09,26.6,1.35,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D12,anv,1,2,99,4.17,99.66,0,0,0.34,0,78.45,1.05,train,46.96,0,32.09,44.93,22.64,0.34,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D13,par,2,10,98,3.94,10.54,0.68,0,88.78,0,0.34,3.03,diligence+diligence,72.73,0,0,0,27.27,36.36,30.3,6.06
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D03,gan,1,2,90,6.85,98.15,0.37,0,1.48,0,67.78,1.08,train,54.89,0,27.07,25.56,43.23,4.14,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D04,lon,3,8,100,4.01,39,5.67,0,55.33,0,9.67,2.54,train+voilier,34.33,0,0,15.67,26.87,26.12,31.34,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D07,lil,1,3,99.67,4.12,92.98,0.67,0,6.35,0,38.13,1.92,diligence,40,0,5.71,29.29,40,18.57,6.43,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D14,ost,2,5,99.67,4.25,39.8,0,0,60.2,0,9.7,2.03,train+train,34.45,0,0,3.36,21.85,72.27,2.52,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D05,lon,1,6,94,6.68,49.29,1.42,0,49.29,0,14.54,2.8,train+voilier,30.77,0,0,6.29,16.08,39.86,34.27,3.5
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D08,par,1,7,100,4.21,31.33,3.67,0,65,0,19.33,4.69,messager+cavalier,29.52,15.24,11.43,2.86,2.86,11.43,35.24,20.95
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D10,gan,3,1,99.67,4.27,74.25,0,0,25.75,0,33.78,1,train,67.12,0,20.72,43.24,36.04,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D20,nam,1,1,74,5.25,58.11,11.71,0,30.18,0,0,1.29,diligence,83.23,0,16.77,38.71,36.13,1.94,6.45,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D06,gan,6,3,94.67,6.74,58.8,0,0,41.2,0,4.23,1,train,100,0,13.17,25.15,61.68,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D09,par,1,6,91,6.61,14.65,1.83,0,83.52,0,6.96,4.11,messager+cavalier,28.89,11.11,6.67,0,4.44,24.44,37.78,15.56
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D11,gan,1,3,100,5.37,92,0,0,8,0,34.67,1.17,train,46.01,0,13.77,19.93,59.42,6.88,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D15,lon,4,9,100,4.08,38,1.33,0,60.67,0,10.33,2.47,train+voilier,33.05,0,0,16.1,42.37,31.36,10.17,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D21,lie,1,3,100,3.99,91.33,1,0,7.67,0,39,2.01,cavalier,62.45,0,0.36,26.35,41.52,31.05,0,0.72
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D23,lil,1,3,94.33,6.7,85.51,1.77,0,12.72,0,38.87,1.89,diligence,40.89,0,6.48,25.91,32.39,24.29,10.93,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D17,lie,1,3,93,6.62,82.08,4.66,0,13.26,0,29.03,2.08,cavalier,42.15,0,0,17.36,32.23,46.28,0,4.13
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D22,lie,1,3,93.67,6.52,80.43,2.14,0,17.44,0,28.11,2.04,diligence,42.67,0,0,15.95,37.07,44.4,0,2.59
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D24,nam,1,3,100,4,90.67,0.33,0,9,0,33,1.88,diligence,38.83,0,6.59,29.3,45.05,11.72,7.33,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D16,ost,1,4,100,4.16,70.67,0.33,0,29,0,36,2.33,train+train,15.49,0.47,0,4.23,31.92,51.64,9.86,1.88
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D18,lie,2,4,100,4.15,74,0,0,26,0,16.33,2,diligence,81.98,0,0,4.95,44.14,50.9,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D19,anv,1,1,100,4.27,96.33,0,0,3.67,0,73,1,train,50.52,0,34.95,32.53,32.53,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D25,anv,1,1,91,6.66,98.53,0.37,0,1.1,0,87.18,1,train,64.81,0,22.59,35.93,41.48,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D26,lie,1,3,92.67,6.7,75.18,3.96,0,20.86,0,24.1,2.1,diligence,44.55,0,0,16.36,37.27,41.36,0,5
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D29,lil,1,3,98.67,6.15,88.85,1.35,0,9.8,0,38.18,1.79,diligence,47.19,0,7.49,25.84,32.58,25.47,8.61,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D27,anv,1,2,99.33,3.91,99.66,0,0,0.34,0,69.13,1.11,train,39.73,0,27.95,43.1,27.95,1.01,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Pressé,D28,ost,1,4,99.33,4.13,73.15,0.34,0,26.51,0,33.56,2.37,train+train,19.18,0.46,0,6.39,28.77,51.14,10.5,2.74
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D01,gan,1,1,100,4.56,97.33,1,0,1.67,0,34,1.01,cavalier,91.86,0,36.95,31.53,31.53,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D02,gan,1,2,99.67,3.93,99.67,0,0,0.33,0,74.25,1.77,messager,77.18,0,0,45.97,40.6,13.42,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D12,anv,1,2,99,4.07,100,0,0,0,0,88.89,1.82,messager,82.15,0,0,39.39,36.36,24.24,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D13,par,2,10,99.67,3.99,53.18,2.68,0,44.15,0,4.68,3.04,diligence+diligence,89.22,0,0,0,26.95,41.92,28.14,2.99
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D03,gan,1,2,89.67,6.79,99.63,0,0,0.37,0,81.04,1.79,messager,79.48,0,0.37,33.58,39.93,26.12,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D04,lon,3,8,100,3.89,33,0,38,29,0,0.67,2.92,voilier+voilier,86.87,0,0,4.04,29.29,27.27,39.39,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D07,lil,1,3,100,4.24,96.67,0.33,0,3,0,52.67,2.59,messager,68.04,0,0.34,4.12,49.14,26.46,19.93,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D14,ost,2,5,100,4.4,55.67,0,0,44.33,0,17,2.46,malle+diligence,73.05,0,0,2.4,15.57,49.7,31.14,1.2
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D05,lon,1,6,95,6.56,42.81,0,0,57.19,0,6.67,3.33,messager+voilier,41.8,0,0,0,5.74,39.34,39.34,15.57
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D08,par,1,7,100,4.17,52,4,0,44,0,26.33,4.67,diligence+diligence,24.4,25,4.76,1.19,4.17,10.12,30.36,24.4
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D10,gan,3,1,99,4.19,77.78,0,0,22.22,0,3.7,1,diligence,100,0,23.81,38.96,37.23,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D20,nam,1,1,71,5.1,78.4,10.8,0,10.8,0,8.45,1.24,diligence,87.89,0,16.32,32.63,50.53,0.53,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D06,gan,6,3,95,6.81,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D09,par,1,6,93.67,6.7,48.75,4.27,0,46.98,0,15.66,4.13,diligence+diligence,36.24,20.81,0,0.67,6.71,14.77,39.6,17.45
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D11,gan,1,3,100,5.39,91.67,0,0,8.33,0,38,1.49,messager,48.73,0,0.73,29.45,47.64,22.18,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D15,lon,4,9,100,4.14,45.33,0,38.67,16,0,1.33,2.9,voilier+voilier,99.26,0,0,5.15,39.71,38.24,16.91,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D21,lie,1,3,100,4.03,97,0.67,0,2.33,0,23,2.01,cavalier,86.69,0,0,32.08,40.61,26.96,0,0.34
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D23,lil,1,3,96.33,6.75,97.92,0,0,2.08,0,54.67,2.52,messager,64.31,0,0.35,4.24,38.52,29.33,27.56,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D17,lie,1,3,92.67,6.67,98.2,0.36,0,1.44,0,31.29,2,cavalier,67.88,0,0,21.17,31.75,47.08,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D22,lie,1,3,95,6.69,97.54,0.35,0,2.11,0,36.14,2.01,cavalier,70.97,0,0,18.28,39.78,41.58,0,0.36
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D24,nam,1,3,99.67,4.05,97.32,0,0,2.68,0,49.83,2.46,messager,61.51,0,1.37,8.25,59.11,19.93,11.34,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D16,ost,1,4,99.33,4.29,79.87,1.01,0,19.13,0,35.91,3.02,messager+cavalier,26.97,0.41,0.83,0.41,8.3,56.85,25.73,7.47
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D18,lie,2,4,100,4.16,89,0,0,11,0,8.33,2.01,diligence,90.26,0,0,11.99,46.07,41.95,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D19,anv,1,1,100,4.16,97.67,0.67,0,1.67,0,53.67,1.01,cavalier,94.24,0,33.56,32.54,33.9,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D25,anv,1,1,92.67,6.63,98.56,0.72,0,0.72,0,61.15,1.01,cavalier,94.57,0,26.09,39.13,34.78,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D26,lie,1,3,90.33,6.54,98.52,0,0,1.48,0,31.73,2,cavalier,75.66,0,0,22.85,32.96,44.19,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D29,lil,1,3,99.67,6.17,98.66,0,0,1.34,0,52.84,2.44,messager,61.02,0,0,7.12,43.39,31.53,17.97,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D27,anv,1,2,100,4.03,99.33,0,0,0.67,0,86.33,1.76,messager,75.84,0,0,54.03,32.21,13.76,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Soigneux,D28,ost,1,4,99.33,4.06,78.19,0.34,0,21.48,0,38.93,2.8,messager+cavalier,31.62,0.43,0,0.43,12.39,61.11,23.5,2.14
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D01,gan,1,1,100,4.63,94,2,0,4,0,61.33,1.02,train,54.51,0,36.46,34.03,28.82,0.69,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D02,gan,1,2,100,4.03,99.67,0,0,0.33,0,77,1.55,messager,55.18,0,6.69,48.16,32.78,12.37,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D12,anv,1,2,99.67,4.08,100,0,0,0,0,89.97,1.59,messager,59.2,0,8.03,38.8,40.13,13.04,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D13,par,2,10,99,4.14,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D03,gan,1,2,89.33,6.79,100,0,0,0,0,76.49,1.36,train,40.67,0,16.04,32.46,39.93,11.57,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D04,lon,3,8,100,3.93,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D07,lil,1,3,99.67,4.05,95.99,0,0,4.01,0,64.55,2.42,messager,55.75,0,2.79,6.97,48.43,26.13,15.68,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D14,ost,2,5,99.67,4.2,49.16,0,0,50.84,0,13.38,2.06,train+train,31.97,0,0,5.44,19.73,68.71,6.12,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D05,lon,1,6,94.33,6.61,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D08,par,1,7,100,4.21,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D10,gan,3,1,99.67,4.14,73.91,0,0,26.09,0,32.44,1,train,65.16,0,23.98,36.2,39.82,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D20,nam,1,1,72.67,5.26,49.54,17.89,0,32.57,0,0.92,1.39,diligence,73.47,0,10.88,39.46,38.1,6.12,5.44,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D06,gan,6,3,94.33,6.58,72.08,0,0,27.92,0,7.42,1,train,100,0,18.14,35.29,46.57,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D09,par,1,6,92.67,6.62,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D11,gan,1,3,100,5.36,100,0,0,0,0,75.33,1.37,train,41.67,0,9,26,48,17,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D15,lon,4,9,100,4.09,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D21,lie,1,3,100,4,89,3,0,8,0,34.67,2.03,cavalier,67.03,0,0,28.99,41.3,28.26,0,1.45
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D23,lil,1,3,95.33,6.62,93.71,0,0,6.29,0,60.14,2.14,messager,38.06,0,4.48,13.43,43.28,25.37,13.43,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D17,lie,1,3,93.33,6.68,76.07,2.86,0,21.07,0,29.29,2.05,diligence,43.44,0,0,21.72,35.29,40.27,0,2.71
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D22,lie,1,3,95,6.51,77.89,2.81,0,19.3,0,27.72,2.05,diligence,42.61,0,0.43,25.65,30.43,40.43,0,3.04
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D24,nam,1,3,99.67,4.3,96.66,0,0,3.34,0,59.53,2.35,messager,51.56,0,2.77,11.07,53.63,23.53,9,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D16,ost,1,4,98.67,4.2,68.92,0.68,0,30.41,0,25.68,2.5,train+train,16.99,0.97,0,5.34,19.42,60.68,13.11,0.49
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D18,lie,2,4,100,4.2,79,0,0,21,0,15.33,2,diligence,90.3,0,0,9.7,49.37,40.93,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D19,anv,1,1,100,4.09,100,0,0,0,0,81.33,1,train,58.33,0,36.67,37,26.33,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D25,anv,1,1,93.67,6.69,100,0,0,0,0,94.31,1,train,70.82,0,21.71,34.88,43.42,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D26,lie,1,3,90.33,6.68,75.65,1.85,0,22.51,0,21.03,2.04,diligence,43.81,0,0,19.52,36.19,42.38,0,1.9
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D29,lil,1,3,99.67,6.26,95.99,0.67,0,3.34,0,65.22,2.22,messager,41.52,0,3.46,16.61,36.33,32.53,11.07,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D27,anv,1,2,99.67,4.04,100,0,0,0,0,87.29,1.59,messager,58.53,0,12.04,50.5,28.43,9.03,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Casanier,D28,ost,1,4,99.67,4.31,70.57,0.67,0,28.76,0,28.76,2.59,train+train,15.96,0.47,0,3.76,23.94,55.4,14.08,2.35
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D01,gan,1,1,100,4.57,98.67,1,0,0.33,0,31,1.01,cavalier,87.63,0,39.13,31.77,29.1,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D02,gan,1,2,100,4,100,0,0,0,0,76,1.75,messager,75,0,0,48.67,36,15.33,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D12,anv,1,2,99.33,4.15,100,0,0,0,0,90.6,1.82,messager,82.21,0,0.34,37.92,37.58,24.16,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D13,par,2,10,99.33,4.04,60.74,1.68,0,37.58,0,2.35,3.03,diligence+diligence,91.94,0,0,0,24.19,38.17,36.02,1.61
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D03,gan,1,2,90,6.9,99.63,0,0,0.37,0,81.85,1.79,messager,79.18,0,0,30.11,43.49,26.39,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D04,lon,3,8,100,3.9,39,0,32,29,0,1.67,2.96,voilier+voilier,83.76,0,0,2.56,37.61,31.62,28.21,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D07,lil,1,3,99.67,4.08,96.66,0.33,0,3.01,0,55.85,2.53,messager,64.48,0,0.34,2.07,53.45,24.83,19.31,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D14,ost,2,5,99.67,4.26,64.21,0,0,35.79,0,21.07,2.45,malle+diligence,75,0,0,1.56,10.94,57.29,29.69,0.52
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D05,lon,1,6,97,6.56,57.04,0,0,42.96,0,16.15,3.32,voilier+voilier,35.54,0.6,0,0,10.24,29.52,43.98,15.66
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D08,par,1,7,100,4.16,62.33,4,0,33.67,0,27,4.76,messager+cavalier,28.64,23.62,5.53,1.01,2.01,11.56,28.14,28.14
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D10,gan,3,1,99.67,4.32,80.27,0,0,19.73,0,1.34,1,diligence,100,0,25.42,41.67,32.92,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D20,nam,1,1,73,5.34,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D06,gan,6,3,96.33,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D09,par,1,6,92.33,6.6,61.73,5.05,0,33.21,0,24.55,4.22,diligence+diligence,34.59,12.97,2.16,1.62,4.32,18.92,36.76,23.24
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D11,gan,1,3,100,5.38,94.67,0,0,5.33,0,40.67,1.55,messager,55.28,0,0.7,27.82,46.48,25,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D15,lon,4,9,99.67,4.12,51.51,0,34.78,13.71,0,0.33,2.94,voilier+voilier,98.7,0,0,0.65,43.51,33.77,22.08,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D21,lie,1,3,100,3.96,96.33,0.67,0,3,0,20,2.01,cavalier,86.6,0,0,31.62,40.89,27.15,0,0.34
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D23,lil,1,3,96.67,6.73,98.62,0,0,1.38,0,55.17,2.52,messager,64.34,0,0.35,4.2,38.11,31.47,25.87,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D17,lie,1,3,93.67,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D22,lie,1,3,93.67,6.58,97.15,0.36,0,2.49,0,33.81,2.01,cavalier,78.1,0,0,23.72,35.4,40.51,0,0.36
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D24,nam,1,3,99,4.1,97.64,0,0,2.36,0,49.49,2.47,messager,61.03,0,1.72,5.52,57.59,23.45,11.72,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D16,ost,1,4,99.67,4.28,81.94,1.67,0,16.39,0,37.12,2.98,messager+cavalier,25.2,1.2,0.4,0,8,60.4,24.4,5.6
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D18,lie,2,4,100,4.25,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D19,anv,1,1,100,4.13,98.67,1,0,0.33,0,57.33,1.01,cavalier,92.31,0,33.78,37.46,28.76,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D25,anv,1,1,92,6.47,100,0,0,0,0,61.59,1,cavalier,93.84,0,26.81,33.7,39.49,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D26,lie,1,3,91.33,6.7,98.91,0.36,0,0.73,0,37.59,2.01,cavalier,85.66,0,0,20.59,36.4,42.65,0,0.37
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D29,lil,1,3,98.67,6.17,97.97,0,0,2.03,0,54.05,2.48,messager,61.72,0,0,5.52,49.31,27.59,17.59,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D27,anv,1,2,99.67,4.11,100,0,0,0,0,88.29,1.74,messager,73.58,0,0,55.85,31.1,13.04,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Scrupuleux,D28,ost,1,4,99.67,4.08,82.94,0.67,0,16.39,0,39.46,2.92,messager+cavalier,28,0.4,0.4,0.4,14.4,55.2,24.4,4.8
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D01,gan,1,1,100,4.6,79.33,1,6.33,13.33,0,33,1.01,train,48.96,0,36.51,32.78,30.71,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D02,gan,1,2,99,3.85,89.23,0,7.41,3.37,0,43.1,1.4,messager,39.62,0,6.79,52.08,37.74,3.4,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D12,anv,1,2,100,4.2,97.33,0,2.33,0.33,0,55.33,1.29,train,46.58,0,13.01,47.6,35.27,4.11,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D13,par,2,10,100,4.17,71,0.67,0,28.33,0,40,2.99,diligence+diligence,56.74,0,0,0.47,11.63,40.93,46.98,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D03,gan,1,2,90.33,6.93,84.5,0,9.96,5.54,0,38.75,1.2,train,56.33,0,13.97,36.68,44.1,5.24,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D04,lon,3,8,100,3.98,84.67,2,0,13.33,0,36,2.65,train+voilier,46.92,0,0,10,22.69,38.85,28.46,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D07,lil,1,3,99.33,4.19,96.98,0,0,3.02,0,71.48,2.4,messager,56.75,0,2.42,10.03,47.4,25.95,14.19,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D14,ost,2,5,99.67,4.17,21.07,0,0,78.93,0,3.68,2.1,train+train,39.68,0,0,14.29,19.05,58.73,7.94,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D05,lon,1,6,96.67,6.59,74.14,0.34,0,25.52,0,48.62,2.85,train+voilier,31.48,0,0,5.09,20.37,29.17,39.35,6.02
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D08,par,1,7,100,4.1,94.67,0,0,5.33,0,66.33,5.43,messager+messager,39.79,47.54,4.58,4.23,1.41,4.23,15.85,22.18
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D10,gan,3,1,100,4.34,60,0,4.67,35.33,0,23.33,1,train,66.67,0,24.44,32.78,42.78,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D20,nam,1,1,75,5.31,40,9.33,0,50.67,0,0.44,1.27,diligence,81.08,0,19.82,40.54,36.94,2.7,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D06,gan,6,3,97.33,6.81,50.68,0,28.42,20.89,0,4.45,1,train,100,0,19.59,36.49,43.92,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D09,par,1,6,91.33,6.5,79.56,0,0,20.44,0,63.14,4.14,messager+cavalier,31.65,13.3,0,0,5.05,9.17,48.62,23.85
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D11,gan,1,3,100,5.43,77,0,14.33,8.67,0,22.33,1.2,train,51.52,0,7.36,28.57,58.01,6.06,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D15,lon,4,9,99.33,3.95,80.54,1.01,0,18.46,0,16.44,2.64,train+voilier,53.5,0,0,9.47,28.4,40.74,21.4,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D21,lie,1,3,100,4.07,74.33,4,0,21.67,0,14.67,2.02,cavalier,62.98,0,0,32.34,37.45,28.51,0,1.7
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D23,lil,1,3,95.33,6.7,94.76,0.35,0,4.9,0,65.38,2.08,messager,37.5,0,4.78,15.44,43.75,19.85,16.18,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D17,lie,1,3,92.67,6.81,62.23,3.6,0,34.17,0,13.31,2.01,diligence,44.81,0,0,21.86,30.05,45.9,0,2.19
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D22,lie,1,3,93.67,6.44,66.19,3.56,0,30.25,0,12.46,2.04,diligence,49.49,0,0.51,21.94,32.65,41.84,0,3.06
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D24,nam,1,3,99.33,4.21,72.82,0.34,0,26.85,0,20.13,2.11,messager,39.91,0,2.75,15.6,62.84,16.06,2.75,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D16,ost,1,4,100,4.18,41,1,0,58,0,10.67,2.53,train+train,21.43,0.79,0,6.35,23.81,56.35,9.52,3.17
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D18,lie,2,4,100,4.18,56.33,0,0,43.67,0,9.33,1.98,diligence,79.29,0,0,13.61,33.73,52.66,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D19,anv,1,1,100,4.28,90.67,0.67,1,7.67,0,40.67,1.01,train,51.09,0,34.31,35.77,29.93,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D25,anv,1,1,92,6.7,92.39,0,2.17,5.43,0,54.35,1,train,65.1,0,24.71,34.51,40.78,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D26,lie,1,3,90,6.48,60.37,1.11,0,38.52,0,11.85,2.02,diligence,47.59,0,0,21.69,36.75,39.76,0,1.81
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D29,lil,1,3,99,6.17,97.64,0,0,2.36,0,72.73,2.22,messager,45.86,0,4.14,13.1,40.69,28.62,13.45,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D27,anv,1,2,99.67,3.95,94.65,0,4.68,0.67,0,49.5,1.31,train,40.64,0,12.01,50.53,33.92,3.53,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Voyageur,D28,ost,1,4,98.67,4.03,42.57,0.34,0,57.09,0,11.82,2.4,train+train,19.69,0,0,3.94,29.13,58.27,8.66,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D01,gan,1,1,100,4.59,92.93,1.2,1.27,4.6,0,43.07,1.01,cavalier,58.57,0,37.75,31.8,30.31,0.14,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D02,gan,1,2,99.67,3.95,97.59,0,1.47,0.94,0,67.96,1.52,messager,51.82,0,8.7,47.29,34.68,9.32,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D12,anv,1,2,99.4,4.13,99.4,0,0.47,0.13,0,80.62,1.52,messager,51.82,0,10.66,41.7,34.41,13.23,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D13,par,2,10,99.2,4.06,39.25,1.14,19.96,39.65,0,9.54,3.02,diligence+diligence,77.54,0,0,0.17,20.63,40.1,37.44,1.66
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D03,gan,1,2,89.87,6.85,96.36,0.07,2,1.56,0,69.14,1.45,messager,45.31,0,11.38,31.54,42.08,15,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D04,lon,3,8,100,3.94,39.13,1.53,34,25.33,0,9.6,2.73,voilier+voilier,37.7,0,0,8.85,27.54,32.79,30.82,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D07,lil,1,3,99.67,4.14,95.85,0.27,0,3.88,0,56.52,2.38,messager,55.53,0,2.3,10.37,47.74,24.43,15.17,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D14,ost,2,5,99.73,4.25,45.99,0,0,54.01,0,12.97,2.26,malle+diligence,45.93,0,0,4.07,16.57,60.61,18.31,0.44
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D05,lon,1,6,95.4,6.6,44.86,0.35,19.78,35.01,0,17.33,3.05,messager+voilier,24.88,0.15,0,3.09,14.06,33.54,39.41,9.74
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D08,par,1,7,100,4.17,48.07,2.33,20,29.6,0,27.8,4.98,messager+cavalier,27.65,31.75,5.82,2.51,2.38,8.47,25,24.07
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D10,gan,3,1,99.6,4.25,73.23,0,0.94,25.84,0,18.94,1,diligence,62.25,0,23.67,38.85,37.48,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D20,nam,1,1,73.13,5.25,45.03,9.94,19.96,25.07,0,1.91,1.3,diligence,81.92,0,15.75,37.31,41.29,2.65,2.99,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D06,gan,6,3,95.53,6.75,36.22,0,45.85,17.93,0,3.21,1,train,100,0,16.96,32.37,50.67,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D09,par,1,6,92.2,6.61,40.93,2.24,20.1,36.73,0,21.98,4.16,messager+cavalier,29.15,14.91,1.17,0.67,5.19,14.74,41.88,21.44
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D11,gan,1,3,100,5.38,91.07,0,2.87,6.07,0,42.2,1.36,messager,36.38,0,6.3,26.28,51.61,15.81,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D15,lon,4,9,99.8,4.07,43.02,0.47,34.74,21.78,0,5.68,2.74,voilier+voilier,50.84,0,0,7.68,36.87,36.87,18.59,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D21,lie,1,3,100,4.01,89.6,1.87,0,8.53,0,26.27,2.01,cavalier,73.76,0,0.07,30.25,40.45,28.35,0,0.87
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D23,lil,1,3,95.6,6.7,94.14,0.42,0,5.44,0,54.88,2.24,messager,47.49,0,3.17,12.24,39.31,26.18,19.1,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D17,lie,1,3,93.07,6.69,63.61,2.29,20.13,13.97,0,20.56,2.04,cavalier,48.26,0,0,20.43,32.39,45,0,2.17
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D22,lie,1,3,94.2,6.55,83.86,1.84,0,14.3,0,27.67,2.03,cavalier,54.75,0,0.17,21.06,35.34,41.7,0,1.73
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D24,nam,1,3,99.53,4.13,91.02,0.13,0,8.84,0,42.4,2.27,messager,48.93,0,3.01,13.67,55.4,19.18,8.74,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D16,ost,1,4,99.53,4.22,68.45,0.94,0,30.61,0,29.07,2.71,messager+cavalier,16.89,0.77,0.29,2.8,17.18,57.34,17.66,3.96
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D18,lie,2,4,100,4.19,59.67,0,20,20.33,0,9.87,2,diligence,86.15,0,0,9.94,44.13,45.92,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D19,anv,1,1,100,4.19,96.67,0.47,0.2,2.67,0,61.2,1,cavalier,54.63,0,34.66,35.07,30.27,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D25,anv,1,1,92.27,6.63,97.9,0.22,0.43,1.45,0,71.75,1,cavalier,46.1,0,24.37,35.64,39.99,0,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D26,lie,1,3,90.93,6.62,81.74,1.47,0,16.79,0,25.29,2.03,cavalier,58.15,0,0,20.26,35.77,42.29,0,1.67
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D29,lil,1,3,99.13,6.18,95.83,0.4,0,3.77,0,56.62,2.24,messager,47.66,0,2.94,13.42,40.6,29.21,13.84,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D27,anv,1,2,99.67,4.01,98.73,0,0.94,0.33,0,76.12,1.5,messager,50.14,0,10.37,50.81,30.69,8.13,0,0
+Deck de 8 avec 2 Messagers et 2 Voiliers (hors cahier des charges),Tous,D28,ost,1,4,99.33,4.12,69.53,0.47,0,30,0,30.54,2.65,messager+cavalier,17.64,0.38,0.1,2.78,20.71,56.09,17.26,2.68

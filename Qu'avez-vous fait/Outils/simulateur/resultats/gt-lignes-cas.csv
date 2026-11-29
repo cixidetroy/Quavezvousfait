@@ -1,0 +1,871 @@
+﻿reglage,robot,cas,ville,places,delai,pct_venu,jour_ouvert_moyen,pct_a_l_heure,pct_en_retard,pct_refus_choisi,pct_refus_subi,pct_mauvaise_ville,pct_vrai_choix,jours_voyage_moyen,ticket_le_plus_frequent,pct_ce_ticket,arr_lun,arr_mar,arr_mer,arr_jeu,arr_ven,arr_sam,arr_dim
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D01,gan,1,1,100,4.13,95.33,0.33,0,4.33,0,63.67,1,train,52.96,0,35.54,38.68,25.78,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D02,gan,1,2,99.67,4.1,98.66,0,0,1.34,0,65.55,1.08,train,45.42,0,31.86,37.29,30.17,0.68,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D12,anv,1,2,99.33,4.17,98.66,0,0,1.34,0,75.84,1.05,train,51.02,0,32.65,35.71,31.63,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D13,par,2,10,99.33,4.09,16.11,1.01,0,82.89,0,2.35,2.98,diligence+diligence,86.27,0,0,1.96,19.61,43.14,33.33,1.96
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D03,gan,1,2,94.33,6.53,98.59,0,0,1.41,0,71.73,1.02,train,60.93,0,23.66,34.77,41.22,0.36,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D04,lon,3,8,100,4.06,32.67,4.33,0,63,0,12.67,2.32,train+vapeur,38.74,0,0,24.32,35.14,25.23,15.32,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D07,lil,1,3,99.33,4.24,92.95,0,0,7.05,0,39.26,1.72,diligence,50.9,0,6.86,32.13,45.49,11.19,4.33,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D14,ost,2,5,99.67,3.78,45.82,0,0,54.18,0,15.38,2.05,train+train,36.5,0,0,4.38,24.09,67.15,4.38,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D05,lon,1,6,96.33,6.74,39.1,1.73,0,59.17,0,13.49,2.49,train+vapeur,30.51,0,0,8.47,31.36,37.29,19.49,3.39
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D10,gan,3,1,99.67,4.1,78.26,0,0,21.74,0,40.47,1,train,70.51,0,24.79,42.74,32.48,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D20,nam,1,1,74.67,5.32,59.82,10.71,0,29.46,0,0.45,1.25,diligence,84.81,0,17.72,39.24,35.44,5.7,1.9,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D06,gan,6,3,96.33,6.97,67.47,0,0,32.53,0,7.61,1,train,100,0,12.82,31.28,55.9,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D09,par,1,6,91.67,6.61,21.45,1.82,0,76.73,0,8.36,3.58,diligence+diligence,40.62,12.5,0,0,9.38,23.44,45.31,9.38
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D15,lon,4,9,99.33,4.37,28.19,2.01,0,69.8,0,9.06,2.26,voilier+vapeur,34.44,0,0,15.56,37.78,41.11,5.56,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D21,lie,1,3,100,4.33,88.67,2.33,0,9,0,45.67,2.03,cavalier,69.6,0,0.37,20.15,45.79,31.87,0,1.83
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,39.38,1.59,diligence,55.56,0,7.28,28.74,37.93,19.92,6.13,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D17,lie,1,3,92.67,6.76,85.25,1.08,0,13.67,0,36.33,2.01,cavalier,47.5,0,0,18.75,34.58,45.83,0,0.83
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D22,lie,1,3,91.33,6.73,78.47,4.01,0,17.52,0,35.4,2.08,cavalier,51.77,0,0.44,23.01,30.97,41.15,0,4.42
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D16,ost,1,4,99.67,4.2,71.91,0,0,28.09,0,30.1,2.29,train+train,20,0,0,6.51,33.02,51.16,6.98,2.33
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D18,lie,2,4,100,4.19,76,0,0,24,0,12,2,diligence,82.89,0,0,10.09,42.98,46.93,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.58,0,37.2,31.06,31.74,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D25,anv,1,1,92,6.42,97.46,0,0,2.54,0,85.87,1,train,70.26,0,23.42,36.8,39.78,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D26,lie,1,3,89,6.6,86.52,0.75,0,12.73,0,30.71,2.02,diligence,45.06,0,0,21.89,32.19,45.06,0,0.86
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D29,lil,1,3,98.67,5.83,86.82,0,0,13.18,0,46.28,1.54,diligence,55.64,0,10.89,27.24,41.25,17.9,2.72,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Pressé,D28,ost,1,4,99.33,4.29,73.83,0.34,0,25.84,0,31.21,2.29,train+train,16.29,0.45,0,7.24,33.48,47.96,9.5,1.36
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.47,0,36.51,31.95,31.54,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D02,gan,1,2,99.67,4.14,89.63,0,7.02,3.34,0,47.83,1.26,train,43.66,0,17.54,49.25,30.6,2.61,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,58.25,1.23,train,46.48,0,17.61,48.24,32.04,2.11,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D13,par,2,10,98.67,4.11,71.62,0,0,28.38,0,46.62,3,diligence+diligence,50.94,0,0,0.47,10.38,34.43,54.72,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D03,gan,1,2,91.33,6.55,88.69,0,7.3,4.01,0,43.43,1.14,train,55.97,0,16.87,38.68,41.15,3.29,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D04,lon,3,8,100,4.05,78.33,2.67,0,19,0,33,2.56,train+voilier,46.91,0,0,11.11,24.69,41.56,22.63,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.79,0,3.16,17.89,55.44,19.3,4.21,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D14,ost,2,5,100,3.88,33.33,0,0,66.67,0,6.33,2.05,train+train,45,0,0,10,29,58,3,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D05,lon,1,6,95.67,6.59,62.72,1.39,0,35.89,0,39.72,2.57,train+vapeur,29.35,0,0,9.78,25,44.02,18.48,2.72
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D08,par,1,7,100,4.16,93,0.33,0,6.67,0,91,4.25,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.43,18.57
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D10,gan,3,1,99.67,4.35,60.54,0,3.68,35.79,0,23.75,1,train,70.72,0,22.1,39.23,38.67,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D20,nam,1,1,78.33,5.3,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,22.03,42.37,32.2,1.69,1.69,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D06,gan,6,3,93.33,6.86,54.29,0,30,15.71,0,6.79,1,train,100,0,15.79,34.87,49.34,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D09,par,1,6,91.33,6.5,78.83,0,0,21.17,0,65.69,3.67,diligence+cavalier,39.35,8.33,0,0,4.17,28.7,46.3,12.5
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.67,0,29.1,0,20.07,2.5,train+voilier,50,0,0,13.21,29.25,38.21,19.34,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,36.84,37.72,0,1.32
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D23,lil,1,3,95,6.61,93.33,0,0,6.67,0,58.95,1.85,diligence,37.97,0,4.51,18.8,50.38,20.68,5.64,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D17,lie,1,3,92,6.63,66.67,1.81,0,31.52,0,15.94,2.02,diligence,49.74,0,1.06,18.52,39.68,39.15,0,1.59
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D22,lie,1,3,90.33,6.71,64.21,0.74,0,35.06,0,16.97,1.99,diligence,42.05,0,0,20.45,38.07,41.48,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D24,nam,1,3,99.33,4.32,77.18,0.67,0,22.15,0,22.82,1.85,diligence,37.07,0,3.88,25.86,48.28,18.1,3.88,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D16,ost,1,4,100,3.98,49.33,0.33,0,50.33,0,16.67,2.21,train+train,27.52,0,0,9.4,32.21,49.66,8.05,0.67
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D18,lie,2,4,100,4.05,58,0,0,42,0,6.67,1.99,diligence,74.71,0,0,11.49,41.38,47.13,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D19,anv,1,1,100,4.24,87.67,0,1.33,11,0,45.67,1,train,54.37,0,36.5,36.12,27.38,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D25,anv,1,1,92,6.88,92.75,0,1.81,5.43,0,53.99,1,train,74.61,0,23.05,35.55,41.41,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D26,lie,1,3,94.33,6.59,66.78,2.47,0,30.74,0,18.02,2.03,diligence,46.94,0,0.51,12.76,41.33,43.37,0,2.04
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.66,1.93,cavalier,37.19,0,3.86,22.81,45.96,20,7.37,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D27,anv,1,2,99.67,4.36,94.31,0,3.34,2.34,0,48.49,1.16,train,54.96,0,19.5,42.91,34.75,2.84,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Voyageur,D28,ost,1,4,99.67,4.24,44.82,1,0,54.18,0,11.37,2.18,train+train,27.74,0,0,11.68,32.85,51.82,1.46,2.19
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D01,gan,1,1,100,4.12,93.2,0.53,0.67,5.6,0,51.33,1.01,cavalier,63.94,0,35.85,36.27,27.81,0.07,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D02,gan,1,2,99.47,4.17,97.45,0,1.41,1.14,0,69.1,1.36,messager,36.45,0,13.34,51.99,28.06,6.6,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.26,1.4,messager,40.41,0,12.24,51.77,28.37,7.62,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D13,par,2,10,99.47,4.14,41.15,0.27,20.11,38.47,0,11.53,3.03,diligence+diligence,75.4,0.16,0,0.32,17.96,40.61,39.16,1.78
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D03,gan,1,2,92.67,6.54,97.12,0,1.44,1.44,0,72.3,1.3,train,32.59,0,11.7,41.93,36.67,9.7,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D04,lon,3,8,100,4.12,32.47,1.4,34.07,32.07,0,9.33,2.63,train+voilier,28.35,0,0,11.02,30.12,31.89,26.97,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D07,lil,1,3,99.6,4.18,94.78,0.13,0,5.09,0,56.63,2.1,cavalier,38.72,0,2.33,21.3,50.07,18.48,7.83,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D14,ost,2,5,99.73,3.88,46.99,0,0,53.01,0,15.78,2.18,malle+diligence,41.68,0,0,5.12,20.77,61.45,12.38,0.28
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D05,lon,1,6,95.47,6.79,39.8,0.7,19.69,39.8,0,15.01,2.88,cavalier+voilier,21.38,0,0,4.83,18.45,38.28,31.9,6.55
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D08,par,1,7,100,4.18,43.8,2.07,20,34.13,0,29.53,4.04,messager+cavalier,29.94,9.74,0.73,0.73,3.34,21.37,43.75,20.35
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D10,gan,3,1,99.8,4.16,74.95,0,0.73,24.32,0,19.77,1,diligence,61.5,0,23.44,42.42,34.14,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D20,nam,1,1,75.27,5.25,45.17,8.24,20.02,26.57,0,1.24,1.24,diligence,84.58,0,16.25,38.81,40.96,2.99,1,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D06,gan,6,3,95.07,6.88,38.29,0,46.21,15.5,0,4.49,1,train,100,0,14.65,32.6,52.75,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D09,par,1,6,91.8,6.68,41.68,1.31,19.97,37.04,0,22.8,3.77,diligence+diligence,30.24,10.14,0.51,0,3.89,25.34,44.76,15.37
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D15,lon,4,9,99.53,4.28,27.93,0.54,44.47,27.06,0,5.89,2.59,train+voilier,30.35,0,0,10.12,34.82,38.59,16.47,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D21,lie,1,3,100,4.19,87.47,1.93,0,10.6,0,34.93,2.01,cavalier,68.98,0,0.07,25.58,40.12,33.41,0,0.82
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D23,lil,1,3,95.07,6.8,94.39,0.21,0,5.4,0,55.89,1.95,cavalier,33.58,0,3.04,19.64,45.81,22.83,8.67,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D17,lie,1,3,92.93,6.64,66,0.93,20.01,13.06,0,24.61,2.01,cavalier,48.45,0,0.21,18.86,36.33,43.73,0,0.86
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D22,lie,1,3,92.07,6.67,82.91,1.16,0,15.93,0,34.69,2.01,cavalier,58.14,0,0.09,21.79,34.71,42.46,0,0.95
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D24,nam,1,3,99.2,4.21,91.73,0.2,0,8.06,0,41.67,2.01,cavalier,39.11,0,3.51,24.63,49.71,15.64,6.51,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D16,ost,1,4,99.67,4.13,67.42,0.33,0,32.24,0,28.7,2.45,cavalier+cavalier,18.07,0.39,0,5.43,32.58,45.8,13.43,2.37
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D18,lie,2,4,100,4.04,59.33,0,20,20.67,0,8,2,diligence,84.72,0,0.11,11.12,44.16,44.61,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D19,anv,1,1,100,4.16,96.4,0.4,0.27,2.93,0,74.53,1,cavalier,54.48,0,36.43,33.4,30.17,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D25,anv,1,1,91.07,6.58,97.58,0.22,0.37,1.83,0,79.14,1,train,43.79,0,24.18,34.58,41.24,0,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D26,lie,1,3,93.13,6.65,84.61,1.15,0,14.24,0,32.36,2.01,cavalier,56.51,0,0.08,22.29,34.64,42.15,0,0.83
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D29,lil,1,3,99.07,5.86,94.28,0.13,0,5.59,0,60.09,1.98,cavalier,36.92,0,3.78,20.03,45.97,21.24,8.98,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.21,1.33,messager,33.17,0,14.82,47.04,29.23,8.91,0,0
+Profil C (selon la distance) (lignes à acheter le lundi),Tous,D28,ost,1,4,99.53,4.2,68.25,0.54,0,31.21,0,28,2.44,cavalier+messager,16.36,0.19,0.19,4.97,31.26,44.11,16.26,3.02
+Aucune ligne du lundi,Pressé,D01,gan,1,1,100,4.13,95.33,0.33,0,4.33,0,63.67,1,train,52.96,0,35.54,38.68,25.78,0,0,0
+Aucune ligne du lundi,Pressé,D02,gan,1,2,99.67,4.1,98.66,0,0,1.34,0,65.22,1.08,train,45.08,0,32.2,36.95,30.17,0.68,0,0
+Aucune ligne du lundi,Pressé,D12,anv,1,2,99.33,4.17,98.66,0,0,1.34,0,75.84,1.05,train,51.02,0,32.65,35.71,31.63,0,0,0
+Aucune ligne du lundi,Pressé,D13,par,2,10,99.33,4.09,16.11,1.01,0,82.89,0,2.35,2.98,diligence+diligence,86.27,0,0,1.96,19.61,43.14,33.33,1.96
+Aucune ligne du lundi,Pressé,D03,gan,1,2,94.33,6.53,98.59,0,0,1.41,0,72.08,1.02,train,60.93,0,23.66,34.77,41.22,0.36,0,0
+Aucune ligne du lundi,Pressé,D04,lon,3,8,100,4.06,33,4.33,0,62.67,0,13,2.31,train+vapeur,39.29,0,0,25,34.82,25,15.18,0
+Aucune ligne du lundi,Pressé,D07,lil,1,3,99.33,4.24,92.95,0,0,7.05,0,39.26,1.72,diligence,50.9,0,6.86,32.13,45.49,11.19,4.33,0
+Aucune ligne du lundi,Pressé,D14,ost,2,5,99.67,3.78,45.48,0,0,54.52,0,15.38,2.04,train+train,36.76,0,0,4.41,24.26,67.65,3.68,0
+Aucune ligne du lundi,Pressé,D05,lon,1,6,96,6.74,39.24,1.74,0,59.03,0,13.54,2.49,train+vapeur,30.51,0,0,8.47,31.36,37.29,19.49,3.39
+Aucune ligne du lundi,Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+Aucune ligne du lundi,Pressé,D10,gan,3,1,99.67,4.1,78.26,0,0,21.74,0,40.47,1,train,70.51,0,24.79,42.74,32.48,0,0,0
+Aucune ligne du lundi,Pressé,D20,nam,1,1,75,5.33,59.56,10.67,0,29.78,0,0.44,1.25,diligence,84.81,0,17.72,39.24,35.44,5.7,1.9,0
+Aucune ligne du lundi,Pressé,D06,gan,6,3,96.33,6.97,67.47,0,0,32.53,0,7.61,1,train,100,0,12.82,31.28,55.9,0,0,0
+Aucune ligne du lundi,Pressé,D09,par,1,6,91.67,6.61,21.45,1.82,0,76.73,0,8.36,3.58,diligence+diligence,40.62,12.5,0,0,9.38,23.44,45.31,9.38
+Aucune ligne du lundi,Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+Aucune ligne du lundi,Pressé,D15,lon,4,9,99.33,4.37,28.19,2.01,0,69.8,0,9.06,2.26,voilier+vapeur,34.44,0,0,15.56,37.78,41.11,5.56,0
+Aucune ligne du lundi,Pressé,D21,lie,1,3,100,4.33,88.67,2.33,0,9,0,45.67,2.03,cavalier,69.6,0,0.37,20.15,45.79,31.87,0,1.83
+Aucune ligne du lundi,Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,39.04,1.59,diligence,55.94,0,7.66,28.35,38.31,19.54,6.13,0
+Aucune ligne du lundi,Pressé,D17,lie,1,3,92.67,6.76,85.25,1.08,0,13.67,0,36.33,2.01,cavalier,47.08,0,0,18.75,35,45.42,0,0.83
+Aucune ligne du lundi,Pressé,D22,lie,1,3,91.33,6.73,78.47,3.65,0,17.88,0,35.04,2.07,cavalier,52.44,0,0.44,23.11,31.56,40.89,0,4
+Aucune ligne du lundi,Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+Aucune ligne du lundi,Pressé,D16,ost,1,4,99.67,4.2,72.24,0,0,27.76,0,30.43,2.29,train+train,20.37,0,0,6.48,33.33,50.93,6.94,2.31
+Aucune ligne du lundi,Pressé,D18,lie,2,4,100,4.19,76,0,0,24,0,12,2,diligence,82.89,0,0,10.09,42.98,46.93,0,0
+Aucune ligne du lundi,Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.92,0,37.2,31.06,31.74,0,0,0
+Aucune ligne du lundi,Pressé,D25,anv,1,1,92,6.42,97.46,0,0,2.54,0,85.87,1,train,70.26,0,23.42,36.8,39.78,0,0,0
+Aucune ligne du lundi,Pressé,D26,lie,1,3,89,6.6,86.52,0.75,0,12.73,0,30.71,2.02,diligence,45.06,0,0,21.89,32.19,45.06,0,0.86
+Aucune ligne du lundi,Pressé,D29,lil,1,3,98.67,5.83,87.16,0,0,12.84,0,46.28,1.54,diligence,55.43,0,10.85,27.13,41.09,18.22,2.71,0
+Aucune ligne du lundi,Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+Aucune ligne du lundi,Pressé,D28,ost,1,4,99.33,4.29,73.83,0.34,0,25.84,0,31.54,2.29,train+train,16.74,0.45,0,6.79,33.94,47.96,9.5,1.36
+Aucune ligne du lundi,Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Aucune ligne du lundi,Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,76.77,1.54,messager,54.39,0,2.7,59.8,26.01,11.49,0,0
+Aucune ligne du lundi,Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Aucune ligne du lundi,Soigneux,D13,par,2,10,99.67,4.17,58.19,0,0,41.81,0,5.69,3.05,diligence+diligence,86.78,0,0,0,20.69,44.83,32.18,2.3
+Aucune ligne du lundi,Soigneux,D03,gan,1,2,91.67,6.54,99.64,0,0,0.36,0,83.27,1.53,messager,53.28,0,0.36,45.62,36.5,17.52,0,0
+Aucune ligne du lundi,Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,36.62,21.13,39.44,0
+Aucune ligne du lundi,Soigneux,D07,lil,1,3,99.67,4.18,93.65,0.33,0,6.02,0,51.51,2.27,cavalier,45.2,0,0,19.22,50.53,19.93,10.32,0
+Aucune ligne du lundi,Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,19.73,2.33,malle+diligence,80.5,0,0,1.89,14.47,59.75,22.64,1.26
+Aucune ligne du lundi,Soigneux,D05,lon,1,6,97,6.99,43.64,0,0,56.36,0,6.53,3.21,cavalier+voilier,33.07,0,0,0,11.81,36.22,43.31,8.66
+Aucune ligne du lundi,Soigneux,D08,par,1,7,100,4.14,43.67,5,0,51.33,0,16.67,3.88,diligence+diligence,40.41,8.22,0.68,0.68,2.74,32.19,32.88,22.6
+Aucune ligne du lundi,Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.01,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Aucune ligne du lundi,Soigneux,D20,nam,1,1,73.33,5.17,75.45,10.91,0,13.64,0,5,1.22,diligence,87.37,0,15.79,37.89,46.32,0,0,0
+Aucune ligne du lundi,Soigneux,D06,gan,6,3,95.67,6.92,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Soigneux,D09,par,1,6,94,6.65,50,3.55,0,46.45,0,17.02,3.95,diligence+diligence,40.4,11.26,1.32,0,3.31,25.17,36.42,22.52
+Aucune ligne du lundi,Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Aucune ligne du lundi,Soigneux,D15,lon,4,9,99.67,4.32,19.4,0,59.87,20.74,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Aucune ligne du lundi,Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,79.86,0,0,31.25,37.85,30.56,0,0.35
+Aucune ligne du lundi,Soigneux,D23,lil,1,3,93.33,6.78,97.14,0,0,2.86,0,57.5,2.18,messager,41.54,0,0,16.18,47.79,23.53,12.5,0
+Aucune ligne du lundi,Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.68,2.01,cavalier,64.86,0,0,19.93,35.14,44.2,0,0.72
+Aucune ligne du lundi,Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.85,0,0,21.32,38.24,40.07,0,0.37
+Aucune ligne du lundi,Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Aucune ligne du lundi,Soigneux,D16,ost,1,4,99.33,4.12,70.81,0,0,29.19,0,35.57,2.65,cavalier+cavalier,31.28,0,0,2.37,30.33,45.5,18.01,3.79
+Aucune ligne du lundi,Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.67,2,diligence,92.52,0,0,12.99,46.85,40.16,0,0
+Aucune ligne du lundi,Soigneux,D19,anv,1,1,100,4.15,98,1,0,1,0,85.33,1.01,cavalier,93.6,0,36.03,33,30.98,0,0,0
+Aucune ligne du lundi,Soigneux,D25,anv,1,1,89.67,6.51,99.26,0.74,0,0,0,77.7,1.01,cavalier,92.19,0,24.54,33.46,42.01,0,0,0
+Aucune ligne du lundi,Soigneux,D26,lie,1,3,94,6.51,97.87,0,0,2.13,0,41.84,2,cavalier,73.19,0,0,29.71,31.52,38.77,0,0
+Aucune ligne du lundi,Soigneux,D29,lil,1,3,99,5.96,95.62,0,0,4.38,0,60.94,2.23,messager,42.96,0,0.35,15.14,47.89,21.83,14.79,0
+Aucune ligne du lundi,Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.95,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Aucune ligne du lundi,Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.89,2.53,cavalier+cavalier,26.98,0,0.47,1.4,30.7,40.93,21.4,5.12
+Aucune ligne du lundi,Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+Aucune ligne du lundi,Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+Aucune ligne du lundi,Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+Aucune ligne du lundi,Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+Aucune ligne du lundi,Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+Aucune ligne du lundi,Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+Aucune ligne du lundi,Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Aucune ligne du lundi,Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+Aucune ligne du lundi,Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+Aucune ligne du lundi,Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Aucune ligne du lundi,Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+Aucune ligne du lundi,Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+Aucune ligne du lundi,Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+Aucune ligne du lundi,Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+Aucune ligne du lundi,Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+Aucune ligne du lundi,Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+Aucune ligne du lundi,Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+Aucune ligne du lundi,Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+Aucune ligne du lundi,Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+Aucune ligne du lundi,Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+Aucune ligne du lundi,Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+Aucune ligne du lundi,Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+Aucune ligne du lundi,Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+Aucune ligne du lundi,Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Aucune ligne du lundi,Scrupuleux,D02,gan,1,2,99.33,4.23,99.66,0,0,0.34,0,76.51,1.58,messager,58.25,0,1.68,61.95,24.24,12.12,0,0
+Aucune ligne du lundi,Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,89.26,1.63,messager,63.3,0,1.01,59.26,26.6,13.13,0,0
+Aucune ligne du lundi,Scrupuleux,D13,par,2,10,99.67,4.17,60.87,0.33,0,38.8,0,3.34,3.06,diligence+diligence,89.62,0.55,0,0,25.14,43.17,27.87,3.28
+Aucune ligne du lundi,Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.21,1.55,messager,54.64,0,2.14,48.57,30.71,18.57,0,0
+Aucune ligne du lundi,Scrupuleux,D04,lon,3,8,100,4.08,28.33,0,34.33,37.33,0,0.67,3,diligence+voilier,58.82,0,0,0,36.47,21.18,42.35,0
+Aucune ligne du lundi,Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Aucune ligne du lundi,Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23.67,2.3,malle+diligence,84.05,0,0,3.68,16.56,58.9,20.86,0
+Aucune ligne du lundi,Scrupuleux,D05,lon,1,6,95.33,6.78,52.8,0.35,0,46.85,0,13.99,3.29,cavalier+voilier,34.21,0,0,0,6.58,35.53,46.71,11.18
+Aucune ligne du lundi,Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Aucune ligne du lundi,Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Aucune ligne du lundi,Scrupuleux,D20,nam,1,1,75,5.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Scrupuleux,D06,gan,6,3,96.33,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Scrupuleux,D09,par,1,6,90.67,6.83,58.82,1.1,0,40.07,0,23.53,3.87,diligence+diligence,37.42,11.04,0.61,0,1.84,20.25,49.69,16.56
+Aucune ligne du lundi,Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Aucune ligne du lundi,Scrupuleux,D15,lon,4,9,99.67,4.08,22.07,0,62.21,15.72,0,0.33,2.98,voilier+voilier,78.79,0,0,0,37.88,40.91,21.21,0
+Aucune ligne du lundi,Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38,2,cavalier,80,0,0,28.42,39.65,31.93,0,0
+Aucune ligne du lundi,Scrupuleux,D23,lil,1,3,95.33,6.83,98.95,0,0,1.05,0,61.19,2.2,messager,40.64,0,0,14.84,50.18,22.61,12.37,0
+Aucune ligne du lundi,Scrupuleux,D17,lie,1,3,92.67,6.67,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Scrupuleux,D22,lie,1,3,93.33,6.6,97.14,0,0,2.86,0,45.36,2,cavalier,76.84,0,0,22.06,33.46,44.49,0,0
+Aucune ligne du lundi,Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.64,2.17,cavalier,41.26,0,1.05,19.93,55.24,14.34,9.44,0
+Aucune ligne du lundi,Scrupuleux,D16,ost,1,4,100,4.23,79,0.33,0,20.67,0,34,2.62,cavalier+cavalier,31.93,0.42,0,2.52,32.77,41.18,21.01,2.1
+Aucune ligne du lundi,Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Aucune ligne du lundi,Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89.33,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Aucune ligne du lundi,Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.21,0,23.4,34.72,41.89,0,0,0
+Aucune ligne du lundi,Scrupuleux,D26,lie,1,3,94.67,6.71,98.94,0,0,1.06,0,49.65,2,cavalier,78.65,0,0,24.91,33.81,41.28,0,0
+Aucune ligne du lundi,Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,68.01,2.23,messager,40.62,0,0.35,14.24,50.69,20.83,13.89,0
+Aucune ligne du lundi,Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.53,messager,52.7,0,6.42,53.04,24.32,16.22,0,0
+Aucune ligne du lundi,Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.7,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,38.03,26.5,4.7
+Aucune ligne du lundi,Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.47,0,36.51,31.95,31.54,0,0,0
+Aucune ligne du lundi,Voyageur,D02,gan,1,2,99.67,4.14,89.63,0,7.02,3.34,0,47.83,1.26,train,43.66,0,17.54,49.25,30.6,2.61,0,0
+Aucune ligne du lundi,Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,58.59,1.23,train,46.83,0,17.61,48.24,32.04,2.11,0,0
+Aucune ligne du lundi,Voyageur,D13,par,2,10,98.67,4.11,71.62,0,0,28.38,0,46.62,3,diligence+diligence,50.94,0,0,0.47,10.38,34.43,54.72,0
+Aucune ligne du lundi,Voyageur,D03,gan,1,2,91.33,6.54,88.69,0,7.3,4.01,0,43.8,1.14,train,55.97,0,16.87,38.68,41.15,3.29,0,0
+Aucune ligne du lundi,Voyageur,D04,lon,3,8,100,4.05,78.33,2.67,0,19,0,33,2.56,train+voilier,46.91,0,0,11.11,24.69,41.56,22.63,0
+Aucune ligne du lundi,Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.79,0,3.16,17.89,55.44,19.3,4.21,0
+Aucune ligne du lundi,Voyageur,D14,ost,2,5,100,3.88,33.33,0,0,66.67,0,6.33,2.05,train+train,45,0,0,10,29,58,3,0
+Aucune ligne du lundi,Voyageur,D05,lon,1,6,95.67,6.59,62.72,1.39,0,35.89,0,39.72,2.57,train+vapeur,29.35,0,0,9.78,25,44.02,18.48,2.72
+Aucune ligne du lundi,Voyageur,D08,par,1,7,100,4.16,93,0.33,0,6.67,0,91,4.25,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.43,18.57
+Aucune ligne du lundi,Voyageur,D10,gan,3,1,99.67,4.35,60.54,0,3.68,35.79,0,23.75,1,train,70.72,0,22.1,39.23,38.67,0,0,0
+Aucune ligne du lundi,Voyageur,D20,nam,1,1,78.33,5.3,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,22.03,42.37,32.2,1.69,1.69,0
+Aucune ligne du lundi,Voyageur,D06,gan,6,3,93.33,6.86,54.64,0,29.64,15.71,0,6.79,1,train,100,0,15.69,34.64,49.67,0,0,0
+Aucune ligne du lundi,Voyageur,D09,par,1,6,91.33,6.5,78.83,0,0,21.17,0,65.69,3.67,diligence+cavalier,39.35,8.33,0,0,4.17,28.7,46.3,12.5
+Aucune ligne du lundi,Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+Aucune ligne du lundi,Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.67,0,29.1,0,19.73,2.5,train+voilier,50,0,0,13.21,29.25,38.21,19.34,0
+Aucune ligne du lundi,Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,37.28,37.28,0,1.32
+Aucune ligne du lundi,Voyageur,D23,lil,1,3,95,6.61,93.33,0,0,6.67,0,58.95,1.85,diligence,37.97,0,4.89,18.42,50.75,20.3,5.64,0
+Aucune ligne du lundi,Voyageur,D17,lie,1,3,91.67,6.62,66.55,1.82,0,31.64,0,16,2.02,diligence,49.47,0,1.06,18.62,39.89,38.83,0,1.6
+Aucune ligne du lundi,Voyageur,D22,lie,1,3,90,6.7,64.07,0.74,0,35.19,0,17.04,1.99,diligence,41.71,0,0,20.57,38.29,41.14,0,0
+Aucune ligne du lundi,Voyageur,D24,nam,1,3,99.33,4.32,77.18,0.67,0,22.15,0,22.82,1.85,diligence,37.07,0,3.88,25.86,48.28,18.1,3.88,0
+Aucune ligne du lundi,Voyageur,D16,ost,1,4,100,3.98,49.67,0.33,0,50,0,17,2.21,train+train,28,0,0,10,32,49.33,8,0.67
+Aucune ligne du lundi,Voyageur,D18,lie,2,4,100,4.05,58,0,0,42,0,7,1.99,diligence,74.71,0,0,11.49,41.38,47.13,0,0
+Aucune ligne du lundi,Voyageur,D19,anv,1,1,100,4.24,87.67,0,1.33,11,0,45.67,1,train,54.37,0,36.5,36.12,27.38,0,0,0
+Aucune ligne du lundi,Voyageur,D25,anv,1,1,92,6.88,93.12,0,1.81,5.07,0,53.99,1,train,74.32,0,23.35,35.41,41.25,0,0,0
+Aucune ligne du lundi,Voyageur,D26,lie,1,3,94.33,6.6,66.78,2.47,0,30.74,0,18.37,2.03,diligence,46.94,0,0.51,12.76,41.84,42.86,0,2.04
+Aucune ligne du lundi,Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.66,1.93,cavalier,37.19,0,3.86,22.81,45.96,20,7.37,0
+Aucune ligne du lundi,Voyageur,D27,anv,1,2,99.67,4.36,94.31,0,3.34,2.34,0,48.83,1.16,train,54.96,0,19.5,42.91,34.75,2.84,0,0
+Aucune ligne du lundi,Voyageur,D28,ost,1,4,99.67,4.24,45.15,1,0,53.85,0,11.37,2.19,train+train,27.54,0,0,12.32,31.88,51.45,2.17,2.17
+Aucune ligne du lundi,Tous,D01,gan,1,1,100,4.12,93.2,0.53,0.67,5.6,0,51.33,1.01,cavalier,63.94,0,35.85,36.27,27.81,0.07,0,0
+Aucune ligne du lundi,Tous,D02,gan,1,2,99.47,4.17,97.45,0,1.41,1.14,0,69.3,1.36,messager,36.38,0,13.41,51.93,28.06,6.6,0,0
+Aucune ligne du lundi,Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.4,1.4,messager,40.34,0,12.24,51.84,28.3,7.62,0,0
+Aucune ligne du lundi,Tous,D13,par,2,10,99.47,4.14,41.29,0.27,20.11,38.34,0,11.53,3.03,diligence+diligence,75.32,0.16,0,0.32,18.39,40.65,38.71,1.77
+Aucune ligne du lundi,Tous,D03,gan,1,2,92.67,6.54,97.12,0,1.44,1.44,0,72.66,1.3,train,32.59,0,11.7,41.78,36.81,9.7,0,0
+Aucune ligne du lundi,Tous,D04,lon,3,8,100,4.12,32.67,1.4,34.07,31.87,0,9.4,2.63,train+voilier,28.18,0,0,11.15,30.53,31.7,26.61,0
+Aucune ligne du lundi,Tous,D07,lil,1,3,99.53,4.17,94.71,0.13,0,5.16,0,56.6,2.1,cavalier,38.77,0,2.33,21.26,50.14,18.5,7.77,0
+Aucune ligne du lundi,Tous,D14,ost,2,5,99.73,3.88,46.93,0,0,53.07,0,16.11,2.17,malle+diligence,42.74,0,0,5.27,21.08,61.54,11.82,0.28
+Aucune ligne du lundi,Tous,D05,lon,1,6,95.6,6.79,39.82,0.7,19.67,39.82,0,14.78,2.88,cavalier+voilier,21.69,0,0,4.82,18.59,38.73,31.5,6.37
+Aucune ligne du lundi,Tous,D08,par,1,7,100,4.18,43.93,2.07,20,34,0,29.6,4.04,messager+cavalier,29.86,9.71,0.72,0.72,3.33,21.3,43.91,20.29
+Aucune ligne du lundi,Tous,D10,gan,3,1,99.8,4.16,74.95,0,0.73,24.32,0,19.71,1,diligence,61.5,0,23.44,42.42,34.14,0,0,0
+Aucune ligne du lundi,Tous,D20,nam,1,1,75.13,5.25,45.25,8.07,19.96,26.71,0,1.33,1.23,diligence,84.86,0,16.64,38.6,40.77,3,1,0
+Aucune ligne du lundi,Tous,D06,gan,6,3,95.13,6.89,38.33,0,46.18,15.49,0,4.48,1,train,100,0,14.63,32.54,52.83,0,0,0
+Aucune ligne du lundi,Tous,D09,par,1,6,91.87,6.68,41.8,1.31,19.96,36.94,0,22.86,3.78,diligence+diligence,29.97,10.27,0.51,0,3.87,24.92,44.61,15.82
+Aucune ligne du lundi,Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+Aucune ligne du lundi,Tous,D15,lon,4,9,99.6,4.29,27.98,0.54,44.44,27.04,0,5.82,2.59,train+voilier,30.28,0,0,10.09,34.74,38.73,16.43,0
+Aucune ligne du lundi,Tous,D21,lie,1,3,100,4.19,87.47,1.93,0,10.6,0,34.87,2.01,cavalier,68.9,0,0.07,25.73,40.04,33.33,0,0.82
+Aucune ligne du lundi,Tous,D23,lil,1,3,95.27,6.8,94.33,0.21,0,5.46,0,55.42,1.95,diligence,33.53,0,3.18,19.69,45.74,22.72,8.66,0
+Aucune ligne du lundi,Tous,D17,lie,1,3,92.8,6.64,66.02,0.93,19.97,13.07,0,24.71,2.01,cavalier,48.61,0,0.21,18.99,36.37,43.56,0,0.86
+Aucune ligne du lundi,Tous,D22,lie,1,3,92,6.67,82.9,1.09,0,16.01,0,34.49,2.01,cavalier,58.41,0,0.09,21.83,35.2,42.02,0,0.86
+Aucune ligne du lundi,Tous,D24,nam,1,3,99.2,4.21,91.73,0.2,0,8.06,0,41.6,2.01,cavalier,39.25,0,3.51,24.63,49.78,15.57,6.51,0
+Aucune ligne du lundi,Tous,D16,ost,1,4,99.73,4.14,67.65,0.33,0,32.02,0,28.74,2.44,cavalier+cavalier,18.29,0.39,0,5.7,32.74,45.43,13.37,2.36
+Aucune ligne du lundi,Tous,D18,lie,2,4,100,4.04,59.33,0,20,20.67,0,8.13,2,diligence,84.72,0,0.11,11.12,44.04,44.72,0,0
+Aucune ligne du lundi,Tous,D19,anv,1,1,100,4.16,96.47,0.33,0.27,2.93,0,74.8,1,cavalier,54.61,0,36.5,33.33,30.17,0,0,0
+Aucune ligne du lundi,Tous,D25,anv,1,1,91,6.58,97.73,0.22,0.37,1.68,0,79.34,1,train,43.75,0,24.31,34.7,40.99,0,0,0
+Aucune ligne du lundi,Tous,D26,lie,1,3,93.13,6.66,84.61,1.15,0,14.24,0,32.71,2.01,cavalier,56.34,0,0.08,22.29,34.56,42.24,0,0.83
+Aucune ligne du lundi,Tous,D29,lil,1,3,99.07,5.87,94.35,0.13,0,5.52,0,60.3,1.98,cavalier,37.11,0,3.77,19.94,45.87,21.51,8.9,0
+Aucune ligne du lundi,Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.35,1.33,messager,33.24,0,14.82,46.97,29.23,8.97,0,0
+Aucune ligne du lundi,Tous,D28,ost,1,4,99.53,4.2,68.32,0.54,0,31.15,0,28.13,2.43,cavalier+messager,16.34,0.19,0.19,4.96,31.32,44.16,16.15,3.02
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D01,gan,1,1,100,4.15,95,0.33,0,4.67,0,60.67,1,train,51.4,0,36.01,37.41,26.57,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D02,gan,1,2,99.67,4.1,99.33,0,0,0.67,0,66.22,1.08,train,44.78,0,33.33,36.03,30.3,0.34,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D12,anv,1,2,99,4.16,99.33,0,0,0.67,0,77.78,1.04,train,49.15,0,32.2,35.25,32.54,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D13,par,2,10,98.67,4.06,18.24,1.35,0,80.41,0,2.7,2.98,diligence+diligence,82.76,0,0,1.72,13.79,46.55,36.21,1.72
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D03,gan,1,2,93,6.51,98.57,0,0,1.43,0,71.33,1.02,train,56.73,0,24.36,34.91,40.36,0.36,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D04,lon,3,8,100,4.06,29.67,4,0,66.33,0,11,2.3,train+vapeur,40.59,0,0,23.76,36.63,25.74,13.86,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D07,lil,1,3,99.67,4.24,91.97,0,0,8.03,0,37.79,1.75,diligence,48,0,7.27,33.09,43.64,12.36,3.64,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D14,ost,2,5,99.67,3.82,44.15,0,0,55.85,0,15.72,2.05,train+train,25.76,0,0,3.79,19.7,71.97,4.55,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D05,lon,1,6,95,6.74,38.25,1.75,0,60,0,11.93,2.57,train+voilier,21.93,0.88,0,7.89,26.32,38.6,21.05,5.26
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D08,par,1,7,100,4.13,35.33,1.33,0,63.33,0,20.33,3.83,diligence+diligence,26.36,9.09,0.91,0.91,2.73,20,41.82,24.55
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D10,gan,3,1,99.33,4.12,77.85,0,0,22.15,0,36.91,1,train,69.83,0,23.71,43.1,33.19,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D20,nam,1,1,76.67,5.42,58.7,10.43,0,30.87,0,0.43,1.24,diligence,84.91,0,15.72,40.88,35.85,5.03,2.52,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D06,gan,6,3,98,6.96,62.93,0,0,37.07,0,6.12,1,train,100,0,15.14,31.89,52.97,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D09,par,1,6,91.33,6.64,23.72,1.46,0,74.82,0,8.39,3.61,diligence+diligence,39.13,10.14,1.45,0,7.25,24.64,46.38,10.14
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D11,gan,1,3,100,5.32,88.33,0,0,11.67,0,35.67,1.1,train,46.79,0,14.72,29.06,53.96,2.26,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D15,lon,4,9,98.67,4.31,26.69,1.69,0,71.62,0,8.11,2.23,voilier+vapeur,34.52,0,0,19.05,42.86,32.14,5.95,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D21,lie,1,3,100,4.35,91.33,1.33,0,7.33,0,57.33,1.75,cavalier,55.76,0,6.47,23.38,44.24,25.18,0,0.72
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D23,lil,1,3,96.33,6.88,91.35,0.35,0,8.3,0,43.6,1.59,diligence,53.21,0,7.55,26.04,40.75,20.75,4.91,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D17,lie,1,3,90,6.7,94.07,0,0,5.93,0,51.48,1.6,train,39.37,0,9.06,25.59,39.76,25.59,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D22,lie,1,3,90.67,6.63,87.5,1.84,0,10.66,0,50,1.61,train,41.56,0,11.52,25.1,37.86,23.87,0,1.65
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D24,nam,1,3,99.67,4.09,92.64,0.33,0,7.02,0,36.12,1.77,diligence,44.6,0,8.27,30.94,46.76,10.79,3.24,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D16,ost,1,4,100,4.21,72.67,0,0,27.33,0,33.67,2.3,train+train,17.43,0,0,5.96,31.19,52.29,8.26,2.29
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D18,lie,2,4,100,4.17,83.67,0,0,16.33,0,18.67,1.73,diligence,59.36,0,3.59,20.72,41.43,34.26,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D19,anv,1,1,100,4.08,97,0,0,3,0,75.33,1,train,53.95,0,38.14,32.65,29.21,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D25,anv,1,1,94,6.48,97.16,0.35,0,2.48,0,86.52,1,train,69.82,0,23.27,33.09,43.64,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D26,lie,1,3,90.67,6.65,91.54,0,0,8.46,0,41.91,1.57,train,42.57,0,10.84,27.31,34.94,26.91,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D29,lil,1,3,97.33,5.88,89.73,0,0,10.27,0,45.89,1.55,diligence,53.82,0,9.16,30.15,38.93,17.94,3.82,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D27,anv,1,2,100,4.19,99.67,0,0,0.33,0,71.67,1.07,train,51.51,0,28.43,39.8,31.1,0.67,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Pressé,D28,ost,1,4,99.33,4.24,72.82,0.34,0,26.85,0,34.56,2.27,cavalier+train,14.68,0.46,0,5.96,35.78,46.79,9.63,1.38
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D21,lie,1,3,100,4.21,95.33,0.33,0.33,4,0,36.67,2.01,cavalier,80.49,0,0,31.36,37.98,30.31,0,0.35
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D01,gan,1,1,100,4.02,96.67,0,0,3.33,0,60.67,1,train,47.59,0,36.55,37.59,25.86,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D02,gan,1,2,99.67,4.22,99.67,0,0,0.33,0,78.6,1.33,train,38.26,0,12.75,50.34,31.21,5.7,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D12,anv,1,2,99.33,4.11,100,0,0,0,0,94.97,1.48,messager,47.65,0,10.07,53.36,25.84,10.74,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D13,par,2,10,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D03,gan,1,2,94.67,6.58,98.94,0.35,0,0.7,0,80.99,1.23,train,46.81,0,18.44,37.94,35.11,8.51,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D04,lon,3,8,100,4.22,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D07,lil,1,3,99.33,4.07,95.97,0,0,4.03,0,66.11,2.14,cavalier,50.7,0,0.7,18.18,51.75,21.68,7.69,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D14,ost,2,5,100,3.85,49.67,0,0,50.33,0,15,2.04,train+train,28.86,0,0,6.04,22.15,68.46,3.36,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D05,lon,1,6,94.67,6.82,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D08,par,1,7,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D10,gan,3,1,100,4,75.67,0,0,24.33,0,28.67,1,train,59.91,0,23.35,45.37,31.28,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D20,nam,1,1,75.67,5.2,42.29,15.86,0,41.85,0,0.88,1.39,diligence,72.73,0,12.88,34.09,42.42,7.58,3.03,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D06,gan,6,3,94,6.82,70.92,0,0,29.08,0,8.51,1,train,100,0,15.5,32,52.5,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D09,par,1,6,91,6.71,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D11,gan,1,3,100,5.4,99.67,0,0,0.33,0,67,1.16,train,52.17,0,12.37,26.76,52.84,8.03,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D15,lon,4,9,99.67,4.22,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D21,lie,1,3,100,4.14,90.67,3,0,6.33,0,41,1.78,cavalier,45.91,0,8.9,25.27,35.23,29.89,0,0.71
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D23,lil,1,3,95.67,6.96,95.12,1.05,0,3.83,0,58.19,1.87,cavalier,39.86,0,3.99,22.1,40.58,28.62,4.71,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D17,lie,1,3,93.67,6.52,90.04,0.71,0,9.25,0,40.21,1.56,train,44.31,0,11.76,27.06,32.94,27.84,0,0.39
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D22,lie,1,3,91,6.65,90.11,0,0,9.89,0,47.62,1.56,train,43.5,0,9.76,24.39,38.62,27.24,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D24,nam,1,3,99.67,4.29,97.99,0,0,2.01,0,63.88,2.05,cavalier,48.46,0,3.75,26.96,46.08,17.41,5.8,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D16,ost,1,4,99.67,4.17,67.89,0.33,0,31.77,0,27.76,2.36,train+train,16.18,0.49,0,7.84,34.31,44.12,10.29,2.94
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D18,lie,2,4,100,4.11,83.67,0,0,16.33,0,20.67,1.69,diligence,61.75,0,11.16,15.94,40.24,32.67,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D19,anv,1,1,100,4.11,100,0,0,0,0,80,1,train,61.67,0,37.33,32.33,30.33,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D25,anv,1,1,93.33,6.55,100,0,0,0,0,95.36,1,train,73.21,0,27.86,35,37.14,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D26,lie,1,3,92.67,6.9,87.05,1.8,0,11.15,0,37.05,1.57,train,44.94,0,10.12,23.89,39.68,25.1,0,1.21
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D29,lil,1,3,99.33,5.83,95.3,0.34,0,4.36,0,62.42,1.92,cavalier,47.37,0,4.91,23.51,40,25.96,5.61,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D27,anv,1,2,99.33,4.31,100,0,0,0,0,91.61,1.38,train,43.96,0,15.44,46.31,29.53,8.72,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Casanier,D28,ost,1,4,99.67,4.14,71.57,0.33,0,28.09,0,28.09,2.36,train+train,18.14,0,0,5.12,33.49,45.12,15.35,0.93
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D01,gan,1,1,100,4.11,80,0,3.67,16.33,0,32.67,1,train,45,0,37.08,31.67,31.25,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D02,gan,1,2,100,4.16,89.33,0,7.67,3,0,49.33,1.26,train,40.67,0,17.54,48.13,31.72,2.61,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D12,anv,1,2,99.33,4.06,95.64,0,2.35,2.01,0,57.72,1.24,train,46.67,0,18.25,46.67,32.98,2.11,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D13,par,2,10,99.33,4.13,73.83,0,0,26.17,0,47.32,3,diligence+diligence,51.36,0,0,0.45,10,35,54.55,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D03,gan,1,2,90.67,6.54,86.4,0,8.46,5.15,0,45.22,1.14,train,54.04,0,17.45,37.45,41.7,3.4,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D04,lon,3,8,100,4.04,78.33,3,0,18.67,0,33.33,2.56,train+voilier,46.31,0,0,10.66,23.36,41.8,24.18,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D07,lil,1,3,100,4.18,95,0,0,5,0,72.33,2.09,messager,35.44,0,3.51,18.25,55.44,18.25,4.56,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D14,ost,2,5,100,3.86,29.33,0,0,70.67,0,4.67,2.07,train+train,34.09,0,0,10.23,26.14,59.09,4.55,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D05,lon,1,6,95.67,6.6,64.81,1.05,0,34.15,0,40.07,2.58,train+vapeur,27.51,0,0,8.99,22.22,43.92,21.69,3.17
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D08,par,1,7,100,4.13,94,0.33,0,5.67,0,91,4.22,messager+cavalier,45.58,8.83,0,0.35,2.47,14.49,55.83,18.02
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D10,gan,3,1,99.33,4.37,59.73,0,4.36,35.91,0,21.48,1,train,71.35,0,20.22,40.45,39.33,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D20,nam,1,1,80.67,5.43,47.11,6.2,0,46.69,0,0.83,1.16,diligence,88.37,0,25.58,43.41,27.13,2.33,1.55,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D06,gan,6,3,93,6.82,46.59,0,35.13,18.28,0,4.3,1,train,100,0,19.23,35.38,45.38,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D09,par,1,6,92,6.5,80.8,0,0,19.2,0,67.03,3.7,diligence+cavalier,36.77,8.97,0,0,3.59,30.94,42.6,13.9
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D11,gan,1,3,100,5.35,79,0,15.67,5.33,0,24.67,1.09,train,49.37,0,15.19,27.85,55.7,1.27,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D15,lon,4,9,99.67,4.41,68.56,0,0,31.44,0,19.06,2.5,train+voilier,49.27,0,0,13.66,31.22,36.59,18.54,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D21,lie,1,3,100,4.14,80,2,0,18,0,29.67,1.73,cavalier,39.43,0,7.32,29.67,36.59,25.61,0,0.81
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D23,lil,1,3,95.33,6.67,92.66,0,0,7.34,0,62.24,1.89,cavalier,36.98,0,4.91,16.23,47.17,24.91,6.79,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D17,lie,1,3,93,6.65,82.44,0,0,17.56,0,25.81,1.49,train,49.57,0,9.57,23.48,44.35,22.61,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D22,lie,1,3,92,6.78,80.07,0.36,0,19.57,0,26.45,1.49,train,50.45,0,10.81,26.13,41.89,21.17,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D24,nam,1,3,99,4.32,77.44,0.67,0,21.89,0,29.29,1.84,diligence,38.36,0,3.88,27.59,48.28,16.81,3.45,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D16,ost,1,4,99.33,3.97,49.66,0.34,0,50,0,17.79,2.23,train+train,26.17,0,0,8.05,30.2,53.02,8.05,0.67
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D18,lie,2,4,100,4.05,69,0,0,31,0,13,1.61,diligence,47.34,0,14.49,16.91,36.71,31.88,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D19,anv,1,1,100,4.27,88,0,0.67,11.33,0,45,1,train,55.68,0,35.23,35.61,29.17,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D25,anv,1,1,91.67,6.83,91.64,0,2.91,5.45,0,54.91,1,train,74.21,0,24.6,33.73,41.67,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D26,lie,1,3,94.67,6.62,81.34,1.06,0,17.61,0,26.41,1.55,train,46.58,0,6.84,27.35,44.44,20.09,0,1.28
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D29,lil,1,3,98.67,5.79,95.61,0.34,0,4.05,0,64.86,1.93,cavalier,35.92,0,4.58,23.24,42.96,22.54,6.69,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D27,anv,1,2,99.33,4.35,92.28,0,5.37,2.35,0,47.65,1.16,train,53.82,0,17.82,45.45,33.45,3.27,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Voyageur,D28,ost,1,4,98.67,4.21,43.92,1.35,0,54.73,0,11.82,2.24,train+train,20.9,0,0,8.96,32.09,52.24,3.73,2.99
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D01,gan,1,1,100,4.13,93.07,0.53,0.73,5.67,0,49.6,1.01,cavalier,63.96,0,36.04,36.25,27.64,0.07,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D02,gan,1,2,99.53,4.17,97.52,0,1.54,0.94,0,69.19,1.36,messager,36.13,0,13.53,51.3,28.64,6.52,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D12,anv,1,2,99.33,4.12,98.86,0,0.47,0.67,0,81.61,1.41,messager,40.53,0,12.36,50.92,28.85,7.88,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D13,par,2,10,99.47,4.15,42.09,0.34,20.11,37.47,0,11.8,3.03,diligence+diligence,75.04,0.16,0,0.32,17.22,41.07,39.49,1.74
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D03,gan,1,2,92.73,6.54,96.69,0.07,1.65,1.58,0,72.54,1.3,train,30.83,0,12.41,41.16,36.55,9.88,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D04,lon,3,8,100,4.12,31.87,1.4,34.07,32.67,0,9.07,2.63,train+voilier,27.05,0,0,10.42,29.66,32.26,27.66,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D07,lil,1,3,99.73,4.19,94.39,0.13,0,5.48,0,56.02,2.1,cavalier,39.25,0,2.4,21.43,50.35,18.03,7.78,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D14,ost,2,5,99.87,3.88,46.13,0,0,53.87,0,15.42,2.18,malle+diligence,42.98,0,0,4.49,18.81,63.68,12.74,0.29
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D05,lon,1,6,95.33,6.78,40,0.63,19.86,39.51,0,14.76,2.9,cavalier+voilier,21.17,0.17,0,4.48,16.52,38.55,33.22,7.06
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D08,par,1,7,100,4.17,44.6,2.2,20,33.2,0,29.87,4.02,messager+cavalier,29.2,8.83,0.71,0.71,3.42,22.08,43.59,20.66
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D10,gan,3,1,99.67,4.16,74.52,0,0.87,24.62,0,18.73,1,diligence,61.85,0,22.62,43,34.38,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D20,nam,1,1,76.47,5.29,44.55,8.81,19.7,26.94,0,1.31,1.25,diligence,83.5,0,16.83,39.22,38.89,3.43,1.63,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D06,gan,6,3,95.33,6.87,36.01,0,47.06,16.92,0,3.78,1,train,100,0,16.31,32.82,50.87,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D09,par,1,6,91.73,6.66,42.66,1.24,19.84,36.26,0,23.18,3.78,diligence+diligence,30.3,10.1,0.66,0,3.48,26.32,43.54,15.89
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D11,gan,1,3,100,5.34,91.47,0,3.13,5.4,0,43.33,1.23,train,28.94,0,10.93,29.15,50.95,8.97,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D15,lon,4,9,99.4,4.27,27.3,0.34,44.53,27.83,0,5.5,2.58,train+voilier,29.13,0,0,10.92,36.89,35.92,16.26,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D21,lie,1,3,100,4.19,90.47,1.33,0.07,8.13,0,40.6,1.86,cavalier,61,0,4.43,27.45,38.93,28.69,0,0.51
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D23,lil,1,3,95,6.82,95.09,0.28,0,4.63,0,56.91,1.95,cavalier,35.03,0,3.24,18.84,45.55,24.06,8.31,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D17,lie,1,3,92.47,6.64,72.89,0.29,20.12,6.71,0,32.44,1.68,cavalier,34.19,0,7.39,23.84,37.93,30.54,0,0.3
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D22,lie,1,3,92.07,6.67,90.37,0.51,0,9.12,0,43.01,1.75,cavalier,45.5,0,6.06,23.67,37.53,32.35,0,0.4
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D24,nam,1,3,99.27,4.22,91.94,0.2,0,7.86,0,45.4,2,cavalier,39.14,0,3.64,25.58,49.2,15.23,6.34,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D16,ost,1,4,99.6,4.14,67.94,0.2,0,31.86,0,29.85,2.45,cavalier+cavalier,18.57,0.2,0,4.91,31.73,47.05,13.65,2.46
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D18,lie,2,4,100,4.04,64.2,0,20,15.8,0,12.33,1.77,diligence,66.15,0,6.96,16.61,41.64,34.79,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D19,anv,1,1,100,4.16,96.33,0.4,0.13,3.13,0,74.73,1,cavalier,54.51,0,36.73,33.49,29.77,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D25,anv,1,1,91.6,6.58,97.31,0.29,0.58,1.82,0,79.62,1,train,43.55,0,24.68,33.86,41.46,0,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D26,lie,1,3,93.33,6.68,91.36,0.57,0,8.07,0,39.07,1.75,cavalier,45.77,0,5.28,26.65,36.75,30.85,0,0.47
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D29,lil,1,3,98.67,5.85,94.66,0.14,0,5.2,0,60.27,1.98,cavalier,37.7,0,3.78,21.17,44.26,21.67,9.12,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D27,anv,1,2,99.4,4.27,98.26,0,1.07,0.67,0,76.86,1.33,messager,33.38,0,14.81,47.37,28.87,8.94,0,0
+Bruxelles–Liège (rail) ouverte d'office en semaine 2,Tous,D28,ost,1,4,99.27,4.18,67.63,0.6,0,31.77,0,29.08,2.44,cavalier+messager,16.83,0.2,0.2,4.13,31.99,43.8,16.63,3.05
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D01,gan,1,1,100,4.14,95.33,0.33,0,4.33,0,64,1,train,53.31,0,35.54,38.33,26.13,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D02,gan,1,2,99.67,4.1,99,0,0,1,0,64.88,1.08,train,45.95,0,32.09,36.82,30.41,0.68,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D12,anv,1,2,99.67,4.18,98.66,0,0,1.34,0,75.59,1.05,train,50.85,0,32.54,35.59,31.86,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D13,par,2,10,99.33,4.09,16.44,1.34,0,82.21,0,2.35,3,diligence+diligence,84.91,0,0,1.89,18.87,41.51,33.96,3.77
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D03,gan,1,2,94,6.52,98.58,0,0,1.42,0,71.99,1.02,train,61.15,0,23.74,34.89,41.01,0.36,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D04,lon,3,8,100,4.06,31.33,3.67,0,65,0,12,2.33,train+vapeur,40,0,0,23.81,38.1,23.81,13.33,0.95
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D07,lil,1,3,99.33,4.24,93.29,0,0,6.71,0,39.6,1.71,diligence,51.44,0,6.83,32.01,46.04,11.15,3.96,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D14,ost,2,5,99.67,3.78,49.83,0,0,50.17,0,16.39,2.1,train+train,32.21,0,0,5.37,24.83,65.1,4.7,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D05,lon,1,6,96.67,6.75,35.17,1.72,0,63.1,0,11.38,2.54,train+vapeur,30.84,0,0,8.41,29.91,38.32,19.63,3.74
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D10,gan,3,1,99.67,4.1,78.6,0,0,21.4,0,40.13,1,train,70.64,0,24.68,42.98,32.34,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D20,nam,1,1,74,5.29,59.01,10.81,0,30.18,0,0.45,1.25,diligence,84.52,0,18.06,39.35,34.84,5.81,1.94,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D06,gan,6,3,96,6.97,68.75,0,0,31.25,0,7.29,1,train,100,0,12.63,30.81,56.57,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D09,par,1,6,92,6.62,22.1,1.81,0,76.09,0,8.7,3.62,diligence+diligence,39.39,12.12,1.52,0,9.09,22.73,43.94,10.61
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D15,lon,4,9,99.33,4.37,27.18,2.35,0,70.47,0,8.39,2.25,voilier+vapeur,32.95,0,0,15.91,38.64,39.77,5.68,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D21,lie,1,3,100,4.33,89,2,0,9,0,46,2.02,cavalier,69.96,0,0.37,20.15,45.79,32.23,0,1.47
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,40.07,1.59,diligence,56.32,0,7.66,28.74,38.31,19.16,6.13,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D17,lie,1,3,93.33,6.78,85,1.79,0,13.21,0,36.43,2.02,cavalier,47.33,0,0,18.52,34.57,45.68,0,1.23
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D22,lie,1,3,90.67,6.71,80.88,3.68,0,15.44,0,36.4,2.07,cavalier,52.17,0,0.43,22.61,30.43,42.61,0,3.91
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D16,ost,1,4,99.67,4.2,75.59,0,0,24.41,0,32.44,2.31,train+train,19.47,0,0,6.19,34.96,49.12,7.52,2.21
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D18,lie,2,4,100,4.19,76.33,0,0,23.67,0,12,2,diligence,82.97,0,0,10.04,42.79,47.16,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.92,0,37.2,31.06,31.74,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D25,anv,1,1,91.33,6.4,97.45,0,0,2.55,0,85.04,1,train,70.04,0,23.6,37.08,39.33,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D26,lie,1,3,89,6.6,87.27,0.75,0,11.99,0,31.46,2.01,diligence,45.53,0,0,21.7,32.77,44.68,0,0.85
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D29,lil,1,3,98.67,5.83,87.84,0,0,12.16,0,47.3,1.54,diligence,55.77,0,10.77,26.92,41.15,18.46,2.69,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Pressé,D28,ost,1,4,99.33,4.29,77.52,0.34,0,22.15,0,36.24,2.29,train+train,15.52,0.43,0,8.19,32.33,47.41,10.34,1.29
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.67,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D02,gan,1,2,99.33,4.17,99.66,0,0,0.34,0,75.5,1.54,messager,54.21,0,2.69,59.6,26.26,11.45,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D13,par,2,10,99.33,4.15,58.05,0.34,0,41.61,0,5.7,3.05,diligence+diligence,86.78,0,0,0,20.69,43.68,33.33,2.3
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D03,gan,1,2,92,6.55,99.64,0,0,0.36,0,82.97,1.53,messager,53.09,0,0.36,45.45,36.73,17.45,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D04,lon,3,8,100,4.19,22.67,0,36,41.33,0,0.33,2.93,diligence+voilier,61.76,0,0,2.94,38.24,22.06,36.76,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D07,lil,1,3,100,4.2,93.67,0.33,0,6,0,51.33,2.27,cavalier,45.04,0,0,19.15,50.35,19.86,10.64,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,16.72,2.49,malle+diligence,59.12,0,0,0.63,10.06,57.86,30.19,1.26
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D05,lon,1,6,96.67,6.98,41.03,0,0,58.97,0,6.55,3.22,cavalier+voilier,32.77,0.84,0,0,12.61,35.29,44.54,6.72
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D08,par,1,7,100,4.14,44.33,5,0,50.67,0,17.33,3.86,diligence+diligence,39.86,8.11,0.68,0.68,2.7,31.08,33.78,22.97
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.01,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D20,nam,1,1,73,5.15,75.34,10.96,0,13.7,0,5.48,1.22,diligence,87.3,0,15.87,38.1,46.03,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D06,gan,6,3,95.33,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D09,par,1,6,93.67,6.64,52.31,3.56,0,44.13,0,17.44,3.94,diligence+diligence,39.49,11.46,1.27,0,3.18,23.57,37.58,22.93
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D15,lon,4,9,99.33,4.31,19.13,0,60.07,20.81,0,0,2.96,voilier+voilier,84.21,0,0,1.75,47.37,33.33,17.54,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,37,2.01,cavalier,79.51,0,0,31.25,37.85,30.56,0,0.35
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D23,lil,1,3,92.67,6.76,96.76,0,0,3.24,0,58.63,2.2,messager,42.01,0,0,15.99,46.84,24.91,12.27,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D17,lie,1,3,92.67,6.63,98.92,0.72,0,0.36,0,45.68,2.01,cavalier,65.34,0,0,19.86,34.66,44.77,0,0.72
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D22,lie,1,3,93.33,6.66,97.14,0.36,0,2.5,0,45.71,2.01,cavalier,69.23,0,0,21.25,38.83,39.56,0,0.37
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.1,cavalier,42.05,0,1.41,22.97,49.82,16.61,9.19,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D16,ost,1,4,99.33,4.12,70.81,0,0,29.19,0,35.91,2.7,cavalier+cavalier,30.81,0,0,2.37,27.49,47.87,18.01,4.27
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D19,anv,1,1,100,4.16,98,1,0,1,0,85,1.01,cavalier,93.6,0,36.03,32.66,31.31,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D25,anv,1,1,89.33,6.5,99.25,0.75,0,0,0,77.99,1.01,cavalier,92.91,0,24.63,33.21,42.16,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D26,lie,1,3,94.67,6.53,98.24,0,0,1.76,0,41.2,2,cavalier,72.04,0,0,29.39,31.18,39.43,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D29,lil,1,3,99,5.96,95.62,0,0,4.38,0,60.61,2.24,messager,43.66,0,0.35,15.14,47.18,21.83,15.49,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.95,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.89,2.59,cavalier+cavalier,26.98,0,0.47,1.4,28.84,40.93,22.79,5.58
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62.33,1,train,46.9,0,36.55,35.86,27.59,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.94,1.34,train,40.94,0,13.42,52.01,28.52,6.04,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D12,anv,1,2,98.67,4.08,100,0,0,0,0,94.59,1.47,messager,47.3,0,9.8,55.74,25,9.46,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D03,gan,1,2,92,6.53,98.91,0,0,1.09,0,82.61,1.24,train,49.82,0,16.12,41.39,34.8,7.69,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,19.1,48.26,23.96,7.64,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D14,ost,2,5,99.33,3.87,55.37,0,0,44.63,0,18.79,2.08,train+train,27.88,0,0,7.88,21.82,65.45,4.85,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D05,lon,1,6,94.33,6.86,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,27.33,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D20,nam,1,1,74,5.26,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,4.44,1.48,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D06,gan,6,3,94.33,6.84,70.67,0,0,29.33,0,7.77,1,train,100,0,15.5,31.5,53,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.55,0,0,23.97,39.33,35.96,0,0.75
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D23,lil,1,3,94.67,6.9,92.96,0.7,0,6.34,0,60.56,1.92,cavalier,39.47,0,3.76,21.05,40.98,27.44,6.77,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D17,lie,1,3,94,6.48,81.21,1.06,0,17.73,0,25.53,2,diligence,44.83,0,0,18.1,36.21,45.26,0,0.43
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D22,lie,1,3,92,6.64,77.54,0.72,0,21.74,0,30.07,1.99,diligence,43.06,0,0,21.76,35.19,43.06,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D24,nam,1,3,99,4.22,98.65,0,0,1.35,0,57.24,2.08,cavalier,49.49,0,3.41,24.91,49.15,16.72,5.8,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D16,ost,1,4,99.67,4.14,69.9,1,0,29.1,0,30.43,2.36,train+train,16.98,1.42,0,8.96,34.91,41.04,11.32,2.36
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D18,lie,2,4,100,4.08,78.33,0,0,21.67,0,12.33,1.99,diligence,85.53,0,0.43,9.79,44.26,45.53,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D19,anv,1,1,100,4.14,100,0,0,0,0,78.67,1,train,60.67,0,35.67,33.33,31,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D25,anv,1,1,92.67,6.55,100,0,0,0,0,94.96,1,train,74.1,0,26.62,32.73,40.65,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D26,lie,1,3,94.33,6.88,74.2,2.83,0,22.97,0,22.26,2.04,diligence,46.79,0,0,17.89,35.32,44.5,0,2.29
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D29,lil,1,3,99.67,5.89,95.99,0.33,0,3.68,0,60.87,1.91,cavalier,45.83,0,4.17,21.53,42.71,26.39,5.21,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D27,anv,1,2,100,4.32,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.33,9.33,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Casanier,D28,ost,1,4,100,4.17,76,0.33,0,23.67,0,32.67,2.37,train+train,18.78,0,0,6.55,32.31,44.1,15.28,1.75
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,49,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D02,gan,1,2,99.33,4.23,99.66,0,0,0.34,0,76.51,1.58,messager,58.25,0,1.68,61.95,24.24,12.12,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.63,messager,63.3,0,1.01,59.26,26.6,13.13,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D13,par,2,10,100,4.18,61,0.33,0,38.67,0,3.33,3.06,diligence+diligence,89.67,0.54,0,0,25,42.93,28.26,3.26
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.55,messager,54.64,0,2.14,48.57,30.71,18.57,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D04,lon,3,8,100,4.08,28.33,0,34.33,37.33,0,0.67,3,diligence+voilier,58.82,0,0,0,36.47,21.18,42.35,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,51.84,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D14,ost,2,5,100,3.94,54.67,0,0,45.33,0,19.33,2.45,malle+diligence,68.29,0,0,1.83,14.63,53.05,30.49,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D05,lon,1,6,95.33,6.78,50.7,0.35,0,48.95,0,13.29,3.31,cavalier+voilier,33.56,0.68,0,0,6.85,36.3,44.52,11.64
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,22,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,26.67,34.55,20.61
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D20,nam,1,1,75.33,5.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D06,gan,6,3,96.33,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D09,par,1,6,90.67,6.83,58.46,1.1,0,40.44,0,24.26,3.88,diligence+diligence,36.42,11.73,0.62,0,1.85,20.37,48.77,16.67
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D15,lon,4,9,100,4.1,21.67,0,62,16.33,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,41.54,20,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,37.33,2,cavalier,80,0,0,28.42,39.65,31.93,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D23,lil,1,3,95.33,6.83,98.95,0,0,1.05,0,59.44,2.21,messager,40.64,0,0,14.49,50.18,22.97,12.37,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D22,lie,1,3,93.33,6.6,96.79,0,0,3.21,0,45,2,cavalier,77.12,0,0,22.14,33.95,43.91,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.64,2.17,cavalier,41.96,0,1.05,19.93,54.55,15.03,9.44,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D16,ost,1,4,100,4.23,79,0.33,0,20.67,0,36,2.65,cavalier+cavalier,31.51,0.42,0,2.52,31.09,42.44,21.43,2.1
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89.33,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,83.9,1,cavalier,93.21,0,23.4,34.72,41.89,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D26,lie,1,3,94.67,6.71,98.59,0,0,1.41,0,48.94,2,cavalier,78.93,0,0,25,34.29,40.71,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D29,lil,1,3,99.33,5.83,96.98,0,0,3.02,0,68.12,2.23,messager,40.83,0,0.35,14.53,50.17,20.42,14.53,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.53,messager,52.7,0,6.42,53.04,24.32,16.22,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Scrupuleux,D28,ost,1,4,99.33,4.21,78.52,0.67,0,20.81,0,37.58,2.73,cavalier+cavalier,27.54,0.42,0.42,1.27,27.12,38.14,27.97,4.66
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.06,0,36.51,31.95,31.54,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D02,gan,1,2,99.67,4.14,89.97,0,6.69,3.34,0,47.49,1.26,train,43.87,0,17.47,49.07,30.86,2.6,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,57.91,1.23,train,46.83,0,17.61,48.24,32.04,2.11,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D13,par,2,10,99,4.13,70.37,0,0,29.63,0,45.79,3,diligence+diligence,51.2,0,0,0.48,10.53,34.93,54.07,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D03,gan,1,2,91.33,6.54,88.69,0,7.3,4.01,0,43.8,1.14,train,55.97,0,16.87,38.68,41.56,2.88,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D04,lon,3,8,100,4.05,78.33,2,0,19.67,0,33,2.57,train+voilier,47.3,0,0,11.2,24.48,41.49,22.82,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.44,0,3.16,17.89,54.74,20,4.21,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D14,ost,2,5,100,3.88,37.33,0,0,62.67,0,9.33,2.1,train+train,35.71,0,0,12.5,30.36,52.68,4.46,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D05,lon,1,6,95.67,6.6,62.02,1.39,0,36.59,0,38.68,2.58,train+vapeur,28.57,0,0,9.34,24.73,43.96,19.23,2.75
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D08,par,1,7,100,4.17,93,0.33,0,6.67,0,91,4.26,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.07,18.93
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D10,gan,3,1,99.67,4.35,59.87,0,4.35,35.79,0,22.74,1,train,70.39,0,22.35,39.11,38.55,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D20,nam,1,1,78.67,5.31,43.22,7.2,0,49.58,0,0.85,1.2,diligence,85.71,0,21.85,41.18,31.93,3.36,1.68,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D06,gan,6,3,93.67,6.87,54.09,0,29.18,16.73,0,6.05,1,train,100,0,15.79,35.53,48.68,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D09,par,1,6,91,6.48,79.85,0,0,20.15,0,67.03,3.67,diligence+cavalier,39.45,8.26,0,0,4.13,28.9,45.87,12.84
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.33,0,29.43,0,19.73,2.5,train+voilier,49.76,0,0,13.27,29.38,38.39,18.96,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,37.28,37.28,0,1.32
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D23,lil,1,3,94.67,6.6,93.66,0,0,6.34,0,59.51,1.85,diligence,37.97,0,4.89,18.8,50.38,20.3,5.64,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D17,lie,1,3,91.67,6.62,66.91,2.18,0,30.91,0,16.36,2.02,diligence,50,0,1.05,18.42,39.47,39.47,0,1.58
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D22,lie,1,3,90.33,6.72,65.31,0.74,0,33.95,0,17.34,1.99,diligence,41.9,0,0,20.11,36.31,43.58,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D24,nam,1,3,99.33,4.32,76.51,0.67,0,22.82,0,22.82,1.87,diligence,35.65,0,3.91,25.65,47.83,18.7,3.91,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D16,ost,1,4,100,3.98,52.33,0.33,0,47.33,0,19.33,2.2,train+train,26.58,0,0,9.49,33.54,48.73,7.59,0.63
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D18,lie,2,4,100,4.05,58.33,0,0,41.67,0,7,1.99,diligence,74.86,0,0,11.43,41.14,47.43,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D19,anv,1,1,100,4.23,87.67,0,1.33,11,0,46,1,train,54.75,0,36.5,36.88,26.62,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D25,anv,1,1,93,6.9,92.83,0,2.15,5.02,0,54.48,1,train,74.9,0,23.17,35.14,41.7,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D26,lie,1,3,94.33,6.6,67.14,2.83,0,30.04,0,18.37,2.03,diligence,46.97,0,0.51,12.63,40.4,44.44,0,2.02
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.99,1.93,cavalier,37.19,0,3.86,23.16,46.32,19.3,7.37,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D27,anv,1,2,99.67,4.35,94.31,0,3.34,2.34,0,48.83,1.16,train,54.96,0,19.5,43.26,34.4,2.84,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Voyageur,D28,ost,1,4,99.67,4.24,48.83,0.67,0,50.5,0,12.71,2.18,train+train,24.32,0,0,14.19,30.41,50.68,3.38,1.35
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D01,gan,1,1,100,4.13,93.2,0.53,0.67,5.6,0,51.6,1.01,cavalier,64.01,0,35.85,36.13,27.95,0.07,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D02,gan,1,2,99.53,4.17,97.59,0,1.34,1.07,0,69.06,1.36,messager,36.31,0,13.38,51.96,28,6.66,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.13,1.4,messager,40.34,0,12.24,51.84,28.3,7.62,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D13,par,2,10,99.53,4.14,41.13,0.4,20.09,38.38,0,11.39,3.03,diligence+diligence,75.48,0.16,0,0.32,18.39,40.32,38.87,1.94
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D03,gan,1,2,92.6,6.54,97.12,0,1.44,1.44,0,72.86,1.3,train,32.77,0,11.71,41.88,36.84,9.56,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D04,lon,3,8,100,4.12,32.13,1.13,34.07,32.67,0,9.2,2.64,train+voilier,28.26,0,0,10.82,31.26,31.66,26.05,0.2
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D07,lil,1,3,99.6,4.18,94.78,0.13,0,5.09,0,56.56,2.1,cavalier,38.58,0,2.33,21.3,50,18.62,7.76,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D14,ost,2,5,99.73,3.88,50.07,0,0,49.93,0,16.11,2.26,malle+diligence,32.18,0,0,5.21,19.63,59.15,15.75,0.27
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D05,lon,1,6,95.73,6.79,37.88,0.7,19.71,41.71,0,14,2.9,cavalier+voilier,21.66,0.36,0,4.69,18.41,38.99,31.41,6.14
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D08,par,1,7,100,4.18,44.07,2.07,20,33.87,0,29.8,4.04,messager+cavalier,29.77,9.68,0.72,0.72,3.32,20.95,44.08,20.52
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D10,gan,3,1,99.8,4.16,74.88,0,0.87,24.25,0,19.24,1,diligence,61.55,0,23.46,42.46,34.08,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D20,nam,1,1,75,5.24,44.8,8.36,20.09,26.76,0,1.42,1.24,diligence,84.28,0,16.72,38.46,40.47,3.18,1.17,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D06,gan,6,3,95.13,6.89,38.54,0,46.04,15.42,0,4.2,1,train,100,0,14.55,32.36,53.09,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D09,par,1,6,91.8,6.67,42.48,1.31,19.97,36.24,0,23.38,3.79,diligence+diligence,29.35,10.45,0.66,0,3.81,24.54,44.28,16.25
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D15,lon,4,9,99.6,4.29,27.64,0.54,44.44,27.38,0,5.69,2.59,train+voilier,30.17,0,0,10.21,35.15,38.48,16.15,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D21,lie,1,3,100,4.19,87.53,1.87,0,10.6,0,34.87,2.01,cavalier,68.83,0,0.07,25.73,40.04,33.41,0,0.75
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D23,lil,1,3,94.93,6.79,94.24,0.21,0,5.55,0,55.55,1.96,cavalier,33.61,0,3.2,19.7,45.43,22.97,8.7,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D17,lie,1,3,92.93,6.64,66.43,1.15,20.01,12.41,0,24.82,2.01,cavalier,48.62,0,0.21,18.79,35.99,44.06,0,0.96
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D22,lie,1,3,91.93,6.67,83.68,1.09,0,15.23,0,35.03,2.01,cavalier,58,0,0.09,21.64,34.99,42.43,0,0.86
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D24,nam,1,3,99.2,4.21,91.6,0.2,0,8.2,0,41.47,2.01,cavalier,39.46,0,3.51,24.6,49.78,15.67,6.44,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D16,ost,1,4,99.73,4.14,69.52,0.33,0,30.15,0,30.82,2.46,cavalier+cavalier,17.51,0.38,0,5.65,32.34,45.65,13.59,2.39
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D18,lie,2,4,100,4.04,59.53,0,20,20.47,0,8.07,2,diligence,84.77,0,0.11,11.09,44.12,44.68,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D19,anv,1,1,100,4.16,96.47,0.33,0.27,2.93,0,74.8,1,cavalier,54.61,0,36.5,33.47,30.03,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D25,anv,1,1,91.07,6.58,97.66,0.22,0.44,1.68,0,79.21,1,train,43.9,0,24.31,34.55,41.14,0,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D26,lie,1,3,93.4,6.66,85.08,1.28,0,13.63,0,32.48,2.01,cavalier,55.95,0,0.08,22.07,34.46,42.48,0,0.91
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D29,lil,1,3,99.13,5.87,94.42,0.13,0,5.45,0,60.59,1.98,cavalier,37.13,0,3.77,20.13,45.59,21.34,9.17,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.35,1.33,messager,33.24,0,14.82,47.04,29.1,9.04,0,0
+Anvers–Ostende (mer) ouverte d'office en semaine 3,Tous,D28,ost,1,4,99.53,4.2,70.53,0.47,0,29,0,30.61,2.45,cavalier+messager,15.75,0.19,0.19,5.75,30.19,43.77,16.89,3.02
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D01,gan,1,1,100,4.12,95.33,0.33,0,4.33,0,62.67,1,train,52.61,0,35.89,39.37,24.74,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D02,gan,1,2,99.67,4.11,98.66,0,0,1.34,0,64.88,1.08,train,46.78,0,31.86,36.95,30.51,0.68,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D12,anv,1,2,99,4.17,98.65,0,0,1.35,0,75.42,1.05,train,51.54,0,33.11,35.15,31.74,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D13,par,2,10,99.33,4.09,16.78,1.01,0,82.21,0,2.35,3,diligence+diligence,84.91,0,0,1.89,18.87,39.62,35.85,3.77
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D03,gan,1,2,94.67,6.55,98.59,0,0,1.41,0,71.48,1.02,train,59.64,0,24.64,33.93,40.71,0.71,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D04,lon,3,8,100,4.06,31.33,4.33,0,64.33,0,10.67,2.36,train+vapeur,40.19,0.93,0,21.5,34.58,28.04,14.95,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D07,lil,1,3,99,4.26,93.27,0,0,6.73,0,41.08,1.71,diligence,50.54,0,6.86,31.77,45.49,11.55,4.33,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D14,ost,2,5,99.67,3.78,55.52,1,0,43.48,0,18.73,2.4,train+train,28.4,0,0,4.14,17.75,55.03,16.57,6.51
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D05,lon,1,6,96,6.77,37.15,2.08,0,60.76,0,11.11,2.52,train+vapeur,35.4,0.88,0,8.85,28.32,38.05,19.47,4.42
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D08,par,1,7,100,4.15,32,0.67,0,67.33,0,18,3.87,diligence+diligence,26.53,15.31,1.02,1.02,3.06,18.37,40.82,20.41
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D10,gan,3,1,99.67,4.1,78.6,0,0,21.4,0,40.13,1,train,71.06,0,24.68,42.98,32.34,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D20,nam,1,1,75.33,5.36,59.29,11.06,0,29.65,0,0,1.26,diligence,84.28,0,17.61,38.99,35.22,6.29,1.89,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D06,gan,6,3,96,6.93,70.14,0,0,29.86,0,9.38,1,train,100,0,10.89,29.7,59.41,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D09,par,1,6,91,6.62,21.98,2.2,0,75.82,0,8.42,3.64,diligence+diligence,42.42,12.12,1.52,0,10.61,21.21,42.42,12.12
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D11,gan,1,3,100,5.32,91,0,0,9,0,34,1.09,train,56.41,0,13.92,28.57,55.68,1.83,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D15,lon,4,9,99.33,4.38,26.51,2.35,0,71.14,0,9.4,2.26,voilier+vapeur,32.56,0,0,17.44,39.53,38.37,4.65,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D21,lie,1,3,100,4.32,89,1.67,0,9.33,0,46.33,2.01,cavalier,70.59,0,0.37,19.12,46.69,32.72,0,1.1
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D23,lil,1,3,98,6.91,88.1,0.34,0,11.56,0,38.44,1.58,diligence,56.15,0,7.31,28.08,37.69,21.15,5.77,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D17,lie,1,3,94,6.8,84.75,1.06,0,14.18,0,36.88,2.01,cavalier,46.69,0,0,19.01,34.71,45.45,0,0.83
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D22,lie,1,3,92.67,6.71,80.58,2.88,0,16.55,0,35.25,2.06,cavalier,53.45,0,0,25,30.17,41.81,0,3.02
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D24,nam,1,3,99.67,4.09,90.97,0,0,9.03,0,31.1,1.79,diligence,43.38,0,7.72,29.04,48.53,11.76,2.94,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D16,ost,1,4,99.67,4.17,78.26,0.67,0,21.07,0,35.45,2.42,train+train,18.64,0,0,4.66,31.36,47.46,11.86,4.66
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D18,lie,2,4,100,4.18,77,0,0,23,0,12.33,2,diligence,81.39,0,0,9.09,43.72,47.19,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D19,anv,1,1,100,4.11,97.67,0,0,2.33,0,74.67,1,train,53.24,0,37.2,32.08,30.72,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D25,anv,1,1,93.67,6.46,96.8,0.36,0,2.85,0,85.77,1,train,69.96,0,21.61,36.26,42.12,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D26,lie,1,3,89,6.59,85.02,1.87,0,13.11,0,30.71,2.03,cavalier,44.4,0,0,19.83,34.48,43.97,0,1.72
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D29,lil,1,3,98.67,5.83,87.5,0,0,12.5,0,47.64,1.54,diligence,55.98,0,10.81,28.19,40.54,17.76,2.7,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D27,anv,1,2,99.33,4.18,99.33,0,0,0.67,0,72.15,1.07,train,51.01,0,29.05,38.85,31.42,0.68,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Pressé,D28,ost,1,4,99.33,4.3,76.51,0.67,0,22.82,0,35.91,2.4,train+train,15.22,0.43,0,6.52,31.74,46.96,10.43,3.91
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D01,gan,1,1,100,4.19,96.33,1.67,0,2,0,45.33,1.02,cavalier,92.86,0,36.39,36.73,26.53,0.34,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.76,1.57,messager,56.76,0,2.7,59.12,26.69,11.49,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,89.3,1.62,messager,62.08,0,0.67,60.07,25.84,13.42,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D13,par,2,10,99.67,4.17,56.52,1,0,42.47,0,5.35,3.05,diligence+diligence,87.21,0,0,0,20.93,43.6,33.72,1.74
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D03,gan,1,2,93,6.55,99.64,0,0,0.36,0,83.51,1.51,messager,51.08,0,0.72,44.96,38.13,16.19,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D04,lon,3,8,100,4.21,23.67,0,36,40.33,0,0.33,2.94,diligence+voilier,59.15,0,0,1.41,39.44,25.35,33.8,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D07,lil,1,3,100,4.19,93.67,0.33,0,6,0,51.67,2.25,cavalier,44.68,0,0,18.44,52.48,19.15,9.93,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D14,ost,2,5,99.67,3.9,50.17,0.33,0,49.5,0,15.05,2.94,malle+diligence,49.01,0,0,0,0.66,47.02,32.45,19.87
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D05,lon,1,6,96,6.93,43.06,0.35,0,56.6,0,9.38,3.21,cavalier+voilier,33.6,1.6,0.8,0,12.8,40.8,39.2,4.8
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D08,par,1,7,100,4.18,42.33,5,0,52.67,0,17.33,3.89,diligence+diligence,39.44,7.75,0.7,0.7,2.11,28.87,36.62,23.24
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D10,gan,3,1,99.67,4.09,78.6,0,0,21.4,0,4.01,1,diligence,100,0,22.98,45.96,31.06,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D20,nam,1,1,76,5.26,75.88,10.96,0,13.16,0,5.26,1.22,diligence,87.37,0,16.67,39.39,43.43,0,0.51,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D06,gan,6,3,95.67,6.92,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D09,par,1,6,92.67,6.6,51.08,2.88,0,46.04,0,17.27,3.87,diligence+diligence,43.33,12,1.33,0,5.33,24.67,38.67,18
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D11,gan,1,3,100,5.3,94.33,0,0,5.67,0,42.33,1.36,messager,36.04,0,8.48,31.45,45.23,14.84,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D15,lon,4,9,99.33,4.32,19.8,0,60.07,20.13,0,0,2.97,voilier+voilier,83.05,0,0,1.69,47.46,33.9,16.95,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D21,lie,1,3,100,4.23,94.33,0.67,0,5,0,36.33,2.01,cavalier,80.35,0,0,31.58,36.14,31.93,0,0.35
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D23,lil,1,3,92.33,6.74,97.83,0,0,2.17,0,56.68,2.18,messager,40.96,0,0,14.39,49.82,22.51,13.28,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D17,lie,1,3,91,6.61,98.9,0.73,0,0.37,0,42.49,2.01,cavalier,61.76,0,0,20.22,35.66,43.38,0,0.74
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D22,lie,1,3,92.67,6.72,96.04,0.36,0,3.6,0,44.24,2.01,cavalier,70.52,0,0,20.9,38.06,40.67,0,0.37
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D24,nam,1,3,99,4.2,95.62,0,0,4.38,0,51.85,2.11,cavalier,42.61,0,2.11,23.24,48.59,17.25,8.8,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D16,ost,1,4,99.33,4.13,71.81,0,0,28.19,0,38.59,2.84,cavalier+cavalier,30.37,0,0,2.34,23.36,39.25,25.23,9.81
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D18,lie,2,4,100,3.93,85.67,0,0,14.33,0,7.33,2,diligence,91.83,0,0,12.45,47.86,39.69,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D19,anv,1,1,100,4.2,97.67,1,0,1.33,0,85.33,1.01,cavalier,94.26,0,35.47,33.45,31.08,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D25,anv,1,1,91,6.58,98.9,0.37,0,0.73,0,77.66,1,cavalier,92.25,0,23.99,31.37,44.65,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D26,lie,1,3,94,6.53,97.87,0,0,2.13,0,40.78,2,cavalier,74.64,0,0,29.71,30.8,39.49,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D29,lil,1,3,99.33,5.91,94.97,0,0,5.03,0,60.4,2.26,messager,44.52,0,0.35,14.49,48.06,21.55,15.55,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D27,anv,1,2,99.67,4.21,99.33,0,0,0.67,0,85.62,1.52,messager,51.52,0,5.72,53.2,26.94,14.14,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Soigneux,D28,ost,1,4,99,4.08,71.72,0.67,0,27.61,0,33.67,2.81,cavalier+messager,26.98,0,0.47,0.93,24.19,37.67,24.19,12.56
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D01,gan,1,1,100,4.05,96.67,0,0,3.33,0,61.33,1,train,47.93,0,36.21,34.48,29.31,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D02,gan,1,2,99.33,4.18,99.33,0,0,0.67,0,79.19,1.33,train,39.53,0,13.51,52.36,28.72,5.41,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D12,anv,1,2,99,4.1,100,0,0,0,0,94.28,1.46,messager,46.46,0,11.11,53.2,25.93,9.76,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D03,gan,1,2,92,6.58,98.91,0,0,1.09,0,82.97,1.26,train,46.15,0,15.38,40.66,34.8,9.16,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D04,lon,3,8,100,4.14,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D07,lil,1,3,99,4.07,96.63,0,0,3.37,0,67.34,2.17,cavalier,50.17,0,1.05,18.12,49.83,24.04,6.97,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D14,ost,2,5,99.33,3.88,58.39,0.34,0,41.28,0,20.13,2.68,train+train,25.14,0,0,5.71,20,36,24.57,13.71
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D05,lon,1,6,95,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D08,par,1,7,100,4.15,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D10,gan,3,1,100,4.01,76.33,0,0,23.67,0,27,1,train,60.26,0,24.45,42.36,33.19,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D20,nam,1,1,76,5.4,46.93,12.72,0,40.35,0,0.44,1.29,diligence,78.68,0,8.82,34.56,50,5.15,1.47,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D06,gan,6,3,94,6.85,68.79,0,0,31.21,0,6.74,1,train,100,0,16.49,32.47,51.03,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D09,par,1,6,92,6.71,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D11,gan,1,3,100,5.4,99.33,0,0,0.67,0,68.33,1.19,train,50.34,0,12.42,25.84,51.68,10.07,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D15,lon,4,9,99.67,4.23,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D21,lie,1,3,100,4.09,85.33,3,0,11.67,0,31.67,2.02,cavalier,61.13,0,0,24.91,38.49,35.85,0,0.75
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D23,lil,1,3,96,6.94,93.4,0.69,0,5.9,0,61.46,1.89,cavalier,40.59,0,3.32,22.88,40.22,26.2,7.38,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D17,lie,1,3,95,6.54,79.3,1.05,0,19.65,0,28.77,2,diligence,47.6,0,0,21.83,35.37,42.36,0,0.44
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D22,lie,1,3,92.67,6.6,79.86,0.36,0,19.78,0,28.42,2,diligence,44.84,0,0,22.87,33.18,43.5,0,0.45
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D24,nam,1,3,99.33,4.27,97.65,0,0,2.35,0,55.7,2.09,cavalier,50.17,0,3.44,25.09,47.08,17.87,6.53,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D16,ost,1,4,99.67,4.2,69.23,2.01,0,28.76,0,32.11,2.6,train+train,16.9,0.94,0,7.98,27.23,38.03,18.31,7.51
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D18,lie,2,4,100,4.13,80,0,0,20,0,10.67,2,diligence,84.58,0,0.42,9.58,42.08,47.92,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D19,anv,1,1,100,4.16,100,0,0,0,0,79.67,1,train,62.33,0,35,35,30,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D25,anv,1,1,92.33,6.6,100,0,0,0,0,94.58,1,train,72.92,0,24.55,33.21,42.24,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D26,lie,1,3,93,6.87,73.84,2.87,0,23.3,0,20.79,2.03,diligence,49.07,0,0,21.03,33.64,43.46,0,1.87
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D29,lil,1,3,99.67,5.8,96.99,0,0,3.01,0,61.2,1.9,cavalier,44.83,0,4.48,22.07,42.07,26.21,5.17,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D27,anv,1,2,100,4.36,100,0,0,0,0,91,1.36,train,43.33,0,16,46.67,29.33,8,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Casanier,D28,ost,1,4,100,4.18,78,0.67,0,21.33,0,36.33,2.61,train+train,18.22,0,0,4.66,28.39,38.56,21.19,7.2
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D01,gan,1,1,100,4.12,98.33,1,0,0.67,0,49.67,1.01,cavalier,94.63,0,36.91,36.24,26.85,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D02,gan,1,2,99.33,4.23,99.66,0,0,0.34,0,75.84,1.6,messager,60.27,0,1.68,61.28,24.58,12.46,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D12,anv,1,2,99.33,4.07,99.66,0,0,0.34,0,89.93,1.62,messager,62.29,0,1.01,58.92,26.6,13.47,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D13,par,2,10,99.33,4.15,60.4,0.34,0,39.26,0,3.69,3.03,diligence+diligence,91.71,0,0,0,27.07,42.54,29.28,1.1
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D03,gan,1,2,94,6.57,99.65,0,0,0.35,0,82.27,1.5,messager,49.82,0,2.85,47.69,32.03,17.44,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D04,lon,3,8,100,4.09,27.33,0,32.67,40,0,0.33,2.99,diligence+voilier,59.76,0,0,1.22,35.37,23.17,40.24,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D07,lil,1,3,99.33,4.23,94.97,0.34,0,4.7,0,48.99,2.26,cavalier,42.61,0,0.7,17.25,52.46,16.9,12.68,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D14,ost,2,5,100,3.91,52.33,0.33,0,47.33,0,15.33,3.09,malle+diligence,42.41,0,0,0,4.43,40.51,29.11,25.95
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D05,lon,1,6,95.33,6.78,50,0,0,50,0,13.29,3.29,cavalier+voilier,34.97,1.4,0,0,6.99,35.66,45.45,10.49
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D08,par,1,7,100,4.25,50,3.33,0,46.67,0,20.67,3.94,diligence+diligence,32.5,10,1.25,1.25,8.12,23.12,35.62,20.62
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D10,gan,3,1,100,4.22,80.33,0,0,19.67,0,1.67,1,diligence,100,0,24.9,39.83,35.27,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D20,nam,1,1,77,5.29,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D06,gan,6,3,95,6.86,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D09,par,1,6,91.67,6.76,61.45,0.73,0,37.82,0,26.55,3.73,diligence+diligence,38.6,8.77,0.58,0,3.51,22.81,45.61,18.71
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D11,gan,1,3,100,5.36,95,0,0,5,0,45,1.37,messager,36.84,0,5.96,28.42,51.23,14.39,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D15,lon,4,9,100,4.15,23.67,0,61,15.33,0,0.33,2.96,voilier+voilier,83.1,0,0,0,39.44,42.25,18.31,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D21,lie,1,3,100,4.13,94.33,0,0,5.67,0,37,2,cavalier,78.8,0,0,26.86,39.93,33.22,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D23,lil,1,3,94.33,6.75,98.94,0,0,1.06,0,61.13,2.2,messager,42.14,0,0,16.07,49.29,22.86,11.79,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D17,lie,1,3,91.67,6.63,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D22,lie,1,3,91.67,6.57,97.09,0,0,2.91,0,46.18,2,cavalier,74.53,0,0,22.1,34.83,43.07,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D24,nam,1,3,99.33,4.18,95.97,0,0,4.03,0,47.65,2.18,cavalier,42.66,0,0.7,20.63,54.2,16.08,8.39,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D16,ost,1,4,99,4.22,79.12,0.67,0,20.2,0,41.75,2.81,cavalier+cavalier,33.33,0.84,0,2.53,25.74,35.86,28.69,6.33
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D18,lie,2,4,100,3.96,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D19,anv,1,1,100,4.2,99.33,0.67,0,0,0,89,1.01,cavalier,93.33,0,35.67,35.33,29,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D25,anv,1,1,90.67,6.61,99.26,0.37,0,0.37,0,82.72,1,cavalier,94.1,0,24.35,32.1,43.54,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D26,lie,1,3,93.67,6.68,99.29,0,0,0.71,0,48.4,2,cavalier,79.57,0,0,26.16,34.77,39.07,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D29,lil,1,3,99,5.74,96.97,0,0,3.03,0,67,2.25,messager,42.71,0,0.35,15.28,49.31,21.18,13.89,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D27,anv,1,2,98.67,4.31,100,0,0,0,0,88.18,1.5,messager,50.34,0,5.74,55.74,23.99,14.53,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Scrupuleux,D28,ost,1,4,100,4.21,78.67,0.67,0,20.67,0,40,2.91,cavalier+cavalier,27.73,0.42,0.42,0.84,22.27,36.97,28.57,10.5
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D01,gan,1,1,100,4.11,81,0,3.33,15.67,0,36.67,1,train,45.68,0,36.21,32.51,31.28,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D02,gan,1,2,99.67,4.15,89.97,0,6.69,3.34,0,47.49,1.26,train,42.38,0,17.47,49.07,30.86,2.6,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D12,anv,1,2,99,4.04,95.29,0,2.69,2.02,0,56.57,1.23,train,46.64,0,17.31,49.12,31.8,1.77,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D13,par,2,10,99,4.15,72.73,0,0,27.27,0,47.47,2.99,diligence+diligence,51.85,0,0,0.46,11.11,35.65,52.78,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D03,gan,1,2,91.33,6.55,88.69,0,7.3,4.01,0,44.53,1.14,train,55.97,0,17.28,37.86,41.15,3.7,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D04,lon,3,8,100,4.05,79,2,0,19,0,34.67,2.57,train+voilier,47.33,0,0,11.11,25.1,40.74,22.63,0.41
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D07,lil,1,3,100,4.16,94.67,0,0,5.33,0,73.33,2.1,cavalier,36.27,0,3.52,17.61,53.87,20.77,4.23,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D14,ost,2,5,100,3.89,40.33,0,0,59.67,0,8.33,2.45,train+train,35.54,0,0,9.09,20.66,49.59,14.88,5.79
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D05,lon,1,6,95,6.57,62.11,1.4,0,36.49,0,37.19,2.56,train+vapeur,29.28,0,0,10.5,25.41,41.44,19.89,2.76
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D08,par,1,7,100,4.14,93.67,0.67,0,5.67,0,91.33,4.25,messager+cavalier,46.29,9.54,0,0.35,2.47,13.43,55.83,18.37
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D10,gan,3,1,99.67,4.37,59.53,0,5.35,35.12,0,22.74,1,train,70.79,0,23.03,37.64,39.33,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D20,nam,1,1,78.67,5.34,44.49,5.93,0,49.58,0,0.85,1.15,diligence,88.24,0,22.69,41.18,32.77,2.52,0.84,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D06,gan,6,3,92.33,6.81,53.43,0,31.41,15.16,0,6.5,1,train,100,0,16.22,34.46,49.32,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D09,par,1,6,91.33,6.47,79.93,0,0,20.07,0,66.79,3.7,diligence+cavalier,39.27,8.68,0,0,3.2,27.4,47.03,13.7
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D11,gan,1,3,100,5.37,83,0,12,5,0,25.67,1.1,train,59.84,0,14.86,26.51,56.22,2.41,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D15,lon,4,9,99.33,4.41,70.13,0.34,0,29.53,0,20.47,2.51,train+voilier,50.95,0,0,10.95,31.9,37.14,20,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22,2.03,cavalier,51.32,0,0,24.56,36.84,37.28,0,1.32
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D23,lil,1,3,94.67,6.61,94.37,0,0,5.63,0,60.21,1.85,diligence,38.06,0,4.48,19.78,50,20.52,5.22,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D17,lie,1,3,93,6.66,67.38,1.79,0,30.82,0,15.41,2.02,diligence,48.19,0,0.52,18.13,37.82,41.97,0,1.55
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D22,lie,1,3,91,6.7,63,1.1,0,35.9,0,15.38,1.99,diligence,44.57,0,0,21.14,37.71,41.14,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D24,nam,1,3,99.33,4.33,77.52,0.67,0,21.81,0,21.48,1.86,diligence,36.48,0,3.86,24.46,49.79,18.45,3.43,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D16,ost,1,4,99.67,3.97,54.85,0.67,0,44.48,0,19.73,2.43,train+train,24.7,0,0,7.83,28.92,43.37,15.06,4.82
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D18,lie,2,4,100,4.07,60,0,0,40,0,7,2,diligence,73.33,0,0,11.11,38.89,50,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D19,anv,1,1,100,4.24,88,0,1.33,10.67,0,46,1,train,54.17,0,36.74,36.74,26.52,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D25,anv,1,1,92,6.84,92.03,0,2.54,5.43,0,55.8,1,train,74.8,0,23.62,35.04,41.34,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D26,lie,1,3,94,6.62,66.31,2.48,0,31.21,0,18.44,2.04,diligence,45.36,0,0.52,14.43,39.69,43.3,0,2.06
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D29,lil,1,3,98.33,5.83,95.25,0,0,4.75,0,65.76,1.94,cavalier,36.65,0,3.2,22.42,46.26,19.57,8.54,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D27,anv,1,2,99.67,4.35,94.31,0,3.34,2.34,0,48.16,1.16,train,54.26,0,18.44,43.62,34.75,3.19,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Voyageur,D28,ost,1,4,99.67,4.23,50.84,0.67,0,48.49,0,14.05,2.41,train+train,24.03,0,0,9.74,27.92,48.05,9.74,4.55
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D01,gan,1,1,100,4.12,93.53,0.6,0.67,5.2,0,51.13,1.01,cavalier,64.59,0,36.33,35.98,27.62,0.07,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D02,gan,1,2,99.4,4.16,97.45,0,1.34,1.21,0,68.61,1.37,messager,37.03,0,13.35,51.82,28.22,6.61,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D12,anv,1,2,99.2,4.11,98.66,0,0.54,0.81,0,81.12,1.4,messager,39.99,0,12.53,51.36,28.34,7.77,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D13,par,2,10,99.47,4.15,41.22,0.47,20.11,38.2,0,11.73,3.02,diligence+diligence,76.05,0,0,0.32,19.13,40.19,39.23,1.13
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D03,gan,1,2,93,6.56,97.13,0,1.43,1.43,0,73.05,1.29,train,31.66,0,12.03,41.11,37.27,9.59,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D04,lon,3,8,100,4.11,32.27,1.27,33.73,32.73,0,9.2,2.65,train+voilier,28.83,0.2,0,10.34,30.82,33,25.45,0.2
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D07,lil,1,3,99.47,4.18,94.64,0.13,0,5.23,0,56.5,2.1,cavalier,38.97,0,2.4,20.58,50.85,18.53,7.64,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D14,ost,2,5,99.73,3.87,51.34,0.4,0,48.26,0,15.51,2.72,malle+diligence,21.32,0,0,3.62,12.66,45.35,23.77,14.6
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D05,lon,1,6,95.47,6.78,38.48,0.77,19.9,40.85,0,14.18,2.88,cavalier+voilier,22.24,0.89,0.18,5.16,18.51,39.15,30.6,5.52
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D08,par,1,7,100,4.17,43.6,1.93,20,34.47,0,29.47,4.05,messager+cavalier,30.16,10.1,0.59,0.73,3.81,19.62,44.95,20.2
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D10,gan,3,1,99.8,4.16,74.68,0,1.07,24.25,0,19.1,1,diligence,61.45,0,24.06,41.95,33.99,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D20,nam,1,1,76.6,5.33,45.17,8.09,20.1,26.63,0,1.31,1.23,diligence,84.8,0,16.34,38.56,40.69,3.27,1.14,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D06,gan,6,3,94.6,6.87,38.34,0,46.44,15.22,0,4.51,1,train,100,0,14.34,31.99,53.68,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D09,par,1,6,91.73,6.63,42.88,1.16,20.06,35.9,0,23.76,3.75,diligence+diligence,31.02,9.9,0.66,0,4.62,24.75,44.06,16.01
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D11,gan,1,3,100,5.35,92.53,0,2.4,5.07,0,43.07,1.23,train,32.64,0,11.02,28.17,51.87,8.93,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D15,lon,4,9,99.53,4.29,28,0.54,44.27,27.19,0,6.03,2.6,train+voilier,30.28,0,0,9.15,36.85,37.79,16.2,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D21,lie,1,3,100,4.18,87.13,1.73,0,11.13,0,34.67,2.01,cavalier,69.24,0,0.08,25.51,39.68,34.06,0,0.68
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D23,lil,1,3,95.07,6.79,94.46,0.21,0,5.33,0,55.47,1.95,diligence,34.07,0,2.96,20.15,45.48,22.67,8.74,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D17,lie,1,3,92.93,6.65,66.21,0.93,19.73,13.13,0,24.75,2.01,cavalier,46.79,0,0.11,19.87,35.79,43.38,0,0.85
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D22,lie,1,3,92.13,6.66,83.36,0.94,0,15.7,0,33.94,2.01,cavalier,57.51,0,0,22.4,34.76,42.06,0,0.77
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D24,nam,1,3,99.33,4.21,91.54,0.13,0,8.32,0,41.54,2.02,cavalier,39.9,0,3.51,24.45,49.63,16.25,6.15,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D16,ost,1,4,99.47,4.14,70.64,0.8,0,28.55,0,33.51,2.63,cavalier+cavalier,17.35,0.38,0,4.88,27.3,40.71,20.08,6.66
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D18,lie,2,4,100,4.05,60.53,0,20,19.47,0,7.47,2,diligence,83.59,0,0.11,10.57,43.5,45.81,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D19,anv,1,1,100,4.18,96.53,0.33,0.27,2.87,0,74.93,1,cavalier,54.92,0,35.99,34.48,29.53,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D25,anv,1,1,91.93,6.62,97.39,0.22,0.51,1.89,0,79.33,1,train,43.31,0,23.63,33.58,42.79,0,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D26,lie,1,3,92.73,6.66,84.47,1.44,0,14.09,0,31.85,2.02,cavalier,56.82,0,0.08,22.93,34.39,41.59,0,1
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D29,lil,1,3,99,5.82,94.34,0,0,5.66,0,60.4,1.99,cavalier,36.33,0,3.71,20.34,45.32,21.34,9.28,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D27,anv,1,2,99.47,4.28,98.59,0,0.67,0.74,0,77.01,1.32,messager,32.43,0,14.96,47.65,29.23,8.16,0,0
+Gand–Ostende (mer) ouverte d'office en semaine 1,Tous,D28,ost,1,4,99.6,4.2,71.15,0.67,0,28.18,0,31.99,2.64,cavalier+messager,16.12,0.19,0.19,4.19,26.84,41.19,19.48,7.92

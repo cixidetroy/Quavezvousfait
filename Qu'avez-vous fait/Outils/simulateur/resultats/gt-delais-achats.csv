@@ -1,0 +1,465 @@
+﻿reglage,robot,achat,pct_parties
+A · Aujourd'hui,Pressé,Entretien optimisé,52.67
+A · Aujourd'hui,Pressé,Capacité augmentée,52
+A · Aujourd'hui,Pressé,Combustion améliorée,52
+A · Aujourd'hui,Pressé,Vitesse améliorée,47
+A · Aujourd'hui,Pressé,Le ramoneur,41.33
+A · Aujourd'hui,Pressé,Express,37.67
+A · Aujourd'hui,Pressé,Réquisition,36
+A · Aujourd'hui,Pressé,Raccourci,35
+A · Aujourd'hui,Pressé,Billet de groupe,34.33
+A · Aujourd'hui,Pressé,Télégraphe,33
+A · Aujourd'hui,Pressé,Charbon rationné,30.33
+A · Aujourd'hui,Pressé,Exclusivité ferroviaire,3.67
+A · Aujourd'hui,Pressé,Contrat de charbon,3
+A · Aujourd'hui,Pressé,Chaudière neuve,1.67
+A · Aujourd'hui,Pressé,Boussole marine,1.33
+A · Aujourd'hui,Pressé,Wagon supplémentaire,0.33
+A · Aujourd'hui,Soigneux,Entretien optimisé,63.33
+A · Aujourd'hui,Soigneux,Capacité augmentée,60.33
+A · Aujourd'hui,Soigneux,Télégraphe,38
+A · Aujourd'hui,Soigneux,Express,36.67
+A · Aujourd'hui,Soigneux,Billet de groupe,35
+A · Aujourd'hui,Soigneux,Charbon rationné,33.67
+A · Aujourd'hui,Soigneux,Raccourci,31.33
+A · Aujourd'hui,Soigneux,Réquisition,31.33
+A · Aujourd'hui,Soigneux,Ligne Anvers–Ostende,8.33
+A · Aujourd'hui,Soigneux,Chronomètre de poche,4.33
+A · Aujourd'hui,Soigneux,Balance du comptable,3.67
+A · Aujourd'hui,Soigneux,Fougère en pot,3.33
+A · Aujourd'hui,Soigneux,Boussole marine,3.33
+A · Aujourd'hui,Soigneux,Pièce porte-bonheur,2.67
+A · Aujourd'hui,Soigneux,Brosse de ramoneur,1.33
+A · Aujourd'hui,Soigneux,Indicateur des horaires,1.33
+A · Aujourd'hui,Soigneux,Courrier de la veille,1
+A · Aujourd'hui,Soigneux,Grand tiroir,0.67
+A · Aujourd'hui,Soigneux,Carnet de groupe,0.67
+A · Aujourd'hui,Soigneux,Caisse en fer,0.67
+A · Aujourd'hui,Soigneux,Harnais renforcé,0.67
+A · Aujourd'hui,Casanier,Entretien optimisé,54.33
+A · Aujourd'hui,Casanier,Capacité augmentée,50.67
+A · Aujourd'hui,Casanier,Combustion améliorée,50
+A · Aujourd'hui,Casanier,Vitesse améliorée,48
+A · Aujourd'hui,Casanier,Télégraphe,37
+A · Aujourd'hui,Casanier,Billet de groupe,33
+A · Aujourd'hui,Casanier,Réquisition,32.33
+A · Aujourd'hui,Casanier,Raccourci,31.33
+A · Aujourd'hui,Casanier,Express,28.33
+A · Aujourd'hui,Casanier,Charbon rationné,28.33
+A · Aujourd'hui,Casanier,Le ramoneur,7.67
+A · Aujourd'hui,Casanier,Contrat de charbon,2.67
+A · Aujourd'hui,Casanier,Exclusivité ferroviaire,1.33
+A · Aujourd'hui,Casanier,Boussole marine,0.67
+A · Aujourd'hui,Casanier,Chaudière neuve,0.33
+A · Aujourd'hui,Casanier,Wagon supplémentaire,0.33
+A · Aujourd'hui,Scrupuleux,Capacité augmentée,62.33
+A · Aujourd'hui,Scrupuleux,Entretien optimisé,58.33
+A · Aujourd'hui,Scrupuleux,Réquisition,37.33
+A · Aujourd'hui,Scrupuleux,Billet de groupe,36
+A · Aujourd'hui,Scrupuleux,Express,34.67
+A · Aujourd'hui,Scrupuleux,Télégraphe,34.67
+A · Aujourd'hui,Scrupuleux,Raccourci,34.33
+A · Aujourd'hui,Scrupuleux,Charbon rationné,32
+A · Aujourd'hui,Scrupuleux,Ligne Anvers–Ostende,8.67
+A · Aujourd'hui,Scrupuleux,Chronomètre de poche,3
+A · Aujourd'hui,Scrupuleux,Pièce porte-bonheur,2.67
+A · Aujourd'hui,Scrupuleux,Fougère en pot,2.67
+A · Aujourd'hui,Scrupuleux,Balance du comptable,2
+A · Aujourd'hui,Scrupuleux,Boussole marine,2
+A · Aujourd'hui,Scrupuleux,Courrier de la veille,1.33
+A · Aujourd'hui,Scrupuleux,Indicateur des horaires,1.33
+A · Aujourd'hui,Scrupuleux,Brosse de ramoneur,0.67
+A · Aujourd'hui,Scrupuleux,Caisse en fer,0.67
+A · Aujourd'hui,Scrupuleux,Grand tiroir,0.33
+A · Aujourd'hui,Voyageur,Le ramoneur,70.67
+A · Aujourd'hui,Voyageur,Entretien optimisé,59
+A · Aujourd'hui,Voyageur,Combustion améliorée,58
+A · Aujourd'hui,Voyageur,Vitesse améliorée,55
+A · Aujourd'hui,Voyageur,Capacité augmentée,50.67
+A · Aujourd'hui,Voyageur,Billet de groupe,48.33
+A · Aujourd'hui,Voyageur,Express,42.33
+A · Aujourd'hui,Voyageur,Télégraphe,39
+A · Aujourd'hui,Voyageur,Réquisition,37
+A · Aujourd'hui,Voyageur,Raccourci,36.67
+A · Aujourd'hui,Voyageur,Charbon rationné,35
+A · Aujourd'hui,Voyageur,Contrat de charbon,6.33
+A · Aujourd'hui,Voyageur,Exclusivité ferroviaire,3.67
+A · Aujourd'hui,Voyageur,Wagon supplémentaire,2.67
+A · Aujourd'hui,Voyageur,Chaudière neuve,2.33
+A · Aujourd'hui,Voyageur,Boussole marine,2
+A · Aujourd'hui,Voyageur,Ligne Anvers–Ostende,2
+A · Aujourd'hui,Voyageur,Caisse en fer,0.67
+A · Aujourd'hui,Voyageur,Carnet de groupe,0.33
+B · Un jour de plus,Pressé,Combustion améliorée,60
+B · Un jour de plus,Pressé,Entretien optimisé,53
+B · Un jour de plus,Pressé,Capacité augmentée,52
+B · Un jour de plus,Pressé,Vitesse améliorée,47.33
+B · Un jour de plus,Pressé,Le ramoneur,46.33
+B · Un jour de plus,Pressé,Télégraphe,39
+B · Un jour de plus,Pressé,Raccourci,39
+B · Un jour de plus,Pressé,Billet de groupe,37.67
+B · Un jour de plus,Pressé,Réquisition,37
+B · Un jour de plus,Pressé,Express,33.33
+B · Un jour de plus,Pressé,Charbon rationné,30.33
+B · Un jour de plus,Pressé,Contrat de charbon,4.67
+B · Un jour de plus,Pressé,Exclusivité ferroviaire,4.33
+B · Un jour de plus,Pressé,Chaudière neuve,3.33
+B · Un jour de plus,Pressé,Wagon supplémentaire,2
+B · Un jour de plus,Pressé,Boussole marine,1.33
+B · Un jour de plus,Pressé,Ligne Anvers–Ostende,1
+B · Un jour de plus,Soigneux,Entretien optimisé,68.33
+B · Un jour de plus,Soigneux,Capacité augmentée,60
+B · Un jour de plus,Soigneux,Billet de groupe,43
+B · Un jour de plus,Soigneux,Télégraphe,39.67
+B · Un jour de plus,Soigneux,Raccourci,36
+B · Un jour de plus,Soigneux,Charbon rationné,35.67
+B · Un jour de plus,Soigneux,Réquisition,33.67
+B · Un jour de plus,Soigneux,Express,32.67
+B · Un jour de plus,Soigneux,Ligne Anvers–Ostende,10.67
+B · Un jour de plus,Soigneux,Balance du comptable,5.33
+B · Un jour de plus,Soigneux,Fougère en pot,5
+B · Un jour de plus,Soigneux,Boussole marine,4.33
+B · Un jour de plus,Soigneux,Chronomètre de poche,4.33
+B · Un jour de plus,Soigneux,Brosse de ramoneur,4
+B · Un jour de plus,Soigneux,Courrier de la veille,3.67
+B · Un jour de plus,Soigneux,Pièce porte-bonheur,2.67
+B · Un jour de plus,Soigneux,Harnais renforcé,1.33
+B · Un jour de plus,Soigneux,Indicateur des horaires,1.33
+B · Un jour de plus,Soigneux,Grand tiroir,1
+B · Un jour de plus,Soigneux,Carnet de groupe,0.67
+B · Un jour de plus,Casanier,Entretien optimisé,53.67
+B · Un jour de plus,Casanier,Capacité augmentée,52.67
+B · Un jour de plus,Casanier,Vitesse améliorée,51.33
+B · Un jour de plus,Casanier,Combustion améliorée,51
+B · Un jour de plus,Casanier,Télégraphe,38.67
+B · Un jour de plus,Casanier,Billet de groupe,35.33
+B · Un jour de plus,Casanier,Réquisition,33.33
+B · Un jour de plus,Casanier,Express,32.67
+B · Un jour de plus,Casanier,Raccourci,32.67
+B · Un jour de plus,Casanier,Charbon rationné,30
+B · Un jour de plus,Casanier,Le ramoneur,9.67
+B · Un jour de plus,Casanier,Contrat de charbon,3.33
+B · Un jour de plus,Casanier,Exclusivité ferroviaire,1.33
+B · Un jour de plus,Casanier,Boussole marine,1
+B · Un jour de plus,Casanier,Wagon supplémentaire,0.67
+B · Un jour de plus,Casanier,Chaudière neuve,0.67
+B · Un jour de plus,Scrupuleux,Capacité augmentée,63.67
+B · Un jour de plus,Scrupuleux,Entretien optimisé,60
+B · Un jour de plus,Scrupuleux,Télégraphe,39
+B · Un jour de plus,Scrupuleux,Billet de groupe,38.33
+B · Un jour de plus,Scrupuleux,Charbon rationné,37.67
+B · Un jour de plus,Scrupuleux,Express,35.67
+B · Un jour de plus,Scrupuleux,Raccourci,34.67
+B · Un jour de plus,Scrupuleux,Réquisition,33.33
+B · Un jour de plus,Scrupuleux,Ligne Anvers–Ostende,9.33
+B · Un jour de plus,Scrupuleux,Fougère en pot,5.67
+B · Un jour de plus,Scrupuleux,Balance du comptable,5
+B · Un jour de plus,Scrupuleux,Brosse de ramoneur,3.67
+B · Un jour de plus,Scrupuleux,Chronomètre de poche,3
+B · Un jour de plus,Scrupuleux,Pièce porte-bonheur,2.67
+B · Un jour de plus,Scrupuleux,Boussole marine,2.33
+B · Un jour de plus,Scrupuleux,Courrier de la veille,1.67
+B · Un jour de plus,Scrupuleux,Grand tiroir,1.33
+B · Un jour de plus,Scrupuleux,Harnais renforcé,0.67
+B · Un jour de plus,Scrupuleux,Caisse en fer,0.67
+B · Un jour de plus,Scrupuleux,Indicateur des horaires,0.67
+B · Un jour de plus,Voyageur,Le ramoneur,79
+B · Un jour de plus,Voyageur,Capacité augmentée,58.67
+B · Un jour de plus,Voyageur,Combustion améliorée,57.67
+B · Un jour de plus,Voyageur,Vitesse améliorée,56.67
+B · Un jour de plus,Voyageur,Entretien optimisé,54
+B · Un jour de plus,Voyageur,Billet de groupe,49
+B · Un jour de plus,Voyageur,Raccourci,44.67
+B · Un jour de plus,Voyageur,Express,40
+B · Un jour de plus,Voyageur,Télégraphe,39.67
+B · Un jour de plus,Voyageur,Charbon rationné,38
+B · Un jour de plus,Voyageur,Réquisition,32
+B · Un jour de plus,Voyageur,Contrat de charbon,10
+B · Un jour de plus,Voyageur,Exclusivité ferroviaire,5.33
+B · Un jour de plus,Voyageur,Chaudière neuve,4.67
+B · Un jour de plus,Voyageur,Wagon supplémentaire,4
+B · Un jour de plus,Voyageur,Ligne Anvers–Ostende,3
+B · Un jour de plus,Voyageur,Boussole marine,1.33
+C · Selon la distance,Pressé,Combustion améliorée,59
+C · Selon la distance,Pressé,Capacité augmentée,52
+C · Selon la distance,Pressé,Entretien optimisé,51.33
+C · Selon la distance,Pressé,Le ramoneur,47.67
+C · Selon la distance,Pressé,Vitesse améliorée,47
+C · Selon la distance,Pressé,Télégraphe,39.33
+C · Selon la distance,Pressé,Réquisition,36.67
+C · Selon la distance,Pressé,Billet de groupe,35.33
+C · Selon la distance,Pressé,Charbon rationné,35
+C · Selon la distance,Pressé,Raccourci,34.67
+C · Selon la distance,Pressé,Express,33.33
+C · Selon la distance,Pressé,Contrat de charbon,3.67
+C · Selon la distance,Pressé,Exclusivité ferroviaire,2.33
+C · Selon la distance,Pressé,Ligne Anvers–Ostende,1.67
+C · Selon la distance,Pressé,Boussole marine,1.67
+C · Selon la distance,Pressé,Wagon supplémentaire,1.33
+C · Selon la distance,Pressé,Chaudière neuve,1.33
+C · Selon la distance,Pressé,Caisse en fer,0.67
+C · Selon la distance,Soigneux,Capacité augmentée,63.67
+C · Selon la distance,Soigneux,Entretien optimisé,63
+C · Selon la distance,Soigneux,Télégraphe,40
+C · Selon la distance,Soigneux,Billet de groupe,39.67
+C · Selon la distance,Soigneux,Express,37.67
+C · Selon la distance,Soigneux,Charbon rationné,37.67
+C · Selon la distance,Soigneux,Réquisition,35.33
+C · Selon la distance,Soigneux,Raccourci,32.67
+C · Selon la distance,Soigneux,Ligne Anvers–Ostende,13.67
+C · Selon la distance,Soigneux,Brosse de ramoneur,5.67
+C · Selon la distance,Soigneux,Balance du comptable,5.67
+C · Selon la distance,Soigneux,Fougère en pot,4.67
+C · Selon la distance,Soigneux,Boussole marine,3.67
+C · Selon la distance,Soigneux,Chronomètre de poche,3
+C · Selon la distance,Soigneux,Courrier de la veille,2.67
+C · Selon la distance,Soigneux,Harnais renforcé,2.33
+C · Selon la distance,Soigneux,Caisse en fer,1.67
+C · Selon la distance,Soigneux,Indicateur des horaires,1.33
+C · Selon la distance,Soigneux,Grand tiroir,1
+C · Selon la distance,Soigneux,Pièce porte-bonheur,0.33
+C · Selon la distance,Soigneux,Carnet de groupe,0.33
+C · Selon la distance,Casanier,Combustion améliorée,52.33
+C · Selon la distance,Casanier,Vitesse améliorée,52.33
+C · Selon la distance,Casanier,Capacité augmentée,51.67
+C · Selon la distance,Casanier,Entretien optimisé,50.67
+C · Selon la distance,Casanier,Télégraphe,40.33
+C · Selon la distance,Casanier,Réquisition,35
+C · Selon la distance,Casanier,Billet de groupe,33.33
+C · Selon la distance,Casanier,Express,32.67
+C · Selon la distance,Casanier,Charbon rationné,30.67
+C · Selon la distance,Casanier,Raccourci,30.33
+C · Selon la distance,Casanier,Le ramoneur,10
+C · Selon la distance,Casanier,Exclusivité ferroviaire,2
+C · Selon la distance,Casanier,Contrat de charbon,1.67
+C · Selon la distance,Casanier,Chaudière neuve,0.67
+C · Selon la distance,Casanier,Boussole marine,0.67
+C · Selon la distance,Casanier,Wagon supplémentaire,0.33
+C · Selon la distance,Scrupuleux,Entretien optimisé,67
+C · Selon la distance,Scrupuleux,Capacité augmentée,58
+C · Selon la distance,Scrupuleux,Télégraphe,41
+C · Selon la distance,Scrupuleux,Raccourci,38.33
+C · Selon la distance,Scrupuleux,Réquisition,38
+C · Selon la distance,Scrupuleux,Express,36.67
+C · Selon la distance,Scrupuleux,Billet de groupe,33.67
+C · Selon la distance,Scrupuleux,Charbon rationné,32
+C · Selon la distance,Scrupuleux,Ligne Anvers–Ostende,12
+C · Selon la distance,Scrupuleux,Balance du comptable,5
+C · Selon la distance,Scrupuleux,Fougère en pot,4.67
+C · Selon la distance,Scrupuleux,Brosse de ramoneur,3.33
+C · Selon la distance,Scrupuleux,Courrier de la veille,3
+C · Selon la distance,Scrupuleux,Chronomètre de poche,3
+C · Selon la distance,Scrupuleux,Boussole marine,2.67
+C · Selon la distance,Scrupuleux,Pièce porte-bonheur,2.33
+C · Selon la distance,Scrupuleux,Harnais renforcé,1.67
+C · Selon la distance,Scrupuleux,Grand tiroir,1
+C · Selon la distance,Scrupuleux,Caisse en fer,1
+C · Selon la distance,Scrupuleux,Indicateur des horaires,0.33
+C · Selon la distance,Scrupuleux,Carnet de groupe,0.33
+C · Selon la distance,Voyageur,Le ramoneur,87
+C · Selon la distance,Voyageur,Combustion améliorée,56.33
+C · Selon la distance,Voyageur,Entretien optimisé,56
+C · Selon la distance,Voyageur,Capacité augmentée,55
+C · Selon la distance,Voyageur,Vitesse améliorée,54.33
+C · Selon la distance,Voyageur,Billet de groupe,48
+C · Selon la distance,Voyageur,Express,42.33
+C · Selon la distance,Voyageur,Raccourci,39
+C · Selon la distance,Voyageur,Télégraphe,38.67
+C · Selon la distance,Voyageur,Charbon rationné,36.67
+C · Selon la distance,Voyageur,Réquisition,36.67
+C · Selon la distance,Voyageur,Contrat de charbon,8
+C · Selon la distance,Voyageur,Chaudière neuve,6.67
+C · Selon la distance,Voyageur,Exclusivité ferroviaire,6
+C · Selon la distance,Voyageur,Wagon supplémentaire,5.33
+C · Selon la distance,Voyageur,Boussole marine,3
+C · Selon la distance,Voyageur,Ligne Anvers–Ostende,1.67
+C · Selon la distance,Voyageur,Caisse en fer,1
+D · Trois sortes,Pressé,Le ramoneur,64
+D · Trois sortes,Pressé,Combustion améliorée,53.33
+D · Trois sortes,Pressé,Entretien optimisé,51.67
+D · Trois sortes,Pressé,Vitesse améliorée,50.67
+D · Trois sortes,Pressé,Capacité augmentée,49
+D · Trois sortes,Pressé,Express,41
+D · Trois sortes,Pressé,Télégraphe,38
+D · Trois sortes,Pressé,Charbon rationné,37
+D · Trois sortes,Pressé,Réquisition,37
+D · Trois sortes,Pressé,Billet de groupe,35
+D · Trois sortes,Pressé,Raccourci,33.33
+D · Trois sortes,Pressé,Contrat de charbon,6.33
+D · Trois sortes,Pressé,Exclusivité ferroviaire,2.33
+D · Trois sortes,Pressé,Chaudière neuve,2
+D · Trois sortes,Pressé,Ligne Anvers–Ostende,2
+D · Trois sortes,Pressé,Wagon supplémentaire,1.33
+D · Trois sortes,Pressé,Boussole marine,1
+D · Trois sortes,Pressé,Caisse en fer,0.67
+D · Trois sortes,Soigneux,Capacité augmentée,64.67
+D · Trois sortes,Soigneux,Entretien optimisé,61.33
+D · Trois sortes,Soigneux,Express,41
+D · Trois sortes,Soigneux,Télégraphe,40.33
+D · Trois sortes,Soigneux,Raccourci,38.33
+D · Trois sortes,Soigneux,Réquisition,38.33
+D · Trois sortes,Soigneux,Charbon rationné,37.67
+D · Trois sortes,Soigneux,Billet de groupe,36.33
+D · Trois sortes,Soigneux,Ligne Anvers–Ostende,28.67
+D · Trois sortes,Soigneux,Balance du comptable,10.33
+D · Trois sortes,Soigneux,Boussole marine,10
+D · Trois sortes,Soigneux,Brosse de ramoneur,8.67
+D · Trois sortes,Soigneux,Fougère en pot,6.67
+D · Trois sortes,Soigneux,Chronomètre de poche,6
+D · Trois sortes,Soigneux,Harnais renforcé,5.67
+D · Trois sortes,Soigneux,Pièce porte-bonheur,3
+D · Trois sortes,Soigneux,Courrier de la veille,2.67
+D · Trois sortes,Soigneux,Grand tiroir,2.33
+D · Trois sortes,Soigneux,Indicateur des horaires,1.33
+D · Trois sortes,Soigneux,Carnet de groupe,0.67
+D · Trois sortes,Soigneux,Caisse en fer,0.67
+D · Trois sortes,Casanier,Entretien optimisé,54
+D · Trois sortes,Casanier,Vitesse améliorée,53.33
+D · Trois sortes,Casanier,Capacité augmentée,47.67
+D · Trois sortes,Casanier,Combustion améliorée,47.33
+D · Trois sortes,Casanier,Télégraphe,41.33
+D · Trois sortes,Casanier,Réquisition,39.33
+D · Trois sortes,Casanier,Express,35
+D · Trois sortes,Casanier,Billet de groupe,33
+D · Trois sortes,Casanier,Charbon rationné,28.33
+D · Trois sortes,Casanier,Raccourci,28.33
+D · Trois sortes,Casanier,Le ramoneur,17
+D · Trois sortes,Casanier,Chaudière neuve,2.33
+D · Trois sortes,Casanier,Exclusivité ferroviaire,2.33
+D · Trois sortes,Casanier,Contrat de charbon,2
+D · Trois sortes,Casanier,Wagon supplémentaire,2
+D · Trois sortes,Casanier,Boussole marine,1
+D · Trois sortes,Scrupuleux,Capacité augmentée,63.33
+D · Trois sortes,Scrupuleux,Entretien optimisé,60
+D · Trois sortes,Scrupuleux,Express,43.33
+D · Trois sortes,Scrupuleux,Raccourci,38.33
+D · Trois sortes,Scrupuleux,Billet de groupe,38
+D · Trois sortes,Scrupuleux,Télégraphe,37
+D · Trois sortes,Scrupuleux,Réquisition,36.67
+D · Trois sortes,Scrupuleux,Charbon rationné,35.33
+D · Trois sortes,Scrupuleux,Ligne Anvers–Ostende,22.67
+D · Trois sortes,Scrupuleux,Boussole marine,7
+D · Trois sortes,Scrupuleux,Fougère en pot,7
+D · Trois sortes,Scrupuleux,Balance du comptable,6.67
+D · Trois sortes,Scrupuleux,Harnais renforcé,6.33
+D · Trois sortes,Scrupuleux,Chronomètre de poche,5.67
+D · Trois sortes,Scrupuleux,Brosse de ramoneur,5.67
+D · Trois sortes,Scrupuleux,Pièce porte-bonheur,4
+D · Trois sortes,Scrupuleux,Courrier de la veille,2.67
+D · Trois sortes,Scrupuleux,Caisse en fer,1.33
+D · Trois sortes,Scrupuleux,Grand tiroir,1
+D · Trois sortes,Scrupuleux,Indicateur des horaires,0.33
+D · Trois sortes,Voyageur,Le ramoneur,89
+D · Trois sortes,Voyageur,Entretien optimisé,59.67
+D · Trois sortes,Voyageur,Vitesse améliorée,58.67
+D · Trois sortes,Voyageur,Capacité augmentée,56.33
+D · Trois sortes,Voyageur,Combustion améliorée,53
+D · Trois sortes,Voyageur,Réquisition,43
+D · Trois sortes,Voyageur,Télégraphe,40.67
+D · Trois sortes,Voyageur,Express,39.33
+D · Trois sortes,Voyageur,Charbon rationné,39.33
+D · Trois sortes,Voyageur,Raccourci,38.67
+D · Trois sortes,Voyageur,Billet de groupe,35.67
+D · Trois sortes,Voyageur,Exclusivité ferroviaire,9
+D · Trois sortes,Voyageur,Contrat de charbon,6.67
+D · Trois sortes,Voyageur,Ligne Anvers–Ostende,5.33
+D · Trois sortes,Voyageur,Wagon supplémentaire,4.33
+D · Trois sortes,Voyageur,Chaudière neuve,4
+D · Trois sortes,Voyageur,Caisse en fer,2.67
+D · Trois sortes,Voyageur,Boussole marine,1.33
+D · Trois sortes,Voyageur,Ligne Bruxelles–Liège,0.67
+D · Trois sortes,Voyageur,Carnet de groupe,0.33
+D · Trois sortes,Voyageur,Grand tiroir,0.33
+E · Tout long,Pressé,Combustion améliorée,63
+E · Tout long,Pressé,Le ramoneur,58.67
+E · Tout long,Pressé,Entretien optimisé,51.33
+E · Tout long,Pressé,Capacité augmentée,51
+E · Tout long,Pressé,Vitesse améliorée,46
+E · Tout long,Pressé,Billet de groupe,38.67
+E · Tout long,Pressé,Réquisition,36
+E · Tout long,Pressé,Télégraphe,35.33
+E · Tout long,Pressé,Charbon rationné,35
+E · Tout long,Pressé,Raccourci,34.67
+E · Tout long,Pressé,Express,33.33
+E · Tout long,Pressé,Contrat de charbon,4.33
+E · Tout long,Pressé,Exclusivité ferroviaire,2.67
+E · Tout long,Pressé,Ligne Anvers–Ostende,2.33
+E · Tout long,Pressé,Boussole marine,2.33
+E · Tout long,Pressé,Wagon supplémentaire,1.67
+E · Tout long,Pressé,Chaudière neuve,1.33
+E · Tout long,Pressé,Caisse en fer,0.33
+E · Tout long,Soigneux,Entretien optimisé,71.33
+E · Tout long,Soigneux,Capacité augmentée,59.67
+E · Tout long,Soigneux,Billet de groupe,44
+E · Tout long,Soigneux,Télégraphe,43.33
+E · Tout long,Soigneux,Express,36.33
+E · Tout long,Soigneux,Réquisition,34.33
+E · Tout long,Soigneux,Charbon rationné,34
+E · Tout long,Soigneux,Raccourci,33
+E · Tout long,Soigneux,Ligne Anvers–Ostende,16.67
+E · Tout long,Soigneux,Fougère en pot,7.67
+E · Tout long,Soigneux,Brosse de ramoneur,7.33
+E · Tout long,Soigneux,Balance du comptable,7.33
+E · Tout long,Soigneux,Boussole marine,7
+E · Tout long,Soigneux,Courrier de la veille,4.67
+E · Tout long,Soigneux,Chronomètre de poche,4.67
+E · Tout long,Soigneux,Harnais renforcé,2
+E · Tout long,Soigneux,Pièce porte-bonheur,1.67
+E · Tout long,Soigneux,Grand tiroir,1.33
+E · Tout long,Soigneux,Indicateur des horaires,1.33
+E · Tout long,Soigneux,Caisse en fer,1
+E · Tout long,Soigneux,Carnet de groupe,0.67
+E · Tout long,Casanier,Combustion améliorée,53.33
+E · Tout long,Casanier,Capacité augmentée,52.67
+E · Tout long,Casanier,Vitesse améliorée,50
+E · Tout long,Casanier,Entretien optimisé,49.67
+E · Tout long,Casanier,Télégraphe,42.33
+E · Tout long,Casanier,Billet de groupe,36
+E · Tout long,Casanier,Express,35
+E · Tout long,Casanier,Réquisition,32
+E · Tout long,Casanier,Raccourci,30.67
+E · Tout long,Casanier,Charbon rationné,27.67
+E · Tout long,Casanier,Le ramoneur,11.33
+E · Tout long,Casanier,Contrat de charbon,1.67
+E · Tout long,Casanier,Exclusivité ferroviaire,1.67
+E · Tout long,Casanier,Boussole marine,0.67
+E · Tout long,Casanier,Wagon supplémentaire,0.33
+E · Tout long,Casanier,Chaudière neuve,0.33
+E · Tout long,Scrupuleux,Entretien optimisé,67
+E · Tout long,Scrupuleux,Capacité augmentée,61
+E · Tout long,Scrupuleux,Télégraphe,43.33
+E · Tout long,Scrupuleux,Express,39
+E · Tout long,Scrupuleux,Billet de groupe,38.67
+E · Tout long,Scrupuleux,Charbon rationné,37.67
+E · Tout long,Scrupuleux,Réquisition,35.67
+E · Tout long,Scrupuleux,Raccourci,31.67
+E · Tout long,Scrupuleux,Ligne Anvers–Ostende,20
+E · Tout long,Scrupuleux,Fougère en pot,7.67
+E · Tout long,Scrupuleux,Boussole marine,6
+E · Tout long,Scrupuleux,Brosse de ramoneur,5.67
+E · Tout long,Scrupuleux,Balance du comptable,4.67
+E · Tout long,Scrupuleux,Pièce porte-bonheur,3.33
+E · Tout long,Scrupuleux,Chronomètre de poche,3
+E · Tout long,Scrupuleux,Harnais renforcé,1.67
+E · Tout long,Scrupuleux,Courrier de la veille,1.67
+E · Tout long,Scrupuleux,Caisse en fer,0.67
+E · Tout long,Scrupuleux,Grand tiroir,0.33
+E · Tout long,Scrupuleux,Carnet de groupe,0.33
+E · Tout long,Scrupuleux,Indicateur des horaires,0.33
+E · Tout long,Voyageur,Le ramoneur,84.67
+E · Tout long,Voyageur,Capacité augmentée,57.33
+E · Tout long,Voyageur,Entretien optimisé,57
+E · Tout long,Voyageur,Combustion améliorée,56.33
+E · Tout long,Voyageur,Vitesse améliorée,54.33
+E · Tout long,Voyageur,Billet de groupe,47
+E · Tout long,Voyageur,Raccourci,43.33
+E · Tout long,Voyageur,Express,41
+E · Tout long,Voyageur,Télégraphe,40.33
+E · Tout long,Voyageur,Charbon rationné,36
+E · Tout long,Voyageur,Réquisition,34
+E · Tout long,Voyageur,Contrat de charbon,9.67
+E · Tout long,Voyageur,Wagon supplémentaire,6
+E · Tout long,Voyageur,Chaudière neuve,5.33
+E · Tout long,Voyageur,Exclusivité ferroviaire,4.67
+E · Tout long,Voyageur,Ligne Anvers–Ostende,3.67
+E · Tout long,Voyageur,Boussole marine,1.33

@@ -1,0 +1,1045 @@
+﻿reglage,robot,cas,ville,places,delai,pct_venu,jour_ouvert_moyen,pct_a_l_heure,pct_en_retard,pct_refus_choisi,pct_refus_subi,pct_mauvaise_ville,pct_vrai_choix,jours_voyage_moyen,ticket_le_plus_frequent,pct_ce_ticket,arr_lun,arr_mar,arr_mer,arr_jeu,arr_ven,arr_sam,arr_dim
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D01,gan,1,1,100,4.13,95.33,0.33,0,4.33,0,63.67,1,train,52.96,0,35.54,38.68,25.78,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D02,gan,1,2,99.67,4.1,98.66,0,0,1.34,0,65.55,1.08,train,45.42,0,31.86,37.29,30.17,0.68,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D12,anv,1,2,99.33,4.17,98.66,0,0,1.34,0,75.84,1.05,train,51.02,0,32.65,35.71,31.63,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D13,par,2,10,99.33,4.09,16.11,1.01,0,82.89,0,2.35,2.98,diligence+diligence,86.27,0,0,1.96,19.61,43.14,33.33,1.96
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D03,gan,1,2,94.33,6.53,98.59,0,0,1.41,0,71.73,1.02,train,60.93,0,23.66,34.77,41.22,0.36,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D04,lon,3,8,100,4.06,32.67,4.33,0,63,0,12.67,2.32,train+vapeur,38.74,0,0,24.32,35.14,25.23,15.32,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D07,lil,1,3,99.33,4.24,92.95,0,0,7.05,0,39.26,1.72,diligence,50.9,0,6.86,32.13,45.49,11.19,4.33,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D14,ost,2,5,99.67,3.78,45.82,0,0,54.18,0,15.38,2.05,train+train,36.5,0,0,4.38,24.09,67.15,4.38,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D05,lon,1,6,96.33,6.74,39.1,1.73,0,59.17,0,13.49,2.49,train+vapeur,30.51,0,0,8.47,31.36,37.29,19.49,3.39
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D10,gan,3,1,99.67,4.1,78.26,0,0,21.74,0,40.47,1,train,70.51,0,24.79,42.74,32.48,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D20,nam,1,1,74.67,5.32,59.82,10.71,0,29.46,0,0.45,1.25,diligence,84.81,0,17.72,39.24,35.44,5.7,1.9,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D06,gan,6,3,96.33,6.97,67.47,0,0,32.53,0,7.61,1,train,100,0,12.82,31.28,55.9,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D09,par,1,6,91.67,6.61,21.45,1.82,0,76.73,0,8.36,3.58,diligence+diligence,40.62,12.5,0,0,9.38,23.44,45.31,9.38
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D15,lon,4,9,99.33,4.37,28.19,2.01,0,69.8,0,9.06,2.26,voilier+vapeur,34.44,0,0,15.56,37.78,41.11,5.56,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D21,lie,1,3,100,4.33,88.67,2.33,0,9,0,45.67,2.03,cavalier,69.6,0,0.37,20.15,45.79,31.87,0,1.83
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,39.38,1.59,diligence,55.56,0,7.28,28.74,37.93,19.92,6.13,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D17,lie,1,3,92.67,6.76,85.25,1.08,0,13.67,0,36.33,2.01,cavalier,47.5,0,0,18.75,34.58,45.83,0,0.83
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D22,lie,1,3,91.33,6.73,78.47,4.01,0,17.52,0,35.4,2.08,cavalier,51.77,0,0.44,23.01,30.97,41.15,0,4.42
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D16,ost,1,4,99.67,4.2,71.91,0,0,28.09,0,30.1,2.29,train+train,20,0,0,6.51,33.02,51.16,6.98,2.33
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D18,lie,2,4,100,4.19,76,0,0,24,0,12,2,diligence,82.89,0,0,10.09,42.98,46.93,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.58,0,37.2,31.06,31.74,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D25,anv,1,1,92,6.42,97.46,0,0,2.54,0,85.87,1,train,70.26,0,23.42,36.8,39.78,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D26,lie,1,3,89,6.6,86.52,0.75,0,12.73,0,30.71,2.02,diligence,45.06,0,0,21.89,32.19,45.06,0,0.86
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D29,lil,1,3,98.67,5.83,86.82,0,0,13.18,0,46.28,1.54,diligence,55.64,0,10.89,27.24,41.25,17.9,2.72,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Pressé,D28,ost,1,4,99.33,4.29,73.83,0.34,0,25.84,0,31.21,2.29,train+train,16.29,0.45,0,7.24,33.48,47.96,9.5,1.36
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.47,0,36.51,31.95,31.54,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D02,gan,1,2,99.67,4.14,89.63,0,7.02,3.34,0,47.83,1.26,train,43.66,0,17.54,49.25,30.6,2.61,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,58.25,1.23,train,46.48,0,17.61,48.24,32.04,2.11,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D13,par,2,10,98.67,4.11,71.62,0,0,28.38,0,46.62,3,diligence+diligence,50.94,0,0,0.47,10.38,34.43,54.72,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D03,gan,1,2,91.33,6.55,88.69,0,7.3,4.01,0,43.43,1.14,train,55.97,0,16.87,38.68,41.15,3.29,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D04,lon,3,8,100,4.05,78.33,2.67,0,19,0,33,2.56,train+voilier,46.91,0,0,11.11,24.69,41.56,22.63,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.79,0,3.16,17.89,55.44,19.3,4.21,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D14,ost,2,5,100,3.88,33.33,0,0,66.67,0,6.33,2.05,train+train,45,0,0,10,29,58,3,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D05,lon,1,6,95.67,6.59,62.72,1.39,0,35.89,0,39.72,2.57,train+vapeur,29.35,0,0,9.78,25,44.02,18.48,2.72
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D08,par,1,7,100,4.16,93,0.33,0,6.67,0,91,4.25,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.43,18.57
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D10,gan,3,1,99.67,4.35,60.54,0,3.68,35.79,0,23.75,1,train,70.72,0,22.1,39.23,38.67,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D20,nam,1,1,78.33,5.3,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,22.03,42.37,32.2,1.69,1.69,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D06,gan,6,3,93.33,6.86,54.29,0,30,15.71,0,6.79,1,train,100,0,15.79,34.87,49.34,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D09,par,1,6,91.33,6.5,78.83,0,0,21.17,0,65.69,3.67,diligence+cavalier,39.35,8.33,0,0,4.17,28.7,46.3,12.5
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.67,0,29.1,0,20.07,2.5,train+voilier,50,0,0,13.21,29.25,38.21,19.34,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,36.84,37.72,0,1.32
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D23,lil,1,3,95,6.61,93.33,0,0,6.67,0,58.95,1.85,diligence,37.97,0,4.51,18.8,50.38,20.68,5.64,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D17,lie,1,3,92,6.63,66.67,1.81,0,31.52,0,15.94,2.02,diligence,49.74,0,1.06,18.52,39.68,39.15,0,1.59
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D22,lie,1,3,90.33,6.71,64.21,0.74,0,35.06,0,16.97,1.99,diligence,42.05,0,0,20.45,38.07,41.48,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D24,nam,1,3,99.33,4.32,77.18,0.67,0,22.15,0,22.82,1.85,diligence,37.07,0,3.88,25.86,48.28,18.1,3.88,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D16,ost,1,4,100,3.98,49.33,0.33,0,50.33,0,16.67,2.21,train+train,27.52,0,0,9.4,32.21,49.66,8.05,0.67
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D18,lie,2,4,100,4.05,58,0,0,42,0,6.67,1.99,diligence,74.71,0,0,11.49,41.38,47.13,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D19,anv,1,1,100,4.24,87.67,0,1.33,11,0,45.67,1,train,54.37,0,36.5,36.12,27.38,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D25,anv,1,1,92,6.88,92.75,0,1.81,5.43,0,53.99,1,train,74.61,0,23.05,35.55,41.41,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D26,lie,1,3,94.33,6.59,66.78,2.47,0,30.74,0,18.02,2.03,diligence,46.94,0,0.51,12.76,41.33,43.37,0,2.04
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.66,1.93,cavalier,37.19,0,3.86,22.81,45.96,20,7.37,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D27,anv,1,2,99.67,4.36,94.31,0,3.34,2.34,0,48.49,1.16,train,54.96,0,19.5,42.91,34.75,2.84,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Voyageur,D28,ost,1,4,99.67,4.24,44.82,1,0,54.18,0,11.37,2.18,train+train,27.74,0,0,11.68,32.85,51.82,1.46,2.19
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D01,gan,1,1,100,4.12,93.2,0.53,0.67,5.6,0,51.33,1.01,cavalier,63.94,0,35.85,36.27,27.81,0.07,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D02,gan,1,2,99.47,4.17,97.45,0,1.41,1.14,0,69.1,1.36,messager,36.45,0,13.34,51.99,28.06,6.6,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.26,1.4,messager,40.41,0,12.24,51.77,28.37,7.62,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D13,par,2,10,99.47,4.14,41.15,0.27,20.11,38.47,0,11.53,3.03,diligence+diligence,75.4,0.16,0,0.32,17.96,40.61,39.16,1.78
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D03,gan,1,2,92.67,6.54,97.12,0,1.44,1.44,0,72.3,1.3,train,32.59,0,11.7,41.93,36.67,9.7,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D04,lon,3,8,100,4.12,32.47,1.4,34.07,32.07,0,9.33,2.63,train+voilier,28.35,0,0,11.02,30.12,31.89,26.97,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D07,lil,1,3,99.6,4.18,94.78,0.13,0,5.09,0,56.63,2.1,cavalier,38.72,0,2.33,21.3,50.07,18.48,7.83,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D14,ost,2,5,99.73,3.88,46.99,0,0,53.01,0,15.78,2.18,malle+diligence,41.68,0,0,5.12,20.77,61.45,12.38,0.28
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D05,lon,1,6,95.47,6.79,39.8,0.7,19.69,39.8,0,15.01,2.88,cavalier+voilier,21.38,0,0,4.83,18.45,38.28,31.9,6.55
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D08,par,1,7,100,4.18,43.8,2.07,20,34.13,0,29.53,4.04,messager+cavalier,29.94,9.74,0.73,0.73,3.34,21.37,43.75,20.35
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D10,gan,3,1,99.8,4.16,74.95,0,0.73,24.32,0,19.77,1,diligence,61.5,0,23.44,42.42,34.14,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D20,nam,1,1,75.27,5.25,45.17,8.24,20.02,26.57,0,1.24,1.24,diligence,84.58,0,16.25,38.81,40.96,2.99,1,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D06,gan,6,3,95.07,6.88,38.29,0,46.21,15.5,0,4.49,1,train,100,0,14.65,32.6,52.75,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D09,par,1,6,91.8,6.68,41.68,1.31,19.97,37.04,0,22.8,3.77,diligence+diligence,30.24,10.14,0.51,0,3.89,25.34,44.76,15.37
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D15,lon,4,9,99.53,4.28,27.93,0.54,44.47,27.06,0,5.89,2.59,train+voilier,30.35,0,0,10.12,34.82,38.59,16.47,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D21,lie,1,3,100,4.19,87.47,1.93,0,10.6,0,34.93,2.01,cavalier,68.98,0,0.07,25.58,40.12,33.41,0,0.82
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D23,lil,1,3,95.07,6.8,94.39,0.21,0,5.4,0,55.89,1.95,cavalier,33.58,0,3.04,19.64,45.81,22.83,8.67,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D17,lie,1,3,92.93,6.64,66,0.93,20.01,13.06,0,24.61,2.01,cavalier,48.45,0,0.21,18.86,36.33,43.73,0,0.86
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D22,lie,1,3,92.07,6.67,82.91,1.16,0,15.93,0,34.69,2.01,cavalier,58.14,0,0.09,21.79,34.71,42.46,0,0.95
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D24,nam,1,3,99.2,4.21,91.73,0.2,0,8.06,0,41.67,2.01,cavalier,39.11,0,3.51,24.63,49.71,15.64,6.51,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D16,ost,1,4,99.67,4.13,67.42,0.33,0,32.24,0,28.7,2.45,cavalier+cavalier,18.07,0.39,0,5.43,32.58,45.8,13.43,2.37
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D18,lie,2,4,100,4.04,59.33,0,20,20.67,0,8,2,diligence,84.72,0,0.11,11.12,44.16,44.61,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D19,anv,1,1,100,4.16,96.4,0.4,0.27,2.93,0,74.53,1,cavalier,54.48,0,36.43,33.4,30.17,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D25,anv,1,1,91.07,6.58,97.58,0.22,0.37,1.83,0,79.14,1,train,43.79,0,24.18,34.58,41.24,0,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D26,lie,1,3,93.13,6.65,84.61,1.15,0,14.24,0,32.36,2.01,cavalier,56.51,0,0.08,22.29,34.64,42.15,0,0.83
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D29,lil,1,3,99.07,5.86,94.28,0.13,0,5.59,0,60.09,1.98,cavalier,36.92,0,3.78,20.03,45.97,21.24,8.98,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.21,1.33,messager,33.17,0,14.82,47.04,29.23,8.91,0,0
+"Profil C (selon la distance) (3 à 4 demandes par jour, main de 4)",Tous,D28,ost,1,4,99.53,4.2,68.25,0.54,0,31.21,0,28,2.44,cavalier+messager,16.36,0.19,0.19,4.97,31.26,44.11,16.26,3.02
+2 à 3 demandes par jour,Pressé,D01,gan,1,1,86.33,4.43,95.37,1.16,0,3.47,0,66.02,1.01,train,54,0,32.4,38,29.6,0,0,0
+2 à 3 demandes par jour,Pressé,D02,gan,1,2,85.67,4.49,99.61,0,0,0.39,0,74.32,1.04,train,46.09,0,32.03,37.5,29.69,0.78,0,0
+2 à 3 demandes par jour,Pressé,D12,anv,1,2,87,4.26,100,0,0,0,0,81.23,1.03,train,47.89,0,30.27,34.1,35.63,0,0,0
+2 à 3 demandes par jour,Pressé,D13,par,2,10,83.33,4.66,20.8,1.2,0,78,0,3.2,3,diligence+diligence,70.91,0,0,0,12.73,47.27,38.18,1.82
+2 à 3 demandes par jour,Pressé,D03,gan,1,2,50.33,6.35,100,0,0,0,0,76.82,1.03,train,60.26,0,27.15,34.44,38.41,0,0,0
+2 à 3 demandes par jour,Pressé,D04,lon,3,8,91.67,4.59,39.27,4.73,0,56,0,12,2.46,train+voilier,38.02,0,0,17.36,27.27,27.27,28.1,0
+2 à 3 demandes par jour,Pressé,D07,lil,1,3,86.33,4.44,94.21,0.77,0,5.02,0,47.49,1.68,diligence,48.37,0,9.35,36.99,36.99,15.04,1.63,0
+2 à 3 demandes par jour,Pressé,D14,ost,2,5,86,4.34,56.98,0,0,43.02,0,18.99,2.04,train+train,30.61,0,0,8.84,26.53,61.9,2.72,0
+2 à 3 demandes par jour,Pressé,D05,lon,1,6,55.67,6.9,46.11,0.6,0,53.29,0,15.57,2.55,train+voilier,25.64,0,0,3.85,20.51,44.87,29.49,1.28
+2 à 3 demandes par jour,Pressé,D08,par,1,7,85,4.28,48.24,2.75,0,49.02,0,34.9,4.19,messager+cavalier,27.69,16.15,2.31,0,0.77,17.69,41.54,21.54
+2 à 3 demandes par jour,Pressé,D10,gan,3,1,86.67,4.46,82.69,0,0,17.31,0,38.85,1,train,65.12,0,26.51,41.86,31.63,0,0,0
+2 à 3 demandes par jour,Pressé,D20,nam,1,1,52,5.42,56.41,16.03,0,27.56,0,0,1.34,diligence,77.88,0,13.27,32.74,40.71,8.85,4.42,0
+2 à 3 demandes par jour,Pressé,D06,gan,6,3,56,6.88,67.26,0,0,32.74,0,5.95,1,train,100,0,14.16,31.86,53.98,0,0,0
+2 à 3 demandes par jour,Pressé,D09,par,1,6,57,6.64,34.5,1.17,0,64.33,0,16.96,3.72,diligence+diligence,32.79,8.2,0,0,11.48,27.87,34.43,18.03
+2 à 3 demandes par jour,Pressé,D11,gan,1,3,100,5.49,93.67,0,0,6.33,0,51.33,1.05,train,61.57,0,15.66,15.66,67.62,1.07,0,0
+2 à 3 demandes par jour,Pressé,D15,lon,4,9,86.67,4.73,37.69,1.54,0,60.77,0,12.69,2.28,train+vapeur,37.25,0,0,20.59,34.31,38.24,6.86,0
+2 à 3 demandes par jour,Pressé,D21,lie,1,3,90.67,4.42,97.06,1.1,0,1.84,0,57.72,2,cavalier,72.28,0,0,26.59,37.08,36.33,0,0
+2 à 3 demandes par jour,Pressé,D23,lil,1,3,54.67,6.65,85.98,1.83,0,12.2,0,47.56,1.55,diligence,57.64,0,11.11,28.47,36.81,16.67,6.94,0
+2 à 3 demandes par jour,Pressé,D17,lie,1,3,53,6.42,89.94,1.89,0,8.18,0,42.14,2.01,cavalier,48.63,0,0,20.55,30.82,47.26,0,1.37
+2 à 3 demandes par jour,Pressé,D22,lie,1,3,55.67,6.56,89.82,1.2,0,8.98,0,44.31,2.01,cavalier,51.32,0,1.32,20.39,36.18,40.79,0,1.32
+2 à 3 demandes par jour,Pressé,D24,nam,1,3,84.67,4.67,94.88,0.39,0,4.72,0,42.52,1.64,diligence,49.59,0,4.55,37.6,41.32,12.4,4.13,0
+2 à 3 demandes par jour,Pressé,D16,ost,1,4,87.33,4.55,86.64,0,0,13.36,0,42.37,2.26,cavalier+train,17.18,0,0,9.69,40.53,41.41,8.37,0
+2 à 3 demandes par jour,Pressé,D18,lie,2,4,87.67,4.33,80.23,0,0,19.77,0,17.87,2,diligence,85.78,0,0,7.11,44.55,48.34,0,0
+2 à 3 demandes par jour,Pressé,D19,anv,1,1,87,4.48,97.7,0.38,0,1.92,0,75.1,1,train,50,0,35.94,35.16,28.91,0,0,0
+2 à 3 demandes par jour,Pressé,D25,anv,1,1,56,6.79,97.02,0.6,0,2.38,0,84.52,1.01,train,67.07,0,29.88,30.49,39.63,0,0,0
+2 à 3 demandes par jour,Pressé,D26,lie,1,3,57,6.5,92.4,1.75,0,5.85,0,38.6,2.02,cavalier,53.42,0,0,20.5,30.43,47.83,0,1.24
+2 à 3 demandes par jour,Pressé,D29,lil,1,3,75.67,6.57,91.63,0.88,0,7.49,0,54.19,1.47,diligence,63.81,0,15.71,28.57,37.14,14.29,4.29,0
+2 à 3 demandes par jour,Pressé,D27,anv,1,2,88.67,4.76,99.62,0,0,0.38,0,80.08,1.04,train,49.81,0,30.94,36.23,32.45,0.38,0,0
+2 à 3 demandes par jour,Pressé,D28,ost,1,4,84,4.43,84.52,0.4,0,15.08,0,44.44,2.33,cavalier+train,18.69,0.47,0,7.01,40.65,40.65,10.28,0.93
+2 à 3 demandes par jour,Soigneux,D01,gan,1,1,89,4.45,97.75,1.12,0,1.12,0,40.82,1.01,cavalier,92.42,0,35.98,34.09,29.92,0,0,0
+2 à 3 demandes par jour,Soigneux,D02,gan,1,2,82.67,4.53,100,0,0,0,0,85.08,1.61,messager,60.89,0,1.61,50.4,31.45,16.53,0,0
+2 à 3 demandes par jour,Soigneux,D12,anv,1,2,85,4.36,100,0,0,0,0,94.9,1.61,messager,61.18,0,0.39,57.25,29.02,13.33,0,0
+2 à 3 demandes par jour,Soigneux,D13,par,2,10,86,4.36,75.58,0,0,24.42,0,7.75,3.07,diligence+diligence,88.21,1.03,0,0,24.62,37.95,34.87,1.54
+2 à 3 demandes par jour,Soigneux,D03,gan,1,2,58.33,6.57,99.43,0,0,0.57,0,78.86,1.49,messager,49.43,0,1.72,48.28,36.78,13.22,0,0
+2 à 3 demandes par jour,Soigneux,D04,lon,3,8,91,4.48,41.76,0,27.47,30.77,0,1.47,2.97,diligence+voilier,59.65,0,0,0.88,28.95,30.7,39.47,0
+2 à 3 demandes par jour,Soigneux,D07,lil,1,3,88.33,4.66,98.49,0,0,1.51,0,64.91,2.43,messager,52.11,0,0,12.26,54.02,24.14,9.58,0
+2 à 3 demandes par jour,Soigneux,D14,ost,2,5,87.33,4.1,64.12,0,0,35.88,0,25.57,2.31,malle+diligence,80.95,0,0,4.17,14.88,64.29,16.07,0.6
+2 à 3 demandes par jour,Soigneux,D05,lon,1,6,51,6.92,54.9,0.65,0,44.44,0,20.26,3.29,cavalier+voilier,35.29,0,0,0,5.88,38.82,40,15.29
+2 à 3 demandes par jour,Soigneux,D08,par,1,7,87,4.43,67.82,6.51,0,25.67,0,38.31,4.24,messager+cavalier,27.84,15.46,2.06,1.55,3.09,17.01,38.14,22.68
+2 à 3 demandes par jour,Soigneux,D10,gan,3,1,87.67,4.49,84.79,0,0,15.21,0,3.04,1,diligence,100,0,21.08,45.74,33.18,0,0,0
+2 à 3 demandes par jour,Soigneux,D20,nam,1,1,46,5.4,82.61,12.32,0,5.07,0,5.07,1.23,diligence,87.02,0,19.85,39.69,39.69,0.76,0,0
+2 à 3 demandes par jour,Soigneux,D06,gan,6,3,55.67,6.72,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Soigneux,D09,par,1,6,60.33,6.57,70.72,3.87,0,25.41,0,29.83,3.84,diligence+diligence,34.81,11.11,0,0,4.44,28.89,38.52,17.04
+2 à 3 demandes par jour,Soigneux,D11,gan,1,3,100,5.52,95.67,0,0,4.33,0,50.67,1.28,cavalier,45.3,0,7.67,21.6,52.96,17.77,0,0
+2 à 3 demandes par jour,Soigneux,D15,lon,4,9,85.67,4.74,31.52,0,45.53,22.96,0,0,2.98,voilier+voilier,88.89,0,0,1.23,37.04,34.57,27.16,0
+2 à 3 demandes par jour,Soigneux,D21,lie,1,3,88.33,4.58,97.74,0.75,0,1.51,0,43.02,2.02,cavalier,84.67,0,0,29.12,37.93,32.18,0,0.77
+2 à 3 demandes par jour,Soigneux,D23,lil,1,3,60,6.68,98.33,0,0,1.67,0,75.56,2.33,messager,44.63,0,0,9.6,43.5,31.07,15.82,0
+2 à 3 demandes par jour,Soigneux,D17,lie,1,3,55.33,6.71,98.8,0.6,0,0.6,0,52.41,2,cavalier,75.76,0,0,19.39,31.52,49.09,0,0
+2 à 3 demandes par jour,Soigneux,D22,lie,1,3,55.33,6.7,98.19,0,0,1.81,0,50.6,2,cavalier,83.44,0,0,17.18,35.58,47.24,0,0
+2 à 3 demandes par jour,Soigneux,D24,nam,1,3,85.33,4.66,98.83,0,0,1.17,0,62.11,2.35,messager,45.85,0,1.19,13.04,49.8,24.11,11.86,0
+2 à 3 demandes par jour,Soigneux,D16,ost,1,4,87.33,4.45,83.59,1.53,0,14.89,0,39.31,2.75,cavalier+messager,33.63,1.35,0.45,1.35,35.43,43.5,14.35,3.59
+2 à 3 demandes par jour,Soigneux,D18,lie,2,4,88,4.58,93.18,0,0,6.82,0,10.98,2.01,diligence,92.28,0,0,19.11,45.12,35.77,0,0
+2 à 3 demandes par jour,Soigneux,D19,anv,1,1,89,4.27,97.38,1.5,0,1.12,0,85.02,1.02,cavalier,93.94,0,35.23,38.64,26.14,0,0,0
+2 à 3 demandes par jour,Soigneux,D25,anv,1,1,62,6.8,97.85,0.54,0,1.61,0,73.12,1.01,cavalier,95.08,0,26.78,36.61,36.61,0,0,0
+2 à 3 demandes par jour,Soigneux,D26,lie,1,3,53,6.36,98.11,0.63,0,1.26,0,44.03,2,cavalier,82.17,0,0,29.94,31.21,38.85,0,0
+2 à 3 demandes par jour,Soigneux,D29,lil,1,3,69,6.23,98.07,0,0,1.93,0,67.63,2.31,cavalier,45.32,0,0,11.33,46.31,31.53,10.84,0
+2 à 3 demandes par jour,Soigneux,D27,anv,1,2,83.67,4.65,99.6,0,0,0.4,0,91.63,1.48,messager,48,0,4.4,53.6,29.6,12.4,0,0
+2 à 3 demandes par jour,Soigneux,D28,ost,1,4,85.33,4.41,85.55,0.39,0,14.06,0,41.02,2.75,cavalier+messager,34.55,0.45,0,3.64,30.45,41.36,20.91,3.18
+2 à 3 demandes par jour,Casanier,D01,gan,1,1,86,4.39,98.06,0,0,1.94,0,67.83,1,train,52.96,0,32.41,37.15,30.43,0,0,0
+2 à 3 demandes par jour,Casanier,D02,gan,1,2,87,4.64,99.62,0.38,0,0,0,84.67,1.35,train,41,0,12.26,47.51,32.18,8.05,0,0
+2 à 3 demandes par jour,Casanier,D12,anv,1,2,85,4.36,100,0,0,0,0,95.69,1.47,messager,47.06,0,8.63,47.06,33.73,10.59,0,0
+2 à 3 demandes par jour,Casanier,D13,par,2,10,90,4.55,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Casanier,D03,gan,1,2,56.67,6.66,100,0,0,0,0,82.94,1.22,train,48.82,0,14.71,37.06,41.18,7.06,0,0
+2 à 3 demandes par jour,Casanier,D04,lon,3,8,92,4.62,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Casanier,D07,lil,1,3,86.67,4.5,98.85,0,0,1.15,0,69.23,2.22,cavalier,43.19,0,1.17,21.4,43.58,28.79,5.06,0
+2 à 3 demandes par jour,Casanier,D14,ost,2,5,90.33,4.41,67.16,0,0,32.84,0,29.52,2.05,train+train,35.71,0,0,8.24,25.27,62.09,4.4,0
+2 à 3 demandes par jour,Casanier,D05,lon,1,6,54.67,6.69,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Casanier,D08,par,1,7,88,4.38,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Casanier,D10,gan,3,1,81.33,4.39,82.38,0,0,17.62,0,31.97,1,train,59.2,0,24.88,41.79,33.33,0,0,0
+2 à 3 demandes par jour,Casanier,D20,nam,1,1,47,5.49,53.9,14.89,0,31.21,0,0,1.31,diligence,78.35,0,6.19,38.14,50.52,3.09,2.06,0
+2 à 3 demandes par jour,Casanier,D06,gan,6,3,48.67,6.79,76.71,0,0,23.29,0,6.85,1,train,100,0,26.79,29.46,43.75,0,0,0
+2 à 3 demandes par jour,Casanier,D09,par,1,6,59.33,6.54,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Casanier,D11,gan,1,3,100,5.52,99.67,0,0,0.33,0,81.67,1.28,train,47.49,0,5.69,21.4,59.87,13.04,0,0
+2 à 3 demandes par jour,Casanier,D15,lon,4,9,82,4.61,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Casanier,D21,lie,1,3,91.67,4.63,91.27,2.55,0,6.18,0,44.36,2.02,cavalier,71.32,0,0,27.13,40.7,31.01,0,1.16
+2 à 3 demandes par jour,Casanier,D23,lil,1,3,59,6.61,97.18,1.13,0,1.69,0,64.97,1.9,cavalier,43.1,0,3.45,14.94,45.4,29.89,6.32,0
+2 à 3 demandes par jour,Casanier,D17,lie,1,3,54,6.47,85.8,2.47,0,11.73,0,39.51,2.03,diligence,43.36,0,0,18.18,32.17,47.55,0,2.1
+2 à 3 demandes par jour,Casanier,D22,lie,1,3,59.67,6.79,84.92,0.56,0,14.53,0,30.17,1.99,cavalier,49.02,0,0,24.18,30.07,45.75,0,0
+2 à 3 demandes par jour,Casanier,D24,nam,1,3,86.67,4.6,96.92,0,0,3.08,0,63.46,2.17,cavalier,48.81,0,2.78,16.67,50,24.21,6.35,0
+2 à 3 demandes par jour,Casanier,D16,ost,1,4,87,4.49,85.06,0.38,0,14.56,0,41,2.41,train+train,17.04,0.45,0,5.38,40.81,41.26,10.76,1.35
+2 à 3 demandes par jour,Casanier,D18,lie,2,4,85.33,4.41,86.33,0,0,13.67,0,15.62,1.98,diligence,87.33,0,0.9,11.76,47.96,39.37,0,0
+2 à 3 demandes par jour,Casanier,D19,anv,1,1,88,4.49,100,0,0,0,0,80.68,1,train,58.33,0,34.47,38.64,26.89,0,0,0
+2 à 3 demandes par jour,Casanier,D25,anv,1,1,54.67,6.51,100,0,0,0,0,96.34,1,train,78.05,0,31.1,31.71,37.2,0,0,0
+2 à 3 demandes par jour,Casanier,D26,lie,1,3,55.67,6.44,86.23,0.6,0,13.17,0,36.53,2,cavalier,53.1,0,0,28.97,31.72,39.31,0,0
+2 à 3 demandes par jour,Casanier,D29,lil,1,3,73.67,6.19,95.93,0,0,4.07,0,66.06,1.91,cavalier,42.45,0,9.43,20.28,39.62,24.53,6.13,0
+2 à 3 demandes par jour,Casanier,D27,anv,1,2,82.33,4.54,100,0,0,0,0,96.76,1.36,train,49.39,0,14.17,44.13,31.98,9.72,0,0
+2 à 3 demandes par jour,Casanier,D28,ost,1,4,86,4.62,82.95,0,0,17.05,0,36.05,2.38,train+train,21.03,0,0,7.01,39.72,39.72,12.62,0.93
+2 à 3 demandes par jour,Scrupuleux,D01,gan,1,1,86.67,4.43,98.85,1.15,0,0,0,43.08,1.01,cavalier,92.69,0,35,35.38,29.62,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D02,gan,1,2,85.33,4.67,100,0,0,0,0,83.2,1.59,messager,58.59,0,1.56,52.34,29.69,16.41,0,0
+2 à 3 demandes par jour,Scrupuleux,D12,anv,1,2,89,4.35,100,0,0,0,0,95.51,1.63,messager,62.92,0,0.75,54.68,28.84,15.73,0,0
+2 à 3 demandes par jour,Scrupuleux,D13,par,2,10,87.67,4.43,78.71,0.76,0,20.53,0,2.66,3.08,diligence+diligence,91.39,0,0,0,25.36,39.23,31.58,3.83
+2 à 3 demandes par jour,Scrupuleux,D03,gan,1,2,58.67,6.52,99.43,0,0,0.57,0,82.39,1.56,messager,56,0,2.29,47.43,34.29,16,0,0
+2 à 3 demandes par jour,Scrupuleux,D04,lon,3,8,90,4.45,47.04,0,25.56,27.41,0,2.96,2.98,diligence+voilier,59.84,0,0,0.79,18.11,37.8,43.31,0
+2 à 3 demandes par jour,Scrupuleux,D07,lil,1,3,84.33,4.54,98.02,0,0,1.98,0,67.98,2.4,messager,49.19,0,0,13.31,49.6,27.42,9.68,0
+2 à 3 demandes par jour,Scrupuleux,D14,ost,2,5,84.67,4.06,71.65,0,0,28.35,0,28.74,2.35,malle+diligence,86.26,0,0,3.3,19.78,57.14,19.78,0
+2 à 3 demandes par jour,Scrupuleux,D05,lon,1,6,54.67,6.98,55.49,0.61,0,43.9,0,20.12,3.25,cavalier+voilier,41.3,0,0,0,4.35,45.65,35.87,14.13
+2 à 3 demandes par jour,Scrupuleux,D08,par,1,7,86.67,4.36,70.77,6.54,0,22.69,0,42.31,4.17,messager+cavalier,24.88,13.43,1.99,1,4.48,16.42,41.29,21.39
+2 à 3 demandes par jour,Scrupuleux,D10,gan,3,1,87.67,4.43,86.31,0,0,13.69,0,1.52,1,diligence,100,0,25.55,39.21,35.24,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D20,nam,1,1,46,5.34,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D06,gan,6,3,55,6.73,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D09,par,1,6,58,6.56,77.01,3.45,0,19.54,0,40.23,4.02,messager+cavalier,28.57,11.43,0.71,0,4.29,22.86,38.57,22.14
+2 à 3 demandes par jour,Scrupuleux,D11,gan,1,3,100,5.48,95,0,0,5,0,50.33,1.32,cavalier,46.32,0,8.42,22.81,50.88,17.89,0,0
+2 à 3 demandes par jour,Scrupuleux,D15,lon,4,9,85.67,4.67,36.19,0,45.14,18.68,0,0,2.98,voilier+voilier,86.02,0,0,0,32.26,34.41,33.33,0
+2 à 3 demandes par jour,Scrupuleux,D21,lie,1,3,91.33,4.59,97.45,0.73,0,1.82,0,42.34,2.01,cavalier,88.48,0,0,25.65,42.75,30.86,0,0.74
+2 à 3 demandes par jour,Scrupuleux,D23,lil,1,3,57.33,6.78,100,0,0,0,0,71.51,2.22,cavalier,47.09,0,0,13.95,40.12,31.4,14.53,0
+2 à 3 demandes par jour,Scrupuleux,D17,lie,1,3,59,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D22,lie,1,3,57,6.72,98.83,0,0,1.17,0,48.54,2,cavalier,84.02,0,0,19.53,31.95,48.52,0,0
+2 à 3 demandes par jour,Scrupuleux,D24,nam,1,3,84.33,4.49,99.21,0,0,0.79,0,64.03,2.31,cavalier,47.01,0,1.2,15.94,50.2,23.51,9.16,0
+2 à 3 demandes par jour,Scrupuleux,D16,ost,1,4,87,4.45,86.97,0.77,0,12.26,0,42.15,2.79,cavalier+messager,34.93,0.44,0.44,1.75,38.43,38.43,15.72,4.8
+2 à 3 demandes par jour,Scrupuleux,D18,lie,2,4,88.67,4.52,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D19,anv,1,1,89,4.29,98.13,0.75,0,1.12,0,86.52,1.01,cavalier,94.32,0,35.23,36.74,28.03,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D25,anv,1,1,59.67,6.66,100,0,0,0,0,81.01,1,cavalier,96.65,0,26.82,32.4,40.78,0,0,0
+2 à 3 demandes par jour,Scrupuleux,D26,lie,1,3,56.33,6.73,95.86,1.18,0,2.96,0,49.7,2.01,cavalier,84.76,0,0,29.88,32.93,36.59,0,0.61
+2 à 3 demandes par jour,Scrupuleux,D29,lil,1,3,73.33,6.26,98.18,0,0,1.82,0,69.09,2.34,messager,45.37,0,0,11.57,47.22,26.39,14.81,0
+2 à 3 demandes par jour,Scrupuleux,D27,anv,1,2,85,4.73,100,0,0,0,0,94.9,1.52,messager,52.16,0,3.92,56.08,30.59,9.41,0,0
+2 à 3 demandes par jour,Scrupuleux,D28,ost,1,4,87.67,4.49,90.11,0,0,9.89,0,39.16,2.75,cavalier+messager,29.11,0,0,2.95,27.85,43.04,21.94,4.22
+2 à 3 demandes par jour,Voyageur,D01,gan,1,1,89,4.71,84.27,0.37,3,12.36,0,43.07,1,train,51.77,0,35.84,32.74,31.42,0,0,0
+2 à 3 demandes par jour,Voyageur,D02,gan,1,2,85.67,4.65,96.11,0,2.72,1.17,0,57.59,1.25,train,43.72,0,14.98,50.2,32.39,2.43,0,0
+2 à 3 demandes par jour,Voyageur,D12,anv,1,2,86,4.34,97.29,0,1.16,1.55,0,69.38,1.26,train,46.61,0,17.13,44.22,34.66,3.98,0,0
+2 à 3 demandes par jour,Voyageur,D13,par,2,10,87.33,4.47,74.43,0,0,25.57,0,46.56,2.99,diligence+diligence,51.28,0,0,0,13.33,30.26,56.41,0
+2 à 3 demandes par jour,Voyageur,D03,gan,1,2,48.67,6.32,89.04,0,6.16,4.79,0,55.48,1.15,train,58.46,0,13.08,40,44.62,2.31,0,0
+2 à 3 demandes par jour,Voyageur,D04,lon,3,8,93.33,4.59,72.86,1.07,0,26.07,0,34.29,2.57,train+voilier,47.83,0,0,10.63,22.22,40.58,26.57,0
+2 à 3 demandes par jour,Voyageur,D07,lil,1,3,87.67,4.65,97.34,0,0,2.66,0,78.71,2.18,messager,39.06,0,2.34,17.97,52.73,23.05,3.91,0
+2 à 3 demandes par jour,Voyageur,D14,ost,2,5,86.67,4.23,43.46,0,0,56.54,0,12.31,2.1,train+train,34.51,0,0,12.39,22.12,60.18,3.54,1.77
+2 à 3 demandes par jour,Voyageur,D05,lon,1,6,59,6.73,59.89,1.69,0,38.42,0,40.68,2.55,train+vapeur,26.61,0,0,8.26,22.02,47.71,21.1,0.92
+2 à 3 demandes par jour,Voyageur,D08,par,1,7,88.33,4.43,94.34,0,0,5.66,0,89.81,4.22,messager+cavalier,44.4,10,0,0,2.4,12.8,51.2,23.6
+2 à 3 demandes par jour,Voyageur,D10,gan,3,1,85.33,4.6,69.53,0,1.56,28.91,0,32.81,1,train,67.98,0,28.09,40.45,31.46,0,0,0
+2 à 3 demandes par jour,Voyageur,D20,nam,1,1,44.67,5.46,56.72,8.96,0,34.33,0,0,1.19,diligence,86.36,0,18.18,34.09,44.32,2.27,1.14,0
+2 à 3 demandes par jour,Voyageur,D06,gan,6,3,55,6.86,59.39,0,20,20.61,0,6.67,1,train,100,0,20.41,34.69,44.9,0,0,0
+2 à 3 demandes par jour,Voyageur,D09,par,1,6,57,6.62,78.36,0,0,21.64,0,67.25,3.84,diligence+cavalier,31.34,5.22,0,0,5.22,20.15,54.48,14.93
+2 à 3 demandes par jour,Voyageur,D11,gan,1,3,100,5.51,86.33,0,7,6.67,0,38,1.12,train,59.07,0,12.74,20.46,60.23,6.56,0,0
+2 à 3 demandes par jour,Voyageur,D15,lon,4,9,85.67,4.57,77.43,1.95,0,20.62,0,18.29,2.5,train+voilier,50.98,0,0,9.31,28.43,44.12,18.14,0
+2 à 3 demandes par jour,Voyageur,D21,lie,1,3,90,4.41,76.3,1.48,0,22.22,0,26.67,2.02,cavalier,61.43,0,0,30,32.86,36.19,0,0.95
+2 à 3 demandes par jour,Voyageur,D23,lil,1,3,57,6.8,95.32,0,0,4.68,0,71.35,1.98,cavalier,39.26,0,5.52,18.4,38.65,30.67,6.75,0
+2 à 3 demandes par jour,Voyageur,D17,lie,1,3,55.33,6.42,77.71,3.01,0,19.28,0,25.9,2.02,diligence,48.51,0,0,18.66,39.55,40.3,0,1.49
+2 à 3 demandes par jour,Voyageur,D22,lie,1,3,55,6.78,74.55,1.82,0,23.64,0,30.3,1.99,cavalier,44.44,0,0,20.63,32.54,46.83,0,0
+2 à 3 demandes par jour,Voyageur,D24,nam,1,3,88.33,4.69,85.28,1.13,0,13.58,0,35.09,2.01,cavalier,37.55,0,2.18,15.72,57.64,18.78,5.68,0
+2 à 3 demandes par jour,Voyageur,D16,ost,1,4,86.33,4.47,67.57,0.39,0,32.05,0,26.25,2.35,train+train,19.89,0,0,11.36,32.95,47.73,7.39,0.57
+2 à 3 demandes par jour,Voyageur,D18,lie,2,4,89,4.49,71.91,0,0,28.09,0,13.86,1.99,diligence,82.29,0,0.52,14.58,36.98,47.92,0,0
+2 à 3 demandes par jour,Voyageur,D19,anv,1,1,90.67,4.4,93.01,0,1.47,5.51,0,54.04,1,train,54.15,0,33.99,29.25,36.76,0,0,0
+2 à 3 demandes par jour,Voyageur,D25,anv,1,1,56,6.46,94.64,1.19,0,4.17,0,61.9,1.01,train,62.11,0,31.68,31.06,37.27,0,0,0
+2 à 3 demandes par jour,Voyageur,D26,lie,1,3,53.33,6.5,73.12,1.88,0,25,0,21.88,2.01,diligence,46.67,0,0,23.33,42.5,33.33,0,0.83
+2 à 3 demandes par jour,Voyageur,D29,lil,1,3,68.67,6.43,94.17,0.49,0,5.34,0,66.99,1.87,cavalier,42.05,0,4.62,21.03,38.46,28.72,7.18,0
+2 à 3 demandes par jour,Voyageur,D27,anv,1,2,83.33,4.55,98.8,0,0.8,0.4,0,66.4,1.21,train,45.75,0,17.41,46.15,32.79,3.64,0,0
+2 à 3 demandes par jour,Voyageur,D28,ost,1,4,88.33,4.54,71.7,0.75,0,27.55,0,24.53,2.32,train+train,27.6,0,0,9.38,31.25,51.04,7.29,1.04
+2 à 3 demandes par jour,Tous,D01,gan,1,1,87.4,4.48,94.81,0.76,0.61,3.81,0,52.02,1.01,cavalier,62.25,0,34.32,35.51,30.17,0,0,0
+2 à 3 demandes par jour,Tous,D02,gan,1,2,85.27,4.6,99.06,0.08,0.55,0.31,0,76.94,1.37,messager,36.75,0,12.54,47.56,31.07,8.83,0,0
+2 à 3 demandes par jour,Tous,D12,anv,1,2,86.4,4.33,99.46,0,0.23,0.31,0,87.35,1.4,messager,40.03,0,11.4,47.48,32.35,8.77,0,0
+2 à 3 demandes par jour,Tous,D13,par,2,10,86.87,4.5,49.81,0.38,20.72,29.09,0,12.05,3.05,diligence+diligence,76.76,0.31,0,0,20.49,36.85,40.52,1.83
+2 à 3 demandes par jour,Tous,D03,gan,1,2,54.53,6.49,97.8,0,1.1,1.1,0,75.92,1.3,train,31.25,0,11.25,41.75,38.75,8.25,0,0
+2 à 3 demandes par jour,Tous,D04,lon,3,8,91.6,4.55,40.25,1.16,30.57,28.02,0,10.26,2.72,diligence+voilier,29.53,0,0,7.91,23.73,35.15,33.22,0
+2 à 3 demandes par jour,Tous,D07,lil,1,3,86.67,4.56,97.38,0.15,0,2.46,0,65.69,2.18,messager,38.96,0,2.52,20.27,47.48,23.74,5.99,0
+2 à 3 demandes par jour,Tous,D14,ost,2,5,87,4.23,60.69,0,0,39.31,0,23.07,2.18,malle+diligence,44.19,0,0,6.94,21.59,61.11,9.97,0.38
+2 à 3 demandes par jour,Tous,D05,lon,1,6,55,6.84,43.39,0.73,19.88,36,0,19.64,2.9,cavalier+voilier,23.63,0,0,3.3,13.46,44.51,31.04,7.69
+2 à 3 demandes par jour,Tous,D08,par,1,7,87,4.37,56.25,3.14,20.23,20.38,0,41.15,4.21,messager+cavalier,32.39,13.29,1.42,0.65,2.84,15.61,43.74,22.45
+2 à 3 demandes par jour,Tous,D10,gan,3,1,85.73,4.47,81.18,0,0.31,18.51,0,21.38,1,diligence,63.6,0,25.1,41.86,33.05,0,0,0
+2 à 3 demandes par jour,Tous,D20,nam,1,1,47.13,5.42,50.07,10.61,19.52,19.8,0,0.99,1.27,diligence,82.52,0,14.69,36.36,43.36,3.73,1.86,0
+2 à 3 demandes par jour,Tous,D06,gan,6,3,54.07,6.8,39.83,0,45.01,15.17,0,3.82,1,train,100,0,20.43,31.89,47.68,0,0,0
+2 à 3 demandes par jour,Tous,D09,par,1,6,58.33,6.59,52,1.71,20.34,25.94,0,30.63,3.88,diligence+diligence,26.17,9.15,0.21,0,5.53,24.47,42.55,18.09
+2 à 3 demandes par jour,Tous,D11,gan,1,3,100,5.5,94.07,0,1.4,4.53,0,54.4,1.21,train,33.17,0,9.92,20.41,58.26,11.41,0,0
+2 à 3 demandes par jour,Tous,D15,lon,4,9,85.13,4.66,36.88,0.7,37.51,24.9,0,6.26,2.63,voilier+voilier,31.67,0,0,8.54,31.88,39.38,20.21,0
+2 à 3 demandes par jour,Tous,D21,lie,1,3,90.4,4.53,91.96,1.33,0,6.71,0,42.85,2.01,cavalier,76.28,0,0,27.59,38.5,33.2,0,0.71
+2 à 3 demandes par jour,Tous,D23,lil,1,3,57.6,6.71,95.49,0.58,0,3.94,0,66.44,2.01,cavalier,40,0,3.73,16.63,41.08,28.31,10.24,0
+2 à 3 demandes par jour,Tous,D17,lie,1,3,55.33,6.54,69.28,1.57,21.33,7.83,0,31.45,2.02,cavalier,52.21,0,0,19.22,33.33,46.26,0,1.19
+2 à 3 demandes par jour,Tous,D22,lie,1,3,56.53,6.71,89.27,0.71,0,10.02,0,40.68,2,cavalier,63.83,0,0.26,20.31,33.29,45.87,0,0.26
+2 à 3 demandes par jour,Tous,D24,nam,1,3,85.87,4.62,94.95,0.31,0,4.74,0,53.34,2.1,cavalier,41.32,0,2.36,19.72,49.71,20.7,7.5,0
+2 à 3 demandes par jour,Tous,D16,ost,1,4,87,4.48,81.99,0.61,0,17.39,0,38.24,2.52,cavalier+messager,21.15,0.46,0.19,5.66,37.85,42.21,11.5,2.13
+2 à 3 demandes par jour,Tous,D18,lie,2,4,87.73,4.46,66.11,0,20.21,13.68,0,11.63,1.99,diligence,87.24,0,0.34,13.33,43.91,42.41,0,0
+2 à 3 demandes par jour,Tous,D19,anv,1,1,88.73,4.39,97.22,0.53,0.3,1.95,0,76.18,1.01,cavalier,55.57,0,34.97,35.74,29.29,0,0,0
+2 à 3 demandes par jour,Tous,D25,anv,1,1,57.67,6.65,97.92,0.46,0,1.62,0,79.19,1,cavalier,47.12,0,29.14,32.55,38.31,0,0,0
+2 à 3 demandes par jour,Tous,D26,lie,1,3,55.07,6.51,89.23,1.21,0,9.56,0,38.26,2.01,cavalier,64.93,0,0,26.64,33.33,39.49,0,0.54
+2 à 3 demandes par jour,Tous,D29,lil,1,3,72.07,6.34,95.56,0.28,0,4.16,0,64.66,1.98,cavalier,38.42,0,5.98,18.53,41.8,25,8.69,0
+2 à 3 demandes par jour,Tous,D27,anv,1,2,84.6,4.65,99.61,0,0.16,0.24,0,85.89,1.32,messager,32.04,0,14.32,47.15,31.49,7.04,0,0
+2 à 3 demandes par jour,Tous,D28,ost,1,4,86.27,4.5,82.92,0.31,0,16.77,0,36.94,2.52,cavalier+messager,19.96,0.19,0,5.85,33.89,42.99,14.95,2.14
+4 à 5 demandes par jour,Pressé,D01,gan,1,1,100,3.26,94.33,0.33,0,5.33,0,53.33,1,cavalier,48.59,0,43.31,29.23,27.46,0,0,0
+4 à 5 demandes par jour,Pressé,D02,gan,1,2,100,3.34,98,0,0,2,0,64.33,1.11,train,41.5,0,31.97,37.41,29.93,0.68,0,0
+4 à 5 demandes par jour,Pressé,D12,anv,1,2,100,3.1,99,0,0,1,0,68,1.12,train,38.38,0,32.32,36.7,29.29,1.68,0,0
+4 à 5 demandes par jour,Pressé,D13,par,2,10,100,3.27,15.67,6,0,78.33,0,2.67,2.97,diligence+diligence,73.85,0,0,1.54,13.85,30.77,52.31,1.54
+4 à 5 demandes par jour,Pressé,D03,gan,1,2,100,5.33,97.33,0,0,2.67,0,65,1.06,train,57.88,0,37.33,33.22,27.05,2.4,0,0
+4 à 5 demandes par jour,Pressé,D04,lon,3,8,100,3.07,29,9.33,0,61.67,0,11,2.45,train+vapeur,40.87,0,0,23.48,33.91,20.87,20.87,0.87
+4 à 5 demandes par jour,Pressé,D07,lil,1,3,100,3.31,83.33,1,0,15.67,0,31.33,1.89,diligence,41.11,0,3.95,27.27,46.25,14.62,7.91,0
+4 à 5 demandes par jour,Pressé,D14,ost,2,5,100,3,34,0,0,66,0,8,2.08,train+train,32.35,0,0,0.98,21.57,69.61,7.84,0
+4 à 5 demandes par jour,Pressé,D05,lon,1,6,100,5.34,41,4,0,55,0,12.67,2.55,train+vapeur,32.59,0,0,14.81,30.37,28.89,23.7,2.22
+4 à 5 demandes par jour,Pressé,D08,par,1,7,100,3.16,12.33,1.67,0,86,0,7.67,4.07,messager+cavalier,23.81,16.67,0,0,4.76,23.81,26.19,28.57
+4 à 5 demandes par jour,Pressé,D10,gan,3,1,100,3.21,73,0,0,27,0,37.33,1,train,70.78,0,22.83,42.01,35.16,0,0,0
+4 à 5 demandes par jour,Pressé,D20,nam,1,1,77.67,4,52.36,2.58,0,45.06,0,0,1.07,diligence,95.31,0,32.03,27.34,38.28,1.56,0.78,0
+4 à 5 demandes par jour,Pressé,D06,gan,6,3,100,5.38,68,0,0,32,0,4.67,1,train,100,0,25.98,32.84,41.18,0,0,0
+4 à 5 demandes par jour,Pressé,D09,par,1,6,100,5.32,22.33,1.67,0,76,0,12.33,3.64,diligence+cavalier,25,4.17,1.39,0,8.33,31.94,34.72,19.44
+4 à 5 demandes par jour,Pressé,D11,gan,1,3,100,5.08,88.33,0,0,11.67,0,25.33,1.06,train,65.28,0,21.89,34.72,41.89,1.51,0,0
+4 à 5 demandes par jour,Pressé,D15,lon,4,9,100,3.35,30,4.67,0,65.33,0,6,2.26,train+vapeur,46.15,0,0,27.88,37.5,25,9.62,0
+4 à 5 demandes par jour,Pressé,D21,lie,1,3,100,3.1,86,0.67,0,13.33,0,40.67,2.02,cavalier,70.38,0,0,16.54,50.38,32.31,0,0.77
+4 à 5 demandes par jour,Pressé,D23,lil,1,3,100,5.39,83.67,1.33,0,15,0,37.33,1.67,diligence,50.98,0,10.2,30.98,37.25,17.65,3.92,0
+4 à 5 demandes par jour,Pressé,D17,lie,1,3,100,5.54,81,3.33,0,15.67,0,28,2.05,cavalier,47.83,0,0,30.83,35.97,30.43,0,2.77
+4 à 5 demandes par jour,Pressé,D22,lie,1,3,100,5.18,81,1.67,0,17.33,0,33,2.01,cavalier,55.24,0,0,31.05,36.69,31.05,0,1.21
+4 à 5 demandes par jour,Pressé,D24,nam,1,3,100,3.21,87.67,0.33,0,12,0,25.33,1.92,diligence,37.12,0,3.79,26.89,48.11,17.8,3.41,0
+4 à 5 demandes par jour,Pressé,D16,ost,1,4,100,3.25,56.67,0,0,43.33,0,22.67,2.19,train+train,25.88,0,0,4.12,38.82,52.35,3.53,1.18
+4 à 5 demandes par jour,Pressé,D18,lie,2,4,100,3.2,67.67,0,0,32.33,0,9.67,2,diligence,84.24,0,0,5.91,38.92,55.17,0,0
+4 à 5 demandes par jour,Pressé,D19,anv,1,1,100,3.17,97,0,0,3,0,73,1,train,50.86,0,41.24,28.18,30.58,0,0,0
+4 à 5 demandes par jour,Pressé,D25,anv,1,1,100,5.22,96.33,0.33,0,3.33,0,82,1,train,60.34,0,35.52,28.28,36.21,0,0,0
+4 à 5 demandes par jour,Pressé,D26,lie,1,3,100,5.29,85.33,1.67,0,13,0,27,2.02,diligence,46.74,0,0,27.2,37.55,34.1,0,1.15
+4 à 5 demandes par jour,Pressé,D29,lil,1,3,100,4.79,79.33,1.33,0,19.33,0,30,1.6,diligence,54.55,0,10.33,30.58,40.91,13.22,4.96,0
+4 à 5 demandes par jour,Pressé,D27,anv,1,2,100,3.24,98.33,0,0,1.67,0,59.67,1.15,train,38.64,0,25.76,43.05,29.83,1.36,0,0
+4 à 5 demandes par jour,Pressé,D28,ost,1,4,100,3.21,60.67,0,0,39.33,0,24.67,2.24,train+train,20.33,0,0,4.95,26.92,56.04,10.99,1.1
+4 à 5 demandes par jour,Soigneux,D01,gan,1,1,100,3.12,94.33,1,0,4.67,0,44,1.01,cavalier,95.1,0,43.01,32.17,24.48,0.35,0,0
+4 à 5 demandes par jour,Soigneux,D02,gan,1,2,100,3.32,97,0,0,3,0,63.67,1.57,messager,56.7,0,4.81,63.23,22.34,9.62,0,0
+4 à 5 demandes par jour,Soigneux,D12,anv,1,2,100,3.18,96.67,0,0,3.33,0,76.33,1.6,messager,60,0,3.1,62.07,20.34,14.48,0,0
+4 à 5 demandes par jour,Soigneux,D13,par,2,10,100,3.3,57.33,2,0,40.67,0,3,3.05,diligence+diligence,90.45,0.56,0,0,19.66,52.25,25.84,1.69
+4 à 5 demandes par jour,Soigneux,D03,gan,1,2,100,5.24,98.33,0,0,1.67,0,78.33,1.65,messager,64.75,0,2.03,56.61,26.78,14.58,0,0
+4 à 5 demandes par jour,Soigneux,D04,lon,3,8,100,3.15,12.67,0,49,38.33,0,0,2.92,diligence+voilier,55.26,0,0,2.63,78.95,2.63,15.79,0
+4 à 5 demandes par jour,Soigneux,D07,lil,1,3,100,3.19,85.67,0.33,0,14,0,38.67,2.13,cavalier,47.67,0,0.39,18.22,53.1,17.83,10.47,0
+4 à 5 demandes par jour,Soigneux,D14,ost,2,5,100,2.99,33.33,0,0,66.67,0,15,2.3,malle+diligence,80,0,0,1,20,57,22,0
+4 à 5 demandes par jour,Soigneux,D05,lon,1,6,100,5.29,31.67,0.33,0,68,0,16,3.31,cavalier+voilier,41.67,0,0,0,15.62,45.83,28.12,10.42
+4 à 5 demandes par jour,Soigneux,D08,par,1,7,100,3.23,23,5.33,0,71.67,0,10.33,3.84,diligence+diligence,44.71,10.59,0,0,9.41,34.12,37.65,8.24
+4 à 5 demandes par jour,Soigneux,D10,gan,3,1,100,3.21,73,0,0,27,0,1.33,1,diligence,100,0,26.48,42.01,31.51,0,0,0
+4 à 5 demandes par jour,Soigneux,D20,nam,1,1,81,3.97,69.14,10.29,0,20.58,0,2.88,1.22,diligence,87.05,0,31.61,27.46,40.93,0,0,0
+4 à 5 demandes par jour,Soigneux,D06,gan,6,3,100,5.4,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Soigneux,D09,par,1,6,100,5.43,45,1.67,0,53.33,0,16.67,3.93,diligence+diligence,40,5.71,0,0,7.86,38.57,25,22.86
+4 à 5 demandes par jour,Soigneux,D11,gan,1,3,100,5.06,90,0,0,10,0,31.67,1.34,diligence,35.19,0,10,41.48,34.44,14.07,0,0
+4 à 5 demandes par jour,Soigneux,D15,lon,4,9,100,3.36,24.67,0,73.33,2,0,1.67,2.96,voilier+voilier,82.43,0,0,0,33.78,55.41,10.81,0
+4 à 5 demandes par jour,Soigneux,D21,lie,1,3,100,3.21,89.67,1.67,0,8.67,0,26.33,2.01,cavalier,71.53,0,0,32.12,34.67,32.85,0,0.36
+4 à 5 demandes par jour,Soigneux,D23,lil,1,3,100,5.4,92,0,0,8,0,45.67,2.13,cavalier,40.58,0,1.09,19.57,55.8,18.48,5.07,0
+4 à 5 demandes par jour,Soigneux,D17,lie,1,3,100,5.41,89.33,1,0,9.67,0,34.33,2.02,cavalier,66.42,0,0,30.63,33.21,35.42,0,0.74
+4 à 5 demandes par jour,Soigneux,D22,lie,1,3,100,5.37,90.33,0.33,0,9.33,0,28.67,2.01,cavalier,68.01,0,0,32.72,35.29,31.62,0,0.37
+4 à 5 demandes par jour,Soigneux,D24,nam,1,3,100,3.11,87.33,0.33,0,12.33,0,32.33,2.1,messager,37.26,0,1.9,21.29,53.99,15.59,7.22,0
+4 à 5 demandes par jour,Soigneux,D16,ost,1,4,100,3.23,54.67,0.33,0,45,0,23.33,2.55,cavalier+cavalier,29.7,0.61,0,0.61,23.03,52.73,21.21,1.82
+4 à 5 demandes par jour,Soigneux,D18,lie,2,4,100,3.22,74,0,0,26,0,10,2,diligence,90.99,0,0,13.51,43.24,43.24,0,0
+4 à 5 demandes par jour,Soigneux,D19,anv,1,1,100,3.2,95.67,1,0,3.33,0,74.67,1.01,cavalier,95.52,0,40.69,31.03,28.28,0,0,0
+4 à 5 demandes par jour,Soigneux,D25,anv,1,1,100,5.28,96.33,1,0,2.67,0,68.33,1.01,cavalier,94.86,0,35.62,27.4,36.64,0.34,0,0
+4 à 5 demandes par jour,Soigneux,D26,lie,1,3,100,5.35,92.33,0.67,0,7,0,26.33,2.02,cavalier,66.31,0,0,28.67,39.43,31.18,0,0.72
+4 à 5 demandes par jour,Soigneux,D29,lil,1,3,100,4.61,83.67,0.33,0,16,0,37.33,2.12,cavalier,37.3,0,1.19,15.87,52.38,18.25,12.3,0
+4 à 5 demandes par jour,Soigneux,D27,anv,1,2,100,3.34,95,0,0,5,0,68.33,1.43,messager,42.81,0,10.18,55.09,24.91,9.82,0,0
+4 à 5 demandes par jour,Soigneux,D28,ost,1,4,100,3.25,54.33,0.67,0,45,0,21.67,2.43,cavalier+cavalier,29.7,1.21,0,1.82,30.3,49.7,16.97,0
+4 à 5 demandes par jour,Casanier,D01,gan,1,1,100,3.13,92.33,0.33,0,7.33,0,56.33,1,cavalier,52.52,0,43.53,29.5,26.98,0,0,0
+4 à 5 demandes par jour,Casanier,D02,gan,1,2,100,3.35,99,0,0,1,0,64.33,1.33,messager,32.66,0,21.21,50.51,23.23,5.05,0,0
+4 à 5 demandes par jour,Casanier,D12,anv,1,2,100,3.14,100,0,0,0,0,91.33,1.44,messager,44.33,0,12.33,54.33,24.33,9,0,0
+4 à 5 demandes par jour,Casanier,D13,par,2,10,100,3.26,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Casanier,D03,gan,1,2,100,5.25,100,0,0,0,0,76,1.29,train,38.67,0,21,45.33,27.33,6.33,0,0
+4 à 5 demandes par jour,Casanier,D04,lon,3,8,100,3.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Casanier,D07,lil,1,3,100,3.22,94.67,0.33,0,5,0,58.33,2.07,cavalier,54.39,0,3.16,21.05,46.67,19.65,9.47,0
+4 à 5 demandes par jour,Casanier,D14,ost,2,5,100,3.06,37,0,0,63,0,9.67,2.04,train+train,45.05,0,0,8.11,22.52,65.77,3.6,0
+4 à 5 demandes par jour,Casanier,D05,lon,1,6,100,5.34,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Casanier,D08,par,1,7,100,3.12,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Casanier,D10,gan,3,1,100,3.16,68.67,0,0,31.33,0,24.67,1,train,57.77,0,20.39,43.69,35.92,0,0,0
+4 à 5 demandes par jour,Casanier,D20,nam,1,1,79.67,3.9,39.33,7.11,0,53.56,0,0.42,1.2,diligence,84.68,0,20.72,40.54,36.04,1.8,0.9,0
+4 à 5 demandes par jour,Casanier,D06,gan,6,3,100,5.44,71.33,0,0,28.67,0,4,1,train,100,0,31.31,31.31,37.38,0,0,0
+4 à 5 demandes par jour,Casanier,D09,par,1,6,100,5.25,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Casanier,D11,gan,1,3,100,5.11,99.67,0,0,0.33,0,68.33,1.19,train,43.14,0,17.39,39.8,35.45,7.36,0,0
+4 à 5 demandes par jour,Casanier,D15,lon,4,9,100,3.26,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Casanier,D21,lie,1,3,100,3.2,77.67,4,0,18.33,0,27,2.01,cavalier,58.78,0,0,24.08,35.51,40,0,0.41
+4 à 5 demandes par jour,Casanier,D23,lil,1,3,100,5.49,96,1,0,3,0,52,1.9,cavalier,44.67,0,5.5,27.49,44.67,17.87,4.47,0
+4 à 5 demandes par jour,Casanier,D17,lie,1,3,100,5.5,72.33,4.67,0,23,0,19.33,2.05,diligence,43.29,0,0,27.71,34.2,35.06,0,3.03
+4 à 5 demandes par jour,Casanier,D22,lie,1,3,100,5.33,74,1,0,25,0,18.67,2,cavalier,44.89,0,0,30.22,38.67,31.11,0,0
+4 à 5 demandes par jour,Casanier,D24,nam,1,3,100,3.22,94.67,0,0,5.33,0,51.67,2.1,cavalier,52.82,0,3.52,20.77,51.76,18.66,5.28,0
+4 à 5 demandes par jour,Casanier,D16,ost,1,4,100,3.27,51.33,0.67,0,48,0,16.33,2.29,train+train,25,0.64,0,6.41,37.18,46.79,7.69,1.28
+4 à 5 demandes par jour,Casanier,D18,lie,2,4,100,3.2,66.33,0,0,33.67,0,6.33,1.99,diligence,82.41,0,0,9.05,38.69,52.26,0,0
+4 à 5 demandes par jour,Casanier,D19,anv,1,1,100,3.2,100,0,0,0,0,76.67,1,train,58.67,0,45.67,31.67,22.67,0,0,0
+4 à 5 demandes par jour,Casanier,D25,anv,1,1,100,5.27,99.67,0,0,0.33,0,93.67,1,train,72.58,0,35.45,29.43,35.12,0,0,0
+4 à 5 demandes par jour,Casanier,D26,lie,1,3,100,5.3,73.67,3,0,23.33,0,17,2.03,diligence,45.65,0,0,25.65,37.83,34.35,0,2.17
+4 à 5 demandes par jour,Casanier,D29,lil,1,3,100,4.68,95.33,0,0,4.67,0,62.33,1.98,cavalier,48.95,0,3.5,23.78,38.11,22.73,11.89,0
+4 à 5 demandes par jour,Casanier,D27,anv,1,2,100,3.21,100,0,0,0,0,89.33,1.38,train,43,0,15.33,50.33,24,10.33,0,0
+4 à 5 demandes par jour,Casanier,D28,ost,1,4,100,3.25,50.67,0.33,0,49,0,13.67,2.23,train+train,22.88,0,0,9.15,24.84,55.56,9.8,0.65
+4 à 5 demandes par jour,Scrupuleux,D01,gan,1,1,100,3.12,96.67,0.67,0,2.67,0,43.33,1.01,cavalier,95.55,0,41.44,33.22,25.34,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D02,gan,1,2,100,3.32,98,0,0,2,0,62.33,1.56,messager,56.12,0,5.1,63.61,22.45,8.84,0,0
+4 à 5 demandes par jour,Scrupuleux,D12,anv,1,2,100,3.11,97.67,0,0,2.33,0,81,1.62,messager,62.46,0,3.41,59.73,21.5,15.36,0,0
+4 à 5 demandes par jour,Scrupuleux,D13,par,2,10,100,3.26,57.33,2.33,0,40.33,0,2,3.05,diligence+diligence,91.62,0.56,0,0,24.58,46.37,26.82,1.68
+4 à 5 demandes par jour,Scrupuleux,D03,gan,1,2,100,5.31,99,0,0,1,0,77.67,1.63,messager,63.3,0,3.37,59.6,22.56,14.48,0,0
+4 à 5 demandes par jour,Scrupuleux,D04,lon,3,8,100,3.21,16.33,0,48.67,35,0,0,2.92,diligence+voilier,61.22,0,0,6.12,71.43,2.04,20.41,0
+4 à 5 demandes par jour,Scrupuleux,D07,lil,1,3,100,3.21,89.33,0.33,0,10.33,0,45,2.14,cavalier,47.96,0,0,18.22,56.13,15.99,9.67,0
+4 à 5 demandes par jour,Scrupuleux,D14,ost,2,5,100,3.09,38,0,0,62,0,13.33,2.3,malle+diligence,81.58,0,0,0.88,23.68,59.65,15.79,0
+4 à 5 demandes par jour,Scrupuleux,D05,lon,1,6,100,5.29,35.67,0.67,0,63.67,0,17.67,3.25,cavalier+voilier,45.87,0,0,2.75,11.93,53.21,24.77,7.34
+4 à 5 demandes par jour,Scrupuleux,D08,par,1,7,100,3.22,24.33,6.67,0,69,0,10.33,4.26,diligence+diligence,34.41,17.2,2.15,0,11.83,23.66,33.33,11.83
+4 à 5 demandes par jour,Scrupuleux,D10,gan,3,1,100,3.22,74.33,0,0,25.67,0,0.33,1,diligence,100,0,26.46,39.91,33.63,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D20,nam,1,1,82,3.99,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D06,gan,6,3,100,5.41,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D09,par,1,6,100,5.34,53,2,0,45,0,24.33,3.88,diligence+diligence,36.97,5.45,0,0,6.06,30.91,38.79,18.79
+4 à 5 demandes par jour,Scrupuleux,D11,gan,1,3,100,5.12,90.33,0,0,9.67,0,27,1.27,diligence,38.38,0,12.18,39.85,36.53,11.44,0,0
+4 à 5 demandes par jour,Scrupuleux,D15,lon,4,9,100,3.31,24.67,0,73,2.33,0,0.67,2.93,voilier+voilier,90.54,0,0,2.7,36.49,54.05,6.76,0
+4 à 5 demandes par jour,Scrupuleux,D21,lie,1,3,100,3.17,89.33,1.67,0,9,0,30.67,2.03,cavalier,77.66,0,0,28.94,38.83,30.77,0,1.47
+4 à 5 demandes par jour,Scrupuleux,D23,lil,1,3,100,5.51,94.33,0,0,5.67,0,45.67,2.2,messager,40.99,0,0,22.61,56.89,14.49,6.01,0
+4 à 5 demandes par jour,Scrupuleux,D17,lie,1,3,100,5.34,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D22,lie,1,3,100,5.33,91.67,0.67,0,7.67,0,32.67,2.01,cavalier,71.12,0,0,32.13,33.94,33.21,0,0.72
+4 à 5 demandes par jour,Scrupuleux,D24,nam,1,3,100,3.07,86.67,0.67,0,12.67,0,34.67,2.13,messager,38.17,0,1.15,19.47,55.34,15.65,8.4,0
+4 à 5 demandes par jour,Scrupuleux,D16,ost,1,4,100,3.18,62.67,0,0,37.33,0,23.67,2.48,cavalier+cavalier,25.53,0,0,1.06,25,53.19,19.68,1.06
+4 à 5 demandes par jour,Scrupuleux,D18,lie,2,4,100,3.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D19,anv,1,1,100,3.25,98.67,1,0,0.33,0,85,1.01,cavalier,94.65,0,41.14,30.1,28.76,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D25,anv,1,1,100,5.3,98.67,0.33,0,1,0,75,1,cavalier,97.64,0,38.38,26.94,34.68,0,0,0
+4 à 5 demandes par jour,Scrupuleux,D26,lie,1,3,100,5.25,95,0.67,0,4.33,0,36,2.01,cavalier,77.7,0,0,29.97,34.84,34.49,0,0.7
+4 à 5 demandes par jour,Scrupuleux,D29,lil,1,3,100,4.66,88.33,0.33,0,11.33,0,42.33,2.14,messager,37.97,0,1.13,16.54,54.51,15.04,12.78,0
+4 à 5 demandes par jour,Scrupuleux,D27,anv,1,2,100,3.33,97.67,0,0,2.33,0,73.33,1.44,messager,44.03,0,9.56,57.68,23.89,8.87,0,0
+4 à 5 demandes par jour,Scrupuleux,D28,ost,1,4,100,3.26,58,1,0,41,0,25.67,2.49,cavalier+cavalier,29.38,1.13,0,2.82,24.86,50.85,19.21,1.13
+4 à 5 demandes par jour,Voyageur,D01,gan,1,1,100,3.1,70,0,9.33,20.67,0,20.67,1,cavalier,45.24,0,46.19,26.19,27.62,0,0,0
+4 à 5 demandes par jour,Voyageur,D02,gan,1,2,100,3.43,78.67,0.67,16.33,4.33,0,32.67,1.26,train,39.08,0,23.11,47.06,28.57,1.26,0,0
+4 à 5 demandes par jour,Voyageur,D12,anv,1,2,100,3.27,90,0,7.33,2.67,0,31.67,1.21,train,50.74,0,21.85,45.19,31.48,1.48,0,0
+4 à 5 demandes par jour,Voyageur,D13,par,2,10,100,3.19,82.67,1.67,0,15.67,0,51.33,2.99,diligence+diligence,56.92,0,0,0.4,8.7,41.11,49.8,0
+4 à 5 demandes par jour,Voyageur,D03,gan,1,2,100,5.33,82.67,0,14.67,2.67,0,37.67,1.1,train,62.1,0,33.47,37.5,27.82,1.21,0,0
+4 à 5 demandes par jour,Voyageur,D04,lon,3,8,100,3,74.67,3,0,22.33,0,28.67,2.66,train+voilier,53.65,0,0,8.15,21.89,38.2,31.76,0
+4 à 5 demandes par jour,Voyageur,D07,lil,1,3,100,3.22,97,0,0,3,0,71.33,2.06,messager,34.71,0,1.72,17.18,62.89,11.68,6.53,0
+4 à 5 demandes par jour,Voyageur,D14,ost,2,5,100,2.98,16.33,0,0,83.67,0,3.67,2.1,train+train,55.1,0,0,8.16,20.41,65.31,6.12,0
+4 à 5 demandes par jour,Voyageur,D05,lon,1,6,100,5.2,64.67,1.67,0,33.67,0,36.33,2.62,train+vapeur,28.14,0,0,15.08,27.64,30.65,24.62,2.01
+4 à 5 demandes par jour,Voyageur,D08,par,1,7,100,3.13,96.67,0,0,3.33,0,94.33,4.38,messager+cavalier,49.66,9.66,0,0,1.72,9.31,61.03,18.28
+4 à 5 demandes par jour,Voyageur,D10,gan,3,1,100,3.2,50.33,0,7,42.67,0,14,1,train,68.87,0,25.17,33.77,41.06,0,0,0
+4 à 5 demandes par jour,Voyageur,D20,nam,1,1,79,3.95,33.33,5.49,0,61.18,0,0,1.2,diligence,85.87,0,23.91,29.35,41.3,4.35,1.09,0
+4 à 5 demandes par jour,Voyageur,D06,gan,6,3,100,5.35,47.67,0,43.33,9,0,7.33,1,train,100,0,20.98,41.26,37.76,0,0,0
+4 à 5 demandes par jour,Voyageur,D09,par,1,6,100,5.28,87.67,0.67,0,11.67,0,76,3.84,diligence+cavalier,30.57,9.06,0,0,6.42,24.15,47.92,12.45
+4 à 5 demandes par jour,Voyageur,D11,gan,1,3,100,5.04,68.33,0,25.67,6,0,7.67,1.1,train,61.95,0,17.07,44.39,38.05,0.49,0,0
+4 à 5 demandes par jour,Voyageur,D15,lon,4,9,100,3.35,70.67,2.67,0,26.67,0,15,2.55,train+voilier,54.09,0,0,15.45,31.82,36.82,15.91,0
+4 à 5 demandes par jour,Voyageur,D21,lie,1,3,100,3.09,55,3.33,0,41.67,0,12.33,2.03,cavalier,56.57,0,0,30.29,37.14,30.86,0,1.71
+4 à 5 demandes par jour,Voyageur,D23,lil,1,3,100,5.34,95.67,0,0,4.33,0,64.67,1.87,cavalier,38.33,0,5.23,26.13,47.39,16.38,4.88,0
+4 à 5 demandes par jour,Voyageur,D17,lie,1,3,100,5.33,61.67,1.33,0,37,0,15.33,2.03,diligence,44.97,0,0,26.98,41.8,29.63,0,1.59
+4 à 5 demandes par jour,Voyageur,D22,lie,1,3,100,5.34,64,2.33,0,33.67,0,14.67,2.04,diligence,47.74,0,0,27.14,41.71,29.15,0,2.01
+4 à 5 demandes par jour,Voyageur,D24,nam,1,3,100,3.31,69,0.67,0,30.33,0,13.33,1.73,diligence,47.37,0,3.35,26.32,54.07,13.4,2.87,0
+4 à 5 demandes par jour,Voyageur,D16,ost,1,4,100,3.24,30.33,0.33,0,69.33,0,8,2.25,train+train,33.7,0,0,9.78,28.26,53.26,7.61,1.09
+4 à 5 demandes par jour,Voyageur,D18,lie,2,4,100,3.3,35.33,0,0,64.67,0,4.67,1.99,diligence,76.42,0,0,8.49,39.62,51.89,0,0
+4 à 5 demandes par jour,Voyageur,D19,anv,1,1,100,3.37,84.33,0,3,12.67,0,25.33,1,train,56.13,0,41.5,29.64,28.85,0,0,0
+4 à 5 demandes par jour,Voyageur,D25,anv,1,1,100,5.36,86.33,0,4,9.67,0,43.67,1,train,67.18,0,36.68,27.03,36.29,0,0,0
+4 à 5 demandes par jour,Voyageur,D26,lie,1,3,100,5.41,58,4,0,38,0,17,2.05,diligence,45.16,0,0,26.88,41.4,28.49,0,3.23
+4 à 5 demandes par jour,Voyageur,D29,lil,1,3,100,4.56,95.67,0,0,4.33,0,56.67,1.8,diligence,39.72,0,4.53,24.04,44.95,21.95,4.53,0
+4 à 5 demandes par jour,Voyageur,D27,anv,1,2,100,3.38,89.33,0,6.33,4.33,0,23.33,1.12,train,53.36,0,26.49,42.54,29.85,1.12,0,0
+4 à 5 demandes par jour,Voyageur,D28,ost,1,4,100,3.22,29.33,1,0,69.67,0,7.33,2.18,train+train,29.67,0,0,2.2,29.67,59.34,7.69,1.1
+4 à 5 demandes par jour,Tous,D01,gan,1,1,100,3.15,89.53,0.47,1.87,8.13,0,43.53,1.01,cavalier,68.89,0,43.33,30.3,26.3,0.07,0,0
+4 à 5 demandes par jour,Tous,D02,gan,1,2,100,3.35,94.13,0.13,3.27,2.47,0,57.47,1.37,messager,36.92,0,17.04,52.55,25.18,5.23,0,0
+4 à 5 demandes par jour,Tous,D12,anv,1,2,100,3.16,96.67,0,1.47,1.87,0,69.67,1.4,messager,40.21,0,14.55,51.66,25.31,8.48,0,0
+4 à 5 demandes par jour,Tous,D13,par,2,10,100,3.26,42.6,2.4,20,35,0,11.8,3.02,diligence+diligence,76.59,0.3,0,0.3,16.3,44.44,37.63,1.04
+4 à 5 demandes par jour,Tous,D03,gan,1,2,100,5.29,95.47,0,2.93,1.6,0,66.93,1.35,messager,35.34,0,18.92,46.79,26.26,8.03,0,0
+4 à 5 demandes par jour,Tous,D04,lon,3,8,100,3.12,26.53,2.47,39.53,31.47,0,7.93,2.66,train+voilier,37.47,0,0,11.49,35.63,26.44,26.21,0.23
+4 à 5 demandes par jour,Tous,D07,lil,1,3,100,3.23,90,0.4,0,9.6,0,48.93,2.06,cavalier,41.22,0,1.84,20.28,53.17,15.93,8.78,0
+4 à 5 demandes par jour,Tous,D14,ost,2,5,100,3.02,31.73,0,0,68.27,0,9.93,2.17,malle+diligence,42.65,0,0,3.36,21.85,63.24,11.55,0
+4 à 5 demandes par jour,Tous,D05,lon,1,6,100,5.29,34.6,1.33,20,44.07,0,16.53,2.85,cavalier+voilier,21.89,0,0,9.83,23.01,37.48,25.05,4.64
+4 à 5 demandes par jour,Tous,D08,par,1,7,100,3.17,31.27,2.73,20,46,0,24.53,4.24,messager+cavalier,37.45,11.76,0.39,0,5.1,17.25,49.22,16.27
+4 à 5 demandes par jour,Tous,D10,gan,3,1,100,3.2,67.87,0,1.4,30.73,0,15.53,1,diligence,62.87,0,24.26,40.67,35.07,0,0,0
+4 à 5 demandes par jour,Tous,D20,nam,1,1,79.87,3.96,38.65,5.09,20.53,35.73,0,0.67,1.17,diligence,88.36,0,28.05,30.53,39.31,1.53,0.57,0
+4 à 5 demandes par jour,Tous,D06,gan,6,3,100,5.4,37.4,0,48.67,13.93,0,3.2,1,train,100,0,26.74,34.4,38.86,0,0,0
+4 à 5 demandes par jour,Tous,D09,par,1,6,100,5.33,41.6,1.2,20,37.2,0,25.87,3.85,diligence+diligence,26.64,6.85,0.16,0,6.85,29.91,39.1,17.13
+4 à 5 demandes par jour,Tous,D11,gan,1,3,100,5.08,87.33,0,5.13,7.53,0,32,1.2,train,32.75,0,15.65,39.85,37.18,7.33,0,0
+4 à 5 demandes par jour,Tous,D15,lon,4,9,100,3.33,30,1.47,49.27,19.27,0,4.67,2.61,train+voilier,30.93,0,0,13.77,34.11,39.83,12.29,0
+4 à 5 demandes par jour,Tous,D21,lie,1,3,100,3.15,79.53,2.27,0,18.2,0,27.4,2.02,cavalier,67.97,0,0,26.24,39.45,33.41,0,0.9
+4 à 5 demandes par jour,Tous,D23,lil,1,3,100,5.43,92.33,0.47,0,7.2,0,49.07,1.96,cavalier,36.64,0,4.31,25.29,48.56,16.95,4.89,0
+4 à 5 demandes par jour,Tous,D17,lie,1,3,100,5.42,60.87,2.07,20,17.07,0,19.4,2.04,cavalier,47.56,0,0,29.24,35.91,32.84,0,2.01
+4 à 5 demandes par jour,Tous,D22,lie,1,3,100,5.31,80.2,1.2,0,18.6,0,25.53,2.01,cavalier,56.1,0,0,30.88,36.94,31.37,0,0.82
+4 à 5 demandes par jour,Tous,D24,nam,1,3,100,3.18,85.07,0.4,0,14.53,0,31.47,2.01,cavalier,35.49,0,2.73,22.78,52.57,16.38,5.54,0
+4 à 5 demandes par jour,Tous,D16,ost,1,4,100,3.24,51.13,0.27,0,48.6,0,18.8,2.37,cavalier+cavalier,16.08,0.26,0,3.76,30.48,51.62,12.58,1.3
+4 à 5 demandes par jour,Tous,D18,lie,2,4,100,3.22,48.67,0,20,31.33,0,6.13,2,diligence,84.66,0,0,9.45,40.27,50.27,0,0
+4 à 5 demandes par jour,Tous,D19,anv,1,1,100,3.24,95.13,0.4,0.6,3.87,0,66.93,1,cavalier,58.06,0,42.08,30.15,27.77,0,0,0
+4 à 5 demandes par jour,Tous,D25,anv,1,1,100,5.29,95.47,0.33,0.8,3.4,0,72.53,1,cavalier,47.25,0,36.33,27.84,35.77,0.07,0,0
+4 à 5 demandes par jour,Tous,D26,lie,1,3,100,5.32,80.87,2,0,17.13,0,24.67,2.02,cavalier,55.67,0,0,27.84,37.97,32.74,0,1.45
+4 à 5 demandes par jour,Tous,D29,lil,1,3,100,4.66,88.47,0.4,0,11.13,0,45.73,1.93,cavalier,36.38,0,4.05,22.13,46.06,18.45,9.3,0
+4 à 5 demandes par jour,Tous,D27,anv,1,2,100,3.3,96.07,0,1.27,2.67,0,62.8,1.31,messager,30.67,0,17.35,49.83,26.44,6.38,0,0
+4 à 5 demandes par jour,Tous,D28,ost,1,4,100,3.24,50.6,0.6,0,48.8,0,18.6,2.33,cavalier+cavalier,17.45,0.52,0,4.3,27.08,53.78,13.54,0.78
+Paris et Londres avancés en semaine 1,Pressé,D01,gan,1,1,100,4.48,96,0.33,0,3.67,0,56,1,train,47.75,0,41.52,40.48,17.65,0.35,0,0
+Paris et Londres avancés en semaine 1,Pressé,D02,gan,1,2,99.67,4.56,98.33,0,0,1.67,0,58.19,1.07,train,47.96,0,38.78,40.82,20.41,0,0,0
+Paris et Londres avancés en semaine 1,Pressé,D12,anv,1,2,100,4.51,99.33,0,0,0.67,0,72.33,1.05,train,44.3,0,38.93,43.96,16.78,0.34,0,0
+Paris et Londres avancés en semaine 1,Pressé,D13,par,2,10,100,2.48,19.33,0.67,0,80,0,2.33,2.98,diligence+diligence,85,0,0,0,18.33,33.33,46.67,1.67
+Paris et Londres avancés en semaine 1,Pressé,D03,gan,1,2,94.67,6.91,96.48,0,0,3.52,0,65.14,1.05,train,57.66,0,25.18,37.59,35.4,1.82,0,0
+Paris et Londres avancés en semaine 1,Pressé,D04,lon,3,8,100,2.5,40,5,0,55,0,18,2.47,train+voilier,31.85,0,0,20,34.07,19.26,22.96,3.7
+Paris et Londres avancés en semaine 1,Pressé,D07,lil,1,3,99.67,4.66,88.29,0.33,0,11.37,0,39.46,1.72,diligence,50.94,0,8.68,33.58,46.04,8.68,3.02,0
+Paris et Londres avancés en semaine 1,Pressé,D14,ost,2,5,100,4.37,53.67,0,0,46.33,0,20.67,2.02,train+train,42.24,0,0,1.86,19.25,77.02,1.86,0
+Paris et Londres avancés en semaine 1,Pressé,D05,lon,1,6,32.67,2.86,53.06,2.04,0,44.9,0,15.31,2.8,cavalier+voilier,29.63,0,0,3.7,0,31.48,53.7,11.11
+Paris et Londres avancés en semaine 1,Pressé,D08,par,1,7,100,2.48,46.67,3.67,0,49.67,0,33.67,3.8,diligence+cavalier,25.83,13.25,1.32,0,0,5.3,43.05,37.09
+Paris et Londres avancés en semaine 1,Pressé,D10,gan,3,1,100,4.59,78,0,0,22,0,38.33,1,train,73.08,0,31.2,44.02,24.79,0,0,0
+Paris et Londres avancés en semaine 1,Pressé,D20,nam,1,1,84.33,5.61,52.57,8.3,0,39.13,0,0.79,1.24,diligence,86.36,0,19.48,40.91,32.47,3.25,3.9,0
+Paris et Londres avancés en semaine 1,Pressé,D06,gan,6,3,100,6.07,66.67,0,0,33.33,0,6.67,1,train,100,0,16,31.5,52.5,0,0,0
+Paris et Londres avancés en semaine 1,Pressé,D09,par,1,6,32.67,2.95,29.59,3.06,0,67.35,0,8.16,3.81,diligence+malle,34.38,6.25,6.25,0,0,0,56.25,31.25
+Paris et Londres avancés en semaine 1,Pressé,D11,gan,1,3,100,5.33,80.33,0,0,19.67,0,25.33,1.09,train,56.85,0,15.77,29.46,50.62,4.15,0,0
+Paris et Londres avancés en semaine 1,Pressé,D15,lon,4,9,100,2.53,32,1.67,0,66.33,0,8.67,2.34,train+voilier,33.66,0,0,6.93,26.73,58.42,7.92,0
+Paris et Londres avancés en semaine 1,Pressé,D21,lie,1,3,100,4.43,89.33,1,0,9.67,0,38.33,2.01,cavalier,67.9,0,0.37,30.26,49.45,19.19,0,0.74
+Paris et Londres avancés en semaine 1,Pressé,D23,lil,1,3,100,5.99,85.33,0.67,0,14,0,31.33,1.6,diligence,56.59,0,11.63,33.72,39.15,12.02,3.49,0
+Paris et Londres avancés en semaine 1,Pressé,D17,lie,1,3,98.67,6.98,79.05,2.36,0,18.58,0,28.38,2.04,cavalier,48.55,0,0,22.82,32.37,42.32,0,2.49
+Paris et Londres avancés en semaine 1,Pressé,D22,lie,1,3,99,7.19,79.46,1.68,0,18.86,0,25.59,2.03,cavalier,41.08,0,0.41,14.52,34.02,48.96,0,2.07
+Paris et Londres avancés en semaine 1,Pressé,D24,nam,1,3,100,4.44,87,0.67,0,12.33,0,29.67,1.77,diligence,44.49,0,7.98,34.98,41.44,12.93,2.66,0
+Paris et Londres avancés en semaine 1,Pressé,D16,ost,1,4,100,4.68,76.67,0,0,23.33,0,31.67,2.23,train+train,21.74,0,0,5.65,32.61,58.26,3.48,0
+Paris et Londres avancés en semaine 1,Pressé,D18,lie,2,4,100,4.39,73.67,0,0,26.33,0,13.33,2,diligence,81.9,0,0,9.5,43.89,46.61,0,0
+Paris et Londres avancés en semaine 1,Pressé,D19,anv,1,1,100,4.53,96.67,0.33,0,3,0,76,1,train,55.67,0,45.02,39.86,15.12,0,0,0
+Paris et Londres avancés en semaine 1,Pressé,D25,anv,1,1,96,6.98,97.57,0,0,2.43,0,86.81,1,train,67.26,0,18.86,45.2,35.94,0,0,0
+Paris et Londres avancés en semaine 1,Pressé,D26,lie,1,3,97.33,6.92,76.03,2.4,0,21.58,0,22.6,2.04,cavalier,46.29,0,0.87,19.65,37.55,39.3,0,2.62
+Paris et Londres avancés en semaine 1,Pressé,D29,lil,1,3,100,5.89,89.67,0.33,0,10,0,38,1.51,diligence,61.48,0,12.59,35.56,35.19,14.81,1.85,0
+Paris et Londres avancés en semaine 1,Pressé,D27,anv,1,2,100,4.76,99,0,0,1,0,71.33,1.08,train,49.49,0,34.01,45.12,20.2,0.67,0,0
+Paris et Londres avancés en semaine 1,Pressé,D28,ost,1,4,99.67,4.63,76.59,0,0,23.41,0,37.46,2.21,train+train,21.83,0,0,4.37,39.74,51.53,4.37,0
+Paris et Londres avancés en semaine 1,Soigneux,D01,gan,1,1,100,4.43,96.33,1,0,2.67,0,43.67,1.01,cavalier,91.1,0,41.44,40.75,17.81,0,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D02,gan,1,2,100,4.52,99.67,0,0,0.33,0,76,1.56,messager,56.19,0,4.01,68.56,20.07,7.36,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D12,anv,1,2,100,4.52,99.33,0,0,0.67,0,89.33,1.62,messager,62.08,0,1.34,68.12,23.49,7.05,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D13,par,2,10,100,2.45,59,0.67,0,40.33,0,6.67,3.06,diligence+diligence,88.83,0.56,0,0,11.17,25.14,60.89,2.23
+Paris et Londres avancés en semaine 1,Soigneux,D03,gan,1,2,96.33,6.94,99.31,0,0,0.69,0,82.01,1.57,messager,57.49,0,0.7,52.61,28.22,18.47,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D04,lon,3,8,100,2.52,27,0,60.33,12.67,0,0,2.93,diligence+voilier,71.6,0,0,1.23,71.6,1.23,25.93,0
+Paris et Londres avancés en semaine 1,Soigneux,D07,lil,1,3,100,4.52,95.67,1,0,3.33,0,43,2.18,cavalier,41.03,0,0,24.14,53.45,15.86,6.55,0
+Paris et Londres avancés en semaine 1,Soigneux,D14,ost,2,5,100,4.39,62.67,0,0,37.33,0,37.67,2.18,malle+diligence,72.34,0,0,2.66,15.96,72.34,9.04,0
+Paris et Londres avancés en semaine 1,Soigneux,D05,lon,1,6,30.67,2.87,38.04,1.09,0,60.87,0,13.04,3.33,cavalier+voilier,38.89,0,0,0,0,8.33,63.89,27.78
+Paris et Londres avancés en semaine 1,Soigneux,D08,par,1,7,100,2.47,48.33,4,0,47.67,0,36,4.23,messager+cavalier,35.03,41.4,0.64,0.64,0,8.28,21.66,27.39
+Paris et Londres avancés en semaine 1,Soigneux,D10,gan,3,1,100,4.4,78.33,0,0,21.67,0,6.33,1,diligence,100,0,31.91,47.66,20.43,0,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D20,nam,1,1,82.33,5.71,75.71,10.93,0,13.36,0,5.26,1.23,diligence,87.38,0,21.03,40.19,37.85,0,0.93,0
+Paris et Londres avancés en semaine 1,Soigneux,D06,gan,6,3,100,6.03,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D09,par,1,6,33.33,2.93,26,6,0,68,0,11,3.66,diligence+diligence,31.25,12.5,0,0,9.38,0,56.25,21.88
+Paris et Londres avancés en semaine 1,Soigneux,D11,gan,1,3,100,5.32,75,0,0,25,0,21,1.29,cavalier,34.67,0,15.11,29.33,40,15.56,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D15,lon,4,9,100,2.52,22.67,0,77.33,0,0,0.67,2.96,voilier+voilier,83.82,0,0,2.94,19.12,73.53,4.41,0
+Paris et Londres avancés en semaine 1,Soigneux,D21,lie,1,3,100,4.42,94.67,1.33,0,4,0,31.33,2.02,cavalier,81.6,0,0,30.21,47.92,20.83,0,1.04
+Paris et Londres avancés en semaine 1,Soigneux,D23,lil,1,3,100,5.94,94.33,0,0,5.67,0,47.67,2.13,cavalier,38.87,0,0.71,23.67,49.82,18.73,7.07,0
+Paris et Londres avancés en semaine 1,Soigneux,D17,lie,1,3,98,6.92,95.92,0,0,4.08,0,43.2,2,cavalier,64.89,0,0,21.28,43.26,35.11,0.35,0
+Paris et Londres avancés en semaine 1,Soigneux,D22,lie,1,3,98.33,7.11,93.9,0.34,0,5.76,0,37.29,2.01,cavalier,70.86,0,0,24.82,34.53,40.29,0,0.36
+Paris et Londres avancés en semaine 1,Soigneux,D24,nam,1,3,100,4.53,98.33,0,0,1.67,0,45.33,2.08,cavalier,38.98,0,1.69,27.46,48.47,18.64,3.73,0
+Paris et Londres avancés en semaine 1,Soigneux,D16,ost,1,4,100,4.59,79.67,0.33,0,20,0,40.67,2.5,cavalier+cavalier,32.08,0.42,0,1.25,26.67,54.58,15.83,1.25
+Paris et Londres avancés en semaine 1,Soigneux,D18,lie,2,4,100,4.53,91.67,0,0,8.33,0,12,2.01,diligence,89.45,0,0,12.73,50.18,36.73,0,0.36
+Paris et Londres avancés en semaine 1,Soigneux,D19,anv,1,1,100,4.79,97.67,1,0,1.33,0,83.33,1.01,cavalier,94.26,0,38.51,42.91,18.58,0,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D25,anv,1,1,93.33,7.1,98.93,0,0,1.07,0,78.21,1,cavalier,94.58,0,21.3,36.82,41.88,0,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D26,lie,1,3,95,7.08,96.84,0.35,0,2.81,0,30.53,2.01,cavalier,65.34,0,0,19.86,35.74,44.04,0,0.36
+Paris et Londres avancés en semaine 1,Soigneux,D29,lil,1,3,100,5.85,95.33,0.33,0,4.33,0,47.67,2.16,cavalier,40.07,0,0,23,48.78,21.25,6.97,0
+Paris et Londres avancés en semaine 1,Soigneux,D27,anv,1,2,99.67,4.76,97.32,0,0,2.68,0,81.27,1.51,messager,50.52,0,8.59,61.17,19.59,10.65,0,0
+Paris et Londres avancés en semaine 1,Soigneux,D28,ost,1,4,100,4.54,79,0.67,0,20.33,0,38.33,2.5,cavalier+cavalier,28.87,0.42,0.42,1.26,27.2,47.7,21.34,1.67
+Paris et Londres avancés en semaine 1,Casanier,D01,gan,1,1,100,4.34,94.33,0.33,0,5.33,0,57.67,1,train,46.13,0,39.79,43.66,16.2,0.35,0,0
+Paris et Londres avancés en semaine 1,Casanier,D02,gan,1,2,100,4.56,98.33,0,0,1.67,0,72.33,1.39,messager,39.32,0,14.58,63.05,17.29,5.08,0,0
+Paris et Londres avancés en semaine 1,Casanier,D12,anv,1,2,99.67,4.39,100,0,0,0,0,92.64,1.43,messager,43.14,0,14.38,61.2,21.07,3.34,0,0
+Paris et Londres avancés en semaine 1,Casanier,D13,par,2,10,100,2.47,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D03,gan,1,2,96.33,6.85,99.65,0,0,0.35,0,75.43,1.23,train,47.92,0,19.1,41.32,31.94,7.64,0,0
+Paris et Londres avancés en semaine 1,Casanier,D04,lon,3,8,100,2.51,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D07,lil,1,3,100,4.47,95.33,0.33,0,4.33,0,58,2,cavalier,53.31,0,3.48,25.78,52.61,16.03,2.09,0
+Paris et Londres avancés en semaine 1,Casanier,D14,ost,2,5,100,4.5,60,0,0,40,0,28,2,train+train,37.22,0,0,6.11,20,73.89,0,0
+Paris et Londres avancés en semaine 1,Casanier,D05,lon,1,6,31.33,2.87,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D08,par,1,7,100,2.47,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D10,gan,3,1,100,4.36,76.33,0,0,23.67,0,31.33,1,train,59.39,0,32.31,52.4,15.28,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D20,nam,1,1,79.33,5.61,39.08,12.18,0,48.74,0,0,1.33,diligence,76.23,0,13.11,41.8,39.34,3.28,2.46,0
+Paris et Londres avancés en semaine 1,Casanier,D06,gan,6,3,100,6.04,73.33,0,0,26.67,0,4.33,1,train,100,0,23.64,32.27,44.09,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D09,par,1,6,34,2.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D11,gan,1,3,100,5.37,99.33,0,0,0.67,0,70.67,1.2,train,44.63,0,10.74,28.86,51.01,9.4,0,0
+Paris et Londres avancés en semaine 1,Casanier,D15,lon,4,9,100,2.53,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D21,lie,1,3,100,4.55,80.33,3,0,16.67,0,33.67,2.02,cavalier,64.4,0,0,26.4,48.4,24,0,1.2
+Paris et Londres avancés en semaine 1,Casanier,D23,lil,1,3,100,6.08,95,0,0,5,0,55.33,1.89,cavalier,45.26,0,3.16,32.63,47.37,14.04,2.81,0
+Paris et Londres avancés en semaine 1,Casanier,D17,lie,1,3,98.33,7.13,68.47,3.73,0,27.8,0,22.71,2.03,diligence,52.11,0,0,21.13,34.27,42.72,0,1.88
+Paris et Londres avancés en semaine 1,Casanier,D22,lie,1,3,98.67,7.24,69.26,3.38,0,27.36,0,19.26,2.05,diligence,44.65,0,0,17.67,35.35,43.72,0,3.26
+Paris et Londres avancés en semaine 1,Casanier,D24,nam,1,3,100,4.44,96,0.33,0,3.67,0,49.67,2,cavalier,46.37,0,3.81,30.1,51.9,12.8,1.38,0
+Paris et Londres avancés en semaine 1,Casanier,D16,ost,1,4,100,4.63,74.67,0,0,25.33,0,30.33,2.22,train+train,19.64,0,0,7.14,36.61,45.98,10.27,0
+Paris et Londres avancés en semaine 1,Casanier,D18,lie,2,4,100,4.57,80.67,0,0,19.33,0,17.33,2,diligence,85.95,0,0,12.81,46.28,40.91,0,0
+Paris et Londres avancés en semaine 1,Casanier,D19,anv,1,1,100,4.63,100,0,0,0,0,78.67,1,train,58.33,0,43.67,40,16.33,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D25,anv,1,1,96.33,7.02,100,0,0,0,0,94.12,1,train,74.05,0,26.64,37.02,36.33,0,0,0
+Paris et Londres avancés en semaine 1,Casanier,D26,lie,1,3,95.33,6.99,70.28,3.85,0,25.87,0,15.73,2.03,diligence,56.13,0,0,18.87,34.91,44.34,0,1.89
+Paris et Londres avancés en semaine 1,Casanier,D29,lil,1,3,100,5.88,95,0,0,5,0,58.67,1.91,cavalier,44.56,0,3.86,28.07,47.02,17.19,3.86,0
+Paris et Londres avancés en semaine 1,Casanier,D27,anv,1,2,100,4.63,100,0,0,0,0,91.67,1.36,train,44.67,0,15.67,58.33,23,3,0,0
+Paris et Londres avancés en semaine 1,Casanier,D28,ost,1,4,99.67,4.54,72.58,0,0,27.42,0,31.77,2.27,train+train,16.59,0,0,8.76,25.81,51.15,14.29,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D01,gan,1,1,100,4.36,98.67,1,0,0.33,0,49,1.01,cavalier,91.97,0,39.46,42.81,17.73,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D02,gan,1,2,100,4.57,99.67,0,0,0.33,0,75.67,1.56,messager,56.19,0,2.68,73.58,18.06,5.69,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D12,anv,1,2,100,4.57,100,0,0,0,0,89,1.63,messager,63,0,2,69.67,22.33,6,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D13,par,2,10,100,2.45,68.33,1,0,30.67,0,4,3.04,diligence+diligence,88.46,0.48,0,0,8.17,27.88,62.5,0.96
+Paris et Londres avancés en semaine 1,Scrupuleux,D03,gan,1,2,96.67,7.04,99.66,0,0,0.34,0,82.41,1.59,messager,58.82,0,1.04,54.33,23.18,21.45,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D04,lon,3,8,100,2.52,34.33,0,55,10.67,0,1,3,diligence+voilier,69.9,0,0,0,58.25,2.91,38.83,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D07,lil,1,3,100,4.53,96,0.67,0,3.33,0,47.67,2.2,cavalier,44.14,0,0.34,26.21,51.03,13.79,8.62,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D14,ost,2,5,100,4.37,68,0,0,32,0,37,2.23,malle+diligence,75.98,0,0,3.43,12.25,74.51,9.31,0.49
+Paris et Londres avancés en semaine 1,Scrupuleux,D05,lon,1,6,30.33,2.87,34.07,1.1,0,64.84,0,13.19,3.41,messager+voilier,34.38,0,0,0,0,9.38,56.25,34.38
+Paris et Londres avancés en semaine 1,Scrupuleux,D08,par,1,7,100,2.48,47.67,7.67,0,44.67,0,34.33,4.1,messager+cavalier,30.12,36.14,1.2,0,0,16.27,23.49,22.89
+Paris et Londres avancés en semaine 1,Scrupuleux,D10,gan,3,1,100,4.39,79,0,0,21,0,2,1,diligence,100,0,29.96,48.1,21.94,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D20,nam,1,1,85.67,5.77,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D06,gan,6,3,100,5.9,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D09,par,1,6,32.67,2.93,34.69,4.08,0,61.22,0,15.31,3.5,diligence+diligence,34.21,10.53,0,0,2.63,0,73.68,13.16
+Paris et Londres avancés en semaine 1,Scrupuleux,D11,gan,1,3,100,5.29,80,0,0,20,0,25.33,1.29,cavalier,36.25,0,15.42,31.25,38.75,14.58,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D15,lon,4,9,100,2.52,24.33,0,75.67,0,0,1,2.97,voilier+voilier,82.19,0,0,0,20.55,75.34,4.11,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D21,lie,1,3,100,4.41,96.33,0.67,0,3,0,30.33,2.01,cavalier,84.54,0,0,34.36,48.11,16.84,0,0.69
+Paris et Londres avancés en semaine 1,Scrupuleux,D23,lil,1,3,100,6.08,96.67,0,0,3.33,0,54,2.19,cavalier,42.07,0,0.34,24.14,51.38,15.17,8.97,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D17,lie,1,3,98,6.97,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D22,lie,1,3,98.33,7.09,94.92,0.34,0,4.75,0,38.31,2.01,cavalier,76.51,0,0,21.35,35.94,42.35,0,0.36
+Paris et Londres avancés en semaine 1,Scrupuleux,D24,nam,1,3,100,4.51,99.33,0,0,0.67,0,47.33,2.09,cavalier,46.98,0,1.01,27.52,50,18.12,3.36,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D16,ost,1,4,100,4.61,81,0.67,0,18.33,0,38.67,2.57,cavalier+cavalier,33.47,0.41,0.41,2.45,25.71,53.06,17.55,0.41
+Paris et Londres avancés en semaine 1,Scrupuleux,D18,lie,2,4,100,4.45,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D19,anv,1,1,100,4.74,99,0.67,0,0.33,0,85.33,1.01,cavalier,95.65,0,42.14,42.14,15.72,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D25,anv,1,1,97,7.16,100,0,0,0,0,81.44,1,cavalier,93.81,0,19.59,38.14,42.27,0,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D26,lie,1,3,97.33,7.1,96.58,0.68,0,2.74,0,39.04,2.01,cavalier,77.11,0,0,19.72,36.27,43.31,0,0.7
+Paris et Londres avancés en semaine 1,Scrupuleux,D29,lil,1,3,100,5.88,97.33,0,0,2.67,0,52.67,2.15,cavalier,38.7,0,0.68,24.32,48.63,17.12,9.25,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D27,anv,1,2,99.67,4.68,100,0,0,0,0,87.96,1.54,messager,53.51,0,7.69,65.22,18.73,8.36,0,0
+Paris et Londres avancés en semaine 1,Scrupuleux,D28,ost,1,4,100,4.59,81.33,0,0,18.67,0,39,2.57,cavalier+messager,23.77,0,0,1.64,25.41,45.08,25.41,2.46
+Paris et Londres avancés en semaine 1,Voyageur,D01,gan,1,1,100,4.36,81.67,0,2.33,16,0,37,1,train,49.39,0,43.67,39.18,17.14,0,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D02,gan,1,2,100,4.55,87.67,0.33,8.67,3.33,0,44.67,1.27,train,42.05,0,17.05,60.61,20.83,1.52,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D12,anv,1,2,99.67,4.64,96.32,0,3.01,0.67,0,54.52,1.23,train,50.69,0,26.39,51.04,21.18,1.39,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D13,par,2,10,100,2.47,81,0,0,19,0,43.33,3,diligence+malle,50.62,0,0,0.82,22.22,29.22,46.5,1.23
+Paris et Londres avancés en semaine 1,Voyageur,D03,gan,1,2,97.67,6.94,92.15,0,4.78,3.07,0,51.19,1.15,train,57.04,0,18.15,40.74,38.52,2.59,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D04,lon,3,8,100,2.51,81.67,1,0,17.33,0,20.67,2.64,train+voilier,52.82,0,0,8.06,25,36.69,30.24,0
+Paris et Londres avancés en semaine 1,Voyageur,D07,lil,1,3,99.33,4.72,96.64,0,0,3.36,0,76.85,2.19,messager,39.93,0,5.56,16.67,54.86,18.06,4.86,0
+Paris et Londres avancés en semaine 1,Voyageur,D14,ost,2,5,100,4.24,33.33,0,0,66.67,0,5,2.02,train+train,49,0,0,7,22,71,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D05,lon,1,6,31.33,2.87,36.17,0,0,63.83,0,9.57,2.76,train+voilier,35.29,0,0,0,2.94,50,47.06,0
+Paris et Londres avancés en semaine 1,Voyageur,D08,par,1,7,100,2.48,100,0,0,0,0,100,4.46,messager+cavalier,54.33,33.67,0,0,0,2,35.67,28.67
+Paris et Londres avancés en semaine 1,Voyageur,D10,gan,3,1,100,4.43,62.33,0,3.67,34,0,26,1,train,71.66,0,29.95,49.2,20.86,0,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D20,nam,1,1,80.33,5.53,47.3,8.71,0,43.98,0,0.41,1.23,diligence,84.44,0,20,45.93,25.93,5.93,2.22,0
+Paris et Londres avancés en semaine 1,Voyageur,D06,gan,6,3,100,5.97,55,0,30,15,0,3.67,1,train,100,0,20,39.39,40.61,0,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D09,par,1,6,32.67,2.81,94.9,0,0,5.1,0,78.57,3.3,diligence+cavalier,51.61,13.98,0,0,0,20.43,63.44,2.15
+Paris et Londres avancés en semaine 1,Voyageur,D11,gan,1,3,100,5.33,81.67,0,12.33,6,0,16.67,1.11,train,61.22,0,11.02,26.94,59.18,2.86,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D15,lon,4,9,100,2.54,77.67,0,0,22.33,0,17.67,2.53,train+voilier,53.22,0,0,19.74,35.19,37.77,7.3,0
+Paris et Londres avancés en semaine 1,Voyageur,D21,lie,1,3,100,4.37,78,1.33,0,20.67,0,25.67,1.99,cavalier,56.3,0,0.84,26.05,47.06,25.63,0,0.42
+Paris et Londres avancés en semaine 1,Voyageur,D23,lil,1,3,100,6.06,97,0,0,3,0,74,2.03,cavalier,40.55,0,3.78,20.96,49.14,21.65,4.47,0
+Paris et Londres avancés en semaine 1,Voyageur,D17,lie,1,3,99.33,7.07,77.52,1.34,0,21.14,0,19.13,1.99,diligence,47.66,0,0.85,20.85,35.32,42.55,0,0.43
+Paris et Londres avancés en semaine 1,Voyageur,D22,lie,1,3,99.33,7.24,82.21,0.67,0,17.11,0,28.86,2,diligence,45.75,0,0.4,16.19,42.11,40.49,0,0.81
+Paris et Londres avancés en semaine 1,Voyageur,D24,nam,1,3,100,4.65,75,0.33,0,24.67,0,18,1.88,diligence,34.96,0,4.42,30.09,49.12,13.27,3.1,0
+Paris et Londres avancés en semaine 1,Voyageur,D16,ost,1,4,100,4.45,52.67,0.33,0,47,0,15,2.19,train+train,32.08,0.63,0,3.77,35.85,55.97,3.77,0
+Paris et Londres avancés en semaine 1,Voyageur,D18,lie,2,4,100,4.44,59,0,0,41,0,8,1.99,diligence,75.71,0,0,15.25,45.76,38.98,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D19,anv,1,1,100,4.71,89,0,1.67,9.33,0,47,1,train,55.43,0,42.32,39.33,18.35,0,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D25,anv,1,1,93.33,7.12,96.43,0,0,3.57,0,72.5,1,train,64.44,0,24.07,36.3,39.63,0,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D26,lie,1,3,98,7.1,75.51,3.4,0,21.09,0,19.39,2.04,diligence,52.59,0,0.43,18.53,32.33,46.12,0,2.59
+Paris et Londres avancés en semaine 1,Voyageur,D29,lil,1,3,100,5.83,97,0,0,3,0,77,2.12,cavalier,43.99,0,5.84,20.62,46.39,20.96,6.19,0
+Paris et Londres avancés en semaine 1,Voyageur,D27,anv,1,2,100,4.52,95.67,0,3,1.33,0,47.67,1.16,train,54.01,0,26.13,48.43,24.04,1.39,0,0
+Paris et Londres avancés en semaine 1,Voyageur,D28,ost,1,4,100,4.57,51.33,0,0,48.67,0,14.67,2.19,train+train,33.12,0,0,7.14,30.52,58.44,3.25,0.65
+Paris et Londres avancés en semaine 1,Tous,D01,gan,1,1,100,4.39,93.4,0.53,0.47,5.6,0,48.67,1.01,cavalier,63.59,0,41.09,41.45,17.32,0.14,0,0
+Paris et Londres avancés en semaine 1,Tous,D02,gan,1,2,99.93,4.55,96.73,0.07,1.73,1.47,0,65.38,1.38,messager,37.63,0,15.3,61.41,19.3,4,0,0
+Paris et Londres avancés en semaine 1,Tous,D12,anv,1,2,99.87,4.53,99,0,0.6,0.4,0,79.57,1.39,messager,39.38,0,16.52,58.87,20.97,3.64,0,0
+Paris et Londres avancés en semaine 1,Tous,D13,par,2,10,100,2.46,45.53,0.47,20,34,0,11.27,3.02,diligence+diligence,74.06,0.29,0,0.29,14.78,28.12,55.07,1.45
+Paris et Londres avancés en semaine 1,Tous,D03,gan,1,2,96.33,6.93,97.44,0,0.97,1.59,0,71.21,1.32,messager,32.39,0,12.64,45.45,31.32,10.58,0,0
+Paris et Londres avancés en semaine 1,Tous,D04,lon,3,8,100,2.51,36.6,1.2,43.07,19.13,0,7.93,2.71,train+voilier,30.69,0,0,8.47,39.86,21.34,29.45,0.88
+Paris et Londres avancés en semaine 1,Tous,D07,lil,1,3,99.8,4.58,94.39,0.47,0,5.14,0,52.97,2.07,cavalier,39.08,0,3.52,25.14,51.69,14.58,5.07,0
+Paris et Londres avancés en semaine 1,Tous,D14,ost,2,5,100,4.37,55.53,0,0,44.47,0,25.67,2.1,malle+diligence,41.18,0,0,3.96,17.29,73.95,4.68,0.12
+Paris et Londres avancés en semaine 1,Tous,D05,lon,1,6,31.27,2.87,32.41,0.85,20.04,46.7,0,10.23,3.04,cavalier+voilier,30.13,0,0,1.28,0.64,25.64,55.13,17.31
+Paris et Londres avancés en semaine 1,Tous,D08,par,1,7,100,2.48,48.53,3.07,20,28.4,0,40.8,4.21,messager+cavalier,36.82,31.78,0.65,0.13,0,6.98,31.65,28.81
+Paris et Londres avancés en semaine 1,Tous,D10,gan,3,1,100,4.43,74.8,0,0.73,24.47,0,20.8,1,diligence,60.7,0,31.11,48.22,20.68,0,0,0
+Paris et Londres avancés en semaine 1,Tous,D20,nam,1,1,82.4,5.65,42.64,7.93,20.79,28.64,0,1.29,1.25,diligence,84.32,0,18.88,41.92,34.24,2.72,2.24,0
+Paris et Londres avancés en semaine 1,Tous,D06,gan,6,3,100,6,39,0,46,15,0,2.93,1,train,100,0,20,34.02,45.98,0,0,0
+Paris et Londres avancés en semaine 1,Tous,D09,par,1,6,33.07,2.91,36.69,2.62,20.56,40.12,0,22.38,3.48,diligence+cavalier,33.33,11.79,1.03,0,2.05,9.74,63.08,12.31
+Paris et Londres avancés en semaine 1,Tous,D11,gan,1,3,100,5.33,83.27,0,2.47,14.27,0,31.8,1.19,train,33.63,0,13.45,29.14,48.2,9.21,0,0
+Paris et Londres avancés en semaine 1,Tous,D15,lon,4,9,100,2.53,31.33,0.33,50.6,17.73,0,5.6,2.62,train+voilier,33.26,0,0,11.58,28.84,53.05,6.53,0
+Paris et Londres avancés en semaine 1,Tous,D21,lie,1,3,100,4.44,87.73,1.47,0,10.8,0,31.87,2.01,cavalier,71.75,0,0.22,29.67,48.21,21.08,0,0.82
+Paris et Londres avancés en semaine 1,Tous,D23,lil,1,3,100,6.03,93.67,0.13,0,6.2,0,52.47,1.98,cavalier,37.46,0,3.77,26.87,47.55,16.42,5.4,0
+Paris et Londres avancés en semaine 1,Tous,D17,lie,1,3,98.47,7.01,64.25,1.49,19.91,14.35,0,22.68,2.02,cavalier,45.83,0,0.21,21.52,36.66,40.37,0.1,1.13
+Paris et Londres avancés en semaine 1,Tous,D22,lie,1,3,98.73,7.17,83.93,1.28,0,14.79,0,29.84,2.02,cavalier,53.96,0,0.16,19.18,36.37,43.03,0,1.27
+Paris et Londres avancés en semaine 1,Tous,D24,nam,1,3,100,4.51,91.13,0.27,0,8.6,0,38,1.97,cavalier,39.24,0,3.65,29.91,48.29,15.32,2.84,0
+Paris et Londres avancés en semaine 1,Tous,D16,ost,1,4,100,4.59,72.93,0.27,0,26.8,0,31.27,2.36,cavalier+cavalier,18.58,0.27,0.09,4.01,31.06,53.46,10.75,0.36
+Paris et Londres avancés en semaine 1,Tous,D18,lie,2,4,100,4.48,61,0,20,19,0,10.13,2,diligence,84.04,0,0,12.46,46.78,40.66,0,0.11
+Paris et Londres avancés en semaine 1,Tous,D19,anv,1,1,100,4.68,96.47,0.4,0.33,2.8,0,74.07,1,cavalier,55.61,0,42.33,40.88,16.79,0,0,0
+Paris et Londres avancés en semaine 1,Tous,D25,anv,1,1,95.2,7.08,98.6,0,0,1.4,0,82.7,1,cavalier,45.03,0,22.09,38.71,39.2,0,0,0
+Paris et Londres avancés en semaine 1,Tous,D26,lie,1,3,96.6,7.04,83.02,2.14,0,14.84,0,25.47,2.03,cavalier,52.67,0,0.24,19.37,35.41,43.44,0,1.54
+Paris et Londres avancés en semaine 1,Tous,D29,lil,1,3,100,5.87,94.87,0.13,0,5,0,54.8,1.97,cavalier,36.91,0,4.49,26.18,45.33,18.32,5.68,0
+Paris et Londres avancés en semaine 1,Tous,D27,anv,1,2,99.87,4.67,98.4,0,0.6,1,0,75.97,1.33,messager,32.97,0,18.39,55.7,21.1,4.82,0,0
+Paris et Londres avancés en semaine 1,Tous,D28,ost,1,4,99.87,4.57,72.16,0.13,0,27.7,0,32.24,2.36,cavalier+cavalier,16.53,0.09,0.09,4.34,29.64,50.14,14.68,1.02
+Main de 5,Pressé,D01,gan,1,1,100,4.19,97.33,0,0,2.67,0,68,1,train,57.19,0,38.01,40.75,21.23,0,0,0
+Main de 5,Pressé,D02,gan,1,2,99.67,4.03,99,0,0,1,0,71.91,1.08,train,48.99,0,31.42,38.51,30.07,0,0,0
+Main de 5,Pressé,D12,anv,1,2,99,4.11,98.99,0,0,1.01,0,86.2,1.04,train,54.08,0,35.03,36.39,28.57,0,0,0
+Main de 5,Pressé,D13,par,2,10,99.67,4.18,29.1,3.01,0,67.89,0,4.01,3.05,diligence+diligence,78.12,0,0,0,13.54,33.33,48.96,4.17
+Main de 5,Pressé,D03,gan,1,2,92,6.62,99.64,0,0,0.36,0,85.87,1.01,train,64.36,0,19.64,37.82,42.55,0,0,0
+Main de 5,Pressé,D04,lon,3,8,100,4.09,44.67,4.33,0,51,0,21,2.46,train+voilier,38.78,0,0,19.73,25.85,29.25,25.17,0
+Main de 5,Pressé,D07,lil,1,3,98.67,4.17,96.28,0.34,0,3.38,0,51.01,1.64,diligence,55.94,0,8.39,34.27,44.06,10.14,3.15,0
+Main de 5,Pressé,D14,ost,2,5,99.67,3.82,55.85,0,0,44.15,0,25.75,2.06,train+train,34.73,0,0,4.79,23.95,65.27,5.99,0
+Main de 5,Pressé,D05,lon,1,6,96,6.82,48.26,2.08,0,49.65,0,24.31,2.52,train+vapeur,28.28,0,0,8.97,25.52,33.79,31.03,0.69
+Main de 5,Pressé,D08,par,1,7,100,4.2,44.67,3,0,52.33,0,27.67,3.94,diligence+diligence,22.38,16.78,2.1,0.7,4.2,17.48,34.97,23.78
+Main de 5,Pressé,D10,gan,3,1,99.33,4.11,79.53,0,0,20.47,0,50,1,train,76.37,0,21.94,44.73,33.33,0,0,0
+Main de 5,Pressé,D20,nam,1,1,71.67,5.3,60.47,11.16,0,28.37,0,0.93,1.26,diligence,84.42,0,18.18,37.66,37.66,3.25,3.25,0
+Main de 5,Pressé,D06,gan,6,3,95.33,6.87,75.52,0,0,24.48,0,7.69,1,train,100,0,21.3,29.63,49.07,0,0,0
+Main de 5,Pressé,D09,par,1,6,92.33,6.69,33.57,1.81,0,64.62,0,10.83,3.65,diligence+diligence,45.92,6.12,2.04,0,10.2,16.33,48.98,16.33
+Main de 5,Pressé,D11,gan,1,3,100,5.35,97.33,0,0,2.67,0,56.33,1.08,train,65.41,0,15.07,24.32,58.22,2.4,0,0
+Main de 5,Pressé,D15,lon,4,9,99,4.25,41.08,3.7,0,55.22,0,14.48,2.32,train+voilier,32.33,0,0,15.79,42.86,33.83,7.52,0
+Main de 5,Pressé,D21,lie,1,3,100,4.3,94,0.67,0,5.33,0,54.33,2,cavalier,70.07,0,0.35,22.54,44.72,32.04,0,0.35
+Main de 5,Pressé,D23,lil,1,3,97.33,6.82,91.78,0,0,8.22,0,55.14,1.54,diligence,58.58,0,5.97,30.6,42.16,17.16,4.1,0
+Main de 5,Pressé,D17,lie,1,3,91.67,6.72,91.64,1.09,0,7.27,0,50.18,2.01,cavalier,52.55,0,0,23.14,37.25,38.43,0,1.18
+Main de 5,Pressé,D22,lie,1,3,92.33,6.64,90.61,0,0,9.39,0,46.93,1.99,cavalier,52.59,0,0,25.9,31.87,42.23,0,0
+Main de 5,Pressé,D24,nam,1,3,100,4.19,93,0,0,7,0,41.33,1.7,diligence,50.18,0,11.83,30.47,44.44,10.39,2.87,0
+Main de 5,Pressé,D16,ost,1,4,99.33,4.19,82.21,0.34,0,17.45,0,47.32,2.29,train+train,24.39,0.41,0,5.69,33.33,50,8.13,2.44
+Main de 5,Pressé,D18,lie,2,4,100,4.19,81.33,0,0,18.67,0,18.67,2,diligence,85.25,0,0,9.02,45.08,45.9,0,0
+Main de 5,Pressé,D19,anv,1,1,100,4.06,98,0,0,2,0,87,1,train,58.16,0,36.39,30.61,32.99,0,0,0
+Main de 5,Pressé,D25,anv,1,1,92.67,6.36,98.56,0,0,1.44,0,93.53,1,train,77.01,0,27.01,36.86,36.13,0,0,0
+Main de 5,Pressé,D26,lie,1,3,90,6.77,92.96,0.74,0,6.3,0,48.52,2,cavalier,49.8,0,0.4,17.39,34.39,47.43,0,0.4
+Main de 5,Pressé,D29,lil,1,3,98.67,5.8,93.92,0.34,0,5.74,0,61.15,1.51,diligence,59.86,0,12.54,27.24,43.37,13.98,2.87,0
+Main de 5,Pressé,D27,anv,1,2,99.67,4.13,99.67,0,0,0.33,0,83.95,1.07,train,58.39,0,26.51,41.28,32.21,0,0,0
+Main de 5,Pressé,D28,ost,1,4,99.33,4.3,81.54,0,0,18.46,0,45.3,2.23,train+train,23.46,0,0,7.82,33.74,48.56,9.05,0.82
+Main de 5,Soigneux,D01,gan,1,1,100,4.19,95.67,1.33,0,3,0,57,1.01,cavalier,92.78,0,37.8,34.36,27.49,0.34,0,0
+Main de 5,Soigneux,D02,gan,1,2,99.33,4.2,99.66,0,0,0.34,0,81.21,1.53,messager,52.86,0,2.69,60.61,26.26,10.44,0,0
+Main de 5,Soigneux,D12,anv,1,2,99.33,4.16,99.66,0,0,0.34,0,91.95,1.62,messager,61.95,0,0.67,59.26,26.26,13.8,0,0
+Main de 5,Soigneux,D13,par,2,10,99.33,4.17,65.77,0.67,0,33.56,0,11.41,3.07,diligence+diligence,86.36,0.51,0,0,17.68,44.44,34.34,3.03
+Main de 5,Soigneux,D03,gan,1,2,89.67,6.47,99.63,0,0,0.37,0,89.96,1.5,messager,50.37,0,0.37,47.76,38.06,13.81,0,0
+Main de 5,Soigneux,D04,lon,3,8,100,4.15,32.33,0,34,33.67,0,2,2.95,diligence+voilier,52.58,0,0,1.03,25.77,26.8,46.39,0
+Main de 5,Soigneux,D07,lil,1,3,99.33,4.11,95.3,0.34,0,4.36,0,63.09,2.24,cavalier,44.21,0,0,20,50.18,18.95,10.88,0
+Main de 5,Soigneux,D14,ost,2,5,99.33,3.9,59.73,0,0,40.27,0,19.8,2.35,malle+diligence,74.16,0,0,2.81,16.85,57.3,21.35,1.69
+Main de 5,Soigneux,D05,lon,1,6,96,6.92,61.81,0,0,38.19,0,19.79,3.2,voilier+voilier,30.9,0.56,0,0,9.55,32.58,51.12,6.18
+Main de 5,Soigneux,D08,par,1,7,100,4.18,50.33,6.67,0,43,0,23,3.91,diligence+diligence,40.94,12.87,1.17,0.58,2.34,33.92,28.65,20.47
+Main de 5,Soigneux,D10,gan,3,1,100,4.12,79,0,0,21,0,7.33,1,diligence,100,0,20.25,47.26,32.49,0,0,0
+Main de 5,Soigneux,D20,nam,1,1,72,5.13,73.61,13.43,0,12.96,0,8.8,1.28,diligence,84.57,0,16.49,36.7,46.28,0,0.53,0
+Main de 5,Soigneux,D06,gan,6,3,95,6.89,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Soigneux,D09,par,1,6,92.67,6.69,68.71,2.88,0,28.42,0,33.45,3.88,diligence+diligence,39.2,14.57,0.5,0,3.52,21.11,39.7,20.6
+Main de 5,Soigneux,D11,gan,1,3,100,5.29,96.33,0,0,3.67,0,56,1.38,messager,38.06,0,6.92,32.18,44.98,15.92,0,0
+Main de 5,Soigneux,D15,lon,4,9,99.33,4.2,26.51,0,59.4,14.09,0,0,2.96,voilier+voilier,87.34,0,0,1.27,39.24,35.44,24.05,0
+Main de 5,Soigneux,D21,lie,1,3,100,4.21,96,0.33,0,3.67,0,56,2.01,cavalier,80.28,0,0,29.76,39.1,30.8,0,0.35
+Main de 5,Soigneux,D23,lil,1,3,93.33,6.79,98.57,0,0,1.43,0,67.86,2.17,messager,39.13,0,0,16.67,47.1,22.1,14.13,0
+Main de 5,Soigneux,D17,lie,1,3,94,6.64,97.87,1.06,0,1.06,0,63.83,2.02,cavalier,65.23,0,0,20.43,35.48,43.01,0,1.08
+Main de 5,Soigneux,D22,lie,1,3,94.67,6.71,96.13,0.35,0,3.52,0,61.97,2.01,cavalier,68.61,0,0,20.44,36.13,43.07,0,0.36
+Main de 5,Soigneux,D24,nam,1,3,98,4.24,95.58,0.34,0,4.08,0,62.59,2.13,cavalier,39.36,0,1.42,21.28,50.71,15.96,10.64,0
+Main de 5,Soigneux,D16,ost,1,4,99,4.13,76.09,0.34,0,23.57,0,44.11,2.7,cavalier+cavalier,28.63,0,0.44,2.2,27.31,45.37,18.94,5.73
+Main de 5,Soigneux,D18,lie,2,4,100,3.9,86.33,0,0,13.67,0,16.67,2.01,diligence,90.73,0,0,12.74,47.88,39.38,0,0
+Main de 5,Soigneux,D19,anv,1,1,100,4.16,97.67,1.33,0,1,0,92.67,1.01,cavalier,94.28,0,37.04,35.35,27.61,0,0,0
+Main de 5,Soigneux,D25,anv,1,1,92,6.64,98.91,0.72,0,0.36,0,92.03,1.01,cavalier,93.45,0,23.27,31.64,45.09,0,0,0
+Main de 5,Soigneux,D26,lie,1,3,95.67,6.6,98.26,0,0,1.74,0,59.58,2,cavalier,72.7,0,0,30.14,30.5,39.36,0,0
+Main de 5,Soigneux,D29,lil,1,3,98.67,5.91,96.96,0,0,3.04,0,71.96,2.26,messager,44.6,0,0,14.98,49.13,20.91,14.98,0
+Main de 5,Soigneux,D27,anv,1,2,99.67,4.19,99.33,0,0,0.67,0,90.3,1.52,messager,51.85,0,7.07,51.85,26.26,14.81,0,0
+Main de 5,Soigneux,D28,ost,1,4,99,4.1,77.44,0.34,0,22.22,0,44.11,2.59,cavalier+cavalier,27.71,0.43,0,1.3,27.27,44.59,19.91,6.49
+Main de 5,Casanier,D01,gan,1,1,100,3.98,97,0,0,3,0,71.67,1,train,51.55,0,36.08,36.08,27.84,0,0,0
+Main de 5,Casanier,D02,gan,1,2,100,4.25,99.67,0,0,0.33,0,85.67,1.36,train,40.8,0,11.71,52.17,30.77,5.35,0,0
+Main de 5,Casanier,D12,anv,1,2,98.67,4.09,100,0,0,0,0,96.62,1.48,messager,47.64,0,9.12,53.04,27.36,10.47,0,0
+Main de 5,Casanier,D13,par,2,10,100,4.16,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Casanier,D03,gan,1,2,92.67,6.45,100,0,0,0,0,88.49,1.3,train,48.56,0,11.51,42.09,36.69,9.71,0,0
+Main de 5,Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Casanier,D07,lil,1,3,99.67,4.07,98.66,0,0,1.34,0,70.23,2.23,cavalier,51.53,0,1.02,15.93,50.51,23.39,9.15,0
+Main de 5,Casanier,D14,ost,2,5,99.67,3.87,62.54,0,0,37.46,0,25.42,2.03,train+train,37.43,0,0,8.56,26.74,61.5,3.21,0
+Main de 5,Casanier,D05,lon,1,6,94.33,6.83,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Casanier,D08,par,1,7,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Casanier,D10,gan,3,1,100,4.05,77.67,0,0,22.33,0,34.33,1,train,58.8,0,24.89,45.49,29.61,0,0,0
+Main de 5,Casanier,D20,nam,1,1,73.33,5.15,54.55,13.64,0,31.82,0,1.36,1.25,diligence,80,0,14.67,34.67,46.67,1.33,2.67,0
+Main de 5,Casanier,D06,gan,6,3,93.67,6.81,77.22,0,0,22.78,0,13.52,1,train,100,0,18.43,33.18,48.39,0,0,0
+Main de 5,Casanier,D09,par,1,6,92,6.8,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Casanier,D11,gan,1,3,100,5.42,99,0,0,1,0,83,1.23,train,55.22,0,9.09,28.62,50.84,11.45,0,0
+Main de 5,Casanier,D15,lon,4,9,99.33,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Casanier,D21,lie,1,3,100,4.17,88.67,2.67,0,8.67,0,43,2.01,cavalier,64.23,0,0,23.36,39.78,36.13,0,0.73
+Main de 5,Casanier,D23,lil,1,3,93.67,6.8,97.51,0,0,2.49,0,78.65,1.96,cavalier,43.07,0,3.28,16.06,47.08,28.47,5.11,0
+Main de 5,Casanier,D17,lie,1,3,91.33,6.42,89.78,3.28,0,6.93,0,41.24,2.01,cavalier,47.84,0,0,21.18,30.98,47.06,0,0.78
+Main de 5,Casanier,D22,lie,1,3,93,6.7,88.17,2.51,0,9.32,0,45.52,2.02,cavalier,49.01,0,0,20.95,36.36,41.5,0,1.19
+Main de 5,Casanier,D24,nam,1,3,99.33,4.3,99.33,0,0,0.67,0,67.11,2.13,cavalier,49.32,0,2.36,24.32,48.65,18.58,6.08,0
+Main de 5,Casanier,D16,ost,1,4,100,4.21,75,1,0,24,0,40,2.38,train+train,24.56,1.32,0,8.33,36.4,40.35,10.53,3.07
+Main de 5,Casanier,D18,lie,2,4,100,4.09,85.33,0,0,14.67,0,21,1.99,diligence,88.28,0,0.39,8.98,45.7,44.92,0,0
+Main de 5,Casanier,D19,anv,1,1,100,4.1,100,0,0,0,0,89,1,train,65,0,39,30.67,30.33,0,0,0
+Main de 5,Casanier,D25,anv,1,1,91.33,6.44,100,0,0,0,0,98.18,1,train,83.58,0,25.91,39.05,35.04,0,0,0
+Main de 5,Casanier,D26,lie,1,3,93,6.8,88.89,0.72,0,10.39,0,36.56,1.99,cavalier,47.2,0,0,21.2,33.6,45.2,0,0
+Main de 5,Casanier,D29,lil,1,3,98,5.89,97.96,0,0,2.04,0,74.49,2.03,cavalier,46.53,0,3.82,19.79,43.4,25.35,7.64,0
+Main de 5,Casanier,D27,anv,1,2,99,4.36,100,0,0,0,0,92.93,1.37,train,48.48,0,13.47,47.47,29.97,9.09,0,0
+Main de 5,Casanier,D28,ost,1,4,100,4.2,81.33,0,0,18.67,0,44.33,2.33,train+train,22.95,0,0,8.2,30.74,44.26,15.98,0.82
+Main de 5,Scrupuleux,D01,gan,1,1,100,4.12,98,1,0,1,0,60.67,1.01,cavalier,93.27,0,37.04,35.02,27.95,0,0,0
+Main de 5,Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,82.55,1.57,messager,56.9,0,1.68,62.29,23.91,12.12,0,0
+Main de 5,Scrupuleux,D12,anv,1,2,99.67,4.15,99.67,0,0,0.33,0,92.98,1.61,messager,61.41,0,1.01,58.05,27.85,13.09,0,0
+Main de 5,Scrupuleux,D13,par,2,10,99.67,4.16,68.9,1,0,30.1,0,8.7,3.09,diligence+diligence,88.04,1.44,0,0,23.92,39.71,31.1,3.83
+Main de 5,Scrupuleux,D03,gan,1,2,92.67,6.5,99.64,0,0,0.36,0,89.21,1.51,messager,50.9,0,2.17,51.62,30.32,15.88,0,0
+Main de 5,Scrupuleux,D04,lon,3,8,100,4.06,32.67,0.33,33,34,0,1.33,2.97,diligence+voilier,65.66,0,0,0,31.31,25.25,43.43,0
+Main de 5,Scrupuleux,D07,lil,1,3,99.67,4.23,95.32,0.33,0,4.35,0,65.55,2.26,cavalier,43.71,0,0.35,19.23,51.05,16.78,12.59,0
+Main de 5,Scrupuleux,D14,ost,2,5,99.67,3.93,60.2,0,0,39.8,0,28.09,2.27,malle+diligence,75.56,0,0,3.89,19.44,60.56,16.11,0
+Main de 5,Scrupuleux,D05,lon,1,6,95.67,6.84,60.28,0,0,39.72,0,31.01,3.24,cavalier+voilier,30.06,0,0,0,5.2,36.42,48.55,9.83
+Main de 5,Scrupuleux,D08,par,1,7,100,4.25,56,4.67,0,39.33,0,28.67,3.89,diligence+diligence,35.71,8.24,1.1,1.1,4.95,25.82,39.01,19.78
+Main de 5,Scrupuleux,D10,gan,3,1,99.67,4.21,80.27,0,0,19.73,0,4.01,1,diligence,100,0,24.17,40.83,35,0,0,0
+Main de 5,Scrupuleux,D20,nam,1,1,74,5.14,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Scrupuleux,D06,gan,6,3,95.33,6.8,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Scrupuleux,D09,par,1,6,90,6.72,74.07,1.85,0,24.07,0,36.67,3.73,diligence+diligence,41.95,8.29,0,0,3.9,23.9,44.88,19.02
+Main de 5,Scrupuleux,D11,gan,1,3,100,5.34,98.33,0,0,1.67,0,58.33,1.37,messager,37.29,0,5.76,30.51,49.49,14.24,0,0
+Main de 5,Scrupuleux,D15,lon,4,9,99.67,4.08,25.08,0,61.54,13.38,0,0.33,2.96,voilier+voilier,82.67,0,0,0,33.33,40,26.67,0
+Main de 5,Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,58.67,2,cavalier,80,0,0,27.37,42.11,30.53,0,0
+Main de 5,Scrupuleux,D23,lil,1,3,95,6.88,99.65,0,0,0.35,0,75.79,2.25,messager,44.01,0,0,14.08,49.65,21.13,15.14,0
+Main de 5,Scrupuleux,D17,lie,1,3,93,6.62,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Scrupuleux,D22,lie,1,3,93.33,6.64,97.14,0.36,0,2.5,0,67.14,2.01,cavalier,79.85,0,0,22.34,31.87,45.42,0,0.37
+Main de 5,Scrupuleux,D24,nam,1,3,99,4.16,95.96,0,0,4.04,0,65.32,2.21,cavalier,40.35,0,0.7,18.95,54.04,15.79,10.53,0
+Main de 5,Scrupuleux,D16,ost,1,4,99.67,4.23,83.28,0.33,0,16.39,0,48.83,2.62,cavalier+cavalier,30,0,0.4,3.6,33.6,40,20,2.4
+Main de 5,Scrupuleux,D18,lie,2,4,100,3.93,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 5,Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,96,1.01,cavalier,93.31,0,37.12,35.12,27.76,0,0,0
+Main de 5,Scrupuleux,D25,anv,1,1,90,6.59,98.89,0.37,0,0.74,0,93.33,1,cavalier,93.28,0,23.51,32.84,43.66,0,0,0
+Main de 5,Scrupuleux,D26,lie,1,3,95.67,6.74,98.95,0,0,1.05,0,70.03,2,cavalier,79.93,0,0,26.06,31.34,42.61,0,0
+Main de 5,Scrupuleux,D29,lil,1,3,99,5.77,97.31,0,0,2.69,0,78.11,2.25,messager,42.91,0,0,15.92,50.87,18.34,14.88,0
+Main de 5,Scrupuleux,D27,anv,1,2,99.33,4.35,100,0,0,0,0,91.61,1.52,messager,52.35,0,6.38,53.36,24.16,16.11,0,0
+Main de 5,Scrupuleux,D28,ost,1,4,99.67,4.22,81.27,0.67,0,18.06,0,51.84,2.72,cavalier+cavalier,26.94,0.82,0,1.22,28.16,37.96,25.71,6.12
+Main de 5,Voyageur,D01,gan,1,1,100,4.08,84.67,0.67,0,14.67,0,46,1.01,train,50,0,34.77,35.55,29.69,0,0,0
+Main de 5,Voyageur,D02,gan,1,2,100,4.17,94.33,0,1,4.67,0,57.33,1.25,train,44.88,0,16.96,49.12,31.8,2.12,0,0
+Main de 5,Voyageur,D12,anv,1,2,100,4.13,98.33,0,0,1.67,0,66.33,1.22,train,52.54,0,20.34,44.75,32.54,2.37,0,0
+Main de 5,Voyageur,D13,par,2,10,99,4.16,77.78,0.34,0,21.89,0,54.21,2.99,diligence+diligence,55.17,0,0,0.43,13.79,35.78,50,0
+Main de 5,Voyageur,D03,gan,1,2,93,6.63,93.19,0,2.51,4.3,0,55.2,1.16,train,59.23,0,13.08,38.46,44.62,3.85,0,0
+Main de 5,Voyageur,D04,lon,3,8,100,4.04,82.67,2,0,15.33,0,44.33,2.56,train+voilier,48.43,0,0,11.02,24.8,41.73,22.44,0
+Main de 5,Voyageur,D07,lil,1,3,100,4.15,97.67,0,0,2.33,0,78.67,2.11,cavalier,36.18,0,2.73,17.06,57.68,17.06,5.46,0
+Main de 5,Voyageur,D14,ost,2,5,100,3.81,47.67,0,0,52.33,0,16.67,2.06,train+train,41.96,0,0,9.09,25.17,61.54,4.2,0
+Main de 5,Voyageur,D05,lon,1,6,96,6.6,66.67,0.35,0,32.99,0,50.69,2.57,train+vapeur,27.46,0,0,10.36,23.32,42.49,22.8,1.04
+Main de 5,Voyageur,D08,par,1,7,100,4.13,96.33,0.33,0,3.33,0,93.67,4.28,messager+cavalier,49.31,10.34,0,0,2.07,13.79,56.21,17.59
+Main de 5,Voyageur,D10,gan,3,1,99.33,4.31,64.09,0,2.01,33.89,0,31.54,1,train,76.96,0,20.94,41.36,37.7,0,0,0
+Main de 5,Voyageur,D20,nam,1,1,76.67,5.24,50.87,6.96,0,42.17,0,1.74,1.17,diligence,87.97,0,18.8,40.6,35.34,3.76,1.5,0
+Main de 5,Voyageur,D06,gan,6,3,95.67,6.95,67.94,0,10.45,21.6,0,10.45,1,train,100,0,15.38,32.31,52.31,0,0,0
+Main de 5,Voyageur,D09,par,1,6,92.67,6.49,91.73,0,0,8.27,0,81.65,3.75,diligence+cavalier,34.9,9.41,0,0,5.88,28.24,44.71,11.76
+Main de 5,Voyageur,D11,gan,1,3,100,5.37,92.33,0,5,2.67,0,40.33,1.09,train,62.45,0,12.27,27.8,57.76,2.17,0,0
+Main de 5,Voyageur,D15,lon,4,9,99.33,4.37,77.85,0.34,0,21.81,0,26.17,2.54,train+voilier,54.08,0,0,12.02,29.61,39.48,18.88,0
+Main de 5,Voyageur,D21,lie,1,3,100,4.12,81,2.33,0,16.67,0,35.33,2.02,cavalier,56.8,0,0,26,36,37.2,0,0.8
+Main de 5,Voyageur,D23,lil,1,3,95.67,6.7,97.21,0,0,2.79,0,73.87,1.99,cavalier,35.13,0,4.66,15.41,45.52,24.01,10.39,0
+Main de 5,Voyageur,D17,lie,1,3,95.67,6.68,75.96,1.05,0,23,0,25.78,2,diligence,51.13,0,0.45,21.27,35.75,42.08,0,0.45
+Main de 5,Voyageur,D22,lie,1,3,94.67,6.83,69.72,1.41,0,28.87,0,25,2,diligence,48.02,0,0,18.81,36.63,44.06,0,0.5
+Main de 5,Voyageur,D24,nam,1,3,99.33,4.21,86.58,0.67,0,12.75,0,35.91,1.82,diligence,39.23,0,5,23.85,51.54,16.92,2.69,0
+Main de 5,Voyageur,D16,ost,1,4,99,3.99,60.61,0.67,0,38.72,0,29.63,2.2,train+train,30.77,0,0,7.69,28.02,57.69,5.49,1.1
+Main de 5,Voyageur,D18,lie,2,4,100,4.1,66.33,0,0,33.67,0,13.33,1.99,diligence,76.88,0,0,11.06,38.19,50.75,0,0
+Main de 5,Voyageur,D19,anv,1,1,100,4.23,88.67,0,0.33,11,0,60.33,1,train,60.15,0,38.35,33.08,28.57,0,0,0
+Main de 5,Voyageur,D25,anv,1,1,89.33,6.7,93.66,0,0.75,5.6,0,70.52,1,train,78.09,0,25.5,35.46,39.04,0,0,0
+Main de 5,Voyageur,D26,lie,1,3,91.33,6.65,73.72,2.55,0,23.72,0,28.1,2.02,diligence,50.72,0,0.48,16.75,39.71,41.15,0,1.91
+Main de 5,Voyageur,D29,lil,1,3,98.67,5.9,97.64,0,0,2.36,0,76.35,1.94,cavalier,40.48,0,2.77,21.8,44.98,22.15,8.3,0
+Main de 5,Voyageur,D27,anv,1,2,99.33,4.35,97.65,0,0.34,2.01,0,63.42,1.16,train,57.39,0,19.59,43.99,32.65,3.78,0,0
+Main de 5,Voyageur,D28,ost,1,4,99.67,4.21,63.21,0.67,0,36.12,0,27.09,2.21,train+train,31.41,0,0,8.9,28.8,54.45,6.81,1.05
+Main de 5,Tous,D01,gan,1,1,100,4.11,94.53,0.6,0,4.87,0,60.67,1.01,cavalier,63.07,0,36.79,36.37,26.77,0.07,0,0
+Main de 5,Tous,D02,gan,1,2,99.67,4.18,98.46,0,0.2,1.34,0,75.72,1.36,messager,35.8,0,12.84,52.58,28.53,6.05,0,0
+Main de 5,Tous,D12,anv,1,2,99.33,4.13,99.33,0,0,0.67,0,86.78,1.4,messager,39.66,0,13.18,50.34,28.51,7.97,0,0
+Main de 5,Tous,D13,par,2,10,99.53,4.17,48.23,1,20.09,30.68,0,15.61,3.05,diligence+diligence,75.92,0.54,0,0.14,17.69,38.91,40.27,2.45
+Main de 5,Tous,D03,gan,1,2,92,6.54,98.41,0,0.51,1.09,0,81.67,1.3,train,34.32,0,9.35,43.59,38.37,8.69,0,0
+Main de 5,Tous,D04,lon,3,8,100,4.11,38.47,1.33,33.4,26.8,0,13.73,2.67,train+voilier,30.15,0,0,9.72,26.3,33.5,30.49,0
+Main de 5,Tous,D07,lil,1,3,99.47,4.15,96.65,0.2,0,3.15,0,65.75,2.09,cavalier,39.58,0,2.49,21.25,50.73,17.3,8.24,0
+Main de 5,Tous,D14,ost,2,5,99.67,3.86,57.19,0,0,42.81,0,23.14,2.16,malle+diligence,37.43,0,0,5.73,22.34,61.17,10.41,0.35
+Main de 5,Tous,D05,lon,1,6,95.6,6.8,47.56,0.49,19.74,32.22,0,25.24,2.89,cavalier+voilier,18.43,0.15,0,4.79,15.67,36.57,38.32,4.5
+Main de 5,Tous,D08,par,1,7,100,4.19,49.47,2.93,20,27.6,0,34.6,4.05,messager+cavalier,28.5,11.58,0.89,0.51,3.18,21.63,42.37,19.85
+Main de 5,Tous,D10,gan,3,1,99.67,4.16,76.12,0,0.4,23.48,0,25.42,1,diligence,59.14,0,22.5,44.02,33.48,0,0,0
+Main de 5,Tous,D20,nam,1,1,73.53,5.19,47.69,8.98,20.13,23.21,0,2.54,1.24,diligence,84.16,0,16.96,37.28,41.92,1.92,1.92,0
+Main de 5,Tous,D06,gan,6,3,95,6.86,44.07,0,42.18,13.75,0,6.32,1,train,100,0,18.47,31.69,49.84,0,0,0
+Main de 5,Tous,D09,par,1,6,91.93,6.68,53.59,1.31,20.01,25.09,0,32.56,3.77,diligence+diligence,31.84,10.04,0.4,0,5.28,23.65,43.99,16.64
+Main de 5,Tous,D11,gan,1,3,100,5.35,96.67,0,1,2.33,0,58.8,1.23,train,36.41,0,9.79,28.69,52.21,9.31,0,0
+Main de 5,Tous,D15,lon,4,9,99.33,4.22,34.09,0.81,44.23,20.87,0,8.19,2.61,train+voilier,32.5,0,0,9.62,35,37.5,17.88,0
+Main de 5,Tous,D21,lie,1,3,100,4.18,90.93,1.2,0,7.87,0,49.47,2.01,cavalier,70.69,0,0.07,25.83,40.45,33.21,0,0.43
+Main de 5,Tous,D23,lil,1,3,95,6.8,96.91,0,0,3.09,0,70.18,1.99,cavalier,33.82,0,2.75,18.46,46.34,22.59,9.85,0
+Main de 5,Tous,D17,lie,1,3,93.13,6.62,71.01,1.29,19.97,7.73,0,36.15,2.01,cavalier,51.68,0,0.1,21.49,34.85,42.67,0,0.89
+Main de 5,Tous,D22,lie,1,3,93.6,6.71,88.32,0.93,0,10.75,0,49.29,2,cavalier,58.82,0,0,21.79,34.48,43.26,0,0.48
+Main de 5,Tous,D24,nam,1,3,99.13,4.22,94.08,0.2,0,5.72,0,54.4,2,cavalier,37.52,0,4.21,23.75,49.86,15.55,6.63,0
+Main de 5,Tous,D16,ost,1,4,99.4,4.15,75.45,0.54,0,24.01,0,41.99,2.45,cavalier+cavalier,16.68,0.35,0.18,5.38,31.95,46.16,12.97,3
+Main de 5,Tous,D18,lie,2,4,100,4.04,63.87,0,20,16.13,0,13.93,2,diligence,85.8,0,0.1,10.44,44.57,44.89,0,0
+Main de 5,Tous,D19,anv,1,1,100,4.14,96.67,0.4,0.07,2.87,0,85,1,cavalier,54.19,0,37.57,32.97,29.46,0,0,0
+Main de 5,Tous,D25,anv,1,1,91.07,6.54,98.02,0.22,0.15,1.61,0,89.6,1,train,47.39,0,25.04,35.17,39.79,0,0,0
+Main de 5,Tous,D26,lie,1,3,93.13,6.71,90.69,0.79,0,8.52,0,48.82,2,cavalier,58.92,0,0.16,22.77,33.57,43.11,0,0.39
+Main de 5,Tous,D29,lil,1,3,98.6,5.85,96.75,0.07,0,3.18,0,72.41,2,cavalier,36.59,0,3.77,19.9,46.37,20.18,9.78,0
+Main de 5,Tous,D27,anv,1,2,99.4,4.27,99.33,0,0.07,0.6,0,84.44,1.33,messager,32.95,0,14.58,47.6,29.03,8.78,0,0
+Main de 5,Tous,D28,ost,1,4,99.53,4.21,76.96,0.33,0,22.71,0,42.53,2.42,cavalier+cavalier,15.34,0.26,0,5.37,29.81,45.58,15.86,3.12
+Main de 6,Pressé,D01,gan,1,1,100,4.15,97.33,0.67,0,2,0,73,1.01,train,58.16,0,35.71,39.8,24.49,0,0,0
+Main de 6,Pressé,D02,gan,1,2,99.33,4.06,99.33,0,0,0.67,0,83.22,1.07,train,54.39,0,31.76,34.8,33.45,0,0,0
+Main de 6,Pressé,D12,anv,1,2,100,4.13,99.67,0,0,0.33,0,92,1.04,train,56.19,0,34.45,34.78,30.43,0.33,0,0
+Main de 6,Pressé,D13,par,2,10,100,4.05,40.33,5,0,54.67,0,9.33,3.05,diligence+diligence,78.68,0,0,0.74,17.65,33.09,41.91,6.62
+Main de 6,Pressé,D03,gan,1,2,92.33,6.6,99.64,0,0,0.36,0,88.09,1.01,train,75.36,0,21.74,35.87,42.39,0,0,0
+Main de 6,Pressé,D04,lon,3,8,100,4.05,54.67,5,0,40.33,0,26,2.46,train+vapeur,35.2,0,0,14.53,18.99,40.78,25.14,0.56
+Main de 6,Pressé,D07,lil,1,3,99,4.3,97.98,0.34,0,1.68,0,64.65,1.61,diligence,56.85,0,6.85,35.27,45.21,10.96,1.71,0
+Main de 6,Pressé,D14,ost,2,5,100,3.8,64.33,0,0,35.67,0,32.67,2.07,train+train,36.27,0,0,6.22,24.35,63.73,4.66,1.04
+Main de 6,Pressé,D05,lon,1,6,96.67,6.77,55.86,1.72,0,42.41,0,31.38,2.5,train+vapeur,31.74,0,0,8.38,20.36,43.71,25.75,1.8
+Main de 6,Pressé,D08,par,1,7,100,4.22,53.33,4,0,42.67,0,34,3.87,diligence+diligence,25.58,15.7,2.91,1.16,8.72,18.6,33.14,19.77
+Main de 6,Pressé,D10,gan,3,1,98.67,4.17,81.08,0,0,18.92,0,56.42,1,train,79.17,0,21.67,45.42,32.92,0,0,0
+Main de 6,Pressé,D20,nam,1,1,75,5.47,66.22,14.22,0,19.56,0,0.44,1.33,diligence,82.32,0,14.36,35.36,46.41,2.76,1.1,0
+Main de 6,Pressé,D06,gan,6,3,94.67,6.84,81.34,0,0,18.66,0,14.08,1,train,100,0,18.18,35.93,45.89,0,0,0
+Main de 6,Pressé,D09,par,1,6,92.67,6.71,50.72,1.44,0,47.84,0,24.82,3.77,diligence+diligence,44.14,12.41,5.52,0,8.97,18.62,42.07,12.41
+Main de 6,Pressé,D11,gan,1,3,100,5.35,98.67,0,0,1.33,0,70.67,1.07,train,71.62,0,14.53,23.99,60.14,1.35,0,0
+Main de 6,Pressé,D15,lon,4,9,99.67,4.3,52.17,4.01,0,43.81,0,22.07,2.37,train+voilier,37.5,0,0,18.45,36.31,32.74,12.5,0
+Main de 6,Pressé,D21,lie,1,3,100,4.39,96,0.33,0,3.67,0,65.67,1.99,cavalier,78.55,0,0.35,21.45,47.06,31.14,0,0
+Main de 6,Pressé,D23,lil,1,3,97.67,6.78,95.56,0.34,0,4.1,0,69.97,1.41,diligence,68.33,0,10.32,31.32,42.7,12.81,2.85,0
+Main de 6,Pressé,D17,lie,1,3,91.33,6.73,94.53,0.73,0,4.74,0,55.84,2,cavalier,62.45,0,0.77,24.9,34.1,39.46,0,0.77
+Main de 6,Pressé,D22,lie,1,3,92.33,6.73,90.61,1.81,0,7.58,0,55.96,2.03,cavalier,59.38,0,0.39,23.83,30.86,42.97,0,1.95
+Main de 6,Pressé,D24,nam,1,3,100,4.1,93.67,0,0,6.33,0,54.67,1.72,diligence,49.47,0,13.88,27.4,44.48,11.39,2.85,0
+Main de 6,Pressé,D16,ost,1,4,98.67,4.14,84.12,0,0,15.88,0,54.05,2.27,train+train,29.32,0,0,6.02,33.33,51.81,6.02,2.81
+Main de 6,Pressé,D18,lie,2,4,100,4.1,84.33,0,0,15.67,0,23,2,diligence,81.03,0,0,6.72,44.27,49.01,0,0
+Main de 6,Pressé,D19,anv,1,1,100,4.07,97.67,0.67,0,1.67,0,97,1.01,train,63.05,0,36.95,28.81,34.24,0,0,0
+Main de 6,Pressé,D25,anv,1,1,91.33,6.46,98.91,0,0,1.09,0,98.54,1,train,81.92,0,22.88,35.42,41.7,0,0,0
+Main de 6,Pressé,D26,lie,1,3,91.67,6.72,93.09,1.82,0,5.09,0,57.09,2.03,cavalier,57.85,0,1.15,21.46,29.12,46.36,0,1.92
+Main de 6,Pressé,D29,lil,1,3,98.33,5.84,97.97,0.34,0,1.69,0,67.46,1.46,diligence,65.86,0,13.45,31.38,40.34,12.41,2.41,0
+Main de 6,Pressé,D27,anv,1,2,100,4.19,99.67,0,0,0.33,0,87.33,1.06,train,62.21,0,31.1,36.45,32.44,0,0,0
+Main de 6,Pressé,D28,ost,1,4,99.33,4.28,85.91,0.34,0,13.76,0,54.03,2.21,train+train,24.12,0.39,0,7,36.96,47.86,7,0.78
+Main de 6,Soigneux,D01,gan,1,1,100,4.18,95.67,1.67,0,2.67,0,63,1.02,cavalier,92.12,0,37.33,34.25,28.08,0.34,0,0
+Main de 6,Soigneux,D02,gan,1,2,99.67,4.22,99.67,0,0,0.33,0,83.28,1.53,messager,53.36,0,2.35,60.4,25.84,11.41,0,0
+Main de 6,Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,92.64,1.61,messager,61.07,0,0.67,59.73,26.17,13.42,0,0
+Main de 6,Soigneux,D13,par,2,10,100,4.22,66,4,0,30,0,17.33,3.08,diligence+diligence,85.24,1.43,0,0,16.19,42.38,37.14,2.86
+Main de 6,Soigneux,D03,gan,1,2,90.67,6.47,99.63,0,0,0.37,0,91.91,1.51,messager,50.55,0,1.11,46.86,38.01,14.02,0,0
+Main de 6,Soigneux,D04,lon,3,8,100,4.14,35.67,0.67,33.67,30,0,6.67,2.94,diligence+voilier,52.29,0,0,1.83,22.94,30.28,44.95,0
+Main de 6,Soigneux,D07,lil,1,3,99.67,4.14,95.32,0.33,0,4.35,0,67.89,2.22,cavalier,45.45,0,0,19.23,50.7,20.63,9.44,0
+Main de 6,Soigneux,D14,ost,2,5,99.33,3.92,61.74,0,0,38.26,0,25.84,2.28,malle+diligence,64.67,0,0,2.17,20.11,58.7,17.39,1.63
+Main de 6,Soigneux,D05,lon,1,6,96.33,6.96,65.74,0,0,34.26,0,30.1,3.15,voilier+voilier,30.53,0,0,0,10,35.26,48.42,6.32
+Main de 6,Soigneux,D08,par,1,7,100,4.19,53,6,0,41,0,30.67,3.94,diligence+diligence,39.55,13.56,1.69,0.56,2.26,32.2,28.25,21.47
+Main de 6,Soigneux,D10,gan,3,1,100,4.11,79.33,0,0,20.67,0,9.33,1,diligence,100,0,20.59,47.06,32.35,0,0,0
+Main de 6,Soigneux,D20,nam,1,1,72.67,5.12,73.85,12.84,0,13.3,0,11.01,1.26,diligence,85.19,0,17.46,35.98,45.5,0,1.06,0
+Main de 6,Soigneux,D06,gan,6,3,95.33,6.88,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Soigneux,D09,par,1,6,91.67,6.67,73.45,1.45,0,25.09,0,41.09,3.82,diligence+diligence,41.75,12.14,0.49,0,2.91,22.82,39.32,22.33
+Main de 6,Soigneux,D11,gan,1,3,100,5.28,97,0,0,3,0,64,1.39,messager,39.18,0,7.56,31.96,43.3,17.18,0,0
+Main de 6,Soigneux,D15,lon,4,9,99,4.16,29.29,0,58.25,12.46,0,1.68,2.95,voilier+voilier,86.21,0,0,1.15,34.48,39.08,25.29,0
+Main de 6,Soigneux,D21,lie,1,3,100,4.24,96.33,0,0,3.67,0,63,2,cavalier,78.89,0,0,30.45,38.06,31.49,0,0
+Main de 6,Soigneux,D23,lil,1,3,93.67,6.8,98.58,0,0,1.42,0,74.38,2.16,messager,39.71,0,0,16.61,48.74,21.66,13,0
+Main de 6,Soigneux,D17,lie,1,3,92.33,6.58,98.56,0.72,0,0.72,0,74.01,2.02,cavalier,66.91,0,0,21.82,34.91,42.18,0.36,0.73
+Main de 6,Soigneux,D22,lie,1,3,93,6.7,96.42,0.72,0,2.87,0,70.61,2.01,cavalier,70.85,0,0,19.19,38.01,42.07,0,0.74
+Main de 6,Soigneux,D24,nam,1,3,98.33,4.26,95.93,0,0,4.07,0,69.15,2.13,cavalier,39.58,0,1.77,20.85,50.53,16.25,10.6,0
+Main de 6,Soigneux,D16,ost,1,4,99,4.16,76.77,0.67,0,22.56,0,52.86,2.7,cavalier+cavalier,26.96,0.43,0.43,2.17,27.83,46.09,17.39,5.65
+Main de 6,Soigneux,D18,lie,2,4,100,3.9,86.33,0,0,13.67,0,26,2.02,diligence,89.19,0,0,13.13,47.49,39.38,0,0
+Main de 6,Soigneux,D19,anv,1,1,100,4.16,97.67,1,0,1.33,0,95.67,1.01,cavalier,94.26,0,36.49,35.14,28.38,0,0,0
+Main de 6,Soigneux,D25,anv,1,1,90.67,6.6,99.26,0.37,0,0.37,0,94.49,1,cavalier,94.83,0,24.72,29.89,45.39,0,0,0
+Main de 6,Soigneux,D26,lie,1,3,95,6.58,98.6,0,0,1.4,0,72.28,2,cavalier,73.67,0,0,28.47,32.03,39.5,0,0
+Main de 6,Soigneux,D29,lil,1,3,98.67,5.89,96.96,0,0,3.04,0,79.39,2.27,messager,45.99,0,0,13.59,50.87,21.6,13.94,0
+Main de 6,Soigneux,D27,anv,1,2,99,4.16,99.33,0,0,0.67,0,91.25,1.53,messager,52.54,0,7.12,51.86,26.1,14.92,0,0
+Main de 6,Soigneux,D28,ost,1,4,99,4.1,79.46,0,0,20.54,0,51.85,2.62,cavalier+cavalier,27.54,0,0,1.27,25.85,45.34,20.76,6.78
+Main de 6,Casanier,D01,gan,1,1,100,4,97,1.67,0,1.33,0,73.67,1.02,train,52.7,0,34.8,38.18,27.03,0,0,0
+Main de 6,Casanier,D02,gan,1,2,99.67,4.24,99.67,0,0,0.33,0,85.95,1.34,train,43.29,0,11.74,53.02,29.19,6.04,0,0
+Main de 6,Casanier,D12,anv,1,2,99.33,4.13,100,0,0,0,0,97.99,1.45,train,45.3,0,10.07,54.03,25.84,10.07,0,0
+Main de 6,Casanier,D13,par,2,10,99.33,4.07,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Casanier,D03,gan,1,2,94.33,6.53,100,0,0,0,0,94.35,1.3,train,55.12,0,12.72,39.93,37.46,9.89,0,0
+Main de 6,Casanier,D04,lon,3,8,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Casanier,D07,lil,1,3,99,4.04,99.33,0,0,0.67,0,75.76,2.24,cavalier,55.93,0,0.34,13.9,53.9,22.71,9.15,0
+Main de 6,Casanier,D14,ost,2,5,99.67,3.84,71.24,0,0,28.76,0,38.8,2.04,train+train,38.97,0,0,9.39,26.76,60.09,3.76,0
+Main de 6,Casanier,D05,lon,1,6,96,6.9,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Casanier,D08,par,1,7,100,4.21,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Casanier,D10,gan,3,1,99.33,4.04,79.53,0,0,20.47,0,40.27,1,train,62.45,0,26.58,43.04,30.38,0,0,0
+Main de 6,Casanier,D20,nam,1,1,73,5.15,59.82,15.98,0,24.2,0,1.37,1.35,diligence,78.92,0,14.46,30.72,51.2,1.81,1.81,0
+Main de 6,Casanier,D06,gan,6,3,94,6.78,80.5,0,0,19.5,0,16.67,1,train,100,0,17.62,35.68,46.7,0,0,0
+Main de 6,Casanier,D09,par,1,6,92,6.83,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Casanier,D11,gan,1,3,100,5.39,100,0,0,0,0,89.33,1.24,train,59,0,10,27.67,51.33,11,0,0
+Main de 6,Casanier,D15,lon,4,9,99.67,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Casanier,D21,lie,1,3,100,4.18,94.33,1.67,0,4,0,53.67,2.01,cavalier,68.75,0,0,24.31,40.28,34.72,0,0.69
+Main de 6,Casanier,D23,lil,1,3,96,6.9,100,0,0,0,0,82.99,2.03,cavalier,46.88,0,2.08,12.85,50,28.47,6.6,0
+Main de 6,Casanier,D17,lie,1,3,91.67,6.45,93.45,1.09,0,5.45,0,57.09,2.01,cavalier,56.92,0,0,23.46,36.15,39.62,0,0.77
+Main de 6,Casanier,D22,lie,1,3,93.33,6.69,94.29,0.36,0,5.36,0,55.71,1.98,cavalier,53.96,0,0,24.15,37.74,38.11,0,0
+Main de 6,Casanier,D24,nam,1,3,100,4.29,99.67,0,0,0.33,0,75.67,2.15,cavalier,51.51,0,2.34,21.74,49.83,19.4,6.69,0
+Main de 6,Casanier,D16,ost,1,4,99,4.16,81.82,0.67,0,17.51,0,52.86,2.33,train+train,28.16,0.82,0,9.39,33.88,42.86,10.61,2.45
+Main de 6,Casanier,D18,lie,2,4,100,4.04,88,0,0,12,0,25.67,1.99,diligence,90.53,0,0.38,9.47,46.97,43.18,0,0
+Main de 6,Casanier,D19,anv,1,1,100,4.13,100,0,0,0,0,99,1,train,65.33,0,38.33,29,32.67,0,0,0
+Main de 6,Casanier,D25,anv,1,1,90,6.52,100,0,0,0,0,99.63,1,train,85.19,0,25.19,40.74,34.07,0,0,0
+Main de 6,Casanier,D26,lie,1,3,92.67,6.73,91.73,1.08,0,7.19,0,49.64,2,cavalier,50.39,0,0,24.42,36.05,38.76,0,0.78
+Main de 6,Casanier,D29,lil,1,3,98.33,5.95,99.66,0,0,0.34,0,81.02,2.15,cavalier,48.98,0,0.68,17.35,44.22,27.55,10.2,0
+Main de 6,Casanier,D27,anv,1,2,99.67,4.41,100,0,0,0,0,94.65,1.38,train,48.49,0,12.04,51.84,28.09,8.03,0,0
+Main de 6,Casanier,D28,ost,1,4,100,4.09,83,0.33,0,16.67,0,53.67,2.34,train+train,28,0.4,0,8.8,32.8,43.2,14,0.8
+Main de 6,Scrupuleux,D01,gan,1,1,100,4.13,98,1,0,1,0,65.67,1.01,cavalier,93.6,0,36.7,35.69,27.61,0,0,0
+Main de 6,Scrupuleux,D02,gan,1,2,99.67,4.23,99.67,0,0,0.33,0,84.62,1.58,messager,58.39,0,1.68,62.08,23.49,12.75,0,0
+Main de 6,Scrupuleux,D12,anv,1,2,99.67,4.13,99.67,0,0,0.33,0,92.98,1.6,messager,60.4,0,1.01,58.05,28.19,12.75,0,0
+Main de 6,Scrupuleux,D13,par,2,10,99.67,4.15,71.91,3.34,0,24.75,0,14.72,3.1,diligence+diligence,87.56,2.22,0,0,20.89,38.67,34.67,3.56
+Main de 6,Scrupuleux,D03,gan,1,2,92.33,6.49,99.28,0,0,0.72,0,90.97,1.51,messager,50.91,0,2.18,52,30.18,15.64,0,0
+Main de 6,Scrupuleux,D04,lon,3,8,100,4.04,35,1,32.67,31.33,0,5.33,2.97,diligence+voilier,62.04,0,0,0,30.56,25.93,43.52,0
+Main de 6,Scrupuleux,D07,lil,1,3,99.33,4.2,95.3,0.34,0,4.36,0,67.79,2.25,cavalier,44.91,0,0.35,18.6,52.28,17.54,11.23,0
+Main de 6,Scrupuleux,D14,ost,2,5,99.67,3.95,62.21,0,0,37.79,0,34.11,2.2,malle+diligence,66.67,0,0,3.76,21.51,61.83,12.9,0
+Main de 6,Scrupuleux,D05,lon,1,6,95.67,6.87,64.11,0,0,35.89,0,37.63,3.21,cavalier+voilier,30.43,0,0,0,5.98,39.67,45.11,9.24
+Main de 6,Scrupuleux,D08,par,1,7,100,4.25,58,4,0,38,0,36,3.92,diligence+diligence,35.48,8.6,1.08,1.08,3.76,26.34,39.78,19.35
+Main de 6,Scrupuleux,D10,gan,3,1,99.33,4.18,80.54,0,0,19.46,0,7.38,1,diligence,100,0,25.83,39.58,34.58,0,0,0
+Main de 6,Scrupuleux,D20,nam,1,1,74.67,5.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Scrupuleux,D06,gan,6,3,95.33,6.81,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Scrupuleux,D09,par,1,6,90.67,6.77,76.47,2.21,0,21.32,0,48.16,3.78,diligence+diligence,38.79,9.35,0,0,4.21,23.36,41.59,21.5
+Main de 6,Scrupuleux,D11,gan,1,3,100,5.33,98.33,0,0,1.67,0,62,1.38,messager,37.97,0,6.1,30.51,47.8,15.59,0,0
+Main de 6,Scrupuleux,D15,lon,4,9,99.33,4.04,28.52,0,60.4,11.07,0,0.67,2.96,voilier+voilier,83.53,0,0,0,31.76,43.53,24.71,0
+Main de 6,Scrupuleux,D21,lie,1,3,100,4.14,94.67,0,0,5.33,0,67.33,2,cavalier,79.93,0,0,27.82,42.25,29.93,0,0
+Main de 6,Scrupuleux,D23,lil,1,3,95,6.86,99.65,0,0,0.35,0,83.16,2.22,messager,42.61,0,0,15.14,49.3,21.13,14.44,0
+Main de 6,Scrupuleux,D17,lie,1,3,92.33,6.67,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Scrupuleux,D22,lie,1,3,93.67,6.65,97.15,0.36,0,2.49,0,76.87,2.01,cavalier,80.29,0,0,23.36,31.75,44.53,0,0.36
+Main de 6,Scrupuleux,D24,nam,1,3,100,4.18,96,0,0,4,0,73.33,2.19,cavalier,39.58,0,0.69,19.1,54.51,15.28,10.42,0
+Main de 6,Scrupuleux,D16,ost,1,4,100,4.25,84.33,0.67,0,15,0,56.33,2.6,cavalier+cavalier,29.8,0.39,0.39,2.75,33.33,41.96,18.82,2.35
+Main de 6,Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Main de 6,Scrupuleux,D19,anv,1,1,100,4.16,99,0.67,0,0.33,0,98,1.01,cavalier,93.65,0,36.45,35.12,28.43,0,0,0
+Main de 6,Scrupuleux,D25,anv,1,1,90.33,6.58,98.89,0.37,0,0.74,0,96.68,1,cavalier,93.31,0,24.54,34.2,41.26,0,0,0
+Main de 6,Scrupuleux,D26,lie,1,3,95,6.73,98.95,0,0,1.05,0,82.46,2,cavalier,78.72,0,0,26.95,30.14,42.91,0,0
+Main de 6,Scrupuleux,D29,lil,1,3,98.67,5.78,97.64,0,0,2.36,0,85.47,2.24,messager,41.52,0,0,15.92,50.52,20.07,13.49,0
+Main de 6,Scrupuleux,D27,anv,1,2,99.33,4.33,100,0,0,0,0,91.61,1.52,messager,52.01,0,6.04,53.69,24.16,16.11,0,0
+Main de 6,Scrupuleux,D28,ost,1,4,99.67,4.2,83.61,0.33,0,16.05,0,58.86,2.7,cavalier+cavalier,25.1,0.4,0,1.2,29.08,37.85,24.7,6.77
+Main de 6,Voyageur,D01,gan,1,1,100,4.06,85.67,0.67,0.33,13.33,0,51.67,1.01,train,51.35,0,37.45,31.66,30.89,0,0,0
+Main de 6,Voyageur,D02,gan,1,2,100,4.17,95,0,1,4,0,60.67,1.26,train,46.67,0,16.14,51.58,29.12,3.16,0,0
+Main de 6,Voyageur,D12,anv,1,2,99.67,4.11,98.33,0,0,1.67,0,74.92,1.21,train,55.1,0,18.37,45.92,33.33,2.38,0,0
+Main de 6,Voyageur,D13,par,2,10,99.33,4.04,86.58,0.67,0,12.75,0,67.45,3,diligence+diligence,53.46,0,0,0.38,13.08,38.46,48.08,0
+Main de 6,Voyageur,D03,gan,1,2,95,6.6,97.54,0,0,2.46,0,64.56,1.19,train,60.79,0,13.31,38.85,43.53,4.32,0,0
+Main de 6,Voyageur,D04,lon,3,8,100,4.03,87.33,1.33,0,11.33,0,55.33,2.61,train+voilier,51.88,0,0,9.4,25.94,42.86,21.8,0
+Main de 6,Voyageur,D07,lil,1,3,99,4.16,97.64,0,0,2.36,0,83.84,2.12,messager,36.55,0,2.41,15.17,59.66,17.24,5.52,0
+Main de 6,Voyageur,D14,ost,2,5,99.67,3.74,51.84,0,0,48.16,0,19.06,2.07,train+train,40.65,0,0,9.03,34.19,51.61,4.52,0.65
+Main de 6,Voyageur,D05,lon,1,6,97,6.67,71.48,0.69,0,27.84,0,58.76,2.5,train+vapeur,35.71,0,0,10.48,26.19,43.81,18.57,0.95
+Main de 6,Voyageur,D08,par,1,7,100,4.15,98,0,0,2,0,95.67,4.26,messager+cavalier,46.94,8.5,0,0,2.04,11.22,61.22,17.01
+Main de 6,Voyageur,D10,gan,3,1,98.67,4.25,67.23,0,1.01,31.76,0,39.19,1,train,74.87,0,24.12,39.2,36.68,0,0,0
+Main de 6,Voyageur,D20,nam,1,1,76,5.12,59.21,10.53,0,30.26,0,1.32,1.27,diligence,84.91,0,18.24,36.48,44.03,0.63,0.63,0
+Main de 6,Voyageur,D06,gan,6,3,94.67,6.89,73.24,0,4.23,22.54,0,10.21,1,train,100,0,18.27,34.13,47.6,0,0,0
+Main de 6,Voyageur,D09,par,1,6,91.67,6.35,93.09,0.73,0,6.18,0,81.09,3.83,diligence+cavalier,30.62,8.53,0,0,4.65,25.19,50,11.63
+Main de 6,Voyageur,D11,gan,1,3,100,5.37,97,0,1.67,1.33,0,56.67,1.11,train,64.26,0,11.68,28.18,57.39,2.75,0,0
+Main de 6,Voyageur,D15,lon,4,9,99,4.35,82.15,1.01,0,16.84,0,31.65,2.51,train+voilier,51.01,0,0,13.36,28.74,40.08,17.81,0
+Main de 6,Voyageur,D21,lie,1,3,100,4.23,86.33,3,0,10.67,0,40,2.01,cavalier,57.09,0,0,26.12,36.57,36.57,0,0.75
+Main de 6,Voyageur,D23,lil,1,3,95.33,6.69,96.5,0,0,3.5,0,78.67,2.03,cavalier,38.77,0,3.99,15.58,42.75,29.71,7.97,0
+Main de 6,Voyageur,D17,lie,1,3,94.67,6.75,84.51,1.41,0,14.08,0,40.49,2,diligence,46.72,0,0.41,18.44,31.97,48.77,0,0.41
+Main de 6,Voyageur,D22,lie,1,3,91.67,6.77,78.18,1.09,0,20.73,0,37.82,2,diligence,48.62,0,0,22.48,34.4,42.66,0,0.46
+Main de 6,Voyageur,D24,nam,1,3,99.67,4.2,91.3,0.33,0,8.36,0,43.48,1.82,diligence,39.42,0,2.92,25.55,53.65,16.06,1.82,0
+Main de 6,Voyageur,D16,ost,1,4,100,4.09,68.33,0.33,0,31.33,0,38.33,2.23,train+train,32.52,0,0,10.19,24.27,57.77,5.83,1.94
+Main de 6,Voyageur,D18,lie,2,4,100,4.06,70.67,0,0,29.33,0,18.33,1.99,diligence,81.6,0,0,10.38,39.15,50.47,0,0
+Main de 6,Voyageur,D19,anv,1,1,100,4.24,89,0.67,0,10.33,0,74.33,1.01,train,62.08,0,37.92,32.71,29.37,0,0,0
+Main de 6,Voyageur,D25,anv,1,1,91,6.77,93.41,0.37,0,6.23,0,78.02,1,train,83.98,0,25.39,32.42,42.19,0,0,0
+Main de 6,Voyageur,D26,lie,1,3,92.67,6.76,80.22,2.52,0,17.27,0,37.05,2.03,diligence,44.78,0,0,21.74,36.96,39.57,0,1.74
+Main de 6,Voyageur,D29,lil,1,3,99,6.02,96.97,0,0,3.03,0,81.48,1.99,cavalier,42.36,0,2.43,18.06,45.49,27.08,6.94,0
+Main de 6,Voyageur,D27,anv,1,2,100,4.41,98,0,0,2,0,69.67,1.15,train,61.22,0,18.03,43.88,34.69,3.4,0,0
+Main de 6,Voyageur,D28,ost,1,4,100,4.18,67.33,1.33,0,31.33,0,34.67,2.25,train+train,32.04,0.49,0,11.17,28.64,50.97,6.31,2.43
+Main de 6,Tous,D01,gan,1,1,100,4.1,94.73,1.13,0.07,4.07,0,65.4,1.01,cavalier,62.24,0,36.37,36.02,27.54,0.07,0,0
+Main de 6,Tous,D02,gan,1,2,99.67,4.19,98.66,0,0.2,1.14,0,79.53,1.36,messager,35.86,0,12.68,52.41,28.2,6.71,0,0
+Main de 6,Tous,D12,anv,1,2,99.67,4.14,99.46,0,0,0.54,0,90.1,1.38,messager,38.4,0,12.91,50.5,28.78,7.8,0,0
+Main de 6,Tous,D13,par,2,10,99.67,4.11,52.98,2.61,19.93,24.48,0,21.74,3.05,diligence+diligence,74.85,0.96,0,0.24,16.73,38.63,40.67,2.77
+Main de 6,Tous,D03,gan,1,2,92.93,6.54,99.21,0,0,0.79,0,85.87,1.3,train,38.54,0,10.27,42.66,38.32,8.75,0,0
+Main de 6,Tous,D04,lon,3,8,100,4.09,42.53,1.6,33.27,22.6,0,18.67,2.68,train+voilier,30.21,0,0,8.01,24.32,37.46,30.06,0.15
+Main de 6,Tous,D07,lil,1,3,99.2,4.17,97.11,0.2,0,2.69,0,71.98,2.09,cavalier,41.16,0,2,20.44,52.35,17.82,7.39,0
+Main de 6,Tous,D14,ost,2,5,99.67,3.85,62.27,0,0,37.73,0,30.1,2.13,malle+diligence,32.44,0,0,6.12,25.13,59.51,8.59,0.64
+Main de 6,Tous,D05,lon,1,6,96.33,6.83,51.49,0.48,19.93,28.1,0,31.63,2.84,cavalier+voilier,17.98,0,0,4.79,15.85,40.61,34.22,4.53
+Main de 6,Tous,D08,par,1,7,100,4.21,52.47,2.8,20,24.73,0,39.27,4.03,messager+cavalier,27.5,11.1,1.21,0.6,3.86,20.63,43.55,19.06
+Main de 6,Tous,D10,gan,3,1,99.2,4.15,77.55,0,0.2,22.24,0,30.44,1,diligence,57.8,0,23.74,42.98,33.28,0,0,0
+Main de 6,Tous,D20,nam,1,1,74.27,5.21,51.71,10.68,20.11,17.5,0,2.78,1.3,diligence,82.88,0,16.12,34.68,46.76,1.29,1.15,0
+Main de 6,Tous,D06,gan,6,3,94.8,6.84,46.84,0,41.07,12.1,0,8.16,1,train,100,0,18.02,35.29,46.7,0,0,0
+Main de 6,Tous,D09,par,1,6,91.73,6.66,58.65,1.16,20.06,20.13,0,38.95,3.8,diligence+diligence,33.9,10.33,1.09,0,4.86,22.96,43.74,17.01
+Main de 6,Tous,D11,gan,1,3,100,5.35,98.2,0,0.33,1.47,0,68.53,1.24,train,39.1,0,9.98,28.45,52,9.57,0,0
+Main de 6,Tous,D15,lon,4,9,99.33,4.21,38.39,1.01,43.76,16.85,0,11.21,2.6,train+voilier,32.2,0,0,11.07,32.2,38.33,18.4,0
+Main de 6,Tous,D21,lie,1,3,100,4.24,93.53,1,0,5.47,0,57.93,2,cavalier,72.85,0,0.07,26.02,40.9,32.72,0,0.28
+Main de 6,Tous,D23,lil,1,3,95.53,6.8,98.05,0.07,0,1.88,0,77.81,1.97,cavalier,34.5,0,3.27,18.28,46.73,22.76,8.96,0
+Main de 6,Tous,D17,lie,1,3,92.47,6.64,74.19,0.79,19.97,5.05,0,45.42,2.01,cavalier,57.02,0,0.29,22.21,34.33,42.4,0.1,0.67
+Main de 6,Tous,D22,lie,1,3,92.8,6.71,91.38,0.86,0,7.76,0,59.48,2.01,cavalier,61.99,0,0.08,22.59,34.58,42.06,0,0.7
+Main de 6,Tous,D24,nam,1,3,99.6,4.21,95.31,0.07,0,4.62,0,63.25,2.01,cavalier,37.82,0,4.28,22.88,50.6,15.72,6.53,0
+Main de 6,Tous,D16,ost,1,4,99.33,4.16,79.06,0.47,0,20.47,0,50.87,2.43,train+train,17.64,0.34,0.17,5.99,30.8,47.76,11.9,3.04
+Main de 6,Tous,D18,lie,2,4,100,4.01,65.87,0,20,14.13,0,18.6,2,diligence,85.83,0,0.1,9.92,44.74,45.24,0,0
+Main de 6,Tous,D19,anv,1,1,100,4.15,96.67,0.6,0,2.73,0,92.8,1.01,cavalier,52.98,0,37.22,32.15,30.64,0,0,0
+Main de 6,Tous,D25,anv,1,1,90.67,6.59,98.09,0.22,0,1.69,0,93.46,1,train,49.89,0,24.53,34.55,40.91,0,0,0
+Main de 6,Tous,D26,lie,1,3,93.4,6.7,92.58,1.07,0,6.35,0,59.89,2.01,cavalier,61.74,0,0.23,24.77,32.7,41.46,0,0.84
+Main de 6,Tous,D29,lil,1,3,98.6,5.9,97.84,0.07,0,2.1,0,78.97,2.02,cavalier,36.46,0,3.31,19.27,46.27,21.75,9.39,0
+Main de 6,Tous,D27,anv,1,2,99.6,4.3,99.4,0,0,0.6,0,86.88,1.33,train,34.41,0,14.88,47.54,29.09,8.48,0,0
+Main de 6,Tous,D28,ost,1,4,99.6,4.17,79.85,0.47,0,19.68,0,50.6,2.43,train+train,16.5,0.33,0,5.75,30.83,44.83,14.75,3.5

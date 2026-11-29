@@ -52,6 +52,11 @@ namespace BureauCarbone.Sim
                         string city = set.Substring(7);
                         Show("P5 + succursale de proximité à " + city, Program.Run((e, d) => Proposals.Proposition(e, 1, 6, d), N, seed => new Joueur(seed) { Branch = city, Near = true, Part = 1 }));
                     }
+                    else if (set.StartsWith("gt-"))
+                    {
+                        // 29 nov. : le grand test d'équilibrage (GrandTest.cs, GrandTestJeux.cs)
+                        if (!GrandTest.Run(set)) Console.WriteLine("jeu inconnu : " + set);
+                    }
                     else if (set.StartsWith("ressenti") || set.StartsWith("main") || set == "troncon" || set == "argent")
                         Ressentis.Run(set);
                     else if (set.StartsWith("prop"))

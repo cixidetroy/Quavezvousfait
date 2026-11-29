@@ -1,0 +1,871 @@
+﻿reglage,robot,cas,ville,places,delai,pct_venu,jour_ouvert_moyen,pct_a_l_heure,pct_en_retard,pct_refus_choisi,pct_refus_subi,pct_mauvaise_ville,pct_vrai_choix,jours_voyage_moyen,ticket_le_plus_frequent,pct_ce_ticket,arr_lun,arr_mar,arr_mer,arr_jeu,arr_ven,arr_sam,arr_dim
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D01,gan,1,1,100,4.13,95.33,0.33,0,4.33,0,63.67,1,train,52.96,0,35.54,38.68,25.78,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D02,gan,1,2,99.67,4.1,98.66,0,0,1.34,0,65.55,1.08,train,45.42,0,31.86,37.29,30.17,0.68,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D12,anv,1,2,99.33,4.17,98.66,0,0,1.34,0,75.84,1.05,train,51.02,0,32.65,35.71,31.63,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D13,par,2,10,99.33,4.09,16.11,1.01,0,82.89,0,2.35,2.98,diligence+diligence,86.27,0,0,1.96,19.61,43.14,33.33,1.96
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D03,gan,1,2,94.33,6.53,98.59,0,0,1.41,0,71.73,1.02,train,60.93,0,23.66,34.77,41.22,0.36,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D04,lon,3,8,100,4.06,32.67,4.33,0,63,0,12.67,2.32,train+vapeur,38.74,0,0,24.32,35.14,25.23,15.32,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D07,lil,1,3,99.33,4.24,92.95,0,0,7.05,0,39.26,1.72,diligence,50.9,0,6.86,32.13,45.49,11.19,4.33,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D14,ost,2,5,99.67,3.78,45.82,0,0,54.18,0,15.38,2.05,train+train,36.5,0,0,4.38,24.09,67.15,4.38,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D05,lon,1,6,96.33,6.74,39.1,1.73,0,59.17,0,13.49,2.49,train+vapeur,30.51,0,0,8.47,31.36,37.29,19.49,3.39
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D10,gan,3,1,99.67,4.1,78.26,0,0,21.74,0,40.47,1,train,70.51,0,24.79,42.74,32.48,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D20,nam,1,1,74.67,5.32,59.82,10.71,0,29.46,0,0.45,1.25,diligence,84.81,0,17.72,39.24,35.44,5.7,1.9,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D06,gan,6,3,96.33,6.97,67.47,0,0,32.53,0,7.61,1,train,100,0,12.82,31.28,55.9,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D09,par,1,6,91.67,6.61,21.45,1.82,0,76.73,0,8.36,3.58,diligence+diligence,40.62,12.5,0,0,9.38,23.44,45.31,9.38
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D15,lon,4,9,99.33,4.37,28.19,2.01,0,69.8,0,9.06,2.26,voilier+vapeur,34.44,0,0,15.56,37.78,41.11,5.56,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D21,lie,1,3,100,4.33,88.67,2.33,0,9,0,45.67,2.03,cavalier,69.6,0,0.37,20.15,45.79,31.87,0,1.83
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,39.38,1.59,diligence,55.56,0,7.28,28.74,37.93,19.92,6.13,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D17,lie,1,3,92.67,6.76,85.25,1.08,0,13.67,0,36.33,2.01,cavalier,47.5,0,0,18.75,34.58,45.83,0,0.83
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D22,lie,1,3,91.33,6.73,78.47,4.01,0,17.52,0,35.4,2.08,cavalier,51.77,0,0.44,23.01,30.97,41.15,0,4.42
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D16,ost,1,4,99.67,4.2,71.91,0,0,28.09,0,30.1,2.29,train+train,20,0,0,6.51,33.02,51.16,6.98,2.33
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D18,lie,2,4,100,4.19,76,0,0,24,0,12,2,diligence,82.89,0,0,10.09,42.98,46.93,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.58,0,37.2,31.06,31.74,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D25,anv,1,1,92,6.42,97.46,0,0,2.54,0,85.87,1,train,70.26,0,23.42,36.8,39.78,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D26,lie,1,3,89,6.6,86.52,0.75,0,12.73,0,30.71,2.02,diligence,45.06,0,0,21.89,32.19,45.06,0,0.86
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D29,lil,1,3,98.67,5.83,86.82,0,0,13.18,0,46.28,1.54,diligence,55.64,0,10.89,27.24,41.25,17.9,2.72,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Pressé,D28,ost,1,4,99.33,4.29,73.83,0.34,0,25.84,0,31.21,2.29,train+train,16.29,0.45,0,7.24,33.48,47.96,9.5,1.36
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.47,0,36.51,31.95,31.54,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D02,gan,1,2,99.67,4.14,89.63,0,7.02,3.34,0,47.83,1.26,train,43.66,0,17.54,49.25,30.6,2.61,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,58.25,1.23,train,46.48,0,17.61,48.24,32.04,2.11,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D13,par,2,10,98.67,4.11,71.62,0,0,28.38,0,46.62,3,diligence+diligence,50.94,0,0,0.47,10.38,34.43,54.72,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D03,gan,1,2,91.33,6.55,88.69,0,7.3,4.01,0,43.43,1.14,train,55.97,0,16.87,38.68,41.15,3.29,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D04,lon,3,8,100,4.05,78.33,2.67,0,19,0,33,2.56,train+voilier,46.91,0,0,11.11,24.69,41.56,22.63,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.79,0,3.16,17.89,55.44,19.3,4.21,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D14,ost,2,5,100,3.88,33.33,0,0,66.67,0,6.33,2.05,train+train,45,0,0,10,29,58,3,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D05,lon,1,6,95.67,6.59,62.72,1.39,0,35.89,0,39.72,2.57,train+vapeur,29.35,0,0,9.78,25,44.02,18.48,2.72
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D08,par,1,7,100,4.16,93,0.33,0,6.67,0,91,4.25,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.43,18.57
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D10,gan,3,1,99.67,4.35,60.54,0,3.68,35.79,0,23.75,1,train,70.72,0,22.1,39.23,38.67,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D20,nam,1,1,78.33,5.3,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,22.03,42.37,32.2,1.69,1.69,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D06,gan,6,3,93.33,6.86,54.29,0,30,15.71,0,6.79,1,train,100,0,15.79,34.87,49.34,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D09,par,1,6,91.33,6.5,78.83,0,0,21.17,0,65.69,3.67,diligence+cavalier,39.35,8.33,0,0,4.17,28.7,46.3,12.5
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.67,0,29.1,0,20.07,2.5,train+voilier,50,0,0,13.21,29.25,38.21,19.34,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,36.84,37.72,0,1.32
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D23,lil,1,3,95,6.61,93.33,0,0,6.67,0,58.95,1.85,diligence,37.97,0,4.51,18.8,50.38,20.68,5.64,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D17,lie,1,3,92,6.63,66.67,1.81,0,31.52,0,15.94,2.02,diligence,49.74,0,1.06,18.52,39.68,39.15,0,1.59
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D22,lie,1,3,90.33,6.71,64.21,0.74,0,35.06,0,16.97,1.99,diligence,42.05,0,0,20.45,38.07,41.48,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D24,nam,1,3,99.33,4.32,77.18,0.67,0,22.15,0,22.82,1.85,diligence,37.07,0,3.88,25.86,48.28,18.1,3.88,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D16,ost,1,4,100,3.98,49.33,0.33,0,50.33,0,16.67,2.21,train+train,27.52,0,0,9.4,32.21,49.66,8.05,0.67
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D18,lie,2,4,100,4.05,58,0,0,42,0,6.67,1.99,diligence,74.71,0,0,11.49,41.38,47.13,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D19,anv,1,1,100,4.24,87.67,0,1.33,11,0,45.67,1,train,54.37,0,36.5,36.12,27.38,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D25,anv,1,1,92,6.88,92.75,0,1.81,5.43,0,53.99,1,train,74.61,0,23.05,35.55,41.41,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D26,lie,1,3,94.33,6.59,66.78,2.47,0,30.74,0,18.02,2.03,diligence,46.94,0,0.51,12.76,41.33,43.37,0,2.04
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.66,1.93,cavalier,37.19,0,3.86,22.81,45.96,20,7.37,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D27,anv,1,2,99.67,4.36,94.31,0,3.34,2.34,0,48.49,1.16,train,54.96,0,19.5,42.91,34.75,2.84,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Voyageur,D28,ost,1,4,99.67,4.24,44.82,1,0,54.18,0,11.37,2.18,train+train,27.74,0,0,11.68,32.85,51.82,1.46,2.19
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D01,gan,1,1,100,4.12,93.2,0.53,0.67,5.6,0,51.33,1.01,cavalier,63.94,0,35.85,36.27,27.81,0.07,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D02,gan,1,2,99.47,4.17,97.45,0,1.41,1.14,0,69.1,1.36,messager,36.45,0,13.34,51.99,28.06,6.6,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.26,1.4,messager,40.41,0,12.24,51.77,28.37,7.62,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D13,par,2,10,99.47,4.14,41.15,0.27,20.11,38.47,0,11.53,3.03,diligence+diligence,75.4,0.16,0,0.32,17.96,40.61,39.16,1.78
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D03,gan,1,2,92.67,6.54,97.12,0,1.44,1.44,0,72.3,1.3,train,32.59,0,11.7,41.93,36.67,9.7,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D04,lon,3,8,100,4.12,32.47,1.4,34.07,32.07,0,9.33,2.63,train+voilier,28.35,0,0,11.02,30.12,31.89,26.97,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D07,lil,1,3,99.6,4.18,94.78,0.13,0,5.09,0,56.63,2.1,cavalier,38.72,0,2.33,21.3,50.07,18.48,7.83,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D14,ost,2,5,99.73,3.88,46.99,0,0,53.01,0,15.78,2.18,malle+diligence,41.68,0,0,5.12,20.77,61.45,12.38,0.28
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D05,lon,1,6,95.47,6.79,39.8,0.7,19.69,39.8,0,15.01,2.88,cavalier+voilier,21.38,0,0,4.83,18.45,38.28,31.9,6.55
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D08,par,1,7,100,4.18,43.8,2.07,20,34.13,0,29.53,4.04,messager+cavalier,29.94,9.74,0.73,0.73,3.34,21.37,43.75,20.35
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D10,gan,3,1,99.8,4.16,74.95,0,0.73,24.32,0,19.77,1,diligence,61.5,0,23.44,42.42,34.14,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D20,nam,1,1,75.27,5.25,45.17,8.24,20.02,26.57,0,1.24,1.24,diligence,84.58,0,16.25,38.81,40.96,2.99,1,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D06,gan,6,3,95.07,6.88,38.29,0,46.21,15.5,0,4.49,1,train,100,0,14.65,32.6,52.75,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D09,par,1,6,91.8,6.68,41.68,1.31,19.97,37.04,0,22.8,3.77,diligence+diligence,30.24,10.14,0.51,0,3.89,25.34,44.76,15.37
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D15,lon,4,9,99.53,4.28,27.93,0.54,44.47,27.06,0,5.89,2.59,train+voilier,30.35,0,0,10.12,34.82,38.59,16.47,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D21,lie,1,3,100,4.19,87.47,1.93,0,10.6,0,34.93,2.01,cavalier,68.98,0,0.07,25.58,40.12,33.41,0,0.82
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D23,lil,1,3,95.07,6.8,94.39,0.21,0,5.4,0,55.89,1.95,cavalier,33.58,0,3.04,19.64,45.81,22.83,8.67,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D17,lie,1,3,92.93,6.64,66,0.93,20.01,13.06,0,24.61,2.01,cavalier,48.45,0,0.21,18.86,36.33,43.73,0,0.86
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D22,lie,1,3,92.07,6.67,82.91,1.16,0,15.93,0,34.69,2.01,cavalier,58.14,0,0.09,21.79,34.71,42.46,0,0.95
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D24,nam,1,3,99.2,4.21,91.73,0.2,0,8.06,0,41.67,2.01,cavalier,39.11,0,3.51,24.63,49.71,15.64,6.51,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D16,ost,1,4,99.67,4.13,67.42,0.33,0,32.24,0,28.7,2.45,cavalier+cavalier,18.07,0.39,0,5.43,32.58,45.8,13.43,2.37
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D18,lie,2,4,100,4.04,59.33,0,20,20.67,0,8,2,diligence,84.72,0,0.11,11.12,44.16,44.61,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D19,anv,1,1,100,4.16,96.4,0.4,0.27,2.93,0,74.53,1,cavalier,54.48,0,36.43,33.4,30.17,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D25,anv,1,1,91.07,6.58,97.58,0.22,0.37,1.83,0,79.14,1,train,43.79,0,24.18,34.58,41.24,0,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D26,lie,1,3,93.13,6.65,84.61,1.15,0,14.24,0,32.36,2.01,cavalier,56.51,0,0.08,22.29,34.64,42.15,0,0.83
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D29,lil,1,3,99.07,5.86,94.28,0.13,0,5.59,0,60.09,1.98,cavalier,36.92,0,3.78,20.03,45.97,21.24,8.98,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.21,1.33,messager,33.17,0,14.82,47.04,29.23,8.91,0,0
+Profil C (selon la distance) (tickets d'aujourd'hui),Tous,D28,ost,1,4,99.53,4.2,68.25,0.54,0,31.21,0,28,2.44,cavalier+messager,16.36,0.19,0.19,4.97,31.26,44.11,16.26,3.02
+Diligence à 4 places,Pressé,D01,gan,1,1,100,4.13,96.33,0.33,0,3.33,0,63.33,1,train,51.72,0,35.52,38.97,25.52,0,0,0
+Diligence à 4 places,Pressé,D02,gan,1,2,99.67,4.12,98.66,0,0,1.34,0,65.55,1.08,train,46.78,0,31.19,38.98,29.15,0.68,0,0
+Diligence à 4 places,Pressé,D12,anv,1,2,99.33,4.19,98.99,0,0,1.01,0,77.52,1.05,train,51.86,0,33.22,34.92,31.86,0,0,0
+Diligence à 4 places,Pressé,D13,par,2,10,99.33,4.12,16.44,1.01,0,82.55,0,3.36,2.96,diligence+diligence,86.54,0,0,1.92,15.38,50,30.77,1.92
+Diligence à 4 places,Pressé,D03,gan,1,2,93.33,6.55,99.29,0,0,0.71,0,71.07,1.01,train,60.07,0,23.38,34.17,42.09,0.36,0,0
+Diligence à 4 places,Pressé,D04,lon,3,8,100,4.06,34.67,4.67,0,60.67,0,12.67,2.33,train+vapeur,37.29,0,0,23.73,35.59,25.42,15.25,0
+Diligence à 4 places,Pressé,D07,lil,1,3,99.33,4.22,93.29,0,0,6.71,0,41.28,1.7,diligence,51.08,0,7.91,31.29,45.68,11.87,3.24,0
+Diligence à 4 places,Pressé,D14,ost,2,5,99.67,3.81,45.82,0,0,54.18,0,15.72,2.05,train+train,35.77,0,0,5.11,24.82,65.69,4.38,0
+Diligence à 4 places,Pressé,D05,lon,1,6,96.67,6.78,39.31,2.07,0,58.62,0,14.14,2.51,train+vapeur,27.5,0,0,8.33,32.5,35,20,4.17
+Diligence à 4 places,Pressé,D08,par,1,7,100,4.13,32,1.33,0,66.67,0,18.67,3.84,diligence+diligence,26,14,1,1,4,19,37,24
+Diligence à 4 places,Pressé,D10,gan,3,1,99.67,4.13,78.26,0,0,21.74,0,40.8,1,train,70.51,0,25.21,42.31,32.48,0,0,0
+Diligence à 4 places,Pressé,D20,nam,1,1,75.33,5.27,58.85,11.5,0,29.65,0,0.44,1.26,diligence,83.65,0,18.24,38.99,35.22,5.03,2.52,0
+Diligence à 4 places,Pressé,D06,gan,6,3,95.67,6.95,67.6,0,0,32.4,0,7.67,1,train,100,0,12.89,31.96,55.15,0,0,0
+Diligence à 4 places,Pressé,D09,par,1,6,91.33,6.58,21.17,1.82,0,77.01,0,8.03,3.67,diligence+diligence,33.33,11.11,0,0,6.35,20.63,47.62,14.29
+Diligence à 4 places,Pressé,D11,gan,1,3,100,5.35,91.33,0,0,8.67,0,34.67,1.09,train,58.03,0,13.5,27.37,56.2,2.92,0,0
+Diligence à 4 places,Pressé,D15,lon,4,9,99.33,4.33,30.2,2.01,0,67.79,0,12.75,2.32,voilier+vapeur,29.17,0,0,15.62,35.42,42.71,6.25,0
+Diligence à 4 places,Pressé,D21,lie,1,3,100,4.29,88,3,0,9,0,44,2.04,cavalier,67.4,0,0.37,20.51,46.15,30.4,0,2.56
+Diligence à 4 places,Pressé,D23,lil,1,3,97.33,6.85,88.7,0.34,0,10.96,0,40.07,1.63,diligence,52.69,0,8.46,26.92,36.15,21.54,6.92,0
+Diligence à 4 places,Pressé,D17,lie,1,3,93.67,6.75,85.77,0.71,0,13.52,0,35.94,2,cavalier,49.38,0,0.41,19.34,35.39,44.44,0,0.41
+Diligence à 4 places,Pressé,D22,lie,1,3,92,6.7,80.43,4.35,0,15.22,0,34.42,2.08,cavalier,47.86,0,0.85,21.79,33.33,39.32,0,4.7
+Diligence à 4 places,Pressé,D24,nam,1,3,100,4.05,91.67,0.33,0,8,0,30.33,1.8,diligence,42.75,0,7.61,29.71,46.74,13.04,2.9,0
+Diligence à 4 places,Pressé,D16,ost,1,4,99.67,4.18,72.58,0,0,27.42,0,31.44,2.29,train+train,20.28,0,0,6.45,33.64,50.23,7.37,2.3
+Diligence à 4 places,Pressé,D18,lie,2,4,100,4.24,77.33,0,0,22.67,0,12,2,diligence,83.62,0,0,9.48,44.4,46.12,0,0
+Diligence à 4 places,Pressé,D19,anv,1,1,100,4.09,97.67,0,0,2.33,0,74.67,1,train,53.92,0,38.23,31.06,30.72,0,0,0
+Diligence à 4 places,Pressé,D25,anv,1,1,92.67,6.43,97.48,0,0,2.52,0,85.97,1,train,70.48,0,23.62,36.9,39.48,0,0,0
+Diligence à 4 places,Pressé,D26,lie,1,3,88.67,6.67,86.84,1.13,0,12.03,0,29.32,2.02,diligence,48.29,0,0.43,20.51,31.62,46.15,0,1.28
+Diligence à 4 places,Pressé,D29,lil,1,3,99,5.81,87.21,0,0,12.79,0,47.14,1.58,diligence,52.9,0,10.42,26.25,40.93,19.31,3.09,0
+Diligence à 4 places,Pressé,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,71.57,1.07,train,51.52,0,27.27,39.73,32.32,0.67,0,0
+Diligence à 4 places,Pressé,D28,ost,1,4,99.33,4.32,74.16,0.34,0,25.5,0,30.87,2.29,train+train,15.32,0.45,0,6.76,34.23,47.75,9.46,1.35
+Diligence à 4 places,Soigneux,D01,gan,1,1,100,4.21,97,1.33,0,1.67,0,45.33,1.01,cavalier,88.14,0,35.93,36.27,27.46,0.34,0,0
+Diligence à 4 places,Soigneux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,74.5,1.51,messager,50.51,0,3.7,59.93,25.59,10.77,0,0
+Diligence à 4 places,Soigneux,D12,anv,1,2,99,4.1,99.66,0,0,0.34,0,89.56,1.62,messager,62.16,0,0.34,60.81,25.68,13.18,0,0
+Diligence à 4 places,Soigneux,D13,par,2,10,99.33,4.22,54.7,1.34,0,43.96,0,5.37,3.05,diligence+diligence,87.43,0,0,0,17.37,44.31,35.33,2.99
+Diligence à 4 places,Soigneux,D03,gan,1,2,92,6.57,100,0,0,0,0,83.33,1.51,messager,51.45,0,1.45,44.93,36.96,16.67,0,0
+Diligence à 4 places,Soigneux,D04,lon,3,8,100,4.16,24.67,0,36.33,39,0,1,2.95,diligence+voilier,62.16,0,0,1.35,40.54,18.92,39.19,0
+Diligence à 4 places,Soigneux,D07,lil,1,3,99.67,4.22,94.98,0.33,0,4.68,0,52.17,2.27,messager,41.75,0,0.35,18.6,51.23,19.65,10.18,0
+Diligence à 4 places,Soigneux,D14,ost,2,5,99.67,3.87,55.18,0,0,44.82,0,21.07,2.33,malle+diligence,75.15,0,0,1.82,13.33,61.21,22.42,1.21
+Diligence à 4 places,Soigneux,D05,lon,1,6,96.67,6.96,43.45,0,0,56.55,0,7.59,3.18,cavalier+voilier,27.78,0,0,0.79,13.49,30.95,46.03,8.73
+Diligence à 4 places,Soigneux,D08,par,1,7,100,4.14,43.33,3.67,0,53,0,19,3.96,diligence+diligence,36.17,12.77,0.71,0,2.84,26.95,33.33,23.4
+Diligence à 4 places,Soigneux,D10,gan,3,1,99.33,4.1,78.86,0,0,21.14,0,5.37,1,diligence,100,0,23.4,44.26,32.34,0,0,0
+Diligence à 4 places,Soigneux,D20,nam,1,1,75,5.24,72.89,13.33,0,13.78,0,6.67,1.28,diligence,84.54,0,13.92,37.11,48.97,0,0,0
+Diligence à 4 places,Soigneux,D06,gan,6,3,96.33,6.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Soigneux,D09,par,1,6,94,6.67,51.06,3.19,0,45.74,0,18.44,3.86,diligence+diligence,44.44,11.11,0.65,0,3.27,23.53,42.48,18.95
+Diligence à 4 places,Soigneux,D11,gan,1,3,100,5.33,95,0,0,5,0,43.33,1.33,cavalier,32.63,0,8.77,29.47,47.02,14.74,0,0
+Diligence à 4 places,Soigneux,D15,lon,4,9,99.33,4.23,33.89,0,48.66,17.45,0,1.68,2.97,diligence+voilier,54.46,0,0,1.98,46.53,37.62,13.86,0
+Diligence à 4 places,Soigneux,D21,lie,1,3,100,4.18,96,0.67,0,3.33,0,37.33,2.01,cavalier,78.97,0,0,28.28,41.38,30,0,0.34
+Diligence à 4 places,Soigneux,D23,lil,1,3,94.33,6.85,97.53,0.35,0,2.12,0,57.95,2.21,messager,42.24,0,0,14.08,48.74,23.83,13.36,0
+Diligence à 4 places,Soigneux,D17,lie,1,3,93.67,6.62,97.15,0.71,0,2.14,0,46.26,2.01,cavalier,64.36,0,0,20,36.36,42.91,0,0.73
+Diligence à 4 places,Soigneux,D22,lie,1,3,94,6.66,96.81,0.35,0,2.84,0,43.26,2.01,cavalier,65.69,0,0,19.71,38.32,41.61,0,0.36
+Diligence à 4 places,Soigneux,D24,nam,1,3,98.33,4.16,95.59,0,0,4.41,0,50.51,2.11,cavalier,39.01,0,1.06,22.34,51.06,15.6,9.93,0
+Diligence à 4 places,Soigneux,D16,ost,1,4,100,4.14,72.67,0,0,27.33,0,37,2.65,cavalier+cavalier,30.73,0,0,1.83,25.69,50.46,18.35,3.67
+Diligence à 4 places,Soigneux,D18,lie,2,4,100,3.91,86.33,0,0,13.67,0,11.67,2,diligence,90.35,0,0,12.36,45.95,41.7,0,0
+Diligence à 4 places,Soigneux,D19,anv,1,1,100,4.18,98.33,1,0,0.67,0,84,1.01,cavalier,93.96,0,37.25,33.56,29.19,0,0,0
+Diligence à 4 places,Soigneux,D25,anv,1,1,89,6.53,98.13,0.75,0,1.12,0,77.53,1.01,cavalier,93.94,0,23.11,33.71,43.18,0,0,0
+Diligence à 4 places,Soigneux,D26,lie,1,3,93.33,6.49,97.86,0,0,2.14,0,43.57,2,cavalier,70.8,0,0,28.1,32.85,39.05,0,0
+Diligence à 4 places,Soigneux,D29,lil,1,3,99,5.93,95.62,0,0,4.38,0,57.91,2.23,messager,41.55,0,0,13.73,48.94,21.83,15.49,0
+Diligence à 4 places,Soigneux,D27,anv,1,2,99.67,4.23,99.33,0,0,0.67,0,83.95,1.55,messager,54.55,0,6.73,51.85,25.59,15.82,0,0
+Diligence à 4 places,Soigneux,D28,ost,1,4,99.67,4.19,74.25,0.33,0,25.42,0,34.11,2.56,cavalier+cavalier,25.56,0,0.45,1.79,30.04,42.6,20.18,4.93
+Diligence à 4 places,Casanier,D01,gan,1,1,100,4.03,96.33,0,0,3.67,0,61.67,1,train,46.37,0,35.99,35.99,28.03,0,0,0
+Diligence à 4 places,Casanier,D02,gan,1,2,99.67,4.22,100,0,0,0,0,79.26,1.34,train,38.8,0,12.71,52.84,28.43,6.02,0,0
+Diligence à 4 places,Casanier,D12,anv,1,2,98.67,4.06,100,0,0,0,0,94.93,1.47,messager,46.96,0,10.14,56.08,25.34,8.45,0,0
+Diligence à 4 places,Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Casanier,D03,gan,1,2,92,6.55,99.28,0,0,0.72,0,81.52,1.23,train,50.36,0,16.42,40.88,35.4,7.3,0,0
+Diligence à 4 places,Casanier,D04,lon,3,8,100,4.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Casanier,D07,lil,1,3,99,4.05,96.63,0,0,3.37,0,66.33,2.16,cavalier,47.39,0,1.05,19.16,49.48,22.3,8.01,0
+Diligence à 4 places,Casanier,D14,ost,2,5,99.33,3.89,52.35,0,0,47.65,0,15.1,2.04,train+train,32.05,0,0,8.97,23.72,64.1,3.21,0
+Diligence à 4 places,Casanier,D05,lon,1,6,93.33,6.83,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Casanier,D08,par,1,7,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Casanier,D10,gan,3,1,100,4.02,76.67,0,0,23.33,0,28.67,1,train,60.43,0,25.22,43.91,30.87,0,0,0
+Diligence à 4 places,Casanier,D20,nam,1,1,75,5.32,48.44,14.22,0,37.33,0,0.44,1.3,diligence,77.3,0,9.93,38.3,46.81,4.26,0.71,0
+Diligence à 4 places,Casanier,D06,gan,6,3,95,6.84,69.47,0,0,30.53,0,8.42,1,train,100,0,16.16,33.33,50.51,0,0,0
+Diligence à 4 places,Casanier,D09,par,1,6,92.67,6.81,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,68.67,1.16,train,52.53,0,13.13,24.58,53.87,8.42,0,0
+Diligence à 4 places,Casanier,D15,lon,4,9,99.67,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Casanier,D21,lie,1,3,100,4.14,86.33,3,0,10.67,0,32,2.01,cavalier,58.96,0,0,24.63,39.18,35.45,0,0.75
+Diligence à 4 places,Casanier,D23,lil,1,3,95.33,6.91,93.71,0.7,0,5.59,0,60.49,1.9,cavalier,40.74,0,3.7,21.11,40.37,28.89,5.93,0
+Diligence à 4 places,Casanier,D17,lie,1,3,93.67,6.49,79,1.07,0,19.93,0,27.76,2,diligence,45.33,0,0,18.67,36.44,44.89,0,0
+Diligence à 4 places,Casanier,D22,lie,1,3,91.67,6.6,79.27,0.73,0,20,0,29.82,1.99,diligence,43.64,0,0,21.36,33.64,45,0,0
+Diligence à 4 places,Casanier,D24,nam,1,3,98.67,4.21,99.32,0,0,0.68,0,58.45,2.09,cavalier,50.68,0,2.38,25.85,47.96,17.35,6.46,0
+Diligence à 4 places,Casanier,D16,ost,1,4,99.67,4.15,68.9,0.67,0,30.43,0,28.76,2.35,train+train,15.38,0.96,0,8.65,34.13,42.79,11.06,2.4
+Diligence à 4 places,Casanier,D18,lie,2,4,100,4.09,77.67,0,0,22.33,0,12,1.99,diligence,84.98,0,0.43,9.44,43.35,46.78,0,0
+Diligence à 4 places,Casanier,D19,anv,1,1,100,4.14,100,0,0,0,0,79,1,train,62,0,37.33,32.33,30.33,0,0,0
+Diligence à 4 places,Casanier,D25,anv,1,1,93,6.59,100,0,0,0,0,94.98,1,train,72.76,0,26.16,33.33,40.5,0,0,0
+Diligence à 4 places,Casanier,D26,lie,1,3,93.33,6.84,74.64,2.5,0,22.86,0,23.21,2.03,diligence,47.69,0,0,18.98,32.87,46.3,0,1.85
+Diligence à 4 places,Casanier,D29,lil,1,3,99.67,5.88,96.66,0.33,0,3.01,0,59.87,1.93,cavalier,43.79,0,4.14,21.38,42.41,26.21,5.86,0
+Diligence à 4 places,Casanier,D27,anv,1,2,100,4.34,100,0,0,0,0,91.67,1.38,train,44.67,0,15,47.33,28.67,9,0,0
+Diligence à 4 places,Casanier,D28,ost,1,4,99.67,4.15,72.58,0.33,0,27.09,0,25.75,2.34,train+train,19.72,0,0,5.96,33.94,44.5,14.22,1.38
+Diligence à 4 places,Scrupuleux,D01,gan,1,1,100,4.15,98,1.33,0,0.67,0,48.33,1.01,cavalier,89.93,0,37.58,35.91,26.51,0,0,0
+Diligence à 4 places,Scrupuleux,D02,gan,1,2,99.67,4.27,99.33,0,0,0.67,0,74.92,1.58,messager,57.58,0,3.03,60.94,23.23,12.79,0,0
+Diligence à 4 places,Scrupuleux,D12,anv,1,2,98.67,4.01,99.66,0,0,0.34,0,90.2,1.65,messager,65.42,0,1.02,59.32,25.76,13.9,0,0
+Diligence à 4 places,Scrupuleux,D13,par,2,10,99.67,4.18,61.54,0.67,0,37.79,0,2.68,3.08,diligence+diligence,88.17,0.54,0,0,23.12,38.71,32.8,4.84
+Diligence à 4 places,Scrupuleux,D03,gan,1,2,93.33,6.57,99.64,0,0,0.36,0,82.86,1.53,messager,53.41,0,2.51,46.95,31.18,19.35,0,0
+Diligence à 4 places,Scrupuleux,D04,lon,3,8,100,4.09,28,0,35,37,0,1,2.99,diligence+voilier,63.1,0,0,1.19,35.71,26.19,36.9,0
+Diligence à 4 places,Scrupuleux,D07,lil,1,3,99.67,4.28,95.32,0.33,0,4.35,0,50.84,2.25,cavalier,42.31,0,0.7,18.53,51.05,19.23,10.49,0
+Diligence à 4 places,Scrupuleux,D14,ost,2,5,100,3.94,56,0,0,44,0,22.33,2.32,malle+diligence,79.17,0,0,4.17,17.86,56.55,20.83,0.6
+Diligence à 4 places,Scrupuleux,D05,lon,1,6,94.33,6.84,53,0.35,0,46.64,0,15.9,3.3,cavalier+voilier,30.46,0,0,0,7.28,29.8,50.33,12.58
+Diligence à 4 places,Scrupuleux,D08,par,1,7,100,4.23,53,3.67,0,43.33,0,23,3.98,diligence+diligence,31.18,8.82,1.76,0.59,5.88,25.29,34.71,22.94
+Diligence à 4 places,Scrupuleux,D10,gan,3,1,100,4.18,80.33,0,0,19.67,0,3,1,diligence,100,0,22.41,41.08,36.51,0,0,0
+Diligence à 4 places,Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Scrupuleux,D06,gan,6,3,95,6.77,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Scrupuleux,D09,par,1,6,91,6.77,63,1.47,0,35.53,0,23.44,3.74,diligence+diligence,43.75,11.36,0.57,0,2.27,22.16,51.14,12.5
+Diligence à 4 places,Scrupuleux,D11,gan,1,3,100,5.38,94.67,0,0,5.33,0,48.33,1.35,messager,34.51,0,7.39,27.46,50.35,14.79,0,0
+Diligence à 4 places,Scrupuleux,D15,lon,4,9,99.33,3.99,37.58,0,48.66,13.76,0,1.68,2.98,diligence+voilier,63.39,0,0,0,48.21,35.71,16.07,0
+Diligence à 4 places,Scrupuleux,D21,lie,1,3,100,4.12,96,0,0,4,0,38.33,2,cavalier,80.9,0,0,27.43,42.01,30.56,0,0
+Diligence à 4 places,Scrupuleux,D23,lil,1,3,95.33,6.87,99.3,0,0,0.7,0,60.84,2.21,messager,40.85,0,0,14.79,49.65,21.83,13.73,0
+Diligence à 4 places,Scrupuleux,D17,lie,1,3,94,6.63,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Scrupuleux,D22,lie,1,3,94.33,6.61,96.47,0.35,0,3.18,0,46.29,2.01,cavalier,77.74,0,0,20.8,33.21,45.62,0,0.36
+Diligence à 4 places,Scrupuleux,D24,nam,1,3,99.33,4.1,95.97,0,0,4.03,0,47.65,2.14,cavalier,40.21,0,1.4,20.28,54.9,13.29,10.14,0
+Diligence à 4 places,Scrupuleux,D16,ost,1,4,100,4.23,80.33,0.33,0,19.33,0,39,2.65,cavalier+cavalier,29.34,0.41,0,1.65,30.17,42.56,23.55,1.65
+Diligence à 4 places,Scrupuleux,D18,lie,2,4,100,3.95,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Diligence à 4 places,Scrupuleux,D19,anv,1,1,100,4.13,99,1,0,0,0,90,1.01,cavalier,93,0,36.33,35,28.67,0,0,0
+Diligence à 4 places,Scrupuleux,D25,anv,1,1,89.33,6.6,99.25,0.37,0,0.37,0,83.96,1,cavalier,93.63,0,23.22,34.08,42.7,0,0,0
+Diligence à 4 places,Scrupuleux,D26,lie,1,3,94,6.77,98.58,0,0,1.42,0,48.58,2,cavalier,78.42,0,0,24.46,35.25,40.29,0,0
+Diligence à 4 places,Scrupuleux,D29,lil,1,3,99.33,5.79,97.32,0,0,2.68,0,67.45,2.22,cavalier,41.72,0,0,14.48,50.69,22.41,12.41,0
+Diligence à 4 places,Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,88.18,1.53,messager,53.04,0,7.09,52.36,24.66,15.88,0,0
+Diligence à 4 places,Scrupuleux,D28,ost,1,4,99.33,4.23,79.53,0.67,0,19.8,0,38.59,2.67,cavalier+cavalier,27.2,0.42,0.42,1.26,30.54,36.82,25.1,5.44
+Diligence à 4 places,Voyageur,D01,gan,1,1,100,4.11,79.67,0.33,2.33,17.67,0,35.67,1,train,47.92,0,37.92,29.17,32.5,0.42,0,0
+Diligence à 4 places,Voyageur,D02,gan,1,2,99.33,4.1,89.93,0,6.71,3.36,0,48.32,1.26,train,44.4,0,17.91,49.25,30.22,2.61,0,0
+Diligence à 4 places,Voyageur,D12,anv,1,2,99,4.09,94.95,0,3.03,2.02,0,58.59,1.23,train,46.45,0,18.09,47.16,33.33,1.42,0,0
+Diligence à 4 places,Voyageur,D13,par,2,10,99,4.12,72.05,0,0,27.95,0,46.46,2.99,diligence+diligence,51.4,0,0,0.47,9.81,33.18,56.54,0
+Diligence à 4 places,Voyageur,D03,gan,1,2,91.67,6.56,89.82,0,6.55,3.64,0,43.64,1.14,train,57.09,0,14.98,40.49,40.89,3.64,0,0
+Diligence à 4 places,Voyageur,D04,lon,3,8,100,4.04,78.67,2.33,0,19,0,35,2.55,train+voilier,46.91,0,0,9.88,27.16,41.56,21.4,0
+Diligence à 4 places,Voyageur,D07,lil,1,3,99.67,4.09,95.32,0,0,4.68,0,74.25,2.09,cavalier,37.19,0,2.81,17.19,55.79,20,4.21,0
+Diligence à 4 places,Voyageur,D14,ost,2,5,100,3.9,34.67,0,0,65.33,0,6,2.06,train+train,43.27,0,0,8.65,25.96,61.54,3.85,0
+Diligence à 4 places,Voyageur,D05,lon,1,6,96,6.58,63.19,1.39,0,35.42,0,38.19,2.6,train+vapeur,27.96,0,0,9.68,27.96,39.78,19.89,2.69
+Diligence à 4 places,Voyageur,D08,par,1,7,100,4.12,92.67,0.33,0,7,0,90.33,4.29,messager+cavalier,48.39,11.11,0,0.36,1.08,13.26,55.56,18.64
+Diligence à 4 places,Voyageur,D10,gan,3,1,99.67,4.39,61.2,0,4.01,34.78,0,24.41,1,train,74.32,0,20.77,39.34,39.89,0,0,0
+Diligence à 4 places,Voyageur,D20,nam,1,1,78.67,5.29,43.22,6.78,0,50,0,0.42,1.19,diligence,86.44,0,26.27,37.29,32.2,2.54,1.69,0
+Diligence à 4 places,Voyageur,D06,gan,6,3,93.67,6.92,54.09,0,30.6,15.3,0,7.12,1,train,100,0,18.42,34.21,47.37,0,0,0
+Diligence à 4 places,Voyageur,D09,par,1,6,92.33,6.49,80.14,0,0,19.86,0,66.06,3.71,diligence+cavalier,36.94,9.46,0,0,4.5,27.48,47.3,11.26
+Diligence à 4 places,Voyageur,D11,gan,1,3,100,5.38,82,0,11.67,6.33,0,24.33,1.09,train,60.16,0,15.04,27.64,54.88,2.44,0,0
+Diligence à 4 places,Voyageur,D15,lon,4,9,99.67,4.44,73.91,0.67,0,25.42,0,38.46,2.55,train+voilier,43.95,0,0,11.21,29.6,41.26,17.94,0
+Diligence à 4 places,Voyageur,D21,lie,1,3,100,4.12,74.33,2.67,0,23,0,22.67,2.02,cavalier,50.22,0,0.43,23.81,35.5,38.96,0,1.3
+Diligence à 4 places,Voyageur,D23,lil,1,3,94.67,6.64,94.01,0,0,5.99,0,60.21,1.85,diligence,38.2,0,4.49,17.98,51.31,21.35,4.87,0
+Diligence à 4 places,Voyageur,D17,lie,1,3,91.33,6.57,67.52,2.55,0,29.93,0,17.52,2.02,diligence,51.56,0,2.08,17.19,41.67,36.46,0,2.6
+Diligence à 4 places,Voyageur,D22,lie,1,3,91.33,6.73,66.42,0.36,0,33.21,0,16.42,1.99,diligence,43.72,0,0,20.22,39.34,40.44,0,0
+Diligence à 4 places,Voyageur,D24,nam,1,3,99.33,4.24,77.52,0.67,0,21.81,0,21.81,1.84,diligence,37.77,0,5.58,24.03,49.36,17.17,3.86,0
+Diligence à 4 places,Voyageur,D16,ost,1,4,100,3.99,49.67,0,0,50.33,0,16.33,2.19,train+train,28.86,0,0,8.72,30.2,53.02,8.05,0
+Diligence à 4 places,Voyageur,D18,lie,2,4,100,4.06,60.33,0,0,39.67,0,7,1.98,diligence,73.48,0,0,15.47,35.36,49.17,0,0
+Diligence à 4 places,Voyageur,D19,anv,1,1,100,4.29,89.33,0,1,9.67,0,48,1,train,53.36,0,36.94,34.33,28.73,0,0,0
+Diligence à 4 places,Voyageur,D25,anv,1,1,91,6.86,91.94,0,2.56,5.49,0,53.11,1,train,76.49,0,24.3,35.46,40.24,0,0,0
+Diligence à 4 places,Voyageur,D26,lie,1,3,94.33,6.63,68.2,2.12,0,29.68,0,16.96,2.03,diligence,48.24,0,1.01,12.06,42.21,42.71,0,2.01
+Diligence à 4 places,Voyageur,D29,lil,1,3,98.67,5.83,95.27,0.68,0,4.05,0,66.89,1.93,cavalier,38.73,0,3.52,23.94,45.42,20.07,7.04,0
+Diligence à 4 places,Voyageur,D27,anv,1,2,99.67,4.37,93.31,0,4.68,2.01,0,45.48,1.15,train,54.84,0,20.43,40.86,36.56,2.15,0,0
+Diligence à 4 places,Voyageur,D28,ost,1,4,100,4.23,46,1,0,53,0,12.33,2.2,train+train,28.37,0,0,11.35,34.04,51.06,1.42,2.13
+Diligence à 4 places,Tous,D01,gan,1,1,100,4.13,93.47,0.67,0.47,5.4,0,50.87,1.01,cavalier,61.54,0,36.54,35.48,27.83,0.14,0,0
+Diligence à 4 places,Tous,D02,gan,1,2,99.53,4.19,97.52,0,1.34,1.14,0,68.52,1.35,messager,35.44,0,13.6,52.47,27.27,6.66,0,0
+Diligence à 4 places,Tous,D12,anv,1,2,98.93,4.09,98.65,0,0.61,0.74,0,82.14,1.41,messager,40.57,0,12.5,51.71,28.35,7.45,0,0
+Diligence à 4 places,Tous,D13,par,2,10,99.47,4.16,40.88,0.6,20.11,38.4,0,11.53,3.03,diligence+diligence,75.12,0.16,0,0.32,16.32,39.26,41.52,2.42
+Diligence à 4 places,Tous,D03,gan,1,2,92.47,6.56,97.62,0,1.3,1.08,0,72.53,1.29,train,32.94,0,11.67,41.51,37.22,9.6,0,0
+Diligence à 4 places,Tous,D04,lon,3,8,100,4.11,33.2,1.4,34.27,31.13,0,9.93,2.63,train+voilier,27.94,0,0,10.4,32.37,32.18,25.05,0
+Diligence à 4 places,Tous,D07,lil,1,3,99.47,4.17,95.11,0.13,0,4.76,0,56.97,2.1,cavalier,38.21,0,2.53,20.9,50.67,18.65,7.25,0
+Diligence à 4 places,Tous,D14,ost,2,5,99.73,3.88,48.8,0,0,51.2,0,16.04,2.18,malle+diligence,40.27,0,0,5.48,20.55,61.64,11.92,0.41
+Diligence à 4 places,Tous,D05,lon,1,6,95.4,6.8,39.97,0.77,19.57,39.69,0,15.23,2.89,cavalier+voilier,19.38,0,0,4.97,20.41,34.31,33.45,6.86
+Diligence à 4 places,Tous,D08,par,1,7,100,4.16,44.2,1.8,20,34,0,30.2,4.08,messager+cavalier,31.59,11.3,0.72,0.43,3.04,19.86,43.19,21.45
+Diligence à 4 places,Tous,D10,gan,3,1,99.73,4.16,75.07,0,0.8,24.13,0,20.45,1,diligence,60.82,0,23.51,42.3,34.19,0,0,0
+Diligence à 4 places,Tous,D20,nam,1,1,75.87,5.26,44.64,9.14,19.86,26.36,0,1.58,1.26,diligence,83.01,0,16.5,37.91,41.67,2.78,1.14,0
+Diligence à 4 places,Tous,D06,gan,6,3,95.13,6.89,38.12,0,46.25,15.63,0,4.63,1,train,100,0,15.62,33.09,51.29,0,0,0
+Diligence à 4 places,Tous,D09,par,1,6,92.27,6.66,43.06,1.3,20.09,35.55,0,23.19,3.75,diligence+diligence,32.57,10.59,0.33,0,3.75,24.27,47.23,13.84
+Diligence à 4 places,Tous,D11,gan,1,3,100,5.37,92.4,0,2.33,5.27,0,43.87,1.21,train,33.41,0,11.47,27.27,52.38,8.87,0,0
+Diligence à 4 places,Tous,D15,lon,4,9,99.47,4.24,35.12,0.54,39.48,24.87,0,10.92,2.68,diligence+voilier,29.32,0,0,7.89,37.78,39.66,14.66,0
+Diligence à 4 places,Tous,D21,lie,1,3,100,4.17,88.13,1.87,0,10,0,34.87,2.02,cavalier,68.15,0,0.15,25.04,41.04,32.81,0,0.96
+Diligence à 4 places,Tous,D23,lil,1,3,95.4,6.82,94.62,0.28,0,5.1,0,55.84,1.97,cavalier,33.65,0,3.24,18.85,45.36,23.49,9.06,0
+Diligence à 4 places,Tous,D17,lie,1,3,93.27,6.61,65.83,1,20.16,13.01,0,25.52,2.01,cavalier,48.66,0,0.53,18.93,37.22,42.46,0,0.86
+Diligence à 4 places,Tous,D22,lie,1,3,92.67,6.66,84.03,1.22,0,14.75,0,34.17,2.02,cavalier,56.37,0,0.17,20.76,35.44,42.53,0,1.1
+Diligence à 4 places,Tous,D24,nam,1,3,99.13,4.15,92,0.2,0,7.8,0,41.69,2,cavalier,38.88,0,3.5,24.43,50.04,15.24,6.78,0
+Diligence à 4 places,Tous,D16,ost,1,4,99.87,4.14,68.83,0.2,0,30.97,0,30.51,2.45,cavalier+cavalier,17.02,0.29,0,5.13,30.75,47.39,14.31,2.13
+Diligence à 4 places,Tous,D18,lie,2,4,100,4.05,60.33,0,20,19.67,0,8.53,1.99,diligence,83.87,0,0.11,11.49,42.76,45.64,0,0
+Diligence à 4 places,Tous,D19,anv,1,1,100,4.17,96.87,0.4,0.2,2.53,0,75.13,1,cavalier,54.49,0,37.22,33.24,29.54,0,0,0
+Diligence à 4 places,Tous,D25,anv,1,1,91,6.6,97.36,0.22,0.51,1.9,0,79.19,1,train,43.99,0,24.1,34.68,41.22,0,0,0
+Diligence à 4 places,Tous,D26,lie,1,3,92.73,6.68,85.19,1.15,0,13.66,0,32.35,2.01,cavalier,54.95,0,0.25,21.48,34.72,42.63,0,0.92
+Diligence à 4 places,Tous,D29,lil,1,3,99.13,5.85,94.42,0.2,0,5.38,0,59.85,1.98,cavalier,38.24,0,3.48,19.83,45.77,22.03,8.88,0
+Diligence à 4 places,Tous,D27,anv,1,2,99.53,4.29,98.39,0,0.94,0.67,0,76.16,1.34,messager,33.76,0,15.25,46.49,29.48,8.78,0,0
+Diligence à 4 places,Tous,D28,ost,1,4,99.6,4.22,69.28,0.54,0,30.19,0,28.31,2.43,cavalier+messager,15.53,0.19,0.19,4.89,32.41,43.91,15.24,3.16
+Voilier à 2 F,Pressé,D01,gan,1,1,100,4.21,96,0,0,4,0,63.67,1,train,51.39,0,37.15,36.11,26.74,0,0,0
+Voilier à 2 F,Pressé,D02,gan,1,2,99.33,4.13,98.99,0,0,1.01,0,66.11,1.07,train,47.8,0,31.86,38.64,29.15,0.34,0,0
+Voilier à 2 F,Pressé,D12,anv,1,2,99,4.11,98.32,0,0,1.68,0,71.72,1.03,train,49.32,0,36.99,33.22,29.79,0,0,0
+Voilier à 2 F,Pressé,D13,par,2,10,99.33,4.08,16.44,1.01,0,82.55,0,3.36,3.02,diligence+diligence,78.85,0,0,0,23.08,40.38,34.62,1.92
+Voilier à 2 F,Pressé,D03,gan,1,2,91.33,6.55,98.54,0,0,1.46,0,71.9,1.01,train,64.07,0,21.48,36.67,41.85,0,0,0
+Voilier à 2 F,Pressé,D04,lon,3,8,100,4.12,35.67,3.67,0,60.67,0,14,2.38,voilier+vapeur,29.66,0,0,25.42,34.75,25.42,13.56,0.85
+Voilier à 2 F,Pressé,D07,lil,1,3,99.67,4.17,92.98,0,0,7.02,0,39.8,1.66,diligence,53.96,0,7.19,32.73,48.56,8.27,3.24,0
+Voilier à 2 F,Pressé,D14,ost,2,5,100,3.8,47.67,0,0,52.33,0,15.33,2.03,train+train,34.97,0,0,4.9,25.17,66.43,3.5,0
+Voilier à 2 F,Pressé,D05,lon,1,6,95.33,6.72,34.97,2.1,0,62.94,0,12.24,2.55,train+voilier,27.36,0,0,11.32,28.3,35.85,20.75,3.77
+Voilier à 2 F,Pressé,D08,par,1,7,100,4.16,32,1,0,67,0,17.67,3.89,messager+cavalier,21.21,13.13,2.02,0,6.06,19.19,37.37,22.22
+Voilier à 2 F,Pressé,D10,gan,3,1,99.67,4.06,78.26,0,0,21.74,0,39.13,1,train,70.51,0,22.65,43.59,33.76,0,0,0
+Voilier à 2 F,Pressé,D20,nam,1,1,72.67,5.35,55.5,13.3,0,31.19,0,0.46,1.33,diligence,80.67,0,18,37.33,32.67,8.67,3.33,0
+Voilier à 2 F,Pressé,D06,gan,6,3,94.33,6.9,72.79,0,0,27.21,0,6.01,1,train,100,0,11.65,33.01,55.34,0,0,0
+Voilier à 2 F,Pressé,D09,par,1,6,92.33,6.64,20.22,1.81,0,77.98,0,7.58,3.72,diligence+diligence,39.34,16.39,0,0,11.48,16.39,42.62,13.11
+Voilier à 2 F,Pressé,D11,gan,1,3,100,5.37,90,0,0,10,0,39.67,1.08,train,56.3,0,15.56,25.93,56.3,2.22,0,0
+Voilier à 2 F,Pressé,D15,lon,4,9,99.33,4.44,32.21,2.35,0,65.44,0,11.07,2.24,voilier+vapeur,41.75,0,0,23.3,40.78,31.07,4.85,0
+Voilier à 2 F,Pressé,D21,lie,1,3,100,4.25,89.67,2.33,0,8,0,45.33,2.03,cavalier,71.38,0,0,19.57,47.1,31.16,0,2.17
+Voilier à 2 F,Pressé,D23,lil,1,3,95.67,6.85,87.8,0.35,0,11.85,0,37.28,1.56,diligence,55.73,0,9.49,26.09,39.13,20.55,4.74,0
+Voilier à 2 F,Pressé,D17,lie,1,3,91.33,6.72,87.23,1.46,0,11.31,0,35.04,2.02,cavalier,51.44,0,0,17.28,39.92,41.56,0,1.23
+Voilier à 2 F,Pressé,D22,lie,1,3,90.67,6.55,81.99,2.94,0,15.07,0,34.56,2.05,cavalier,49.78,0,0,23.38,32.47,41.56,0,2.6
+Voilier à 2 F,Pressé,D24,nam,1,3,99.67,4.12,90.64,0,0,9.36,0,28.43,1.8,diligence,44.65,0,9.96,28.04,46.49,11.44,4.06,0
+Voilier à 2 F,Pressé,D16,ost,1,4,99.67,4.13,74.58,0,0,25.42,0,32.11,2.28,train+train,19.73,0,0,6.73,33.63,50.22,7.17,2.24
+Voilier à 2 F,Pressé,D18,lie,2,4,100,4.17,76,0,0,24,0,13.33,2,diligence,88.16,0,0,9.21,44.3,46.49,0,0
+Voilier à 2 F,Pressé,D19,anv,1,1,100,4.19,97.33,0,0,2.67,0,73,1,train,55.82,0,36.64,32.19,31.16,0,0,0
+Voilier à 2 F,Pressé,D25,anv,1,1,93,6.49,97.85,0,0,2.15,0,86.74,1,train,69.96,0,23.44,37.36,39.19,0,0,0
+Voilier à 2 F,Pressé,D26,lie,1,3,90.67,6.67,86.4,1.1,0,12.5,0,31.99,2.02,cavalier,46.64,0,0,19.33,37.82,41.6,0,1.26
+Voilier à 2 F,Pressé,D29,lil,1,3,99,5.89,88.22,0,0,11.78,0,46.13,1.53,diligence,57.25,0,11.07,23.66,42.37,19.08,3.82,0
+Voilier à 2 F,Pressé,D27,anv,1,2,99.67,4.19,99.67,0,0,0.33,0,71.91,1.04,train,50.67,0,32.21,35.91,31.21,0.67,0,0
+Voilier à 2 F,Pressé,D28,ost,1,4,99.33,4.23,75.84,0.34,0,23.83,0,32.89,2.28,train+train,16.3,0.44,0,7.49,33.48,48.02,8.81,1.76
+Voilier à 2 F,Soigneux,D01,gan,1,1,100,4.23,97.33,1,0,1.67,0,43.33,1.01,cavalier,93.56,0,34.24,35.25,30.51,0,0,0
+Voilier à 2 F,Soigneux,D02,gan,1,2,99,4.24,100,0,0,0,0,77.44,1.55,messager,54.88,0,2.02,58.92,27.27,11.78,0,0
+Voilier à 2 F,Soigneux,D12,anv,1,2,99,4.19,99.66,0,0,0.34,0,80.13,1.57,messager,57.09,0,5.74,56.08,26.35,11.82,0,0
+Voilier à 2 F,Soigneux,D13,par,2,10,99.33,4.13,58.72,0.34,0,40.94,0,8.39,3.07,diligence+diligence,86.93,0.57,0,0,15.91,48.3,31.82,3.41
+Voilier à 2 F,Soigneux,D03,gan,1,2,89.67,6.49,99.63,0,0,0.37,0,84.39,1.5,messager,50.37,0,0.37,43.66,41.79,14.18,0,0
+Voilier à 2 F,Soigneux,D04,lon,3,8,100,4.08,29,0,36.33,34.67,0,1.33,2.94,voilier+voilier,63.22,0,0,2.3,37.93,21.84,37.93,0
+Voilier à 2 F,Soigneux,D07,lil,1,3,100,4.11,95.67,0.33,0,4,0,50.67,2.29,cavalier,46.53,0,0,18.75,51.04,21.88,8.33,0
+Voilier à 2 F,Soigneux,D14,ost,2,5,100,3.9,55.33,0,0,44.67,0,16.33,2.4,malle+diligence,78.92,0,0,2.41,16.27,52.41,28.31,0.6
+Voilier à 2 F,Soigneux,D05,lon,1,6,96.67,6.86,43.1,0.69,0,56.21,0,8.28,3.13,voilier+voilier,41.73,0,0,0,18.11,33.07,43.31,5.51
+Voilier à 2 F,Soigneux,D08,par,1,7,100,4.23,47,4.67,0,48.33,0,21.33,3.94,diligence+diligence,36.13,10.32,0.65,0,4.52,24.52,37.42,22.58
+Voilier à 2 F,Soigneux,D10,gan,3,1,100,4.08,79,0,0,21,0,7.67,1,diligence,100,0,24.05,44.73,31.22,0,0,0
+Voilier à 2 F,Soigneux,D20,nam,1,1,72.67,5.12,71.1,15.6,0,13.3,0,5.5,1.3,diligence,82.01,0,15.87,38.1,43.92,1.59,0.53,0
+Voilier à 2 F,Soigneux,D06,gan,6,3,95.33,6.8,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Soigneux,D09,par,1,6,93,6.73,54.84,2.51,0,42.65,0,26.16,3.81,diligence+diligence,40,6.88,1.25,0,2.5,26.25,46.25,16.88
+Voilier à 2 F,Soigneux,D11,gan,1,3,100,5.36,96,0,0,4,0,40.67,1.33,cavalier,35.42,0,5.56,30.21,47.92,16.32,0,0
+Voilier à 2 F,Soigneux,D15,lon,4,9,100,4.39,24.33,0,56,19.67,0,0.33,2.96,voilier+voilier,79.45,0,0,2.74,46.58,35.62,15.07,0
+Voilier à 2 F,Soigneux,D21,lie,1,3,100,4.2,95.67,0.33,0,4,0,33.67,2.01,cavalier,84.03,0,0,29.86,37.5,32.29,0,0.35
+Voilier à 2 F,Soigneux,D23,lil,1,3,93,6.7,97.49,0,0,2.51,0,58.06,2.13,cavalier,39.34,0,0,16.18,47.06,25.74,11.03,0
+Voilier à 2 F,Soigneux,D17,lie,1,3,92.33,6.66,96.03,0.72,0,3.25,0,39.35,2.01,cavalier,72.01,0,0,23.51,33.58,42.16,0,0.75
+Voilier à 2 F,Soigneux,D22,lie,1,3,92.67,6.71,97.12,0,0,2.88,0,39.93,2,cavalier,72.22,0,0,21.48,39.26,39.26,0,0
+Voilier à 2 F,Soigneux,D24,nam,1,3,98.67,4.25,96.96,0,0,3.04,0,49.66,2.13,cavalier,42.51,0,1.39,19.51,50.52,19.86,8.71,0
+Voilier à 2 F,Soigneux,D16,ost,1,4,99.33,4.19,70.81,0.67,0,28.52,0,35.23,2.69,cavalier+cavalier,30.05,0.47,0,0.94,27.7,46.48,20.19,4.23
+Voilier à 2 F,Soigneux,D18,lie,2,4,100,3.95,87,0,0,13,0,10.67,2,diligence,93.49,0,0,14.56,47.51,37.93,0,0
+Voilier à 2 F,Soigneux,D19,anv,1,1,100,4.17,97.67,1.33,0,1,0,38.33,1.01,voilier,96.63,0,34.68,32.66,32.66,0,0,0
+Voilier à 2 F,Soigneux,D25,anv,1,1,92,6.53,98.91,0.36,0,0.72,0,45.65,1,voilier,95.62,0,26.28,32.48,41.24,0,0,0
+Voilier à 2 F,Soigneux,D26,lie,1,3,94,6.52,98.23,0,0,1.77,0,34.75,2,cavalier,78.7,0,0,27.08,36.46,36.46,0,0
+Voilier à 2 F,Soigneux,D29,lil,1,3,99,5.91,97.31,0,0,2.69,0,60.27,2.33,messager,48.1,0,0.35,12.46,47.06,26.64,13.49,0
+Voilier à 2 F,Soigneux,D27,anv,1,2,99.33,4.24,99.66,0,0,0.34,0,75.84,1.45,voilier,53.2,0,10.44,48.48,28.96,12.12,0,0
+Voilier à 2 F,Soigneux,D28,ost,1,4,98.67,4.04,72.3,0.68,0,27.03,0,33.11,2.64,cavalier+cavalier,25.93,0.46,0.46,1.85,28.7,42.59,21.3,4.63
+Voilier à 2 F,Casanier,D01,gan,1,1,100,4.09,96.67,0,0,3.33,0,64.67,1,train,48.28,0,36.9,36.21,26.9,0,0,0
+Voilier à 2 F,Casanier,D02,gan,1,2,100,4.27,100,0,0,0,0,82,1.36,train,38.67,0,13.33,49.33,31.67,5.67,0,0
+Voilier à 2 F,Casanier,D12,anv,1,2,98.67,4.1,100,0,0,0,0,94.59,1.46,messager,45.95,0,11.49,53.38,26.01,9.12,0,0
+Voilier à 2 F,Casanier,D13,par,2,10,100,4.12,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Casanier,D03,gan,1,2,92,6.49,99.28,0,0,0.72,0,83.33,1.26,train,50,0,15.33,40.51,35.04,9.12,0,0
+Voilier à 2 F,Casanier,D04,lon,3,8,100,4.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Casanier,D07,lil,1,3,99.33,4,96.98,0,0,3.02,0,65.1,2.17,cavalier,48.79,0,1.38,17.3,51.56,22.84,6.92,0
+Voilier à 2 F,Casanier,D14,ost,2,5,99.33,3.84,48.66,0,0,51.34,0,14.77,2.04,train+train,32.41,0,0,9.66,24.83,62.07,3.45,0
+Voilier à 2 F,Casanier,D05,lon,1,6,94,6.89,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Casanier,D08,par,1,7,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Casanier,D10,gan,3,1,100,4.03,77.33,0,0,22.67,0,30.67,1,train,62.07,0,25.43,43.1,31.47,0,0,0
+Voilier à 2 F,Casanier,D20,nam,1,1,74.33,5.26,50.22,12.56,0,37.22,0,1.35,1.28,diligence,80,0,12.14,35,47.14,5,0.71,0
+Voilier à 2 F,Casanier,D06,gan,6,3,94.33,6.78,72.08,0,0,27.92,0,10.25,1,train,100,0,15.2,34.8,50,0,0,0
+Voilier à 2 F,Casanier,D09,par,1,6,91.33,6.8,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Casanier,D11,gan,1,3,100,5.41,98.67,0,0,1.33,0,71.33,1.19,train,51.69,0,11.49,26.35,53.38,8.78,0,0
+Voilier à 2 F,Casanier,D15,lon,4,9,99.67,4.33,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Casanier,D21,lie,1,3,100,4.14,86,3.33,0,10.67,0,36,2.01,cavalier,61.94,0,0,23.51,39.55,36.19,0,0.75
+Voilier à 2 F,Casanier,D23,lil,1,3,94.67,6.9,93.31,0.35,0,6.34,0,61.62,1.88,cavalier,40.23,0,3.38,21.05,43.23,27.44,4.89,0
+Voilier à 2 F,Casanier,D17,lie,1,3,92.33,6.51,80.14,1.81,0,18.05,0,27.44,2.02,cavalier,44.49,0,0,17.62,37.44,44.05,0,0.88
+Voilier à 2 F,Casanier,D22,lie,1,3,91.33,6.71,77.01,0.73,0,22.26,0,29.56,1.99,diligence,45.54,0,0,19.72,35.21,45.07,0,0
+Voilier à 2 F,Casanier,D24,nam,1,3,99,4.22,98.65,0,0,1.35,0,57.91,2.12,cavalier,51.19,0,3.75,21.5,50.51,19.11,5.12,0
+Voilier à 2 F,Casanier,D16,ost,1,4,99.67,4.08,68.23,0.33,0,31.44,0,24.41,2.35,train+train,18.05,0.49,0,7.32,35.12,42.93,11.22,2.93
+Voilier à 2 F,Casanier,D18,lie,2,4,100,4.06,78.67,0,0,21.33,0,13.33,1.99,diligence,87.71,0,0.42,10.59,45.34,43.64,0,0
+Voilier à 2 F,Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,36,32.33,31.67,0,0,0
+Voilier à 2 F,Casanier,D25,anv,1,1,92,6.46,100,0,0,0,0,94.57,1,train,73.91,0,28.62,31.16,40.22,0,0,0
+Voilier à 2 F,Casanier,D26,lie,1,3,94.33,6.83,76.33,2.83,0,20.85,0,25.44,2.02,diligence,45.09,0,0,18.75,36.16,43.3,0,1.79
+Voilier à 2 F,Casanier,D29,lil,1,3,99.67,5.88,96.32,0.33,0,3.34,0,61.54,1.95,cavalier,46.37,0,4.15,21.11,42.21,26.64,5.88,0
+Voilier à 2 F,Casanier,D27,anv,1,2,100,4.37,100,0,0,0,0,90,1.33,train,47.33,0,17.67,46,28,8.33,0,0
+Voilier à 2 F,Casanier,D28,ost,1,4,100,4.1,74.33,0.33,0,25.33,0,29.67,2.36,train+train,20.54,0,0,7.59,31.7,44.2,14.73,1.79
+Voilier à 2 F,Scrupuleux,D01,gan,1,1,100,4.18,98,1.67,0,0.33,0,43,1.02,cavalier,93.98,0,38.13,34.45,27.42,0,0,0
+Voilier à 2 F,Scrupuleux,D02,gan,1,2,99,4.28,100,0,0,0,0,78.45,1.59,messager,58.59,0,1.35,59.93,26.6,12.12,0,0
+Voilier à 2 F,Scrupuleux,D12,anv,1,2,99.33,4.1,99.66,0,0,0.34,0,80.87,1.58,messager,58.25,0,4.38,56.57,26.94,12.12,0,0
+Voilier à 2 F,Scrupuleux,D13,par,2,10,99.33,4.11,61.74,1.34,0,36.91,0,3.69,3.04,diligence+diligence,90.43,0,0,0,20.21,43.62,34.04,2.13
+Voilier à 2 F,Scrupuleux,D03,gan,1,2,92,6.52,99.64,0,0,0.36,0,85.14,1.55,messager,54.91,0,1.45,49.09,32.73,16.73,0,0
+Voilier à 2 F,Scrupuleux,D04,lon,3,8,100,4.12,31,0,33.33,35.67,0,1.67,2.98,voilier+voilier,59.14,0,0,1.08,36.56,31.18,31.18,0
+Voilier à 2 F,Scrupuleux,D07,lil,1,3,99.67,4.13,95.65,0.33,0,4.01,0,54.85,2.25,cavalier,46.69,0,0.7,17.77,53.66,17.77,10.1,0
+Voilier à 2 F,Scrupuleux,D14,ost,2,5,99.67,3.8,58.86,0,0,41.14,0,22.41,2.35,malle+diligence,81.82,0,0,5.11,19.89,51.14,23.86,0
+Voilier à 2 F,Scrupuleux,D05,lon,1,6,94.33,6.73,53.71,0.35,0,45.94,0,15.55,3.13,voilier+voilier,41.18,0.65,0,0,13.07,36.6,45.1,4.58
+Voilier à 2 F,Scrupuleux,D08,par,1,7,100,4.26,56.67,4.67,0,38.67,0,28.33,4.05,diligence+diligence,24.46,8.7,1.63,0.54,3.8,23.37,39.67,22.28
+Voilier à 2 F,Scrupuleux,D10,gan,3,1,99.67,4.15,80.27,0,0,19.73,0,3.68,1,diligence,100,0,23.33,43.75,32.92,0,0,0
+Voilier à 2 F,Scrupuleux,D20,nam,1,1,78.33,5.4,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Scrupuleux,D06,gan,6,3,94.67,6.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Scrupuleux,D09,par,1,6,91.67,6.81,68.73,1.45,0,29.82,0,27.64,3.72,diligence+diligence,41.97,6.74,1.04,0,2.59,24.87,46.11,18.65
+Voilier à 2 F,Scrupuleux,D11,gan,1,3,100,5.31,96.67,0,0,3.33,0,48.33,1.36,cavalier,37.93,0,4.83,33.1,47.93,14.14,0,0
+Voilier à 2 F,Scrupuleux,D15,lon,4,9,99.33,4.14,25.5,0,59.73,14.77,0,0,2.97,voilier+voilier,81.58,0,0,0,52.63,28.95,18.42,0
+Voilier à 2 F,Scrupuleux,D21,lie,1,3,100,4.01,94.33,0.67,0,5,0,29,2.01,cavalier,85.26,0,0,30.18,41.4,27.72,0,0.7
+Voilier à 2 F,Scrupuleux,D23,lil,1,3,95.67,6.85,98.26,0,0,1.74,0,59.58,2.21,cavalier,41.13,0,0,10.99,45.39,29.79,13.83,0
+Voilier à 2 F,Scrupuleux,D17,lie,1,3,96.33,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Scrupuleux,D22,lie,1,3,94.33,6.66,98.23,0,0,1.77,0,45.23,2,cavalier,83.81,0,0,21.22,38.13,40.65,0,0
+Voilier à 2 F,Scrupuleux,D24,nam,1,3,99.33,4.15,96.98,0,0,3.02,0,50.34,2.24,cavalier,42.21,0,1.38,18.69,51.56,17.99,10.38,0
+Voilier à 2 F,Scrupuleux,D16,ost,1,4,99.33,4.19,80.54,0.67,0,18.79,0,34.9,2.73,cavalier+cavalier,36.36,0.41,0,1.65,28.51,42.56,24.79,2.07
+Voilier à 2 F,Scrupuleux,D18,lie,2,4,100,3.99,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Voilier à 2 F,Scrupuleux,D19,anv,1,1,100,4.24,99,0.67,0,0.33,0,37,1.01,voilier,96.32,0,37.46,34.45,28.09,0,0,0
+Voilier à 2 F,Scrupuleux,D25,anv,1,1,90.33,6.59,99.26,0.37,0,0.37,0,45.39,1,voilier,94.81,0,26.67,27.41,45.93,0,0,0
+Voilier à 2 F,Scrupuleux,D26,lie,1,3,94.33,6.8,98.59,0,0,1.41,0,45.58,2,cavalier,81.36,0,0,25.81,34.77,39.43,0,0
+Voilier à 2 F,Scrupuleux,D29,lil,1,3,97.67,5.87,96.59,0,0,3.41,0,65.87,2.31,messager,48.06,0,0.35,12.72,43.82,25.8,17.31,0
+Voilier à 2 F,Scrupuleux,D27,anv,1,2,99.33,4.31,100,0,0,0,0,78.19,1.44,voilier,52.68,0,10.4,48.99,26.51,14.09,0,0
+Voilier à 2 F,Scrupuleux,D28,ost,1,4,100,4.12,76.67,0.67,0,22.67,0,35.67,2.75,cavalier+cavalier,33.19,0.43,0.43,2.16,24.57,40.09,27.16,5.17
+Voilier à 2 F,Voyageur,D01,gan,1,1,100,4.14,82.33,0,4,13.67,0,35.67,1,train,48.58,0,38.46,33.2,28.34,0,0,0
+Voilier à 2 F,Voyageur,D02,gan,1,2,99,4.17,87.21,0,8.42,4.38,0,43.77,1.25,train,45.56,0,18.92,48.65,29.73,2.7,0,0
+Voilier à 2 F,Voyageur,D12,anv,1,2,99,4.06,96.63,0,2.02,1.35,0,56.23,1.22,train,47.04,0,21.6,46.69,29.62,2.09,0,0
+Voilier à 2 F,Voyageur,D13,par,2,10,98.33,4.07,72.2,0.34,0,27.46,0,44.41,3,diligence+diligence,56.54,0,0,0.47,12.15,36.45,50.93,0
+Voilier à 2 F,Voyageur,D03,gan,1,2,93,6.68,87.46,0,8.24,4.3,0,43.37,1.13,train,59.84,0,13.52,39.34,43.44,3.69,0,0
+Voilier à 2 F,Voyageur,D04,lon,3,8,100,4.04,82.67,1.33,0,16,0,43,2.55,train+voilier,44.44,0,0,12.7,23.81,42.46,21.03,0
+Voilier à 2 F,Voyageur,D07,lil,1,3,100,4.16,96.33,0,0,3.67,0,68.33,2.12,messager,35.99,0,3.81,16.61,56.06,18.69,4.84,0
+Voilier à 2 F,Voyageur,D14,ost,2,5,99.67,3.8,35.45,0,0,64.55,0,5.35,2.06,train+train,40.57,0,0,10.38,25.47,60.38,3.77,0
+Voilier à 2 F,Voyageur,D05,lon,1,6,95.67,6.58,63.41,1.05,0,35.54,0,38.33,2.59,train+voilier,24.32,0,0,8.11,26.49,42.7,20.54,2.16
+Voilier à 2 F,Voyageur,D08,par,1,7,100,4.05,92,0.67,0,7.33,0,88.33,4.24,messager+cavalier,47.12,8.63,0,0,2.16,14.03,57.91,17.27
+Voilier à 2 F,Voyageur,D10,gan,3,1,99.33,4.35,61.07,0,5.03,33.89,0,25.5,1,train,76.37,0,20.88,35.16,43.96,0,0,0
+Voilier à 2 F,Voyageur,D20,nam,1,1,76.67,5.17,48.26,6.09,0,45.65,0,0.43,1.18,diligence,88.8,0,20.8,44.8,30.4,1.6,2.4,0
+Voilier à 2 F,Voyageur,D06,gan,6,3,95.67,6.88,55.75,0,29.97,14.29,0,6.62,1,train,100,0,18.12,35.62,46.25,0,0,0
+Voilier à 2 F,Voyageur,D09,par,1,6,93,6.44,82.08,0,0,17.92,0,67.74,3.71,diligence+cavalier,38.43,9.61,0,0,5.68,28.38,45.85,10.48
+Voilier à 2 F,Voyageur,D11,gan,1,3,100,5.4,82.33,0,11.67,6,0,25,1.09,train,61.54,0,12.96,27.94,57.49,1.62,0,0
+Voilier à 2 F,Voyageur,D15,lon,4,9,99.33,4.53,70.13,0.34,0,29.53,0,22.48,2.52,train+voilier,51.9,0,0,12.86,27.14,40,20,0
+Voilier à 2 F,Voyageur,D21,lie,1,3,100,4.13,72.33,2.67,0,25,0,22.67,2.03,cavalier,56.89,0,0,26.22,35.11,37.33,0,1.33
+Voilier à 2 F,Voyageur,D23,lil,1,3,95.67,6.67,92.68,0,0,7.32,0,60.63,1.83,diligence,38.35,0,5.64,18.05,50.38,20.3,5.64,0
+Voilier à 2 F,Voyageur,D17,lie,1,3,93,6.63,68.1,1.79,0,30.11,0,16.85,2.02,diligence,46.67,0,1.03,22.05,35.38,40,0,1.54
+Voilier à 2 F,Voyageur,D22,lie,1,3,92.67,6.66,63.67,1.44,0,34.89,0,18.35,2,diligence,43.65,0,0,19.89,38.67,41.44,0,0
+Voilier à 2 F,Voyageur,D24,nam,1,3,99,4.36,78.11,0.34,0,21.55,0,20.54,1.86,diligence,36.91,0,4.72,25.32,49.36,17.17,3.43,0
+Voilier à 2 F,Voyageur,D16,ost,1,4,99.67,3.98,50.17,0.33,0,49.5,0,15.05,2.21,train+train,31.79,0,0,5.96,35.76,51.66,5.96,0.66
+Voilier à 2 F,Voyageur,D18,lie,2,4,100,4.05,61.33,0,0,38.67,0,8,1.99,diligence,77.17,0,0,9.24,38.04,52.72,0,0
+Voilier à 2 F,Voyageur,D19,anv,1,1,100,4.27,89.33,0,2,8.67,0,44.33,1,train,54.85,0,37.31,33.58,29.1,0,0,0
+Voilier à 2 F,Voyageur,D25,anv,1,1,92.33,6.74,93.86,0,1.44,4.69,0,56.68,1,train,72.69,0,24.62,31.54,43.85,0,0,0
+Voilier à 2 F,Voyageur,D26,lie,1,3,93.67,6.64,65.48,3.2,0,31.32,0,16.73,2.06,diligence,48.19,0,0.52,15.54,36.79,43.52,0,3.63
+Voilier à 2 F,Voyageur,D29,lil,1,3,99,5.82,97.64,0,0,2.36,0,67.68,1.94,cavalier,39.31,0,4.14,21.38,44.48,23.79,6.21,0
+Voilier à 2 F,Voyageur,D27,anv,1,2,99.33,4.39,94.97,0,4.03,1.01,0,48.99,1.13,train,50.88,0,21.91,40.28,34.98,2.83,0,0
+Voilier à 2 F,Voyageur,D28,ost,1,4,98.33,4.19,50.17,0.34,0,49.49,0,16.61,2.21,train+train,29.53,0,0,12.08,28.19,53.69,5.37,0.67
+Voilier à 2 F,Tous,D01,gan,1,1,100,4.17,94.07,0.53,0.8,4.6,0,50.07,1.01,cavalier,64.55,0,36.93,35.1,27.98,0,0,0
+Voilier à 2 F,Tous,D02,gan,1,2,99.27,4.22,97.25,0,1.68,1.07,0,69.58,1.37,messager,36.67,0,13.33,51.17,28.87,6.63,0,0
+Voilier à 2 F,Tous,D12,anv,1,2,99,4.11,98.86,0,0.4,0.74,0,76.7,1.37,messager,37.4,0,15.94,49.25,27.72,7.08,0,0
+Voilier à 2 F,Tous,D13,par,2,10,99.27,4.1,41.71,0.6,20.15,37.54,0,11.89,3.03,diligence+diligence,76.98,0.16,0,0.16,16.51,42.22,39.21,1.75
+Voilier à 2 F,Tous,D03,gan,1,2,91.6,6.55,96.87,0,1.67,1.46,0,73.51,1.29,train,34.26,0,10.37,41.92,38.84,8.87,0,0
+Voilier à 2 F,Tous,D04,lon,3,8,100,4.11,35.67,1,33.93,29.4,0,12,2.65,train+voilier,26.36,0,0,11.82,30.55,33.64,23.82,0.18
+Voilier à 2 F,Tous,D07,lil,1,3,99.73,4.11,95.52,0.13,0,4.34,0,55.75,2.1,cavalier,39.76,0,2.59,20.55,52.2,17.96,6.71,0
+Voilier à 2 F,Tous,D14,ost,2,5,99.73,3.83,49.2,0,0,50.8,0,14.84,2.2,malle+diligence,42.39,0,0,6.11,21.88,57.88,13.99,0.14
+Voilier à 2 F,Tous,D05,lon,1,6,95.2,6.76,39.15,0.84,19.75,40.27,0,14.92,2.85,voilier+voilier,20.32,0.18,0,4.73,21.37,37.65,32.22,3.85
+Voilier à 2 F,Tous,D08,par,1,7,100,4.17,45.53,2.2,20,32.27,0,31.13,4.08,messager+cavalier,31.42,9.64,0.84,0.14,3.63,19.41,45.95,20.39
+Voilier à 2 F,Tous,D10,gan,3,1,99.73,4.13,75.2,0,1,23.8,0,21.32,1,diligence,60.18,0,23.38,42.4,34.22,0,0,0
+Voilier à 2 F,Tous,D20,nam,1,1,74.93,5.26,44.4,9.34,20.91,25.36,0,1.51,1.28,diligence,82.62,0,16.56,38.58,39.07,4.14,1.66,0
+Voilier à 2 F,Tous,D06,gan,6,3,94.87,6.86,40.06,0,46.1,13.84,0,4.57,1,train,100,0,14.74,34.39,50.88,0,0,0
+Voilier à 2 F,Tous,D09,par,1,6,92.27,6.68,45.3,1.16,19.8,33.74,0,25.94,3.74,diligence+diligence,30.64,8.71,0.62,0,4.51,25.66,45.72,14.77
+Voilier à 2 F,Tous,D11,gan,1,3,100,5.37,92.73,0,2.33,4.93,0,45,1.21,train,32.85,0,9.92,28.76,52.41,8.91,0,0
+Voilier à 2 F,Tous,D15,lon,4,9,99.53,4.37,30.41,0.54,43.2,25.85,0,6.76,2.6,train+voilier,29,0,0,11.47,37.45,35.5,15.58,0
+Voilier à 2 F,Tous,D21,lie,1,3,100,4.15,87.6,1.87,0,10.53,0,33.33,2.02,cavalier,72.73,0,0,25.93,40.31,32.71,0,1.04
+Voilier à 2 F,Tous,D23,lil,1,3,94.93,6.8,93.89,0.14,0,5.97,0,55.41,1.93,cavalier,35.92,0,3.58,18.3,45.11,24.87,8.14,0
+Voilier à 2 F,Tous,D17,lie,1,3,93.07,6.64,65.69,1.15,20.7,12.46,0,23.5,2.02,cavalier,51.66,0,0.21,20.15,36.55,42.02,0,1.07
+Voilier à 2 F,Tous,D22,lie,1,3,92.33,6.66,83.68,1.01,0,15.31,0,33.57,2.01,cavalier,59.85,0,0,21.23,36.83,41.43,0,0.51
+Voilier à 2 F,Tous,D24,nam,1,3,99.13,4.22,92.27,0.07,0,7.67,0,41.36,2.04,cavalier,39.84,0,4.15,22.43,49.75,17.19,6.48,0
+Voilier à 2 F,Tous,D16,ost,1,4,99.53,4.11,68.85,0.4,0,30.74,0,28.33,2.47,cavalier+cavalier,18.96,0.29,0,4.35,31.82,46.42,14.6,2.51
+Voilier à 2 F,Tous,D18,lie,2,4,100,4.05,60.6,0,20,19.4,0,9.07,2,diligence,87.35,0,0.11,11.11,44.22,44.55,0,0
+Voilier à 2 F,Tous,D19,anv,1,1,100,4.2,96.67,0.4,0.4,2.53,0,54.27,1,voilier,59.55,0,36.4,33.04,30.56,0,0,0
+Voilier à 2 F,Tous,D25,anv,1,1,91.93,6.56,97.97,0.15,0.29,1.6,0,65.92,1,voilier,45.38,0,25.94,32,42.05,0,0,0
+Voilier à 2 F,Tous,D26,lie,1,3,93.4,6.69,85.01,1.43,0,13.56,0,30.91,2.02,cavalier,59.45,0,0.08,21.88,36.33,40.55,0,1.16
+Voilier à 2 F,Tous,D29,lil,1,3,98.87,5.87,95.21,0.07,0,4.72,0,60.28,2.02,cavalier,36.02,0,3.89,18.19,44.02,24.49,9.41,0
+Voilier à 2 F,Tous,D27,anv,1,2,99.53,4.3,98.86,0,0.8,0.33,0,73.01,1.28,voilier,35.16,0,18.5,43.97,29.88,7.66,0,0
+Voilier à 2 F,Tous,D28,ost,1,4,99.27,4.14,69.91,0.47,0,29.62,0,29.62,2.47,cavalier+cavalier,16.7,0.29,0.19,5.82,29.39,45.13,16.22,2.96
+Train et Vapeur à 3 F de frais,Pressé,D01,gan,1,1,100,4.21,95.33,0.33,0,4.33,0,62.67,1,cavalier,69.69,0,36.93,37.98,25.09,0,0,0
+Train et Vapeur à 3 F de frais,Pressé,D02,gan,1,2,99,4.07,98.65,0,0,1.35,0,63.3,1.09,cavalier,57.34,0,30.72,36.86,31.4,1.02,0,0
+Train et Vapeur à 3 F de frais,Pressé,D12,anv,1,2,99.33,4.15,98.99,0,0,1.01,0,74.5,1.06,cavalier,62.37,0,35.25,37.29,27.46,0,0,0
+Train et Vapeur à 3 F de frais,Pressé,D13,par,2,10,99.67,4.2,21.4,0.33,0,78.26,0,3.01,3.02,diligence+diligence,78.46,0,0,1.54,16.92,33.85,43.08,4.62
+Train et Vapeur à 3 F de frais,Pressé,D03,gan,1,2,90.33,6.59,96.31,0.37,0,3.32,0,73.8,1.04,cavalier,49.62,0,23.28,33.59,42.37,0.76,0,0
+Train et Vapeur à 3 F de frais,Pressé,D04,lon,3,8,100,4.08,26.33,1.67,0,72,0,9,2.38,train+voilier,30.95,0,0,23.81,34.52,25,15.48,1.19
+Train et Vapeur à 3 F de frais,Pressé,D07,lil,1,3,99,4.19,89.23,0.34,0,10.44,0,31.65,1.79,diligence,49.25,0,6.39,31.58,42.11,15.41,4.51,0
+Train et Vapeur à 3 F de frais,Pressé,D14,ost,2,5,99.33,3.83,40.94,0,0,59.06,0,20.47,2.03,train+train,48.36,0,0,3.28,18.85,75.41,1.64,0.82
+Train et Vapeur à 3 F de frais,Pressé,D05,lon,1,6,94.67,6.62,33.45,0,0,66.55,0,9.15,2.53,train+voilier,25.26,0,0,4.21,26.32,42.11,23.16,4.21
+Train et Vapeur à 3 F de frais,Pressé,D08,par,1,7,100,4.12,25,1.67,0,73.33,0,12.67,4,messager+cavalier,31.25,17.5,3.75,1.25,5,17.5,37.5,17.5
+Train et Vapeur à 3 F de frais,Pressé,D10,gan,3,1,99.33,4.12,79.87,0,0,20.13,0,42.95,1,train,77.73,0,21.85,42.02,36.13,0,0,0
+Train et Vapeur à 3 F de frais,Pressé,D20,nam,1,1,72.33,5.37,61.29,3.69,0,35.02,0,0.46,1.09,diligence,94.33,0,16.31,44.68,36.17,2.13,0.71,0
+Train et Vapeur à 3 F de frais,Pressé,D06,gan,6,3,96,6.82,76.74,0,0,23.26,0,6.6,1,train,100,0,17.65,32.13,50.23,0,0,0
+Train et Vapeur à 3 F de frais,Pressé,D09,par,1,6,91.67,6.53,18.18,1.09,0,80.73,0,5.09,3.74,diligence+diligence,39.62,11.32,1.89,0,5.66,20.75,47.17,13.21
+Train et Vapeur à 3 F de frais,Pressé,D11,gan,1,3,100,5.36,90.33,0,0,9.67,0,40.33,1.12,train,46.86,0,12.18,23.62,60.15,4.06,0,0
+Train et Vapeur à 3 F de frais,Pressé,D15,lon,4,9,99,4.39,35.02,1.68,0,63.3,0,13.13,2.26,voilier+vapeur,42.2,0,0,24.77,44.04,25.69,5.5,0
+Train et Vapeur à 3 F de frais,Pressé,D21,lie,1,3,100,4.23,88.67,0.67,0,10.67,0,42.33,2,cavalier,67.91,0,0.37,23.51,41.04,34.7,0,0.37
+Train et Vapeur à 3 F de frais,Pressé,D23,lil,1,3,95,6.92,81.05,0,0,18.95,0,29.82,1.56,diligence,61.04,0,7.36,23.38,45.89,17.32,6.06,0
+Train et Vapeur à 3 F de frais,Pressé,D17,lie,1,3,94.67,6.73,82.39,2.82,0,14.79,0,32.75,2.04,diligence,46.28,0,0,17.36,37.19,42.98,0,2.48
+Train et Vapeur à 3 F de frais,Pressé,D22,lie,1,3,92.67,6.56,77.7,2.88,0,19.42,0,28.42,2.06,cavalier,47.32,0,0,24.11,31.25,41.07,0,3.57
+Train et Vapeur à 3 F de frais,Pressé,D24,nam,1,3,98.33,4.14,87.8,0.68,0,11.53,0,28.47,1.71,diligence,51.34,0,8.43,31.42,44.83,11.11,4.21,0
+Train et Vapeur à 3 F de frais,Pressé,D16,ost,1,4,100,4.24,69.33,0.33,0,30.33,0,33.67,2.25,cavalier+cavalier,22.49,0.48,0,5.74,30.62,57.42,5.74,0
+Train et Vapeur à 3 F de frais,Pressé,D18,lie,2,4,100,4.06,73.33,0,0,26.67,0,10.33,2,diligence,88.64,0,0,6.82,49.55,43.64,0,0
+Train et Vapeur à 3 F de frais,Pressé,D19,anv,1,1,100,4.19,97,0.33,0,2.67,0,75.33,1,cavalier,83.22,0,39.38,30.48,30.14,0,0,0
+Train et Vapeur à 3 F de frais,Pressé,D25,anv,1,1,92.67,6.59,97.48,0,0,2.52,0,84.53,1,cavalier,62.36,0,20.66,33.58,45.76,0,0,0
+Train et Vapeur à 3 F de frais,Pressé,D26,lie,1,3,93,6.62,79.93,1.43,0,18.64,0,24.73,2.02,diligence,46.26,0,0.44,20.26,35.24,42.73,0,1.32
+Train et Vapeur à 3 F de frais,Pressé,D29,lil,1,3,99,5.84,87.88,0.34,0,11.78,0,38.05,1.5,diligence,63.74,0,11.45,23.66,48.85,11.83,4.2,0
+Train et Vapeur à 3 F de frais,Pressé,D27,anv,1,2,99.33,4.22,98.32,0,0,1.68,0,72.48,1.1,cavalier,55.97,0,25.94,38.57,35.15,0.34,0,0
+Train et Vapeur à 3 F de frais,Pressé,D28,ost,1,4,99.67,4.23,74.92,0.67,0,24.41,0,38.8,2.23,cavalier+cavalier,19.03,0.88,0,4.87,30.53,57.96,5.31,0.44
+Train et Vapeur à 3 F de frais,Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Train et Vapeur à 3 F de frais,Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Train et Vapeur à 3 F de frais,Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Train et Vapeur à 3 F de frais,Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Train et Vapeur à 3 F de frais,Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Train et Vapeur à 3 F de frais,Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Train et Vapeur à 3 F de frais,Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Train et Vapeur à 3 F de frais,Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Train et Vapeur à 3 F de frais,Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+Train et Vapeur à 3 F de frais,Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Train et Vapeur à 3 F de frais,Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Train et Vapeur à 3 F de frais,Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Train et Vapeur à 3 F de frais,Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Train et Vapeur à 3 F de frais,Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Train et Vapeur à 3 F de frais,Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Train et Vapeur à 3 F de frais,Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Train et Vapeur à 3 F de frais,Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Train et Vapeur à 3 F de frais,Casanier,D01,gan,1,1,100,4.04,95.33,0,0,4.67,0,63.67,1,cavalier,71.33,0,38.81,32.52,28.67,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D02,gan,1,2,100,4.22,99.67,0,0,0.33,0,79.67,1.37,cavalier,38.46,0,11.71,50.84,30.1,7.36,0,0
+Train et Vapeur à 3 F de frais,Casanier,D12,anv,1,2,99.33,4.13,100,0,0,0,0,96.64,1.56,messager,56.04,0,4.7,57.72,26.17,11.41,0,0
+Train et Vapeur à 3 F de frais,Casanier,D13,par,2,10,99.67,4.23,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D03,gan,1,2,92.67,6.48,100,0,0,0,0,85.97,1.3,cavalier,35.61,0,9.71,46.76,34.17,9.35,0,0
+Train et Vapeur à 3 F de frais,Casanier,D04,lon,3,8,100,4.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D07,lil,1,3,98.67,4.03,96.28,0,0,3.72,0,62.5,2.17,cavalier,51.58,0,0.35,19.65,49.82,22.11,8.07,0
+Train et Vapeur à 3 F de frais,Casanier,D14,ost,2,5,99.67,3.92,48.83,0,0,51.17,0,16.72,2.01,train+train,43.84,0,0,8.22,23.97,66.44,1.37,0
+Train et Vapeur à 3 F de frais,Casanier,D05,lon,1,6,95,6.86,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D08,par,1,7,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D10,gan,3,1,99.67,4.04,76.92,0,0,23.08,0,41.14,1,train,71.74,0,23.48,42.61,33.91,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D20,nam,1,1,73,5.12,45.66,7.31,0,47.03,0,0.46,1.21,diligence,86.21,0,12.07,35.34,47.41,4.31,0.86,0
+Train et Vapeur à 3 F de frais,Casanier,D06,gan,6,3,94.67,6.83,82.04,0,0,17.96,0,8.8,1,train,100,0,16.31,36.05,47.64,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D09,par,1,6,91.33,6.74,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D11,gan,1,3,100,5.37,99.67,0,0,0.33,0,82,1.23,cavalier,37.79,0,9.7,29.77,51.17,9.36,0,0
+Train et Vapeur à 3 F de frais,Casanier,D15,lon,4,9,99.67,4.23,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D21,lie,1,3,100,4.18,85.67,2.67,0,11.67,0,26.67,2,cavalier,59.25,0,0,21.89,39.25,38.49,0,0.38
+Train et Vapeur à 3 F de frais,Casanier,D23,lil,1,3,95,6.92,92.98,0,0,7.02,0,57.89,1.93,cavalier,36.23,0,2.26,16.23,44.91,27.17,9.43,0
+Train et Vapeur à 3 F de frais,Casanier,D17,lie,1,3,92.67,6.47,80.94,1.44,0,17.63,0,21.94,2.01,diligence,48.03,0,0,20.52,34.93,43.23,0,1.31
+Train et Vapeur à 3 F de frais,Casanier,D22,lie,1,3,91.33,6.65,76.28,1.46,0,22.26,0,21.9,2,diligence,49.77,0,0,23,37.56,38.97,0,0.47
+Train et Vapeur à 3 F de frais,Casanier,D24,nam,1,3,100,4.27,96,0.33,0,3.67,0,50.33,2.09,cavalier,48.44,0,1.38,23.18,49.48,18.34,7.61,0
+Train et Vapeur à 3 F de frais,Casanier,D16,ost,1,4,99.67,4.24,68.56,0,0,31.44,0,21.4,2.28,train+train,21.95,0,0,5.37,36.59,49.27,7.8,0.98
+Train et Vapeur à 3 F de frais,Casanier,D18,lie,2,4,100,4.06,77.33,0,0,22.67,0,9.33,1.99,diligence,90.95,0,0.43,10.78,42.67,46.12,0,0
+Train et Vapeur à 3 F de frais,Casanier,D19,anv,1,1,100,4.2,100,0,0,0,0,81,1,cavalier,80,0,38.33,30.67,31,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D25,anv,1,1,91,6.48,100,0,0,0,0,95.97,1,cavalier,67.03,0,21.98,36.26,41.76,0,0,0
+Train et Vapeur à 3 F de frais,Casanier,D26,lie,1,3,91.33,6.75,75.55,1.09,0,23.36,0,21.17,1.99,diligence,48.1,0,0,24.29,30.48,45.24,0,0
+Train et Vapeur à 3 F de frais,Casanier,D29,lil,1,3,99,5.71,93.94,0,0,6.06,0,59.6,2.04,cavalier,38.35,0,2.87,20.43,45.88,22.94,7.89,0
+Train et Vapeur à 3 F de frais,Casanier,D27,anv,1,2,99,4.35,100,0,0,0,0,91.25,1.46,messager,45.79,0,11.11,49.49,26.94,12.46,0,0
+Train et Vapeur à 3 F de frais,Casanier,D28,ost,1,4,98.33,4.08,66.78,0.68,0,32.54,0,28.14,2.4,cavalier+messager,20.1,1.01,0,2.51,37.19,43.22,14.07,2.01
+Train et Vapeur à 3 F de frais,Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Train et Vapeur à 3 F de frais,Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Train et Vapeur à 3 F de frais,Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Train et Vapeur à 3 F de frais,Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Train et Vapeur à 3 F de frais,Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Train et Vapeur à 3 F de frais,Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Train et Vapeur à 3 F de frais,Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Train et Vapeur à 3 F de frais,Voyageur,D01,gan,1,1,100,4.09,76.67,0.67,4.33,18.33,0,33.33,1.01,cavalier,56.9,0,40.52,31.9,27.16,0.43,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D02,gan,1,2,99.33,4.17,87.58,0,7.38,5.03,0,45.97,1.28,train,32.18,0,14.56,52.49,30.65,2.3,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D12,anv,1,2,99.33,4.03,93.62,0,3.02,3.36,0,59.06,1.27,train,35.48,0,15.05,48.39,33.69,2.87,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D13,par,2,10,99.33,4.15,75.5,0,0,24.5,0,46.98,2.99,diligence+diligence,51.11,0,0,0.44,9.78,35.11,54.67,0
+Train et Vapeur à 3 F de frais,Voyageur,D03,gan,1,2,93.33,6.66,83.57,0,9.29,7.14,0,40,1.13,train,51.71,0,14.96,33.76,47.44,3.85,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D04,lon,3,8,100,3.93,76.33,1.33,0,22.33,0,37,2.57,train+voilier,46.78,0,0,9.01,27.47,39.06,24.46,0
+Train et Vapeur à 3 F de frais,Voyageur,D07,lil,1,3,99.67,4.24,96.32,0,0,3.68,0,70.57,2.08,cavalier,35.76,0,3.12,14.24,59.38,17.36,5.9,0
+Train et Vapeur à 3 F de frais,Voyageur,D14,ost,2,5,99.67,3.8,26.09,0,0,73.91,0,3.34,2.01,train+train,50,0,0,12.82,32.05,53.85,1.28,0
+Train et Vapeur à 3 F de frais,Voyageur,D05,lon,1,6,96.33,6.54,58.48,0,0,41.52,0,33.91,2.64,train+vapeur,23.08,0,0,5.92,28.4,44.38,17.16,4.14
+Train et Vapeur à 3 F de frais,Voyageur,D08,par,1,7,100,4.21,94,0,0,6,0,90,4.33,messager+cavalier,51.42,10.64,0,0,1.77,12.41,56.74,18.44
+Train et Vapeur à 3 F de frais,Voyageur,D10,gan,3,1,99.33,4.49,59.73,0,4.36,35.91,0,26.17,1,train,76.4,0,22.47,40.45,37.08,0,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D20,nam,1,1,78.33,5.24,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,21.19,41.53,34.75,2.54,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D06,gan,6,3,97,6.85,54.98,0,30.24,14.78,0,5.15,1,train,100,0,16.25,30.62,53.12,0,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D09,par,1,6,91,6.49,81.32,0,0,18.68,0,64.47,3.77,diligence+cavalier,35.14,10.81,0,0,2.25,25.68,48.65,12.61
+Train et Vapeur à 3 F de frais,Voyageur,D11,gan,1,3,100,5.39,80.67,0,12.33,7,0,24.67,1.09,train,57.44,0,11.98,27.27,57.85,2.89,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D15,lon,4,9,100,4.44,71.33,0,0,28.67,0,25.33,2.46,train+voilier,47.66,0,0,11.68,29.91,38.79,19.63,0
+Train et Vapeur à 3 F de frais,Voyageur,D21,lie,1,3,100,4.08,67.67,2.33,0,30,0,16,2,cavalier,47.14,0,0,23.33,35.24,40.95,0,0.48
+Train et Vapeur à 3 F de frais,Voyageur,D23,lil,1,3,95.67,6.64,94.77,0,0,5.23,0,63.07,1.94,cavalier,36.4,0,6.25,17.28,46.69,23.9,5.88,0
+Train et Vapeur à 3 F de frais,Voyageur,D17,lie,1,3,93.67,6.6,69.04,2.14,0,28.83,0,13.52,2.02,diligence,50,0,0.5,20,36,42,0,1.5
+Train et Vapeur à 3 F de frais,Voyageur,D22,lie,1,3,94,6.7,64.54,0.35,0,35.11,0,14.54,1.99,diligence,51.37,0,0,18.58,34.97,46.45,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D24,nam,1,3,99,4.23,70.71,0.67,0,28.62,0,17.51,1.83,diligence,38.21,0,2.36,25.94,56.13,12.74,2.83,0
+Train et Vapeur à 3 F de frais,Voyageur,D16,ost,1,4,99,4.13,43.1,0.67,0,56.23,0,14.14,2.24,train+train,26.92,0,0,5.38,33.08,53.85,6.92,0.77
+Train et Vapeur à 3 F de frais,Voyageur,D18,lie,2,4,100,4.08,51.33,0,0,48.67,0,5.67,2,diligence,77.92,0,0,7.79,38.31,53.9,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D19,anv,1,1,100,4.17,86.33,0,0.67,13,0,39,1,cavalier,50.19,0,37.45,33.98,28.57,0,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D25,anv,1,1,93.67,6.8,90.75,0,1.42,7.83,0,55.52,1,train,56.08,0,23.53,31.76,44.71,0,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D26,lie,1,3,92.67,6.79,61.87,3.96,0,34.17,0,13.67,2.07,diligence,52.46,0,0,18.58,34.97,42.62,0,3.83
+Train et Vapeur à 3 F de frais,Voyageur,D29,lil,1,3,99,5.79,93.27,0,0,6.73,0,64.98,2.01,cavalier,35.74,0,2.17,20.58,47.29,22.38,7.58,0
+Train et Vapeur à 3 F de frais,Voyageur,D27,anv,1,2,99.33,4.36,92.28,0,4.36,3.36,0,48.66,1.17,train,41.09,0,16.36,47.64,33.45,2.55,0,0
+Train et Vapeur à 3 F de frais,Voyageur,D28,ost,1,4,99,4.21,40.07,0.34,0,59.6,0,12.12,2.22,train+train,22.5,0,0,8.33,25,61.67,5,0
+Train et Vapeur à 3 F de frais,Tous,D01,gan,1,1,100,4.14,92.2,0.67,0.87,6.27,0,50.73,1.01,cavalier,77.53,0,37.26,35.39,27.21,0.14,0,0
+Train et Vapeur à 3 F de frais,Tous,D02,gan,1,2,99.33,4.17,97.05,0,1.48,1.48,0,68.19,1.38,cavalier,38.52,0,12.17,52.42,28.42,6.98,0,0
+Train et Vapeur à 3 F de frais,Tous,D12,anv,1,2,99.4,4.12,98.39,0,0.6,1.01,0,81.56,1.43,messager,43.29,0,11.25,52.56,28.02,8.18,0,0
+Train et Vapeur à 3 F de frais,Tous,D13,par,2,10,99.6,4.18,43.04,0.13,20.01,36.81,0,11.78,3.03,diligence+diligence,74.42,0.16,0,0.31,17.36,39.84,40.31,2.02
+Train et Vapeur à 3 F de frais,Tous,D03,gan,1,2,92.33,6.56,95.81,0.07,1.88,2.24,0,72.78,1.32,cavalier,35.62,0,9.79,42.17,37.73,10.32,0,0
+Train et Vapeur à 3 F de frais,Tous,D04,lon,3,8,100,4.09,30.8,0.6,34.07,34.53,0,9.4,2.66,train+voilier,28.66,0,0,9.13,31.21,30.79,28.66,0.21
+Train et Vapeur à 3 F de frais,Tous,D07,lil,1,3,99.4,4.18,94.16,0.2,0,5.63,0,53.72,2.12,cavalier,38.81,0,2.06,20.54,50.53,18.55,8.32,0
+Train et Vapeur à 3 F de frais,Tous,D14,ost,2,5,99.67,3.88,44.68,0,0,55.32,0,16.45,2.17,malle+diligence,42.07,0,0,5.09,19.61,63.17,11.68,0.45
+Train et Vapeur à 3 F de frais,Tous,D05,lon,1,6,95.47,6.75,37.78,0.07,19.9,42.25,0,12.99,2.94,cavalier+voilier,23.06,0,0,2.58,17.9,39.11,33.03,7.38
+Train et Vapeur à 3 F de frais,Tous,D08,par,1,7,100,4.18,42.53,2.2,20,35.27,0,28.13,4.1,messager+cavalier,33.23,10.58,1.04,0.6,3.43,21.01,43.52,19.82
+Train et Vapeur à 3 F de frais,Tous,D10,gan,3,1,99.6,4.19,75.17,0,0.87,23.96,0,23.36,1,diligence,56.72,0,22.62,42.21,35.17,0,0,0
+Train et Vapeur à 3 F de frais,Tous,D20,nam,1,1,74.6,5.22,44.95,5.72,20.2,29.13,0,1.25,1.18,diligence,88.71,0,15.87,40.04,41.8,1.94,0.35,0
+Train et Vapeur à 3 F de frais,Tous,D06,gan,6,3,95.87,6.85,42.7,0,46.11,11.2,0,4.1,1,train,100,0,16.78,33.22,50,0,0,0
+Train et Vapeur à 3 F de frais,Tous,D09,par,1,6,91.67,6.65,41.53,1.16,19.93,37.38,0,21.89,3.82,diligence+diligence,29.98,10.9,0.68,0,2.73,24.02,45.83,15.84
+Train et Vapeur à 3 F de frais,Tous,D11,gan,1,3,100,5.35,92.2,0,2.47,5.33,0,47.27,1.25,cavalier,30.01,0,9.33,28.63,52.21,9.83,0,0
+Train et Vapeur à 3 F de frais,Tous,D15,lon,4,9,99.53,4.29,29.54,0.33,44.47,25.65,0,7.77,2.55,train+voilier,29.15,0,0,11.88,36.77,35.2,16.14,0
+Train et Vapeur à 3 F de frais,Tous,D21,lie,1,3,100,4.16,86.47,1.27,0,12.27,0,32,2,cavalier,68.16,0,0.08,25.76,38.91,34.95,0,0.3
+Train et Vapeur à 3 F de frais,Tous,D23,lil,1,3,94.67,6.81,93.03,0,0,6.97,0,54.3,1.98,diligence,32.78,0,3.03,17.18,47.39,23.01,9.39,0
+Train et Vapeur à 3 F de frais,Tous,D17,lie,1,3,93.33,6.62,66.21,1.43,19.93,12.43,0,22.71,2.02,cavalier,45.51,0,0.11,19.32,35.9,43.19,0,1.48
+Train et Vapeur à 3 F de frais,Tous,D22,lie,1,3,92.93,6.64,82.5,1,0,16.5,0,31.21,2.01,cavalier,55.07,0,0,21.91,34.79,42.44,0,0.86
+Train et Vapeur à 3 F de frais,Tous,D24,nam,1,3,99.07,4.21,89.23,0.34,0,10.43,0,38.83,2,cavalier,37.79,0,2.85,24.49,50.86,14.88,6.91,0
+Train et Vapeur à 3 F de frais,Tous,D16,ost,1,4,99.53,4.19,66.11,0.27,0,33.62,0,27.86,2.43,cavalier+cavalier,21.7,0.2,0,3.94,32.49,49.14,12.61,1.61
+Train et Vapeur à 3 F de frais,Tous,D18,lie,2,4,100,4.01,57.33,0,20,22.67,0,6.93,2,diligence,88.49,0,0.12,9.88,45,45,0,0
+Train et Vapeur à 3 F de frais,Tous,D19,anv,1,1,100,4.18,96,0.47,0.13,3.4,0,73.73,1,cavalier,80.58,0,37.6,32.41,29.99,0,0,0
+Train et Vapeur à 3 F de frais,Tous,D25,anv,1,1,91.27,6.59,97.15,0.22,0.29,2.34,0,79.25,1,cavalier,69.24,0,22.73,33.83,43.44,0,0,0
+Train et Vapeur à 3 F de frais,Tous,D26,lie,1,3,93.13,6.67,82.96,1.29,0,15.75,0,30.06,2.01,cavalier,56.41,0,0.08,24.04,33.31,41.72,0,0.85
+Train et Vapeur à 3 F de frais,Tous,D29,lil,1,3,99,5.82,93.54,0.07,0,6.4,0,58.11,2.01,cavalier,33.45,0,3.31,18.78,48.2,19.86,9.86,0
+Train et Vapeur à 3 F de frais,Tous,D27,anv,1,2,99.2,4.29,97.98,0,0.87,1.14,0,77.15,1.36,cavalier,37.72,0,13.1,48.22,29.15,9.53,0,0
+Train et Vapeur à 3 F de frais,Tous,D28,ost,1,4,99.13,4.17,66.31,0.54,0,33.15,0,29.99,2.44,cavalier+cavalier,19.52,0.5,0.2,3.22,30.68,46.98,15.69,2.72
+Train et Vapeur à 3 de fumée,Pressé,D01,gan,1,1,100,4.15,93.33,0.67,0,6,0,59.67,1.01,train,51.06,0,35.82,37.59,26.6,0,0,0
+Train et Vapeur à 3 de fumée,Pressé,D02,gan,1,2,99.67,4.1,98.33,0,0,1.67,0,63.21,1.1,train,44.22,0,31.63,36.05,30.95,1.36,0,0
+Train et Vapeur à 3 de fumée,Pressé,D12,anv,1,2,100,4.16,99.33,0,0,0.67,0,76.67,1.05,train,50,0,33.89,34.56,31.54,0,0,0
+Train et Vapeur à 3 de fumée,Pressé,D13,par,2,10,99,4.1,14.48,2.02,0,83.5,0,2.36,2.94,diligence+diligence,81.63,0,0,2.04,22.45,46.94,28.57,0
+Train et Vapeur à 3 de fumée,Pressé,D03,gan,1,2,93.67,6.6,97.86,0,0,2.14,0,70.46,1.02,train,62.18,0,24.36,33.45,41.45,0.73,0,0
+Train et Vapeur à 3 de fumée,Pressé,D04,lon,3,8,100,4.05,32.67,4.67,0,62.67,0,12,2.38,train+voilier,33.93,0,0,14.29,40.18,26.79,18.75,0
+Train et Vapeur à 3 de fumée,Pressé,D07,lil,1,3,99,4.24,92.26,0,0,7.74,0,38.38,1.72,diligence,49.64,0,6.93,30.66,45.26,13.14,4.01,0
+Train et Vapeur à 3 de fumée,Pressé,D14,ost,2,5,99.33,3.79,40.94,0,0,59.06,0,13.76,2.04,train+train,32.79,0,0,3.28,24.59,68.03,4.1,0
+Train et Vapeur à 3 de fumée,Pressé,D05,lon,1,6,95.33,6.64,39.16,1.4,0,59.44,0,13.29,2.53,train+vapeur,27.59,0,0,8.62,33.62,31.03,24.14,2.59
+Train et Vapeur à 3 de fumée,Pressé,D08,par,1,7,100,4.19,30.67,1.67,0,67.67,0,17,3.92,messager+cavalier,22.68,12.37,2.06,1.03,4.12,16.49,38.14,25.77
+Train et Vapeur à 3 de fumée,Pressé,D10,gan,3,1,100,4.12,79.33,0,0,20.67,0,37.67,1,train,71.85,0,25.63,42.44,31.93,0,0,0
+Train et Vapeur à 3 de fumée,Pressé,D20,nam,1,1,71.67,5.24,60,9.77,0,30.23,0,0,1.23,diligence,86,0,17.33,38.67,36.67,6.67,0.67,0
+Train et Vapeur à 3 de fumée,Pressé,D06,gan,6,3,94.67,6.95,66.9,0,0,33.1,0,5.99,1,train,100,0,12.63,33.68,53.68,0,0,0
+Train et Vapeur à 3 de fumée,Pressé,D09,par,1,6,91,6.64,21.25,1.83,0,76.92,0,8.06,3.51,diligence+diligence,46.03,12.7,0,0,9.52,28.57,42.86,6.35
+Train et Vapeur à 3 de fumée,Pressé,D11,gan,1,3,100,5.31,90.33,0,0,9.67,0,35.67,1.08,train,56.83,0,15.5,28.41,53.87,2.21,0,0
+Train et Vapeur à 3 de fumée,Pressé,D15,lon,4,9,99.33,4.32,24.83,0.67,0,74.5,0,9.4,2.18,voilier+vapeur,38.16,0,0,13.16,44.74,39.47,2.63,0
+Train et Vapeur à 3 de fumée,Pressé,D21,lie,1,3,100,4.32,90,1.33,0,8.67,0,47.33,2.01,cavalier,68.98,0,0,21.53,44.16,33.21,0,1.09
+Train et Vapeur à 3 de fumée,Pressé,D23,lil,1,3,97,6.85,90.72,0.34,0,8.93,0,39.86,1.61,diligence,53.58,0,7.92,26.79,40,19.62,5.66,0
+Train et Vapeur à 3 de fumée,Pressé,D17,lie,1,3,92.67,6.76,86.33,0.72,0,12.95,0,35.25,2,diligence,43.39,0,0,20.66,33.88,44.63,0,0.83
+Train et Vapeur à 3 de fumée,Pressé,D22,lie,1,3,93,6.73,79.21,3.58,0,17.2,0,37.28,2.07,cavalier,47.62,0,0,23.38,29,43.72,0,3.9
+Train et Vapeur à 3 de fumée,Pressé,D24,nam,1,3,100,4.11,90,0,0,10,0,32,1.79,diligence,44.07,0,8.15,30,43.7,15.19,2.96,0
+Train et Vapeur à 3 de fumée,Pressé,D16,ost,1,4,99.67,4.21,68.9,0,0,31.1,0,29.77,2.31,train+train,17.96,0,0,4.85,33.01,51.46,8.25,2.43
+Train et Vapeur à 3 de fumée,Pressé,D18,lie,2,4,100,4.17,75,0,0,25,0,11.33,2,diligence,82.22,0,0,9.78,42.67,47.56,0,0
+Train et Vapeur à 3 de fumée,Pressé,D19,anv,1,1,100,4.03,97.67,0,0,2.33,0,75.33,1,train,53.58,0,35.15,33.45,31.4,0,0,0
+Train et Vapeur à 3 de fumée,Pressé,D25,anv,1,1,91.67,6.37,97.82,0,0,2.18,0,85.09,1,train,68.77,0,26.77,36.8,36.43,0,0,0
+Train et Vapeur à 3 de fumée,Pressé,D26,lie,1,3,90.33,6.68,88.56,1.48,0,9.96,0,32.47,2.02,diligence,47.95,0,0.41,22.95,32.79,42.62,0,1.23
+Train et Vapeur à 3 de fumée,Pressé,D29,lil,1,3,98.33,5.9,87.46,0,0,12.54,0,45.42,1.56,diligence,53.88,0,9.69,25.97,41.86,19.38,3.1,0
+Train et Vapeur à 3 de fumée,Pressé,D27,anv,1,2,99.33,4.22,98.99,0,0,1.01,0,69.13,1.07,train,49.15,0,27.8,37.63,33.9,0.68,0,0
+Train et Vapeur à 3 de fumée,Pressé,D28,ost,1,4,99.67,4.29,72.58,0.67,0,26.76,0,35.79,2.27,train+train,16.89,0.91,0,6.85,33.79,49.77,7.76,0.91
+Train et Vapeur à 3 de fumée,Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Train et Vapeur à 3 de fumée,Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Train et Vapeur à 3 de fumée,Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Train et Vapeur à 3 de fumée,Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Train et Vapeur à 3 de fumée,Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Train et Vapeur à 3 de fumée,Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Train et Vapeur à 3 de fumée,Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Train et Vapeur à 3 de fumée,Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Train et Vapeur à 3 de fumée,Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+Train et Vapeur à 3 de fumée,Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Train et Vapeur à 3 de fumée,Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Train et Vapeur à 3 de fumée,Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Train et Vapeur à 3 de fumée,Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Train et Vapeur à 3 de fumée,Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Train et Vapeur à 3 de fumée,Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Train et Vapeur à 3 de fumée,Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Train et Vapeur à 3 de fumée,Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Train et Vapeur à 3 de fumée,Casanier,D01,gan,1,1,100,4.06,96.33,0,0,3.67,0,62.67,1,cavalier,46.37,0,35.99,38.41,25.61,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D02,gan,1,2,99.67,4.19,99,0,0,1,0,77.93,1.34,train,38.51,0,13.18,51.69,30.07,5.07,0,0
+Train et Vapeur à 3 de fumée,Casanier,D12,anv,1,2,98.33,4.05,100,0,0,0,0,93.9,1.46,messager,45.76,0,9.49,56.27,25.42,8.81,0,0
+Train et Vapeur à 3 de fumée,Casanier,D13,par,2,10,99.33,4.13,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D03,gan,1,2,93.33,6.64,98.93,0,0,1.07,0,78.21,1.22,train,49.46,0,18.05,39.35,34.3,8.3,0,0
+Train et Vapeur à 3 de fumée,Casanier,D04,lon,3,8,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D07,lil,1,3,99,4.05,97.31,0,0,2.69,0,66.33,2.14,cavalier,48.44,0,1.73,21.11,45.67,23.53,7.96,0
+Train et Vapeur à 3 de fumée,Casanier,D14,ost,2,5,99.33,3.8,45.64,0,0,54.36,0,12.75,2.04,train+train,25.74,0,0,7.35,22.06,66.91,3.68,0
+Train et Vapeur à 3 de fumée,Casanier,D05,lon,1,6,94.33,6.87,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D10,gan,3,1,99.67,3.96,76.25,0,0,23.75,0,26.76,1,train,56.14,0,26.32,45.18,28.51,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D20,nam,1,1,73.33,5.16,44.55,12.27,0,43.18,0,0.45,1.27,diligence,78.4,0,15.2,37.6,40,6.4,0.8,0
+Train et Vapeur à 3 de fumée,Casanier,D06,gan,6,3,93.33,6.75,69.64,0,0,30.36,0,7.5,1,train,100,0,15.38,34.87,49.74,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D09,par,1,6,94,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D11,gan,1,3,100,5.42,98.67,0,0,1.33,0,69.33,1.17,train,51.35,0,11.82,25,55.41,7.77,0,0
+Train et Vapeur à 3 de fumée,Casanier,D15,lon,4,9,100,4.21,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D21,lie,1,3,100,4.11,85.33,3.67,0,11,0,32.67,2.01,cavalier,61.8,0,0,25.84,37.83,35.58,0,0.75
+Train et Vapeur à 3 de fumée,Casanier,D23,lil,1,3,96,6.91,93.4,0.35,0,6.25,0,60.07,1.88,cavalier,37.78,0,3.7,21.85,40,28.52,5.93,0
+Train et Vapeur à 3 de fumée,Casanier,D17,lie,1,3,93.33,6.52,76.79,2.5,0,20.71,0,25.36,2.03,diligence,46.4,0,0,17.12,32.43,48.65,0,1.8
+Train et Vapeur à 3 de fumée,Casanier,D22,lie,1,3,90.67,6.62,78.31,1.47,0,20.22,0,27.57,2,diligence,47.93,0,0,23.96,30.41,45.16,0,0.46
+Train et Vapeur à 3 de fumée,Casanier,D24,nam,1,3,98.67,4.3,97.3,0.34,0,2.36,0,57.09,2.06,cavalier,48.44,0,3.46,24.57,48.79,16.26,6.92,0
+Train et Vapeur à 3 de fumée,Casanier,D16,ost,1,4,99.67,4.19,67.89,1,0,31.1,0,26.42,2.38,train+train,16.99,0.97,0,6.31,34.47,43.69,11.17,3.4
+Train et Vapeur à 3 de fumée,Casanier,D18,lie,2,4,100,4.11,77,0,0,23,0,12,1.99,diligence,80.95,0,0.43,11.69,41.99,45.89,0,0
+Train et Vapeur à 3 de fumée,Casanier,D19,anv,1,1,100,4.08,100,0,0,0,0,78.67,1,train,60.33,0,35.33,33,31.67,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D25,anv,1,1,92.67,6.53,100,0,0,0,0,94.6,1,train,74.1,0,29.5,33.09,37.41,0,0,0
+Train et Vapeur à 3 de fumée,Casanier,D26,lie,1,3,93,6.86,74.55,2.15,0,23.3,0,24.01,2.03,diligence,48.13,0,0,17.76,34.58,45.79,0,1.87
+Train et Vapeur à 3 de fumée,Casanier,D29,lil,1,3,98.67,5.84,94.26,0.34,0,5.41,0,60.81,1.9,cavalier,43.57,0,3.93,23.21,42.86,23.93,6.07,0
+Train et Vapeur à 3 de fumée,Casanier,D27,anv,1,2,100,4.4,100,0,0,0,0,91.33,1.38,train,43,0,14,48.33,29,8.67,0,0
+Train et Vapeur à 3 de fumée,Casanier,D28,ost,1,4,99.33,4.13,71.81,0,0,28.19,0,27.52,2.35,train+train,18.69,0,0,5.61,31.31,45.79,15.89,1.4
+Train et Vapeur à 3 de fumée,Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Train et Vapeur à 3 de fumée,Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Train et Vapeur à 3 de fumée,Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Train et Vapeur à 3 de fumée,Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Train et Vapeur à 3 de fumée,Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Train et Vapeur à 3 de fumée,Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Train et Vapeur à 3 de fumée,Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Train et Vapeur à 3 de fumée,Voyageur,D01,gan,1,1,100,4.07,82.33,0,2.33,15.33,0,33.67,1,train,44.53,0,36.03,34.82,29.15,0,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D02,gan,1,2,100,4.11,90.33,0,7,2.67,0,48,1.27,train,43.54,0,17.71,50.92,28.78,2.58,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D12,anv,1,2,99,4.04,95.96,0,1.68,2.36,0,56.9,1.25,train,44.21,0,17.19,48.07,32.28,2.46,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D13,par,2,10,99,4.09,71.38,0,0,28.62,0,45.79,3,diligence+diligence,51.89,0,0,0.47,9.43,35.85,54.25,0
+Train et Vapeur à 3 de fumée,Voyageur,D03,gan,1,2,93.33,6.59,86.43,0,9.64,3.93,0,41.07,1.15,train,56.2,0,16.12,38.43,40.5,4.96,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D04,lon,3,8,100,4.06,75,3.33,0,21.67,0,30.33,2.52,train+voilier,42.98,0,0,11.49,25.96,43.4,19.15,0
+Train et Vapeur à 3 de fumée,Voyageur,D07,lil,1,3,100,4.15,96.33,0,0,3.67,0,72.67,2.08,cavalier,37.37,0,2.77,17.99,56.75,16.61,5.88,0
+Train et Vapeur à 3 de fumée,Voyageur,D14,ost,2,5,99.67,3.91,30.1,0,0,69.9,0,6.02,2.04,train+train,44.44,0,0,7.78,25.56,63.33,3.33,0
+Train et Vapeur à 3 de fumée,Voyageur,D05,lon,1,6,96,6.62,64.58,1.04,0,34.38,0,41.32,2.56,train+vapeur,31.75,0,0,9.52,20.63,48.68,19.05,2.12
+Train et Vapeur à 3 de fumée,Voyageur,D08,par,1,7,100,4.18,91.67,0.33,0,8,0,87.67,4.22,messager+cavalier,43.48,9.42,0,0,3.26,11.96,55.8,19.57
+Train et Vapeur à 3 de fumée,Voyageur,D10,gan,3,1,99.67,4.29,60.2,0,4.35,35.45,0,24.08,1,train,70,0,23.89,36.67,39.44,0,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D20,nam,1,1,77.33,5.29,39.22,7.76,0,53.02,0,0.86,1.24,diligence,83.49,0,20.18,44.95,30.28,1.83,2.75,0
+Train et Vapeur à 3 de fumée,Voyageur,D06,gan,6,3,96.33,6.9,54.67,0,28.03,17.3,0,6.23,1,train,100,0,12.66,38.61,48.73,0,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D09,par,1,6,90.33,6.43,76.01,0.37,0,23.62,0,62.36,3.71,diligence+cavalier,39.13,11.11,0,0,3.38,30.92,40.58,14.01
+Train et Vapeur à 3 de fumée,Voyageur,D11,gan,1,3,100,5.37,81,0,13.33,5.67,0,21.67,1.08,train,55.56,0,14.81,27.57,55.56,2.06,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D15,lon,4,9,99.67,4.39,68.9,1.34,0,29.77,0,19.4,2.53,train+voilier,52.86,0,0,11.43,29.52,37.62,21.43,0
+Train et Vapeur à 3 de fumée,Voyageur,D21,lie,1,3,100,4.18,71.33,2,0,26.67,0,23.33,2.02,cavalier,55.91,0,0,25.91,36.36,36.82,0,0.91
+Train et Vapeur à 3 de fumée,Voyageur,D23,lil,1,3,95.67,6.66,94.08,0,0,5.92,0,60.98,1.84,diligence,37.78,0,4.44,19.63,45.56,24.07,6.3,0
+Train et Vapeur à 3 de fumée,Voyageur,D17,lie,1,3,91.33,6.66,67.15,2.92,0,29.93,0,15.33,2.03,diligence,46.35,0,1.04,18.23,39.58,39.06,0,2.08
+Train et Vapeur à 3 de fumée,Voyageur,D22,lie,1,3,89.67,6.74,62.08,0.74,0,37.17,0,15.24,2,diligence,46.15,0,0,21.89,36.09,42.01,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D24,nam,1,3,99.67,4.24,77.93,0.33,0,21.74,0,22.07,1.8,diligence,41.03,0,3.85,24.79,53.85,14.96,2.56,0
+Train et Vapeur à 3 de fumée,Voyageur,D16,ost,1,4,100,4.02,49.67,0.67,0,49.67,0,18.67,2.25,train+train,24.5,0.66,0,7.28,29.14,52.98,9.27,0.66
+Train et Vapeur à 3 de fumée,Voyageur,D18,lie,2,4,100,4.07,56,0,0,44,0,5.67,1.99,diligence,70.83,0,0,13.1,35.71,51.19,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D19,anv,1,1,100,4.23,88,0,1.33,10.67,0,43.67,1,train,52.65,0,35.23,35.61,29.17,0,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D25,anv,1,1,91.33,6.87,92.7,0,1.09,6.2,0,52.55,1,train,71.26,0,24.02,35.43,40.55,0,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D26,lie,1,3,92.33,6.59,65.7,1.81,0,32.49,0,15.16,2.01,diligence,48.13,0,0,10.7,42.78,45.45,0,1.07
+Train et Vapeur à 3 de fumée,Voyageur,D29,lil,1,3,98.33,5.79,93.56,0.34,0,6.1,0,61.36,1.89,cavalier,34.66,0,5.05,22.38,44.4,20.94,7.22,0
+Train et Vapeur à 3 de fumée,Voyageur,D27,anv,1,2,99.67,4.42,94.65,0,3.01,2.34,0,47.16,1.17,train,52.65,0,20.14,43.82,33.92,2.12,0,0
+Train et Vapeur à 3 de fumée,Voyageur,D28,ost,1,4,99.67,4.23,44.15,1.34,0,54.52,0,12.37,2.22,train+train,27.94,0,0,13.97,25.74,54.41,2.94,2.94
+Train et Vapeur à 3 de fumée,Tous,D01,gan,1,1,100,4.13,93.13,0.6,0.47,5.8,0,50,1.01,cavalier,64.3,0,35.7,36.98,27.24,0.07,0,0
+Train et Vapeur à 3 de fumée,Tous,D02,gan,1,2,99.53,4.16,97.39,0,1.41,1.21,0,68.18,1.37,messager,36.86,0,13.27,52.13,27.99,6.6,0,0
+Train et Vapeur à 3 de fumée,Tous,D12,anv,1,2,99.27,4.11,98.93,0,0.34,0.74,0,80.99,1.4,messager,40.26,0,12.42,51.6,28.45,7.54,0,0
+Train et Vapeur à 3 de fumée,Tous,D13,par,2,10,99.33,4.13,40.87,0.47,20,38.66,0,11.41,3.02,diligence+diligence,75.32,0.16,0,0.32,17.86,41.4,38.64,1.62
+Train et Vapeur à 3 de fumée,Tous,D03,gan,1,2,93.13,6.58,96.49,0,1.93,1.57,0,70.79,1.3,train,32.94,0,12.09,41.32,36.42,10.16,0,0
+Train et Vapeur à 3 de fumée,Tous,D04,lon,3,8,100,4.11,31.8,1.6,34.07,32.53,0,8.67,2.63,train+voilier,27.74,0,0,8.98,31.94,32.93,26.15,0
+Train et Vapeur à 3 de fumée,Tous,D07,lil,1,3,99.53,4.17,94.98,0.13,0,4.89,0,56.26,2.1,cavalier,39.3,0,2.39,21.48,49.72,18.24,8.17,0
+Train et Vapeur à 3 de fumée,Tous,D14,ost,2,5,99.6,3.87,44.85,0,0,55.15,0,14.86,2.18,malle+diligence,43.88,0,0,4.33,19.55,62.99,12.84,0.3
+Train et Vapeur à 3 de fumée,Tous,D05,lon,1,6,95.4,6.78,40.18,0.56,19.78,39.48,0,15.3,2.88,cavalier+voilier,20.58,0,0,4.8,17.5,38.59,32.93,6.17
+Train et Vapeur à 3 de fumée,Tous,D08,par,1,7,100,4.19,43.2,2.27,20,34.53,0,28.53,4.04,messager+cavalier,28.59,9.53,0.88,0.59,3.96,20.67,42.96,21.41
+Train et Vapeur à 3 de fumée,Tous,D10,gan,3,1,99.8,4.14,75.02,0,0.87,24.11,0,19.04,1,diligence,62.15,0,24.22,42.21,33.57,0,0,0
+Train et Vapeur à 3 de fumée,Tous,D20,nam,1,1,74.33,5.21,43.41,8.25,20.27,28.07,0,1.17,1.24,diligence,84.03,0,16.49,39.58,39.58,3.47,0.87,0
+Train et Vapeur à 3 de fumée,Tous,D06,gan,6,3,95.2,6.87,38.03,0,45.94,16.04,0,3.92,1,train,100,0,13.63,35.54,50.83,0,0,0
+Train et Vapeur à 3 de fumée,Tous,D09,par,1,6,91.93,6.68,40.83,1.38,20.45,37.35,0,21.9,3.78,diligence+diligence,30.58,11.17,0.52,0,3.61,26.63,42.44,15.64
+Train et Vapeur à 3 de fumée,Tous,D11,gan,1,3,100,5.35,92.07,0,2.67,5.27,0,43.2,1.22,train,31.93,0,10.93,28.6,51.48,8.98,0,0
+Train et Vapeur à 3 de fumée,Tous,D15,lon,4,9,99.6,4.26,26.97,0.4,44.51,28.11,0,5.82,2.6,train+voilier,30.56,0,0,8.56,36.19,37.9,17.36,0
+Train et Vapeur à 3 de fumée,Tous,D21,lie,1,3,100,4.19,87.4,1.53,0,11.07,0,35.67,2.01,cavalier,70.16,0,0,26.54,39.43,33.43,0,0.6
+Train et Vapeur à 3 de fumée,Tous,D23,lil,1,3,95.27,6.8,94.89,0.14,0,4.97,0,56.26,1.95,cavalier,33.58,0,3.17,19.59,44.99,23.64,8.62,0
+Train et Vapeur à 3 de fumée,Tous,D17,lie,1,3,92.6,6.65,65.73,1.37,20.09,12.81,0,24.26,2.02,cavalier,47,0,0.21,18.99,35.19,44.31,0,1.29
+Train et Vapeur à 3 de fumée,Tous,D22,lie,1,3,92,6.67,82.9,1.23,0,15.87,0,34.42,2.01,cavalier,55.9,0,0,22.48,33.16,43.41,0,0.95
+Train et Vapeur à 3 de fumée,Tous,D24,nam,1,3,99.27,4.21,91.34,0.13,0,8.53,0,41.71,1.99,cavalier,38.84,0,3.52,24.38,50.15,15.57,6.39,0
+Train et Vapeur à 3 de fumée,Tous,D16,ost,1,4,99.67,4.15,67.16,0.4,0,32.44,0,28.96,2.46,cavalier+cavalier,17.72,0.4,0,4.26,31.98,46.73,14.06,2.57
+Train et Vapeur à 3 de fumée,Tous,D18,lie,2,4,100,4.04,58.53,0,20,21.47,0,7.67,1.99,diligence,82.69,0,0.11,11.85,42.48,45.56,0,0
+Train et Vapeur à 3 de fumée,Tous,D19,anv,1,1,100,4.13,96.47,0.4,0.27,2.87,0,74.2,1,cavalier,54.51,0,35.72,33.79,30.49,0,0,0
+Train et Vapeur à 3 de fumée,Tous,D25,anv,1,1,90.93,6.56,97.65,0.22,0.22,1.91,0,78.67,1,cavalier,43.07,0,25.62,34.53,39.85,0,0,0
+Train et Vapeur à 3 de fumée,Tous,D26,lie,1,3,92.87,6.67,85.21,1.08,0,13.71,0,32.45,2.01,cavalier,55.49,0,0.08,22.13,34.78,42.26,0,0.75
+Train et Vapeur à 3 de fumée,Tous,D29,lil,1,3,98.67,5.86,93.58,0.14,0,6.28,0,59.12,1.97,cavalier,36.27,0,3.75,20.12,45.71,21.2,9.23,0
+Train et Vapeur à 3 de fumée,Tous,D27,anv,1,2,99.47,4.31,98.59,0,0.6,0.8,0,76.21,1.34,messager,33.51,0,14.82,47.04,29.44,8.7,0,0
+Train et Vapeur à 3 de fumée,Tous,D28,ost,1,4,99.47,4.2,67.63,0.6,0,31.77,0,29.29,2.44,cavalier+messager,16.5,0.29,0.2,5.11,30.26,44.89,16.21,3.05

@@ -1,0 +1,595 @@
+﻿reglage,robot,cas,ville,places,delai,pct_venu,jour_ouvert_moyen,pct_a_l_heure,pct_en_retard,pct_refus_choisi,pct_refus_subi,pct_mauvaise_ville,pct_vrai_choix,jours_voyage_moyen,ticket_le_plus_frequent,pct_ce_ticket,arr_lun,arr_mar,arr_mer,arr_jeu,arr_ven,arr_sam,arr_dim
+Profil C (selon la distance),Pressé,D01,gan,1,1,100,4.13,95.33,0.33,0,4.33,0,63.67,1,train,52.96,0,35.54,38.68,25.78,0,0,0
+Profil C (selon la distance),Pressé,D02,gan,1,2,99.67,4.1,98.66,0,0,1.34,0,65.55,1.08,train,45.42,0,31.86,37.29,30.17,0.68,0,0
+Profil C (selon la distance),Pressé,D12,anv,1,2,99.33,4.17,98.66,0,0,1.34,0,75.84,1.05,train,51.02,0,32.65,35.71,31.63,0,0,0
+Profil C (selon la distance),Pressé,D13,par,2,10,99.33,4.09,16.11,1.01,0,82.89,0,2.35,2.98,diligence+diligence,86.27,0,0,1.96,19.61,43.14,33.33,1.96
+Profil C (selon la distance),Pressé,D03,gan,1,2,94.33,6.53,98.59,0,0,1.41,0,71.73,1.02,train,60.93,0,23.66,34.77,41.22,0.36,0,0
+Profil C (selon la distance),Pressé,D04,lon,3,8,100,4.06,32.67,4.33,0,63,0,12.67,2.32,train+vapeur,38.74,0,0,24.32,35.14,25.23,15.32,0
+Profil C (selon la distance),Pressé,D07,lil,1,3,99.33,4.24,92.95,0,0,7.05,0,39.26,1.72,diligence,50.9,0,6.86,32.13,45.49,11.19,4.33,0
+Profil C (selon la distance),Pressé,D14,ost,2,5,99.67,3.78,45.82,0,0,54.18,0,15.38,2.05,train+train,36.5,0,0,4.38,24.09,67.15,4.38,0
+Profil C (selon la distance),Pressé,D05,lon,1,6,96.33,6.74,39.1,1.73,0,59.17,0,13.49,2.49,train+vapeur,30.51,0,0,8.47,31.36,37.29,19.49,3.39
+Profil C (selon la distance),Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+Profil C (selon la distance),Pressé,D10,gan,3,1,99.67,4.1,78.26,0,0,21.74,0,40.47,1,train,70.51,0,24.79,42.74,32.48,0,0,0
+Profil C (selon la distance),Pressé,D20,nam,1,1,74.67,5.32,59.82,10.71,0,29.46,0,0.45,1.25,diligence,84.81,0,17.72,39.24,35.44,5.7,1.9,0
+Profil C (selon la distance),Pressé,D06,gan,6,3,96.33,6.97,67.47,0,0,32.53,0,7.61,1,train,100,0,12.82,31.28,55.9,0,0,0
+Profil C (selon la distance),Pressé,D09,par,1,6,91.67,6.61,21.45,1.82,0,76.73,0,8.36,3.58,diligence+diligence,40.62,12.5,0,0,9.38,23.44,45.31,9.38
+Profil C (selon la distance),Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+Profil C (selon la distance),Pressé,D15,lon,4,9,99.33,4.37,28.19,2.01,0,69.8,0,9.06,2.26,voilier+vapeur,34.44,0,0,15.56,37.78,41.11,5.56,0
+Profil C (selon la distance),Pressé,D21,lie,1,3,100,4.33,88.67,2.33,0,9,0,45.67,2.03,cavalier,69.6,0,0.37,20.15,45.79,31.87,0,1.83
+Profil C (selon la distance),Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,39.38,1.59,diligence,55.56,0,7.28,28.74,37.93,19.92,6.13,0
+Profil C (selon la distance),Pressé,D17,lie,1,3,92.67,6.76,85.25,1.08,0,13.67,0,36.33,2.01,cavalier,47.5,0,0,18.75,34.58,45.83,0,0.83
+Profil C (selon la distance),Pressé,D22,lie,1,3,91.33,6.73,78.47,4.01,0,17.52,0,35.4,2.08,cavalier,51.77,0,0.44,23.01,30.97,41.15,0,4.42
+Profil C (selon la distance),Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+Profil C (selon la distance),Pressé,D16,ost,1,4,99.67,4.2,71.91,0,0,28.09,0,30.1,2.29,train+train,20,0,0,6.51,33.02,51.16,6.98,2.33
+Profil C (selon la distance),Pressé,D18,lie,2,4,100,4.19,76,0,0,24,0,12,2,diligence,82.89,0,0,10.09,42.98,46.93,0,0
+Profil C (selon la distance),Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.58,0,37.2,31.06,31.74,0,0,0
+Profil C (selon la distance),Pressé,D25,anv,1,1,92,6.42,97.46,0,0,2.54,0,85.87,1,train,70.26,0,23.42,36.8,39.78,0,0,0
+Profil C (selon la distance),Pressé,D26,lie,1,3,89,6.6,86.52,0.75,0,12.73,0,30.71,2.02,diligence,45.06,0,0,21.89,32.19,45.06,0,0.86
+Profil C (selon la distance),Pressé,D29,lil,1,3,98.67,5.83,86.82,0,0,13.18,0,46.28,1.54,diligence,55.64,0,10.89,27.24,41.25,17.9,2.72,0
+Profil C (selon la distance),Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+Profil C (selon la distance),Pressé,D28,ost,1,4,99.33,4.29,73.83,0.34,0,25.84,0,31.21,2.29,train+train,16.29,0.45,0,7.24,33.48,47.96,9.5,1.36
+Profil C (selon la distance),Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Profil C (selon la distance),Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Profil C (selon la distance),Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Profil C (selon la distance),Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Profil C (selon la distance),Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Profil C (selon la distance),Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Profil C (selon la distance),Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Profil C (selon la distance),Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Profil C (selon la distance),Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Profil C (selon la distance),Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Profil C (selon la distance),Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Profil C (selon la distance),Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Profil C (selon la distance),Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Profil C (selon la distance),Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Profil C (selon la distance),Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Profil C (selon la distance),Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+Profil C (selon la distance),Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Profil C (selon la distance),Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Profil C (selon la distance),Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Profil C (selon la distance),Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Profil C (selon la distance),Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Profil C (selon la distance),Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Profil C (selon la distance),Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Profil C (selon la distance),Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Profil C (selon la distance),Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Profil C (selon la distance),Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Profil C (selon la distance),Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Profil C (selon la distance),Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Profil C (selon la distance),Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+Profil C (selon la distance),Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+Profil C (selon la distance),Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+Profil C (selon la distance),Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+Profil C (selon la distance),Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+Profil C (selon la distance),Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+Profil C (selon la distance),Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Profil C (selon la distance),Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+Profil C (selon la distance),Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+Profil C (selon la distance),Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Profil C (selon la distance),Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+Profil C (selon la distance),Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+Profil C (selon la distance),Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+Profil C (selon la distance),Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+Profil C (selon la distance),Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+Profil C (selon la distance),Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+Profil C (selon la distance),Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+Profil C (selon la distance),Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+Profil C (selon la distance),Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+Profil C (selon la distance),Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+Profil C (selon la distance),Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+Profil C (selon la distance),Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+Profil C (selon la distance),Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+Profil C (selon la distance),Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Profil C (selon la distance),Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Profil C (selon la distance),Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Profil C (selon la distance),Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Profil C (selon la distance),Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Profil C (selon la distance),Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Profil C (selon la distance),Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Profil C (selon la distance),Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Profil C (selon la distance),Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Profil C (selon la distance),Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Profil C (selon la distance),Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Profil C (selon la distance),Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Profil C (selon la distance),Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Profil C (selon la distance),Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Profil C (selon la distance),Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Profil C (selon la distance),Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Profil C (selon la distance),Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Profil C (selon la distance),Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Profil C (selon la distance),Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Profil C (selon la distance),Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Profil C (selon la distance),Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Profil C (selon la distance),Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Profil C (selon la distance),Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Profil C (selon la distance),Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Profil C (selon la distance),Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Profil C (selon la distance),Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.47,0,36.51,31.95,31.54,0,0,0
+Profil C (selon la distance),Voyageur,D02,gan,1,2,99.67,4.14,89.63,0,7.02,3.34,0,47.83,1.26,train,43.66,0,17.54,49.25,30.6,2.61,0,0
+Profil C (selon la distance),Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,58.25,1.23,train,46.48,0,17.61,48.24,32.04,2.11,0,0
+Profil C (selon la distance),Voyageur,D13,par,2,10,98.67,4.11,71.62,0,0,28.38,0,46.62,3,diligence+diligence,50.94,0,0,0.47,10.38,34.43,54.72,0
+Profil C (selon la distance),Voyageur,D03,gan,1,2,91.33,6.55,88.69,0,7.3,4.01,0,43.43,1.14,train,55.97,0,16.87,38.68,41.15,3.29,0,0
+Profil C (selon la distance),Voyageur,D04,lon,3,8,100,4.05,78.33,2.67,0,19,0,33,2.56,train+voilier,46.91,0,0,11.11,24.69,41.56,22.63,0
+Profil C (selon la distance),Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.79,0,3.16,17.89,55.44,19.3,4.21,0
+Profil C (selon la distance),Voyageur,D14,ost,2,5,100,3.88,33.33,0,0,66.67,0,6.33,2.05,train+train,45,0,0,10,29,58,3,0
+Profil C (selon la distance),Voyageur,D05,lon,1,6,95.67,6.59,62.72,1.39,0,35.89,0,39.72,2.57,train+vapeur,29.35,0,0,9.78,25,44.02,18.48,2.72
+Profil C (selon la distance),Voyageur,D08,par,1,7,100,4.16,93,0.33,0,6.67,0,91,4.25,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.43,18.57
+Profil C (selon la distance),Voyageur,D10,gan,3,1,99.67,4.35,60.54,0,3.68,35.79,0,23.75,1,train,70.72,0,22.1,39.23,38.67,0,0,0
+Profil C (selon la distance),Voyageur,D20,nam,1,1,78.33,5.3,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,22.03,42.37,32.2,1.69,1.69,0
+Profil C (selon la distance),Voyageur,D06,gan,6,3,93.33,6.86,54.29,0,30,15.71,0,6.79,1,train,100,0,15.79,34.87,49.34,0,0,0
+Profil C (selon la distance),Voyageur,D09,par,1,6,91.33,6.5,78.83,0,0,21.17,0,65.69,3.67,diligence+cavalier,39.35,8.33,0,0,4.17,28.7,46.3,12.5
+Profil C (selon la distance),Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+Profil C (selon la distance),Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.67,0,29.1,0,20.07,2.5,train+voilier,50,0,0,13.21,29.25,38.21,19.34,0
+Profil C (selon la distance),Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,36.84,37.72,0,1.32
+Profil C (selon la distance),Voyageur,D23,lil,1,3,95,6.61,93.33,0,0,6.67,0,58.95,1.85,diligence,37.97,0,4.51,18.8,50.38,20.68,5.64,0
+Profil C (selon la distance),Voyageur,D17,lie,1,3,92,6.63,66.67,1.81,0,31.52,0,15.94,2.02,diligence,49.74,0,1.06,18.52,39.68,39.15,0,1.59
+Profil C (selon la distance),Voyageur,D22,lie,1,3,90.33,6.71,64.21,0.74,0,35.06,0,16.97,1.99,diligence,42.05,0,0,20.45,38.07,41.48,0,0
+Profil C (selon la distance),Voyageur,D24,nam,1,3,99.33,4.32,77.18,0.67,0,22.15,0,22.82,1.85,diligence,37.07,0,3.88,25.86,48.28,18.1,3.88,0
+Profil C (selon la distance),Voyageur,D16,ost,1,4,100,3.98,49.33,0.33,0,50.33,0,16.67,2.21,train+train,27.52,0,0,9.4,32.21,49.66,8.05,0.67
+Profil C (selon la distance),Voyageur,D18,lie,2,4,100,4.05,58,0,0,42,0,6.67,1.99,diligence,74.71,0,0,11.49,41.38,47.13,0,0
+Profil C (selon la distance),Voyageur,D19,anv,1,1,100,4.24,87.67,0,1.33,11,0,45.67,1,train,54.37,0,36.5,36.12,27.38,0,0,0
+Profil C (selon la distance),Voyageur,D25,anv,1,1,92,6.88,92.75,0,1.81,5.43,0,53.99,1,train,74.61,0,23.05,35.55,41.41,0,0,0
+Profil C (selon la distance),Voyageur,D26,lie,1,3,94.33,6.59,66.78,2.47,0,30.74,0,18.02,2.03,diligence,46.94,0,0.51,12.76,41.33,43.37,0,2.04
+Profil C (selon la distance),Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.66,1.93,cavalier,37.19,0,3.86,22.81,45.96,20,7.37,0
+Profil C (selon la distance),Voyageur,D27,anv,1,2,99.67,4.36,94.31,0,3.34,2.34,0,48.49,1.16,train,54.96,0,19.5,42.91,34.75,2.84,0,0
+Profil C (selon la distance),Voyageur,D28,ost,1,4,99.67,4.24,44.82,1,0,54.18,0,11.37,2.18,train+train,27.74,0,0,11.68,32.85,51.82,1.46,2.19
+Profil C (selon la distance),Tous,D01,gan,1,1,100,4.12,93.2,0.53,0.67,5.6,0,51.33,1.01,cavalier,63.94,0,35.85,36.27,27.81,0.07,0,0
+Profil C (selon la distance),Tous,D02,gan,1,2,99.47,4.17,97.45,0,1.41,1.14,0,69.1,1.36,messager,36.45,0,13.34,51.99,28.06,6.6,0,0
+Profil C (selon la distance),Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.26,1.4,messager,40.41,0,12.24,51.77,28.37,7.62,0,0
+Profil C (selon la distance),Tous,D13,par,2,10,99.47,4.14,41.15,0.27,20.11,38.47,0,11.53,3.03,diligence+diligence,75.4,0.16,0,0.32,17.96,40.61,39.16,1.78
+Profil C (selon la distance),Tous,D03,gan,1,2,92.67,6.54,97.12,0,1.44,1.44,0,72.3,1.3,train,32.59,0,11.7,41.93,36.67,9.7,0,0
+Profil C (selon la distance),Tous,D04,lon,3,8,100,4.12,32.47,1.4,34.07,32.07,0,9.33,2.63,train+voilier,28.35,0,0,11.02,30.12,31.89,26.97,0
+Profil C (selon la distance),Tous,D07,lil,1,3,99.6,4.18,94.78,0.13,0,5.09,0,56.63,2.1,cavalier,38.72,0,2.33,21.3,50.07,18.48,7.83,0
+Profil C (selon la distance),Tous,D14,ost,2,5,99.73,3.88,46.99,0,0,53.01,0,15.78,2.18,malle+diligence,41.68,0,0,5.12,20.77,61.45,12.38,0.28
+Profil C (selon la distance),Tous,D05,lon,1,6,95.47,6.79,39.8,0.7,19.69,39.8,0,15.01,2.88,cavalier+voilier,21.38,0,0,4.83,18.45,38.28,31.9,6.55
+Profil C (selon la distance),Tous,D08,par,1,7,100,4.18,43.8,2.07,20,34.13,0,29.53,4.04,messager+cavalier,29.94,9.74,0.73,0.73,3.34,21.37,43.75,20.35
+Profil C (selon la distance),Tous,D10,gan,3,1,99.8,4.16,74.95,0,0.73,24.32,0,19.77,1,diligence,61.5,0,23.44,42.42,34.14,0,0,0
+Profil C (selon la distance),Tous,D20,nam,1,1,75.27,5.25,45.17,8.24,20.02,26.57,0,1.24,1.24,diligence,84.58,0,16.25,38.81,40.96,2.99,1,0
+Profil C (selon la distance),Tous,D06,gan,6,3,95.07,6.88,38.29,0,46.21,15.5,0,4.49,1,train,100,0,14.65,32.6,52.75,0,0,0
+Profil C (selon la distance),Tous,D09,par,1,6,91.8,6.68,41.68,1.31,19.97,37.04,0,22.8,3.77,diligence+diligence,30.24,10.14,0.51,0,3.89,25.34,44.76,15.37
+Profil C (selon la distance),Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+Profil C (selon la distance),Tous,D15,lon,4,9,99.53,4.28,27.93,0.54,44.47,27.06,0,5.89,2.59,train+voilier,30.35,0,0,10.12,34.82,38.59,16.47,0
+Profil C (selon la distance),Tous,D21,lie,1,3,100,4.19,87.47,1.93,0,10.6,0,34.93,2.01,cavalier,68.98,0,0.07,25.58,40.12,33.41,0,0.82
+Profil C (selon la distance),Tous,D23,lil,1,3,95.07,6.8,94.39,0.21,0,5.4,0,55.89,1.95,cavalier,33.58,0,3.04,19.64,45.81,22.83,8.67,0
+Profil C (selon la distance),Tous,D17,lie,1,3,92.93,6.64,66,0.93,20.01,13.06,0,24.61,2.01,cavalier,48.45,0,0.21,18.86,36.33,43.73,0,0.86
+Profil C (selon la distance),Tous,D22,lie,1,3,92.07,6.67,82.91,1.16,0,15.93,0,34.69,2.01,cavalier,58.14,0,0.09,21.79,34.71,42.46,0,0.95
+Profil C (selon la distance),Tous,D24,nam,1,3,99.2,4.21,91.73,0.2,0,8.06,0,41.67,2.01,cavalier,39.11,0,3.51,24.63,49.71,15.64,6.51,0
+Profil C (selon la distance),Tous,D16,ost,1,4,99.67,4.13,67.42,0.33,0,32.24,0,28.7,2.45,cavalier+cavalier,18.07,0.39,0,5.43,32.58,45.8,13.43,2.37
+Profil C (selon la distance),Tous,D18,lie,2,4,100,4.04,59.33,0,20,20.67,0,8,2,diligence,84.72,0,0.11,11.12,44.16,44.61,0,0
+Profil C (selon la distance),Tous,D19,anv,1,1,100,4.16,96.4,0.4,0.27,2.93,0,74.53,1,cavalier,54.48,0,36.43,33.4,30.17,0,0,0
+Profil C (selon la distance),Tous,D25,anv,1,1,91.07,6.58,97.58,0.22,0.37,1.83,0,79.14,1,train,43.79,0,24.18,34.58,41.24,0,0,0
+Profil C (selon la distance),Tous,D26,lie,1,3,93.13,6.65,84.61,1.15,0,14.24,0,32.36,2.01,cavalier,56.51,0,0.08,22.29,34.64,42.15,0,0.83
+Profil C (selon la distance),Tous,D29,lil,1,3,99.07,5.86,94.28,0.13,0,5.59,0,60.09,1.98,cavalier,36.92,0,3.78,20.03,45.97,21.24,8.98,0
+Profil C (selon la distance),Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.21,1.33,messager,33.17,0,14.82,47.04,29.23,8.91,0,0
+Profil C (selon la distance),Tous,D28,ost,1,4,99.53,4.2,68.25,0.54,0,31.21,0,28,2.44,cavalier+messager,16.36,0.19,0.19,4.97,31.26,44.11,16.26,3.02
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D01,gan,1,1,95.33,4.78,96.85,0.7,0,2.45,0,62.59,1.01,train,51.61,0,37.63,35.48,26.88,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D02,gan,1,2,93.67,4.79,99.64,0,0,0.36,0,71.17,1.04,train,54.64,0,31.43,36.79,31.43,0.36,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D12,anv,1,2,93,4.91,100,0,0,0,0,77.06,1.05,train,54.12,0,33.69,34.77,30.47,1.08,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D13,par,2,10,93,4.8,18.64,0.36,0,81,0,2.87,3.04,diligence+diligence,67.92,0,0,0,11.32,30.19,56.6,1.89
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D03,gan,1,2,73,7.09,96.35,0,0,3.65,0,74.89,1.02,train,59.72,0,20.85,32.7,45.97,0.47,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D04,lon,3,8,96.67,4.98,33.79,4.14,0,62.07,0,12.07,2.53,train+voilier,40,0,0,12.73,30.91,36.36,20,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D07,lil,1,3,95.33,4.97,89.51,0,0,10.49,0,43.36,1.65,diligence,51.95,0,7.81,37.11,41.02,9.38,4.69,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D14,ost,2,5,96.33,4.93,46.37,0,0,53.63,0,13.49,2.07,train+train,29.1,0,0,5.97,28.36,61.19,3.73,0.75
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D05,lon,1,6,71,7.07,35.21,2.82,0,61.97,0,11.27,2.64,train+voilier,24.69,0,0,12.35,11.11,40.74,30.86,4.94
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D08,par,1,7,94,5,33.69,1.77,0,64.54,0,20.57,3.92,messager+cavalier,25,9,3,0,4,12,51,21
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D10,gan,3,1,95.33,4.71,86.36,0,0,13.64,0,45.45,1,train,74.49,0,19.43,41.7,38.87,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D20,nam,1,1,60.67,5.9,60.99,14.29,0,24.73,0,0,1.27,diligence,81.02,0,10.95,43.07,36.5,7.3,2.19,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D06,gan,6,3,72,7.06,62.04,0,0,37.96,0,5.09,1,train,100,0,13.43,35.07,51.49,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D09,par,1,6,73.33,7.04,19.55,0.45,0,80,0,8.18,3.61,diligence+diligence,27.27,2.27,4.55,0,6.82,9.09,59.09,18.18
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D11,gan,1,3,100,5.54,91.67,0,0,8.33,0,38.67,1.05,train,56.73,0,9.82,21.45,65.82,2.91,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D15,lon,4,9,94.67,4.9,30.99,2.11,0,66.9,0,8.45,2.31,train+vapeur,32.98,0,0,19.15,34.04,36.17,10.64,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D21,lie,1,3,97.33,4.55,92.47,2.05,0,5.48,0,45.21,2.04,cavalier,68.12,0,0,28.62,34.06,35.14,0,2.17
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D23,lil,1,3,70.33,7.13,84.36,0,0,15.64,0,40.76,1.54,diligence,58.43,0,10.67,28.09,39.89,16.85,4.49,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D17,lie,1,3,77.33,6.89,80.6,1.72,0,17.67,0,35.34,2.03,diligence,47.12,0,0.52,30.37,32.98,34.03,0,2.09
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D22,lie,1,3,73.33,6.81,87.73,1.82,0,10.45,0,36.36,2.04,diligence,48.22,0,0,20.81,34.01,43.15,0,2.03
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D24,nam,1,3,92.33,4.57,92.42,0,0,7.58,0,42.96,1.66,diligence,50,0,7.42,36.72,37.89,15.62,2.34,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D16,ost,1,4,94,4.88,75.18,0.71,0,24.11,0,39.72,2.27,cavalier+train,17.29,0.47,0,5.61,42.52,44.39,5.61,1.4
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D18,lie,2,4,96,5.08,75.69,0,0,24.31,0,15.62,1.99,diligence,83.94,0,0,10.55,49.54,39.91,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D19,anv,1,1,96.67,4.93,98.62,0,0,1.38,0,81.03,1,train,58.39,0,33.57,38.46,27.97,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D25,anv,1,1,76.67,7.22,97.39,0,0,2.61,0,87.39,1,train,63.84,0,18.75,41.52,39.73,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D26,lie,1,3,75.67,7.06,80.62,1.76,0,17.62,0,29.96,2.04,cavalier,46.52,0,0,20.86,34.22,42.78,0,2.14
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D29,lil,1,3,86.67,6.78,86.15,0.77,0,13.08,0,43.46,1.47,diligence,64.16,0,11.95,30.09,39.38,13.27,5.31,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D27,anv,1,2,94.33,4.96,99.65,0,0,0.35,0,74.2,1.04,train,51.77,0,26.24,41.49,32.27,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,D28,ost,1,4,95.67,5.11,79.09,0.35,0,20.56,0,36.93,2.27,train+train,18.42,0,0,7.02,36.84,48.25,7.02,0.88
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,E2,lon,3,8,100,2,42.33,4.67,0,53,0,19.33,2.44,train+vapeur,34.04,0,0,35.46,4.26,27.66,31.21,1.42
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,E3,par,1,7,100,4,40.33,0.67,0,59,0,21,4.28,messager+cavalier,21.14,9.76,1.63,0,9.76,15.45,43.9,19.51
+Profil C (selon la distance) + 4 demandes d'essai,Pressé,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D01,gan,1,1,96.67,4.87,97.93,0.34,0,1.72,0,52.07,1,cavalier,89.12,0,30.88,38.95,30.18,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D02,gan,1,2,96,4.77,100,0,0,0,0,78.47,1.56,messager,56.25,0,2.43,55.21,30.9,11.46,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D12,anv,1,2,95.33,4.98,99.65,0,0,0.35,0,91.61,1.54,messager,54.04,0,1.75,57.89,30.88,9.47,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D13,par,2,10,94.67,4.86,57.39,0.7,0,41.9,0,5.63,3.05,diligence+diligence,87.88,0,0,0,28.48,35.15,33.33,3.03
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D03,gan,1,2,76.33,7.26,100,0,0,0,0,79.04,1.55,messager,54.59,0,2.18,35.37,33.19,29.26,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D04,lon,3,8,97.33,4.93,28.08,0,33.9,38.01,0,0,2.93,diligence+voilier,53.66,0,0,3.66,47.56,14.63,34.15,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D07,lil,1,3,93.67,4.97,98.58,0,0,1.42,0,57.3,2.23,cavalier,41.88,0,0,15.16,50.18,25.99,8.66,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D14,ost,2,5,93,4.8,70.61,0,0,29.39,0,28.67,2.28,malle+diligence,77.66,0,0,3.05,20.81,56.85,19.29,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D05,lon,1,6,76.33,7.32,31.44,0,0,68.56,0,4.8,3.32,voilier+voilier,33.33,4.17,0,1.39,12.5,27.78,43.06,11.11
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D08,par,1,7,96.67,4.96,48.62,1.72,0,49.66,0,25.86,4.05,diligence+diligence,30.82,15.07,2.05,1.37,1.37,23.29,43.15,13.7
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D10,gan,3,1,93.67,4.8,85.41,0,0,14.59,0,9.25,1,diligence,100,0,20,40.42,39.58,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D20,nam,1,1,58.67,6.28,86.36,5.68,0,7.95,0,9.09,1.11,diligence,93.83,0,17.28,40.74,40.12,0.62,1.23,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D06,gan,6,3,72.67,7.16,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D09,par,1,6,75.67,7.09,44.93,0.44,0,54.63,0,16.3,3.74,diligence+diligence,47.57,4.85,0,0,2.91,25.24,51.46,15.53
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D11,gan,1,3,100,5.51,93.67,0,0,6.33,0,39,1.3,diligence,37.01,0,3.91,25.62,55.87,14.59,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D15,lon,4,9,94.67,5.07,18.31,0,47.18,34.51,0,0.7,2.9,voilier+voilier,86.54,0,0,3.85,34.62,50,11.54,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D21,lie,1,3,98.33,4.76,96.95,0.68,0,2.37,0,43.05,2.01,cavalier,77.78,0,0,28.82,36.81,33.68,0,0.69
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D23,lil,1,3,72,6.98,96.76,0,0,3.24,0,52.78,2.06,cavalier,42.58,0,0,19.14,48.33,21.53,11,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D17,lie,1,3,71,6.94,96.71,0,0,3.29,0,46.01,2,cavalier,72.33,0,0,20.87,40.29,38.83,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D22,lie,1,3,70,6.88,95.71,0,0,4.29,0,52.38,2,cavalier,68.66,0,0,15.92,36.82,47.26,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D24,nam,1,3,95,4.8,97.89,0,0,2.11,0,53.33,2.18,messager,40.86,0,1.43,19,50.18,19.71,9.68,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D16,ost,1,4,92.33,4.79,81.23,0.36,0,18.41,0,38.63,2.6,cavalier+messager,34.96,0,0.44,0.88,33.63,47.35,17.26,0.44
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D18,lie,2,4,93.67,5.01,91.1,0,0,8.9,0,11.39,2,diligence,93.36,0,0,14.84,50,35.16,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D19,anv,1,1,95.67,4.78,98.26,0.35,0,1.39,0,83.28,1,cavalier,92.93,0,34.28,37.1,28.62,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D25,anv,1,1,74.33,7.11,98.65,0.45,0,0.9,0,79.82,1,cavalier,90.95,0,22.17,37.1,40.27,0.45,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D26,lie,1,3,67.33,6.97,97.03,0.5,0,2.48,0,41.09,2.01,cavalier,71.07,0,0,22.34,35.53,41.62,0,0.51
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D29,lil,1,3,85.33,6.68,98.83,0,0,1.17,0,58.98,2.08,messager,36.36,0,0.4,19.37,48.62,20.16,11.46,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D27,anv,1,2,93.67,4.86,100,0,0,0,0,90.04,1.5,messager,50.18,0,4.98,58.36,28.83,7.83,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,D28,ost,1,4,95,4.87,80,0.7,0,19.3,0,38.95,2.59,cavalier+messager,31.3,0.87,0,1.74,34.78,43.91,17.83,0.87
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,E2,lon,3,8,100,2,23.33,0,76.67,0,0,0.67,2.97,diligence+voilier,70,0,0,2.86,0,5.71,91.43,0
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,E3,par,1,7,100,4,64.33,0,0,35.67,0,24.33,4.15,diligence+diligence,32.12,5.7,0,0,12.95,23.83,46.11,11.4
+Profil C (selon la distance) + 4 demandes d'essai,Soigneux,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D01,gan,1,1,97.33,5.02,96.92,1.03,0,2.05,0,67.81,1.01,train,53.15,0,35.66,37.76,26.57,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D02,gan,1,2,94,4.79,100,0,0,0,0,76.95,1.32,train,38.3,0,11.7,48.94,34.04,5.32,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D12,anv,1,2,94.33,5.01,100,0,0,0,0,93.64,1.35,train,45.58,0,15.55,44.17,34.28,6.01,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D13,par,2,10,96.33,4.89,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D03,gan,1,2,76,7.2,99.56,0,0,0.44,0,77.19,1.26,train,46.26,0,10.13,37.44,39.65,12.78,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D04,lon,3,8,98.67,4.99,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D07,lil,1,3,94.33,4.9,95.05,0.35,0,4.59,0,64.31,2.11,cavalier,42.59,0,2.22,18.52,51.11,20.74,7.41,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D14,ost,2,5,95,4.84,65.26,0,0,34.74,0,20,2.05,train+train,28.49,0,0,10.22,27.42,58.06,4.3,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D05,lon,1,6,70.67,6.97,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D08,par,1,7,95,5.01,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D10,gan,3,1,96.33,5.14,79.93,0,0,20.07,0,39.45,1,train,67.53,0,19.91,41.13,38.96,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D20,nam,1,1,58.67,6.26,58.52,10.8,0,30.68,0,1.14,1.19,diligence,84.43,0,12.3,48.36,32.79,4.92,1.64,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D06,gan,6,3,71.67,7.28,66.98,0,0,33.02,0,8.37,1,train,100,0,16.67,27.78,55.56,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D09,par,1,6,72.33,7.04,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D11,gan,1,3,100,5.52,99.67,0,0,0.33,0,74.67,1.23,train,48.83,0,5.35,24.75,58.19,11.71,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D15,lon,4,9,93.67,4.96,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D21,lie,1,3,96,4.76,86.46,2.78,0,10.76,0,38.19,2.01,cavalier,66.15,0,0,32.3,35.41,31.52,0,0.78
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D23,lil,1,3,73,7.02,95.43,0.46,0,4.11,0,60.27,1.87,cavalier,43.33,0,2.38,16.19,45.24,30.95,5.24,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D17,lie,1,3,72.67,6.98,75.23,2.75,0,22.02,0,23.39,2.04,cavalier,43.53,0,0,20.59,27.65,49.41,0,2.35
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D22,lie,1,3,72.67,7.06,75.69,1.83,0,22.48,0,23.85,2.01,diligence,42.01,0,0,13.61,27.81,57.99,0,0.59
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D24,nam,1,3,97,4.62,96.56,0.34,0,3.09,0,63.57,2.13,cavalier,42.55,0,2.48,17.73,51.42,21.63,6.74,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D16,ost,1,4,94,4.73,80.14,0,0,19.86,0,39.72,2.34,train+train,18.58,0,0,6.19,40.27,45.13,8.41,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D18,lie,2,4,96.67,4.87,81.72,0,0,18.28,0,17.24,2,diligence,85.65,0,0,11.39,45.57,43.04,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D19,anv,1,1,94.67,4.87,100,0,0,0,0,83.8,1,train,62.32,0,38.03,30.28,31.69,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D25,anv,1,1,70,7.14,100,0,0,0,0,94.76,1,train,77.62,0,22.38,39.52,38.1,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D26,lie,1,3,78.33,6.95,76.6,2.13,0,21.28,0,28.94,2.01,diligence,47.03,0,0,22.16,32.43,44.86,0,0.54
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D29,lil,1,3,89.67,6.53,94.05,0.37,0,5.58,0,59.11,1.86,cavalier,46.06,0,3.94,20.87,46.06,26.38,2.76,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D27,anv,1,2,91,4.84,100,0,0,0,0,93.04,1.42,train,43.59,0,14.29,46.89,29.3,9.52,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,D28,ost,1,4,94.33,5,72.79,0.35,0,26.86,0,31.8,2.32,train+train,16.91,0.48,0,4.83,42.03,44.93,7.73,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,E1,par,4,10,100,1,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,E2,lon,3,8,100,2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,E3,par,1,7,100,4,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Casanier,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D01,gan,1,1,94.67,4.73,99.3,0.35,0,0.35,0,47.89,1,cavalier,87.99,0,34.98,39.22,25.8,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D02,gan,1,2,95.33,4.79,100,0,0,0,0,77.62,1.55,messager,54.9,0,2.8,59.44,28.32,9.44,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D12,anv,1,2,94.67,4.93,99.65,0,0,0.35,0,93.31,1.55,messager,55.48,0,1.77,55.12,30.39,12.72,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D13,par,2,10,95,4.91,51.93,1.75,0,46.32,0,3.16,3.05,diligence+diligence,90.2,0,0,0,28.76,38.56,31.37,1.31
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D03,gan,1,2,73.33,7.08,99.55,0,0,0.45,0,77.73,1.52,messager,52.05,0,1.83,43.38,31.05,23.74,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D04,lon,3,8,97,4.89,32.65,0,32.3,35.05,0,1.03,2.93,diligence+voilier,49.47,0,0,4.21,35.79,24.21,35.79,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D07,lil,1,3,94,5.01,98.94,0,0,1.06,0,61.7,2.27,cavalier,43.73,0,0,15.41,45.16,25.81,13.62,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D14,ost,2,5,93.67,4.82,73.31,0,0,26.69,0,29.89,2.28,malle+diligence,83.01,0,0,2.91,23.3,55.34,18.45,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D05,lon,1,6,69,7.29,43,0,0,57,0,10.14,3.17,cavalier+voilier,31.46,0,0,3.37,7.87,33.71,43.82,11.24
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D08,par,1,7,96.33,4.89,56.4,3.46,0,40.14,0,28.72,4.06,diligence+diligence,27.17,15.03,1.16,0.58,0,24.86,42.2,16.18
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D10,gan,3,1,94.67,4.87,86.97,0,0,13.03,0,7.04,1,diligence,100,0,22.67,39.27,38.06,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D20,nam,1,1,58,6.29,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D06,gan,6,3,73.33,7.07,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D09,par,1,6,75.33,7.17,57.08,0.88,0,42.04,0,25.22,3.8,diligence+diligence,41.98,9.16,0,0,1.53,24.43,51.15,13.74
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D11,gan,1,3,100,5.56,94.33,0,0,5.67,0,39,1.26,diligence,42.05,0,4.95,22.61,59.01,13.43,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D15,lon,4,9,94.33,5.17,22.26,0,44.88,32.86,0,0.71,2.9,voilier+voilier,85.71,0,0,4.76,38.1,36.51,20.63,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D21,lie,1,3,97.33,4.66,97.6,0.68,0,1.71,0,43.49,2.01,cavalier,83.97,0,0,31.36,35.89,32.06,0,0.7
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D23,lil,1,3,71.33,7.05,98.6,0,0,1.4,0,56.07,2.09,cavalier,38.86,0,0,21.8,45.5,20.85,11.85,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D17,lie,1,3,73.33,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D22,lie,1,3,73,6.92,95.89,0,0,4.11,0,55.71,2,cavalier,68.1,0,0,17.62,37.14,45.24,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D24,nam,1,3,95.33,4.71,97.9,0,0,2.1,0,56.29,2.15,cavalier,38.57,0,1.43,16.43,53.21,19.64,9.29,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D16,ost,1,4,92,4.89,85.51,0.36,0,14.13,0,42.03,2.68,cavalier+messager,29.54,0,0.42,1.27,30.38,48.1,16.46,3.38
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D18,lie,2,4,93.67,4.99,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D19,anv,1,1,95.33,4.71,98.6,1.05,0,0.35,0,85.31,1.01,cavalier,91.23,0,33.68,37.89,28.42,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D25,anv,1,1,76,7.08,99.56,0,0,0.44,0,80.26,1,cavalier,92.95,0,23.79,40.09,36.12,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D26,lie,1,3,70,7.11,97.14,0.48,0,2.38,0,50,2.01,cavalier,78.05,0,0,20,37.56,41.95,0,0.49
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D29,lil,1,3,86.67,6.7,99.23,0,0,0.77,0,61.15,2.16,messager,39.53,0,0.39,16.28,48.06,21.71,13.57,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D27,anv,1,2,93.67,4.95,100,0,0,0,0,93.59,1.51,messager,51.25,0,3.91,60.5,25.98,9.61,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,D28,ost,1,4,96.33,4.97,86.16,1.04,0,12.8,0,40.83,2.61,cavalier+messager,26.19,0.4,0.79,1.59,37.3,44.84,13.89,1.19
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,E2,lon,3,8,100,2,27,0,73,0,0,0.67,2.99,diligence+voilier,75.31,0,0,1.23,0,8.64,90.12,0
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,E3,par,1,7,100,4,79.33,0,0,20.67,0,34.67,4.23,cavalier+cavalier,26.47,8.4,0,0,9.24,21.01,51.26,10.08
+Profil C (selon la distance) + 4 demandes d'essai,Scrupuleux,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D01,gan,1,1,96,4.74,82.29,0.35,4.51,12.85,0,36.81,1,train,52.1,0,32.77,35.29,31.51,0.42,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D02,gan,1,2,93.67,4.88,90.04,0,6.76,3.2,0,41.28,1.21,train,51.78,0,15.42,43.08,39.13,2.37,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D12,anv,1,2,95.67,5.01,96.17,0,3.48,0.35,0,50.17,1.14,train,58.7,0,17.75,43.84,36.96,1.45,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D13,par,2,10,95,4.9,67.02,0.35,0,32.63,0,37.89,2.97,diligence+diligence,62.5,0,0,0,6.25,34.38,59.38,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D03,gan,1,2,74.67,7,89.73,0,7.14,3.12,0,33.48,1.07,train,63.18,0,15.92,30.35,52.24,1.49,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D04,lon,3,8,98,5.03,62.59,2.38,0,35.03,0,26.87,2.5,train+voilier,40.31,0,0,9.95,24.61,43.98,21.47,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D07,lil,1,3,92,4.88,94.93,0,0,5.07,0,65.94,1.91,diligence,34.73,0,7.25,19.47,50,15.65,7.63,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D14,ost,2,5,94.33,4.69,34.98,0,0,65.02,0,8.13,2.04,train+train,44.44,0,0,6.06,24.24,67.68,2.02,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D05,lon,1,6,71,7.17,61.5,0.47,0,38.03,0,34.27,2.55,train+vapeur,28.03,0,0,6.06,17.42,57.58,18.18,0.76
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D08,par,1,7,95,4.96,89.12,0.35,0,10.53,0,80.35,3.95,messager+cavalier,33.33,12.16,0,0,3.53,20.78,47.45,16.08
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D10,gan,3,1,96.33,4.8,61.59,0,7.96,30.45,0,21.8,1,train,72.47,0,22.47,30.34,47.19,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D20,nam,1,1,58,5.94,43.1,9.77,0,47.13,0,0.57,1.22,diligence,81.52,0,11.96,39.13,40.22,6.52,2.17,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D06,gan,6,3,75.33,7.15,47.79,0,35.84,16.37,0,4.42,1,train,100,0,12.96,36.11,50.93,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D09,par,1,6,71.33,6.96,78.97,0,0,21.03,0,59.81,3.7,diligence+cavalier,32.54,4.73,0,0,4.73,26.63,48.52,15.38
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D11,gan,1,3,100,5.46,73.33,0,19,7.67,0,11.33,1.01,train,71.82,0,12.27,18.64,68.64,0.45,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D15,lon,4,9,92,5.02,60.87,0.36,0,38.77,0,13.77,2.47,train+voilier,47.34,0,0,10.06,30.18,47.93,11.83,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D21,lie,1,3,97,4.65,72.16,3.09,0,24.74,0,17.87,2.03,cavalier,52.97,0,0,26.94,35.16,36.53,0,1.37
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D23,lil,1,3,73,7.18,90.41,0,0,9.59,0,55.25,1.69,diligence,46.46,0,7.07,21.72,44.95,21.72,4.55,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D17,lie,1,3,79.33,7.11,53.78,0.84,0,45.38,0,13.87,1.99,diligence,43.85,0,0,20,30,49.23,0,0.77
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D22,lie,1,3,72,6.96,52.31,0.93,0,46.76,0,16.2,2,diligence,47.83,0,0,20,29.57,49.57,0,0.87
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D24,nam,1,3,92.67,4.76,75.18,1.08,0,23.74,0,19.06,1.89,diligence,36.32,0,1.89,26.42,46.7,19.81,5.19,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D16,ost,1,4,93.67,4.9,59.43,0.71,0,39.86,0,16.73,2.25,train+train,27.22,0.59,0,4.14,33.73,53.25,6.51,1.78
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D18,lie,2,4,96,5.09,57.29,0,0,42.71,0,9.72,1.99,diligence,82.42,0,0,15.15,30.3,54.55,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D19,anv,1,1,94,4.79,85.46,0,1.77,12.77,0,40.07,1,train,62.24,0,30.29,38.59,31.12,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D25,anv,1,1,73.33,7.16,91.82,0.45,2.27,5.45,0,55.45,1,train,76.35,0,17.24,34.98,47.78,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D26,lie,1,3,74.67,7.1,56.7,1.34,0,41.96,0,12.5,2.02,diligence,52.31,0,0,15.38,38.46,44.62,0,1.54
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D29,lil,1,3,85.67,6.71,93.77,0.39,0,5.84,0,47.86,1.61,diligence,48.76,0,4.96,33.47,42.56,16.12,2.89,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D27,anv,1,2,93.67,4.97,96.09,0,3.56,0.36,0,40.21,1.15,train,58.15,0,19.26,51.11,27.04,2.59,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,D28,ost,1,4,94,4.78,60.99,0,0,39.01,0,19.5,2.15,train+train,26.16,0,0,7.56,29.07,59.3,4.07,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,E2,lon,3,8,100,2,79.33,1,0,19.67,0,36.67,2.77,train+voilier,57.26,0,0,2.49,12.45,65.98,19.09,0
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,E3,par,1,7,100,4,99,0,0,1,0,96.33,4.63,messager+cavalier,70.03,1.35,0,0,7.07,11.11,73.74,6.73
+Profil C (selon la distance) + 4 demandes d'essai,Voyageur,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D01,gan,1,1,96,4.83,94.65,0.56,0.9,3.89,0,53.47,1.01,cavalier,58.72,0,34.43,37.42,28.08,0.07,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D02,gan,1,2,94.53,4.8,97.95,0,1.34,0.71,0,69.18,1.34,messager,34.13,0,12.6,48.88,32.61,5.9,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D12,anv,1,2,94.6,4.97,99.08,0,0.7,0.21,0,81.11,1.33,messager,33.14,0,14.01,47.23,32.57,6.19,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D13,par,2,10,94.8,4.87,38.96,0.63,20.32,40.08,0,9.92,3.02,diligence+diligence,77.98,0,0,0,19.36,35.35,43.87,1.42
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D03,gan,1,2,74.67,7.13,97.05,0,1.43,1.52,0,68.48,1.29,train,32.93,0,9.94,35.97,40.11,13.98,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D04,lon,3,8,97.53,4.97,31.37,1.3,33.42,33.9,0,8,2.67,train+voilier,25.31,0,0,8.37,32.22,33.26,26.15,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D07,lil,1,3,93.87,4.95,95.38,0.07,0,4.55,0,58.45,2.04,cavalier,37.13,0,3.35,20.91,47.54,19.72,8.48,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D14,ost,2,5,94.47,4.81,58.01,0,0,41.99,0,19.97,2.16,malle+diligence,46.84,0,0,5.47,24.57,58.76,11.07,0.12
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D05,lon,1,6,71.6,7.17,34.17,0.65,19.74,45.44,0,12.01,2.86,cavalier+voilier,16.58,0.8,0,5.88,12.83,42.51,31.82,6.15
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D08,par,1,7,95.4,4.96,45.63,1.47,19.92,32.98,0,31.1,3.99,messager+cavalier,27.74,13.06,1.19,0.45,2.23,21.07,45.7,16.32
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D10,gan,3,1,95.27,4.87,79.99,0,1.61,18.4,0,24.7,1,diligence,58.97,0,20.82,39.02,40.16,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D20,nam,1,1,58.8,6.13,50,8.16,19.73,22.11,0,2.15,1.19,diligence,85.96,0,13.45,42.88,37.43,4.48,1.75,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D06,gan,6,3,73,7.14,35.25,0,47.4,17.35,0,3.56,1,train,100,0,14.51,32.64,52.85,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D09,par,1,6,73.6,7.06,40.13,0.36,19.66,39.86,0,21.74,3.73,diligence+diligence,32.89,5.82,0.45,0,3.58,23.94,51.01,15.21
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D11,gan,1,3,100,5.52,90.53,0,3.8,5.67,0,40.53,1.18,train,33.87,0,7,22.83,61.12,9.06,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D15,lon,4,9,93.87,5.03,26.35,0.5,38.49,34.66,0,4.69,2.56,train+voilier,28.84,0,0,10.58,33.07,43.39,12.96,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D21,lie,1,3,97.2,4.68,89.16,1.85,0,8.98,0,37.59,2.02,cavalier,70.76,0,0,29.69,35.49,33.69,0,1.13
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D23,lil,1,3,71.93,7.07,93.14,0.09,0,6.77,0,53.1,1.86,diligence,36.68,0,3.78,21.17,44.93,22.56,7.55,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D17,lie,1,3,74.73,6.95,61.11,1.07,19.63,18.2,0,23.55,2.02,cavalier,50.22,0,0.14,23.24,33.29,42.04,0,1.29
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D22,lie,1,3,72.2,6.93,81.44,0.92,0,17.64,0,36.84,2.01,cavalier,52.8,0,0,17.49,33.63,48.21,0,0.67
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D24,nam,1,3,94.47,4.69,92.1,0.28,0,7.62,0,47.28,2.01,cavalier,34.99,0,2.9,22.84,48.13,19.33,6.8,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D16,ost,1,4,93.2,4.84,76.25,0.43,0,23.32,0,35.34,2.44,cavalier+messager,20.34,0.19,0.19,3.54,36.1,47.39,11.19,1.4
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D18,lie,2,4,95.2,5.01,61.34,0,19.68,18.98,0,10.85,1.99,diligence,86.87,0,0,12.9,44.98,42.12,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D19,anv,1,1,95.27,4.82,96.22,0.28,0.35,3.15,0,74.81,1,cavalier,53.01,0,34.08,36.4,29.51,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D25,anv,1,1,74.07,7.14,97.48,0.18,0.45,1.89,0,79.48,1,cavalier,43.69,0,20.92,38.71,40.28,0.09,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D26,lie,1,3,73.2,7.04,81.06,1.28,0,17.67,0,32.06,2.02,cavalier,55.64,0,0,20.46,35.51,43.03,0,1
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D29,lil,1,3,86.8,6.68,94.39,0.31,0,5.3,0,54.15,1.85,diligence,38.61,0,4.14,23.76,45.09,19.71,7.3,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D27,anv,1,2,93.27,4.92,99.14,0,0.71,0.14,0,78.13,1.33,messager,32.66,0,13.7,51.69,28.7,5.91,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,D28,ost,1,4,95.07,4.95,75.88,0.49,0,23.63,0,33.66,2.41,cavalier+messager,18.82,0.37,0.18,4.32,36.27,47.66,10.56,0.64
+Profil C (selon la distance) + 4 demandes d'essai,Tous,E1,par,4,10,100,1,0,0,20,80,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 4 demandes d'essai,Tous,E2,lon,3,8,100,2,34.4,1.13,49.93,14.53,0,11.47,2.74,train+voilier,34.33,0,0,11.07,6.75,39.21,42.59,0.38
+Profil C (selon la distance) + 4 demandes d'essai,Tous,E3,par,1,7,100,4,56.6,0.13,20,23.27,0,35.27,4.36,messager+cavalier,39.48,5.52,0.24,0,9.4,17.39,56.87,10.58
+Profil C (selon la distance) + 4 demandes d'essai,Tous,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D01,gan,1,1,86.67,5.43,96.92,0.38,0,2.69,0,67.69,1,train,67.59,0,33.99,27.27,38.74,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D02,gan,1,2,86.67,5.59,97.69,0,0,2.31,0,67.69,1.02,train,58.27,0,26.77,37.01,35.43,0.79,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D12,anv,1,2,89.33,5.37,100,0,0,0,0,80.6,1.01,train,57.09,0,27.61,31.72,39.93,0.75,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D13,par,2,10,91.33,5.72,17.52,0,0,82.48,0,2.19,3.04,diligence+diligence,75,0,0,0,18.75,33.33,45.83,2.08
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D03,gan,1,2,54,7.33,96.91,0,0,3.09,0,67.9,1.03,train,58.6,0,22.29,33.76,42.68,1.27,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D04,lon,3,8,91.33,5.58,31.39,2.92,0,65.69,0,10.58,2.4,train+vapeur,39.36,0,0,13.83,35.11,36.17,13.83,1.06
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D07,lil,1,3,87.67,5.47,91.25,0,0,8.75,0,49.81,1.45,diligence,61.67,0,11.25,39.58,37.5,10.42,1.25,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D14,ost,2,5,86,5.43,46.51,0,0,53.49,0,17.05,2.06,train+train,37.5,0,0,10.83,26.67,58.33,3.33,0.83
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D05,lon,1,6,52.67,7.51,38.61,0.63,0,60.76,0,13.29,2.6,train+vapeur,33.87,0,0,6.45,11.29,50,24.19,8.06
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D08,par,1,7,89.67,5.47,30.11,2.23,0,67.66,0,20.82,3.79,diligence+cavalier,27.59,6.9,3.45,0,4.6,31.03,44.83,9.2
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D10,gan,3,1,87.33,5.48,88.17,0,0,11.83,0,40.08,1,train,67.1,0,19.48,39.83,40.69,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D20,nam,1,1,53.33,6.47,58.12,11.88,0,30,0,0.62,1.28,diligence,83.04,0,18.75,23.21,49.11,7.14,1.79,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D06,gan,6,3,53.67,7.27,62.73,0,0,37.27,0,3.73,1,train,100,0,11.88,28.71,59.41,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D09,par,1,6,57.67,7.27,13.87,1.16,0,84.97,0,5.2,3.54,diligence+malle,42.31,0,3.85,0,11.54,30.77,38.46,15.38
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D11,gan,1,3,100,5.65,90.33,0,0,9.67,0,48.67,1.05,train,58.67,0,7.38,19.56,69.74,3.32,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D15,lon,4,9,87,5.41,27.2,1.92,0,70.88,0,5.36,2.42,train+voilier,42.11,0,0,14.47,31.58,46.05,7.89,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D21,lie,1,3,88,5.67,93.56,1.14,0,5.3,0,46.59,2,cavalier,65.2,0,0,27.2,30,42.4,0,0.4
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D23,lil,1,3,52.33,7.23,78.34,0.64,0,21.02,0,41.4,1.47,diligence,62.1,0,9.68,28.23,41.13,17.74,3.23,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D17,lie,1,3,48,7.23,84.03,1.39,0,14.58,0,31.94,2,diligence,47.15,0,0,17.89,38.21,43.09,0,0.81
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D22,lie,1,3,53,7.35,82.39,1.89,0,15.72,0,27.04,2.04,diligence,46.27,0,0,12.69,38.81,46.27,0,2.24
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D24,nam,1,3,85.67,5.51,88.33,0.39,0,11.28,0,41.63,1.46,diligence,60.53,0,8.33,37.72,38.6,14.04,1.32,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D16,ost,1,4,83.33,5.66,78.4,0.4,0,21.2,0,37.6,2.29,train+train,18.27,0.51,0,6.09,31.98,51.78,7.11,2.54
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D18,lie,2,4,86,5.68,78.68,0,0,21.32,0,18.99,1.99,diligence,82.76,0,0.99,11.82,36.95,50.25,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D19,anv,1,1,90.67,5.63,98.53,0,0,1.47,0,84.93,1,train,61.94,0,29.48,31.72,38.81,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D25,anv,1,1,52.33,7.32,98.73,0,0,1.27,0,85.99,1,train,65.16,0,23.87,30.97,45.16,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D26,lie,1,3,55,7.56,78.79,2.42,0,18.79,0,27.27,2.02,cavalier,47.76,0,0,15.67,30.6,52.24,0,1.49
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D29,lil,1,3,75.67,7.15,81.94,0.44,0,17.62,0,38.77,1.65,diligence,55.61,0,9.09,30.48,35.83,18.18,6.42,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D27,anv,1,2,87.67,5.41,99.62,0,0,0.38,0,80.61,1,train,54.96,0,26.72,33.97,39.31,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,D28,ost,1,4,87,5.72,71.65,0.77,0,27.59,0,35.25,2.25,train+train,21.16,0.53,0,10.58,32.8,48.15,6.88,1.06
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E2,lon,3,8,100,2,54,0.33,0,45.67,0,28.67,2.56,train+voilier,41.1,0,0,15.95,10.43,37.42,35.58,0.61
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E3,par,1,7,100,4,50.33,0,0,49.67,0,29.67,4.22,messager+cavalier,25.83,7.28,0,0,11.92,22.52,38.41,19.87
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E5,lon,2,12,100,1,61.33,0,0,38.67,0,25.67,2.62,train+voilier,44.02,0,0,6.52,30.98,40.76,21.74,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E6,ost,3,5,100,5,27,0,0,73,0,4.33,2,train+train,64.2,0,0,0,48.15,51.85,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E7,nam,1,9,100,2,100,0,0,0,0,44.67,1.62,diligence,53.33,0,2.67,46.33,29.67,21,0.33,0
+Profil C (selon la distance) + 8 demandes d'essai,Pressé,E8,par,6,9,100,4,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D01,gan,1,1,90,5.53,100,0,0,0,0,51.11,1,cavalier,92.22,0,34.07,33.33,32.59,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D02,gan,1,2,88.67,5.59,100,0,0,0,0,82.71,1.53,messager,52.63,0,0.75,46.62,42.11,10.53,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D12,anv,1,2,86.67,5.28,100,0,0,0,0,96.15,1.57,messager,57.31,0,0.77,44.62,40.77,13.85,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D13,par,2,10,88.67,5.58,49.62,0.75,0,49.62,0,4.89,3.06,diligence+diligence,92.54,0.75,0,0,32.09,33.58,32.09,1.49
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D03,gan,1,2,56.33,7.4,100,0,0,0,0,82.84,1.56,messager,56.21,0,2.96,37.87,34.91,24.26,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D04,lon,3,8,92.33,5.54,22.38,0,32.13,45.49,0,0.36,2.92,diligence+voilier,56.45,0,0,3.23,58.06,17.74,20.97,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D07,lil,1,3,86.67,5.61,97.31,0,0,2.69,0,67.31,2.2,messager,41.5,0,0,14.62,45.45,28.85,11.07,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D14,ost,2,5,89.67,5.38,58.74,0,0,41.26,0,24.54,2.3,malle+diligence,69.62,0,0,2.53,17.72,56.96,22.15,0.63
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D05,lon,1,6,57.33,7.43,23.84,0,0,76.16,0,4.07,3.27,voilier+voilier,31.71,0,0,2.44,4.88,34.15,46.34,12.2
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D08,par,1,7,87.67,5.6,42.59,3.04,0,54.37,0,22.43,4.03,diligence+diligence,32.5,8.33,2.5,0,2.5,18.33,47.5,20.83
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D10,gan,3,1,85,5.42,93.33,0,0,6.67,0,11.37,1,diligence,100,0,26.89,40.76,32.35,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D20,nam,1,1,55,6.62,91.52,5.45,0,3.03,0,12.12,1.09,diligence,94.38,0,16.25,36.88,46.88,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D06,gan,6,3,51.33,7.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D09,par,1,6,56.33,7.12,47.93,1.18,0,50.89,0,15.98,3.75,diligence+diligence,49.4,9.64,0,0,8.43,22.89,46.99,12.05
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D11,gan,1,3,100,5.73,88.33,0,0,11.67,0,41.33,1.22,cavalier,40.75,0,1.51,18.11,67.17,13.21,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D15,lon,4,9,87.67,5.38,23.19,0,41.06,35.74,0,0.38,2.98,voilier+voilier,78.69,0,0,0,57.38,27.87,14.75,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D21,lie,1,3,87,5.51,98.47,0,0,1.53,0,48.28,2,cavalier,84.05,0,0,30.74,29.57,39.69,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D23,lil,1,3,50.33,7.31,96.03,0,0,3.97,0,58.28,2.16,messager,39.31,0,0,10.34,48.28,25.52,15.86,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D17,lie,1,3,53.67,7.38,96.89,0,0,3.11,0,50.93,2,cavalier,71.79,0,0,19.87,32.05,48.08,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D22,lie,1,3,53.33,7.41,96.88,1.25,0,1.88,0,50,2.03,cavalier,71.97,0,0,20.38,31.21,47.13,0,1.27
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D24,nam,1,3,87,5.52,97.32,0,0,2.68,0,66.28,2.22,messager,41.73,0,1.18,16.54,47.64,25.59,9.06,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D16,ost,1,4,84.67,5.56,77.17,0,0,22.83,0,39.76,2.68,cavalier+messager,26.02,0,0,0.51,27.55,48.98,19.39,3.57
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D18,lie,2,4,89.33,5.75,94.03,0,0,5.97,0,22.39,2,diligence,90.08,0,0,18.25,36.11,45.63,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D19,anv,1,1,84.67,5.49,99.61,0.39,0,0,0,87.4,1,cavalier,90.94,0,27.56,35.43,37.01,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D25,anv,1,1,53.33,7.38,100,0,0,0,0,75,1,cavalier,92.5,0,21.88,32.5,45.62,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D26,lie,1,3,52.67,7.64,97.47,0.63,0,1.9,0,49.37,2.01,cavalier,72.9,0,0,16.13,39.35,43.87,0,0.65
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D29,lil,1,3,71,7.06,96.24,0,0,3.76,0,60.56,2.15,messager,38.05,0,0,14.15,46.34,24.88,14.63,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D27,anv,1,2,86.67,5.43,99.62,0,0,0.38,0,90.38,1.48,messager,47.88,0,2.7,46.33,40.15,10.81,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,D28,ost,1,4,86.67,5.74,75,0,0,25,0,40,2.68,cavalier+messager,30.26,0,0,2.05,26.67,52.82,17.44,1.03
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E2,lon,3,8,100,2,41,0,59,0,0,2.33,3,diligence+voilier,76.42,0,0,0,0,33.33,66.67,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E3,par,1,7,100,4,59,0,0,41,0,28,4.38,messager+cavalier,33.9,6.78,0,0,12.99,18.08,47.46,14.69
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E5,lon,2,12,100,1,85.33,0,0,14.67,0,7.33,2.98,malle+voilier,52.34,0,0,0,32.42,39.06,28.52,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E6,ost,3,5,100,5,28.67,0,0,71.33,0,1,2,diligence+diligence,100,0,0,0,54.65,45.35,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E7,nam,1,9,100,2,100,0,0,0,0,48.67,2.23,cavalier,54.67,0,0,7.33,53.67,36.33,2.67,0
+Profil C (selon la distance) + 8 demandes d'essai,Soigneux,E8,par,6,9,100,4,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D01,gan,1,1,87.67,5.57,98.48,0,0,1.52,0,67.3,1,train,54.44,0,30.12,33.98,35.91,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D02,gan,1,2,87.67,5.32,99.24,0,0,0.76,0,81.37,1.3,train,44.83,0,15.71,39.46,40.61,4.21,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D12,anv,1,2,86,5.32,100,0,0,0,0,98.45,1.41,train,44.57,0,11.24,35.27,44.57,8.91,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D13,par,2,10,86.67,5.43,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D03,gan,1,2,53.33,7.41,99.38,0,0,0.62,0,66.25,1.22,train,44.65,0,16.35,30.19,46.54,6.92,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D04,lon,3,8,91.33,5.57,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D07,lil,1,3,87,5.66,96.55,0.38,0,3.07,0,74.33,2.09,cavalier,41.11,0,3.56,13.83,45.06,33.6,3.95,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D14,ost,2,5,85.67,5.41,59.53,0,0,40.47,0,24.9,2.06,train+train,35.29,0,0,11.76,17.65,65.36,5.23,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D05,lon,1,6,55,7.45,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D08,par,1,7,88.67,5.6,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D10,gan,3,1,88,5.56,87.5,0,0,12.5,0,37.5,1,train,63.2,0,21.65,37.66,40.69,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D20,nam,1,1,56,6.79,48.81,14.29,0,36.9,0,1.79,1.32,diligence,77.36,0,9.43,35.85,45.28,8.49,0.94,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D06,gan,6,3,51,7.3,67.32,0,0,32.68,0,7.19,1,train,100,0,13.59,30.1,56.31,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D09,par,1,6,53.33,7.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D11,gan,1,3,100,5.7,98,0,0,2,0,77,1.19,train,50,0,2.38,19.05,66.33,12.24,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D15,lon,4,9,83.67,5.22,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D21,lie,1,3,92.33,5.58,81.59,2.17,0,16.25,0,41.88,2,cavalier,67.67,0,0,32.33,29.74,37.93,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D23,lil,1,3,55,7.57,92.73,0,0,7.27,0,55.15,1.78,diligence,41.18,0,4.58,17.65,45.75,25.49,6.54,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D17,lie,1,3,52.67,7.33,74.68,3.16,0,22.15,0,24.05,2.06,cavalier,43.09,0,0,24.39,28.46,43.9,0,3.25
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D22,lie,1,3,54.33,7.27,75.46,1.84,0,22.7,0,27.61,2.01,diligence,47.62,0,0,19.84,33.33,46.03,0,0.79
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D24,nam,1,3,82,5.45,95.53,0,0,4.47,0,62.2,2.1,cavalier,38.3,0,2.13,17.87,47.66,28.09,4.26,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D16,ost,1,4,87.67,5.57,70.72,0,0,29.28,0,31.18,2.23,train+train,23.12,0,0,5.38,45.16,45.7,3.23,0.54
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D18,lie,2,4,89,5.64,80.52,0,0,19.48,0,23.22,1.98,diligence,86.51,0,0,12.56,36.74,50.7,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D19,anv,1,1,89.33,5.57,100,0,0,0,0,86.57,1,train,67.91,0,34.7,33.58,31.72,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D25,anv,1,1,57.33,7.63,100,0,0,0,0,96.51,1,train,72.67,0,17.44,29.07,53.49,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D26,lie,1,3,52.67,7.49,74.05,2.53,0,23.42,0,27.22,2.03,cavalier,44.63,0,0,20.66,25.62,52.07,0,1.65
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D29,lil,1,3,73,7.06,92.24,0,0,7.76,0,60.27,1.83,cavalier,46.04,0,4.95,17.82,43.56,29.21,4.46,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D27,anv,1,2,86.67,5.64,100,0,0,0,0,96.15,1.3,train,48.08,0,15.38,39.23,40,5.38,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,D28,ost,1,4,88.33,5.61,71.7,0.38,0,27.92,0,34.34,2.26,train+train,21.47,0,0,8.9,40.31,44.5,5.76,0.52
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E1,par,4,10,100,1,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E2,lon,3,8,100,2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E3,par,1,7,100,4,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E5,lon,2,12,100,1,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E6,ost,3,5,100,5,48,0,0,52,0,10.33,2,train+train,68.75,0,0,0,70.14,29.86,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E7,nam,1,9,100,2,100,0,0,0,0,95.33,2.41,cavalier,57.67,0,0,0.67,57.33,41.67,0.33,0
+Profil C (selon la distance) + 8 demandes d'essai,Casanier,E8,par,6,9,100,4,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D01,gan,1,1,87,5.49,99.62,0,0,0.38,0,54.02,1,cavalier,91.54,0,33.85,33.85,32.31,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D02,gan,1,2,88,5.47,100,0,0,0,0,81.44,1.54,messager,53.79,0,1.14,49.24,37.5,12.12,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D12,anv,1,2,85.33,5.34,100,0,0,0,0,92.97,1.56,messager,56.25,0,0.78,43.75,40.62,14.84,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D13,par,2,10,84,5.46,53.57,1.19,0,45.24,0,3.17,3.07,diligence+diligence,90.58,0.72,0,0,28.99,31.16,36.96,2.17
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D03,gan,1,2,58,7.4,100,0,0,0,0,83.33,1.57,messager,57.47,0,2.87,35.63,39.66,21.84,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D04,lon,3,8,89,5.42,22.85,0,35.58,41.57,0,1.12,2.9,diligence+voilier,55.74,0,0,4.92,49.18,26.23,19.67,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D07,lil,1,3,89,5.75,98.5,0,0,1.5,0,71.91,2.21,messager,42.59,0,0,13.31,47.15,28.9,10.65,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D14,ost,2,5,89,5.43,66.29,0,0,33.71,0,26.59,2.4,malle+diligence,70.62,0,0,5.65,15.25,53.11,25.42,0.56
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D05,lon,1,6,56.33,7.5,37.28,0,0,62.72,0,8.88,3.3,messager+voilier,23.81,1.59,0,1.59,6.35,25.4,52.38,12.7
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D08,par,1,7,90,5.71,47.78,4.07,0,48.15,0,26.67,4.16,diligence+diligence,27.14,15,2.14,0,2.86,16.43,43.57,20
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D10,gan,3,1,86,5.36,91.86,0,0,8.14,0,8.14,1,diligence,100,0,26.58,43.46,29.96,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D20,nam,1,1,49.33,6.49,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D06,gan,6,3,51.67,7.3,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D09,par,1,6,53.33,7.08,53.75,1.88,0,44.38,0,18.75,3.71,diligence+diligence,50.56,8.99,0,0,6.74,20.22,51.69,12.36
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D11,gan,1,3,100,5.72,90.67,0,0,9.33,0,44.67,1.25,cavalier,37.87,0,0.74,19.12,64.71,15.44,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D15,lon,4,9,86,5.28,24.42,0,40.7,34.88,0,0.78,2.98,voilier+voilier,77.78,0,0,0,50.79,33.33,15.87,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D21,lie,1,3,88.33,5.62,97.36,0.38,0,2.26,0,52.08,2.01,cavalier,81.85,0,0,29.34,30.12,40.15,0,0.39
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D23,lil,1,3,54,7.45,97.53,0,0,2.47,0,62.96,2.18,messager,39.87,0,0,10.13,46.2,30.38,13.29,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D17,lie,1,3,54,7.4,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D22,lie,1,3,53.33,7.32,96.88,0,0,3.12,0,55.62,2,cavalier,76.13,0,0,23.87,28.39,47.74,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D24,nam,1,3,85.67,5.37,98.44,0,0,1.56,0,68.87,2.27,messager,43.48,0,0.4,12.25,49.8,27.67,9.88,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D16,ost,1,4,88,5.65,78.79,0.38,0,20.83,0,38.64,2.69,cavalier+messager,30.62,0.48,0,0.96,29.19,45.93,19.62,3.83
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D18,lie,2,4,88.67,5.74,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D19,anv,1,1,86.33,5.51,100,0,0,0,0,89.58,1,cavalier,94.21,0,30.12,33.2,36.68,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D25,anv,1,1,56,7.38,99.4,0.6,0,0,0,81.55,1.01,cavalier,92.86,0,19.64,35.12,45.24,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D26,lie,1,3,52,7.6,98.72,0,0,1.28,0,47.44,2,cavalier,81.82,0,0,19.48,38.31,42.21,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D29,lil,1,3,70.67,7.05,95.75,0,0,4.25,0,62.74,2.15,cavalier,40.89,0,0,14.29,47.78,27.09,10.84,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D27,anv,1,2,85.67,5.4,100,0,0,0,0,91.44,1.49,messager,49.42,0,2.33,44.75,41.25,11.67,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,D28,ost,1,4,88.33,5.74,79.62,0,0,20.38,0,42.64,2.67,cavalier+messager,28.44,0,0,2.37,28.91,48.34,18.96,1.42
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E2,lon,3,8,100,2,44.33,0,55.67,0,0,2,3,diligence+voilier,79.7,0,0,0,0,36.84,63.16,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E3,par,1,7,100,4,66,0,0,34,0,34,4.35,messager+cavalier,31.82,7.07,0,0,9.6,19.19,48.99,15.15
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E5,lon,2,12,100,1,86,0,0,14,0,6,2.98,malle+voilier,53.49,0,0,0,34.5,37.6,27.91,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E6,ost,3,5,100,5,33,0,0,67,0,0.67,2,diligence+diligence,100,0,0,0,59.6,40.4,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E7,nam,1,9,100,2,100,0,0,0,0,47.67,2.24,cavalier,56,0,0,6,54,36.67,3.33,0
+Profil C (selon la distance) + 8 demandes d'essai,Scrupuleux,E8,par,6,9,100,4,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D01,gan,1,1,89.33,5.59,78.36,0.75,9.7,11.19,0,35.82,1.01,train,53.3,0,31.13,33.49,35.38,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D02,gan,1,2,87.33,5.34,85.11,0,11.45,3.44,0,46.95,1.19,train,48.43,0,16.14,39.01,41.7,3.14,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D12,anv,1,2,88,5.38,94.32,0,4.55,1.14,0,48.86,1.11,train,61.85,0,17.27,44.58,37.75,0.4,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D13,par,2,10,88.33,5.57,61.89,0,0,38.11,0,27.92,2.98,diligence+diligence,66.46,0,0,0,11.59,21.34,67.07,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D03,gan,1,2,58.67,7.48,80.11,0,14.2,5.68,0,37.5,1.07,train,63.12,0,19.86,35.46,42.55,2.13,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D04,lon,3,8,89.67,5.52,50.56,2.6,0,46.84,0,17.84,2.46,train+voilier,35.66,0,0,13.29,27.27,39.16,20.28,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D07,lil,1,3,85.67,5.49,95.72,0,0,4.28,0,67.7,1.97,cavalier,39.84,0,4.88,14.63,47.15,26.42,6.91,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D14,ost,2,5,89.33,5.37,38.81,0,0,61.19,0,9.33,2.07,train+train,55.77,0,0,6.73,30.77,57.69,4.81,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D05,lon,1,6,51.67,7.37,60.65,0,0,39.35,0,26.45,2.48,train+vapeur,35.11,0,0,5.32,28.72,43.62,21.28,1.06
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D08,par,1,7,85.67,5.51,89.49,0,0,10.51,0,81.71,3.67,diligence+cavalier,37.83,4.78,0,0,6.52,22.17,43.48,23.04
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D10,gan,3,1,86.67,5.51,66.54,0,8.46,25,0,22.69,1,train,71.1,0,21.39,29.48,49.13,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D20,nam,1,1,47.33,6.82,38.03,9.86,0,52.11,0,0,1.28,diligence,79.41,0,13.24,32.35,47.06,7.35,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D06,gan,6,3,54.33,7.44,48.47,0,38.65,12.88,0,4.29,1,train,100,0,17.72,30.38,51.9,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D09,par,1,6,55.33,7.01,74.1,0.6,0,25.3,0,56.02,3.75,diligence+cavalier,23.39,11.29,0,0,8.06,16.13,54.03,10.48
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D11,gan,1,3,100,5.66,71.67,0,21.67,6.67,0,18.67,1.02,train,65.12,0,6.51,17.21,74.88,1.4,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D15,lon,4,9,86.67,5.42,54.62,0.38,0,45,0,13.46,2.47,train+voilier,46.85,0,0,3.5,37.06,46.15,13.29,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D21,lie,1,3,90.67,5.6,70.22,0.74,0,29.04,0,20.22,1.99,cavalier,53.89,0,0.52,26.42,29.02,44.04,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D23,lil,1,3,55.33,7.27,87.95,0,0,12.05,0,51.81,1.84,cavalier,36.3,0,6.16,23.97,41.1,23.29,5.48,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D17,lie,1,3,55.67,7.24,53.89,0.6,0,45.51,0,12.57,2,diligence,56.04,0,0,21.98,21.98,56.04,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D22,lie,1,3,55.67,7.38,57.49,1.8,0,40.72,0,13.77,2.05,diligence,49.49,0,0,16.16,30.3,50.51,0,3.03
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D24,nam,1,3,89,5.74,68.16,0.37,0,31.46,0,26.22,1.85,diligence,37.16,0,2.19,21.31,49.18,25.14,2.19,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D16,ost,1,4,86.67,5.42,53.46,0.38,0,46.15,0,16.15,2.22,train+train,30.71,0,0,7.14,32.14,54.29,5,1.43
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D18,lie,2,4,88,5.83,59.47,0,0,40.53,0,10.98,1.99,diligence,85.35,0,0.64,8.28,28.03,63.06,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D19,anv,1,1,86.33,5.78,93.44,0,1.93,4.63,0,45.17,1,train,60.33,0,25.21,28.93,45.87,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D25,anv,1,1,48.67,7.34,89.73,1.37,1.37,7.53,0,50,1.02,train,71.43,0,21.8,30.08,47.37,0.75,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D26,lie,1,3,49,7.48,56.46,0.68,0,42.86,0,10.88,2,diligence,46.43,0,0,14.29,40.48,45.24,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D29,lil,1,3,70.33,7.08,93.84,0,0,6.16,0,54.98,1.75,diligence,40.91,0,2.53,25.76,45.45,20.71,5.56,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D27,anv,1,2,85.67,5.56,92.61,0,5.45,1.95,0,42.8,1.11,train,58.82,0,19.33,39.5,39.5,1.68,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,D28,ost,1,4,89.67,5.62,56.13,0,0,43.87,0,20.45,2.22,train+train,29.8,0,0,9.27,31.13,54.3,5.3,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E1,par,4,10,100,1,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E2,lon,3,8,100,2,87,0,0,13,0,37.33,2.77,train+voilier,53.64,0,0,0.38,18.77,63.98,16.86,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E3,par,1,7,100,4,97.67,0,0,2.33,0,95.33,4.64,messager+cavalier,73.38,0.68,0,0,7.85,10.24,75.43,5.8
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E5,lon,2,12,100,1,85.33,0,0,14.67,0,43,2.62,train+voilier,46.88,0,0,7.03,25.78,44.14,23.05,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E6,ost,3,5,100,5,25,0,0,75,0,4.67,2.01,train+train,77.33,0,0,0,46.67,52,1.33,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E7,nam,1,9,100,2,99.33,0,0,0.67,0,23.33,2.27,cavalier,42.28,0,0.67,6.38,37.25,53.02,2.68,0
+Profil C (selon la distance) + 8 demandes d'essai,Voyageur,E8,par,6,9,100,4,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D01,gan,1,1,88.13,5.52,94.63,0.23,1.97,3.18,0,55.07,1,cavalier,56.38,0,32.7,32.38,34.93,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D02,gan,1,2,87.67,5.46,96.43,0,2.28,1.29,0,72.09,1.32,messager,32.26,0,11.83,42.43,39.43,6.31,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D12,anv,1,2,87.07,5.34,98.85,0,0.92,0.23,0,83.23,1.33,messager,33.38,0,11.62,39.89,40.74,7.75,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D13,par,2,10,87.8,5.56,36.37,0.38,19.74,43.51,0,7.67,3.03,diligence+diligence,81.4,0.41,0,0,22.93,28.72,46.69,1.24
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D03,gan,1,2,56.07,7.4,95.12,0,2.97,1.9,0,67.42,1.31,train,31.5,0,12.38,34.62,41.12,11.88,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D04,lon,3,8,90.73,5.53,25.35,1.1,33.65,39.9,0,5.95,2.6,diligence+voilier,24.17,0,0,10.28,38.33,32.5,18.61,0.28
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D07,lil,1,3,87.2,5.59,95.87,0.08,0,4.05,0,66.21,1.99,cavalier,35.46,0,3.82,18.96,44.54,25.82,6.85,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D14,ost,2,5,87.93,5.4,53.98,0,0,46.02,0,20.47,2.2,malle+diligence,39.89,0,0,7.3,20.51,58.15,13.62,0.42
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D05,lon,1,6,54.6,7.46,31.62,0.12,20.15,48.11,0,10.26,2.83,train+vapeur,20.77,0.38,0,4.23,15.38,39.23,33.46,7.31
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D08,par,1,7,88.33,5.58,41.66,1.89,20.08,36.38,0,29.96,3.88,diligence+cavalier,23.22,8.32,1.56,0,4.51,21.32,44.54,19.76
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D10,gan,3,1,86.6,5.47,85.45,0,1.69,12.86,0,24.1,1,diligence,61.8,0,23.33,38.74,37.93,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D20,nam,1,1,52.2,6.64,48.53,8.43,18.9,24.14,0,3.07,1.22,diligence,85.2,0,14.8,32.51,47.09,4.93,0.67,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D06,gan,6,3,52.4,7.31,36.01,0,47.33,16.67,0,3.05,1,train,100,0,14.13,29.68,56.18,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D09,par,1,6,55.2,7.13,37.92,0.97,19.32,41.79,0,19.2,3.72,diligence+diligence,36.34,9.32,0.31,0,8.07,20.19,50.31,11.8
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D11,gan,1,3,100,5.69,87.8,0,4.33,7.87,0,46.07,1.15,train,33.86,0,3.57,18.68,68.26,9.49,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D15,lon,4,9,86.2,5.34,26.06,0.46,35.89,37.59,0,4.02,2.64,train+voilier,28.86,0,0,4.66,41.98,40.52,12.83,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D21,lie,1,3,89.27,5.6,88.05,0.9,0,11.05,0,41.67,2,cavalier,71.54,0,0.08,29.3,29.72,40.72,0,0.17
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D23,lil,1,3,53.4,7.37,90.51,0.12,0,9.36,0,53.93,1.9,diligence,35.81,0,3.86,17.63,44.63,24.79,9.09,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D17,lie,1,3,52.8,7.32,61.24,1.01,20.45,17.3,0,23.61,2.01,cavalier,49.09,0,0,20.89,30.83,47.26,0,1.01
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D22,lie,1,3,53.93,7.34,81.58,1.36,0,17.06,0,34.61,2.02,cavalier,54.99,0,0,18.93,32.34,47.39,0,1.34
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D24,nam,1,3,85.87,5.52,89.36,0.16,0,10.48,0,52.8,2,cavalier,35.47,0,2.78,20.82,46.57,24.2,5.64,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D16,ost,1,4,86.07,5.57,71.65,0.23,0,28.12,0,32.61,2.44,cavalier+messager,17.56,0.22,0,3.77,33.08,49.03,11.42,2.48
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D18,lie,2,4,88.2,5.73,62.51,0,20.11,17.38,0,15.12,1.99,diligence,86.46,0,0.36,13.3,34.95,51.39,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D19,anv,1,1,87.47,5.6,98.32,0.08,0.38,1.22,0,78.81,1,cavalier,48.33,0,29.51,32.61,37.88,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D25,anv,1,1,53.53,7.41,97.76,0.37,0.25,1.62,0,78.58,1,cavalier,44.92,0,20.81,31.6,47.46,0.13,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D26,lie,1,3,52.27,7.55,81.38,1.28,0,17.35,0,32.65,2.01,cavalier,59.57,0,0,17.44,34.88,46.91,0,0.77
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D29,lil,1,3,72.13,7.08,91.87,0.09,0,8.04,0,55.27,1.91,cavalier,35.38,0,3.22,20.3,43.92,24.12,8.44,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D27,anv,1,2,86.47,5.49,98.38,0,1.08,0.54,0,80.34,1.28,train,32.05,0,13.24,40.75,40.05,5.96,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,D28,ost,1,4,88,5.69,70.76,0.23,0,29.02,0,34.47,2.43,cavalier+messager,17.5,0.11,0,6.4,31.91,49.41,11.31,0.85
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E1,par,4,10,100,1,0,0,20,80,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E2,lon,3,8,100,2,45.27,0.07,42.93,11.73,0,14.07,2.81,diligence+voilier,40.88,0,0,3.97,9.71,46.76,39.41,0.15
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E3,par,1,7,100,4,54.6,0,20,25.4,0,37.4,4.44,messager+cavalier,46.03,4.76,0,0,10.13,16.36,56.17,12.58
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E4,lie,5,6,100,3,0,0,0,100,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E5,lon,2,12,100,1,63.6,0,20,16.4,0,16.4,2.82,malle+voilier,31.87,0,0,3.14,30.92,40.36,25.58,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E6,ost,3,5,100,5,32.33,0,0,67.67,0,4.2,2,diligence+diligence,47.63,0,0,0,57.94,41.86,0.21,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E7,nam,1,9,100,2,99.87,0,0,0.13,0,51.93,2.15,cavalier,47.93,0,0.67,13.35,46.4,37.72,1.87,0
+Profil C (selon la distance) + 8 demandes d'essai,Tous,E8,par,6,9,100,4,0,0,20,80,0,0,0,,0,0,0,0,0,0,0,0

@@ -1,0 +1,349 @@
+﻿reglage,robot,cas,ville,places,delai,pct_venu,jour_ouvert_moyen,pct_a_l_heure,pct_en_retard,pct_refus_choisi,pct_refus_subi,pct_mauvaise_ville,pct_vrai_choix,jours_voyage_moyen,ticket_le_plus_frequent,pct_ce_ticket,arr_lun,arr_mar,arr_mer,arr_jeu,arr_ven,arr_sam,arr_dim
+Référence (le jeu d'aujourd'hui),Pressé,D01,gan,1,1,100,4.1,96.33,0.33,0,3.33,0,59.67,1,train,48.28,0,39.66,37.24,23.1,0,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D02,gan,1,2,99.33,4.12,97.32,0,0,2.68,0,43.62,1.16,train,46.9,0,27.24,41.38,30.34,1.03,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D12,anv,1,2,99,4.17,97.98,0,0,2.02,0,59.26,1.11,train,42.27,0,23.02,41.92,34.71,0.34,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D13,par,2,6,99,4.22,7.74,0.34,0,91.92,0,3.03,3.04,diligence+diligence,70.83,0,0,0,4.17,20.83,70.83,4.17
+Référence (le jeu d'aujourd'hui),Pressé,D03,gan,1,2,90.67,6.51,94.12,0,0,5.88,0,48.9,1.06,train,56.64,0,17.19,35.94,44.92,1.95,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D04,lon,3,3,100,3.99,27.33,5.67,0,67,0,12.67,2.39,train+vapeur,32.32,0,0,8.08,30.3,41.41,18.18,2.02
+Référence (le jeu d'aujourd'hui),Pressé,D07,lil,1,2,99.67,4.08,87.63,3.68,0,8.7,0,31.44,1.39,diligence,64.47,0,6.23,42.12,40.29,9.89,1.47,0
+Référence (le jeu d'aujourd'hui),Pressé,D14,ost,2,3,99.33,4.09,46.64,2.35,0,51.01,0,10.74,2.02,train+train,31.51,0,0,4.79,38.36,56.16,0,0.68
+Référence (le jeu d'aujourd'hui),Pressé,D05,lon,1,3,97,6.69,36.08,6.53,0,57.39,0,15.81,2.41,train+vapeur,28.23,0,0,7.26,26.61,44.35,17.74,4.03
+Référence (le jeu d'aujourd'hui),Pressé,D08,par,1,4,100,4.23,19,7,0,74,0,7.33,3.42,diligence+diligence,29.49,8.97,1.28,0,3.85,15.38,53.85,16.67
+Référence (le jeu d'aujourd'hui),Pressé,D10,gan,3,1,99,3.98,77.44,0,0,22.56,0,39.06,1,train,72.17,0,26.09,42.17,31.74,0,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D20,nam,1,1,74,5.01,54.05,12.61,0,33.33,0,0,1.28,diligence,81.08,0,17.57,33.11,41.89,4.73,2.7,0
+Référence (le jeu d'aujourd'hui),Pressé,D06,gan,6,2,96,6.8,73.96,0,0,26.04,0,6.94,1,train,100,0,18.31,36.62,45.07,0,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D09,par,1,3,93.67,6.79,11.74,5.34,0,82.92,0,1.42,3.38,diligence+diligence,43.75,12.5,2.08,0,4.17,22.92,52.08,6.25
+Référence (le jeu d'aujourd'hui),Pressé,D11,gan,1,3,100,5.32,91.67,0,0,8.33,0,33.33,1.12,train,52.73,0,13.82,26.18,55.27,4.73,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D15,lon,4,4,100,4.36,22.33,0,0,77.67,0,7.33,2.28,voilier+vapeur,40.3,0,0,4.48,20.9,61.19,13.43,0
+Référence (le jeu d'aujourd'hui),Pressé,D21,lie,1,2,100,4.18,80,4.67,0,15.33,0,34.67,2.04,cavalier,70.08,0,0,31.1,32.68,33.86,1.97,0.39
+Référence (le jeu d'aujourd'hui),Pressé,D23,lil,1,2,97,6.93,77.32,5.84,0,16.84,0,27.15,1.41,diligence,65.29,0,8.68,30.17,43.8,12.81,4.55,0
+Référence (le jeu d'aujourd'hui),Pressé,D17,lie,1,2,92.67,6.81,76.98,6.83,0,16.19,0,34.17,2.09,cavalier,53.65,0,0.43,22.32,30.47,41.63,1.29,3.86
+Référence (le jeu d'aujourd'hui),Pressé,D22,lie,1,2,94.33,6.76,75.27,8.83,0,15.9,0,30.39,2.13,cavalier,49.16,0,0,23.11,29.41,40.34,0.84,6.3
+Référence (le jeu d'aujourd'hui),Pressé,D24,nam,1,2,99.33,4.2,82.89,2.35,0,14.77,0,20.81,1.43,diligence,58.66,0,7.09,49.61,35.43,6.3,1.57,0
+Référence (le jeu d'aujourd'hui),Pressé,D16,ost,1,2,99.67,4.13,44.15,4.01,0,51.84,0,22.74,2.05,train+train,27.78,0,0,18.06,30.56,49.31,1.39,0.69
+Référence (le jeu d'aujourd'hui),Pressé,D18,lie,2,2,100,3.97,59.67,8,0,32.33,0,16,1.99,diligence,83.74,0,0,17.24,44.33,38.42,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D19,anv,1,1,100,4.26,95.33,0,0,4.67,0,74,1,train,53.5,0,42.31,28.67,29.02,0,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D25,anv,1,1,93,6.54,98.21,0.72,0,1.08,0,83.87,1.01,train,68.12,0,20.65,42.75,36.59,0,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D26,lie,1,2,94,6.66,79.79,6.03,0,14.18,0,34.04,2.07,cavalier,55.37,0,0.83,24.79,28.93,41.32,0.83,3.31
+Référence (le jeu d'aujourd'hui),Pressé,D29,lil,1,2,98,5.84,81.63,5.1,0,13.27,0,30.95,1.36,diligence,68.63,0,10.59,32.94,43.14,9.02,4.31,0
+Référence (le jeu d'aujourd'hui),Pressé,D27,anv,1,2,99.33,4.14,97.99,0,0,2.01,0,59.4,1.12,train,44.18,0,17.81,40.75,40.07,1.37,0,0
+Référence (le jeu d'aujourd'hui),Pressé,D28,ost,1,2,99,4.11,45.79,3.03,0,51.18,0,21.89,2.03,train+train,24.83,0,0,23.45,31.72,42.07,2.76,0
+Référence (le jeu d'aujourd'hui),Soigneux,D01,gan,1,1,100,4.12,95.67,1.33,0,3,0,40.33,1.01,cavalier,89.35,0,32.65,37.46,29.9,0,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D02,gan,1,2,99.33,4.03,98.32,0,0,1.68,0,55.37,1.73,messager,73.38,0,1.71,51.54,29.69,17.06,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D12,anv,1,2,99.67,4.23,97.32,0,0,2.68,0,73.24,1.74,messager,73.88,0,1.37,46.39,33.33,18.9,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D13,par,2,6,99.33,4.12,21.14,0,0,78.86,0,4.36,3.13,diligence+diligence,76.19,0,0,0,3.17,22.22,61.9,12.7
+Référence (le jeu d'aujourd'hui),Soigneux,D03,gan,1,2,93.33,6.49,98.93,0,0,1.07,0,55.71,1.72,messager,72.2,0,1.08,36.82,33.94,28.16,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D04,lon,3,3,100,4.18,23.67,0,60,16.33,0,0.67,2.94,diligence+voilier,61.97,0,0,0,18.31,43.66,38.03,0
+Référence (le jeu d'aujourd'hui),Soigneux,D07,lil,1,2,99.33,3.96,96.31,1.01,0,2.68,0,33.22,1.65,cavalier,63.1,0,1.72,41.38,41.03,15.52,0.34,0
+Référence (le jeu d'aujourd'hui),Soigneux,D14,ost,2,3,99.67,4.06,51.51,0.67,0,47.83,0,8.36,2.15,malle+diligence,82.05,0,0,3.85,37.18,51.92,7.05,0
+Référence (le jeu d'aujourd'hui),Soigneux,D05,lon,1,3,97,6.76,37.46,0.69,40.21,21.65,0,2.06,2.98,cavalier+voilier,47.75,0,0,0,16.22,32.43,49.55,1.8
+Référence (le jeu d'aujourd'hui),Soigneux,D08,par,1,4,100,4.22,33.67,7.67,0,58.67,0,7.67,3.53,diligence+diligence,37.9,8.06,0,1.61,3.23,33.87,37.9,15.32
+Référence (le jeu d'aujourd'hui),Soigneux,D10,gan,3,1,99.33,4.09,79.53,0,0,20.47,0,4.7,1,diligence,100,0,27,42.62,30.38,0,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D20,nam,1,1,74,5.1,73.87,15.77,0,10.36,0,7.66,1.34,diligence,82.41,0,19.1,24.62,53.77,1.01,1.51,0
+Référence (le jeu d'aujourd'hui),Soigneux,D06,gan,6,2,93,6.88,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D09,par,1,3,92,6.65,32.25,6.88,0,60.87,0,3.62,3.27,diligence+diligence,53.7,6.48,0,0.93,9.26,23.15,55.56,4.63
+Référence (le jeu d'aujourd'hui),Soigneux,D11,gan,1,3,100,5.35,93,0,0,7,0,29,1.58,messager,58.06,0,3.94,27.96,36.2,31.9,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D15,lon,4,4,99,4.24,14.48,0,32.32,53.2,0,0,3,voilier+voilier,95.35,0,0,0,9.3,34.88,55.81,0
+Référence (le jeu d'aujourd'hui),Soigneux,D21,lie,1,2,100,4.24,86.67,7,0,6.33,0,32,2.08,cavalier,79,0,0,29.18,34.88,32.03,2.49,1.42
+Référence (le jeu d'aujourd'hui),Soigneux,D23,lil,1,2,95.33,6.95,99.65,0,0,0.35,0,46.85,1.6,cavalier,60,0,2.81,35.44,32.63,29.12,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D17,lie,1,2,91,6.67,92.67,2.2,0,5.13,0,42.86,2.02,cavalier,72.2,0,0,23.55,36.68,39,0.39,0.39
+Référence (le jeu d'aujourd'hui),Soigneux,D22,lie,1,2,90.67,6.75,93.75,4.04,0,2.21,0,45.96,2.05,cavalier,68.42,0,0,20.3,35.71,41.73,0.75,1.5
+Référence (le jeu d'aujourd'hui),Soigneux,D24,nam,1,2,99.33,4.08,97.65,0.67,0,1.68,0,21.14,1.64,cavalier,61.43,0,1.71,46.42,35.84,15.36,0.68,0
+Référence (le jeu d'aujourd'hui),Soigneux,D16,ost,1,2,99.67,4.23,51.84,3.34,0,44.82,0,21.4,2.12,cavalier+cavalier,55.15,0,0,24.24,34.55,36.36,1.82,3.03
+Référence (le jeu d'aujourd'hui),Soigneux,D18,lie,2,2,100,3.88,70.67,5.33,0,24,0,16,2,diligence,93.42,0,0,23.25,41.67,35.09,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D19,anv,1,1,100,4.28,97.67,1.33,0,1,0,81.67,1.01,cavalier,92.59,0,38.05,33,28.62,0.34,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D25,anv,1,1,92.67,6.78,97.48,0.36,0,2.16,0,75.18,1,cavalier,91.54,0,21.69,36.4,41.91,0,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D26,lie,1,2,94.33,6.46,90.46,6.01,0,3.53,0,38.16,2.08,cavalier,78.75,0,0,27.47,29.3,39.19,2.2,1.83
+Référence (le jeu d'aujourd'hui),Soigneux,D29,lil,1,2,98.33,5.87,97.63,0.34,0,2.03,0,36.61,1.59,cavalier,57.79,0,2.77,44.29,35.64,16.96,0.35,0
+Référence (le jeu d'aujourd'hui),Soigneux,D27,anv,1,2,99.67,4.24,97.99,0,0,2.01,0,65.89,1.64,messager,63.82,0,6.83,42.32,31.74,19.11,0,0
+Référence (le jeu d'aujourd'hui),Soigneux,D28,ost,1,2,100,4.14,47,6,0,47,0,18.67,2.26,cavalier+cavalier,48.43,5.03,0.63,23.9,30.19,37.74,0.63,1.89
+Référence (le jeu d'aujourd'hui),Casanier,D01,gan,1,1,100,4.07,96.33,0,0,3.67,0,65,1,train,50.52,0,34.26,37.37,28.37,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D02,gan,1,2,99.67,4.08,99,0,0,1,0,77.93,1.46,messager,46.28,0,14.86,46.96,28.72,9.46,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D12,anv,1,2,99.67,4.17,100,0,0,0,0,94.98,1.56,messager,55.52,0,11.37,43.48,30.43,14.72,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D13,par,2,6,100,4.13,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D03,gan,1,2,93,6.57,100,0,0,0,0,78.14,1.31,train,39.07,0,13.26,38.35,38.71,9.68,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D04,lon,3,3,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D07,lil,1,2,98,3.87,92.52,2.72,0,4.76,0,52.72,1.76,cavalier,69.29,0,3.57,36.43,37.5,20.71,1.79,0
+Référence (le jeu d'aujourd'hui),Casanier,D14,ost,2,3,99,4.1,46.8,9.09,0,44.11,0,11.78,2.01,train+train,33.13,0,0,8.43,28.92,62.05,0.6,0
+Référence (le jeu d'aujourd'hui),Casanier,D05,lon,1,3,94,6.81,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D08,par,1,4,100,4.27,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D10,gan,3,1,100,4.12,76,0,0,24,0,31.67,1,train,60.09,0,20.18,44.3,35.53,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D20,nam,1,1,74.33,5.14,43.95,16.59,0,39.46,0,0,1.37,diligence,72.59,0,12.59,31.11,43.7,8.89,3.7,0
+Référence (le jeu d'aujourd'hui),Casanier,D06,gan,6,2,95,6.73,70.18,0,0,29.82,0,7.37,1,train,100,0,19.5,36,44.5,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D09,par,1,3,93,6.83,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D11,gan,1,3,100,5.32,99.33,0,0,0.67,0,75.67,1.23,train,50.34,0,13.76,27.18,48.32,10.74,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D15,lon,4,4,99.67,4.41,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D21,lie,1,2,100,4.03,70.33,9.67,0,20,0,24,2.07,cavalier,53.75,0,0,24.17,35,37.5,1.25,2.08
+Référence (le jeu d'aujourd'hui),Casanier,D23,lil,1,2,94,6.98,88.3,2.84,0,8.87,0,51.77,1.61,cavalier,50.97,0,5.45,33.85,34.63,23.74,2.33,0
+Référence (le jeu d'aujourd'hui),Casanier,D17,lie,1,2,94.67,6.61,69.37,7.75,0,22.89,0,26.41,2.04,diligence,47.49,0,0,18.26,39.27,39.73,0.91,1.83
+Référence (le jeu d'aujourd'hui),Casanier,D22,lie,1,2,94.67,6.56,66.2,10.56,0,23.24,0,27.82,2.09,cavalier,47.25,0,0,17.43,38.07,39.45,2.29,2.75
+Référence (le jeu d'aujourd'hui),Casanier,D24,nam,1,2,99.67,4.15,94.31,1.67,0,4.01,0,41.47,1.74,cavalier,68.99,0,2.44,44.6,33.45,18.47,1.05,0
+Référence (le jeu d'aujourd'hui),Casanier,D16,ost,1,2,98.67,4.11,36.15,8.11,0,55.74,0,15.2,2.06,train+train,25.19,0.76,0,13.74,38.17,44.27,3.05,0
+Référence (le jeu d'aujourd'hui),Casanier,D18,lie,2,2,100,3.98,52.33,14.33,0,33.33,0,12.67,2,diligence,87,0,0,14,44.5,41.5,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D19,anv,1,1,100,4.21,100,0,0,0,0,79,1,train,63.67,0,37.67,33.33,29,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D25,anv,1,1,91.33,6.73,100,0,0,0,0,95.62,1,train,74.45,0,28.47,31.39,40.15,0,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D26,lie,1,2,94,6.74,73.05,8.51,0,18.44,0,30.5,2.08,cavalier,49.57,0,0,24.78,27.39,43.48,1.74,2.61
+Référence (le jeu d'aujourd'hui),Casanier,D29,lil,1,2,97.67,5.82,92.83,2.39,0,4.78,0,53.92,1.65,cavalier,55.56,0,6.09,34.77,33.69,24.73,0.72,0
+Référence (le jeu d'aujourd'hui),Casanier,D27,anv,1,2,100,4.28,100,0,0,0,0,91.33,1.5,messager,50,0,13.33,43,28.67,15,0,0
+Référence (le jeu d'aujourd'hui),Casanier,D28,ost,1,2,99.33,4.09,35.57,4.36,0,60.07,0,14.77,2.02,train+train,29.41,0,0,12.61,36.13,50.42,0.84,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D01,gan,1,1,100,4.1,98.33,1,0,0.67,0,43,1.01,cavalier,91.28,0,33.22,37.58,29.19,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D02,gan,1,2,99.33,4.13,98.66,0,0,1.34,0,57.05,1.75,messager,74.83,0,2.04,52.72,29.25,15.99,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D12,anv,1,2,100,4.19,98.33,0,0,1.67,0,71.33,1.76,messager,76.27,0,1.36,46.1,32.2,20.34,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D13,par,2,6,99,4.09,27.95,0,0,72.05,0,3.03,3.08,diligence+diligence,81.93,0,0,0,2.41,26.51,62.65,8.43
+Référence (le jeu d'aujourd'hui),Scrupuleux,D03,gan,1,2,94,6.46,99.65,0,0,0.35,0,59.93,1.75,messager,74.73,0,2.14,38.79,33.1,25.98,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D04,lon,3,3,100,4.17,30,0,58.33,11.67,0,2.33,2.98,diligence+voilier,61.11,0,0,1.11,23.33,33.33,42.22,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D07,lil,1,2,99.33,4.1,96.31,1.34,0,2.35,0,37.92,1.71,cavalier,68.04,0,1.72,38.14,40.21,19.24,0.69,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D14,ost,2,3,99.67,4.01,50.84,0.33,0,48.83,0,9.36,2.16,malle+diligence,83.01,0,0,3.92,37.25,51.63,7.19,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D05,lon,1,3,95.33,6.92,44.06,0.35,35.31,20.28,0,5.24,2.98,cavalier+voilier,55.91,0,0,0,17.32,28.35,53.54,0.79
+Référence (le jeu d'aujourd'hui),Scrupuleux,D08,par,1,4,100,4.25,42.67,9,0,48.33,0,7.67,3.49,diligence+cavalier,30.97,9.03,0.65,0,2.58,32.9,44.52,10.32
+Référence (le jeu d'aujourd'hui),Scrupuleux,D10,gan,3,1,100,4.06,80.67,0,0,19.33,0,2,1,diligence,100,0,28.51,40.5,30.99,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D20,nam,1,1,72.33,5.06,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D06,gan,6,2,94.33,6.81,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D09,par,1,3,93,6.71,34.41,10.39,0,55.2,0,3.23,3.42,diligence+diligence,44.8,8.8,0,4,10.4,23.2,49.6,4
+Référence (le jeu d'aujourd'hui),Scrupuleux,D11,gan,1,3,100,5.36,93.67,0,0,6.33,0,37.33,1.63,messager,62.99,0,2.85,27.4,34.52,35.23,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D15,lon,4,4,100,4.29,21,0,27.67,51.33,0,0.33,3,voilier+voilier,90.48,0,0,0,15.87,25.4,58.73,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D21,lie,1,2,100,4.09,88.67,6.33,0,5,0,34.67,2.08,cavalier,85.26,0,0,30.88,32.28,32.63,2.81,1.4
+Référence (le jeu d'aujourd'hui),Scrupuleux,D23,lil,1,2,96,6.92,99.65,0.35,0,0,0,52.43,1.71,cavalier,70.14,0,1.04,34.72,34.38,29.51,0.35,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D17,lie,1,2,90.67,6.63,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D22,lie,1,2,92,6.67,95.65,2.9,0,1.45,0,46.74,2.04,cavalier,80.51,0,0,22.06,34.93,40.81,1.47,0.74
+Référence (le jeu d'aujourd'hui),Scrupuleux,D24,nam,1,2,99.67,4.17,97.99,0.67,0,1.34,0,23.41,1.69,cavalier,66.78,0,1.02,43.05,37.29,17.97,0.68,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D16,ost,1,2,99.33,4.21,52.68,5.37,0,41.95,0,16.11,2.2,cavalier+cavalier,51.45,1.16,0,21.97,34.1,36.99,1.16,4.62
+Référence (le jeu d'aujourd'hui),Scrupuleux,D18,lie,2,2,100,3.96,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D19,anv,1,1,100,4.18,98.67,1,0,0.33,0,86.33,1.01,cavalier,94.31,0,36.12,32.11,31.77,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D25,anv,1,1,92.33,6.64,99.28,0.36,0,0.36,0,78.7,1,cavalier,91.3,0,23.19,34.78,42.03,0,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D26,lie,1,2,92.33,6.74,93.5,4.69,0,1.81,0,45.85,2.07,cavalier,76.1,0,0,20.22,31.25,44.85,1.1,2.57
+Référence (le jeu d'aujourd'hui),Scrupuleux,D29,lil,1,2,98.67,5.78,97.64,1.01,0,1.35,0,46.96,1.66,cavalier,63.7,0,2.4,46.58,30.82,19.18,1.03,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D27,anv,1,2,99.67,4.22,99,0,0,1,0,68.56,1.64,messager,63.51,0,5.74,44.93,30.74,18.58,0,0
+Référence (le jeu d'aujourd'hui),Scrupuleux,D28,ost,1,2,99.33,4.13,48.99,3.69,0,47.32,0,17.11,2.16,cavalier+cavalier,48.41,2.55,0.64,23.57,35.03,36.94,0,1.27
+Référence (le jeu d'aujourd'hui),Voyageur,D01,gan,1,1,100,4.05,79.33,0.67,1.33,18.67,0,33.33,1.01,train,49.17,0,39.17,31.67,28.75,0.42,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D02,gan,1,2,99,4.1,90.24,0,6.73,3.03,0,35.69,1.48,messager,48.13,0,12.31,48.51,30.22,8.96,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D12,anv,1,2,99.33,4.28,93.96,0,3.36,2.68,0,45.3,1.44,messager,43.93,0,11.79,45.71,34.29,8.21,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D13,par,2,6,100,4.12,71,0,0,29,0,43,2.98,diligence+diligence,61.5,0,0,0.94,7.04,18.78,73.24,0
+Référence (le jeu d'aujourd'hui),Voyageur,D03,gan,1,2,95.33,6.59,83.57,0.7,10.14,5.59,0,37.41,1.32,train,47.72,0,10.37,34.44,45.64,9.54,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D04,lon,3,3,100,4.11,50,5,0,45,0,23,2.48,train+voilier,40.61,0,0,7.88,35.76,38.79,17.58,0
+Référence (le jeu d'aujourd'hui),Voyageur,D07,lil,1,2,99.67,4.16,95.32,0.33,0,4.35,0,49.16,1.66,cavalier,60.14,0,4.9,41.96,37.41,15.38,0.35,0
+Référence (le jeu d'aujourd'hui),Voyageur,D14,ost,2,3,99.67,4.1,29.77,3.68,0,66.56,0,4.35,2.01,train+train,45,0,0,9,32,58,1,0
+Référence (le jeu d'aujourd'hui),Voyageur,D05,lon,1,3,94,6.64,53.55,2.48,0,43.97,0,32.98,2.54,train+vapeur,31.01,0,0,5.06,32.91,40.51,20.25,1.27
+Référence (le jeu d'aujourd'hui),Voyageur,D08,par,1,4,100,4.24,82.67,2,0,15.33,0,41.67,3.41,diligence+cavalier,44.09,1.18,0,0,2.76,52.76,33.46,9.84
+Référence (le jeu d'aujourd'hui),Voyageur,D10,gan,3,1,100,4.15,63.67,0,2,34.33,0,26,1,train,71.2,0,25.65,36.65,37.7,0,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D20,nam,1,1,76.33,5.28,46.72,9.61,0,43.67,0,0.44,1.26,diligence,82.95,0,20.16,33.33,39.53,6.2,0.78,0
+Référence (le jeu d'aujourd'hui),Voyageur,D06,gan,6,2,96.67,6.95,65.86,0,15.52,18.62,0,8.97,1,train,100,0,15.18,36.65,48.17,0,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D09,par,1,3,91.67,6.75,47.27,3.64,0,49.09,0,11.64,3.04,diligence+cavalier,60.71,2.14,0,0,20,27.14,48.57,2.14
+Référence (le jeu d'aujourd'hui),Voyageur,D11,gan,1,3,100,5.36,86.33,0,8,5.67,0,23.33,1.2,train,53.28,0,11.97,24.71,52.9,10.42,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D15,lon,4,4,99.33,4.24,58.72,0.34,0,40.94,0,15.44,2.56,train+voilier,56.25,0,0,9.09,21.59,44.89,24.43,0
+Référence (le jeu d'aujourd'hui),Voyageur,D21,lie,1,2,100,4.13,62,6.67,0,31.33,0,15.33,2.07,cavalier,55.83,0,0,30.1,31.55,34.95,0.97,2.43
+Référence (le jeu d'aujourd'hui),Voyageur,D23,lil,1,2,96.67,6.84,90,1.03,0,8.97,0,50.69,1.62,cavalier,53.03,0,5.3,32.95,32.95,27.65,1.14,0
+Référence (le jeu d'aujourd'hui),Voyageur,D17,lie,1,2,92.67,6.71,64.75,8.99,0,26.26,0,20.5,2.09,cavalier,42.93,0,0,24.88,29.27,40.98,0.98,3.9
+Référence (le jeu d'aujourd'hui),Voyageur,D22,lie,1,2,92.33,6.69,62.45,7.22,0,30.32,0,18.05,2.08,diligence,41.45,0,0,18.65,33.16,43.52,2.07,2.59
+Référence (le jeu d'aujourd'hui),Voyageur,D24,nam,1,2,99.33,4.16,71.81,4.36,0,23.83,0,11.07,1.52,diligence,50.66,0,5.29,41.41,41.41,9.69,2.2,0
+Référence (le jeu d'aujourd'hui),Voyageur,D16,ost,1,2,99.33,4.15,26.85,4.7,0,68.46,0,11.74,2.04,train+train,29.79,0,0,15.96,40.43,42.55,1.06,0
+Référence (le jeu d'aujourd'hui),Voyageur,D18,lie,2,2,100,4.02,34.67,9.33,0,56,0,7,1.98,diligence,83.33,0,0,19.7,37.12,43.18,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D19,anv,1,1,100,4.31,85.33,0.67,2,12,0,43,1.01,train,55.43,0,41.09,29.07,29.46,0.39,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D25,anv,1,1,90,6.54,90.74,0,2.59,6.67,0,57.41,1,train,68.57,0,28.57,35.51,35.92,0,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D26,lie,1,2,93.33,6.51,57.14,10,0,32.86,0,20.71,2.09,cavalier,44.15,0,0,25,27.13,42.55,3.19,2.13
+Référence (le jeu d'aujourd'hui),Voyageur,D29,lil,1,2,98.67,5.95,94.26,1.35,0,4.39,0,64.19,1.65,cavalier,60.07,0,5.3,34.63,32.16,27.92,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D27,anv,1,2,99.33,4.05,93.96,0,3.02,3.02,0,42.28,1.35,train,38.57,0,15.71,40.36,34.29,9.64,0,0
+Référence (le jeu d'aujourd'hui),Voyageur,D28,ost,1,2,98.67,4.08,19.93,4.05,0,76.01,0,8.45,2.06,train+train,32.39,0,0,19.72,36.62,39.44,2.82,1.41
+Référence (le jeu d'aujourd'hui),Tous,D01,gan,1,1,100,4.09,93.2,0.67,0.27,5.87,0,48.27,1.01,cavalier,63.71,0,35.65,36.43,27.84,0.07,0,0
+Référence (le jeu d'aujourd'hui),Tous,D02,gan,1,2,99.33,4.09,96.71,0,1.34,1.95,0,53.96,1.52,messager,51.91,0,11.59,48.23,29.63,10.55,0,0
+Référence (le jeu d'aujourd'hui),Tous,D12,anv,1,2,99.53,4.21,97.52,0,0.67,1.81,0,68.85,1.52,messager,52.27,0,9.75,44.71,32.97,12.57,0,0
+Référence (le jeu d'aujourd'hui),Tous,D13,par,2,6,99.47,4.13,25.6,0.07,20.11,54.22,0,10.72,3.03,diligence+diligence,68.93,0,0,0.52,5.22,21.15,68.93,4.18
+Référence (le jeu d'aujourd'hui),Tous,D03,gan,1,2,93.27,6.52,95.21,0.14,2.07,2.57,0,55.97,1.44,messager,44.08,0,8.62,36.96,38.98,15.44,0,0
+Référence (le jeu d'aujourd'hui),Tous,D04,lon,3,3,100,4.13,26.2,2.13,43.67,28,0,7.73,2.64,diligence+voilier,27.53,0,0,5.18,28.94,39.06,26.35,0.47
+Référence (le jeu d'aujourd'hui),Tous,D07,lil,1,2,99.2,4.03,93.62,1.81,0,4.57,0,40.86,1.63,cavalier,57.96,0,3.59,40,39.3,16.2,0.92,0
+Référence (le jeu d'aujourd'hui),Tous,D14,ost,2,3,99.47,4.07,45.11,3.22,0,51.68,0,8.91,2.07,malle+diligence,39.67,0,0,5.83,34.81,55.89,3.33,0.14
+Référence (le jeu d'aujourd'hui),Tous,D05,lon,1,3,95.47,6.76,34.29,2.03,34.92,28.77,0,11.17,2.71,cavalier+voilier,30.19,0,0,3.27,24.04,36.73,34.04,1.92
+Référence (le jeu d'aujourd'hui),Tous,D08,par,1,4,100,4.24,35.6,5.13,20,39.27,0,12.87,3.46,diligence+cavalier,34.86,5.56,0.33,0.33,2.95,39.12,39.77,11.95
+Référence (le jeu d'aujourd'hui),Tous,D10,gan,3,1,99.67,4.08,75.45,0,0.4,24.15,0,20.67,1,diligence,61.08,0,25.53,41.4,33.07,0,0,0
+Référence (le jeu d'aujourd'hui),Tous,D20,nam,1,1,74.2,5.12,43.94,10.96,19.5,25.61,0,1.62,1.32,diligence,80.03,0,17.51,29.95,45.66,4.75,2.13,0
+Référence (le jeu d'aujourd'hui),Tous,D06,gan,6,2,95,6.84,42.39,0,42.6,15.02,0,4.7,1,train,100,0,17.72,36.42,45.86,0,0,0
+Référence (le jeu d'aujourd'hui),Tous,D09,par,1,3,92.67,6.75,25.04,5.25,20.07,49.64,0,3.96,3.25,diligence+cavalier,41.81,6.41,0.24,1.43,12.59,24.47,51.07,3.8
+Référence (le jeu d'aujourd'hui),Tous,D11,gan,1,3,100,5.34,92.8,0,1.6,5.6,0,39.73,1.35,messager,35.42,0,9.27,26.72,45.33,18.68,0,0
+Référence (le jeu d'aujourd'hui),Tous,D15,lon,4,4,99.6,4.31,23.29,0.07,31.99,44.65,0,4.62,2.64,train+voilier,33.81,0,0,5.44,18.91,43.27,32.38,0
+Référence (le jeu d'aujourd'hui),Tous,D21,lie,1,2,100,4.14,77.53,6.87,0,15.6,0,28.13,2.07,cavalier,70.06,0,0,29.15,33.33,34.04,1.97,1.5
+Référence (le jeu d'aujourd'hui),Tous,D23,lil,1,2,95.8,6.93,90.95,2.02,0,7.03,0,45.72,1.6,cavalier,51.5,0,4.49,33.53,35.48,24.93,1.57,0
+Référence (le jeu d'aujourd'hui),Tous,D17,lie,1,2,92.33,6.68,60.94,5.2,19.64,14.22,0,24.84,2.06,cavalier,53.28,0,0.11,22.27,34.06,40.28,0.87,2.4
+Référence (le jeu d'aujourd'hui),Tous,D22,lie,1,2,92.8,6.69,78.52,6.75,0,14.73,0,33.69,2.07,cavalier,58.89,0,0,20.47,34.29,41.11,1.43,2.7
+Référence (le jeu d'aujourd'hui),Tous,D24,nam,1,2,99.47,4.15,88.94,1.94,0,9.12,0,23.59,1.61,cavalier,56.12,0,3.32,45.06,36.5,13.94,1.18,0
+Référence (le jeu d'aujourd'hui),Tous,D16,ost,1,2,99.33,4.17,42.35,5.1,0,52.55,0,17.45,2.1,cavalier+cavalier,28.71,0.42,0,19.38,35.08,41.44,1.7,1.98
+Référence (le jeu d'aujourd'hui),Tous,D18,lie,2,2,100,3.96,43.47,7.4,20,29.13,0,10.33,1.99,diligence,87.42,0,0,18.61,42.33,39.06,0,0
+Référence (le jeu d'aujourd'hui),Tous,D19,anv,1,1,100,4.25,95.4,0.6,0.4,3.6,0,72.8,1.01,cavalier,54.79,0,38.96,31.32,29.58,0.14,0,0
+Référence (le jeu d'aujourd'hui),Tous,D25,anv,1,1,91.87,6.65,97.17,0.29,0.51,2.03,0,78.23,1,cavalier,42.96,0,24.42,36.19,39.39,0,0,0
+Référence (le jeu d'aujourd'hui),Tous,D26,lie,1,2,93.6,6.62,78.77,7.05,0,14.17,0,33.83,2.08,cavalier,62.49,0,0.17,24.4,28.96,42.24,1.74,2.49
+Référence (le jeu d'aujourd'hui),Tous,D29,lil,1,2,98.27,5.85,92.81,2.04,0,5.16,0,46.54,1.59,cavalier,52.43,0,5.29,38.84,34.91,19.74,1.22,0
+Référence (le jeu d'aujourd'hui),Tous,D27,anv,1,2,99.6,4.19,97.79,0,0.6,1.61,0,65.53,1.45,messager,44.97,0,11.84,42.3,33.06,12.8,0,0
+Référence (le jeu d'aujourd'hui),Tous,D28,ost,1,2,99.27,4.11,39.49,4.23,0,56.28,0,16.19,2.12,cavalier+cavalier,27.5,1.84,0.31,21.2,33.49,41.01,1.23,0.92
+Profil C (selon la distance),Pressé,D01,gan,1,1,100,4.13,95.33,0.33,0,4.33,0,63.67,1,train,52.96,0,35.54,38.68,25.78,0,0,0
+Profil C (selon la distance),Pressé,D02,gan,1,2,99.67,4.1,98.66,0,0,1.34,0,65.55,1.08,train,45.42,0,31.86,37.29,30.17,0.68,0,0
+Profil C (selon la distance),Pressé,D12,anv,1,2,99.33,4.17,98.66,0,0,1.34,0,75.84,1.05,train,51.02,0,32.65,35.71,31.63,0,0,0
+Profil C (selon la distance),Pressé,D13,par,2,10,99.33,4.09,16.11,1.01,0,82.89,0,2.35,2.98,diligence+diligence,86.27,0,0,1.96,19.61,43.14,33.33,1.96
+Profil C (selon la distance),Pressé,D03,gan,1,2,94.33,6.53,98.59,0,0,1.41,0,71.73,1.02,train,60.93,0,23.66,34.77,41.22,0.36,0,0
+Profil C (selon la distance),Pressé,D04,lon,3,8,100,4.06,32.67,4.33,0,63,0,12.67,2.32,train+vapeur,38.74,0,0,24.32,35.14,25.23,15.32,0
+Profil C (selon la distance),Pressé,D07,lil,1,3,99.33,4.24,92.95,0,0,7.05,0,39.26,1.72,diligence,50.9,0,6.86,32.13,45.49,11.19,4.33,0
+Profil C (selon la distance),Pressé,D14,ost,2,5,99.67,3.78,45.82,0,0,54.18,0,15.38,2.05,train+train,36.5,0,0,4.38,24.09,67.15,4.38,0
+Profil C (selon la distance),Pressé,D05,lon,1,6,96.33,6.74,39.1,1.73,0,59.17,0,13.49,2.49,train+vapeur,30.51,0,0,8.47,31.36,37.29,19.49,3.39
+Profil C (selon la distance),Pressé,D08,par,1,7,100,4.14,32.33,0.67,0,67,0,18.67,3.85,diligence+diligence,25.25,14.14,1.01,1.01,3.03,18.18,41.41,21.21
+Profil C (selon la distance),Pressé,D10,gan,3,1,99.67,4.1,78.26,0,0,21.74,0,40.47,1,train,70.51,0,24.79,42.74,32.48,0,0,0
+Profil C (selon la distance),Pressé,D20,nam,1,1,74.67,5.32,59.82,10.71,0,29.46,0,0.45,1.25,diligence,84.81,0,17.72,39.24,35.44,5.7,1.9,0
+Profil C (selon la distance),Pressé,D06,gan,6,3,96.33,6.97,67.47,0,0,32.53,0,7.61,1,train,100,0,12.82,31.28,55.9,0,0,0
+Profil C (selon la distance),Pressé,D09,par,1,6,91.67,6.61,21.45,1.82,0,76.73,0,8.36,3.58,diligence+diligence,40.62,12.5,0,0,9.38,23.44,45.31,9.38
+Profil C (selon la distance),Pressé,D11,gan,1,3,100,5.32,90.33,0,0,9.67,0,33.33,1.09,train,57.56,0,14.39,28.78,54.98,1.85,0,0
+Profil C (selon la distance),Pressé,D15,lon,4,9,99.33,4.37,28.19,2.01,0,69.8,0,9.06,2.26,voilier+vapeur,34.44,0,0,15.56,37.78,41.11,5.56,0
+Profil C (selon la distance),Pressé,D21,lie,1,3,100,4.33,88.67,2.33,0,9,0,45.67,2.03,cavalier,69.6,0,0.37,20.15,45.79,31.87,0,1.83
+Profil C (selon la distance),Pressé,D23,lil,1,3,97.33,6.88,89.04,0.34,0,10.62,0,39.38,1.59,diligence,55.56,0,7.28,28.74,37.93,19.92,6.13,0
+Profil C (selon la distance),Pressé,D17,lie,1,3,92.67,6.76,85.25,1.08,0,13.67,0,36.33,2.01,cavalier,47.5,0,0,18.75,34.58,45.83,0,0.83
+Profil C (selon la distance),Pressé,D22,lie,1,3,91.33,6.73,78.47,4.01,0,17.52,0,35.4,2.08,cavalier,51.77,0,0.44,23.01,30.97,41.15,0,4.42
+Profil C (selon la distance),Pressé,D24,nam,1,3,99.67,4.1,91.3,0.33,0,8.36,0,30.1,1.79,diligence,43.8,0,8.03,29.93,47.08,11.68,3.28,0
+Profil C (selon la distance),Pressé,D16,ost,1,4,99.67,4.2,71.91,0,0,28.09,0,30.1,2.29,train+train,20,0,0,6.51,33.02,51.16,6.98,2.33
+Profil C (selon la distance),Pressé,D18,lie,2,4,100,4.19,76,0,0,24,0,12,2,diligence,82.89,0,0,10.09,42.98,46.93,0,0
+Profil C (selon la distance),Pressé,D19,anv,1,1,100,4.1,97.67,0,0,2.33,0,75,1,train,53.58,0,37.2,31.06,31.74,0,0,0
+Profil C (selon la distance),Pressé,D25,anv,1,1,92,6.42,97.46,0,0,2.54,0,85.87,1,train,70.26,0,23.42,36.8,39.78,0,0,0
+Profil C (selon la distance),Pressé,D26,lie,1,3,89,6.6,86.52,0.75,0,12.73,0,30.71,2.02,diligence,45.06,0,0,21.89,32.19,45.06,0,0.86
+Profil C (selon la distance),Pressé,D29,lil,1,3,98.67,5.83,86.82,0,0,13.18,0,46.28,1.54,diligence,55.64,0,10.89,27.24,41.25,17.9,2.72,0
+Profil C (selon la distance),Pressé,D27,anv,1,2,99.33,4.19,99.33,0,0,0.67,0,72.15,1.07,train,51.69,0,27.7,39.19,32.43,0.68,0,0
+Profil C (selon la distance),Pressé,D28,ost,1,4,99.33,4.29,73.83,0.34,0,25.84,0,31.21,2.29,train+train,16.29,0.45,0,7.24,33.48,47.96,9.5,1.36
+Profil C (selon la distance),Soigneux,D01,gan,1,1,100,4.21,96,1.33,0,2.67,0,45.33,1.01,cavalier,91.44,0,34.93,36.99,27.74,0.34,0,0
+Profil C (selon la distance),Soigneux,D02,gan,1,2,99,4.15,99.66,0,0,0.34,0,75.42,1.54,messager,54.05,0,2.7,60.14,25.68,11.49,0,0
+Profil C (selon la distance),Soigneux,D12,anv,1,2,99.67,4.17,99.67,0,0,0.33,0,88.63,1.62,messager,62.08,0,0.67,60.07,26.17,13.09,0,0
+Profil C (selon la distance),Soigneux,D13,par,2,10,99.67,4.17,57.86,0,0,42.14,0,5.69,3.05,diligence+diligence,86.71,0,0,0,19.08,45.09,33.53,2.31
+Profil C (selon la distance),Soigneux,D03,gan,1,2,91.67,6.53,99.64,0,0,0.36,0,81.82,1.53,messager,53.28,0,0.36,45.99,36.5,17.15,0,0
+Profil C (selon la distance),Soigneux,D04,lon,3,8,100,4.19,23.67,0,36,40.33,0,0.33,2.93,diligence+voilier,60.56,0,0,2.82,35.21,21.13,40.85,0
+Profil C (selon la distance),Soigneux,D07,lil,1,3,100,4.19,94,0.33,0,5.67,0,51.67,2.27,cavalier,44.88,0,0,19.43,50.18,19.79,10.6,0
+Profil C (selon la distance),Soigneux,D14,ost,2,5,99.67,3.91,53.18,0,0,46.82,0,18.73,2.36,malle+diligence,77.99,0,0,1.89,13.21,59.12,24.53,1.26
+Profil C (selon la distance),Soigneux,D05,lon,1,6,96.33,6.98,43.25,0,0,56.75,0,6.57,3.22,cavalier+voilier,31.2,0,0,0,11.2,36,44,8.8
+Profil C (selon la distance),Soigneux,D08,par,1,7,100,4.14,43,5,0,52,0,16.33,3.88,diligence+diligence,40.97,8.33,0.69,0.69,2.78,32.64,31.94,22.92
+Profil C (selon la distance),Soigneux,D10,gan,3,1,99.67,4.11,78.6,0,0,21.4,0,4.35,1,diligence,100,0,22.13,45.96,31.91,0,0,0
+Profil C (selon la distance),Soigneux,D20,nam,1,1,74,5.19,74.77,11.71,0,13.51,0,4.5,1.24,diligence,86.46,0,14.58,38.54,46.88,0,0,0
+Profil C (selon la distance),Soigneux,D06,gan,6,3,95.67,6.91,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Soigneux,D09,par,1,6,93.67,6.65,50.18,3.56,0,46.26,0,17.44,3.93,diligence+diligence,41.06,11.26,1.32,0,3.31,24.5,38.41,21.19
+Profil C (selon la distance),Soigneux,D11,gan,1,3,100,5.3,95.33,0,0,4.67,0,43,1.37,messager,37.41,0,7.69,31.47,44.76,16.08,0,0
+Profil C (selon la distance),Soigneux,D15,lon,4,9,99.33,4.31,19.46,0,60.07,20.47,0,0,2.97,voilier+voilier,84.48,0,0,1.72,46.55,34.48,17.24,0
+Profil C (selon la distance),Soigneux,D21,lie,1,3,100,4.21,95.33,0.67,0,4,0,36.67,2.01,cavalier,80.21,0,0,31.25,37.85,30.56,0,0.35
+Profil C (selon la distance),Soigneux,D23,lil,1,3,92.67,6.76,97.48,0,0,2.52,0,58.27,2.18,messager,40.59,0,0,15.5,47.97,23.99,12.55,0
+Profil C (selon la distance),Soigneux,D17,lie,1,3,92.67,6.63,98.56,0.72,0,0.72,0,45.32,2.01,cavalier,64.13,0,0,19.57,35.51,44.2,0,0.72
+Profil C (selon la distance),Soigneux,D22,lie,1,3,93.33,6.67,96.79,0.36,0,2.86,0,45,2.01,cavalier,69.49,0,0,21.32,37.87,40.44,0,0.37
+Profil C (selon la distance),Soigneux,D24,nam,1,3,98.67,4.25,95.61,0,0,4.39,0,50.68,2.11,cavalier,41.7,0,1.41,22.97,49.82,16.61,9.19,0
+Profil C (selon la distance),Soigneux,D16,ost,1,4,99.33,4.12,70.47,0,0,29.53,0,35.91,2.66,cavalier+cavalier,30.48,0,0,1.9,30,46.19,18.1,3.81
+Profil C (selon la distance),Soigneux,D18,lie,2,4,100,3.92,84.67,0,0,15.33,0,9.33,2,diligence,92.52,0,0,12.99,47.24,39.76,0,0
+Profil C (selon la distance),Soigneux,D19,anv,1,1,100,4.15,97.67,1.33,0,1,0,84.33,1.01,cavalier,92.93,0,35.69,33.33,30.98,0,0,0
+Profil C (selon la distance),Soigneux,D25,anv,1,1,90,6.52,98.89,0.74,0,0.37,0,76.67,1.01,cavalier,92.19,0,24.16,33.09,42.75,0,0,0
+Profil C (selon la distance),Soigneux,D26,lie,1,3,94.33,6.52,97.88,0,0,2.12,0,41.34,2,cavalier,73.29,0,0,29.6,31.41,38.99,0,0
+Profil C (selon la distance),Soigneux,D29,lil,1,3,99,5.95,95.62,0,0,4.38,0,60.61,2.23,messager,43.31,0,0.35,15.14,48.24,21.13,15.14,0
+Profil C (selon la distance),Soigneux,D27,anv,1,2,99.67,4.2,99.33,0,0,0.67,0,85.62,1.52,messager,52.19,0,6.06,51.85,26.26,15.82,0,0
+Profil C (selon la distance),Soigneux,D28,ost,1,4,99.33,4.12,71.81,0.34,0,27.85,0,33.56,2.54,cavalier+cavalier,26.98,0,0.47,1.4,30.23,40.93,21.86,5.12
+Profil C (selon la distance),Casanier,D01,gan,1,1,100,4.04,96.67,0,0,3.33,0,62,1,train,46.55,0,36.55,36.21,27.24,0,0,0
+Profil C (selon la distance),Casanier,D02,gan,1,2,99.67,4.2,99.67,0,0,0.33,0,80.27,1.34,train,39.93,0,13.42,51.34,29.53,5.7,0,0
+Profil C (selon la distance),Casanier,D12,anv,1,2,99,4.09,100,0,0,0,0,94.61,1.47,messager,47.14,0,9.76,55.56,25.25,9.43,0,0
+Profil C (selon la distance),Casanier,D13,par,2,10,100,4.17,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D03,gan,1,2,92.33,6.54,98.92,0,0,1.08,0,81.59,1.24,train,48.91,0,16.06,40.88,35.04,8.03,0,0
+Profil C (selon la distance),Casanier,D04,lon,3,8,100,4.2,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D07,lil,1,3,99,4.05,96.97,0,0,3.03,0,67,2.17,cavalier,48.26,0,1.04,18.75,48.61,23.96,7.64,0
+Profil C (selon la distance),Casanier,D14,ost,2,5,99.33,3.87,48.32,0,0,51.68,0,15.44,2.04,train+train,32.64,0,0,8.33,25,63.19,3.47,0
+Profil C (selon la distance),Casanier,D05,lon,1,6,94,6.85,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D08,par,1,7,100,4.18,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D10,gan,3,1,100,4.01,76.67,0,0,23.33,0,28,1,train,60.43,0,24.78,43.91,31.3,0,0,0
+Profil C (selon la distance),Casanier,D20,nam,1,1,74,5.25,47.75,13.06,0,39.19,0,0.45,1.3,diligence,78.52,0,11.85,35.56,46.67,5.19,0.74,0
+Profil C (selon la distance),Casanier,D06,gan,6,3,94,6.83,70.57,0,0,29.43,0,8.16,1,train,100,0,15.58,32.16,52.26,0,0,0
+Profil C (selon la distance),Casanier,D09,par,1,6,91.67,6.79,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D11,gan,1,3,100,5.41,99,0,0,1,0,69,1.17,train,53.2,0,12.46,25.59,53.87,8.08,0,0
+Profil C (selon la distance),Casanier,D15,lon,4,9,99.67,4.24,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Casanier,D21,lie,1,3,100,4.12,85.67,3.33,0,11,0,31.67,2.01,cavalier,59.93,0,0,23.97,39.33,35.96,0,0.75
+Profil C (selon la distance),Casanier,D23,lil,1,3,95.33,6.91,93.36,0.7,0,5.94,0,60.84,1.91,cavalier,39.03,0,3.72,21.19,41.26,27.51,6.32,0
+Profil C (selon la distance),Casanier,D17,lie,1,3,94.33,6.5,79.51,1.06,0,19.43,0,25.44,2,cavalier,44.74,0,0,18.42,36.4,44.74,0,0.44
+Profil C (selon la distance),Casanier,D22,lie,1,3,92,6.63,77.17,0.72,0,22.1,0,29.35,1.99,diligence,44.19,0,0,21.86,34.88,43.26,0,0
+Profil C (selon la distance),Casanier,D24,nam,1,3,99,4.23,98.65,0,0,1.35,0,57.91,2.09,cavalier,49.83,0,3.41,24.91,48.12,17.41,6.14,0
+Profil C (selon la distance),Casanier,D16,ost,1,4,99.67,4.14,66.56,1,0,32.44,0,26.76,2.35,train+train,18.32,1.49,0,8.91,35.15,41.58,10.4,2.48
+Profil C (selon la distance),Casanier,D18,lie,2,4,100,4.08,78,0,0,22,0,12,1.99,diligence,85.47,0,0.43,9.83,44.02,45.73,0,0
+Profil C (selon la distance),Casanier,D19,anv,1,1,100,4.15,100,0,0,0,0,78.67,1,train,61,0,35.67,33,31.33,0,0,0
+Profil C (selon la distance),Casanier,D25,anv,1,1,92.33,6.54,100,0,0,0,0,94.95,1,train,74.01,0,26.71,33.21,40.07,0,0,0
+Profil C (selon la distance),Casanier,D26,lie,1,3,93.67,6.87,72.95,2.49,0,24.56,0,22.78,2.03,diligence,48.11,0,0,18.4,35.38,44.34,0,1.89
+Profil C (selon la distance),Casanier,D29,lil,1,3,99.67,5.89,96.32,0.33,0,3.34,0,60.54,1.9,cavalier,45.33,0,4.15,21.11,43.25,26.3,5.19,0
+Profil C (selon la distance),Casanier,D27,anv,1,2,100,4.31,100,0,0,0,0,92,1.38,train,45,0,14.67,47.67,28.67,9,0,0
+Profil C (selon la distance),Casanier,D28,ost,1,4,100,4.17,73,0.33,0,26.67,0,26.67,2.35,train+train,20.45,0,0,5.91,31.82,45.45,15.45,1.36
+Profil C (selon la distance),Scrupuleux,D01,gan,1,1,100,4.13,97.67,1,0,1.33,0,48.67,1.01,cavalier,93.58,0,35.81,36.82,27.36,0,0,0
+Profil C (selon la distance),Scrupuleux,D02,gan,1,2,99.33,4.22,99.66,0,0,0.34,0,76.51,1.59,messager,58.92,0,1.68,61.62,24.58,12.12,0,0
+Profil C (selon la distance),Scrupuleux,D12,anv,1,2,99.33,4.11,99.66,0,0,0.34,0,88.93,1.64,messager,63.64,0,1.01,58.92,26.94,13.13,0,0
+Profil C (selon la distance),Scrupuleux,D13,par,2,10,99.67,4.17,60.54,0.33,0,39.13,0,3.34,3.05,diligence+diligence,90.11,0.55,0,0,25.27,42.86,28.02,3.3
+Profil C (selon la distance),Scrupuleux,D03,gan,1,2,93.67,6.54,99.64,0,0,0.36,0,82.56,1.54,messager,54.29,0,2.14,48.93,30,18.93,0,0
+Profil C (selon la distance),Scrupuleux,D04,lon,3,8,100,4.08,27.67,0,34.33,38,0,0.67,3,diligence+voilier,59.04,0,0,0,34.94,21.69,43.37,0
+Profil C (selon la distance),Scrupuleux,D07,lil,1,3,99.67,4.24,94.98,0.33,0,4.68,0,52.17,2.25,cavalier,43.16,0,0.7,18.6,50.53,17.89,12.28,0
+Profil C (selon la distance),Scrupuleux,D14,ost,2,5,100,3.94,54.33,0,0,45.67,0,23,2.31,malle+diligence,82.21,0,0,3.07,16.56,59.51,20.86,0
+Profil C (selon la distance),Scrupuleux,D05,lon,1,6,95,6.77,53.33,0.35,0,46.32,0,15.09,3.29,cavalier+voilier,34.64,0,0,0,6.54,33.99,47.71,11.76
+Profil C (selon la distance),Scrupuleux,D08,par,1,7,100,4.26,50.67,4.33,0,45,0,21.67,3.95,diligence+diligence,33.33,9.09,1.82,1.21,6.06,27.27,33.94,20.61
+Profil C (selon la distance),Scrupuleux,D10,gan,3,1,100,4.21,80.67,0,0,19.33,0,2.33,1,diligence,100,0,23.14,39.67,37.19,0,0,0
+Profil C (selon la distance),Scrupuleux,D20,nam,1,1,75.33,5.19,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D06,gan,6,3,96,6.84,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D09,par,1,6,90.67,6.83,58.09,1.1,0,40.81,0,22.79,3.82,diligence+diligence,37.89,10.56,0.62,0,1.86,22.36,48.45,16.15
+Profil C (selon la distance),Scrupuleux,D11,gan,1,3,100,5.34,95,0,0,5,0,46.33,1.39,messager,38.95,0,5.61,30.53,48.42,15.44,0,0
+Profil C (selon la distance),Scrupuleux,D15,lon,4,9,99.67,4.09,21.74,0,62.21,16.05,0,0.33,2.98,voilier+voilier,78.46,0,0,0,38.46,40,21.54,0
+Profil C (selon la distance),Scrupuleux,D21,lie,1,3,100,4.12,95,0,0,5,0,38.33,2,cavalier,80,0,0,27.72,40.35,31.93,0,0
+Profil C (selon la distance),Scrupuleux,D23,lil,1,3,95,6.82,98.95,0,0,1.05,0,62.46,2.2,messager,40.78,0,0,14.54,51.06,21.99,12.41,0
+Profil C (selon la distance),Scrupuleux,D17,lie,1,3,93,6.68,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D22,lie,1,3,93.33,6.61,97.14,0,0,2.86,0,46.07,2,cavalier,76.84,0,0,22.06,32.35,45.59,0,0
+Profil C (selon la distance),Scrupuleux,D24,nam,1,3,99.33,4.15,95.97,0,0,4.03,0,46.98,2.17,cavalier,40.56,0,1.05,19.93,54.9,14.69,9.44,0
+Profil C (selon la distance),Scrupuleux,D16,ost,1,4,99.67,4.22,78.93,0.33,0,20.74,0,34.11,2.63,cavalier+cavalier,31.65,0.42,0,2.11,32.49,41.77,21.1,2.11
+Profil C (selon la distance),Scrupuleux,D18,lie,2,4,100,3.94,0,0,100,0,0,0,0,,0,0,0,0,0,0,0,0
+Profil C (selon la distance),Scrupuleux,D19,anv,1,1,100,4.17,99,0.67,0,0.33,0,89,1.01,cavalier,92.64,0,37.12,33.78,29.1,0,0,0
+Profil C (selon la distance),Scrupuleux,D25,anv,1,1,89,6.53,98.88,0.37,0,0.75,0,84.27,1,cavalier,93.58,0,23.4,34.34,42.26,0,0,0
+Profil C (selon la distance),Scrupuleux,D26,lie,1,3,94.33,6.7,98.94,0,0,1.06,0,48.76,2,cavalier,79.29,0,0,25,34.64,40.36,0,0
+Profil C (selon la distance),Scrupuleux,D29,lil,1,3,99,5.82,96.97,0,0,3.03,0,67.34,2.22,messager,40.62,0,0.35,14.58,50.69,20.49,13.89,0
+Profil C (selon la distance),Scrupuleux,D27,anv,1,2,98.67,4.29,100,0,0,0,0,87.84,1.52,messager,52.36,0,6.42,53.38,24.32,15.88,0,0
+Profil C (selon la distance),Scrupuleux,D28,ost,1,4,99.33,4.21,77.85,0.67,0,21.48,0,37.25,2.71,cavalier+cavalier,28.21,0.43,0.43,1.28,28.63,37.61,26.92,4.7
+Profil C (selon la distance),Voyageur,D01,gan,1,1,100,4.11,80.33,0,3.33,16.33,0,37,1,train,46.47,0,36.51,31.95,31.54,0,0,0
+Profil C (selon la distance),Voyageur,D02,gan,1,2,99.67,4.14,89.63,0,7.02,3.34,0,47.83,1.26,train,43.66,0,17.54,49.25,30.6,2.61,0,0
+Profil C (selon la distance),Voyageur,D12,anv,1,2,99,4.05,95.62,0,2.36,2.02,0,58.25,1.23,train,46.48,0,17.61,48.24,32.04,2.11,0,0
+Profil C (selon la distance),Voyageur,D13,par,2,10,98.67,4.11,71.62,0,0,28.38,0,46.62,3,diligence+diligence,50.94,0,0,0.47,10.38,34.43,54.72,0
+Profil C (selon la distance),Voyageur,D03,gan,1,2,91.33,6.55,88.69,0,7.3,4.01,0,43.43,1.14,train,55.97,0,16.87,38.68,41.15,3.29,0,0
+Profil C (selon la distance),Voyageur,D04,lon,3,8,100,4.05,78.33,2.67,0,19,0,33,2.56,train+voilier,46.91,0,0,11.11,24.69,41.56,22.63,0
+Profil C (selon la distance),Voyageur,D07,lil,1,3,100,4.16,95,0,0,5,0,73,2.09,cavalier,35.79,0,3.16,17.89,55.44,19.3,4.21,0
+Profil C (selon la distance),Voyageur,D14,ost,2,5,100,3.88,33.33,0,0,66.67,0,6.33,2.05,train+train,45,0,0,10,29,58,3,0
+Profil C (selon la distance),Voyageur,D05,lon,1,6,95.67,6.59,62.72,1.39,0,35.89,0,39.72,2.57,train+vapeur,29.35,0,0,9.78,25,44.02,18.48,2.72
+Profil C (selon la distance),Voyageur,D08,par,1,7,100,4.16,93,0.33,0,6.67,0,91,4.25,messager+cavalier,46.79,9.29,0,0.36,2.14,13.21,56.43,18.57
+Profil C (selon la distance),Voyageur,D10,gan,3,1,99.67,4.35,60.54,0,3.68,35.79,0,23.75,1,train,70.72,0,22.1,39.23,38.67,0,0,0
+Profil C (selon la distance),Voyageur,D20,nam,1,1,78.33,5.3,44.26,5.96,0,49.79,0,0.85,1.17,diligence,88.14,0,22.03,42.37,32.2,1.69,1.69,0
+Profil C (selon la distance),Voyageur,D06,gan,6,3,93.33,6.86,54.29,0,30,15.71,0,6.79,1,train,100,0,15.79,34.87,49.34,0,0,0
+Profil C (selon la distance),Voyageur,D09,par,1,6,91.33,6.5,78.83,0,0,21.17,0,65.69,3.67,diligence+cavalier,39.35,8.33,0,0,4.17,28.7,46.3,12.5
+Profil C (selon la distance),Voyageur,D11,gan,1,3,100,5.37,81.67,0,12.33,6,0,25.67,1.1,train,60,0,15.1,26.53,55.92,2.45,0,0
+Profil C (selon la distance),Voyageur,D15,lon,4,9,99.67,4.42,70.23,0.67,0,29.1,0,20.07,2.5,train+voilier,50,0,0,13.21,29.25,38.21,19.34,0
+Profil C (selon la distance),Voyageur,D21,lie,1,3,100,4.15,72.67,3.33,0,24,0,22.33,2.03,cavalier,50.88,0,0,24.12,36.84,37.72,0,1.32
+Profil C (selon la distance),Voyageur,D23,lil,1,3,95,6.61,93.33,0,0,6.67,0,58.95,1.85,diligence,37.97,0,4.51,18.8,50.38,20.68,5.64,0
+Profil C (selon la distance),Voyageur,D17,lie,1,3,92,6.63,66.67,1.81,0,31.52,0,15.94,2.02,diligence,49.74,0,1.06,18.52,39.68,39.15,0,1.59
+Profil C (selon la distance),Voyageur,D22,lie,1,3,90.33,6.71,64.21,0.74,0,35.06,0,16.97,1.99,diligence,42.05,0,0,20.45,38.07,41.48,0,0
+Profil C (selon la distance),Voyageur,D24,nam,1,3,99.33,4.32,77.18,0.67,0,22.15,0,22.82,1.85,diligence,37.07,0,3.88,25.86,48.28,18.1,3.88,0
+Profil C (selon la distance),Voyageur,D16,ost,1,4,100,3.98,49.33,0.33,0,50.33,0,16.67,2.21,train+train,27.52,0,0,9.4,32.21,49.66,8.05,0.67
+Profil C (selon la distance),Voyageur,D18,lie,2,4,100,4.05,58,0,0,42,0,6.67,1.99,diligence,74.71,0,0,11.49,41.38,47.13,0,0
+Profil C (selon la distance),Voyageur,D19,anv,1,1,100,4.24,87.67,0,1.33,11,0,45.67,1,train,54.37,0,36.5,36.12,27.38,0,0,0
+Profil C (selon la distance),Voyageur,D25,anv,1,1,92,6.88,92.75,0,1.81,5.43,0,53.99,1,train,74.61,0,23.05,35.55,41.41,0,0,0
+Profil C (selon la distance),Voyageur,D26,lie,1,3,94.33,6.59,66.78,2.47,0,30.74,0,18.02,2.03,diligence,46.94,0,0.51,12.76,41.33,43.37,0,2.04
+Profil C (selon la distance),Voyageur,D29,lil,1,3,99,5.83,95.62,0.34,0,4.04,0,65.66,1.93,cavalier,37.19,0,3.86,22.81,45.96,20,7.37,0
+Profil C (selon la distance),Voyageur,D27,anv,1,2,99.67,4.36,94.31,0,3.34,2.34,0,48.49,1.16,train,54.96,0,19.5,42.91,34.75,2.84,0,0
+Profil C (selon la distance),Voyageur,D28,ost,1,4,99.67,4.24,44.82,1,0,54.18,0,11.37,2.18,train+train,27.74,0,0,11.68,32.85,51.82,1.46,2.19
+Profil C (selon la distance),Tous,D01,gan,1,1,100,4.12,93.2,0.53,0.67,5.6,0,51.33,1.01,cavalier,63.94,0,35.85,36.27,27.81,0.07,0,0
+Profil C (selon la distance),Tous,D02,gan,1,2,99.47,4.17,97.45,0,1.41,1.14,0,69.1,1.36,messager,36.45,0,13.34,51.99,28.06,6.6,0,0
+Profil C (selon la distance),Tous,D12,anv,1,2,99.27,4.12,98.72,0,0.47,0.81,0,81.26,1.4,messager,40.41,0,12.24,51.77,28.37,7.62,0,0
+Profil C (selon la distance),Tous,D13,par,2,10,99.47,4.14,41.15,0.27,20.11,38.47,0,11.53,3.03,diligence+diligence,75.4,0.16,0,0.32,17.96,40.61,39.16,1.78
+Profil C (selon la distance),Tous,D03,gan,1,2,92.67,6.54,97.12,0,1.44,1.44,0,72.3,1.3,train,32.59,0,11.7,41.93,36.67,9.7,0,0
+Profil C (selon la distance),Tous,D04,lon,3,8,100,4.12,32.47,1.4,34.07,32.07,0,9.33,2.63,train+voilier,28.35,0,0,11.02,30.12,31.89,26.97,0
+Profil C (selon la distance),Tous,D07,lil,1,3,99.6,4.18,94.78,0.13,0,5.09,0,56.63,2.1,cavalier,38.72,0,2.33,21.3,50.07,18.48,7.83,0
+Profil C (selon la distance),Tous,D14,ost,2,5,99.73,3.88,46.99,0,0,53.01,0,15.78,2.18,malle+diligence,41.68,0,0,5.12,20.77,61.45,12.38,0.28
+Profil C (selon la distance),Tous,D05,lon,1,6,95.47,6.79,39.8,0.7,19.69,39.8,0,15.01,2.88,cavalier+voilier,21.38,0,0,4.83,18.45,38.28,31.9,6.55
+Profil C (selon la distance),Tous,D08,par,1,7,100,4.18,43.8,2.07,20,34.13,0,29.53,4.04,messager+cavalier,29.94,9.74,0.73,0.73,3.34,21.37,43.75,20.35
+Profil C (selon la distance),Tous,D10,gan,3,1,99.8,4.16,74.95,0,0.73,24.32,0,19.77,1,diligence,61.5,0,23.44,42.42,34.14,0,0,0
+Profil C (selon la distance),Tous,D20,nam,1,1,75.27,5.25,45.17,8.24,20.02,26.57,0,1.24,1.24,diligence,84.58,0,16.25,38.81,40.96,2.99,1,0
+Profil C (selon la distance),Tous,D06,gan,6,3,95.07,6.88,38.29,0,46.21,15.5,0,4.49,1,train,100,0,14.65,32.6,52.75,0,0,0
+Profil C (selon la distance),Tous,D09,par,1,6,91.8,6.68,41.68,1.31,19.97,37.04,0,22.8,3.77,diligence+diligence,30.24,10.14,0.51,0,3.89,25.34,44.76,15.37
+Profil C (selon la distance),Tous,D11,gan,1,3,100,5.35,92.27,0,2.47,5.27,0,43.47,1.23,train,33.31,0,10.91,28.61,51.45,9.03,0,0
+Profil C (selon la distance),Tous,D15,lon,4,9,99.53,4.28,27.93,0.54,44.47,27.06,0,5.89,2.59,train+voilier,30.35,0,0,10.12,34.82,38.59,16.47,0
+Profil C (selon la distance),Tous,D21,lie,1,3,100,4.19,87.47,1.93,0,10.6,0,34.93,2.01,cavalier,68.98,0,0.07,25.58,40.12,33.41,0,0.82
+Profil C (selon la distance),Tous,D23,lil,1,3,95.07,6.8,94.39,0.21,0,5.4,0,55.89,1.95,cavalier,33.58,0,3.04,19.64,45.81,22.83,8.67,0
+Profil C (selon la distance),Tous,D17,lie,1,3,92.93,6.64,66,0.93,20.01,13.06,0,24.61,2.01,cavalier,48.45,0,0.21,18.86,36.33,43.73,0,0.86
+Profil C (selon la distance),Tous,D22,lie,1,3,92.07,6.67,82.91,1.16,0,15.93,0,34.69,2.01,cavalier,58.14,0,0.09,21.79,34.71,42.46,0,0.95
+Profil C (selon la distance),Tous,D24,nam,1,3,99.2,4.21,91.73,0.2,0,8.06,0,41.67,2.01,cavalier,39.11,0,3.51,24.63,49.71,15.64,6.51,0
+Profil C (selon la distance),Tous,D16,ost,1,4,99.67,4.13,67.42,0.33,0,32.24,0,28.7,2.45,cavalier+cavalier,18.07,0.39,0,5.43,32.58,45.8,13.43,2.37
+Profil C (selon la distance),Tous,D18,lie,2,4,100,4.04,59.33,0,20,20.67,0,8,2,diligence,84.72,0,0.11,11.12,44.16,44.61,0,0
+Profil C (selon la distance),Tous,D19,anv,1,1,100,4.16,96.4,0.4,0.27,2.93,0,74.53,1,cavalier,54.48,0,36.43,33.4,30.17,0,0,0
+Profil C (selon la distance),Tous,D25,anv,1,1,91.07,6.58,97.58,0.22,0.37,1.83,0,79.14,1,train,43.79,0,24.18,34.58,41.24,0,0,0
+Profil C (selon la distance),Tous,D26,lie,1,3,93.13,6.65,84.61,1.15,0,14.24,0,32.36,2.01,cavalier,56.51,0,0.08,22.29,34.64,42.15,0,0.83
+Profil C (selon la distance),Tous,D29,lil,1,3,99.07,5.86,94.28,0.13,0,5.59,0,60.09,1.98,cavalier,36.92,0,3.78,20.03,45.97,21.24,8.98,0
+Profil C (selon la distance),Tous,D27,anv,1,2,99.47,4.27,98.59,0,0.67,0.74,0,77.21,1.33,messager,33.17,0,14.82,47.04,29.23,8.91,0,0
+Profil C (selon la distance),Tous,D28,ost,1,4,99.53,4.2,68.25,0.54,0,31.21,0,28,2.44,cavalier+messager,16.36,0.19,0.19,4.97,31.26,44.11,16.26,3.02

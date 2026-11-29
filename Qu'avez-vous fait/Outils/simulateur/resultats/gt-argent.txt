@@ -1,0 +1,484 @@
+# Bloc 7 — l'argent (sans primes) — 300 parties par réglage et par robot
+
+### Profil C (selon la distance) (3 F le matin, prix du 29 nov., ramoneur 15 F)
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 20,5 (73 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 7,3 | 4,4 · 6,2 | 13,1 (3–31) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 21,5 (77 %) | 0,2 | 1,9 (0,0 · 1,9 · 0,0 · 0,0) | 4,4 | 5,2 · 6,8 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Casanier | 28,1 | 19,0 (68 %) | 0,2 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 3,0 | 2,8 · 2,8 | 11,0 (2–22) | 99 % | 1 % | 0 % |
+| Scrupuleux | 28,1 | 19,8 (71 %) | 0,1 | 4,6 (0,0 · 1,0 · 3,6 · 0,0) | 3,6 | 5,5 · 7,4 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Voyageur | 28,1 | 20,8 (74 %) | 0,2 | 0,7 (0,0 · 0,0 · 0,0 · 0,7) | 6,4 | 7,3 · 11,7 | 12,5 (2–28) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 20,8 | 53 % | 45 % | 2 % | 0 % | 6 j | 0 % | 14 % | 27 % | 36 % | 18 % | 4 % | 1 % | 21 % | 28 % | 45 % | 7 % |
+| Soigneux | 21,8 | 33 % | 63 % | 4 % | 0 % | 7 j | 0 % | 6 % | 27 % | 34 % | 23 % | 8 % | 2 % | 20 % | 22 % | 49 % | 8 % |
+| Casanier | 19,2 | 46 % | 53 % | 0 % | 0 % | 5 j | 0 % | 11 % | 29 % | 38 % | 20 % | 2 % | 0 % | 22 % | 26 % | 51 % | 1 % |
+| Scrupuleux | 19,9 | 33 % | 62 % | 5 % | 0 % | 7 j | 1 % | 7 % | 26 % | 33 % | 22 % | 10 % | 2 % | 19 % | 23 % | 47 % | 11 % |
+| Voyageur | 21,0 | 42 % | 53 % | 5 % | 0 % | 5 j | 1 % | 10 % | 24 % | 35 % | 20 % | 9 % | 2 % | 19 % | 23 % | 37 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,5 · 100 % | 5,7 · 100 % | 1,1 · 66 % | 5,3 · 53 % | 0,7 · 62 % | 1,1 · 59 % | 6,0 · 37 % |
+| Soigneux | 4,9 · 99 % | 10,7 · 99 % | 1,0 · 81 % | 6,7 · 59 % | 1,4 · 58 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,4 · 100 % | 0,8 · 70 % | 4,0 · 54 % | 0,0 · 29 % | 0,3 · 27 % | 5,5 · 35 % |
+| Scrupuleux | 5,1 · 100 % | 10,7 · 100 % | 0,9 · 83 % | 5,6 · 59 % | 1,6 · 57 % | jamais | jamais |
+| Voyageur | 2,6 · 100 % | 5,5 · 100 % | 1,5 · 74 % | 5,2 · 56 % | 1,4 · 70 % | 1,3 · 64 % | 5,6 · 41 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 23,5 (5,0) | 0,0 | 10,2 (23 %) | 0,1 | 6,0 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 19,3 (2,0) | 0,0 | 10,9 (27 %) | 0,0 | 4,5 | 1,2 | 8,8 | 0,0 |
+| Casanier | 7,7 (3,2) | 0,0 | 11,0 (41 %) | 0,2 | 1,8 | 0,7 | 9,3 | 0,0 |
+| Scrupuleux | 16,1 (1,8) | 0,0 | 11,0 (30 %) | 0,0 | 4,0 | 1,2 | 8,8 | 0,0 |
+| Voyageur | 17,6 (4,5) | 0,0 | 10,0 (26 %) | 0,1 | 4,3 | 1,1 | 8,9 | 0,1 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 85 | 27 | -54 | -51 | 7 (0–33) | 1,4 (15 F) | 0,0 (3 F) | 2,0 (24 F) | 0,1 (6 F) | 2,2 (27 F) | 37 % | 12 % |
+| Soigneux | 87 | 27 | -60 | -39 | 15 (0–48) | 1,3 (14 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,9 (27 F) | 30 % | 37 % |
+| Casanier | 65 | 27 | -44 | -43 | 5 (0–14) | 1,5 (16 F) | 0,0 (3 F) | 1,6 (18 F) | 0,1 (4 F) | 1,8 (21 F) | 39 % | 3 % |
+| Scrupuleux | 79 | 27 | -56 | -36 | 14 (0–49) | 1,1 (12 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,8 (26 F) | 31 % | 33 % |
+| Voyageur | 107 | 27 | -58 | -69 | 8 (0–32) | 2,2 (27 F) | 0,2 (7 F) | 2,4 (30 F) | 0,2 (7 F) | 2,3 (29 F) | 32 % | 27 % |
+
+### Matin : 0 F
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 0,0 (0 %) | 0,0 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 28,1 | 0,0 · 0,0 | 0,0 (0–0) | 0 % | 0 % | 100 % |
+| Soigneux | 28,1 | 0,0 (0 %) | 0,0 | 2,2 (0,0 · 2,2 · 0,0 · 0,0) | 25,8 | 0,0 · 0,0 | 0,0 (0–0) | 0 % | 0 % | 100 % |
+| Casanier | 28,1 | 0,0 (0 %) | 0,0 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 22,2 | 0,0 · 0,0 | 0,0 (0–0) | 0 % | 0 % | 100 % |
+| Scrupuleux | 28,1 | 0,0 (0 %) | 0,0 | 4,9 (0,0 · 1,3 · 3,6 · 0,0) | 23,2 | 0,0 · 0,0 | 0,0 (0–0) | 0 % | 0 % | 100 % |
+| Voyageur | 28,1 | 0,0 (0 %) | 0,0 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 28,1 | 0,0 · 0,0 | 0,0 (0–0) | 0 % | 0 % | 100 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 0,0 | 0 % | 0 % | 0 % | 0 % | 0 j | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Soigneux | 0,0 | 0 % | 0 % | 0 % | 0 % | 0 j | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Casanier | 0,0 | 0 % | 0 % | 0 % | 0 % | 0 j | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Scrupuleux | 0,0 | 0 % | 0 % | 0 % | 0 % | 0 j | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Voyageur | 0,0 | 0 % | 0 % | 0 % | 0 % | 0 j | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | jamais | jamais | jamais | jamais | jamais | jamais | jamais |
+| Soigneux | jamais | jamais | jamais | jamais | jamais | jamais | jamais |
+| Casanier | jamais | jamais | jamais | jamais | jamais | jamais | jamais |
+| Scrupuleux | jamais | jamais | jamais | jamais | jamais | jamais | jamais |
+| Voyageur | jamais | jamais | jamais | jamais | jamais | jamais | jamais |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 56,8 (37,6) | 0,0 | 0,0 (0 %) | 9,0 | 7,0 | 0,0 | 10,0 | 0,0 |
+| Soigneux | 55,0 (32,5) | 0,0 | 0,0 (0 %) | 9,0 | 7,0 | 0,0 | 10,0 | 0,0 |
+| Casanier | 38,0 (32,4) | 0,0 | 0,0 (0 %) | 9,0 | 5,0 | 0,0 | 10,0 | 0,0 |
+| Scrupuleux | 49,5 (31,1) | 0,0 | 0,0 (0 %) | 9,0 | 6,9 | 0,0 | 10,0 | 0,0 |
+| Voyageur | 56,8 (37,6) | 0,0 | 0,0 (0 %) | 9,0 | 7,0 | 0,0 | 10,0 | 0,0 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 0 | 0 | 0 | 0 | 0 (0–0) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 100 % | 0 % |
+| Soigneux | 0 | 0 | 0 | 0 | 0 (0–0) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 100 % | 0 % |
+| Casanier | 0 | 0 | 0 | 0 | 0 (0–0) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 100 % | 0 % |
+| Scrupuleux | 0 | 0 | 0 | 0 | 0 (0–0) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 100 % | 0 % |
+| Voyageur | 0 | 0 | 0 | 0 | 0 (0–0) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 0,0 (0 F) | 100 % | 0 % |
+
+### Matin : 6 F
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 22,1 (79 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 5,7 | 5,1 · 7,6 | 12,5 (1–27) | 99 % | 1 % | 0 % |
+| Soigneux | 28,2 | 23,8 (84 %) | 0,1 | 1,7 (0,0 · 1,7 · 0,0 · 0,0) | 2,6 | 6,2 · 9,0 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Casanier | 28,1 | 20,0 (71 %) | 0,1 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 2,1 | 2,8 · 2,8 | 10,1 (2–23) | 96 % | 3 % | 0 % |
+| Scrupuleux | 28,1 | 21,8 (78 %) | 0,1 | 4,3 (0,0 · 0,7 · 3,7 · 0,0) | 1,9 | 6,6 · 9,7 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Voyageur | 28,0 | 22,4 (80 %) | 0,2 | 0,8 (0,0 · 0,0 · 0,0 · 0,8) | 4,7 | 7,6 · 12,3 | 12,2 (2–32) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 22,4 | 53 % | 44 % | 3 % | 0 % | 6 j | 0 % | 17 % | 26 % | 33 % | 18 % | 5 % | 1 % | 21 % | 22 % | 48 % | 9 % |
+| Soigneux | 23,9 | 33 % | 63 % | 4 % | 0 % | 7 j | 0 % | 8 % | 25 % | 34 % | 23 % | 8 % | 1 % | 20 % | 18 % | 51 % | 12 % |
+| Casanier | 20,2 | 46 % | 54 % | 1 % | 0 % | 4 j | 0 % | 12 % | 30 % | 38 % | 18 % | 2 % | 0 % | 22 % | 23 % | 54 % | 2 % |
+| Scrupuleux | 21,8 | 33 % | 61 % | 6 % | 0 % | 7 j | 1 % | 8 % | 24 % | 34 % | 21 % | 10 % | 2 % | 18 % | 19 % | 48 % | 15 % |
+| Voyageur | 22,6 | 42 % | 53 % | 5 % | 0 % | 5 j | 1 % | 11 % | 24 % | 34 % | 21 % | 8 % | 1 % | 19 % | 21 % | 39 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,0 · 100 % | 6,3 · 100 % | 1,6 · 69 % | 6,7 · 53 % | 0,9 · 66 % | 1,3 · 60 % | 5,9 · 39 % |
+| Soigneux | 4,9 · 98 % | 11,1 · 98 % | 1,6 · 78 % | 8,3 · 58 % | 2,3 · 62 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,7 · 100 % | 1,3 · 72 % | 4,8 · 53 % | 0,1 · 25 % | 0,3 · 29 % | 5,4 · 34 % |
+| Scrupuleux | 5,0 · 98 % | 11,0 · 98 % | 1,6 · 78 % | 7,0 · 58 % | 2,5 · 64 % | jamais | jamais |
+| Voyageur | 2,7 · 100 % | 6,1 · 100 % | 1,7 · 72 % | 6,3 · 57 % | 1,6 · 70 % | 1,4 · 62 % | 5,7 · 39 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 19,0 (1,2) | 0,0 | 12,4 (30 %) | 0,0 | 5,2 | 0,8 | 9,2 | 0,0 |
+| Soigneux | 13,9 (0,4) | 0,0 | 12,5 (33 %) | 0,0 | 3,1 | 1,5 | 8,5 | 0,2 |
+| Casanier | 4,9 (0,6) | 0,0 | 12,8 (52 %) | 0,1 | 1,3 | 0,9 | 9,1 | 0,1 |
+| Scrupuleux | 10,7 (0,2) | 0,0 | 12,3 (38 %) | 0,0 | 2,5 | 1,5 | 8,5 | 0,2 |
+| Voyageur | 13,6 (1,0) | 0,0 | 11,3 (31 %) | 0,0 | 3,4 | 1,2 | 8,8 | 0,3 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 99 | 54 | -63 | -79 | 11 (0–43) | 2,2 (26 F) | 0,1 (6 F) | 2,7 (36 F) | 0,4 (10 F) | 2,7 (38 F) | 29 % | 35 % |
+| Soigneux | 105 | 55 | -72 | -61 | 27 (1–55) | 2,0 (25 F) | 0,5 (12 F) | 2,0 (37 F) | 1,4 (24 F) | 2,0 (40 F) | 13 % | 61 % |
+| Casanier | 70 | 54 | -50 | -67 | 7 (0–24) | 2,0 (24 F) | 0,1 (7 F) | 2,3 (29 F) | 0,2 (7 F) | 2,6 (33 F) | 33 % | 25 % |
+| Scrupuleux | 97 | 55 | -67 | -59 | 25 (1–63) | 1,9 (23 F) | 0,5 (11 F) | 2,0 (34 F) | 1,2 (23 F) | 2,0 (38 F) | 14 % | 60 % |
+| Voyageur | 116 | 54 | -65 | -94 | 11 (0–44) | 2,7 (38 F) | 0,5 (11 F) | 2,8 (40 F) | 0,6 (12 F) | 2,8 (40 F) | 21 % | 49 % |
+
+### Billets + 50 %
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,2 | 21,3 (76 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 6,5 | 4,7 · 6,8 | 12,4 (3–34) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 22,7 (81 %) | 0,2 | 1,8 (0,0 · 1,8 · 0,0 · 0,0) | 3,4 | 5,7 · 8,0 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Casanier | 28,0 | 19,3 (69 %) | 0,3 | 5,8 (5,8 · 0,0 · 0,0 · 0,0) | 2,6 | 2,9 · 2,9 | 9,7 (2–21) | 97 % | 3 % | 0 % |
+| Scrupuleux | 28,0 | 20,8 (74 %) | 0,1 | 4,4 (0,0 · 0,8 · 3,6 · 0,0) | 2,7 | 6,2 · 8,6 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Voyageur | 28,1 | 21,7 (77 %) | 0,2 | 0,8 (0,0 · 0,0 · 0,0 · 0,8) | 5,4 | 7,4 · 12,1 | 13,4 (2–32) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 21,6 | 52 % | 46 % | 2 % | 0 % | 6 j | 0 % | 14 % | 26 % | 36 % | 19 % | 4 % | 1 % | 20 % | 25 % | 48 % | 7 % |
+| Soigneux | 22,9 | 33 % | 63 % | 4 % | 0 % | 7 j | 1 % | 7 % | 26 % | 35 % | 23 % | 8 % | 1 % | 20 % | 20 % | 51 % | 10 % |
+| Casanier | 19,6 | 45 % | 54 % | 1 % | 0 % | 5 j | 0 % | 11 % | 29 % | 38 % | 19 % | 3 % | 0 % | 21 % | 25 % | 52 % | 1 % |
+| Scrupuleux | 20,9 | 33 % | 62 % | 5 % | 0 % | 9 j | 1 % | 7 % | 26 % | 33 % | 23 % | 10 % | 2 % | 19 % | 21 % | 47 % | 13 % |
+| Voyageur | 21,9 | 43 % | 52 % | 5 % | 0 % | 5 j | 1 % | 10 % | 24 % | 34 % | 21 % | 9 % | 1 % | 19 % | 22 % | 39 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,4 · 100 % | 6,0 · 100 % | 1,4 · 70 % | 5,6 · 53 % | 0,8 · 61 % | 1,1 · 59 % | 6,2 · 38 % |
+| Soigneux | 4,9 · 96 % | 10,9 · 97 % | 1,2 · 80 % | 7,6 · 58 % | 1,8 · 62 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,6 · 100 % | 1,1 · 69 % | 4,3 · 53 % | 0,1 · 28 % | 0,3 · 28 % | 5,5 · 34 % |
+| Scrupuleux | 5,0 · 97 % | 10,8 · 98 % | 1,2 · 79 % | 6,5 · 57 % | 2,0 · 60 % | jamais | jamais |
+| Voyageur | 2,7 · 100 % | 5,6 · 99 % | 1,5 · 72 % | 5,6 · 56 % | 1,5 · 70 % | 1,4 · 62 % | 6,2 · 38 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 21,5 (3,2) | 0,0 | 11,0 (26 %) | 0,1 | 5,7 | 0,8 | 9,2 | 0,0 |
+| Soigneux | 16,8 (1,0) | 0,0 | 11,8 (30 %) | 0,0 | 4,0 | 1,3 | 8,7 | 0,0 |
+| Casanier | 6,7 (2,2) | 0,0 | 11,4 (44 %) | 0,2 | 1,7 | 0,8 | 9,2 | 0,0 |
+| Scrupuleux | 13,8 (0,9) | 0,0 | 11,7 (34 %) | 0,0 | 3,4 | 1,3 | 8,7 | 0,0 |
+| Voyageur | 15,7 (3,0) | 0,0 | 10,6 (28 %) | 0,1 | 3,9 | 1,1 | 8,9 | 0,2 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 141 | 28 | -57 | -92 | 20 (0–59) | 2,3 (29 F) | 0,3 (8 F) | 2,7 (45 F) | 0,9 (17 F) | 2,9 (49 F) | 24 % | 43 % |
+| Soigneux | 149 | 28 | -66 | -69 | 42 (7–97) | 2,0 (27 F) | 0,7 (14 F) | 2,0 (47 F) | 1,9 (35 F) | 2,0 (55 F) | 10 % | 66 % |
+| Casanier | 102 | 27 | -46 | -74 | 9 (0–36) | 2,2 (27 F) | 0,2 (7 F) | 2,4 (31 F) | 0,3 (8 F) | 2,6 (35 F) | 31 % | 30 % |
+| Scrupuleux | 135 | 27 | -62 | -63 | 37 (6–88) | 1,9 (24 F) | 0,5 (11 F) | 2,0 (42 F) | 1,6 (30 F) | 2,0 (50 F) | 14 % | 62 % |
+| Voyageur | 172 | 28 | -61 | -116 | 23 (0–66) | 2,8 (49 F) | 1,1 (20 F) | 2,9 (52 F) | 1,3 (23 F) | 2,9 (53 F) | 9 % | 57 % |
+
+### Prix des achats du 28 nov.
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 20,2 (72 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 7,6 | 4,2 · 6,1 | 13,1 (4–28) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 21,3 (76 %) | 0,2 | 1,9 (0,0 · 1,9 · 0,0 · 0,0) | 4,6 | 5,0 · 6,6 | 0,0 (0–0) | 0 % | 98 % | 2 % |
+| Casanier | 28,1 | 18,8 (67 %) | 0,2 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 3,2 | 2,8 · 2,8 | 10,9 (2–23) | 99 % | 1 % | 0 % |
+| Scrupuleux | 28,1 | 19,5 (70 %) | 0,1 | 4,7 (0,0 · 1,0 · 3,6 · 0,0) | 3,8 | 5,3 · 7,0 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Voyageur | 28,1 | 20,8 (74 %) | 0,2 | 0,7 (0,0 · 0,0 · 0,0 · 0,7) | 6,4 | 7,3 · 11,8 | 12,7 (1–33) | 99 % | 1 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 20,5 | 53 % | 45 % | 2 % | 0 % | 6 j | 0 % | 14 % | 27 % | 37 % | 18 % | 3 % | 1 % | 22 % | 28 % | 45 % | 6 % |
+| Soigneux | 21,6 | 33 % | 63 % | 3 % | 0 % | 7 j | 1 % | 7 % | 26 % | 33 % | 24 % | 8 % | 1 % | 20 % | 23 % | 49 % | 7 % |
+| Casanier | 19,0 | 47 % | 53 % | 0 % | 0 % | 4 j | 0 % | 11 % | 29 % | 37 % | 20 % | 3 % | 0 % | 22 % | 27 % | 51 % | 1 % |
+| Scrupuleux | 19,6 | 34 % | 61 % | 5 % | 0 % | 7 j | 1 % | 6 % | 27 % | 33 % | 23 % | 9 % | 2 % | 19 % | 24 % | 46 % | 10 % |
+| Voyageur | 20,9 | 43 % | 52 % | 5 % | 0 % | 5 j | 1 % | 10 % | 23 % | 35 % | 21 % | 9 % | 1 % | 19 % | 23 % | 38 % | 21 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,4 · 100 % | 5,8 · 100 % | 1,0 · 68 % | 5,0 · 52 % | 0,7 · 63 % | 1,1 · 58 % | 6,0 · 37 % |
+| Soigneux | 4,9 · 98 % | 10,7 · 98 % | 0,9 · 81 % | 6,5 · 58 % | 1,4 · 59 % | jamais | jamais |
+| Casanier | 2,8 · 100 % | 5,4 · 100 % | 0,9 · 69 % | 3,8 · 55 % | 0,1 · 32 % | 0,3 · 28 % | 5,4 · 34 % |
+| Scrupuleux | 5,0 · 99 % | 10,6 · 99 % | 0,8 · 83 % | 5,4 · 57 % | 1,5 · 57 % | jamais | jamais |
+| Voyageur | 2,7 · 100 % | 5,5 · 100 % | 1,4 · 73 % | 5,1 · 56 % | 1,4 · 71 % | 1,4 · 64 % | 5,7 · 40 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 24,3 (5,0) | 0,0 | 10,0 (23 %) | 0,1 | 6,2 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 20,1 (2,3) | 0,0 | 11,0 (27 %) | 0,0 | 4,7 | 1,2 | 8,8 | 0,0 |
+| Casanier | 7,9 (3,2) | 0,0 | 10,9 (41 %) | 0,2 | 2,0 | 0,7 | 9,3 | 0,0 |
+| Scrupuleux | 17,2 (2,1) | 0,0 | 10,8 (30 %) | 0,0 | 4,3 | 1,1 | 8,9 | 0,0 |
+| Voyageur | 17,8 (4,7) | 0,0 | 9,9 (26 %) | 0,1 | 4,3 | 1,1 | 8,9 | 0,1 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 84 | 27 | -52 | -51 | 8 (0–32) | 1,8 (15 F) | 0,2 (5 F) | 2,3 (24 F) | 0,5 (7 F) | 2,5 (26 F) | 26 % | 22 % |
+| Soigneux | 86 | 27 | -59 | -36 | 18 (0–48) | 1,8 (14 F) | 0,4 (6 F) | 1,9 (21 F) | 1,1 (14 F) | 2,0 (26 F) | 19 % | 56 % |
+| Casanier | 64 | 27 | -43 | -42 | 6 (0–14) | 1,9 (16 F) | 0,3 (5 F) | 2,0 (18 F) | 0,3 (6 F) | 2,3 (21 F) | 28 % | 12 % |
+| Scrupuleux | 76 | 27 | -54 | -33 | 17 (0–44) | 1,7 (12 F) | 0,3 (5 F) | 1,9 (19 F) | 0,8 (11 F) | 2,0 (25 F) | 23 % | 51 % |
+| Voyageur | 108 | 28 | -57 | -69 | 10 (0–36) | 2,5 (27 F) | 0,6 (9 F) | 2,6 (30 F) | 0,7 (9 F) | 2,6 (30 F) | 17 % | 40 % |
+
+### Prix des achats + 50 % encore
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 20,7 (74 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 7,1 | 4,5 · 6,6 | 13,7 (4–25) | 100 % | 0 % | 0 % |
+| Soigneux | 28,0 | 21,6 (77 %) | 0,2 | 1,9 (0,0 · 1,9 · 0,0 · 0,0) | 4,3 | 5,2 · 7,0 | 0,0 (0–0) | 0 % | 98 % | 2 % |
+| Casanier | 28,0 | 19,1 (68 %) | 0,2 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 2,8 | 2,8 · 2,8 | 11,0 (4–22) | 100 % | 0 % | 0 % |
+| Scrupuleux | 28,1 | 19,8 (71 %) | 0,1 | 4,6 (0,0 · 1,0 · 3,6 · 0,0) | 3,5 | 5,6 · 7,4 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Voyageur | 28,1 | 20,9 (74 %) | 0,2 | 0,7 (0,0 · 0,0 · 0,0 · 0,7) | 6,3 | 7,3 · 11,7 | 12,9 (2–25) | 99 % | 1 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 21,0 | 52 % | 46 % | 2 % | 0 % | 6 j | 0 % | 14 % | 26 % | 36 % | 19 % | 4 % | 1 % | 21 % | 27 % | 46 % | 7 % |
+| Soigneux | 21,8 | 33 % | 63 % | 4 % | 0 % | 7 j | 1 % | 7 % | 26 % | 34 % | 23 % | 8 % | 1 % | 20 % | 22 % | 49 % | 8 % |
+| Casanier | 19,3 | 45 % | 54 % | 0 % | 0 % | 5 j | 0 % | 11 % | 30 % | 36 % | 21 % | 2 % | 0 % | 22 % | 26 % | 52 % | 1 % |
+| Scrupuleux | 19,9 | 34 % | 61 % | 5 % | 0 % | 7 j | 1 % | 7 % | 27 % | 32 % | 22 % | 10 % | 1 % | 19 % | 23 % | 46 % | 11 % |
+| Voyageur | 21,1 | 42 % | 53 % | 5 % | 0 % | 5 j | 1 % | 10 % | 24 % | 34 % | 22 % | 9 % | 2 % | 19 % | 23 % | 37 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,5 · 100 % | 5,8 · 100 % | 1,2 · 68 % | 5,4 · 53 % | 0,7 · 61 % | 1,1 · 60 % | 6,0 · 38 % |
+| Soigneux | 5,0 · 100 % | 10,7 · 100 % | 1,0 · 85 % | 6,9 · 60 % | 1,4 · 61 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,5 · 100 % | 0,9 · 70 % | 4,1 · 54 % | 0,0 · 27 % | 0,3 · 28 % | 5,3 · 34 % |
+| Scrupuleux | 5,0 · 100 % | 10,8 · 100 % | 0,8 · 84 % | 5,6 · 60 % | 1,6 · 57 % | jamais | jamais |
+| Voyageur | 2,7 · 100 % | 5,7 · 100 % | 1,4 · 72 % | 5,4 · 56 % | 1,4 · 70 % | 1,3 · 62 % | 5,6 · 41 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 23,0 (4,6) | 0,0 | 10,3 (24 %) | 0,1 | 5,9 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 19,0 (1,9) | 0,0 | 10,6 (26 %) | 0,0 | 4,5 | 1,2 | 8,8 | 0,0 |
+| Casanier | 7,0 (2,7) | 0,0 | 11,2 (43 %) | 0,2 | 1,6 | 0,8 | 9,2 | 0,0 |
+| Scrupuleux | 16,1 (1,6) | 0,0 | 10,6 (30 %) | 0,0 | 4,0 | 1,2 | 8,8 | 0,0 |
+| Voyageur | 17,6 (4,4) | 0,0 | 10,0 (26 %) | 0,0 | 4,2 | 1,1 | 8,9 | 0,1 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 88 | 27 | -56 | -54 | 6 (0–30) | 1,1 (15 F) | 0,0 (5 F) | 1,7 (26 F) | 0,0 (5 F) | 1,8 (29 F) | 41 % | 5 % |
+| Soigneux | 89 | 27 | -62 | -42 | 12 (0–57) | 1,0 (14 F) | 0,0 (5 F) | 1,4 (24 F) | 0,2 (10 F) | 1,6 (28 F) | 37 % | 21 % |
+| Casanier | 65 | 27 | -45 | -42 | 4 (0–13) | 1,1 (16 F) | 0,0 (5 F) | 1,3 (19 F) | 0,0 (5 F) | 1,5 (22 F) | 40 % | 0 % |
+| Scrupuleux | 79 | 27 | -57 | -38 | 11 (0–46) | 1,0 (12 F) | 0,0 (4 F) | 1,3 (22 F) | 0,1 (8 F) | 1,5 (26 F) | 38 % | 18 % |
+| Voyageur | 108 | 27 | -59 | -70 | 6 (0–24) | 1,8 (27 F) | 0,0 (5 F) | 2,0 (31 F) | 0,0 (6 F) | 1,9 (30 F) | 40 % | 9 % |
+
+### Ramoneur à 10 F
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 20,6 (73 %) | 0,2 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 7,3 | 4,4 · 6,2 | 12,7 (3–26) | 99 % | 1 % | 0 % |
+| Soigneux | 28,1 | 21,5 (77 %) | 0,2 | 1,9 (0,0 · 1,9 · 0,0 · 0,0) | 4,4 | 5,2 · 6,8 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Casanier | 28,1 | 18,9 (67 %) | 0,2 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 3,1 | 2,8 · 2,8 | 10,7 (2–22) | 99 % | 1 % | 0 % |
+| Scrupuleux | 28,1 | 19,8 (71 %) | 0,1 | 4,6 (0,0 · 1,0 · 3,6 · 0,0) | 3,6 | 5,5 · 7,4 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Voyageur | 28,2 | 20,9 (74 %) | 0,2 | 0,8 (0,0 · 0,0 · 0,0 · 0,8) | 6,3 | 7,3 · 11,8 | 12,1 (2–25) | 99 % | 1 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 20,8 | 53 % | 45 % | 2 % | 0 % | 6 j | 0 % | 14 % | 26 % | 37 % | 19 % | 4 % | 1 % | 21 % | 28 % | 45 % | 6 % |
+| Soigneux | 21,8 | 33 % | 63 % | 4 % | 0 % | 7 j | 0 % | 6 % | 27 % | 34 % | 23 % | 8 % | 2 % | 20 % | 22 % | 49 % | 8 % |
+| Casanier | 19,1 | 46 % | 53 % | 0 % | 0 % | 5 j | 0 % | 11 % | 29 % | 38 % | 20 % | 2 % | 0 % | 22 % | 26 % | 51 % | 1 % |
+| Scrupuleux | 19,9 | 33 % | 62 % | 5 % | 0 % | 7 j | 1 % | 7 % | 26 % | 33 % | 22 % | 10 % | 2 % | 19 % | 23 % | 47 % | 11 % |
+| Voyageur | 21,1 | 42 % | 53 % | 5 % | 0 % | 5 j | 1 % | 10 % | 23 % | 35 % | 20 % | 9 % | 2 % | 19 % | 23 % | 37 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,4 · 100 % | 5,7 · 100 % | 1,1 · 67 % | 5,2 · 53 % | 0,7 · 61 % | 1,1 · 59 % | 6,0 · 38 % |
+| Soigneux | 4,9 · 99 % | 10,7 · 99 % | 1,0 · 81 % | 6,7 · 59 % | 1,4 · 58 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,4 · 100 % | 0,8 · 70 % | 3,9 · 54 % | 0,0 · 29 % | 0,3 · 27 % | 5,5 · 35 % |
+| Scrupuleux | 5,1 · 100 % | 10,7 · 100 % | 0,9 · 83 % | 5,6 · 59 % | 1,6 · 57 % | jamais | jamais |
+| Voyageur | 2,7 · 100 % | 5,5 · 100 % | 1,4 · 73 % | 5,2 · 57 % | 1,5 · 70 % | 1,4 · 64 % | 5,8 · 41 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 23,7 (5,1) | 0,0 | 10,3 (23 %) | 0,1 | 6,1 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 19,3 (2,0) | 0,0 | 10,9 (27 %) | 0,0 | 4,5 | 1,2 | 8,8 | 0,0 |
+| Casanier | 7,8 (3,2) | 0,0 | 11,0 (41 %) | 0,2 | 1,8 | 0,7 | 9,3 | 0,0 |
+| Scrupuleux | 16,1 (1,8) | 0,0 | 11,0 (30 %) | 0,0 | 4,0 | 1,2 | 8,8 | 0,0 |
+| Voyageur | 17,5 (4,4) | 0,0 | 10,1 (26 %) | 0,1 | 4,3 | 1,1 | 8,9 | 0,1 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 85 | 27 | -54 | -52 | 6 (0–38) | 1,5 (15 F) | 0,0 (3 F) | 2,2 (24 F) | 0,1 (5 F) | 2,4 (27 F) | 38 % | 20 % |
+| Soigneux | 87 | 27 | -60 | -39 | 15 (0–48) | 1,3 (14 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,9 (27 F) | 30 % | 37 % |
+| Casanier | 65 | 27 | -44 | -44 | 4 (0–18) | 1,6 (16 F) | 0,0 (3 F) | 1,8 (18 F) | 0,0 (3 F) | 2,1 (21 F) | 40 % | 9 % |
+| Scrupuleux | 79 | 27 | -56 | -36 | 14 (0–49) | 1,1 (12 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,8 (26 F) | 31 % | 33 % |
+| Voyageur | 108 | 27 | -58 | -70 | 8 (0–33) | 2,4 (27 F) | 0,1 (6 F) | 2,7 (31 F) | 0,3 (8 F) | 2,6 (30 F) | 32 % | 39 % |
+
+### Ramoneur à 20 F
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 20,5 (73 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 7,3 | 4,4 · 6,2 | 13,4 (3–31) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 21,5 (77 %) | 0,2 | 1,9 (0,0 · 1,9 · 0,0 · 0,0) | 4,4 | 5,2 · 6,8 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Casanier | 28,1 | 19,0 (68 %) | 0,2 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 3,0 | 2,8 · 2,8 | 11,1 (3–22) | 99 % | 1 % | 0 % |
+| Scrupuleux | 28,1 | 19,8 (71 %) | 0,1 | 4,6 (0,0 · 1,0 · 3,6 · 0,0) | 3,6 | 5,5 · 7,4 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Voyageur | 28,1 | 20,7 (74 %) | 0,2 | 0,8 (0,0 · 0,0 · 0,0 · 0,8) | 6,4 | 7,2 · 11,7 | 13,2 (2–33) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 20,8 | 53 % | 45 % | 2 % | 0 % | 6 j | 0 % | 14 % | 27 % | 36 % | 19 % | 4 % | 1 % | 21 % | 28 % | 44 % | 7 % |
+| Soigneux | 21,8 | 33 % | 63 % | 4 % | 0 % | 7 j | 0 % | 6 % | 27 % | 34 % | 23 % | 8 % | 2 % | 20 % | 22 % | 49 % | 8 % |
+| Casanier | 19,2 | 46 % | 53 % | 0 % | 0 % | 5 j | 0 % | 11 % | 29 % | 38 % | 20 % | 2 % | 0 % | 22 % | 26 % | 51 % | 1 % |
+| Scrupuleux | 19,9 | 33 % | 62 % | 5 % | 0 % | 7 j | 1 % | 7 % | 26 % | 33 % | 22 % | 10 % | 2 % | 19 % | 23 % | 47 % | 11 % |
+| Voyageur | 20,9 | 42 % | 53 % | 5 % | 0 % | 5 j | 1 % | 10 % | 23 % | 34 % | 21 % | 9 % | 2 % | 19 % | 23 % | 37 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,4 · 100 % | 5,7 · 100 % | 1,1 · 66 % | 5,2 · 53 % | 0,7 · 61 % | 1,1 · 58 % | 6,0 · 37 % |
+| Soigneux | 4,9 · 99 % | 10,7 · 99 % | 1,0 · 81 % | 6,7 · 59 % | 1,4 · 58 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,4 · 100 % | 0,8 · 70 % | 4,0 · 54 % | 0,0 · 29 % | 0,3 · 27 % | 5,5 · 35 % |
+| Scrupuleux | 5,1 · 100 % | 10,7 · 100 % | 0,9 · 83 % | 5,6 · 59 % | 1,6 · 57 % | jamais | jamais |
+| Voyageur | 2,6 · 100 % | 5,5 · 100 % | 1,5 · 73 % | 5,2 · 56 % | 1,4 · 70 % | 1,3 · 65 % | 5,6 · 40 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 23,6 (5,0) | 0,0 | 10,3 (23 %) | 0,1 | 6,0 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 19,3 (2,0) | 0,0 | 10,9 (27 %) | 0,0 | 4,5 | 1,2 | 8,8 | 0,0 |
+| Casanier | 7,7 (3,1) | 0,0 | 11,0 (41 %) | 0,2 | 1,8 | 0,8 | 9,3 | 0,0 |
+| Scrupuleux | 16,1 (1,8) | 0,0 | 11,0 (30 %) | 0,0 | 4,0 | 1,2 | 8,8 | 0,0 |
+| Voyageur | 17,9 (4,6) | 0,0 | 9,9 (26 %) | 0,1 | 4,4 | 1,0 | 9,0 | 0,1 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 85 | 27 | -54 | -51 | 8 (0–28) | 1,4 (15 F) | 0,0 (3 F) | 1,9 (24 F) | 0,2 (6 F) | 2,1 (27 F) | 36 % | 8 % |
+| Soigneux | 87 | 27 | -60 | -39 | 15 (0–48) | 1,3 (14 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,9 (27 F) | 30 % | 37 % |
+| Casanier | 65 | 27 | -44 | -42 | 6 (0–19) | 1,5 (16 F) | 0,0 (3 F) | 1,6 (18 F) | 0,1 (5 F) | 1,8 (21 F) | 38 % | 2 % |
+| Scrupuleux | 79 | 27 | -56 | -36 | 14 (0–49) | 1,1 (12 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,8 (26 F) | 31 % | 33 % |
+| Voyageur | 107 | 27 | -57 | -69 | 8 (0–27) | 2,1 (27 F) | 0,3 (8 F) | 2,2 (31 F) | 0,3 (9 F) | 2,1 (29 F) | 27 % | 17 % |
+
+### Départ : 5 F au lieu de 0 (hors cahier des charges)
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 21,4 (76 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 6,5 | 4,7 · 6,9 | 12,5 (3–23) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 22,9 (82 %) | 0,1 | 1,8 (0,0 · 1,8 · 0,0 · 0,0) | 3,2 | 5,6 · 7,7 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Casanier | 28,2 | 19,8 (70 %) | 0,2 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 2,3 | 2,9 · 2,9 | 10,7 (2–20) | 100 % | 0 % | 0 % |
+| Scrupuleux | 28,1 | 21,1 (75 %) | 0,1 | 4,5 (0,0 · 0,8 · 3,7 · 0,0) | 2,4 | 6,1 · 8,5 | 0,0 (0–0) | 0 % | 100 % | 0 % |
+| Voyageur | 28,1 | 21,9 (78 %) | 0,2 | 0,7 (0,0 · 0,0 · 0,0 · 0,7) | 5,3 | 7,5 · 12,3 | 12,6 (0–27) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 21,7 | 54 % | 43 % | 3 % | 0 % | 6 j | 1 % | 17 % | 26 % | 34 % | 18 % | 4 % | 1 % | 22 % | 25 % | 46 % | 8 % |
+| Soigneux | 23,0 | 34 % | 62 % | 4 % | 0 % | 7 j | 1 % | 8 % | 26 % | 33 % | 23 % | 8 % | 2 % | 20 % | 19 % | 51 % | 10 % |
+| Casanier | 20,0 | 46 % | 53 % | 1 % | 0 % | 5 j | 0 % | 12 % | 29 % | 38 % | 19 % | 2 % | 0 % | 22 % | 24 % | 52 % | 1 % |
+| Scrupuleux | 21,2 | 33 % | 61 % | 6 % | 0 % | 7 j | 1 % | 8 % | 25 % | 32 % | 22 % | 10 % | 2 % | 19 % | 20 % | 47 % | 14 % |
+| Voyageur | 22,0 | 42 % | 53 % | 5 % | 0 % | 5 j | 1 % | 10 % | 24 % | 34 % | 20 % | 9 % | 1 % | 19 % | 23 % | 38 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,0 · 100 % | 6,4 · 100 % | 1,4 · 68 % | 6,3 · 52 % | 0,8 · 67 % | 1,2 · 57 % | 5,6 · 38 % |
+| Soigneux | 4,9 · 99 % | 11,0 · 99 % | 1,5 · 80 % | 7,7 · 58 % | 1,7 · 64 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,8 · 100 % | 1,1 · 74 % | 4,6 · 54 % | 0,1 · 28 % | 0,3 · 28 % | 5,4 · 34 % |
+| Scrupuleux | 5,0 · 99 % | 10,9 · 99 % | 1,5 · 81 % | 6,6 · 58 % | 2,0 · 61 % | jamais | jamais |
+| Voyageur | 2,7 · 100 % | 5,9 · 100 % | 1,6 · 73 % | 6,1 · 58 % | 1,6 · 71 % | 1,4 · 62 % | 5,6 · 39 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 21,1 (2,5) | 0,0 | 12,2 (29 %) | 0,1 | 5,3 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 15,9 (0,9) | 0,0 | 12,0 (31 %) | 0,0 | 3,6 | 1,4 | 8,6 | 0,3 |
+| Casanier | 6,1 (1,5) | 0,0 | 12,5 (48 %) | 0,1 | 1,5 | 0,9 | 9,1 | 0,1 |
+| Scrupuleux | 12,6 (0,7) | 0,0 | 12,0 (35 %) | 0,0 | 3,0 | 1,3 | 8,7 | 0,2 |
+| Voyageur | 14,8 (2,1) | 0,0 | 11,0 (30 %) | 0,1 | 3,4 | 1,2 | 8,8 | 0,4 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 92 | 27 | -60 | -58 | 6 (0–29) | 1,9 (22 F) | 0,1 (5 F) | 2,0 (24 F) | 0,1 (6 F) | 2,1 (26 F) | 35 % | 16 % |
+| Soigneux | 97 | 27 | -67 | -46 | 16 (0–48) | 1,8 (21 F) | 0,4 (9 F) | 1,7 (24 F) | 0,6 (13 F) | 1,9 (28 F) | 24 % | 49 % |
+| Casanier | 69 | 27 | -48 | -47 | 5 (0–14) | 1,8 (20 F) | 0,0 (4 F) | 1,7 (19 F) | 0,1 (4 F) | 1,8 (21 F) | 38 % | 6 % |
+| Scrupuleux | 90 | 27 | -64 | -43 | 15 (0–48) | 1,7 (20 F) | 0,4 (9 F) | 1,7 (22 F) | 0,6 (12 F) | 1,9 (27 F) | 24 % | 45 % |
+| Voyageur | 114 | 27 | -63 | -76 | 7 (0–30) | 2,6 (34 F) | 0,3 (9 F) | 2,4 (32 F) | 0,3 (8 F) | 2,3 (29 F) | 29 % | 33 % |
+
+## Bloc 7 — l'argent (sans primes) : une ligne par réglage (les 5 robots ensemble)
+
+| Réglage | 1 jour | 2–3 j | 4–6 j | 7 j et + | Arrivées sam.–dim. | Poses Messager + Voilier | Poses Train + Vapeur | Blocages (dont faute d'argent) | Vrais choix | Refus choisis | Refus subis | À l'heure | En route le matin | Matins sans choix | Suie à la fin | Reste (F) | Rien de payable | Tout payable | Essor · Ouverture · Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Profil C (selon la distance) (3 F le matin, prix du 29 nov., ramoneur 15 F) | 41 % | 55 % | 3 % | 0 % | 8 % | 20 % | 18 % | 16,9 (3,3) | 10,6 | 2,6 | 4,9 | 72 % | 1,0 | 0,0 | 7,3 | 10 | 34 % | 23 % | 60 · 40 · 0 |
+| Matin : 0 F | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 51,2 (34,2) | 0,0 | 2,6 | 25,5 | 0 % | 0,0 | 0,0 | 0,0 | 0 | 100 % | 0 % | 0 · 0 · 100 |
+| Matin : 6 F | 41 % | 55 % | 4 % | 0 % | 8 % | 19 % | 16 % | 12,4 (0,7) | 12,3 | 2,5 | 3,4 | 78 % | 1,2 | 0,2 | 7,0 | 16 | 22 % | 46 % | 59 · 41 · 0 |
+| Billets + 50 % | 41 % | 56 % | 3 % | 0 % | 8 % | 19 % | 17 % | 14,9 (2,1) | 11,3 | 2,6 | 4,1 | 75 % | 1,1 | 0,1 | 7,1 | 26 | 17 % | 52 % | 59 · 41 · 0 |
+| Prix des achats du 28 nov. | 42 % | 55 % | 3 % | 0 % | 8 % | 20 % | 18 % | 17,4 (3,5) | 10,5 | 2,6 | 5,1 | 72 % | 1,0 | 0,0 | 7,4 | 12 | 23 % | 36 % | 60 · 40 · 0 |
+| Prix des achats + 50 % encore | 41 % | 56 % | 3 % | 0 % | 8 % | 20 % | 17 % | 16,5 (3,1) | 10,5 | 2,6 | 4,8 | 73 % | 1,0 | 0,0 | 7,5 | 8 | 39 % | 11 % | 60 · 40 · 0 |
+| Ramoneur à 10 F | 42 % | 55 % | 3 % | 0 % | 8 % | 20 % | 18 % | 16,9 (3,3) | 10,6 | 2,6 | 4,9 | 72 % | 1,0 | 0,0 | 7,1 | 9 | 34 % | 28 % | 59 · 40 · 0 |
+| Ramoneur à 20 F | 42 % | 55 % | 3 % | 0 % | 8 % | 20 % | 18 % | 16,9 (3,3) | 10,6 | 2,6 | 4,9 | 72 % | 1,0 | 0,0 | 7,5 | 10 | 32 % | 19 % | 60 · 40 · 0 |
+| Départ : 5 F au lieu de 0 (hors cahier des charges) | 42 % | 55 % | 4 % | 0 % | 8 % | 19 % | 16 % | 14,1 (1,5) | 11,9 | 2,6 | 4,0 | 76 % | 1,1 | 0,2 | 7,2 | 10 | 30 % | 30 % | 60 · 40 · 0 |
+

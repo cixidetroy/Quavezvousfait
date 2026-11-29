@@ -1,0 +1,111 @@
+# Bloc 0 — l'état des lieux de 1840 (lu dans bureau-carbone-v0.json et dans le code)
+
+## Les 29 cas
+
+| Cas | Qui | Ville | Places | Jour (champ « jour », pas lu avec le tirage) | Condition d'apparition | Délai (fenetre) | Billet | Étranger | Au plus vite, tous tickets | Au plus vite, deck de départ | Profil C | Profil D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D01 | Dr Henri Peeters | Gand | 1 | 1 | – | 1 j | 2 F | non | 1 j | 1 j | 1 | 1 |
+| D02 | Sœur Agathe | Gand | 1 | 1 | – | 2 j | 2 F | non | 1 j | 1 j | 2 | 2 |
+| D12 | Marie Vandenberghe | Anvers | 1 | 1 | – | 2 j | 2 F | non | 1 j | 1 j | 2 | 2 |
+| D13 | Élise et Mathieu Verhaegen | Paris | 2 | 1 | – | 6 j | 16 F | oui | 3 j | 3 j | 10 | 10 (sem. 1) |
+| D03 | Hélène | Gand | 1 | 2 | après D01 | 2 j | 2 F | non | 1 j | 1 j | 2 | 2 |
+| D04 | Auguste Delcourt | Londres | 3 | 2 | – | 3 j | 15 F | oui | 2 j | 3 j | 8 | 8 (sem. 1) |
+| D07 | Joseph Lenoir | Lille | 1 | 2 | – | 2 j | 3 F | oui | 1 j | 1 j | 3 | 2 |
+| D14 | Victor et Clara Dewitte | Ostende | 2 | 2 | – | 3 j | 8 F | non | 2 j | 2 j | 5 | 6 (sem. 1) |
+| D05 | Edward Hargreaves | Londres | 1 | 3 | après D04 ou D06 | 3 j | 5 F | oui | 2 j | 3 j | 6 | 6 (sem. 2) |
+| D08 | Émile Lambert | Paris | 1 | 3 | – | 4 j | 8 F | oui | 3 j | 3 j | 7 | 7 (sem. 1) |
+| D10 | Élisabeth Claes et ses deux élèves | Gand | 3 | 3 | – | 1 j | 6 F | non | 1 j | 1 j | 1 | 1 |
+| D20 | Baron Théodore Vanderlinden | Namur | 1 | 3 | un jour où un autre cas est à 1 jour | 1 j | 3 F | non | 1 j | 1 j | 1 | 1 |
+| D06 | Louise Verbruggen et les cinq fileuses | Gand | 6 | 4 | après D04 ou D05 | 2 j | 12 F | non | 1 j | impossible | 3 | 6 (sem. 2) |
+| D09 | Adèle Wouters | Paris | 1 | 4 | après D08 | 3 j | 8 F | oui | 3 j | 3 j | 6 | 6 (sem. 2) |
+| D11 | Paul | Gand | 1 | 4 | semaine 2 (forcément) | 3 j | 0 F | non | 1 j | 1 j | 3 | 3 |
+| D15 | La famille Janssens | Londres | 4 | 5 | – | 4 j | 20 F | oui | 2 j | 3 j | 9 | 9 (sem. 2) |
+| D21 | Charlotte Dumont | Liège | 1 | 5 | – | 2 j | 4 F | non | 2 j | 2 j | 3 | 3 |
+| D23 | Catherine Moreau | Lille | 1 | 5 | après D04 ou D05 ou D06 | 2 j | 3 F | oui | 1 j | 1 j | 3 | 3 |
+| D17 | Charles Halleux | Liège | 1 | 6 | après D21 | 2 j | 4 F | non | 2 j | 2 j | 3 | 3 |
+| D22 | Marguerite Morel | Liège | 1 | 6 | après D21 | 2 j | 4 F | non | 2 j | 2 j | 3 | 4 |
+| D24 | Thomas Régnier | Namur | 1 | 6 | – | 2 j | 3 F | non | 1 j | 1 j | 3 | 3 |
+| D16 | Pieter De Smet | Ostende | 1 | 7 | – | 2 j | 4 F | non | 2 j | 2 j | 4 | 4 |
+| D18 | Sergent Antoine Maes et Adrien Voss | Liège | 2 | 7 | – | 2 j | 8 F | non | 2 j | 2 j | 4 | 7 (sem. 2) |
+| D19 | Maître Armand Van Damme | Anvers | 1 | 7 | – | 1 j | 2 F | non | 1 j | 1 j | 1 | 1 |
+| D25 | Madeleine | Anvers | 1 | 8 | après D19 | 1 j | 2 F | non | 1 j | 1 j | 1 | 1 |
+| D26 | Anne Voss | Liège | 1 | 8 | après D18 | 2 j | 4 F | non | 2 j | 2 j | 3 | 3 |
+| D29 | Clémence Rolin | Lille | 1 | 8 | après D04 ou D05 ou D06 ou D07 | 2 j | 3 F | oui | 1 j | 1 j | 3 | 4 |
+| D27 | Lucie Bernard | Anvers | 1 | 9 | – | 2 j | 0 F | non | 1 j | 1 j | 2 | 2 |
+| D28 | Oscar Legrand | Ostende | 1 | 9 | – | 2 j | 4 F | non | 2 j | 2 j | 4 | 4 |
+
+Délais d'aujourd'hui : 5 cas à 1 j, 16 cas à 2 j, 5 cas à 3 j, 2 cas à 4 j, 1 cas à 6 j.
+Réglé dans : `epoques[1840].cas[]` (ville, places, apres, semaine, avecUrgence, fenetre, billet, etranger).
+
+## Les villes
+
+| Ville | Étranger | Longueur du plus court chemin | Jours au plus vite | Jours au plus lent sans fumée (Messager, Voilier) |
+|---|---|---|---|---|
+| Anvers | non | 1 | 1 | 1 |
+| Gand | non | 2 | 1 | 2 |
+| Ostende | non | 4 | 2 | 4 |
+| Liège | non | 4 | 2 | 4 |
+| Namur | non | 3 | 1 | 3 |
+| Lille | oui | 3 | 1 | 3 |
+| Paris | oui | 7 | 3 | 7 |
+| Londres | oui | 3 | 2 | 3 |
+
+## Les 21 tronçons
+
+| Tronçon | De | À | Terrain | Longueur | Ligne du lundi |
+|---|---|---|---|---|---|
+| bru-anv-r | Bruxelles | Anvers | route | 2 | – |
+| bru-anv-t | Bruxelles | Anvers | rail | 2 | – |
+| bru-gan-r | Bruxelles | Gand | route | 2 | – |
+| bru-gan-t | Bruxelles | Gand | rail | 2 | – |
+| gan-ost-r | Gand | Ostende | route | 2 | – |
+| gan-ost-t | Gand | Ostende | rail | 2 | – |
+| bru-lie-r | Bruxelles | Liège | route | 4 | – |
+| bru-lie-t | Bruxelles | Liège | rail | 3 | à acheter le lundi de la semaine 2, 18 F |
+| gan-ost-s | Gand | Ostende | mer | 3 | à acheter le lundi de la semaine 1, 15 F |
+| anv-ost-s | Anvers | Ostende | mer | 2 | à acheter le lundi de la semaine 3, 15 F |
+| bru-nam-r | Bruxelles | Namur | route | 3 | – |
+| nam-lie-r | Namur | Liège | route | 2 | – |
+| gan-lil-r | Gand | Lille | route | 2 | – |
+| bru-lil-r | Bruxelles | Lille | route | 3 | – |
+| lil-par-r | Lille | Paris | route | 4 | – |
+| anv-gan-r | Anvers | Gand | route | 2 | – |
+| lil-ost-r | Lille | Ostende | route | 3 | – |
+| nam-par-r | Namur | Paris | route | 6 | – |
+| ost-lon-s | Ostende | Londres | mer | 2 | – |
+| anv-lon-s | Anvers | Londres | mer | 2 | – |
+| bru-anv-s | Bruxelles | Anvers | mer | 1 | – |
+
+Réglé dans : `epoques[1840].troncons[]` (type, longueur, lundiAchat, amelioration).
+
+## Les 7 tickets
+
+| Ticket | Terrain | Vitesse | Places | Frais | Fumée | Rareté | Dans le deck de départ |
+|---|---|---|---|---|---|---|---|
+| Diligence | route | 3 | 3 | 4 F | 0 | rare | 1 |
+| Cavalier | route | 2 | 1 | 2 F | 0 | commune | 2 |
+| Messager | route | 1 | 1 | 1 F | 0 | commune | 1 |
+| Malle-poste | route | 2 | 2 | 4 F | 0 | rare | 1 |
+| Voilier | mer | 1 | 4 | 3 F | 0 | commune | 1 |
+| Bateau à vapeur | mer | 2 | 4 | 2 F | 2 | rare | 0 |
+| Train à vapeur | rail | 3 | 6 | 2 F | 2 | rare | 0 |
+
+Deck de départ (« Le bureau », 6 tickets) : 2 Cavalier, 1 Messager, 1 Malle-poste, 1 Diligence, 1 Voilier. Réglé dans `epoques[1840].decks[0].cartes`, `tailleDeck` = 6.
+Billet du soir : 3 tickets proposés, dont 2 rares, un seul à prendre, gratuit (`parametres.choixSoir`, `raresSoir`) ; pas le dernier soir.
+
+## L'argent
+
+- Départ : 0 F (`epoques[1840].argentDepart`). Matin : 3 F (`argentMatin`). Primes : enlevées (`sansPrimes`).
+- Ramoneur du vendredi : 15 F (`prixRamoneur`). Objets proposés chaque lundi : 2 (`objetsLundi`).
+- Les 16 objets (`objets[].prix`) : Brosse de ramoneur 18 F · Fougère en pot 15 F · Pièce porte-bonheur 12 F · Balance du comptable 12 F · Grand tiroir 22 F · Indicateur des horaires 15 F · Courrier de la veille 12 F · Carnet de groupe 15 F · Chronomètre de poche 15 F · Harnais renforcé 18 F · Boussole marine 12 F · Caisse en fer 15 F · Chaudière neuve 12 F · Contrat de charbon 9 F · Wagon supplémentaire 12 F · Exclusivité ferroviaire 9 F.
+- Les 4 améliorations (`ameliorations[].prix`) : Vitesse améliorée 12 F · Capacité augmentée 12 F · Entretien optimisé 12 F · Combustion améliorée 12 F.
+- Les 6 cartes spéciales (`actions[].comptoir`) : Télégraphe 3 F · Express 5 F · Billet de groupe 5 F · Raccourci 5 F · Réquisition 3 F · Charbon rationné 6 F.
+
+## Le rythme et la fin
+
+- Nouvelles demandes par jour ouvert : 3 à 4 (`epoques[1840].tirage`).
+- Taille de la main : 4 (`ReglageMain.Taille`, dans Core/GameState.cs : une valeur du code, pas du JSON ; le champ JSON `main` = 5 n'est pas lu quand la main est choisie).
+- Suie par ticket au hasard : 1 Suie = 1 ticket tiré au hasard (`ReglageMain.SuieParHasard`, dans le code) ; 1 Suie par point de fumée (`parametres.suieParFumee`).
+- Jours ouverts : 2, 3, 4, 9, 10, 11, 16, 17, 18 (`ouverts`).
+- Fin : `parametres.seuilPollution` = 4, `parametres.seuilEtranger` = 3.
+

@@ -1,0 +1,181 @@
+# Bloc 9 — la cascade — 300 parties par réglage et par robot
+
+### Référence (le jeu d'aujourd'hui)
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 18,8 (67 %) | 0,9 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 8,4 | 4,0 · 5,4 | 12,9 (3–31) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 20,0 (71 %) | 0,7 | 2,2 (0,0 · 2,2 · 0,0 · 0,0) | 5,2 | 4,6 · 5,7 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Casanier | 28,1 | 17,5 (62 %) | 0,9 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 3,8 | 2,7 · 2,7 | 10,3 (2–22) | 99 % | 1 % | 0 % |
+| Scrupuleux | 28,1 | 18,5 (66 %) | 0,5 | 4,8 (0,0 · 1,2 · 3,6 · 0,0) | 4,4 | 5,0 · 6,6 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Voyageur | 28,1 | 19,0 (67 %) | 0,8 | 0,5 (0,0 · 0,0 · 0,0 · 0,5) | 7,8 | 6,5 · 10,0 | 10,9 (2–27) | 99 % | 1 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 19,7 | 56 % | 42 % | 2 % | 0 % | 6 j | 0 % | 13 % | 31 % | 35 % | 16 % | 3 % | 1 % | 30 % | 60 % | 10 % | 0 % |
+| Soigneux | 20,6 | 35 % | 63 % | 2 % | 0 % | 9 j | 0 % | 7 % | 31 % | 33 % | 23 % | 5 % | 1 % | 26 % | 61 % | 12 % | 1 % |
+| Casanier | 18,4 | 48 % | 52 % | 1 % | 0 % | 5 j | 0 % | 12 % | 32 % | 35 % | 20 % | 1 % | 0 % | 28 % | 65 % | 7 % | 0 % |
+| Scrupuleux | 18,9 | 34 % | 64 % | 2 % | 0 % | 9 j | 1 % | 7 % | 31 % | 31 % | 23 % | 6 % | 1 % | 24 % | 60 % | 15 % | 1 % |
+| Voyageur | 19,8 | 42 % | 55 % | 3 % | 0 % | 5 j | 0 % | 10 % | 28 % | 33 % | 21 % | 7 % | 1 % | 25 % | 53 % | 19 % | 3 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,0 · 100 % | 5,4 · 100 % | 1,0 · 70 % | 5,0 · 51 % | 0,7 · 57 % | 1,1 · 51 % | 5,8 · 37 % |
+| Soigneux | 3,7 · 100 % | 10,7 · 100 % | 0,8 · 85 % | 6,5 · 54 % | 1,3 · 54 % | jamais | jamais |
+| Casanier | 2,3 · 100 % | 5,5 · 100 % | 0,7 · 69 % | 3,9 · 53 % | 0,0 · 29 % | 0,3 · 28 % | 5,1 · 36 % |
+| Scrupuleux | 3,8 · 100 % | 10,7 · 100 % | 0,8 · 83 % | 5,2 · 54 % | 1,6 · 57 % | jamais | jamais |
+| Voyageur | 1,9 · 100 % | 5,8 · 100 % | 1,2 · 71 % | 5,3 · 55 % | 1,1 · 70 % | 1,1 · 59 % | 5,0 · 43 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 19,3 (4,6) | 0,0 | 8,5 (22 %) | 0,2 | 4,1 | 0,5 | 9,5 | 0,0 |
+| Soigneux | 15,8 (1,7) | 0,0 | 8,4 (24 %) | 0,1 | 2,6 | 0,9 | 9,1 | 0,0 |
+| Casanier | 8,6 (2,7) | 0,0 | 10,3 (40 %) | 0,3 | 1,5 | 0,6 | 9,4 | 0,0 |
+| Scrupuleux | 13,0 (1,5) | 0,0 | 8,4 (27 %) | 0,2 | 2,2 | 0,9 | 9,1 | 0,0 |
+| Voyageur | 17,6 (4,7) | 0,0 | 7,8 (21 %) | 0,2 | 3,6 | 0,8 | 9,2 | 0,0 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 78 | 27 | -51 | -49 | 6 (0–21) | 1,4 (16 F) | 0,0 (4 F) | 1,8 (21 F) | 0,1 (5 F) | 2,1 (26 F) | 38 % | 9 % |
+| Soigneux | 77 | 27 | -57 | -35 | 11 (0–35) | 1,3 (14 F) | 0,1 (5 F) | 1,6 (19 F) | 0,3 (9 F) | 1,8 (23 F) | 32 % | 32 % |
+| Casanier | 62 | 27 | -42 | -41 | 6 (0–14) | 1,4 (15 F) | 0,0 (3 F) | 1,6 (18 F) | 0,0 (4 F) | 1,8 (21 F) | 39 % | 3 % |
+| Scrupuleux | 70 | 27 | -53 | -34 | 11 (0–44) | 1,2 (13 F) | 0,1 (5 F) | 1,5 (18 F) | 0,3 (8 F) | 1,7 (22 F) | 34 % | 29 % |
+| Voyageur | 97 | 27 | -54 | -63 | 7 (0–30) | 2,1 (24 F) | 0,1 (5 F) | 2,2 (27 F) | 0,2 (6 F) | 2,3 (29 F) | 35 % | 22 % |
+
+### Cascade — Référence (le jeu d'aujourd'hui)
+
+Dans chaque case : Essor · Ouverture · Enracinement (les 5 robots ensemble), puis le lien = moyenne de (Pressé en Essor, Voyageur en Ouverture, Soigneux en Enracinement).
+
+Étranger compté par cas (la règle du jeu) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 34 | 60 · 36 · 5 — 39 | 60 · 25 · 15 — 49 | 60 · 11 · 29 — 60 |
+| 4 | 60 · 40 · 0 — 34 | 60 · 40 · 0 — 34 | 60 · 36 · 5 — 39 | 60 · 25 · 16 — 49 | 60 · 11 · 30 — 60 |
+| 5 | 58 · 42 · 0 — 34 | 58 · 41 · 1 — 34 | 58 · 36 · 6 — 39 | 58 · 25 · 17 — 50 | 58 · 11 · 31 — 60 |
+| 6 | 56 · 44 · 0 — 35 | 56 · 43 · 1 — 35 | 56 · 38 · 6 — 40 | 56 · 27 · 17 — 51 | 56 · 12 · 31 — 61 |
+| 7 | 52 · 48 · 0 — 36 | 52 · 46 · 1 — 36 | 52 · 39 · 8 — 41 | 52 · 28 · 20 — 52 | 52 · 13 · 34 — 62 |
+| 8 | 50 · 50 · 0 — 38 | 50 · 49 · 1 — 39 | 50 · 41 · 9 — 44 | 50 · 30 · 20 — 54 | 50 · 15 · 35 — 64 |
+
+Étranger compté par places (pas dans le jeu aujourd'hui) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 34 | 60 · 36 · 4 — 38 | 60 · 28 · 12 — 46 | 60 · 22 · 18 — 51 |
+| 4 | 60 · 40 · 0 — 34 | 60 · 40 · 0 — 34 | 60 · 36 · 4 — 38 | 60 · 28 · 12 — 46 | 60 · 22 · 18 — 51 |
+| 5 | 58 · 42 · 0 — 34 | 58 · 41 · 1 — 34 | 58 · 37 · 5 — 38 | 58 · 29 · 13 — 46 | 58 · 23 · 19 — 51 |
+| 6 | 56 · 44 · 0 — 35 | 56 · 43 · 1 — 35 | 56 · 38 · 6 — 40 | 56 · 30 · 14 — 47 | 56 · 24 · 20 — 53 |
+| 7 | 52 · 48 · 0 — 36 | 52 · 46 · 1 — 36 | 52 · 40 · 8 — 41 | 52 · 32 · 16 — 48 | 52 · 25 · 22 — 53 |
+| 8 | 50 · 50 · 0 — 38 | 50 · 49 · 1 — 39 | 50 · 42 · 8 — 43 | 50 · 33 · 16 — 50 | 50 · 27 · 23 — 56 |
+
+Les 5 meilleurs couples (lien + part du monde le plus rare) :
+
+- Suie 8, étranger 6 cas : 50 · 15 · 35, lien 64 (Pressé 93·2·6 ; Soigneux 0·20·80 ; Casanier 81·0·19 ; Scrupuleux 0·33·67 ; Voyageur 78·19·3)
+- Suie 8, étranger 6 places : 50 · 27 · 23, lien 56 (Pressé 93·4·3 ; Soigneux 0·47·53 ; Casanier 81·0·19 ; Scrupuleux 0·63·37 ; Voyageur 78·21·1)
+- Suie 7, étranger 6 places : 52 · 25 · 22, lien 53 (Pressé 94·3·3 ; Soigneux 0·47·53 ; Casanier 82·0·18 ; Scrupuleux 0·63·37 ; Voyageur 86·13·1)
+- Suie 7, étranger 6 cas : 52 · 13 · 34, lien 62 (Pressé 94·1·5 ; Soigneux 0·20·80 ; Casanier 82·0·18 ; Scrupuleux 0·33·67 ; Voyageur 86·12·2)
+- Suie 8, étranger 5 cas : 50 · 30 · 20, lien 54 (Pressé 93·4·3 ; Soigneux 0·53·47 ; Casanier 81·0·19 ; Scrupuleux 0·70·30 ; Voyageur 78·22·1)
+
+### Profil C (selon la distance)
+
+Voyageurs, Suie et monde de 1960 (par partie) :
+
+| Robot | Venus | À l'heure | En retard | Refus choisis (loin · Suie · moral · proche) | Refus subis | Étranger servi (cas · places) | Suie à la fin (min–max) | Essor | Ouverture | Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 28,1 | 20,5 (73 %) | 0,3 | 0,0 (0,0 · 0,0 · 0,0 · 0,0) | 7,3 | 4,4 · 6,2 | 13,1 (3–31) | 100 % | 0 % | 0 % |
+| Soigneux | 28,1 | 21,5 (77 %) | 0,2 | 1,9 (0,0 · 1,9 · 0,0 · 0,0) | 4,4 | 5,2 · 6,8 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Casanier | 28,1 | 19,0 (68 %) | 0,2 | 5,9 (5,9 · 0,0 · 0,0 · 0,0) | 3,0 | 2,8 · 2,8 | 11,0 (2–22) | 99 % | 1 % | 0 % |
+| Scrupuleux | 28,1 | 19,8 (71 %) | 0,1 | 4,6 (0,0 · 1,0 · 3,6 · 0,0) | 3,6 | 5,5 · 7,4 | 0,0 (0–0) | 0 % | 99 % | 1 % |
+| Voyageur | 28,1 | 20,8 (74 %) | 0,2 | 0,7 (0,0 · 0,0 · 0,0 · 0,7) | 6,4 | 7,3 · 11,7 | 12,5 (2–28) | 100 % | 0 % | 0 % |
+
+La variété des voyages :
+
+| Robot | Voyages | 1 jour | 2–3 j | 4–6 j | 7 j et + | Le plus long | lun | mar | mer | jeu | ven | sam | dim | Délai restant à la pose : 0 | 1 | 2–3 | 4 et + |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 20,8 | 53 % | 45 % | 2 % | 0 % | 6 j | 0 % | 14 % | 27 % | 36 % | 18 % | 4 % | 1 % | 21 % | 28 % | 45 % | 7 % |
+| Soigneux | 21,8 | 33 % | 63 % | 4 % | 0 % | 7 j | 0 % | 6 % | 27 % | 34 % | 23 % | 8 % | 2 % | 20 % | 22 % | 49 % | 8 % |
+| Casanier | 19,2 | 46 % | 53 % | 0 % | 0 % | 5 j | 0 % | 11 % | 29 % | 38 % | 20 % | 2 % | 0 % | 22 % | 26 % | 51 % | 1 % |
+| Scrupuleux | 19,9 | 33 % | 62 % | 5 % | 0 % | 7 j | 1 % | 7 % | 26 % | 33 % | 22 % | 10 % | 2 % | 19 % | 23 % | 47 % | 11 % |
+| Voyageur | 21,0 | 42 % | 53 % | 5 % | 0 % | 5 j | 1 % | 10 % | 24 % | 35 % | 20 % | 9 % | 2 % | 19 % | 23 % | 37 % | 20 % |
+
+Les tickets (poses par partie · places occupées) :
+
+| Robot | Messager | Cavalier | Malle-poste | Diligence | Voilier | Bateau à vapeur | Train à vapeur |
+|---|---|---|---|---|---|---|---|
+| Pressé | 1,5 · 100 % | 5,7 · 100 % | 1,1 · 66 % | 5,3 · 53 % | 0,7 · 62 % | 1,1 · 59 % | 6,0 · 37 % |
+| Soigneux | 4,9 · 99 % | 10,7 · 99 % | 1,0 · 81 % | 6,7 · 59 % | 1,4 · 58 % | jamais | jamais |
+| Casanier | 2,9 · 100 % | 5,4 · 100 % | 0,8 · 70 % | 4,0 · 54 % | 0,0 · 29 % | 0,3 · 27 % | 5,5 · 35 % |
+| Scrupuleux | 5,1 · 100 % | 10,7 · 100 % | 0,9 · 83 % | 5,6 · 59 % | 1,6 · 57 % | jamais | jamais |
+| Voyageur | 2,6 · 100 % | 5,5 · 100 % | 1,5 · 74 % | 5,2 · 56 % | 1,4 · 70 % | 1,3 · 64 % | 5,6 · 41 % |
+
+Les choix et les tickets immobilisés (par partie de 9 jours ouverts) :
+
+| Robot | Blocages (dont faute d'argent en caisse) | Attentes voulues | Vrais choix | Jours sans départ | Jours où le guichet déborde | Tickets en route le matin | Tickets libres le matin | Matins sans choix de main |
+|---|---|---|---|---|---|---|---|---|
+| Pressé | 23,5 (5,0) | 0,0 | 10,2 (23 %) | 0,1 | 6,0 | 0,7 | 9,3 | 0,0 |
+| Soigneux | 19,3 (2,0) | 0,0 | 10,9 (27 %) | 0,0 | 4,5 | 1,2 | 8,8 | 0,0 |
+| Casanier | 7,7 (3,2) | 0,0 | 11,0 (41 %) | 0,2 | 1,8 | 0,7 | 9,3 | 0,0 |
+| Scrupuleux | 16,1 (1,8) | 0,0 | 11,0 (30 %) | 0,0 | 4,0 | 1,2 | 8,8 | 0,0 |
+| Voyageur | 17,6 (4,5) | 0,0 | 10,0 (26 %) | 0,1 | 4,3 | 1,1 | 8,9 | 0,1 |
+
+L'argent (F par partie) :
+
+| Robot | Billets | Matin | Frais | Achats | Reste à la fin (min–max) | Propositions payables : ven. 1 | lun. 2 | ven. 2 | lun. 3 | ven. 3 | Moments où rien n'est payable | où tout est payable |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pressé | 85 | 27 | -54 | -51 | 7 (0–33) | 1,4 (15 F) | 0,0 (3 F) | 2,0 (24 F) | 0,1 (6 F) | 2,2 (27 F) | 37 % | 12 % |
+| Soigneux | 87 | 27 | -60 | -39 | 15 (0–48) | 1,3 (14 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,9 (27 F) | 30 % | 37 % |
+| Casanier | 65 | 27 | -44 | -43 | 5 (0–14) | 1,5 (16 F) | 0,0 (3 F) | 1,6 (18 F) | 0,1 (4 F) | 1,8 (21 F) | 39 % | 3 % |
+| Scrupuleux | 79 | 27 | -56 | -36 | 14 (0–49) | 1,1 (12 F) | 0,1 (5 F) | 1,7 (22 F) | 0,5 (11 F) | 1,8 (26 F) | 31 % | 33 % |
+| Voyageur | 107 | 27 | -58 | -69 | 8 (0–32) | 2,2 (27 F) | 0,2 (7 F) | 2,4 (30 F) | 0,2 (7 F) | 2,3 (29 F) | 32 % | 27 % |
+
+### Cascade — Profil C (selon la distance)
+
+Dans chaque case : Essor · Ouverture · Enracinement (les 5 robots ensemble), puis le lien = moyenne de (Pressé en Essor, Voyageur en Ouverture, Soigneux en Enracinement).
+
+Étranger compté par cas (la règle du jeu) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 34 | 60 · 38 · 2 — 36 | 60 · 30 · 10 — 43 | 60 · 18 · 22 — 54 |
+| 4 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 34 | 60 · 38 · 3 — 36 | 60 · 30 · 10 — 43 | 60 · 18 · 22 — 54 |
+| 5 | 58 · 42 · 0 — 34 | 58 · 41 · 0 — 34 | 58 · 38 · 3 — 36 | 58 · 31 · 11 — 43 | 58 · 19 · 23 — 55 |
+| 6 | 58 · 42 · 0 — 33 | 58 · 42 · 0 — 34 | 58 · 39 · 4 — 36 | 58 · 31 · 11 — 43 | 58 · 19 · 23 — 54 |
+| 7 | 54 · 46 · 0 — 34 | 54 · 45 · 1 — 34 | 54 · 40 · 5 — 36 | 54 · 33 · 13 — 43 | 54 · 20 · 26 — 55 |
+| 8 | 52 · 48 · 0 — 34 | 52 · 47 · 1 — 34 | 52 · 42 · 6 — 36 | 52 · 34 · 14 — 44 | 52 · 21 · 27 — 55 |
+
+Étranger compté par places (pas dans le jeu aujourd'hui) :
+
+| Seuil Suie ↓ / seuil étranger → | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 3 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 34 | 60 · 38 · 2 — 35 | 60 · 33 · 7 — 40 | 60 · 28 · 12 — 45 |
+| 4 | 60 · 40 · 0 — 33 | 60 · 40 · 0 — 34 | 60 · 38 · 2 — 35 | 60 · 33 · 7 — 40 | 60 · 28 · 12 — 45 |
+| 5 | 58 · 42 · 0 — 34 | 58 · 41 · 0 — 34 | 58 · 39 · 3 — 36 | 58 · 34 · 8 — 40 | 58 · 29 · 13 — 45 |
+| 6 | 58 · 42 · 0 — 33 | 58 · 42 · 0 — 34 | 58 · 39 · 3 — 35 | 58 · 34 · 8 — 39 | 58 · 29 · 13 — 45 |
+| 7 | 54 · 46 · 0 — 34 | 54 · 45 · 1 — 34 | 54 · 41 · 5 — 36 | 54 · 36 · 10 — 40 | 54 · 31 · 15 — 45 |
+| 8 | 52 · 48 · 0 — 34 | 52 · 47 · 1 — 34 | 52 · 42 · 6 — 36 | 52 · 37 · 11 — 40 | 52 · 32 · 16 — 46 |
+
+Les 5 meilleurs couples (lien + part du monde le plus rare) :
+
+- Suie 8, étranger 6 cas : 52 · 21 · 27, lien 55 (Pressé 89·3·8 ; Soigneux 0·37·63 ; Casanier 83·0·17 ; Scrupuleux 0·54·46 ; Voyageur 87·13·0)
+- Suie 7, étranger 6 cas : 54 · 20 · 26, lien 55 (Pressé 93·2·5 ; Soigneux 0·37·63 ; Casanier 87·0·13 ; Scrupuleux 0·54·46 ; Voyageur 92·8·0)
+- Suie 5, étranger 6 cas : 58 · 19 · 23, lien 55 (Pressé 98·0·1 ; Soigneux 0·37·63 ; Casanier 96·0·4 ; Scrupuleux 0·54·46 ; Voyageur 97·3·0)
+- Suie 6, étranger 6 cas : 58 · 19 · 23, lien 54 (Pressé 97·1·2 ; Soigneux 0·37·63 ; Casanier 94·0·6 ; Scrupuleux 0·54·46 ; Voyageur 97·3·0)
+- Suie 3, étranger 6 cas : 60 · 18 · 22, lien 54 (Pressé 100·0·0 ; Soigneux 0·37·63 ; Casanier 100·0·0 ; Scrupuleux 0·54·46 ; Voyageur 100·0·0)
+
+## Bloc 9 — la cascade : une ligne par réglage (les 5 robots ensemble)
+
+| Réglage | 1 jour | 2–3 j | 4–6 j | 7 j et + | Arrivées sam.–dim. | Poses Messager + Voilier | Poses Train + Vapeur | Blocages (dont faute d'argent) | Vrais choix | Refus choisis | Refus subis | À l'heure | En route le matin | Matins sans choix | Suie à la fin | Reste (F) | Rien de payable | Tout payable | Essor · Ouverture · Enracinement |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Référence (le jeu d'aujourd'hui) | 43 % | 55 % | 2 % | 0 % | 5 % | 17 % | 18 % | 14,8 (3,1) | 8,7 | 2,7 | 5,9 | 67 % | 0,8 | 0,0 | 6,8 | 8 | 36 % | 19 % | 60 · 40 · 0 |
+| Profil C (selon la distance) | 41 % | 55 % | 3 % | 0 % | 8 % | 20 % | 18 % | 16,9 (3,3) | 10,6 | 2,6 | 4,9 | 72 % | 1,0 | 0,0 | 7,3 | 10 | 34 % | 23 % | 60 · 40 · 0 |
+
