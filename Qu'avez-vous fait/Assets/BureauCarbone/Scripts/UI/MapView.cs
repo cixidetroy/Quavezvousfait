@@ -782,12 +782,26 @@ namespace BureauCarbone
             string dest = legs[legs.Count - 1].To;
             var veh = VehicleNode(planned != null ? "Véhicule du trajet " + planned.Id : "Véhicule en route", cur.Card, pos, col);
             var hv = veh.gameObject.AddComponent<TitleHover>();
-            hv.enter = () => { HoverTrip?.Invoke(legs, dest, null); ShowTip(TripTip?.Invoke(legs, null), pos); };
+            // 29 nov. (soir, bloc 1) : le voyageur du guichet ne peut pas y monter : le survol dit pourquoi (le véhicule ne pâlit
+            // pas : il y a toujours quelqu'un au guichet, il resterait pâli toute la journée)
+            string why = null;
+            bool joinable = planned != null && hh != null && hh.Joinable != null && hh.Joinable.Contains(planned);
+            if (planned != null && hh != null && hh.Chosen != null && !joinable)
+            {
+                var k = RouteBuilder.CheckPax(s, hh.Chosen, planned);
+                why = hh.Chosen.Who + " : " + (!k.Ok ? k.Why : "ce trajet ne va pas à " + s.Era.NomVille(hh.Chosen.Ville));
+            }
+            hv.enter = () =>
+            {
+                HoverTrip?.Invoke(legs, dest, null);
+                var tip = TripTip?.Invoke(legs, null);
+                ShowTip(why != null ? why + (string.IsNullOrEmpty(tip) ? "" : "\n" + tip) : tip, pos);
+            };
             hv.exit = () => { HoverTrip?.Invoke(null, null, null); HideTip(); };
             if (planned != null)
             {
-                // 27 nov. : le voyageur choisi peut y monter → un cadre vert autour du véhicule ; un clic l'y fait monter
-                if (hh != null && hh.Joinable != null && hh.Joinable.Contains(planned))
+                // 27 nov. : le voyageur choisi peut y monter → un cadre (doré depuis le 29 nov. soir) autour du véhicule ; un clic l'y fait monter
+                if (joinable)
                 {
                     float b = Reglages.CadreVehiculeEpaisseur;
                     var frame = UIKit.Stretch(UIKit.Node("Cadre vert", veh), -b - 2, -b - 2, -b - 2, -b - 2).gameObject.AddComponent<ShapeGraphic>();
@@ -843,7 +857,7 @@ namespace BureauCarbone
                 var g = UIKit.Stretch(UIKit.Node("Rond", free)).gameObject.AddComponent<ShapeGraphic>();
                 g.viewBox = new Rect(0, 0, 14, 14);
                 g.Circle(new Vector2(7, 7), 6, new Color(1, 1, 1, 0.85f));
-                g.Ring(new Vector2(7, 7), 6, col, 2);
+                g.Ring(new Vector2(7, 7), 6, joinable ? Reglages.Dore : col, joinable ? 2.6f : 2);   // 29 nov. (soir) : libre pour le voyageur choisi → doré
                 g.raycastTarget = true;
                 var route = planned;
                 Pointer.On(free.gameObject).Click = _ => SeatClick?.Invoke(route, null);
@@ -1009,7 +1023,7 @@ namespace BureauCarbone
             s = state; th = theme;
             targetG.Clear();
             if (h.Card == null || s.Phase != Phase.Day || h.Targets == null) return;
-            var col = TypeColor(h.Card.T.type);
+            var col = StateColor(h.Card.T.type);
             var paper = new Color(th.Land.r, th.Land.g, th.Land.b, 1f);
             var hk = h.Hooked;
             if (hk != null)
@@ -1028,15 +1042,15 @@ namespace BureauCarbone
                 if (k <= 0 && !over) continue;
                 float rot = (cities[i].GetHashCode() & 0xff) / 255f * 180f;
                 targetG.Circle(c, over ? 14 : 11, paper);
-                if (over) targetG.Circle(c, 14, Fade(col, 0.2f));
-                targetG.Polyline(PenRound(c, over ? 15 : 12, rot, over ? 1f : k), over ? 3.2f : 2.2f, col);
+                if (over) targetG.Circle(c, 14, Fade(Reglages.Dore, 0.25f));
+                targetG.Polyline(PenRound(c, over ? 15 : 12, rot, over ? 1f : k), over ? 3.4f : 2.6f, Reglages.Dore);
             }
             if (hk != null && hk.IsEdge && !cities.Contains(hk.City))
             {
                 var c = City(s.Era, hk.City);
                 targetG.Circle(c, 14, paper);
                 targetG.Circle(c, 14, Fade(hk.Locked ? th.Muted : col, 0.2f));
-                targetG.Polyline(PenRound(c, 15, 40, 1f), 3.2f, hk.Locked ? th.Muted : col);
+                targetG.Polyline(PenRound(c, 15, 40, 1f), 3.2f, hk.Locked ? th.Muted : Reglages.Dore);
             }
         }
 
@@ -1140,6 +1154,14 @@ namespace BureauCarbone
 
         string ChosenNote(CardFit f, Traveler t) => ChosenNote(s, f, t);
 
+            // 29 nov. (soir, bloc 1) : les tronçons possibles pulsent dans la couleur de leur terrain, avec un halo large et lent
+            float pulse = 0.5f + 0.5f * Mathf.Sin(now * Mathf.PI * 2 / Reglages.PulsePeriode);
+            foreach (var e in h.Targets.SelectMany(x => x.Fit.Path).Where(e => s.EdgeOpen(e)).Distinct())
+            {
+                var pts = EdgePts(s.Era, e);
+                float bw = Reglages.BandeEpaisseur;
+                targetG.Polyline(pts, bw * (1.3f + (Reglages.HaloLarge - 1.3f) * pulse), Fade(col, Reglages.HaloOpacite * (0.35f + 0.65f * pulse)));
+            }
         // ---- 27 nov., bloc 4 : les retours immédiats sur la carte, sur un calque qui n'est jamais redessiné
 
         readonly Dictionary<Route, Vector2> vehPos = new Dictionary<Route, Vector2>();
@@ -1155,6 +1177,15 @@ namespace BureauCarbone
                 var ring = Node("Place allumée", pos.x + 32 + 25 * i, pos.y - 26, 30, 30);
                 ring.SetParent(root, false);
                 var g = UIKit.Stretch(UIKit.Node("Anneau", ring)).gameObject.AddComponent<ShapeGraphic>();
+                // 29 nov. (soir, bloc 1) : les villes où l'on peut poser, en doré (avant : la couleur du terrain) ; sur la carte
+                // illustrée, un ovale à la plume autour de l'étiquette du nom (un rond serait caché dessous)
+                if (Illustre && art != null)
+                {
+                    var o = NameOval(cities[i]);
+                    var pts = PenRound(Vector2.zero, 1, rot, over ? 1f : k).Select(p => c + new Vector2(p.x * o.x, p.y * o.y)).ToList();
+                    targetG.Polyline(pts, over ? 4f : 3f, Reglages.Dore);
+                    continue;
+                }
                 g.viewBox = new Rect(0, 0, 30, 30);
                 g.Ring(new Vector2(15, 15), 13, Gold, 3.5f);
                 g.raycastTarget = false;
@@ -1168,6 +1199,17 @@ namespace BureauCarbone
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.raycastTarget = false;
             UIKit.Stretch(t.rectTransform);
+        // Les demi-axes d'un ovale autour de l'étiquette du nom d'une ville (carte illustrée), calculés depuis le nom.
+        Vector2 NameOval(string city)
+        {
+            bool big = city == "bru";
+            float tw = UIKit.TextWidth(s.Era.NomVille(city), FontLib.Get(FontLib.IMFell), big ? 28 : 24) + 16;
+            return new Vector2(tw / 2 + 12, (big ? 34 : 30) / 2f + 9);
+        }
+
+        // La couleur d'un terrain dans le langage des états : celle des bandes de la carte illustrée (rail prune), sinon la légende.
+        Color StateColor(string type) => Illustre && type == "rail" ? EraTheme.Hex("#5A2A3A") : TypeColor(type);
+
             steps.Add(word.gameObject);
             var seq = root.gameObject.AddComponent<Sequence>();
             seq.steps = steps.ToArray();

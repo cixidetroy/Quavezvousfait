@@ -192,10 +192,11 @@ namespace BureauCarbone
         float t;
         CanvasGroup cg;
 
-        void Start() { cg = gameObject.AddComponent<CanvasGroup>(); cg.blocksRaycasts = false; }
+        void Start() { cg = GetComponent<CanvasGroup>(); if (cg == null) cg = gameObject.AddComponent<CanvasGroup>(); if (cg != null) cg.blocksRaycasts = false; }
 
         void Update()
         {
+            if (cg == null) return;
             t += Time.unscaledDeltaTime;
             if (t > hold) cg.alpha = Mathf.Clamp01(1 - (t - hold) / 0.3f);
             if (t > hold + 0.3f) Destroy(gameObject);

@@ -435,14 +435,26 @@ namespace BureauCarbone
         }
 
         // Le cadre jaune derrière chaque ticket (interface/cadre_ticket.png), 12 px plus large de chaque côté ; il bouge avec lui.
-        void TicketFrame(RectTransform ticket, float k)
+        // 29 nov. (soir, Sophie) : le cadre reste derrière chaque ticket ; celui du ticket tenu s'élargit et s'éclaircit
+        // (RÉGLAGES : Reglages.TicketTenuCadre, TicketTenuLumiere), pour le distinguer d'un ticket au repos.
+        void TicketFrame(RectTransform ticket, float k, bool held = false)
         {
             var a = MelissaArt.Illustre("interface/cadre_ticket");
             if (a == null) return;
-            float m = IlTicketFrame / Mathf.Max(0.01f, k), w = TicketW + 2 * m, h = w * a.Src.height / a.Src.width;
+            float m = IlTicketFrame * (held ? Reglages.TicketTenuCadre : 1f) / Mathf.Max(0.01f, k), w = TicketW + 2 * m, h = w * a.Src.height / a.Src.width;
             var img = MelissaArt.Image(ticket, a, -m, (TicketH - h) / 2, w, h, "Cadre du ticket");
             img.raycastTarget = false;
             img.transform.SetAsFirstSibling();
+            if (held && Reglages.TicketTenuLumiere > 0)
+            {
+                // une lueur dorée : le même cadre, un peu plus grand, derrière lui
+                float g = 7f / Mathf.Max(0.01f, k), gw = w + 2 * g, gh = gw * a.Src.height / a.Src.width;
+                var glow = MelissaArt.Image(ticket, a, -m - g, (TicketH - gh) / 2, gw, gh, "Lueur du ticket tenu");
+                var d = Reglages.Dore;
+                glow.color = new Color(Mathf.Min(1, d.r * 1.25f), Mathf.Min(1, d.g * 1.25f), Mathf.Min(1, d.b * 1.6f), Reglages.TicketTenuLumiere);
+                glow.raycastTarget = false;
+                glow.transform.SetAsFirstSibling();
+            }
         }
 
         // La pioche, sous les tickets (bloc 4 de l'écran final) : une pile de 6 dos de ticket en diagonale, chacun décalé de
@@ -565,7 +577,7 @@ namespace BureauCarbone
             // le matin, guichet fermé (28 nov.) : pas de portraits ; le casier remplace la fenêtre et les pancartes
             bool closed = Choosing;
             if (!closed)
-                for (int i = 0; i < n; i++) IlBust(row[i], xs[i], row[i] == reading && litLayer != null ? litLayer : faces);
+                for (int i = 0; i < n; i++) IlBust(row[i], xs[i], row[i] == reading && litLayer != null ? litLayer : faces, row[i] == sel && !letterOpen);
             IlDesk(room);
             // 29 nov. (Sophie) : quand des trajets sont posés, la montre est le bouton « Embarquer les passagers » (IlBoardAllButton)
             if (closed || !BoardWatch) Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
@@ -586,13 +598,15 @@ namespace BureauCarbone
         }
 
         // Le voyageur en buste, centré sur sa place ; un clic le choisit (comme son bordereau).
-        void IlBust(Traveler t, float cx, Transform parent)
+        void IlBust(Traveler t, float cx, Transform parent, bool selected = false)
         {
             var a = Face(t);
             float bottom = IlWall.yMax;
             var r = Fit(a, cx - IlBustW / 2, bottom - IlBustH, IlBustW, IlBustH, 0.5f, 1f);
             var face = DrawAt(parent, a, r, "Portrait de " + t.Who);
             face.raycastTarget = true;
+            // 29 nov. (soir, bloc 1) : le voyageur choisi a un liseré doré autour de sa silhouette (comme son bordereau)
+            if (selected) { var o = face.gameObject.AddComponent<Outline>(); o.effectColor = Reglages.Dore; o.effectDistance = new Vector2(2.5f, -2.5f); var o2 = face.gameObject.AddComponent<Outline>(); o2.effectColor = Reglages.Dore; o2.effectDistance = new Vector2(-2.5f, 2.5f); }
             var fh = face.gameObject.AddComponent<TitleHover>();
             fh.enter = () => { if (s == null || ghost != null || hold.Card != null || hold.Pax != null) return; hoverPax = t; RenderMap(); RenderCash(); };
             fh.exit = () => { if (hoverPax != t) return; hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); } };
@@ -614,7 +628,8 @@ namespace BureauCarbone
 
             var shadow = UIKit.Rect(box, "Ombre", new Color(0, 0, 0, 0));
             UIKit.Stretch(shadow.rectTransform, 2, 10, -6, -14);
-            if (selected) UIKit.Stretch(UIKit.Rect(box, "Liseré", CityRing).rectTransform, -3, -3, -3, -3);
+            // 29 nov. (soir, bloc 1) : le voyageur choisi, en doré (avant : bleu)
+            if (selected) UIKit.Stretch(UIKit.Rect(box, "Liseré", Reglages.Dore).rectTransform, -4, -4, -4, -4);
             UIKit.Stretch(UIKit.Rect(box, "Zone", Color.clear, true).rectTransform);
             if (slipArt != null) UIKit.Stretch(MelissaArt.Image(box, slipArt, 0, 0, w, h, "Bordereau dessiné").rectTransform);
             else

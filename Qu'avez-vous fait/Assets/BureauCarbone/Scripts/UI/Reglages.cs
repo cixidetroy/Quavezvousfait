@@ -57,8 +57,28 @@ namespace BureauCarbone
         // RÉGLAGE : le liseré d'état autour du médaillon : à l'heure, en retard (ou pas jusqu'à sa ville)
         public static readonly Color MedaillonALHeure = new Color(0.20f, 0.55f, 0.25f);
         public static readonly Color MedaillonEnRetard = new Color(0.75f, 0.15f, 0.12f);
-        // RÉGLAGE : la couleur de ce cadre
-        public static readonly Color CadreVehicule = EraTheme.Hex("#4E8A3A");
+        // RÉGLAGE : la couleur de ce cadre (29 nov. soir : doré, comme tout ce qu'on tient et où on peut le poser ; avant : vert #4E8A3A)
+        public static readonly Color CadreVehicule = EraTheme.Hex("#D9A21E");
+
+        // ---- 29 nov. (soir) : poser les trajets et les voyageurs, bloc 1 : le langage des états (seulement pendant une action)
+        // RÉGLAGE : le doré (ce que je tiens, et où je peux le poser : villes, sièges libres, véhicules où le voyageur peut monter)
+        public static readonly Color Dore = EraTheme.Hex("#D9A21E");
+        // RÉGLAGE : les tronçons possibles pour le ticket tenu pulsent dans la couleur de leur terrain : une pulsation en tant de secondes,
+        // un halo de tant de fois l'épaisseur de la bande (au plus large), et son opacité au plus fort
+        public const float PulsePeriode = 1.6f;
+        public const float HaloLarge = 2.4f;
+        public const float HaloOpacite = 0.35f;
+        // RÉGLAGE : le ticket tenu : son cadre jaune s'élargit de tant et s'éclaircit de tant (0 : pareil qu'au repos)
+        public const float TicketTenuCadre = 1.7f;
+        public const float TicketTenuLumiere = 0.45f;
+
+        // ---- 29 nov. (soir), bloc 2 : les demandes sur la carte
+        // RÉGLAGE : le diamètre du médaillon d'une demande, posé près de sa ville de destination (repère de la carte)
+        public const float MedaillonDemande = 52f;
+        // RÉGLAGE : un voyageur déjà réservé : son médaillon pâlit jusqu'à cette opacité
+        public const float MedaillonReserve = 0.55f;
+        // RÉGLAGE : la taille de la date écrite sous le médaillon (repère de la carte : environ deux tiers à l'écran)
+        public const int DemandeDateTaille = 22;
 
         // ---- bloc 2 : prévisualiser les conséquences
 

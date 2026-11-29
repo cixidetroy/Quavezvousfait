@@ -68,7 +68,13 @@ namespace BureauCarbone
                 text = "arrive " + s.Era.Weekday(o.Arrival) + (o.OnTime ? "" : " · en retard");
                 ink = o.OnTime ? StatAmeliore : DueRed;
             }
-            else if (!o.Ok && c.Seats < t.Places) { DimTicket(ticket, Reglages.TicketImpossibleOpacite); return; }
+            else if (!o.Ok && c.Seats < t.Places)
+            {
+                // 29 nov. (soir, bloc 1) : pâli, et la raison en mots
+                DimTicket(ticket, Reglages.TicketImpossibleOpacite);
+                text = c.Seats + (c.Seats > 1 ? " places" : " place") + " : il en faut " + t.Places;
+                ink = Reglages.TicketImpossibleRaison;
+            }
             else if (!o.Ok && o.Why != null && o.Why.ToLowerInvariant().Contains("assez d’argent"))
             {
                 text = "pas assez d’argent";

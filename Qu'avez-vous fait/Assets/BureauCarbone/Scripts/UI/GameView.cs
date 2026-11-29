@@ -1386,7 +1386,7 @@ namespace BureauCarbone
                 var offer = OfferOf(c);
                 var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, offer == null && (used || poor), offer != null ? null : used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
                 rt.localScale = Vector3.one * k;
-                if (Ill) TicketFrame(rt, k);
+                if (Ill) TicketFrame(rt, k, sel);   // 29 nov. (soir) : le ticket tenu a un cadre plus large et plus lumineux
                 // 29 nov. (bloc 5) : en 1840 illustré, « arrive mercredi » (vert) ou « … · en retard » (rouge), sinon rien
                 if (offer != null && Ill) ArrivalOnTicket(rt, c, offer);
                 else if (offer != null) TicketNote(rt, offer, selCard == null);
