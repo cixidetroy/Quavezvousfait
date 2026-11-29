@@ -59,7 +59,7 @@ namespace BureauCarbone
         void ShowSkipButton()
         {
             HideSkipButton();
-            if (Instant) return;
+            if (Instant || !Reglages.BoutonPasserNuit) return;   // 29 nov. (soir, Sophie : redondant ; un clic passe déjà)
             skipButton = UIKit.Place(UIKit.Node("Passer la nuit", board), MapX + MapW - 196, MapY + MapH - 54, 180, 40);
             UIKit.Stretch(UIKit.Rect(skipButton, "Ombre", new Color(0, 0, 0, 0.2f)).rectTransform, 3, 4, -3, -4);
             UIKit.Stretch(UIKit.Rect(skipButton, "Bord", Ink, true).rectTransform);
@@ -218,7 +218,7 @@ namespace BureauCarbone
 
         IEnumerator NightBilanFx(List<LogEntry> fresh)
         {
-            if (Instant || skipNight || snap == null) yield break;
+            if (Instant || skipNight || snap == null || !Reglages.BilanNuit) yield break;   // 29 nov. (soir, Sophie : « ce post-it est inutile »)
             int billets = Since(Caisse.Billets), frais = Since(Caisse.Frais), bonus = Since(Caisse.Bonus);
             var refused = s.Outcomes.Where(kv => kv.Value == Issue.Refuse && !snap.Refused.Contains(kv.Key))
                 .Select(kv => (who: s.Era.cas.FirstOrDefault(c => c.cle == kv.Key)?.qui ?? kv.Key, declined: s.Declined.Contains(kv.Key))).ToList();

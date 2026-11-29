@@ -100,7 +100,13 @@ namespace BureauCarbone
             var inter = FontLib.Get(FontLib.Inter);
             foreach (var g in s.Waiting.Concat(red != null && !s.Waiting.Contains(red) ? new[] { red } : new Traveler[0]).GroupBy(t => t.Delai))
             {
-                if (!dayC.TryGetValue(g.Key, out var c)) continue;
+                // 29 nov. (soir, Sophie : « ceux qui doivent arriver dimanche n'ont pas de fanion ») : un samedi ou un dimanche, juste après le vendredi
+                if (!dayC.TryGetValue(g.Key, out var c))
+                {
+                    int prev = dayC.Keys.Where(k => k < g.Key && k >= g.Key - 2).DefaultIfEmpty(-1).Max();
+                    if (prev < 0) continue;
+                    c = dayC[prev] + new Vector2(18 + (g.Key - prev) * 14, 0);
+                }
                 bool hot = red != null && red.Delai == g.Key;
                 float fw = hot ? Reglages.FanionJourChoisi : Reglages.FanionJourLarge, fh = fw * 0.66f, mast = fh + 6;
                 var node = UIKit.Place(UIKit.Node("Fanion du jour " + g.Key + (hot ? " (choisi)" : ""), root), c.x - 2, rowY, fw + 6, mast + 3);

@@ -115,6 +115,13 @@ namespace BureauCarbone
         public const float FanionJourChoisi = 34f;
         // RÉGLAGE : le registre de 1840 illustré est la galerie des voyageurs arrivés (portrait, bulle « ? » à cliquer) ; false : l'ancien registre de comptes
         public static bool RegistrePortraits = true;
+        // RÉGLAGE : le petit résumé de la nuit (post-it) et le bouton « Passer la nuit » (un clic passe déjà les animations)
+        public static bool BilanNuit = false;
+        public static bool BoutonPasserNuit = false;
+        // RÉGLAGE (30 nov.) : le talon des billets en trois cases (places, vitesse, fumée : un pictogramme et un chiffre) ; false : silhouettes et chevrons
+        public static bool TalonCases = true;
+        // RÉGLAGE (30 nov.) : le registre ouvert sur une double page (maquette ref_arrivees_soir) : tout seul chaque soir d'arrivées, et à l'encrier
+        public static bool LivreArrivees = true;
 
         // ---- bloc 2 : prévisualiser les conséquences
 

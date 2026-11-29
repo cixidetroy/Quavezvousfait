@@ -83,6 +83,7 @@ namespace BureauCarbone
 
             // en bas : « Ouvrir le guichet », actif seulement quand la main est complète
             float bw = r.width - 2 * pad - 20, bh = 50, by = r.height - bh - 10;
+            if (Ill) return;   // 29 nov. (soir, Sophie) : « Ouvrir le guichet » est le bouton du bout du comptoir (IlEndTurn)
             var btn = UIKit.Place(UIKit.Node("Ouvrir le guichet", root), (r.width - bw) / 2, by, bw, bh);
             UIKit.Stretch(UIKit.Rect(btn, "Zone", Color.clear, true).rectTransform);
             var pill = MelissaArt.Illustre("interface/boutons/pastille");
@@ -223,6 +224,7 @@ namespace BureauCarbone
                 if (chosen == 0)
                 {
                     var rh = Hover.On(rt);
+                    rh.toFront = true;   // 30 nov. : le billet survolé passe devant
                     rh.tip = tipText;
                     // 28 nov. (soir) : la pièce porte-bonheur, une fois par matin : ce ticket repart, un autre est tiré
                     if (s.ObjectReady(Objet.Piece))
@@ -236,6 +238,7 @@ namespace BureauCarbone
                 }
                 var hv = Hover.On(rt);
                 hv.tip = tipText;
+                hv.toFront = true;
                 hv.offset = new Vector2(-10, 0);
                 hv.scale = 1.04f;
                 var back = e.Last(x => !s.AtRandom.Contains(x));

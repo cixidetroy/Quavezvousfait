@@ -429,6 +429,7 @@ namespace BureauCarbone
             s = state; th = theme; hh = h;
             HideTip();   // le véhicule survolé va être refait : son étiquette part avec lui
             vehPos.Clear();
+            vehSpots.Clear();
             var era = s.Era;
             foreach (var g in new[] { baseG, edgeG, routeG, litG, targetG, cityG, tripG }) g.Clear();
             foreach (var st in strips.Values) st?.Clear();
@@ -519,7 +520,7 @@ namespace BureauCarbone
                     (Behind(l.Edge) ? routeBackG : routeG).Polyline(pts, 2.6f, dim ? Fade(th.Ink, 0.3f) : th.Ink, 6, 4);
                 }
                 LegVehicles(r, lanes, col, dim);
-                Convoy(r.Legs, r.Pax, Along(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), Illustre ? Reglages.VehiculePlace : 0.3f),
+                Convoy(r.Legs, r.Pax, FreeVehicleSpot(Offset(LegPts(era, r.Legs[0]), lanes.TryGetValue(r.Legs[0], out var l0) ? l0 : 0), Illustre ? Reglages.VehiculePlace : 0.3f),
                     r.Legs[0], col, dim, r, RouteBuilder.Seats(r, 0), r.Legs[0].Seats);   // 29 nov. (soir) : Leg.Seats compte le Billet de groupe
             }
 
@@ -955,7 +956,7 @@ namespace BureauCarbone
                 var l = r.Legs[i];
                 if (l.Card == r.Legs[i - 1].Card) continue;   // le même ticket sur plusieurs tronçons (hors 1840) : un seul véhicule
                 var pts = Offset(LegPts(s.Era, l), lanes.TryGetValue(l, out var lane) ? lane : 0);
-                var pos = Along(pts, 0.5f);
+                var pos = FreeVehicleSpot(pts, 0.5f);   // 29 nov. (soir) : jamais sous un autre véhicule
                 var veh = VehicleNode("Véhicule " + (i + 1) + " du trajet " + r.Id, l.Card, pos, col);
                 var legs = r.Legs;
                 string dest = legs[legs.Count - 1].To;
@@ -1431,6 +1432,22 @@ namespace BureauCarbone
         readonly Dictionary<Route, Vector2> vehPos = new Dictionary<Route, Vector2>();
         public bool VehiclePos(Route r, out Vector2 p) => vehPos.TryGetValue(r, out p);   // 29 nov. (soir) : pour la fiche du trajet
 
+        // 29 nov. (soir, Sophie : « un transport était coincé sous un autre ») : chaque véhicule posé prend une place libre le long de
+        // son tronçon (au milieu, puis un peu avant, un peu après…), jamais sur un autre ; faute de place, juste au-dessus.
+        readonly List<Vector2> vehSpots = new List<Vector2>();
+        Vector2 FreeVehicleSpot(List<Vector2> pts, float pref)
+        {
+            float min = 42 * (Illustre ? Reglages.VehiculeCarte : 1f) * 0.8f;
+            foreach (var f in new[] { pref, pref - 0.2f, pref + 0.2f, pref - 0.34f, pref + 0.34f })
+            {
+                var p = Along(pts, Mathf.Clamp(f, 0.12f, 0.88f));
+                if (vehSpots.All(q => Vector2.Distance(p, q) >= min)) { vehSpots.Add(p); return p; }
+            }
+            var up = Along(pts, pref) + new Vector2(0, -min * (1 + vehSpots.Count(q => Vector2.Distance(q, Along(pts, pref)) < min * 2)));
+            vehSpots.Add(up);
+            return up;
+        }
+
         // Véhicule plein : un anneau doré s'allume sur chaque médaillon, l'un après l'autre, puis « Complet ! » à la main.
         public void FullFx(Route r)
         {
@@ -1725,6 +1742,8 @@ namespace BureauCarbone
                 }
                 bool focus = n.bg == FocusMark, spot = n.name == spotName;
                 if (spot) { size = Mathf.RoundToInt(size * Reglages.NomVilleSurvol); tw = UIKit.TextWidth(n.name, font, size) + 20; th2 *= Reglages.NomVilleSurvol; }   // 29 nov. (soir) : bien plus grand
+                // 29 nov. (soir) : l'étiquette (agrandie au survol) reste dans le cadre de la carte
+                at = new Vector2(Mathf.Clamp(at.x, tw / 2 + 6, W - tw / 2 - 6), Mathf.Clamp(at.y, th2 / 2 + 6, H - th2 / 2 - 6));
                 var g = UIKit.Shape(nameText, "Étiquette de " + n.name, at.x - tw / 2, at.y - th2 / 2, tw, th2, new Rect(0, 0, tw, th2));
                 var pts = new List<Vector2>();
                 RoundRect(pts, 1.5f, 1.5f, tw - 3, th2 - 3, 6);

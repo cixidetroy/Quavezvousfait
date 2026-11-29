@@ -166,7 +166,7 @@ namespace BureauCarbone.Tests
             Assert.IsNotNull(v.FindByName("Semainier"), "le semainier");
             Assert.IsNotNull(v.FindByName("Pastille du nombre"), "la pioche et son nombre");
             Assert.IsNotNull(v.FindByName("Vitres"), "la vue, dans la fenêtre");
-            Assert.IsNotNull(v.FindByName("Fin de la journée"), "le bouton « Finir la journée »");
+            Assert.IsTrue(v.FindByName("Fin de la journée") != null || v.FindByName("Ouvrir le guichet") != null, "le bouton du bout du comptoir (« Ouvrir le guichet » le matin, 30 nov.)");
             Assert.IsNull(v.FindByName("Défausse"), "la défausse n'est plus affichée");
             Shot("illustre-1-journee");
 
@@ -431,7 +431,7 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             Assert.IsNotNull(v.FindByName("Imposé par la Suie"), "le grand nuage sur le ticket imposé");
-            if (smoky != null) Assert.IsNotNull(v.FindByName("Fumée 1"), "un nuage par point de fumée");
+            if (smoky != null) Assert.IsNotNull(v.FindByName("Picto fumée") ?? v.FindByName("Fumée"), "la case fumée du talon (30 nov.)");
             Shots("lisible-3-suie-et-fumee");
 
             var better = DayFlow.MakeCard(s, "diligence");

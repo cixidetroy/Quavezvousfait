@@ -688,7 +688,7 @@
                                             "cle":  "telegraphe",
                                             "nom":  "Télégraphe",
                                             "effet":  "rappel",
-                                            "texte":  "Un véhicule en route revient tout de suite : son ticket entre dans ta main. Le voyage continue.",
+                                            "texte":  "Un ticket en route revient dans ta main.",
                                             "cout":  0,
                                             "comptoir":  3,
                                             "rarete":  "commune",

@@ -98,15 +98,18 @@ namespace BureauCarbone
             card.pivot = new Vector2(0, 1);
             card.anchoredPosition = new Vector2(x, y);
             card.sizeDelta = new Vector2(w, h);
-            UIKit.Stretch(UIKit.Rect(card, "Ombre", new Color(0, 0, 0, 0.22f)).rectTransform, 4, 5, -4, -5);
-            UIKit.Stretch(UIKit.Rect(card, "Bord", Ink, true).rectTransform);
-            UIKit.Stretch(UIKit.Rect(card, "Papier", LetterPaper).rectTransform, 2, 2, 2, 2);
+            // 29 nov. (soir, Sophie : « pas très beau ») : un papier crème comme les lettres, bord brun fin, un peu penché
+            card.localEulerAngles = new Vector3(0, 0, -1.2f);
+            UIKit.Stretch(UIKit.Rect(card, "Ombre", new Color(0, 0, 0, 0.16f)).rectTransform, 6, 8, -6, -8);
+            UIKit.Stretch(UIKit.Rect(card, "Bord", LetterInk, true).rectTransform);
+            UIKit.Stretch(UIKit.Rect(card, "Papier", LetterPaper).rectTransform, 1.5f, 1.5f, 1.5f, 1.5f);
+            UIKit.Place(UIKit.Rect(card, "Filet", new Color(LetterInk.r, LetterInk.g, LetterInk.b, 0.35f)).rectTransform, pad, 50, w - 2 * pad, 1.2f);
 
             float cy = pad;
-            var t1 = UIKit.LabelAt(card, title, Title, 30, Ink, pad, cy - 4, w - 2 * pad, 36, TextAnchor.MiddleLeft);
+            var t1 = UIKit.LabelAt(card, title, Title, 32, LetterInk, pad, cy - 4, w - 2 * pad, 36, TextAnchor.MiddleLeft);
             t1.horizontalOverflow = HorizontalWrapMode.Overflow;
             cy += 34;
-            UIKit.LabelAt(card, path, font, 21, Ink, pad, cy, w - 2 * pad, 26, TextAnchor.MiddleLeft);
+            UIKit.LabelAt(card, path, Hand, 26, LetterInk, pad, cy - 2, w - 2 * pad, 30, TextAnchor.MiddleLeft);
             cy += 28 + 10;
 
             // les sièges du premier tronçon, en grand
@@ -150,12 +153,20 @@ namespace BureauCarbone
             }
             cy += 12;
             var rr = r;
-            UIKit.MakeButton(card, "rendre le dernier ticket", pad, cy, 250, 36, th, () =>
+            // le bouton : une petite pastille bleu nuit, comme « Finir la journée »
+            var bt = UIKit.Place(UIKit.Node("Rendre le dernier ticket", card), pad, cy, 260, 38);
+            var pg = UIKit.Shape(bt, "Pastille", 0, 0, 260, 38, new Rect(0, 0, 260, 38));
+            RoundBox(pg, 1, 1, 258, 36, 17, Navy, 2);
+            pg.raycastTarget = true;
+            UIKit.Stretch(UIKit.Label(bt, "rendre le dernier ticket", Title, 24, Cream, TextAnchor.MiddleCenter).rectTransform);
+            var bh2 = Hover.On(bt);
+            bh2.scale = 1.05f;
+            bh2.onClick = () =>
             {
                 if (!Playing || !s.Routes.Contains(rr)) return;
                 CloseTripCard();
                 Apply(RouteBuilder.Cut(s, rr, rr.Legs.Count - 1));
-            }, true, 20, 3);
+            };
         }
     }
 }

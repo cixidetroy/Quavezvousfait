@@ -2064,8 +2064,9 @@ namespace BureauCarbone
             if (hold.Card != null && map != null && s != null) map.DrawTargets(s, th, hold, Time.unscaledTime);
             // 29 nov. (soir, bloc 3) : le fil rouge vers la ville du voyageur choisi (ou survolé), tant qu'on ne tient rien
             if (map != null && s != null)
-                map.DrawThread(s, s.Phase == Phase.Day && !Choosing && hold.Card == null && ghost == null && !nightFlow
-                    ? (letterOpen ? Reading : hoverPax ?? Chosen) : null, Time.unscaledTime);
+                // (29 nov. soir, Sophie : au survol d'un perso, n'importe quand, son chemin s'anime ; sinon le voyageur cliqué)
+                map.DrawThread(s, s.Phase != Phase.Day || nightFlow || ghost != null ? null
+                    : hoverPax ?? (!Choosing && hold.Card == null ? (letterOpen ? Reading : Chosen) : null), Time.unscaledTime);
             TickTripCard();
             TickVoidClick();
             TickLift();
@@ -3083,7 +3084,15 @@ namespace BureauCarbone
             hold.Glow = null;
             map.Render(s, th, hold);
             RenderEndTurn();
-            if (!carnetShown)
+            // 30 nov. (Sophie) : chaque soir où quelqu'un arrive, le registre s'ouvre sur les arrivées du soir ; la nuit reprend à sa fermeture
+            if (Ill && Reglages.LivreArrivees && !Instant)
+            {
+                carnetShown = true;
+                foreach (var e in fresh) e.Read = true;
+                OpenArrivalBook(fresh, true);
+                while (modal != null) yield return null;
+            }
+            else if (!carnetShown)
             {
                 carnetShown = true;
                 OpenCarnet();
@@ -3185,6 +3194,7 @@ namespace BureauCarbone
         void RenderRegistre()
         {
             CloseModal();
+            if (Ill && Reglages.LivreArrivees) { OpenArrivalBook(s.Carnet.Where(e => e.Shown).OrderBy(e => e.Day).ToList(), false); return; }   // 30 nov. : le livre, toutes les arrivées
             if (Ill && Reglages.RegistrePortraits) { RenderRegistrePortraits(); return; }   // 29 nov. (soir) : la galerie des voyageurs arrivés
             // 1960 : le registre ouvert dessiné du monde ; ses pages ont des marges (pad plus grand), le jeu écrit dessus
             var regArt = Desk("registre_ouvert");

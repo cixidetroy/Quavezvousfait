@@ -34,7 +34,8 @@ namespace BureauCarbone
             var bg = MelissaArt.Illustre(monday ? "interface/lundi/fond_lundi" : "interface/vendredi/etabli");
             if (bg != null) DrawAt(root, bg, new Rect(0, 0, SW, SH), "Dessin du fond");
             else UIKit.LabelAt(root, monday ? "interface/lundi/fond_lundi.png" : "interface/vendredi/etabli.png", Ui, 11, new Color(1, 1, 1, 0.45f), 8, SH - 18, 400, 16);
-            EveningChoiceView.Header(root, Cap(s.Era.Date(s.Day)), monday ? "Lundi · le monde change" : "Vendredi · l’agence change");
+            // 29 nov. (soir, Sophie : « lundi : trop de texte ») : plus de date en petit au-dessus du titre
+            EveningChoiceView.Header(root, "", monday ? "Lundi · le monde change" : "Vendredi · l’agence change");
 
             // la caisse, en haut à droite
             var cash = UIKit.Place(UIKit.Node("Caisse", root), SW - 330, 96, 280, 70);
@@ -60,7 +61,7 @@ namespace BureauCarbone
             // en bas : le deck, la sortie
             UIKit.Place(UIKit.Rect(root, "Bande", new Color(0, 0, 0, 0.55f)).rectTransform, -20, 772, SW + 40, 160);
             EveningChoiceView.DeckButton(root, s.Deck.Count, OpenDeck);
-            if (s.Purchases.Count > 0)
+            if (s.Purchases.Count > 0 && !Ill)   // 29 nov. (soir) : plus de ligne « Au registre » en 1840 illustré
                 UIKit.LabelAt(root, "Au registre : " + string.Join(" · ", s.Purchases.Skip(System.Math.Max(0, s.Purchases.Count - 4)).Select(p => p.name + " −" + p.price + " F")),
                     Hand, 24, Cream, 210, 790, 1060, 66, TextAnchor.MiddleLeft, FontStyle.Bold);
             string exit = monday ? "Ouvrir la semaine" : s.NextOpenDay(s.Day) > 0 ? "Fermer l’atelier" : "Fin de l’époque";
@@ -96,7 +97,9 @@ namespace BureauCarbone
                 default: ArtOrLabel(card, MelissaArt.Illustre("interface/vendredi/ramoneur") != null ? "interface/vendredi/ramoneur" : "interface/icones/suie", pic, "Le ramoneur"); break;   // 29 nov. (soir) : le dessin du ramoneur
             }
             UIKit.LabelAt(card, p.Name, Title, 38, Ink, 16, 228, w - 32, 46, TextAnchor.MiddleCenter);
-            var tx = UIKit.LabelAt(card, p.Text, Hand, 27, Ink, 22, 276, w - 44, 104, TextAnchor.UpperCenter, HandStyle);
+            // 29 nov. (soir, Sophie : « lundi : trop de texte ») : une ligne dit seulement son terrain et sa longueur
+            string say = p.Kind == Proposal.Ligne ? Cap(p.Text.Replace(" Elle s’ouvre tout de suite.", "")) : p.Text;
+            var tx = UIKit.LabelAt(card, say, Hand, 27, Ink, 22, 276, w - 44, 104, TextAnchor.UpperCenter, HandStyle);
             tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 16; tx.resizeTextMaxSize = 27;
             // le prix, sur une étiquette penchée
             var tag = UIKit.Place(UIKit.Node("Prix", card), w - 104, -12, 96, 48);

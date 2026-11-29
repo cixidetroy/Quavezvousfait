@@ -16,15 +16,83 @@ namespace BureauCarbone
         static readonly Color StatAmeliore = EraTheme.Hex("#2E7D32");
         const string SuieIcon = "interface/icones/suie";
 
-        // info : le talon (case de gauche) ; pic : l'illustration (la partie droite du ticket), en repère du ticket.
+        // 30 nov. (Sophie, « le talon des billets ») : trois cases fixes sur le talon, de haut en bas — places, vitesse, fumée —
+        // chacune un pictogramme à gauche et un chiffre à droite, à l'encre brune ; un filet fin entre les cases. La fumée à zéro
+        // garde sa case : nuage pâli et « — ». Une valeur modifiée par un objet ou une amélioration est dorée. Le prix reste la
+        // pièce en haut à droite. (Reglages.TalonCases : false pour revenir aux silhouettes et chevrons.)
         void TicketStats(RectTransform rt, Card c, Rect info, Rect pic, float w)
+        {
+            CostCoin(rt, c.Cost, c.Mods.Contains(Mod.Cout), w);
+            if (!Reglages.TalonCases) { TicketStatsOld(rt, c, info, pic, w); return; }
+            var talon = UIKit.Shape(rt, "Talon", info.x, info.y, info.width, info.height, new Rect(0, 0, info.width, info.height));
+            talon.raycastTarget = false;
+            float pad = info.height * 0.05f, ch = (info.height - 2 * pad) / 3f;
+            var ink = TalonInk;
+            for (int k = 1; k < 3; k++)
+                talon.Line(new Vector2(info.width * 0.08f, pad + k * ch), new Vector2(info.width * 0.92f, pad + k * ch), 1.4f, new Color(0, 0, 0, 0.22f));
+            bool seatsUp = c.Mods.Contains(Mod.Places) || c.DaySeats > 0, speedUp = c.Mods.Contains(Mod.Vitesse) || c.DaySpeed > 0;
+            TalonCase(rt, talon, info, new Rect(0, pad, info.width, ch), 0, c.Seats.ToString(), seatsUp ? Reglages.Dore : ink, true);
+            TalonCase(rt, talon, info, new Rect(0, pad + ch, info.width, ch), 1, c.Speed.ToString(), speedUp ? Reglages.Dore : ink, true);
+            TalonCase(rt, talon, info, new Rect(0, pad + 2 * ch, info.width, ch), 2, c.Smoke > 0 ? c.Smoke.ToString() : "—", ink, c.Smoke > 0);
+        }
+
+        static readonly Color TalonInk = EraTheme.Hex("#2B211B");   // l'encre des pictogrammes
+
+        // Une case : le pictogramme (0 places, 1 vitesse, 2 fumée) dans la moitié gauche, le chiffre dans la droite.
+        void TalonCase(RectTransform rt, ShapeGraphic g, Rect info, Rect cell, int kind, string value, Color ink, bool strong)
+        {
+            float s = Mathf.Min(cell.height * 0.78f, cell.width * 0.42f);
+            float px = cell.x + cell.width * 0.27f - s / 2, py = cell.y + (cell.height - s) / 2;
+            var faded = new Color(TalonInk.r, TalonInk.g, TalonInk.b, 0.35f);
+            // 30 nov. : les pictogrammes de Sophie (interface/icones/picto_*.png) ; mes dessins seulement s'ils manquent
+            var picto = MelissaArt.Illustre("interface/icones/" + (kind == 0 ? "picto_places" : kind == 1 ? "picto_vitesse" : "picto_fumee"));
+            if (picto != null)
+            {
+                var img = DrawAt(rt, picto, Fit(picto, info.x + px, info.y + py, s, s), "Picto " + (kind == 0 ? "places" : kind == 1 ? "vitesse" : "fumée"));
+                img.raycastTarget = false;
+                if (!strong) img.color = new Color(1, 1, 1, 0.35f);
+            }
+            else switch (kind)
+            {
+                case 0: Silhouette(g, px + s * 0.18f, py + s * 0.04f, s * 0.64f, s * 0.92f, TalonInk); break;
+                case 1: SpeedArrow(g, px, py, s, TalonInk); break;
+                default: SootCloud(g, px, py, s, strong ? TalonInk : faded, strong); break;
+            }
+            var t = UIKit.LabelAt(rt, value, FontLib.Get(FontLib.Inter), Mathf.RoundToInt(cell.height * 0.7f), strong ? ink : faded,   // un « 1 » à drapeau, qui ne se lit pas « l »
+                info.x + cell.x + cell.width * 0.5f, info.y + cell.y, cell.width * 0.46f, cell.height, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.name = kind == 0 ? "Places" : kind == 1 ? "Vitesse" : "Fumée";
+            t.raycastTarget = false;
+        }
+
+        // La vitesse : une flèche vers la droite, trois traits de vitesse derrière.
+        static void SpeedArrow(ShapeGraphic g, float x, float y, float s, Color ink)
+        {
+            float cy = y + s / 2, st = Mathf.Max(2.2f, s * 0.11f);
+            g.Line(new Vector2(x + s * 0.34f, cy), new Vector2(x + s * 0.78f, cy), st, ink);
+            g.Polygon(new[] { new Vector2(x + s * 0.98f, cy), new Vector2(x + s * 0.66f, cy - s * 0.24f), new Vector2(x + s * 0.66f, cy + s * 0.24f) }, ink);
+            g.Line(new Vector2(x + s * 0.04f, cy - s * 0.22f), new Vector2(x + s * 0.26f, cy - s * 0.22f), st * 0.7f, ink);
+            g.Line(new Vector2(x + s * 0.0f, cy), new Vector2(x + s * 0.26f, cy), st * 0.7f, ink);
+            g.Line(new Vector2(x + s * 0.04f, cy + s * 0.22f), new Vector2(x + s * 0.26f, cy + s * 0.22f), st * 0.7f, ink);
+        }
+
+        // La fumée : un nuage de suie, gris plein au contour brun (ou seulement le contour, pâli, quand le billet ne fume pas).
+        static void SootCloud(ShapeGraphic g, float x, float y, float s, Color ink, bool filled)
+        {
+            var puffs = new[] { (0.5f, 0.56f, 0.24f), (0.27f, 0.62f, 0.18f), (0.73f, 0.62f, 0.18f), (0.38f, 0.4f, 0.17f), (0.62f, 0.38f, 0.19f) };
+            float st = Mathf.Max(1.6f, s * 0.06f);
+            foreach (var (fx, fy, fr) in puffs) g.Circle(new Vector2(x + fx * s, y + fy * s), fr * s + st, ink);
+            var fill = filled ? EraTheme.Hex("#8C8A86") : EraTheme.Hex("#E9E4D6");
+            foreach (var (fx, fy, fr) in puffs) g.Circle(new Vector2(x + fx * s, y + fy * s), fr * s, fill);
+        }
+
+        // Avant le 30 nov. : silhouettes et chevrons sur le talon, nuages sur l'illustration.
+        void TicketStatsOld(RectTransform rt, Card c, Rect info, Rect pic, float w)
         {
             var talon = UIKit.Shape(rt, "Talon", info.x, info.y, info.width, info.height, new Rect(0, 0, info.width, info.height));
             talon.raycastTarget = false;
             float half = info.height / 2;
             SeatsRow(rt, talon, c.Seats, c.Mods.Contains(Mod.Places) || c.DaySeats > 0 ? StatAmeliore : Ink, info, new Rect(0, 4, info.width, half - 6));
             SpeedRow(rt, talon, c.Speed, c.Mods.Contains(Mod.Vitesse) || c.DaySpeed > 0 ? StatAmeliore : Ink, info, new Rect(0, half + 2, info.width, half - 6));
-            CostCoin(rt, c.Cost, c.Mods.Contains(Mod.Cout), w);
             SmokeClouds(rt, c.Smoke, pic);
         }
 

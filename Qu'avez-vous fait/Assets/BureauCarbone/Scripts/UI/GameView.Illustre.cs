@@ -825,7 +825,8 @@ namespace BureauCarbone
                 var pg = UIKit.Shape(zone, "Pastille dessinée", 0, 0, IlEndButton.width, IlEndButton.height, new Rect(0, 0, IlEndButton.width, IlEndButton.height));
                 RoundBox(pg, 1.5f, 1.5f, IlEndButton.width - 3, IlEndButton.height - 3, IlEndButton.height / 2 - 2, Navy, 3);
             }
-            var tx = UIKit.LabelAt(zone, label, Title, 30, Cream, 10, 0, IlEndButton.width - 20, IlEndButton.height, TextAnchor.MiddleCenter, FontStyle.Normal);
+            // 29 nov. (soir, Sophie) : le matin, ce bouton est « Ouvrir le guichet » (il remplace celui du casier)
+            var tx = UIKit.LabelAt(zone, composing ? "Ouvrir le guichet" : label, Title, 30, Cream, 10, 0, IlEndButton.width - 20, IlEndButton.height, TextAnchor.MiddleCenter, FontStyle.Normal);
             tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 16; tx.resizeTextMaxSize = 30;
             var hb = Hover.On(zone);
             hb.scale = 1.05f;
@@ -834,9 +835,11 @@ namespace BureauCarbone
             hb.onClick = EndDay;
             if (composing)
             {
-                Group(zone.gameObject).alpha = 0.45f;
-                hb.onClick = null;
-                hb.tip = Tip(zone, "Ouvre d’abord le guichet", IlEndButton.width / 2, -4, Ink, true).gameObject;
+                zone.name = "Ouvrir le guichet";
+                hb.onClick = OpenTheCounter;
+                if (s.Hand.Count >= s.HandTarget) zone.gameObject.AddComponent<Beckon>();
+                if (s.Hand.Count == 0) { Group(zone.gameObject).alpha = 0.45f; hb.onClick = null; }
+                hb.tip = Tip(zone, s.Hand.Count == 0 ? "Choisis au moins un ticket" : "Ouvrir avec " + s.Hand.Count + (s.Hand.Count > 1 ? " tickets" : " ticket"), IlEndButton.width / 2, -4, Ink, true).gameObject;
             }
         }
 
