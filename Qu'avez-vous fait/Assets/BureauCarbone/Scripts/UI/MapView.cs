@@ -623,7 +623,8 @@ namespace BureauCarbone
             s = state; th = theme;
             litG.Clear();
             if (dest == null && (legs == null || legs.Count == 0)) return;
-            litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.55f), Color.clear, 0);
+            // 29 nov. (Sophie) : sur la carte illustrée, plus de voile sur toute la carte ; seul le trajet s’éclaire
+            if (!Illustre) litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.55f), Color.clear, 0);
             if (legs != null)
                 foreach (var l in legs)
                 {
@@ -647,7 +648,7 @@ namespace BureauCarbone
             s = state; th = theme;
             litG.Clear();
             if (f == null || f.Path == null || f.Path.Count == 0) return;
-            litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.45f), Color.clear, 0);
+            if (!Illustre) litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.45f), Color.clear, 0);   // (29 nov. : pas sur la carte illustrée)
             var col = TypeColor(card.T.type);
             var pts = PathPts(f);
             litG.Polyline(pts, 12, Fade(col, 0.5f));
