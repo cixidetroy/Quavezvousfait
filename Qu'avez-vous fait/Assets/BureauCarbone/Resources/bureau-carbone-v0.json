@@ -905,7 +905,7 @@
                                         "texteBanc":  "Élise s’impatiente, tandis que Mathieu commence à imaginer un théâtre à Bruxelles.",
                                         "echo1960":  "Une affiche peut évoquer une carrière parisienne, un duo séparé ou une petite compagnie bruxelloise.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  ""
+                                        "visage":  "1"
                                     },
                                     {
                                         "cle":  "D03",
@@ -3234,7 +3234,7 @@
                                                            "texteBanc":  "Mathieu dessine un décor inspiré du guichet pendant que Mireille répète ses répliques.",
                                                            "echo1960":  "",
                                                            "provisoire":  "",
-                                                           "visage":  "f"
+                                                           "visage":  "1"
                                                        },
                                                        {
                                                            "cle":  "M20",
@@ -4410,7 +4410,7 @@
                                                            "texteBanc":  "Mathieu dessine un décor inspiré du guichet pendant que Mireille répète ses répliques.",
                                                            "echo1960":  "",
                                                            "provisoire":  "",
-                                                           "visage":  "f"
+                                                           "visage":  "1"
                                                        },
                                                        {
                                                            "cle":  "M20",
@@ -5625,7 +5625,7 @@
                                                            "texteBanc":  "Mathieu dessine un décor inspiré du guichet pendant que Mireille répète ses répliques.",
                                                            "echo1960":  "",
                                                            "provisoire":  "",
-                                                           "visage":  "f"
+                                                           "visage":  "1"
                                                        },
                                                        {
                                                            "cle":  "M20",
