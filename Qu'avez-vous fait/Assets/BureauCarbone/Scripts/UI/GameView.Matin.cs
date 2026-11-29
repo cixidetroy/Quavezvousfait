@@ -21,6 +21,7 @@ namespace BureauCarbone
         public void PickTicket(Card c) { if (ChoosingNow) Apply(DayFlow.TakeInHand(s, c)); }
         public void PutTicketBack(Card c) { if (ChoosingNow) Apply(DayFlow.PutBack(s, c)); }
         public void OpenCounterButton() => OpenTheCounter();
+        public void CloseTheLetter() { if (letterOpen) CloseLetter(); }
 
         // d'où vole une carte qu'on vient de prendre (la case du casier), pour RegisterTicket
         readonly Dictionary<Card, Vector2> pickFrom = new Dictionary<Card, Vector2>();
@@ -67,15 +68,14 @@ namespace BureauCarbone
             RoundBox(bg, 2, 2, r.width - 4, r.height - 4, 8, CasierWood, 4);
             bg.raycastTarget = false;
 
-            int random = s.AtRandom.Count, slots = Mathf.Max(0, s.HandTarget - random), picked = s.Hand.Count - random;
             bool full = s.Hand.Count >= s.HandTarget;
+            // 29 nov. (Sophie) : plus de ligne « au hasard · choisis » : les places libres de la main et le nuage de Suie
+            // sur les billets imposés le disent déjà
             UIKit.LabelAt(root, "Le casier à billets", Title, 30, Cream, 0, 6, r.width, 34, TextAnchor.MiddleCenter, FontStyle.Normal);
-            UIKit.LabelAt(root, "au hasard (Suie) : " + random + " · choisis : " + picked + " / " + slots, Hand, 21, CasierGold,
-                0, 40, r.width, 24, TextAnchor.MiddleCenter, FontStyle.Normal).name = "Compte";
 
             // les cases : la hauteur s'adapte au nombre de transports
             var rows = CasierRows();
-            const float top = 70, bottomBtn = 64, pad = 8, gap = 5;
+            const float top = 46, bottomBtn = 64, pad = 8, gap = 5;
             float avail = r.height - top - bottomBtn - pad;
             float rh = rows.Count == 0 ? 0 : Mathf.Min(74, (avail - gap * (rows.Count - 1)) / rows.Count);
             for (int i = 0; i < rows.Count; i++)
@@ -135,6 +135,15 @@ namespace BureauCarbone
             info.lineSpacing = 0.85f;
             info.horizontalOverflow = HorizontalWrapMode.Overflow;
 
+            // 29 nov. (bloc 5) : une demande choisie : l'étiquette d'arrivée du ticket libre, à la place du détail au crayon
+            var pax = LabelPax;
+            if (pax != null && row.Free > 0)
+            {
+                int before = cell.childCount;
+                ArrivalNote(cell, tk, c0, pax, null, tx, h * 0.5f, tww - 4, Mathf.Min(32, h * 0.44f), 22);
+                if (cell.childCount > before) info.gameObject.SetActive(false);
+            }
+
             // un ticket rentre le matin qui suit l'arrivée de son véhicule : on le dit au survol
             var back = row.Cards.Where(s.IsAway).Select(s.BackDay).OrderBy(d => d).ToList();
             string tip = back.Count > 0 ? "En route : revient " + string.Join(", ", back.Distinct().Select(d => s.Era.Weekday(d) + " matin")) : null;
@@ -142,6 +151,7 @@ namespace BureauCarbone
             bool can = canTake && row.Free > 0;
             var hv = Hover.On(cell);
             if (tip != null) hv.tip = Tip(cell, tip, w / 2, -4, Ink, true).gameObject;
+            else if (Ill) hv.tip = CasierTip(cell, c0, w);   // 29 nov. (bloc 4) : le ticket en mots
             if (!can) { Group(cell.gameObject).alpha = 0.45f; return; }
             hv.scale = 1.03f;
             hv.offset = new Vector2(4, 0);
@@ -201,17 +211,21 @@ namespace BureauCarbone
                 rt.localScale = Vector3.one * k;
                 TicketFrame(rt, k);
                 if (chosen == 0) DimTicket(rt, Reglages.TicketHasardOpacite);   // tiré au hasard : un peu grisé
-                if (rnd > 0) HandTag(rt, chosen == 0 ? "au hasard" : "dont " + rnd + " au hasard", false);
+                ArrivalOnTicket(rt, c);   // 29 nov. (bloc 5) : une fiche cliquée : « arrive mercredi »
+                // 29 nov. (bloc 3) : un ticket imposé par la Suie porte le grand nuage (plus d'étiquette « au hasard »)
+                if (rnd > 0) SuieStamp(rt);
                 if (chosen > 0) HandTag(rt, "− reposer", true);
                 if (e.Count > 1) CountBadge(rt, e.Count);
                 foreach (var x in e) RegisterTicket(x, rt);
+                var tipText = TicketTip(rt, c, k, rnd > 0);
                 if (chosen == 0)
                 {
+                    var rh = Hover.On(rt);
+                    rh.tip = tipText;
                     // 28 nov. (soir) : la pièce porte-bonheur, une fois par matin : ce ticket repart, un autre est tiré
                     if (s.ObjectReady(Objet.Piece))
                     {
                         HandTag(rt, "pièce : relancer", true);
-                        var rh = Hover.On(rt);
                         rh.offset = new Vector2(-10, 0);
                         rh.scale = 1.04f;
                         rh.onClick = () => { if (ChoosingNow) Apply(Boutique.Reroll(s, c)); };
@@ -219,6 +233,7 @@ namespace BureauCarbone
                     continue;
                 }
                 var hv = Hover.On(rt);
+                hv.tip = tipText;
                 hv.offset = new Vector2(-10, 0);
                 hv.scale = 1.04f;
                 var back = e.Last(x => !s.AtRandom.Contains(x));
@@ -247,7 +262,8 @@ namespace BureauCarbone
             tag.anchorMin = tag.anchorMax = new Vector2(0, 1);
             tag.pivot = new Vector2(0, 1);
             tag.sizeDelta = new Vector2(w, h);
-            tag.anchoredPosition = putBack ? new Vector2(14, -10) : new Vector2(TicketW - w - 14, -(TicketH - h - 10));
+            // 29 nov. : « − reposer » à cheval sur le bord du haut, pour ne pas cacher les silhouettes des places
+            tag.anchoredPosition = !putBack ? new Vector2(TicketW - w - 14, -(TicketH - h - 10)) : text.StartsWith("−") ? new Vector2(14, h * 0.5f) : new Vector2(14, -10);
             var g = UIKit.Stretch(UIKit.Node("Fond", tag)).gameObject.AddComponent<ShapeGraphic>();
             g.viewBox = new Rect(0, 0, w, h);
             g.Box(1, 1, w - 2, h - 2, putBack ? Cream : EraTheme.Hex("#3A3532"), putBack ? WoodDark : Color.clear, putBack ? 3 : 0);

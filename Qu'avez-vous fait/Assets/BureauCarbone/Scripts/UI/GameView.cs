@@ -1384,7 +1384,10 @@ namespace BureauCarbone
                 var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, offer == null && (used || poor), offer != null ? null : used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
                 rt.localScale = Vector3.one * k;
                 if (Ill) TicketFrame(rt, k);
-                if (offer != null) TicketNote(rt, offer, selCard == null);
+                // 29 nov. (bloc 5) : en 1840 illustré, « arrive mercredi » (vert) ou « … · en retard » (rouge), sinon rien
+                if (offer != null && Ill) ArrivalOnTicket(rt, c, offer);
+                else if (offer != null) TicketNote(rt, offer, selCard == null);
+                if (Ill && s.AtRandom.Contains(c)) SuieStamp(rt);   // 29 nov. (bloc 3) : imposé par la Suie
                 if (sel)
                 {
                     // soulevé (24 nov.) : il sort de 16 px vers la gauche, penche de −2° et prend une ombre douce, sans cadre
@@ -1404,6 +1407,7 @@ namespace BureauCarbone
                 hv.toFront = true;
                 hv.shadow = sel ? null : rt.Find("Ombre")?.GetComponent<Graphic>();
                 if (sel) hv.restAngle = -2;
+                if (Ill) hv.tip = TicketTip(rt, c, k, s.AtRandom.Contains(c));   // 29 nov. (bloc 4) : le ticket en mots
 
                 var p = Pointer.On(rt.gameObject);
                 var card = c;
@@ -1542,12 +1546,22 @@ namespace BureauCarbone
             {
                 var blot = Float(UIKit.Node("Suie qui vole", dragLayer));
                 blot.sizeDelta = new Vector2(46, 40);
-                var g = UIKit.Stretch(UIKit.Node("Tache", blot)).gameObject.AddComponent<ShapeGraphic>();
-                g.viewBox = new Rect(0, 0, 46, 40);
-                var c = new Vector2(23, 20);
-                g.Circle(c, 12, EraTheme.Hex("#2B2B2B"));
-                foreach (var (dx, dy, rr) in new[] { (-10f, -6f, 6f), (10f, -8f, 5f), (11f, 7f, 6f), (-9f, 9f, 5f) })
-                    g.Circle(c + new Vector2(dx, dy), rr, EraTheme.Hex("#2B2B2B"));
+                var suieArt = Ill ? MelissaArt.Illustre(SuieIcon) : null;
+                if (suieArt != null)
+                {
+                    // 29 nov. (bloc 2) : en 1840 illustré, la Suie qui vole est le nuage du compteur, pas une tache noire
+                    var tache = UIKit.Stretch(UIKit.Node("Tache", blot));
+                    DrawAt(tache, suieArt, Fit(suieArt, 0, 0, 46, 40), "Nuage").raycastTarget = false;
+                }
+                else
+                {
+                    var g = UIKit.Stretch(UIKit.Node("Tache", blot)).gameObject.AddComponent<ShapeGraphic>();
+                    g.viewBox = new Rect(0, 0, 46, 40);
+                    var c = new Vector2(23, 20);
+                    g.Circle(c, 12, EraTheme.Hex("#2B2B2B"));
+                    foreach (var (dx, dy, rr) in new[] { (-10f, -6f, 6f), (10f, -8f, 5f), (11f, 7f, 6f), (-9f, 9f, 5f) })
+                        g.Circle(c + new Vector2(dx, dy), rr, EraTheme.Hex("#2B2B2B"));
+                }
                 UIKit.Stretch(UIKit.Label(blot, "+" + pendingSoot[i].n, Ui, 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
                 blot.anchoredPosition = pendingSoot[i].from;
                 // la carte Suie qu'elle devient à mi-chemin
@@ -1625,6 +1639,7 @@ namespace BureauCarbone
             var rt = PlaceC(UIKit.Node("Carte " + c.Name, parent), x, y, w, h);
             var art = TicketArt(c) ?? SpecialArt(c);
             Rect info; // case de gauche, en repère du ticket
+            Rect drawn = new Rect(4, 4, w - 8, h - 8);   // le ticket dessiné (pour placer l'illustration à droite du talon)
             if (art != null)
             {
                 var fit = TicketFit(art, w, h);
@@ -1637,6 +1652,7 @@ namespace BureauCarbone
                 var p0 = MelissaArt.Map(art, new Vector2(art.Info.xMin, art.Info.yMin), fit.x, fit.y, fit.width, fit.height);
                 var p1 = MelissaArt.Map(art, new Vector2(art.Info.xMax, art.Info.yMax), fit.x, fit.y, fit.width, fit.height);
                 info = new Rect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+                drawn = fit;
             }
             else
             {
@@ -1658,8 +1674,10 @@ namespace BureauCarbone
                 tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = 24;
             }
 
-            // caractéristiques : 28 nov. (soir), pour un transport, quatre icônes et leurs chiffres, sans le nom (TicketStats)
-            if (c.Kind == CardKind.Transport) TicketStats(rt, c, info);
+            // l'illustration : à droite du talon, jusqu'au bord du ticket dessiné
+            var pic = new Rect(info.xMax + 6, info.y, drawn.xMax - 8 - (info.xMax + 6), info.height);
+            // caractéristiques : 29 nov., chacune à sa place (frais, places, vitesse, fumée : TicketStats)
+            if (c.Kind == CardKind.Transport) TicketStats(rt, c, info, pic, w);
             else
             {
                 string stats = c.Kind == CardKind.Action ? "Action\n" + c.Cost + " F" : "Suie";
@@ -1669,7 +1687,7 @@ namespace BureauCarbone
                 st.verticalOverflow = VerticalWrapMode.Truncate;
             }
 
-            Macaron(rt, c, w, h);   // 28 nov. (soir) : un ticket amélioré porte son macaron
+            Macaron(rt, c, pic);   // 28 nov. (soir) : un ticket amélioré porte son macaron (29 nov. : en haut à gauche de l'illustration)
             if (tag != null)
             {
                 var tg = UIKit.MakeBox(rt, "Repère", w - 190, h - 36, 170, 26, th.Hi, th.Ink, 2, 0, th.Ink);

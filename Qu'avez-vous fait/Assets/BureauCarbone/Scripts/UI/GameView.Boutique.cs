@@ -351,19 +351,29 @@ namespace BureauCarbone
         // ---------------------------------------------------------------- le macaron d'un ticket amélioré
 
         // Dans le coin du dessin du ticket : interface/macarons/<macaron>.png, sinon une pastille dorée avec le signe.
-        void Macaron(RectTransform ticket, Card c, float w, float h)
+        void Macaron(RectTransform ticket, Card c, Rect pic)
         {
             if (c.Kind != CardKind.Transport || c.Mods.Count == 0 || s == null) return;
             var up = s.Era.ameliorations.Find(u => u.mod == c.Mods[0]);
             const float d = 58;
-            var rt = UIKit.Place(UIKit.Node("Macaron " + (up?.nom ?? c.Mods[0]), ticket), w - d - 14, 10, d, d);
+            var rt = UIKit.Place(UIKit.Node("Macaron " + (up?.nom ?? c.Mods[0]), ticket), pic.x + 4, pic.y + 4, d, d);
             var a = up != null ? MelissaArt.Illustre("interface/macarons/" + up.macaron) : null;
             if (a != null) { DrawAt(rt, a, Fit(a, 0, 0, d, d), "Dessin"); return; }
             var g = UIKit.Shape(rt, "Pastille", 0, 0, d, d, new Rect(0, 0, d, d));
             g.Circle(new Vector2(d / 2, d / 2), d / 2 - 1, EraTheme.Hex("#D4A628"));
             g.Ring(new Vector2(d / 2, d / 2), d / 2 - 2, EraTheme.Hex("#6B4E0C"), 3);
             g.raycastTarget = false;
-            string sign = c.Mods[0] == Mod.Vitesse ? "+1 »" : c.Mods[0] == Mod.Places ? "+1 ☺" : c.Mods[0] == Mod.Cout ? "−1 F" : "−1 S";
+            if (c.Mods[0] == Mod.Fumee)
+            {
+                // 29 nov. : moins de fumée = le nuage de Suie, barré (plus de « −1 S »)
+                var cloud = UIKit.Place(UIKit.Node("Nuage barré", rt), d * 0.16f, d * 0.18f, d * 0.68f, d * 0.64f);
+                SuieCloud(cloud, d * 0.68f, d * 0.64f);
+                var bar = UIKit.Shape(rt, "Barre", 0, 0, d, d, new Rect(0, 0, d, d));
+                bar.Line(new Vector2(d * 0.2f, d * 0.8f), new Vector2(d * 0.8f, d * 0.2f), 4, EraTheme.Hex("#B3261E"));
+                bar.raycastTarget = false;
+                return;
+            }
+            string sign = c.Mods[0] == Mod.Vitesse ? "+1 »" : c.Mods[0] == Mod.Places ? "+1 ☺" : "−1 F";
             var t = UIKit.LabelAt(rt, sign, Title, 22, Ink, 0, 0, d, d, TextAnchor.MiddleCenter);
             t.raycastTarget = false;
         }

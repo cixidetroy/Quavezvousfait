@@ -160,9 +160,12 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             Assume.That(RouteBuilder.OfferFor(s, tele, marie).Ok);
-            var note = v.FindByName("Carte Cavalier")?.Find("Note pour le voyageur");
+            // 29 nov. : en 1840 illustré, l'étiquette dit seulement le jour d'arrivée (« arrive mardi ») ; ailleurs, la note
+            var card = v.FindByName("Carte Cavalier");
+            var note = card?.Find("Arrivée pour le voyageur") ?? card?.Find("Note pour le voyageur");
             Assert.IsNotNull(note, "le ticket dit ce qu'il ferait pour Marie");
-            StringAssert.Contains(" soir", note.GetComponentInChildren<UnityEngine.UI.Text>().text);   // « Anvers · mardi soir »
+            var said = note.GetComponentInChildren<UnityEngine.UI.Text>().text;
+            Assert.IsTrue(said.StartsWith("arrive ") || said.Contains(" soir"), said);   // « arrive mardi », ou « Anvers · mardi soir »
             UiFlowTests.Shot("souris-4a-tickets-pour-marie");
             for (int i = 0; i < 3; i++) yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Carte Cavalier")));

@@ -250,6 +250,7 @@ namespace BureauCarbone
             int stop = calFocus != null && calFocus.At != null ? calFocus.Ready : calFocus != null ? StopDay(calFocus) : -1;
             string[] days = { "Lun", "Mar", "Mer", "Jeu", "Ven" };
             var marks = UIKit.Shape(root, "Marques", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
+            var dayFoot = new Dictionary<int, Vector2>();
             for (int w = 0; w < 3; w++)
             {
                 // le dessin a déjà « Semaine n » et « Lun · Mar · Mer · Jeu · Ven » : on ne marque que les jours
@@ -311,7 +312,7 @@ namespace BureauCarbone
                     {
                         // la date limite : un petit fanion rouge planté au-dessus du jour ; le jour d'arrivée du ticket survolé :
                         // une coche au crayon sous le jour (juste à côté si c'est aussi le jour du fanion)
-                        if (d == due) Fanion(marks, new Vector2(c.x, cy + 1));
+                        dayFoot[d] = new Vector2(c.x, cy + 1);   // 29 nov. : les fanions se plantent après la boucle
                         if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.5f, ch * 0.55f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
                         if (d == calEstimate) Coche(marks, new Vector2(c.x + (d == due ? cw * 0.55f : 0), cy + ch + 5));
                         continue;
@@ -326,6 +327,38 @@ namespace BureauCarbone
                 }
             }
             marks.transform.SetAsLastSibling();
+            if (art != null) Fanions(root, dayFoot);
+        }
+
+        // 29 nov. (Sophie, bloc 6) : un fanion par demande du jour, planté au-dessus de son jour limite, dès que les fiches
+        // sont visibles (matin compris). Rouge : la demande choisie ou survolée ; bleu nuit (le dos des tickets) : les autres.
+        // Côte à côte jusqu'à 3 par jour, puis « +n » ; le rouge passe toujours devant. Survoler un fanion éclaire sa fiche.
+        void Fanions(RectTransform root, Dictionary<int, Vector2> dayFoot)
+        {
+            if (s.Phase != Phase.Day) return;
+            var red = calFocus ?? hoverPax ?? (letterOpen ? Reading : null) ?? LabelPax;
+            var list = s.Waiting.ToList();
+            if (red != null && !list.Contains(red)) list.Add(red);
+            foreach (var g in list.GroupBy(t => t.Delai))
+            {
+                if (!dayFoot.TryGetValue(g.Key, out var foot)) continue;
+                // le rouge en dernier (dessiné devant), et toujours parmi les 3 montrés
+                var all = g.OrderBy(t => t == red ? 1 : 0).ThenBy(t => t.Uid).ToList();
+                var shown = all.Count <= 3 ? all : all.Where(t => t != red).Take(2).Concat(all.Where(t => t == red).DefaultIfEmpty(all[2]).Take(1)).ToList();
+                int n = shown.Count;
+                for (int i = 0; i < n; i++)
+                {
+                    var t = shown[i];
+                    var p = foot + new Vector2((i - (n - 1) / 2f) * Reglages.FanionEcart, 0);
+                    Fanion(root, t, p, t == red);
+                }
+                if (all.Count > 3)
+                {
+                    var more = UIKit.LabelAt(root, "+" + (all.Count - 3), Title, 20, Ink,
+                        foot.x + Reglages.FanionEcart * 1.5f + 2, foot.y - Reglages.FanionHaut, 30, 20, TextAnchor.MiddleLeft);
+                    more.name = "Fanions de plus"; more.raycastTarget = false;
+                }
+            }
         }
 
         // Dans semainier.png (790 x 75), mesuré sur l'image : le centre de chaque mot « Lun … Ven » (px), sa largeur, et la
@@ -336,14 +369,38 @@ namespace BureauCarbone
             { 585f / 790, 625.5f / 790, 665f / 790, 698f / 790, 738f / 790 } };
         const float JourW = 34f / 790, JourY0 = 38f / 75, JourY1 = 62f / 75;
 
-        // Le fanion de la date limite, comme une épingle : la hampe part du haut du mot (foot) et monte, le drapeau rouge en haut.
-        static void Fanion(ShapeGraphic g, Vector2 foot)
+        // Un fanion, comme une épingle : la hampe part du haut du mot (foot) et monte, le drapeau en haut. Son propre nœud,
+        // pour le survol (la fiche de ce voyageur se soulève et la carte montre sa ville).
+        void Fanion(RectTransform root, Traveler t, Vector2 foot, bool red)
         {
-            var top = foot + new Vector2(0, -17);
-            g.Line(foot, top, 1.6f, Ink);
-            g.Polygon(new[] { top, top + new Vector2(12, 3.5f), top + new Vector2(0, 7.5f) }, DueRed);
-            g.Polyline(new[] { top, top + new Vector2(12, 3.5f), top + new Vector2(0, 7.5f) }, 1f, new Color(0.35f, 0.08f, 0.06f), 0, 0, true);
-            g.Disc(foot, 1.8f, Ink, Color.clear, 0);
+            float hh = Reglages.FanionHaut, fw = Reglages.FanionLarge, fh = fw * 0.62f;
+            var node = UIKit.Place(UIKit.Node("Fanion " + t.Who + (red ? " (choisi)" : ""), root), foot.x - 3, foot.y - hh - 2, fw + 6, hh + 5);
+            var g = UIKit.Shape(node, "Dessin", 0, 0, fw + 6, hh + 5, new Rect(0, 0, fw + 6, hh + 5));
+            var f = new Vector2(3, hh + 2);
+            var top = f + new Vector2(0, -hh);
+            Color fill = red ? DueRed : Navy, edge = red ? new Color(0.35f, 0.08f, 0.06f) : EraTheme.Hex("#0E1626");
+            g.Line(f, top, 2.2f, Ink);
+            var flag = new[] { top, top + new Vector2(fw, fh / 2), top + new Vector2(0, fh) };
+            g.Polygon(flag, fill);
+            g.Polyline(flag, 1.4f, edge, 0, 0, true);
+            g.Disc(f, 2.4f, Ink, Color.clear, 0);
+            // le survol se prend sur le drapeau seul (la hampe traverse le titre et ne doit rien cacher)
+            var zone = UIKit.Rect(node, "Zone", Color.clear, true);
+            UIKit.Place(zone.rectTransform, 0, 0, fw + 6, fh + 4);
+            var h = zone.gameObject.AddComponent<TitleHover>();
+            h.enter = () =>
+            {
+                if (s == null || hoverPax == t || ghost != null || hold.Card != null || hold.Pax != null) return;
+                hoverPax = t;
+                if (slipHovers.TryGetValue(t, out var sh) && sh != null) sh.lift = Reglages.BordereauSouleve;
+                RenderMap(); RenderCash();
+            };
+            h.exit = () =>
+            {
+                if (slipHovers.TryGetValue(t, out var sh) && sh != null) sh.lift = liftRoute != null && lifted.Contains(t) ? Reglages.BordereauSouleve : 0;
+                if (hoverPax != t) return;
+                hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); }
+            };
         }
 
         // La coche au crayon du jour d'arrivée (p : le creux de la coche).

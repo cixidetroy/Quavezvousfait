@@ -103,5 +103,13 @@ namespace BureauCarbone
         public static bool MainRegroupee = false;
         // RÉGLAGE : un ticket tiré au hasard (Suie) est un peu grisé, jusqu'à cette opacité
         public const float TicketHasardOpacite = 0.8f;
+
+        // ---- les fanions du semainier (29 nov.) : un par demande du jour, au-dessus de son jour limite
+        // RÉGLAGE : la hauteur de la hampe (px de la scène 1600 x 900 ; 17 avant le 29 nov.)
+        public const float FanionHaut = 52f;   // 29 nov. (captures) : 52, le drapeau passe au-dessus de « Semaine n »
+        // RÉGLAGE : la longueur du drapeau
+        public const float FanionLarge = 24f;
+        // RÉGLAGE : l'écart entre deux fanions du même jour (côte à côte, 3 au plus)
+        public const float FanionEcart = 13f;
     }
 }

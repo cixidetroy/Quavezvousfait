@@ -378,6 +378,81 @@ namespace BureauCarbone.Tests
         // 28 nov. (soir) : la partie (et chaque semaine) commence par le lundi des achats : on ouvre la semaine sans rien acheter.
         public static void SkipMonday(GameView v) { if (v.MondayScreen) v.OpenWeekButton(); }
 
+        // Une capture en 1920 x 1080 et en 1280 x 720.
+        static void Shots(string name) { Shot(name + "-1920", 1920, 1080); Shot(name + "-1280", 1280, 720); }
+
+        // 29 nov. (lisibilité de l'écran de 1840) : le casier sans la ligne « au hasard · choisis » ; une fiche cliquée le
+        // matin : l'étiquette « arrive … » sur les tickets, un fanion par demande (rouge pour la fiche choisie) ; un ticket
+        // imposé par la Suie (grand nuage) à côté d'un ticket qui fume (petits nuages) ; un ticket amélioré (macaron et frais).
+        // Captures : lisible-1-matin, lisible-2-fiche, lisible-3-suie-et-fumee, lisible-4-ameliore, lisible-5-mots (survol).
+        [UnityTest]
+        public IEnumerator ReadableTicketsAndFlags()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            SkipMonday(v);
+            yield return null;
+            var s = v.State;
+            Assume.That(s.Era.Illustre && s.ChosenHand, "1840 illustré, main choisie");
+            Assert.IsTrue(v.ComposingHand);
+            var casier = v.FindByName("Casier à billets");
+            Assert.IsNotNull(casier);
+            Assert.IsNull(casier.Find("Compte"), "plus de ligne « au hasard · choisis »");
+            // la main : deux tickets choisis
+            foreach (var c in s.Available.Where(c => c.Kind == CardKind.Transport).Take(2).ToList()) v.PickTicket(c);
+            yield return null;
+            int flags = s.Waiting.GroupBy(t => t.Delai).Sum(g => Math.Min(3, g.Count()));
+            Assert.AreEqual(flags, CountNamed(v, "Fanion "), "un fanion par demande, dès le matin");
+            Assert.AreEqual(0, CountNamed(v, "Arrivée pour le voyageur"), "pas d'étiquette sans fiche choisie");
+            Shots("lisible-1-matin");
+
+            // une fiche cliquée (la plus proche de Bruxelles, pour qu'un ticket y arrive seul)
+            var near = s.Waiting.OrderBy(t => s.Era.troncons.Any(e => (e.a == "bru" && e.b == t.Ville) || (e.b == "bru" && e.a == t.Ville)) ? 0 : 1).First();
+            v.ClickPerson(near);
+            v.CloseTheLetter();
+            v.Refresh();
+            yield return null;
+            Assert.IsNotNull(v.FindByName("Fanion " + near.Who + " (choisi)"), "le fanion de la fiche choisie est rouge");
+            Shots("lisible-2-fiche");
+
+            // un ticket imposé par la Suie et un ticket qui fume, côte à côte ; un ticket amélioré
+            var imposed = DayFlow.MakeCard(s, "cavalier");
+            s.Deck.Add(imposed); s.Hand.Add(imposed); s.AtRandom.Add(imposed);
+            var smoky = DayFlow.MakeCard(s, "train");
+            if (smoky != null) { s.Deck.Add(smoky); s.Hand.Add(smoky); }
+            v.Refresh();
+            yield return null;
+            Assert.IsNotNull(v.FindByName("Imposé par la Suie"), "le grand nuage sur le ticket imposé");
+            if (smoky != null) Assert.IsNotNull(v.FindByName("Fumée 1"), "un nuage par point de fumée");
+            Shots("lisible-3-suie-et-fumee");
+
+            var better = DayFlow.MakeCard(s, "diligence");
+            better.Mods.Add(Mod.Cout);
+            s.Deck.Add(better); s.Hand.Remove(imposed); s.AtRandom.Remove(imposed); s.Hand.Add(better);
+            v.Refresh();
+            yield return null;
+            Assert.IsNotNull(v.FindByName("Frais " + better.Cost + " F"), "la pastille des frais, au prix amélioré");
+            Shots("lisible-4-ameliore");
+
+            // le ticket en mots, au survol (montré à la main pour la capture)
+            var words = UnityEngine.Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .FirstOrDefault(r => r.name == "Mots du ticket" && r.parent != null && r.parent.name == "Carte " + better.Name
+                    && r.GetComponentInChildren<UnityEngine.UI.Text>(true).text.StartsWith(better.Name));
+            Assert.IsNotNull(words, "l'étiquette en mots");
+            StringAssert.Contains("F de frais", words.GetComponentInChildren<UnityEngine.UI.Text>(true).text);
+            words.gameObject.SetActive(true);
+            Shots("lisible-5-mots");
+        }
+
+        static int CountNamed(GameView v, string prefix) =>
+            UnityEngine.Object.FindObjectsByType<RectTransform>(FindObjectsSortMode.None).Count(r => r.name.StartsWith(prefix) && r.gameObject.activeInHierarchy);
+
         // 28 nov. (soir) : l'écran du lundi, l'écran du vendredi, le bureau avec 3 objets posés, un ticket amélioré dans le casier.
         [UnityTest]
         public IEnumerator MondayAndFridayShops()

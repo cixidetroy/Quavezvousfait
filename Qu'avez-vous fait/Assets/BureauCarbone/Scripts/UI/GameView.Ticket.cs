@@ -1,84 +1,197 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace BureauCarbone
 {
-    // 28 nov. (soir) : la case de gauche d'un ticket de transport, sans le nom ni les mots. Quatre icônes et leurs chiffres,
-    // en deux rangées : le prix (pièces) et les places (silhouette) ; la vitesse (flèches) et la fumée (nuage de Suie).
-    // Un chiffre amélioré à l'atelier est écrit en vert.
+    // 29 nov. (Sophie, lisibilité) : les quatre informations d'un ticket de transport, chacune à sa place.
+    //   les frais : une pastille pièce dans le coin en haut à droite du ticket ;
+    //   les places : une silhouette par place sur le talon, en haut (au-delà de 4 : une silhouette et le chiffre) ;
+    //   la vitesse : des chevrons sur le talon, en bas, un par point de vitesse, sans chiffre ;
+    //   la fumée : un nuage de Suie par point, dans le coin en bas à droite de l'illustration, rien s'il ne fume pas.
+    // Les valeurs sont celles du moment (améliorations et objets du bureau compris) ; une valeur améliorée est en vert.
+    // Le nuage de Suie est partout le même dessin que celui du compteur (interface/icones/suie).
     public partial class GameView
     {
-        void TicketStats(RectTransform rt, Card c, Rect info)
-        {
-            float pad = Mathf.Min(info.width, info.height) * 0.08f;
-            float cw = (info.width - 2 * pad) / 2, ch = (info.height - 2 * pad) / 2;
-            StatCell(rt, Stat.Prix, c.Cost, c.Mods.Contains(Mod.Cout), info.x + pad, info.y + pad, cw, ch);
-            StatCell(rt, Stat.Places, c.Seats, c.Mods.Contains(Mod.Places), info.x + pad + cw, info.y + pad, cw, ch);
-            StatCell(rt, Stat.Vitesse, c.Speed, c.Mods.Contains(Mod.Vitesse), info.x + pad, info.y + pad + ch, cw, ch);
-            StatCell(rt, Stat.Fumee, c.Smoke, c.Mods.Contains(Mod.Fumee), info.x + pad + cw, info.y + pad + ch, cw, ch);
-        }
-
-        enum Stat { Prix, Places, Vitesse, Fumee }
-
         static readonly Color StatAmeliore = EraTheme.Hex("#2E7D32");
+        const string SuieIcon = "interface/icones/suie";
 
-        // Une case : l'icône à gauche, le chiffre à droite.
-        void StatCell(RectTransform parent, Stat kind, int value, bool improved, float x, float y, float w, float h)
+        // info : le talon (case de gauche) ; pic : l'illustration (la partie droite du ticket), en repère du ticket.
+        void TicketStats(RectTransform rt, Card c, Rect info, Rect pic, float w)
         {
-            var cell = UIKit.Place(UIKit.Node("Case " + kind, parent), x, y, w, h);
-            float icon = Mathf.Min(h * 0.82f, w * 0.52f);
-            var box = UIKit.Place(UIKit.Node("Icône", cell), w * 0.04f, (h - icon) / 2, icon, icon);
-            var art = IconArt(kind == Stat.Prix ? "interface/icones/pieces" : kind == Stat.Places ? "interface/icones/places"
-                : kind == Stat.Vitesse ? "interface/icones/vitesse" : "interface/icones/suie");
-            if (art != null)
-            {
-                var r = Fit(art, 0, 0, icon, icon);
-                DrawAt(box, art, r, "Dessin");
-            }
-            else
-            {
-                var g = UIKit.Stretch(UIKit.Node("Dessin", box)).gameObject.AddComponent<ShapeGraphic>();
-                g.viewBox = new Rect(0, 0, 24, 24);
-                g.raycastTarget = false;
-                StatIcon(g, kind);
-            }
-            var tx = UIKit.LabelAt(cell, value.ToString(), Hand, Mathf.RoundToInt(h * 0.95f), improved ? StatAmeliore : Ink,
-                w * 0.04f + icon, 0, w - icon - w * 0.04f, h, TextAnchor.MiddleCenter, FontStyle.Bold);
-            tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 10; tx.resizeTextMaxSize = Mathf.Max(10, Mathf.RoundToInt(h * 0.95f));
-            tx.raycastTarget = false;
+            var talon = UIKit.Shape(rt, "Talon", info.x, info.y, info.width, info.height, new Rect(0, 0, info.width, info.height));
+            talon.raycastTarget = false;
+            float half = info.height / 2;
+            SeatsRow(rt, talon, c.Seats, c.Mods.Contains(Mod.Places) || c.DaySeats > 0 ? StatAmeliore : Ink, info, new Rect(0, 4, info.width, half - 6));
+            SpeedRow(rt, talon, c.Speed, c.Mods.Contains(Mod.Vitesse) || c.DaySpeed > 0 ? StatAmeliore : Ink, info, new Rect(0, half + 2, info.width, half - 6));
+            CostCoin(rt, c.Cost, c.Mods.Contains(Mod.Cout), w);
+            SmokeClouds(rt, c.Smoke, pic);
         }
 
-        // Les icônes illustrées de 1840 (pièces et Suie existent ; places et vitesse à venir, voir Docs/dessins-a-fournir-1840-carte-et-tickets.md) ;
-        // sans dessin, elles sont dessinées en code.
-        Art IconArt(string path) => MelissaArt.Illustre(path);
-
-        // Les icônes dessinées en code (repère 24 x 24, y vers le bas).
-        void StatIcon(ShapeGraphic g, Stat kind)
+        // Les silhouettes, centrées dans la rangée (repère du talon).
+        void SeatsRow(RectTransform rt, ShapeGraphic g, int n, Color ink, Rect info, Rect row)
         {
-            switch (kind)
+            float sh = row.height * 0.92f, sw = sh * 0.62f, gap = sw * 0.18f;
+            int drawn = n <= 4 ? n : 1;
+            float total = drawn * sw + (drawn - 1) * gap + (n > 4 ? sw * 1.3f : 0);
+            float x0 = row.x + (row.width - total) / 2, y0 = row.y + (row.height - sh) / 2;
+            for (int i = 0; i < drawn; i++) Silhouette(g, x0 + i * (sw + gap), y0, sw, sh, ink);
+            if (n > 4)
             {
-                case Stat.Prix:
-                    g.Circle(new Vector2(12, 12), 10, EraTheme.Hex("#E0B040"));
-                    g.Ring(new Vector2(12, 12), 10, Ink, 2);
-                    g.Ring(new Vector2(12, 12), 6, Ink, 1.2f);
-                    break;
-                case Stat.Places:
-                    // une silhouette : la tête et les épaules
-                    g.Circle(new Vector2(12, 7), 4.6f, Ink);
-                    g.Path("M 3 23 C 3 15 7 12.5 12 12.5 C 17 12.5 21 15 21 23 Z", Ink, Ink, 0);
-                    break;
-                case Stat.Vitesse:
-                    // deux chevrons vers la droite
-                    g.Polyline(new[] { new Vector2(3, 4), new Vector2(11, 12), new Vector2(3, 20) }, 3.2f, Ink);
-                    g.Polyline(new[] { new Vector2(12, 4), new Vector2(20, 12), new Vector2(12, 20) }, 3.2f, Ink);
-                    break;
-                case Stat.Fumee:
-                    g.Circle(new Vector2(8, 14), 5.5f, EraTheme.Hex("#5E5E5E"));
-                    g.Circle(new Vector2(14, 10), 6.5f, EraTheme.Hex("#5E5E5E"));
-                    g.Circle(new Vector2(18, 15), 4.5f, EraTheme.Hex("#5E5E5E"));
-                    g.Box(6, 14, 14, 5.5f, EraTheme.Hex("#5E5E5E"), Color.clear, 0);
-                    break;
+                var t = UIKit.LabelAt(rt, n.ToString(), Title, Mathf.RoundToInt(sh * 0.95f), ink,
+                    info.x + x0 + sw + gap * 0.5f, info.y + row.y, sw * 1.4f, row.height, TextAnchor.MiddleCenter);
+                t.name = "Places"; t.raycastTarget = false;
             }
+        }
+
+        // Une silhouette : la tête et les épaules, dans le cadre (x, y, w, h).
+        static void Silhouette(ShapeGraphic g, float x, float y, float w, float h, Color ink)
+        {
+            float r = w * 0.27f;
+            g.Circle(new Vector2(x + w / 2, y + r + h * 0.02f), r, ink);
+            float top = y + h * 0.5f, b = y + h;
+            g.Path("M " + F(x) + " " + F(b) + " C " + F(x) + " " + F(top + h * 0.08f) + " " + F(x + w * 0.2f) + " " + F(top) + " " + F(x + w / 2) + " " + F(top)
+                + " C " + F(x + w * 0.8f) + " " + F(top) + " " + F(x + w) + " " + F(top + h * 0.08f) + " " + F(x + w) + " " + F(b) + " Z", ink, ink, 0);
+        }
+
+        static string F(float v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+
+        // Les chevrons de la vitesse : un par point (au-delà de 5 : un chevron et le chiffre).
+        void SpeedRow(RectTransform rt, ShapeGraphic g, int n, Color ink, Rect info, Rect row)
+        {
+            float ch = row.height * 0.78f, cw = ch * 0.5f, step = cw * 0.95f, stroke = Mathf.Max(3f, ch * 0.16f);
+            int drawn = n <= 5 ? Mathf.Max(1, n) : 1;
+            float total = cw + (drawn - 1) * step + (n > 5 ? cw * 2.2f : 0);
+            float x0 = row.x + (row.width - total) / 2, y0 = row.y + (row.height - ch) / 2;
+            for (int i = 0; i < drawn; i++)
+            {
+                float x = x0 + i * step;
+                g.Polyline(new[] { new Vector2(x, y0), new Vector2(x + cw, y0 + ch / 2), new Vector2(x, y0 + ch) }, stroke, ink);
+            }
+            if (n > 5)
+            {
+                var t = UIKit.LabelAt(rt, n.ToString(), Title, Mathf.RoundToInt(ch * 1.1f), ink,
+                    info.x + x0 + cw * 1.3f, info.y + row.y, cw * 2.2f, row.height, TextAnchor.MiddleCenter);
+                t.name = "Vitesse"; t.raycastTarget = false;
+            }
+        }
+
+        // La pastille des frais, seule dans le coin en haut à droite du ticket.
+        void CostCoin(RectTransform rt, int cost, bool improved, float w)
+        {
+            const float d = 66;
+            var node = UIKit.Place(UIKit.Node("Frais " + cost + " F", rt), w - d - 10, 8, d, d);
+            var g = UIKit.Shape(node, "Pièce", 0, 0, d, d, new Rect(0, 0, d, d));
+            g.Disc(new Vector2(d / 2 + 2, d / 2 + 3), d / 2 - 2, new Color(0, 0, 0, 0.25f), Color.clear, 0);
+            g.Disc(new Vector2(d / 2, d / 2), d / 2 - 2, EraTheme.Hex("#E9B93A"), Ink, 3);
+            g.Ring(new Vector2(d / 2, d / 2), d / 2 - 9, EraTheme.Hex("#A87A16"), 1.6f);
+            g.raycastTarget = false;
+            var t = UIKit.LabelAt(node, cost + " F", Title, 32, improved ? StatAmeliore : Ink, 0, 0, d, d, TextAnchor.MiddleCenter);
+            t.raycastTarget = false;
+        }
+
+        // Un nuage de Suie par point de fumée, en bas à droite de l'illustration ; rien si le ticket ne fume pas.
+        void SmokeClouds(RectTransform rt, int n, Rect pic)
+        {
+            if (n <= 0) return;
+            const float d = 46, gap = 2;
+            for (int i = 0; i < n; i++)
+            {
+                float x = pic.xMax - 8 - (i + 1) * d - i * gap, y = pic.yMax - d - 6;
+                var node = UIKit.Place(UIKit.Node("Fumée " + (i + 1), rt), x, y, d, d);
+                SuieCloud(node, d, d);
+            }
+        }
+
+        // Le nuage de Suie (le dessin du compteur), sinon des ronds gris dessinés.
+        void SuieCloud(RectTransform node, float w, float h)
+        {
+            var a = MelissaArt.Illustre(SuieIcon);
+            if (a != null) { DrawAt(node, a, Fit(a, 0, 0, w, h), "Nuage").raycastTarget = false; return; }
+            var g = UIKit.Shape(node, "Nuage dessiné", 0, 0, w, h, new Rect(0, 0, 46, 46));
+            foreach (var (dx, dy, rr) in new[] { (0f, 0f, 12f), (-11f, 4f, 9f), (11f, 5f, 9f), (-4f, -9f, 8f), (7f, -8f, 7f) })
+                g.Disc(new Vector2(23 + dx, 26 + dy), rr, EraTheme.Hex("#8A8A8A"), Color.clear, 0);
+            g.raycastTarget = false;
+        }
+
+        // 29 nov. (bloc 3) : un ticket imposé par la Suie porte un grand nuage, à cheval sur le bord du haut, au milieu,
+        // comme un tampon (plus grand que les nuages de fumée, et ailleurs, pour ne pas confondre « imposé » et « fume »).
+        void SuieStamp(RectTransform ticket)
+        {
+            const float w = 128, h = 104;
+            var node = UIKit.Place(UIKit.Node("Imposé par la Suie", ticket), TicketW / 2 - w / 2, -h * 0.42f, w, h);
+            node.localEulerAngles = new Vector3(0, 0, -6);
+            SuieCloud(node, w, h);
+        }
+
+        // ---- l'étiquette en mots, au survol d'un ticket
+
+        // Les mots d'un ticket : « Diligence · 2 F de frais · 3 places · ne fume pas », puis ce que fait la vitesse.
+        string TicketWords(Card c, bool random)
+        {
+            var lines = new List<string>();
+            if (random) lines.Add("Tiré au hasard à cause de la Suie");
+            if (c.Kind != CardKind.Transport) return random ? lines[0] : null;
+            string smoke = c.Smoke <= 0 ? "ne fume pas" : "fume : +" + c.Smoke + " Suie au départ";
+            lines.Add(c.Name + " · " + c.Cost + " F de frais · " + RouteBuilder.Places(c.Seats) + " · " + smoke);
+            lines.Add(SpeedWords(c.Speed));
+            return string.Join("\n", lines);
+        }
+
+        // La règle réellement dans le code (RouteBuilder.LegDays, Reachable) : en 1840 (unTronconParTicket), un ticket fait un
+        // seul tronçon, qui dure sa longueur ÷ vitesse, arrondi au-dessus (1 jour au moins) ; sinon, un ticket va jusqu'à
+        // « vitesse » tronçons de son type, et chaque tronçon dure sa longueur ÷ vitesse, arrondi au-dessus.
+        string SpeedWords(int v)
+        {
+            v = Mathf.Max(1, v);
+            string ex = "un tronçon de longueur 4 dure " + RouteBuilder.LegDays(4, v) + (RouteBuilder.LegDays(4, v) > 1 ? " jours" : " jour");
+            if (s != null && s.OneLegPerTicket)
+                return v == 1 ? "Lent : chaque tronçon dure autant de jours que sa longueur (" + ex + ")."
+                    : "Vitesse " + v + " : la longueur du tronçon ÷ " + v + ", arrondie au-dessus (" + ex + ").";
+            return "Va jusqu’à " + v + " tronçon" + (v > 1 ? "s" : "") + " ; chaque tronçon dure sa longueur ÷ " + v + ", arrondie au-dessus (" + ex + ").";
+        }
+
+        // Le même papier pour une case du casier (à gauche de l'écran) : à droite de la case.
+        GameObject CasierTip(RectTransform cell, Card c, float cw)
+        {
+            string text = TicketWords(c, false);
+            if (text == null) return null;
+            const int size = 22;
+            float tw = 0;
+            foreach (var line in text.Split('\n')) tw = Mathf.Max(tw, UIKit.TextWidth(line, Hand, size, HandStyle));
+            float w = tw + 28, h = text.Split('\n').Length * 26 + 12;
+            var box = UIKit.MakeBox(cell, "Mots du ticket", cw + 14, 0, w, h, EraTheme.Hex("#F6EFDF"), EraTheme.Hex("#7A5A3A"), 1.5f, 0, Ink);
+            var t = UIKit.Label(box.Content, text, Hand, size, Ink, TextAnchor.MiddleLeft, HandStyle);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.lineSpacing = 0.9f;
+            UIKit.Stretch(t.rectTransform, 12, 4, 12, 4);
+            foreach (var g in box.Root.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+            Hover.AboveAll(box.Root.gameObject);
+            box.Root.gameObject.SetActive(false);
+            return box.Root.gameObject;
+        }
+
+        // L'étiquette sur papier crème, à gauche du ticket (vers la carte), à taille d'écran quelle que soit l'échelle k du ticket.
+        GameObject TicketTip(RectTransform ticket, Card c, float k, bool random)
+        {
+            string text = TicketWords(c, random);
+            if (text == null) return null;
+            const int size = 22;
+            float tw = 0;
+            foreach (var line in text.Split('\n')) tw = Mathf.Max(tw, UIKit.TextWidth(line, Hand, size, HandStyle));
+            int nl = text.Split('\n').Length;
+            float w = tw + 28, h = nl * 26 + 12, inv = 1f / Mathf.Max(0.05f, k);
+            var box = UIKit.MakeBox(ticket, "Mots du ticket", -w * inv - 10, TicketH / 2 - h * inv / 2, w, h,
+                EraTheme.Hex("#F6EFDF"), EraTheme.Hex("#7A5A3A"), 1.5f, 0, Ink);
+            box.Root.localScale = Vector3.one * inv;
+            var t = UIKit.Label(box.Content, text, Hand, size, Ink, TextAnchor.MiddleLeft, HandStyle);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.lineSpacing = 0.9f;
+            UIKit.Stretch(t.rectTransform, 12, 4, 12, 4);
+            foreach (var g in box.Root.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+            Hover.AboveAll(box.Root.gameObject);
+            box.Root.gameObject.SetActive(false);
+            return box.Root.gameObject;
         }
     }
 }
