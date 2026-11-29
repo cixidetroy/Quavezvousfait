@@ -71,6 +71,7 @@ namespace BureauCarbone
         public Action<Route, Traveler, PointerEventData, int> PaxDrag;   // 0 début, 1 déplacement, 2 fin
         public Action<Route, PointerEventData, int> VehicleDrag;
         public Action<Route> VehicleClick;   // 27 nov. : clic sur le véhicule d'un trajet posé (faire monter le voyageur choisi)
+        public Action<Traveler> DemandClick;   // 29 nov. (soir, bloc 2) : clic sur le médaillon d'une demande (comme sur son bordereau)
 
         GameState s;
         EraTheme th;
@@ -603,6 +604,7 @@ namespace BureauCarbone
             // la ville du voyageur survolé s'allume (29 nov. : seulement elle, un anneau doré ; le reste de la carte ne pâlit plus)
             if (spotName != null) { var sc = City(era, h.Spot); litG.Ring(sc, 22, Gold, 4); litG.Ring(sc, 30, Fade(Gold, 0.45f), 3); }
             if (Illustre) IlNames(names); else DrawNames(names);
+            Demands();   // 29 nov. (soir, bloc 2) : les demandes du jour, près de leur ville
 
             // voyageurs en route : un convoi par trajet parti (ceux qui sont partis ensemble), qui avance chaque nuit
             foreach (var g in s.Trips.GroupBy(tr => tr.Color + "|" + tr.T0 + "|" + tr.Legs[0].Edge.cle))
@@ -982,6 +984,132 @@ namespace BureauCarbone
             return rt;
         }
 
+        // 29 nov. (soir, bloc 2) : les demandes du jour sur la carte. Chaque voyageur du comptoir (et chaque voyageur déjà réservé
+        // sur un trajet du jour) a un petit médaillon près de sa ville de destination, sa date limite dessous (« avant mer. 4 »,
+        // « sans date ») ; un groupe porte « ×3 ». Plusieurs demandes pour la même ville : côte à côte. Réservé : le médaillon
+        // pâlit, une coche et son jour d'arrivée (vert à l'heure, rouge en retard). Refusé ou renvoyé à demain : il n'y est plus.
+        // Les personnages restent au guichet : un clic sur le médaillon le choisit, comme un clic sur son bordereau.
+        // La place de la rangée est calculée depuis la carte (ville, son étiquette, les tronçons) : rien d'écrit en dur pour 1840.
+        void Demands()
+        {
+            if (s.Phase != Phase.Day) return;
+            var list = new List<(Traveler t, Route r)>();
+            foreach (var t in s.Waiting.Where(t => !t.OnBench && t.At == null)) list.Add((t, null));
+            foreach (var r in s.Routes) foreach (var t in r.Pax.Where(p => p.At == null)) list.Add((t, r));
+            if (list.Count == 0) return;
+            var edges = s.Era.troncons.Where(e => s.EdgeExists(e)).Select(e => EdgePts(s.Era, e)).ToList();
+            var font = FontLib.Get(FontLib.IMFell);
+            float D = Reglages.MedaillonDemande, gap = 6, lh = Reglages.DemandeDateTaille + 12;
+            var threads = Node("Fils des demandes", W / 2, H / 2, W, H).gameObject.AddComponent<ShapeGraphic>();
+            threads.viewBox = new Rect(0, 0, W, H);
+            threads.raycastTarget = false;
+            foreach (var g in list.GroupBy(x => x.t.Ville))
+            {
+                var c = City(s.Era, g.Key);
+                var items = g.OrderBy(x => x.r != null ? 1 : 0).ThenBy(x => x.t.Uid)
+                    .Select(x => (x.t, x.r, text: DemandText(x.t, x.r, out var ink, out bool ok), ink, ok)).ToList();
+                // chaque médaillon prend la largeur de sa date (les dates ne se chevauchent pas)
+                var cell = items.Select(x => Mathf.Max(D, DateTagWidth(x.text, x.r != null))).ToList();
+                float w = cell.Sum() + (items.Count - 1) * gap, h = D + 6 + lh;
+                float halfW = (UIKit.TextWidth(s.Era.NomVille(g.Key), font, 24) + 16) / 2, halfH = 16;
+                var at = DemandSpot(g.Key, c, w, h, halfW, halfH, edges);
+                // un fil pointillé de la ville à sa rangée : on voit à quelle ville elle appartient, même poussée un peu loin
+                var rowEdge = new Vector2(Mathf.Clamp(c.x, at.x - w / 2, at.x + w / 2), Mathf.Clamp(c.y, at.y - h / 2, at.y + h / 2));
+                if (Vector2.Distance(rowEdge, c) > halfH + 8)
+                    threads.Polyline(new List<Vector2> { c, rowEdge }, 2.4f, Fade(EraTheme.Hex("#111111"), 0.6f), 5, 4);
+                float x = at.x - w / 2, y = at.y - h / 2 + D / 2;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    DemandMedallion(items[i].t, items[i].r, items[i].text, items[i].ink, x + cell[i] / 2, y, D);
+                    x += cell[i] + gap;
+                }
+            }
+        }
+
+        // La date sous le médaillon : « avant mer. 4 », « sans date » ; réservé : le jour d'arrivée (vert, ou rouge en retard).
+        string DemandText(Traveler t, Route r, out Color ink, out bool onTime)
+        {
+            ink = EraTheme.Hex("#111111");
+            onTime = true;
+            if (r == null) return t.Cas != null && t.Cas.fenetre >= 18 ? "sans date" : "avant " + ShortDay(t.Delai);
+            int stop = r.Legs.FindIndex(l => l.To == t.Ville);
+            int arr = stop >= 0 ? r.Legs[stop].Dep + r.Legs[stop].Days - 1 : -1;
+            onTime = stop >= 0 && arr <= t.Delai;
+            ink = onTime ? Reglages.MedaillonALHeure : Reglages.MedaillonEnRetard;
+            return stop >= 0 ? ShortDay(arr) : "ailleurs";
+        }
+
+        static float DateTagWidth(string text, bool tick) =>
+            UIKit.TextWidth(text, FontLib.Get(FontLib.Inter), Reglages.DemandeDateTaille, FontStyle.Bold) + (tick ? 22 : 0) + 12;
+
+        // Sous l'étiquette, à droite, à gauche, puis au-dessus : la place la plus loin des tronçons et des autres villes, dans le cadre.
+        Vector2 DemandSpot(string city, Vector2 c, float w, float h, float halfW, float halfH, List<List<Vector2>> edges)
+        {
+            var spots = new[] { new Vector2(0, halfH + h / 2 + 4), new Vector2(halfW + w / 2 + 6, 0), new Vector2(-halfW - w / 2 - 6, 0),
+                new Vector2(halfW + w / 2 + 6, halfH + h / 2), new Vector2(-halfW - w / 2 - 6, halfH + h / 2), new Vector2(0, -halfH - h / 2 - 4),
+                new Vector2(halfW + w / 2 + 6, -halfH - h / 2 + 10), new Vector2(-halfW - w / 2 - 6, -halfH - h / 2 + 10) };
+            var others = s.Era.villes.Where(v => v.cle != city).Select(v => City(s.Era, v.cle)).ToList();
+            Vector2 best = c + spots[0];
+            float bestScore = float.MinValue;
+            foreach (var o in spots)
+            {
+                var p = c + o;
+                float score = 14;
+                for (int i = 0; i <= 4; i++)
+                    for (int j = 0; j <= 2; j++)
+                    {
+                        var q = p + new Vector2((i / 4f - 0.5f) * w, (j / 2f - 0.5f) * h);
+                        foreach (var e in edges) score = Mathf.Min(score, Distance(e, q, Vector2.zero, 0));
+                        foreach (var oc in others) if (Mathf.Abs(q.x - oc.x) < 60 && Mathf.Abs(q.y - oc.y) < 22) score -= 40;
+                    }
+                // hors du cadre visible (le bas de la carte est rogné par le cadre de l'écran illustré) : à éviter
+                if (p.x - w / 2 < 12 || p.x + w / 2 > W - 12 || p.y - h / 2 < 10 || p.y + h / 2 > H - (Illustre ? 44 : 6)) score -= 1000;
+                if (score > bestScore + 0.5f) { bestScore = score; best = p; }
+            }
+            return best;
+        }
+
+        void DemandMedallion(Traveler t, Route r, string under, Color ink, float x, float y, float D)
+        {
+            bool reserved = r != null;
+            var m = Medallion(t, x, y, D, reserved ? th.Route(r.Color) : th.Ink);
+            m.name = "Demande de " + t.Who;
+            var font = FontLib.Get(FontLib.Inter);
+            int fs = Reglages.DemandeDateTaille;
+            float tw = DateTagWidth(under, reserved), th2 = fs + 8;
+            var tag = Node("Date de " + t.Who, x, y + D / 2 + 4 + th2 / 2, tw, th2);
+            var bg = UIKit.Stretch(UIKit.Node("Fond", tag)).gameObject.AddComponent<ShapeGraphic>();
+            bg.viewBox = new Rect(0, 0, tw, th2);
+            bg.Box(0.75f, 0.75f, tw - 1.5f, th2 - 1.5f, TokenCream, ink, 1.5f);
+            if (reserved) bg.Polyline(new[] { new Vector2(7, th2 * 0.5f), new Vector2(12, th2 * 0.75f), new Vector2(21, th2 * 0.22f) }, 3f, ink);   // la coche
+            bg.raycastTarget = false;
+            var tx = UIKit.LabelAt(tag, under, font, fs, ink, reserved ? 26 : 6, 0, tw - (reserved ? 26 : 6), th2, TextAnchor.MiddleLeft, FontStyle.Bold);
+            tx.horizontalOverflow = HorizontalWrapMode.Overflow;
+            if (reserved)
+            {
+                // un voile crème sur le portrait (un fondu du médaillon effacerait le visage, masqué)
+                var veil = UIKit.Stretch(UIKit.Node("Voile", m)).gameObject.AddComponent<ShapeGraphic>();
+                veil.viewBox = new Rect(0, 0, D, D);
+                veil.Circle(new Vector2(D / 2, D / 2), D / 2 - 1, new Color(TokenCream.r, TokenCream.g, TokenCream.b, 1 - Reglages.MedaillonReserve));
+                veil.raycastTarget = false;
+            }
+            var traveler = t;
+            var hv = m.gameObject.AddComponent<TitleHover>();
+            var tip = t.Who + " · pour " + s.Era.NomVille(t.Ville) + (t.Places > 1 ? " · " + t.Places + " places" : "")
+                + (reserved ? " · réservé" : "");
+            hv.enter = () => ShowTip(tip, new Vector2(x, y - D / 2));
+            hv.exit = HideTip;
+            if (!reserved) Pointer.On(m.gameObject).Click = _ => DemandClick?.Invoke(traveler);
+        }
+
+        // « mer. 4 » : le jour en trois lettres et son numéro.
+        string ShortDay(int day)
+        {
+            var parts = s.Era.Date(day).Split(' ');
+            if (parts.Length < 2) return s.Era.Weekday(day);
+            return (parts[0].Length > 3 ? parts[0].Substring(0, 3) + "." : parts[0]) + " " + parts[1];
+        }
+
         // Il attend sa correspondance (24 nov.) : son médaillon posé à la ville, avec une petite valise, et un anneau bleu qui pulse.
         void Waiting(Traveler t, Vector2 c, int j)
         {
@@ -1026,6 +1154,14 @@ namespace BureauCarbone
             var col = StateColor(h.Card.T.type);
             var paper = new Color(th.Land.r, th.Land.g, th.Land.b, 1f);
             var hk = h.Hooked;
+            // 29 nov. (soir, bloc 1) : les tronçons possibles pulsent dans la couleur de leur terrain, avec un halo large et lent
+            float pulse = 0.5f + 0.5f * Mathf.Sin(now * Mathf.PI * 2 / Reglages.PulsePeriode);
+            foreach (var e in h.Targets.SelectMany(x => x.Fit.Path).Where(e => s.EdgeOpen(e)).Distinct())
+            {
+                var pts = EdgePts(s.Era, e);
+                float bw = Reglages.BandeEpaisseur;
+                targetG.Polyline(pts, bw * (1.3f + (Reglages.HaloLarge - 1.3f) * pulse), Fade(col, Reglages.HaloOpacite * (0.35f + 0.65f * pulse)));
+            }
             if (hk != null)
             {
                 var hc = hk.Locked ? th.Muted : col;
@@ -1041,6 +1177,15 @@ namespace BureauCarbone
                 float k = Mathf.Clamp01((now - h.LiftTime - i * 0.1f) / 0.35f);
                 if (k <= 0 && !over) continue;
                 float rot = (cities[i].GetHashCode() & 0xff) / 255f * 180f;
+                // 29 nov. (soir, bloc 1) : les villes où l'on peut poser, en doré (avant : la couleur du terrain) ; sur la carte
+                // illustrée, un ovale à la plume autour de l'étiquette du nom (un rond serait caché dessous)
+                if (Illustre && art != null)
+                {
+                    var o = NameOval(cities[i]);
+                    var pts = PenRound(Vector2.zero, 1, rot, over ? 1f : k).Select(p => c + new Vector2(p.x * o.x, p.y * o.y)).ToList();
+                    targetG.Polyline(pts, over ? 4f : 3f, Reglages.Dore);
+                    continue;
+                }
                 targetG.Circle(c, over ? 14 : 11, paper);
                 if (over) targetG.Circle(c, 14, Fade(Reglages.Dore, 0.25f));
                 targetG.Polyline(PenRound(c, over ? 15 : 12, rot, over ? 1f : k), over ? 3.4f : 2.6f, Reglages.Dore);
@@ -1053,6 +1198,17 @@ namespace BureauCarbone
                 targetG.Polyline(PenRound(c, 15, 40, 1f), 3.2f, hk.Locked ? th.Muted : Reglages.Dore);
             }
         }
+
+        // Les demi-axes d'un ovale autour de l'étiquette du nom d'une ville (carte illustrée), calculés depuis le nom.
+        Vector2 NameOval(string city)
+        {
+            bool big = city == "bru";
+            float tw = UIKit.TextWidth(s.Era.NomVille(city), FontLib.Get(FontLib.IMFell), big ? 28 : 24) + 16;
+            return new Vector2(tw / 2 + 12, (big ? 34 : 30) / 2f + 9);
+        }
+
+        // La couleur d'un terrain dans le langage des états : celle des bandes de la carte illustrée (rail prune), sinon la légende.
+        Color StateColor(string type) => Illustre && type == "rail" ? EraTheme.Hex("#5A2A3A") : TypeColor(type);
 
         // Le chemin d'une pose, de son départ à sa ville d'arrivée.
         List<Vector2> PathPts(CardFit f)
@@ -1154,14 +1310,6 @@ namespace BureauCarbone
 
         string ChosenNote(CardFit f, Traveler t) => ChosenNote(s, f, t);
 
-            // 29 nov. (soir, bloc 1) : les tronçons possibles pulsent dans la couleur de leur terrain, avec un halo large et lent
-            float pulse = 0.5f + 0.5f * Mathf.Sin(now * Mathf.PI * 2 / Reglages.PulsePeriode);
-            foreach (var e in h.Targets.SelectMany(x => x.Fit.Path).Where(e => s.EdgeOpen(e)).Distinct())
-            {
-                var pts = EdgePts(s.Era, e);
-                float bw = Reglages.BandeEpaisseur;
-                targetG.Polyline(pts, bw * (1.3f + (Reglages.HaloLarge - 1.3f) * pulse), Fade(col, Reglages.HaloOpacite * (0.35f + 0.65f * pulse)));
-            }
         // ---- 27 nov., bloc 4 : les retours immédiats sur la carte, sur un calque qui n'est jamais redessiné
 
         readonly Dictionary<Route, Vector2> vehPos = new Dictionary<Route, Vector2>();
@@ -1177,15 +1325,6 @@ namespace BureauCarbone
                 var ring = Node("Place allumée", pos.x + 32 + 25 * i, pos.y - 26, 30, 30);
                 ring.SetParent(root, false);
                 var g = UIKit.Stretch(UIKit.Node("Anneau", ring)).gameObject.AddComponent<ShapeGraphic>();
-                // 29 nov. (soir, bloc 1) : les villes où l'on peut poser, en doré (avant : la couleur du terrain) ; sur la carte
-                // illustrée, un ovale à la plume autour de l'étiquette du nom (un rond serait caché dessous)
-                if (Illustre && art != null)
-                {
-                    var o = NameOval(cities[i]);
-                    var pts = PenRound(Vector2.zero, 1, rot, over ? 1f : k).Select(p => c + new Vector2(p.x * o.x, p.y * o.y)).ToList();
-                    targetG.Polyline(pts, over ? 4f : 3f, Reglages.Dore);
-                    continue;
-                }
                 g.viewBox = new Rect(0, 0, 30, 30);
                 g.Ring(new Vector2(15, 15), 13, Gold, 3.5f);
                 g.raycastTarget = false;
@@ -1199,17 +1338,6 @@ namespace BureauCarbone
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.raycastTarget = false;
             UIKit.Stretch(t.rectTransform);
-        // Les demi-axes d'un ovale autour de l'étiquette du nom d'une ville (carte illustrée), calculés depuis le nom.
-        Vector2 NameOval(string city)
-        {
-            bool big = city == "bru";
-            float tw = UIKit.TextWidth(s.Era.NomVille(city), FontLib.Get(FontLib.IMFell), big ? 28 : 24) + 16;
-            return new Vector2(tw / 2 + 12, (big ? 34 : 30) / 2f + 9);
-        }
-
-        // La couleur d'un terrain dans le langage des états : celle des bandes de la carte illustrée (rail prune), sinon la légende.
-        Color StateColor(string type) => Illustre && type == "rail" ? EraTheme.Hex("#5A2A3A") : TypeColor(type);
-
             steps.Add(word.gameObject);
             var seq = root.gameObject.AddComponent<Sequence>();
             seq.steps = steps.ToArray();

@@ -467,6 +467,7 @@ namespace BureauCarbone
             map.PaxDrag = OnPaxDrag;
             map.VehicleDrag = OnVehicleDrag;
             map.VehicleClick = ClickVehicle;
+            map.DemandClick = ClickPerson;   // 29 nov. (soir, bloc 2) : le médaillon d'une demande, comme son bordereau
             map.TripTip = TripTip;
             map.RouteGain = RouteProfit;
 
