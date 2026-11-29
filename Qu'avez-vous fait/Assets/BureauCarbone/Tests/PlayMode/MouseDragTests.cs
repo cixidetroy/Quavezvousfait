@@ -274,6 +274,7 @@ namespace BureauCarbone.Tests
             }
             Assert.IsNotNull(t, "un voyageur que le cavalier peut emmener");
             WaitingRoom.Call(s, t);
+            v.ClickPerson(t); v.CloseTheLetter();   // 29 nov. (soir) : un voyageur n'est choisi qu'au clic
             v.Refresh();
             for (int i = 0; i < 20; i++) yield return null;
             // 28 nov. (écran final) : la souris sur un bordereau, il se soulève (capture « illustre-2-survol-bordereau »)
@@ -316,6 +317,7 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(0, s.Routes.Count, "clic droit sur le véhicule : le trajet est retiré");
             Assert.IsTrue(s.Waiting.Contains(t), "le voyageur revient au comptoir");
             WaitingRoom.Call(s, t);
+            v.ClickPerson(t); v.CloseTheLetter();   // 29 nov. (soir) : un voyageur n'est choisi qu'au clic
             v.Refresh();
             for (int i = 0; i < 3; i++) yield return null;
             // 29 nov. : un clic soulève le ticket, un clic sur la ville le pose

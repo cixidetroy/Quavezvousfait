@@ -89,6 +89,31 @@ namespace BureauCarbone
         // RÉGLAGE : l'épaisseur du fil (repère de la carte)
         public const float FilEpaisseur = 5.5f;
 
+        // ---- 29 nov. (soir, « alléger l'écran ») : au repos l'écran se tait ; tout s'allume au survol ou au clic.
+        // Chaque aide retirée a son interrupteur : true pour la remettre.
+        // RÉGLAGE : les médaillons des demandes près des villes (« avant mar. 4 », « ×2 », « ✓ »)
+        public static bool MedaillonsDemandes = false;
+        // RÉGLAGE : l'étiquette de date près de la ville accrochée quand on tient un ticket (« Malle-poste · … — arrive jeu. 5 »)
+        public static bool EtiquetteCible = false;
+        // RÉGLAGE : la bulle au survol d'un billet (main et casier)
+        public static bool BulleBillet = false;
+        // RÉGLAGE : la coche au crayon sous le jour d'arrivée du billet survolé, et les barres d'arrivée sous le semainier
+        public static bool CocheSemainier = false;
+        public static bool BarresSemainier = false;
+        // RÉGLAGE : un voyageur est « choisi » seulement quand on clique son bordereau (false : toujours celui du guichet, comme avant)
+        public static bool ChoixAuClic = true;
+        // RÉGLAGE : la rangée de sièges sous chaque véhicule posé, en permanence (false : seulement sur le véhicule cliqué)
+        public static bool SiegesToujours = false;
+        // RÉGLAGE : au survol d'un voyageur, le nom de sa ville grossit de tant
+        public const float NomVilleSurvol = 1.5f;
+        // RÉGLAGE : « Refusé » reste tant de secondes sur le bordereau avant qu'il parte
+        public const float RefusTenue = 0.7f;
+        // RÉGLAGE : un seul petit fanion par jour d'échéance, sous le nom du jour, avec le nombre de voyageurs (false : un fanion par
+        // voyageur, comme avant) ; sa taille, et sa taille quand c'est le jour du voyageur choisi ou survolé (rouge)
+        public static bool FanionsParJour = true;
+        public const float FanionJourLarge = 26f;
+        public const float FanionJourChoisi = 34f;
+
         // ---- bloc 2 : prévisualiser les conséquences
 
         // RÉGLAGE : combien de temps reste une mise en garde (« descendra à Lille », « en retard ») avant de s'effacer

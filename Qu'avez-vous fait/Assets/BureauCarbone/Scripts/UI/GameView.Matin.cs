@@ -94,18 +94,20 @@ namespace BureauCarbone
             }
             UIKit.LabelAt(btn, "Ouvrir le guichet", Title, 30, Cream, 6, 0, bw - 12, bh, TextAnchor.MiddleCenter, FontStyle.Normal);
             var hb = Hover.On(btn);
-            if (full)
+            // 29 nov. (soir, Sophie) : on peut ouvrir le guichet avec moins de tickets que la main pleine (au moins un) ; le bouton
+            // n'appelle (Beckon) que quand la main est pleine
+            if (s.Hand.Count > 0)
             {
                 hb.scale = 1.05f;
                 hb.offset = new Vector2(0, 3);
                 hb.onClick = OpenTheCounter;
-                btn.gameObject.AddComponent<Beckon>();
+                if (full) btn.gameObject.AddComponent<Beckon>();
+                else hb.tip = Tip(btn, "Ouvrir avec " + s.Hand.Count + (s.Hand.Count > 1 ? " tickets" : " ticket") + " (la main peut en prendre " + s.HandTarget + ")", bw / 2, -4, Ink, true).gameObject;
             }
             else
             {
                 Group(btn.gameObject).alpha = 0.45f;
-                int missing = s.HandTarget - s.Hand.Count;
-                hb.tip = Tip(btn, "Choisis encore " + missing + (missing > 1 ? " tickets" : " ticket"), bw / 2, -4, Ink, true).gameObject;
+                hb.tip = Tip(btn, "Choisis au moins un ticket", bw / 2, -4, Ink, true).gameObject;
             }
         }
 
@@ -217,7 +219,7 @@ namespace BureauCarbone
                 if (chosen > 0) HandTag(rt, "− reposer", true);
                 if (e.Count > 1) CountBadge(rt, e.Count);
                 foreach (var x in e) RegisterTicket(x, rt);
-                var tipText = TicketTip(rt, c, k, rnd > 0);
+                var tipText = Reglages.BulleBillet ? TicketTip(rt, c, k, rnd > 0) : null;   // 29 nov. (soir) : plus de bulle
                 if (chosen == 0)
                 {
                     var rh = Hover.On(rt);

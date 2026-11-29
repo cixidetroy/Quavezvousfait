@@ -29,6 +29,7 @@ namespace BureauCarbone
         public float Anim = -1; // 0..1 pendant la nuit
         public HashSet<Route> Joinable;  // 27 nov. : les trajets posés où le voyageur choisi peut monter (véhicule encadré de vert)
         public Traveler Chosen;          // 27 nov. : le voyageur choisi (mise en garde sur l'étiquette de la cible)
+        public Route OpenRoute;          // 29 nov. (soir) : le véhicule cliqué (sa fiche est ouverte) : ses sièges se montrent
     }
 
     // Ce qu'on peut viser avec le ticket tenu (24 nov.) : une ville (le plus court chemin jusqu'à elle) ou un tronçon
@@ -535,7 +536,7 @@ namespace BureauCarbone
                         + ShortDay(h.Hooked.Fit.Dep + h.Hooked.Fit.Days - 1)
                         + (h.Card.Smoke > 0 ? " · +" + h.Card.Smoke * s.P.suieParFumee + " Suie" : "")   // playtest du 26 nov. : la Suie se voit à la pose
                         + ChosenNote(h.Hooked.Fit, h.Chosen);
-                PaperLabel(text, c, c.x < City(era, "bru").x);
+                if (Reglages.EtiquetteCible || h.Hooked.Locked) PaperLabel(text, c, c.x < City(era, "bru").x);   // 29 nov. (soir) : éteinte, sauf « à acheter »
                 if (!h.Hooked.Locked && h.Hooked.Fit.Path.Count > 0)
                 {
                     var pp = PathPts(h.Hooked.Fit);
@@ -868,7 +869,7 @@ namespace BureauCarbone
             if (planned == null) return;
             // 29 nov. (soir, bloc 4) : sous le véhicule, la rangée des sièges de son tronçon (pris : pleins ; libres : pointillés,
             // dorés si le voyageur choisi peut y monter) et « 1/2 » ; un clic sur la rangée fait monter (comme avant les ronds)
-            SeatRow(planned, 0, pos, joinable, dim);
+            if (Reglages.SiegesToujours || (hh != null && hh.OpenRoute == planned)) SeatRow(planned, 0, pos, joinable, dim);   // 29 nov. (soir) : seulement le véhicule cliqué
         }
 
         // La rangée des sièges d'un véhicule posé (tronçon legIndex du trajet r), centrée sous le véhicule. Un passager occupe
@@ -965,7 +966,7 @@ namespace BureauCarbone
                 Pointer.On(veh.gameObject).Click = _ => VehicleClick?.Invoke(route);
                 if (dim) veh.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
                 if (Illustre) Heading(veh, pts, pos);
-                SeatRow(r, i, pos, hh != null && hh.Joinable != null && hh.Joinable.Contains(r), dim);   // 29 nov. (soir, bloc 4)
+                if (Reglages.SiegesToujours || (hh != null && hh.OpenRoute == r)) SeatRow(r, i, pos, hh != null && hh.Joinable != null && hh.Joinable.Contains(r), dim);   // 29 nov. (soir, bloc 4)
             }
         }
 
@@ -1028,7 +1029,7 @@ namespace BureauCarbone
         // La place de la rangée est calculée depuis la carte (ville, son étiquette, les tronçons) : rien d'écrit en dur pour 1840.
         void Demands()
         {
-            if (s.Phase != Phase.Day) return;
+            if (s.Phase != Phase.Day || !Reglages.MedaillonsDemandes) return;   // 29 nov. (soir, « alléger ») : éteint
             var list = new List<(Traveler t, Route r)>();
             foreach (var t in s.Waiting.Where(t => !t.OnBench && t.At == null)) list.Add((t, null));
             foreach (var r in s.Routes) foreach (var t in r.Pax.Where(p => p.At == null)) list.Add((t, r));
@@ -1723,7 +1724,7 @@ namespace BureauCarbone
                     ilNamePos[n.name] = at;
                 }
                 bool focus = n.bg == FocusMark, spot = n.name == spotName;
-                if (spot) { size = Mathf.RoundToInt(size * 1.15f); tw = UIKit.TextWidth(n.name, font, size) + 20; th2 *= 1.15f; }
+                if (spot) { size = Mathf.RoundToInt(size * Reglages.NomVilleSurvol); tw = UIKit.TextWidth(n.name, font, size) + 20; th2 *= Reglages.NomVilleSurvol; }   // 29 nov. (soir) : bien plus grand
                 var g = UIKit.Shape(nameText, "Étiquette de " + n.name, at.x - tw / 2, at.y - th2 / 2, tw, th2, new Rect(0, 0, tw, th2));
                 var pts = new List<Vector2>();
                 RoundRect(pts, 1.5f, 1.5f, tw - 3, th2 - 3, 6);

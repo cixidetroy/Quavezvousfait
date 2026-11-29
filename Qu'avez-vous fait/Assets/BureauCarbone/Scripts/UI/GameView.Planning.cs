@@ -90,6 +90,32 @@ namespace BureauCarbone
             return (parts[0].Length > 3 ? parts[0].Substring(0, 3) + "." : parts[0]) + " " + parts[1];
         }
 
+        // 29 nov. (soir, Sophie : « les fanions, en mieux ») : un seul petit fanion par jour d'échéance, planté sous le nom du jour
+        // (jamais sur « Semaine n » ni sur le mot), le nombre de voyageurs dans le tissu ; bleu nuit, discret. Le jour du voyageur
+        // choisi ou survolé : rouge et plus grand.
+        void FanionsJour(RectTransform root, Dictionary<int, Vector2> dayC, float rowY)
+        {
+            if (s == null || s.Phase != Phase.Day || dayC.Count == 0) return;
+            var red = calFocus ?? hoverPax ?? (letterOpen ? Reading : null) ?? Chosen;
+            var inter = FontLib.Get(FontLib.Inter);
+            foreach (var g in s.Waiting.Concat(red != null && !s.Waiting.Contains(red) ? new[] { red } : new Traveler[0]).GroupBy(t => t.Delai))
+            {
+                if (!dayC.TryGetValue(g.Key, out var c)) continue;
+                bool hot = red != null && red.Delai == g.Key;
+                float fw = hot ? Reglages.FanionJourChoisi : Reglages.FanionJourLarge, fh = fw * 0.66f, mast = fh + 6;
+                var node = UIKit.Place(UIKit.Node("Fanion du jour " + g.Key + (hot ? " (choisi)" : ""), root), c.x - 2, rowY, fw + 6, mast + 3);
+                var gr = UIKit.Shape(node, "Dessin", 0, 0, fw + 6, mast + 3, new Rect(0, 0, fw + 6, mast + 3));
+                var top = new Vector2(2, 1);
+                Color fill = hot ? DueRed : Navy;
+                gr.Line(top, top + new Vector2(0, mast), 2f, Ink);
+                var cloth = new[] { top, top + new Vector2(fw, fh / 2), top + new Vector2(0, fh) };
+                gr.Polygon(cloth, fill);
+                gr.Polyline(cloth, 1.2f, Ink, 0, 0, true);
+                var n = UIKit.LabelAt(node, g.Count().ToString(), inter, hot ? 15 : 12, Cream, 3, 1, fw * 0.62f, fh, TextAnchor.MiddleCenter, FontStyle.Bold);
+                n.raycastTarget = false;
+            }
+        }
+
         // ---------------------------------------------------------------- bloc 6 : la feuille de route
 
         public void OpenRoadSheet()

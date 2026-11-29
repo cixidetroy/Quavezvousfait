@@ -25,6 +25,8 @@ namespace BureauCarbone
             get
             {
                 if (s == null || s.Phase != Phase.Day || letterOpen) return null;
+                // 29 nov. (soir, « alléger ») : en 1840 illustré, le voyageur n'est choisi que par un clic sur son bordereau
+                if (Ill && Reglages.ChoixAuClic) return selPax != null && s.Waiting.Contains(selPax) && !selPax.OnBench ? selPax : null;
                 var t = WaitingRoom.Counter(s);
                 if (t == null || (Wide && !Ill && !lettersRead.Contains(t))) return null;
                 return t;
@@ -198,8 +200,7 @@ namespace BureauCarbone
             if (armed != null && Boutique.OnRoute(armed)) { var a = armed; armed = null; Apply(Boutique.PlayOnRoute(s, a, r)); return; }
             var t = Chosen;
             // 29 nov. (soir, bloc 4) : le voyageur choisi monte s'il peut, puis la fiche du véhicule s'ouvre (1840 illustré)
-            if (Ill) tripCard = r;
-            if (Ill) tripCardFrame = Time.frameCount;
+            if (Ill) { tripCard = r; tripCardFrame = Time.frameCount; MarkBoardable(r); }   // 29 nov. (soir) : qui peut y monter (bordereaux en doré)
             if (t == null) { if (Ill) RenderTripCard(); return; }
             var k = RouteBuilder.CheckPax(s, t, r);
             if (!k.Ok || k.WrongCity) { if (Ill) RenderTripCard(); return; }

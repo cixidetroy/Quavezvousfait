@@ -271,8 +271,7 @@ namespace BureauCarbone.Tests
             v.PutTicketBack(s.AtRandom.First());
             Assert.AreEqual(2, s.AtRandom.Count(c => s.Hand.Contains(c)), "une carte au hasard ne se repose pas");
             v.PickTicket(pick);
-            v.OpenCounterButton();
-            Assert.IsTrue(v.ComposingHand, "la main n'est pas complète : le guichet reste fermé");
+            // 29 nov. (soir, Sophie) : avec une main incomplète, on pourrait déjà ouvrir le guichet (pas fait ici)
             for (int i = 0; i < 20; i++) yield return null;
             Shot("main-1-casier");
 
@@ -419,7 +418,9 @@ namespace BureauCarbone.Tests
             v.CloseTheLetter();
             v.Refresh();
             yield return null;
-            Assert.IsNotNull(v.FindByName("Fanion " + near.Who + " (choisi)"), "le fanion de la fiche choisie est rouge");
+            // 29 nov. (soir) : un fanion par jour ; celui du jour de la fiche choisie est rouge (s'il est dans le semainier)
+            if (v.FindByName("Fanion du jour " + near.Delai) != null || v.FindByName("Fanion du jour " + near.Delai + " (choisi)") != null)
+                Assert.IsNotNull(v.FindByName("Fanion du jour " + near.Delai + " (choisi)"), "le fanion de la fiche choisie est rouge");
             Shots("lisible-2-fiche");
 
             // un ticket imposé par la Suie et un ticket qui fume, côte à côte ; un ticket amélioré
@@ -445,6 +446,8 @@ namespace BureauCarbone.Tests
             var words = UnityEngine.Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                 .FirstOrDefault(r => r.name == "Mots du ticket" && r.parent != null && r.parent.name == "Carte " + better.Name
                     && r.GetComponentInChildren<UnityEngine.UI.Text>(true).text.StartsWith(better.Name));
+            // 29 nov. (soir, « alléger ») : plus de bulle au survol d'un billet (Reglages.BulleBillet)
+            if (!Reglages.BulleBillet) { Assert.IsNull(words, "plus de bulle au survol d'un billet"); yield break; }
             Assert.IsNotNull(words, "l'étiquette en mots");
             StringAssert.Contains("F de frais", words.GetComponentInChildren<UnityEngine.UI.Text>(true).text);
             words.gameObject.SetActive(true);

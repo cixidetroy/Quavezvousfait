@@ -194,7 +194,11 @@ namespace BureauCarbone
 
             // l'argent (et ce que rapportent les trajets préparés) et la Suie
             int planned = PlannedGain();
-            cashFigure = Pastille(IlMoney, "interface/icones/pieces", s.Money + " F", s.Routes.Any(r => r.Pax.Count > 0) ? "trajets : " + (planned >= 0 ? "+" : "") + planned + " F" : null);
+            // 29 nov. (soir, Sophie : « il faut qu'on voie l'argent diminuer ») : le jour, la caisse moins les frais des trajets posés ;
+            // dessous, les billets qu'ils rapporteront ce soir
+            int shown = s.Phase == Phase.Day ? s.FreeMoney : s.Money;
+            int tickets = s.Phase == Phase.Day ? s.Routes.Where(r => r.Pax.Count > 0).Sum(r => { RouteBuilder.Profit(s, r, out var b, out var bo, out var f); return b + bo; }) : 0;
+            cashFigure = Pastille(IlMoney, "interface/icones/pieces", shown + " F", tickets > 0 ? "billets ce soir : +" + tickets + " F" : null);
             cashFormat = n => n + " F";
             Pastille(IlSoot, "interface/icones/suie", "Suie : " + s.SuieCount, null);
         }
@@ -317,7 +321,7 @@ namespace BureauCarbone
                         dayFoot[d] = new Vector2(c.x, cy + 1);   // 29 nov. : les fanions se plantent après la boucle
                         dayC[d] = c; rowY = cy + ch; dayW = cw;
                         if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.5f, ch * 0.55f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
-                        if (d == calEstimate) Coche(marks, new Vector2(c.x + (d == due ? cw * 0.55f : 0), cy + ch + 5));
+                        if (d == calEstimate && Reglages.CocheSemainier) Coche(marks, new Vector2(c.x + (d == due ? cw * 0.55f : 0), cy + ch + 5));
                         continue;
                     }
                     if (d == due) marks.Polyline(Oval(c, cw * 0.62f, ch * 0.78f, 0.1f), 2.4f, DueRed, 0, 0, false);
@@ -329,9 +333,9 @@ namespace BureauCarbone
                     }
                 }
             }
-            if (art != null) SemainierBars(marks, root, dayC, rowY, dayW);
+            if (art != null && Reglages.BarresSemainier) SemainierBars(marks, root, dayC, rowY, dayW);
             marks.transform.SetAsLastSibling();
-            if (art != null) Fanions(root, dayFoot);
+            if (art != null) { if (Reglages.FanionsParJour) FanionsJour(root, dayC, rowY); else Fanions(root, dayFoot); }
             if (art != null) SemainierClick(root);
         }
 
@@ -557,8 +561,9 @@ namespace BureauCarbone
             if (letterOpen) CloseLetter();
             if (!Playing || t == null || !s.Waiting.Contains(t)) { RenderAll(); return; }
             WaitingRoom.Call(s, t);
+            if (Instant) { Apply(WaitingRoom.Refuse(s, t)); return; }
             StampSlip(t);
-            Apply(WaitingRoom.Refuse(s, t));
+            ctl.StartCoroutine(RefuseAfterStamp(t));   // 29 nov. (soir) : le tampon reste sur ce bordereau, qui part avec lui
         }
 
         // La pancarte sous le pointeur, à la fin d'un glisser (son nom), ou null.
@@ -604,7 +609,8 @@ namespace BureauCarbone
             var reading = letterOpen ? Reading : null;
             // tous les voyageurs du jour sont au comptoir : leur lettre s'ouvre d'un clic sur leur bordereau
             var row = s.Waiting.Where(t => !t.OnBench).OrderBy(t => t.Uid).ToList();
-            var sel = WaitingRoom.Counter(s);
+            // 29 nov. (soir) : le bordereau mis en valeur est celui du voyageur cliqué (plus celui du guichet, en permanence)
+            var sel = Reglages.ChoixAuClic ? Chosen : WaitingRoom.Counter(s);
             int n = row.Count;
             var xs = Enumerable.Range(0, n).Select(i => n <= IlPlaceX.Length ? IlPlaceX[i]
                 : Mathf.Lerp(IlPlaceX[0], IlPlaceX[IlPlaceX.Length - 1], i / (float)(n - 1))).ToList();
@@ -642,8 +648,6 @@ namespace BureauCarbone
             var r = Fit(a, cx - IlBustW / 2, bottom - IlBustH, IlBustW, IlBustH, 0.5f, 1f);
             var face = DrawAt(parent, a, r, "Portrait de " + t.Who);
             face.raycastTarget = true;
-            // 29 nov. (soir, bloc 1) : le voyageur choisi a un liseré doré autour de sa silhouette (comme son bordereau)
-            if (selected) { var o = face.gameObject.AddComponent<Outline>(); o.effectColor = Reglages.Dore; o.effectDistance = new Vector2(2.5f, -2.5f); var o2 = face.gameObject.AddComponent<Outline>(); o2.effectColor = Reglages.Dore; o2.effectDistance = new Vector2(-2.5f, 2.5f); }
             var fh = face.gameObject.AddComponent<TitleHover>();
             fh.enter = () => { if (s == null || ghost != null || hold.Card != null || hold.Pax != null) return; hoverPax = t; RenderMap(); RenderCash(); };
             fh.exit = () => { if (hoverPax != t) return; hoverPax = null; if (s != null && map != null) { RenderMap(); RenderCash(); } };
@@ -666,7 +670,7 @@ namespace BureauCarbone
             var shadow = UIKit.Rect(box, "Ombre", new Color(0, 0, 0, 0));
             UIKit.Stretch(shadow.rectTransform, 2, 10, -6, -14);
             // 29 nov. (soir, bloc 1) : le voyageur choisi, en doré (avant : bleu)
-            if (selected) UIKit.Stretch(UIKit.Rect(box, "Liseré", Reglages.Dore).rectTransform, -4, -4, -4, -4);
+            if (selected || (boardable != null && boardable.Contains(t))) UIKit.Stretch(UIKit.Rect(box, "Liseré", Reglages.Dore).rectTransform, -4, -4, -4, -4);   // (ou : peut monter dans le véhicule cliqué)
             UIKit.Stretch(UIKit.Rect(box, "Zone", Color.clear, true).rectTransform);
             if (slipArt != null) UIKit.Stretch(MelissaArt.Image(box, slipArt, 0, 0, w, h, "Bordereau dessiné").rectTransform);
             else
@@ -735,7 +739,7 @@ namespace BureauCarbone
             var ev = env.gameObject.AddComponent<TitleHover>();
             ev.enter = () => env.localScale = Vector3.one * 1.15f;
             ev.exit = () => env.localScale = Vector3.one;
-            ev.click = () => ClickPerson(t);
+            ev.click = () => EnvelopeLetter(t);   // 29 nov. (soir) : seule l'enveloppe rouvre la lettre
             envelopes[t] = env.gameObject;
             env.gameObject.SetActive(!(letterOpen && Reading == t));
 

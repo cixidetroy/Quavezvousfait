@@ -510,16 +510,18 @@ namespace BureauCarbone
 
         void RenderMap()
         {
-            if (ghost == null) { hold.Card = selCard; hold.Pax = selPax; }
+            // (29 nov. soir : en 1840 illustré, le voyageur cliqué n'est pas « tenu » : la carte ne pâlit pas pour lui)
+            if (ghost == null) { hold.Card = selCard; hold.Pax = Ill && Reglages.ChoixAuClic ? null : selPax; }
             // la ville du voyageur au guichet, entourée en bleu (23 nov.)
             // (une fois la lettre fermée : pendant la lecture, la ville reste dans le noir) ; au survol d'un trajet, sa destination
             // refonte de 1840 : au survol d'un bordereau, la ville du voyageur survolé
             if (hoverPax != null && !s.Waiting.Contains(hoverPax)) hoverPax = null;
-            hold.Focus = s.Phase == Phase.Day && !letterOpen ? (hoverPax ?? WaitingRoom.Counter(s))?.Ville : null;
+            hold.Focus = s.Phase == Phase.Day && !letterOpen ? (hoverPax ?? (Ill && Reglages.ChoixAuClic ? Chosen : WaitingRoom.Counter(s)))?.Ville : null;
             // 1840 illustré : au survol d'un voyageur, sa ville s'allume (étiquette dorée, le reste pâlit)
             hold.Spot = Ill && s.Phase == Phase.Day && !letterOpen && hoverPax != null ? hoverPax.Ville : null;
             hold.Joinable = JoinableRoutes();
             hold.Chosen = Chosen;
+            hold.OpenRoute = tripCard;
             map.Render(s, th, hold);
         }
 
@@ -1306,7 +1308,8 @@ namespace BureauCarbone
         public void ClickPerson(Traveler t)
         {
             // le matin, guichet fermé (28 nov.) : un clic sur le bordereau ouvre seulement sa lettre
-            if (Ill && ChoosingNow && s.Waiting.Contains(t)) { selPax = t; reopened = t; lettersRead.Add(t); letterOpen = true; hoverPax = null; RenderAll(); return; }
+            // 29 nov. (soir, Sophie) : la lettre ne s'ouvre qu'au premier clic ; ensuite, seule l'enveloppe la rouvre
+            if (Ill && ChoosingNow && s.Waiting.Contains(t)) { selPax = t; boardable = null; if (!lettersRead.Contains(t)) { reopened = t; lettersRead.Add(t); letterOpen = true; } hoverPax = null; RenderAll(); return; }
             if (!Playing) return;
             selCard = null; hold.Card = null;
             if (armed != null) { var a = armed; armed = null; Apply(DayFlow.PlayAction(s, a, t)); return; }
@@ -1324,7 +1327,8 @@ namespace BureauCarbone
             // comptoir entier (refonte de 1840) : un clic choisit le voyageur, il le reste jusqu'au choix d'un autre
             selPax = Wide ? (s.Waiting.Contains(t) ? t : null) : selPax == t ? null : t;
             // 1840 illustré (écran final) : un clic sur le bordereau choisit le voyageur et ouvre sa lettre
-            if (Ill && selPax == t && s.Phase == Phase.Day) { reopened = t; lettersRead.Add(t); letterOpen = true; }
+            if (Ill && selPax == t && s.Phase == Phase.Day && !lettersRead.Contains(t)) { reopened = t; lettersRead.Add(t); letterOpen = true; }
+            boardable = null;
             hoverPax = null;
             // pas de consigne à l'écran (23 nov.)
             Say(null);
@@ -1415,7 +1419,7 @@ namespace BureauCarbone
                 hv.toFront = true;
                 hv.shadow = sel ? null : rt.Find("Ombre")?.GetComponent<Graphic>();
                 if (sel) hv.restAngle = -2;
-                if (Ill) hv.tip = TicketTip(rt, c, k, s.AtRandom.Contains(c));   // 29 nov. (bloc 4) : le ticket en mots
+                if (Ill && Reglages.BulleBillet) hv.tip = TicketTip(rt, c, k, s.AtRandom.Contains(c));   // 29 nov. (bloc 4) : le ticket en mots
 
                 var p = Pointer.On(rt.gameObject);
                 var card = c;
@@ -1432,7 +1436,8 @@ namespace BureauCarbone
                     p.Begin = e =>
                     {
                         if (!Playing) return;
-                        selPax = null; selCard = null;
+                        if (!(Ill && Reglages.ChoixAuClic)) selPax = null;
+                        selCard = null;
                         hold.Card = card;
                         hold.LiftTime = Time.unscaledTime;
                         hv.hold = true;
@@ -2025,6 +2030,7 @@ namespace BureauCarbone
             var chosen = Chosen;
             var r = RouteBuilder.PlaceFit(s, card, t.Fit);
             if (r.Ok) foreach (var e in t.Fit.Path) InkTap(e);
+            if (r.Ok) MoneyFloat(-card.Cost);   // 29 nov. (soir) : on voit l'argent baisser
             if (r.Ok && chosen != null && s.Waiting.Contains(chosen))
             {
                 var last = t.Fit.Path.Count > 0 ? t.Fit.Path[t.Fit.Path.Count - 1] : null;
@@ -2058,9 +2064,10 @@ namespace BureauCarbone
             if (hold.Card != null && map != null && s != null) map.DrawTargets(s, th, hold, Time.unscaledTime);
             // 29 nov. (soir, bloc 3) : le fil rouge vers la ville du voyageur choisi (ou survolé), tant qu'on ne tient rien
             if (map != null && s != null)
-                map.DrawThread(s, s.Phase == Phase.Day && hold.Card == null && hold.Pax == null && ghost == null && !nightFlow
+                map.DrawThread(s, s.Phase == Phase.Day && !Choosing && hold.Card == null && ghost == null && !nightFlow
                     ? (letterOpen ? Reading : hoverPax ?? Chosen) : null, Time.unscaledTime);
             TickTripCard();
+            TickVoidClick();
             TickLift();
             if (!Playing || selCard == null || ghost != null || map == null) return;
             var m = UnityEngine.InputSystem.Mouse.current;
@@ -2108,7 +2115,7 @@ namespace BureauCarbone
         public void ClickCard(Card c)
         {
             if (!Playing) return;
-            selPax = null;
+            if (!(Ill && Reglages.ChoixAuClic)) selPax = null;   // 29 nov. (soir) : un billet s'ajoute au voyageur choisi
             nopeCard = c;
             switch (c.Kind)
             {
@@ -2160,6 +2167,8 @@ namespace BureauCarbone
         public void ClickMapAt(Vector2 q)
         {
             if (!Playing) return;
+            // 29 nov. (soir) : un clic sur la carte sans rien en main ni voyageur choisi : le véhicule cliqué est oublié
+            if (Ill && Reglages.ChoixAuClic && selCard == null && selPax == null && (boardable != null || tripCard != null)) { boardable = null; CloseTripCard(); RenderAll(); return; }
             if (selCard != null)
             {
                 // un clic sur une ville possible pose le ticket ; un clic dans le vide le repose dans la main
@@ -2175,6 +2184,7 @@ namespace BureauCarbone
             else if (selPax != null)
             {
                 var r = MapView.NearestRoute(s, null, q, 40);
+                if (r == null && Ill && Reglages.ChoixAuClic) { selPax = null; Say(null); RenderAll(); return; }
                 if (r == null) { Say("Clique un trajet posé (en couleur) qui passe par " + s.Era.NomVille(selPax.Ville) + ".", true); RenderMsg(); return; }
                 var t = selPax;
                 selPax = null;
