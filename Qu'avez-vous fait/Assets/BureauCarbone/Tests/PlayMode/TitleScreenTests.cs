@@ -61,28 +61,32 @@ namespace BureauCarbone.Tests
             Move(mouse.position, new Vector2(2, 2));
             yield return null;
             UiFlowTests.Shot("accueil-1");
+            yield return null;
+            UiFlowTests.Shot("accueil-c1", 1920, 1080);   // 29 nov. : à comparer avec la maquette C1
+            Assert.IsNotNull(v.FindByName("Pancarte Ouvrir le guichet"), "29 nov. : la pancarte (C1)");
+            Assert.IsNotNull(v.FindByName("Tampon Quitter"), "le tampon « QUITTER » (pas en WebGL)");
             yield return null; // la capture change le canevas jusqu'à l'image suivante
 
             // la tasse (hors du tampon) : rien
-            yield return Click(Ref(root, 1660, 800));
+            yield return Click(Ref(root, 1775, 936));   // 29 nov. : la tasse de l'accueil illustré (C1)
             Assert.IsNull(v.FindByName("Fenêtre des crédits"));
             Assert.IsNull(v.State, "la tasse ne lance rien à l'accueil");
 
             // le tampon : les crédits, puis « Fermer »
-            yield return Click(Ref(root, 1699, 925));
+            yield return Click(Ref(root, 1411, 755));   // le tampon « CRÉDITS »
             Assert.IsNotNull(v.FindByName("Fenêtre des crédits"), "le tampon ouvre les crédits");
             UiFlowTests.Shot("accueil-2-credits");
             yield return null; // la capture change le canevas jusqu'à l'image suivante
             yield return Click(GameView.ScreenCenter(v.FindByName("Bouton Fermer")));
             Assert.IsNull(v.FindByName("Fenêtre des crédits"), "« Fermer » referme les crédits");
 
-            // survol du bouton : il s'enfonce ; clic : la partie de 1840
-            Move(mouse.position, Ref(root, 1524, 690));
+            // survol de la pancarte : elle monte et se redresse ; clic : la partie de 1840
+            Move(mouse.position, Ref(root, 1540, 609));
             yield return null;
             yield return null;
             UiFlowTests.Shot("accueil-3-survol");
             yield return null; // la capture change le canevas jusqu'à l'image suivante
-            yield return Click(Ref(root, 1524, 690));
+            yield return Click(Ref(root, 1540, 609));
             Assert.IsNotNull(v.State, "« Ouvrir le guichet » lance la partie");
             Assert.AreEqual("1840", v.State.Era.id);
             Assert.AreEqual("Le bureau", v.State.DeckName);

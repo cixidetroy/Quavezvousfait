@@ -497,13 +497,13 @@ namespace BureauCarbone.Tests
         }
 
         // Rend le canevas dans une texture (en mode batch, il n'y a pas d'écran).
-        public static void Shot(string name)
+        public static void Shot(string name, int w = 1280, int h = 720)
         {
             var dir = ShotDir;
             if (string.IsNullOrEmpty(dir)) return;
             Directory.CreateDirectory(dir);
             var canvas = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None).First(c => c.isRootCanvas);
-            var rt = new RenderTexture(1280, 720, 24);
+            var rt = new RenderTexture(w, h, 24);
             var camGo = new GameObject("Capture");
             var cam = camGo.AddComponent<Camera>();
             cam.targetTexture = rt;
@@ -515,8 +515,8 @@ namespace BureauCarbone.Tests
             Canvas.ForceUpdateCanvases();
             cam.Render();
             RenderTexture.active = rt;
-            var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
-            tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
             tex.Apply();
             RenderTexture.active = null;
             File.WriteAllBytes(Path.Combine(dir, name + ".png"), tex.EncodeToPNG());

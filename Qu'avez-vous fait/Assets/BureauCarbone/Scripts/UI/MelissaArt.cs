@@ -106,7 +106,7 @@ namespace BureauCarbone
             var tex = Load("Provisoire/1840-illustre" + dir, name);
             // pris tels quels : la carte (sauf les monuments, détourés et rognés, voir Art.Src), les vues, le fond, le mur du hall
             bool full = (path.StartsWith("carte/") && !path.StartsWith("carte/monuments/")) || path.StartsWith("interface/vue/")
-                || path == "fond_bureau" || path == "interface/fond_bureau" || path == "interface/comptoir/mur_hall";
+                || path == "fond_bureau" || path == "interface/fond_bureau" || path == "interface/comptoir/mur_hall" || path == "accueil/sous_main";
             if (tex != null) a = full ? new Art { Tex = tex, Src = new Rect(0, 0, tex.width, tex.height), Provisoire = true } : Crop(tex, null, true);
             cache[key] = a;
             return a;
