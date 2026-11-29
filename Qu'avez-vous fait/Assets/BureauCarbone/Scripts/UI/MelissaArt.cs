@@ -121,7 +121,6 @@ namespace BureauCarbone
             if (cache.TryGetValue(key, out var a)) return a;
             int w = frame.Tex.width, h = frame.Tex.height;
             var fp = ReadAll(frame.Tex, w, h);
-            var vp = ReadAll(view.Tex, w, h, ViewWindowPart);   // la fenêtre de la vue, étirée à la taille du cadre
             var outside = new bool[fp.Length];
             var todo = new Queue<int>();
             void Seed(int i) { if (!outside[i] && fp[i].a < 128) { outside[i] = true; todo.Enqueue(i); } }
@@ -135,9 +134,31 @@ namespace BureauCarbone
                 if (i >= w) Seed(i - w);
                 if (i < (h - 1) * w) Seed(i + w);
             }
+            // 29 nov. (Sophie : « les dessins sont étendus vers le haut ») : la vue n'est plus étirée à la taille du cadre. Elle
+            // couvre le rectangle des vitres en gardant ses proportions (le milieu de la rue, rogné sur les côtés).
+            int minX = w, minY = h, maxX = -1, maxY = -1;
+            for (int i = 0; i < fp.Length; i++)
+            {
+                if (outside[i] || fp[i].a >= 250) continue;
+                int x = i % w, y = i / w;
+                if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+            }
             var px = new Color32[fp.Length];
-            for (int i = 0; i < px.Length; i++)
-                px[i] = !outside[i] && fp[i].a < 250 ? vp[i] : new Color32(0, 0, 0, 0);
+            if (maxX >= minX)
+            {
+                int bw = maxX - minX + 1, bh = maxY - minY + 1;
+                float part = ViewWindowPart, ra = view.Tex.width / (view.Tex.height * part), ba = bw / (float)bh;
+                float su = 1, sv = part;
+                if (ra > ba) su = ba * part * view.Tex.height / view.Tex.width;   // vue plus large : rognée à gauche et à droite
+                else sv = view.Tex.width / (ba * view.Tex.height);                  // vue plus haute : rognée en haut et en bas
+                var vp = ReadRegion(view.Tex, bw, bh, new Vector2(su, sv), new Vector2((1 - su) / 2, 1 - part + (part - sv) / 2));
+                for (int i = 0; i < px.Length; i++)
+                {
+                    if (outside[i] || fp[i].a >= 250) continue;
+                    int x = i % w, y = i / w;
+                    px[i] = vp[(y - minY) * bw + (x - minX)];
+                }
+            }
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = "Vue par la fenêtre", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
             tex.SetPixels32(px);
             tex.Apply(true, true);
