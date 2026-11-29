@@ -117,6 +117,7 @@ namespace BureauCarbone
             fading = false; nightFlow = false; showChoice = false; bedRequested = false; boardFx = false; skipFx = false;
             hold.Anim = -1; hold.Glow = null;
             if (fadeImg != null) fadeImg.gameObject.SetActive(false);
+            HideShutter();
             UIKit.Clear(board);
             UIKit.Clear(screen);
             UIKit.Clear(toastLayer);
@@ -146,7 +147,7 @@ namespace BureauCarbone
                 var era = data.Epoque(wEra);
                 wDeck = era != null && era.decks.Any(dk => dk.nom == "Le bureau") ? "Le bureau" : era?.decks.FirstOrDefault()?.nom;
                 if (era != null) foreach (var f in VariantFamilies(era)) if (!wVariants.ContainsKey(wEra + f)) wVariants[wEra + f] = rnd.Next(2) == 0 ? "ok" : "ko";
-                StartGame();
+                StartFromTitle();   // 29 nov. : le rideau de fer tombe sur l'accueil, puis se lève sur le premier jour
             }, ShowCredits);
         }
 
@@ -400,7 +401,9 @@ namespace BureauCarbone
             carnetShown = false;
             BuildBoard();
             Say(null); // pas de consigne à l'écran (23 nov.) : le tuto sera repensé, sans texte
-            Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
+            // 29 nov. : le rideau de fer se lève sur le premier jour, puis la date s'annonce
+            if (Instant) Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
+            else ctl.StartCoroutine(LiftOnBegin(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f));
         }
 
         public void Restart() => ShowWelcome();
@@ -2978,8 +2981,10 @@ namespace BureauCarbone
                 showChoice = false;
             }
 
-            // le matin (ou le jeudi, ou la fin) arrive après un léger fondu
-            yield return Fade(() =>
+            // le matin (ou le jeudi, ou la fin) arrive après un léger fondu ;
+            // 29 nov. : après l'atelier (sans lundi des achats), la semaine s'ouvre au rideau de fer qui se lève
+            bool weekStart = !evening && !Instant && !Boutique.On(s);
+            Action morning = () =>
             {
                 hold.Anim = -1;
                 crossK = -1; snap = null;
@@ -2991,14 +2996,32 @@ namespace BureauCarbone
                 else Say(null);
                 RenderAll();
                 if (s.Phase != Phase.Deck) Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
-            });
+            };
+            if (weekStart)
+            {
+                fading = true;
+                yield return ShutterFade(0f, 1f, 0.35f);
+                morning();
+                shutter.SetAsLastSibling();
+                yield return ShutterUp();
+            }
+            else yield return Fade(morning);
             // les trajets arrivés pendant la pause (ou après le dernier jour)
             yield return ArrivalsFx();
             // vers l'atelier (playtest du 26 nov.) : la carte de la nuit floutée en fond, et un fondu avec la date
             if (s.Phase == Phase.Deck)
             {
                 CaptureBackdrop();
-                yield return Fade(() => { nightFlow = false; RenderAll(); }, Cap(s.Era.Date(s.Day)) + " · l’atelier");
+                if (Instant) yield return Fade(() => { nightFlow = false; RenderAll(); }, Cap(s.Era.Date(s.Day)) + " · l’atelier");
+                else
+                {
+                    // 29 nov. (Sophie) : la semaine finie, le rideau de fer descend sur le bureau, puis s'efface sur la fin de semaine
+                    yield return ShutterDown(Cap(s.Era.Date(s.Day)) + " · fin de la semaine");
+                    nightFlow = false;
+                    RenderAll();
+                    yield return ShutterFade(1f, 0f, 0.5f);
+                    fading = false;
+                }
             }
             nightFlow = false;
             RenderAll();

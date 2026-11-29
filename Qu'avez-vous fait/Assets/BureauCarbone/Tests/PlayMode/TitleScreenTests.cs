@@ -87,6 +87,9 @@ namespace BureauCarbone.Tests
             UiFlowTests.Shot("accueil-3-survol");
             yield return null; // la capture change le canevas jusqu'à l'image suivante
             yield return Click(Ref(root, 1540, 609));
+            // 29 nov. : le rideau de fer tombe d'abord sur l'accueil (environ 1 s), puis la partie commence
+            for (float t0 = Time.unscaledTime; v.State == null && Time.unscaledTime - t0 < 4f;) yield return null;
+            yield return null;   // l'accueil est détruit à la fin de l'image
             Assert.IsNotNull(v.State, "« Ouvrir le guichet » lance la partie");
             Assert.AreEqual("1840", v.State.Era.id);
             Assert.AreEqual("Le bureau", v.State.DeckName);

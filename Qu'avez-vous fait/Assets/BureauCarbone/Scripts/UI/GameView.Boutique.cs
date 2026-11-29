@@ -193,17 +193,19 @@ namespace BureauCarbone
             ctl.StartCoroutine(OpenWeekFlow());
         }
 
+        // 29 nov. (Sophie) : le rideau de fer baissé revient sur l'écran du lundi, puis se lève sur le premier matin.
         IEnumerator OpenWeekFlow()
         {
-            yield return Fade(() =>
-            {
-                Boutique.OpenWeek(s);
-                Say(null);
-                RenderAll();
-                Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), 1.4f);
-            });
+            fading = true;
+            yield return ShutterFade(0f, 1f, 0.35f);
+            Boutique.OpenWeek(s);
+            Say(null);
             weekOpening = false;
             RenderAll();
+            shutter.SetAsLastSibling();
+            for (float t = 0; t < 0.25f; t += Time.unscaledDeltaTime) yield return null;
+            yield return ShutterUp();
+            Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), 1.4f);
         }
 
         // Pour les tests et les captures.
