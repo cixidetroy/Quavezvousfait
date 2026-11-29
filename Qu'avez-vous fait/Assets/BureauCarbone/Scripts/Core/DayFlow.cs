@@ -91,7 +91,7 @@ namespace BureauCarbone
 
         // Le passage à l'époque suivante (fin de 1840 → 1960) : le monde choisi par la cascade, le deck transformé carte par carte
         // (améliorations, Suie, Primes et actions passent telles quelles), les lignes ouvertes, le sort des familles.
-        // L'argent ne passe pas (l'équilibrage de l'argent est encore ouvert).
+        // L’argent passe (29 nov., Sophie) : la caisse de la fin de l’époque s’ajoute à l’argent de départ de la suivante.
         // 1960 → 2020 : le monde est celui du futur décidé à la fin de 1960, l'origine est le monde de 1960 (A, B, C) ; le deck
         // passe par la table de l'origine (passage_deck_1960_2020).
         public static GameState NextEra(GameData data, GameState prev, int seed = 0)
@@ -150,6 +150,9 @@ namespace BureauCarbone
                 s.Deck.Add(n);
             }
             Start(s);
+            // 29 nov. (Sophie : « il faut bien garder son argent d'une époque sur l'autre ») : la caisse passe à l'époque suivante,
+            // en plus de son argent de départ (0 aujourd'hui)
+            s.Money += Math.Max(0, prev.Money);
             return s;
         }
 

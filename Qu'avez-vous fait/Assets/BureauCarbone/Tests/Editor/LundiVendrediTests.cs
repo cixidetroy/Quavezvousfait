@@ -255,6 +255,11 @@ namespace BureauCarbone.Tests
             var s60 = DayFlow.NextEra(d, s, 3);
             Assert.IsTrue(s60.Deck.Any(c => c.Kind == CardKind.Transport && c.Mods.Contains(Mod.Vitesse)), "l'amélioration suit son ticket en 1960");
             Assert.IsTrue(s60.Deck.Any(c => c.Kind == CardKind.Action && c.A.cle == "raccourci"), "la carte spéciale non jouée passe en 1960");
+            // 29 nov. (Sophie) : la caisse passe d'une époque à l'autre
+            s.Money = 0;
+            int empty = DayFlow.NextEra(d, s, 3).Money;
+            s.Money = 17;
+            Assert.AreEqual(empty + 17, DayFlow.NextEra(d, s, 3).Money, "les 17 F de la fin de 1840 sont dans la caisse de 1960");
         }
     }
 }

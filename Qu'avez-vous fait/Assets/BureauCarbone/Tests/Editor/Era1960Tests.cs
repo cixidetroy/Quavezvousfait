@@ -145,7 +145,7 @@ namespace BureauCarbone.Tests
             var names = s.Deck.Select(c => c.Name).OrderBy(n => n).ToArray();
             CollectionAssert.AreEqual(new[] { "Car-ferry", "Car-ferry", "Suie", "Train de nuit", "Train électrique", "Train électrique", "Télégraphe", "Voiture" }.OrderBy(n => n).ToArray(), names);
             Assert.AreEqual(4, s.Deck.First(c => c.Name == "Voiture").Speed, "le cavalier amélioré (+1 vitesse) devient une voiture améliorée");
-            Assert.AreEqual(s.P.argentDepart + s.P.argentMatin, s.Money, "l'argent ne passe pas");
+            Assert.AreEqual(s.P.argentDepart + s.P.argentMatin + p.Money, s.Money, "29 nov. : la caisse de 1840 passe en 1960");
             Assert.AreEqual(s.Deck.Count, s.Hand.Count + s.Draw.Count + s.Discard.Count);
         }
 
