@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace BureauCarbone
 {
@@ -60,19 +61,43 @@ namespace BureauCarbone
     [Serializable]
     public class VisagesData
     {
-        public List<int> f = new List<int> { 1, 2, 3, 5, 10 };
-        public List<int> m = new List<int> { 4, 8, 9, 11, 12 };
+        // 29 nov. (soir, Sophie : « il faut vraiment faire attention comment tu mets les persos ») : les visages âgés (4, 5) et
+        // celui du jeune homme (12) ont leur propre type ; les femmes et les hommes adultes n'en tirent plus au hasard
+        public List<int> f = new List<int> { 1, 2, 3, 10 };
+        public List<int> m = new List<int> { 8, 9 };
+        public List<int> jeune_h = new List<int> { 12, 9, 8 };
+        public List<int> vieux = new List<int> { 4 };
+        public List<int> vieille = new List<int> { 5 };
         public List<int> fille = new List<int> { 6 };
         public List<int> garcon = new List<int> { 7 };
         public int nombre = 12;  // visages dessinés, de 1 à nombre
 
         public List<int> Liste(string type)
         {
-            switch (type) { case "f": return f; case "m": return m; case "fille": return fille; case "garcon": return garcon; default: return null; }
+            switch (type)
+            {
+                case "f": return f; case "m": return m; case "fille": return fille; case "garcon": return garcon;
+                case "jeune_h": return jeune_h; case "vieux": return vieux; case "vieille": return vieille;
+                default: return null;
+            }
         }
 
-        // Faute de visage libre du bon type : un enfant peut prendre un visage d'adulte du même genre, pas l'inverse.
-        public List<int> Proche(string type) => type == "fille" ? f : type == "garcon" ? m : null;
+        // Faute de visage libre du bon type : un visage proche du même genre. Un enfant peut prendre un visage plus âgé, pas
+        // l'inverse ; un homme adulte prend l'homme mûr, puis le jeune homme ; une femme adulte, la femme âgée (il manque des dessins).
+        public List<int> Proche(string type)
+        {
+            switch (type)
+            {
+                case "fille": return f;
+                case "garcon": return jeune_h;
+                case "jeune_h": return m;
+                case "m": return vieux.Concat(jeune_h.Where(n => !m.Contains(n))).ToList();
+                case "f": return vieille;
+                case "vieux": return m;
+                case "vieille": return f;
+                default: return null;
+            }
+        }
         public bool Enfant(int n) => fille.Contains(n) || garcon.Contains(n);
     }
 

@@ -27,20 +27,11 @@
                        "seuilEtranger":  3,
                        "fileLeSoir":  "reste",
                        "visages":  {
-                                       "f":  [
-                                                 1,
-                                                 2,
-                                                 3,
-                                                 5,
-                                                 10
-                                             ],
-                                       "m":  [
-                                                 4,
-                                                 8,
-                                                 9,
-                                                 11,
-                                                 12
-                                             ],
+                                       "f":  [ 1, 2, 3, 10 ],
+                                       "m":  [ 8, 9 ],
+                                       "jeune_h":  [ 12, 9, 8 ],
+                                       "vieux":  [ 4 ],
+                                       "vieille":  [ 5 ],
                                        "fille":  [
                                                      6
                                                  ],
@@ -965,7 +956,7 @@
                                         "texteBanc":  "Delcourt rappelle que des ouvriers dépendent de son entreprise.",
                                         "echo1960":  "Son nom survit dans l’histoire industrielle de Gand : grand employeur, entreprise endettée, filature transformée ou disparue. Le contexte dépend aussi d’Hargreaves et des fileuses.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  "m"
+                                        "visage":  "vieux"
                                     },
                                     {
                                         "cle":  "D07",
@@ -995,7 +986,7 @@
                                         "texteBanc":  "Joseph se demande si une occasion manquée rétrécit toujours le monde.",
                                         "echo1960":  "Ses journaux peuvent contredire les archives de la filature et rappeler que l’histoire officielle est aussi une histoire imprimée.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  "m"
+                                        "visage":  "jeune_h"
                                     },
                                     {
                                         "cle":  "D14",
@@ -1145,7 +1136,7 @@
                                         "texteBanc":  "Le baron admet qu’attendre pourrait lui apprendre la patience.",
                                         "echo1960":  "Pas d’héritage majeur. Sa présence mesure, par contraste avec les autres, la capacité de l’argent à rendre une demande visible.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  "m"
+                                        "visage":  "vieux"
                                     },
                                     {
                                         "cle":  "D06",
@@ -1265,7 +1256,7 @@
                                         "texteBanc":  "Rosa savoure le répit, tandis que ses parents s’inquiètent de leur avenir.",
                                         "echo1960":  "Des lettres et descendants témoignent d’une famille installée en Amérique, restée à Londres ou revenue en Belgique.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  ""
+                                        "visage":  "m"
                                     },
                                     {
                                         "cle":  "D21",
@@ -1385,7 +1376,7 @@
                                         "texteBanc":  "Marguerite s’inquiète du peu d’argent qu’il lui reste.",
                                         "echo1960":  "Deux versions du remboursement, dans des archives différentes.",
                                         "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
-                                        "visage":  "f"
+                                        "visage":  "vieille"
                                     },
                                     {
                                         "cle":  "D24",
@@ -1445,7 +1436,7 @@
                                         "texteBanc":  "Pieter découvre qu’attendre est parfois plus pénible que partir.",
                                         "echo1960":  "Un registre maritime ou une carte postale évoque sa voie, à bord ou à terre.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  "garcon"
+                                        "visage":  "jeune_h"
                                     },
                                     {
                                         "cle":  "D18",
@@ -1505,7 +1496,7 @@
                                         "texteBanc":  "Le notaire répète qu’un acte légal n’est pas toujours un acte juste.",
                                         "echo1960":  "L’affaire peut survivre en archive secondaire, sans modifier une branche entière de 1960.",
                                         "provisoire":  "GDD v6 : jour d\u0027apparition proposé",
-                                        "visage":  "m"
+                                        "visage":  "vieux"
                                     },
                                     {
                                         "cle":  "D25",
@@ -1655,7 +1646,7 @@
                                         "texteBanc":  "Oscar reçoit une proposition de remboursement qu’il ne sait pas accepter.",
                                         "echo1960":  "Trace discrète d’un remboursement partiel ou d’un litige.",
                                         "provisoire":  "GDD v6 : chiffres proposés (bonus à régler en jouant) ; jour d\u0027apparition proposé",
-                                        "visage":  "m"
+                                        "visage":  "jeune_h"
                                     }
                                 ],
                         "familles":  [

@@ -903,8 +903,9 @@ namespace BureauCarbone.Tests
                 foreach (var t in s.Waiting)
                 {
                     var type = t.Cas.visage;
-                    if (type == "f" || type == "m") CollectionAssert.Contains(v.Liste(type), t.Visage, "graine " + seed + " : " + t.Who);
-                    if (type == "garcon") Assert.IsTrue(v.garcon.Contains(t.Visage) || v.m.Contains(t.Visage), "graine " + seed + " : " + t.Who);
+                    // 29 nov. (soir) : son type, ou le type proche quand tous ses visages sont pris (homme : mûr puis jeune ; femme : âgée)
+                    if (type == "f" || type == "m") CollectionAssert.Contains(v.Liste(type).Concat(v.Proche(type) ?? new List<int>()).ToList(), t.Visage, "graine " + seed + " : " + t.Who);
+                    if (type == "garcon") Assert.IsTrue(v.garcon.Contains(t.Visage) || v.jeune_h.Contains(t.Visage), "graine " + seed + " : " + t.Who);
                 }
                 while (s.Phase != Phase.End)
                 {
