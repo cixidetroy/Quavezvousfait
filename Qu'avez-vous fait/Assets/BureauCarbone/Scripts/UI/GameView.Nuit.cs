@@ -254,8 +254,9 @@ namespace BureauCarbone
                 y += rowH;
             }
             UIKit.Place(UIKit.Rect(bilanPanel, "Trait du total", Ink).rectTransform, 30, y + 6, w - 60, 2);
-            int total = billets + bonus + frais;
-            UIKit.LabelAt(bilanPanel, "Argent", Hand, size + 4, Ink, 30, y + 12, 300, 44, TextAnchor.MiddleLeft, FontStyle.Bold);
+            // 29 nov. (soir, Sophie) : le transport se paie à la pose (la caisse l'a déjà montré) ; la nuit, seulement ce qui rentre
+            int total = Ill ? billets + bonus : billets + bonus + frais;
+            UIKit.LabelAt(bilanPanel, Ill ? "Billets encaissés" : "Argent", Hand, size + 4, Ink, 30, y + 12, 300, 44, TextAnchor.MiddleLeft, FontStyle.Bold);
             UIKit.LabelAt(bilanPanel, Signed(total) + " F", Hand, size + 10, total >= 0 ? EraTheme.Hex("#3E7A2E") : DueRed, 300, y + 10, w - 330, 46, TextAnchor.MiddleRight, FontStyle.Bold);
             Hover.On(bilanPanel).onClick = CloseNightBilan;
             bilanOpen = true;

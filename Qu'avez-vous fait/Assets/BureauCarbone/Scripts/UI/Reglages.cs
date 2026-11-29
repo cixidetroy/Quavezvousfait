@@ -113,6 +113,8 @@ namespace BureauCarbone
         public static bool FanionsParJour = true;
         public const float FanionJourLarge = 26f;
         public const float FanionJourChoisi = 34f;
+        // RÉGLAGE : le registre de 1840 illustré est la galerie des voyageurs arrivés (portrait, bulle « ? » à cliquer) ; false : l'ancien registre de comptes
+        public static bool RegistrePortraits = true;
 
         // ---- bloc 2 : prévisualiser les conséquences
 

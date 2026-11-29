@@ -3185,6 +3185,7 @@ namespace BureauCarbone
         void RenderRegistre()
         {
             CloseModal();
+            if (Ill && Reglages.RegistrePortraits) { RenderRegistrePortraits(); return; }   // 29 nov. (soir) : la galerie des voyageurs arrivés
             // 1960 : le registre ouvert dessiné du monde ; ses pages ont des marges (pad plus grand), le jeu écrit dessus
             var regArt = Desk("registre_ouvert");
             const float bw = 1240, bh = 700;
