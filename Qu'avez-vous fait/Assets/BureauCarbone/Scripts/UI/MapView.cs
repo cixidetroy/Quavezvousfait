@@ -500,6 +500,7 @@ namespace BureauCarbone
                 var list = g.ToList();
                 for (int i = 0; i < list.Count; i++) lanes[list[i]] = (i - (list.Count - 1) / 2f) * 6f;
             }
+            Demands();   // 29 nov. (soir, bloc 2) : les demandes du jour, près de leur ville (sous les véhicules et leurs passagers)
             bool anyLit = false; // le survol est dessiné à part (Highlight), sans redessiner les médaillons sous la souris
             for (int ri = 0; ri < s.Routes.Count; ri++)
             {
@@ -604,7 +605,6 @@ namespace BureauCarbone
             // la ville du voyageur survolé s'allume (29 nov. : seulement elle, un anneau doré ; le reste de la carte ne pâlit plus)
             if (spotName != null) { var sc = City(era, h.Spot); litG.Ring(sc, 22, Gold, 4); litG.Ring(sc, 30, Fade(Gold, 0.45f), 3); }
             if (Illustre) IlNames(names); else DrawNames(names);
-            Demands();   // 29 nov. (soir, bloc 2) : les demandes du jour, près de leur ville
 
             // voyageurs en route : un convoi par trajet parti (ceux qui sont partis ensemble), qui avance chaque nuit
             foreach (var g in s.Trips.GroupBy(tr => tr.Color + "|" + tr.T0 + "|" + tr.Legs[0].Edge.cle))
@@ -1008,20 +1008,23 @@ namespace BureauCarbone
                 var c = City(s.Era, g.Key);
                 var items = g.OrderBy(x => x.r != null ? 1 : 0).ThenBy(x => x.t.Uid)
                     .Select(x => (x.t, x.r, text: DemandText(x.t, x.r, out var ink, out bool ok), ink, ok)).ToList();
-                // chaque médaillon prend la largeur de sa date (les dates ne se chevauchent pas)
-                var cell = items.Select(x => Mathf.Max(D, DateTagWidth(x.text, x.r != null))).ToList();
-                float w = cell.Sum() + (items.Count - 1) * gap, h = D + 6 + lh;
+                // une demande : la date sous le médaillon ; plusieurs pour la même ville : une colonne, chaque date à droite
+                // de son médaillon (une rangée serait trop large et partirait loin de la ville)
+                bool column = items.Count > 1;
+                var tags = items.Select(x => DateTagWidth(x.text, x.r != null)).ToList();
+                float w = column ? D + 6 + tags.Max() : Mathf.Max(D, tags[0]);
+                float h = column ? items.Count * D + (items.Count - 1) * 4 : D + 6 + lh;
                 float halfW = (UIKit.TextWidth(s.Era.NomVille(g.Key), font, 24) + 16) / 2, halfH = 16;
                 var at = DemandSpot(g.Key, c, w, h, halfW, halfH, edges);
                 // un fil pointillé de la ville à sa rangée : on voit à quelle ville elle appartient, même poussée un peu loin
                 var rowEdge = new Vector2(Mathf.Clamp(c.x, at.x - w / 2, at.x + w / 2), Mathf.Clamp(c.y, at.y - h / 2, at.y + h / 2));
                 if (Vector2.Distance(rowEdge, c) > halfH + 8)
                     threads.Polyline(new List<Vector2> { c, rowEdge }, 2.4f, Fade(EraTheme.Hex("#111111"), 0.6f), 5, 4);
-                float x = at.x - w / 2, y = at.y - h / 2 + D / 2;
                 for (int i = 0; i < items.Count; i++)
                 {
-                    DemandMedallion(items[i].t, items[i].r, items[i].text, items[i].ink, x + cell[i] / 2, y, D);
-                    x += cell[i] + gap;
+                    if (!column) { DemandMedallion(items[i].t, items[i].r, items[i].text, items[i].ink, at.x, at.y - h / 2 + D / 2, D, null); continue; }
+                    float mx = at.x - w / 2 + D / 2, my = at.y - h / 2 + D / 2 + i * (D + 4);
+                    DemandMedallion(items[i].t, items[i].r, items[i].text, items[i].ink, mx, my, D, new Vector2(mx + D / 2 + 6 + tags[i] / 2, my));
                 }
             }
         }
@@ -1060,7 +1063,7 @@ namespace BureauCarbone
                     {
                         var q = p + new Vector2((i / 4f - 0.5f) * w, (j / 2f - 0.5f) * h);
                         foreach (var e in edges) score = Mathf.Min(score, Distance(e, q, Vector2.zero, 0));
-                        foreach (var oc in others) if (Mathf.Abs(q.x - oc.x) < 60 && Mathf.Abs(q.y - oc.y) < 22) score -= 40;
+                        foreach (var oc in others) if (Mathf.Abs(q.x - oc.x) < 70 && Mathf.Abs(q.y - oc.y) < 26) score -= 200;   // jamais sur le nom d'une autre ville
                     }
                 // hors du cadre visible (le bas de la carte est rogné par le cadre de l'écran illustré) : à éviter
                 if (p.x - w / 2 < 12 || p.x + w / 2 > W - 12 || p.y - h / 2 < 10 || p.y + h / 2 > H - (Illustre ? 44 : 6)) score -= 1000;
@@ -1069,7 +1072,7 @@ namespace BureauCarbone
             return best;
         }
 
-        void DemandMedallion(Traveler t, Route r, string under, Color ink, float x, float y, float D)
+        void DemandMedallion(Traveler t, Route r, string under, Color ink, float x, float y, float D, Vector2? tagAt)
         {
             bool reserved = r != null;
             var m = Medallion(t, x, y, D, reserved ? th.Route(r.Color) : th.Ink);
@@ -1077,7 +1080,8 @@ namespace BureauCarbone
             var font = FontLib.Get(FontLib.Inter);
             int fs = Reglages.DemandeDateTaille;
             float tw = DateTagWidth(under, reserved), th2 = fs + 8;
-            var tag = Node("Date de " + t.Who, x, y + D / 2 + 4 + th2 / 2, tw, th2);
+            var tp = tagAt ?? new Vector2(x, y + D / 2 + 4 + th2 / 2);
+            var tag = Node("Date de " + t.Who, tp.x, tp.y, tw, th2);
             var bg = UIKit.Stretch(UIKit.Node("Fond", tag)).gameObject.AddComponent<ShapeGraphic>();
             bg.viewBox = new Rect(0, 0, tw, th2);
             bg.Box(0.75f, 0.75f, tw - 1.5f, th2 - 1.5f, TokenCream, ink, 1.5f);
@@ -1100,6 +1104,7 @@ namespace BureauCarbone
             hv.enter = () => ShowTip(tip, new Vector2(x, y - D / 2));
             hv.exit = HideTip;
             if (!reserved) Pointer.On(m.gameObject).Click = _ => DemandClick?.Invoke(traveler);
+                score -= o.magnitude / 25f;   // plus près de sa ville, mieux c'est
         }
 
         // « mer. 4 » : le jour en trois lettres et son numéro.
@@ -1129,6 +1134,7 @@ namespace BureauCarbone
             }
             else
             {
+            if (reserved) Group(m).blocksRaycasts = false;   // déjà à bord : il ne retient pas la souris
                 var suit = Node("Valise", x + D / 2 - 1, y + D / 2 - 1, 13, 10);
                 var sg = UIKit.Stretch(UIKit.Node("Dessin", suit)).gameObject.AddComponent<ShapeGraphic>();
                 sg.viewBox = new Rect(0, 0, 13, 10);
