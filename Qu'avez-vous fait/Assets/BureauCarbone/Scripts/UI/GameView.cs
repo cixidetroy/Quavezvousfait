@@ -1694,7 +1694,7 @@ namespace BureauCarbone
             if (c.Kind == CardKind.Transport) TicketStats(rt, c, info, pic, w);
             else
             {
-                string stats = c.Kind == CardKind.Action ? "Action\n" + c.Cost + " F" : "Suie";
+                string stats = c.Kind == CardKind.Action ? "Spéciale" : "Suie";   // 29 nov. (soir) : « Spéciale », sans frais (avant : « Action · 0 F »)
                 var st = UIKit.LabelAt(rt, stats, Hand, 22, Ink, info.x + 6, info.y + 4, info.width - 12, info.height - 8, TextAnchor.MiddleCenter, HandStyle);
                 st.lineSpacing = 0.9f;
                 st.resizeTextForBestFit = true; st.resizeTextMinSize = 12; st.resizeTextMaxSize = 22;

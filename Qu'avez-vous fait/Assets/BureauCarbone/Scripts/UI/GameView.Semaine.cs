@@ -28,7 +28,9 @@ namespace BureauCarbone
         {
             if (s == null || s.Phase != Phase.Day || s.Week == weekSnap) return;
             weekSnap = s.Week;
-            snapMoney = s.Money; snapSuie = s.SuieCount;
+            // 29 nov. (soir, Sophie) : l'argent du premier matin de la semaine compte aussi (avant : il était déjà dans la photo, et
+            // « Argent de la semaine » ne tombait pas sur la caisse)
+            snapMoney = s.Money - s.MorningMoney - (s.HasObject(Objet.CaisseFer) ? 2 : 0); snapSuie = s.SuieCount;
             snapOnTime = CountIssue(Issue.ATemps); snapLate = CountIssue(Issue.EnRetard); snapFailed = CountFailed(); snapDeclined = CountDeclined();
         }
 

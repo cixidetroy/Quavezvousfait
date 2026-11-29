@@ -93,7 +93,7 @@ namespace BureauCarbone
                     break;
                 }
                 case Proposal.Amelioration: ArtOrLabel(card, "interface/macarons/" + p.Up.macaron, pic, p.Name); break;
-                default: ArtOrLabel(card, "interface/icones/suie", pic, "Le ramoneur"); break;
+                default: ArtOrLabel(card, MelissaArt.Illustre("interface/vendredi/ramoneur") != null ? "interface/vendredi/ramoneur" : "interface/icones/suie", pic, "Le ramoneur"); break;   // 29 nov. (soir) : le dessin du ramoneur
             }
             UIKit.LabelAt(card, p.Name, Title, 38, Ink, 16, 228, w - 32, 46, TextAnchor.MiddleCenter);
             var tx = UIKit.LabelAt(card, p.Text, Hand, 27, Ink, 22, 276, w - 44, 104, TextAnchor.UpperCenter, HandStyle);
