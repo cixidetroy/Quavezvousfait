@@ -46,8 +46,11 @@ namespace BureauCarbone
         void DeckWindowIll(string windowName, string title, List<Card> cards, string footer)
         {
             CloseModal();
-            var groups = cards.GroupBy(c => c.Kind + "|" + c.Name + "|" + string.Join(",", c.Mods)).Select(g => g.ToList())
-                .OrderBy(g => g[0].Kind == CardKind.Transport ? 0 : g[0].Kind == CardKind.Action ? 1 : 2).ThenBy(g => g[0].Name).ToList();
+            // 30 nov. (soir, Sophie : « un gros tampon sur ceux déjà utilisés, pour distinguer les dispo ») : les billets en voyage
+            // (posés, pas encore revenus) forment leur propre case, après les disponibles, avec le tampon « EN VOYAGE »
+            var groups = cards.GroupBy(c => c.Kind + "|" + c.Name + "|" + string.Join(",", c.Mods) + "|" + (s.IsAway(c) ? 1 : 0)).Select(g => g.ToList())
+                .OrderBy(g => s.IsAway(g[0]) ? 1 : 0)
+                .ThenBy(g => g[0].Kind == CardKind.Transport ? 0 : g[0].Kind == CardKind.Action ? 1 : 2).ThenBy(g => g[0].Name).ToList();
             int n = groups.Count, cols = Mathf.Clamp(n, 1, 4);
             const float bw = 1180, pad = 34;   // RÉGLAGE
             float cw = (bw - 2 * pad - 30 * (cols - 1)) / cols, ch = cw * TicketH / TicketW;
@@ -86,6 +89,7 @@ namespace BureauCarbone
                     hv.scale = 1.03f;
                     hv.tip = LegendTip(t, i % cols >= cols / 2 && cols > 1, k);
                 }
+                if (s.IsAway(grp[0])) EnVoyage(box, x, y, cw, ch);
                 // la quantité, en bas à droite
                 string nb = "×" + grp.Count;
                 float qw = UIKit.TextWidth(nb, Title, 30) + 18, qh = 36;
@@ -95,8 +99,25 @@ namespace BureauCarbone
                 qg.raycastTarget = false;
                 UIKit.LabelAt(q, nb, Title, 30, Ink, 0, 0, qw, qh, TextAnchor.MiddleCenter).raycastTarget = false;
             }
-            if (!string.IsNullOrEmpty(footer))
-                UIKit.LabelAt(box, footer, Hand, 24, FrBrown, pad, bh - 56, bw - 2 * pad, 32, TextAnchor.MiddleLeft).raycastTarget = false;
+            // (30 nov. soir, Sophie : plus de texte en bas de la fenêtre)
+        }
+
+        // Le tampon « EN VOYAGE » : un grand cachet rouge penché, en travers du billet ; le billet derrière pâlit.
+        void EnVoyage(RectTransform box, float x, float y, float w, float h)
+        {
+            var veil = UIKit.Place(UIKit.Node("Pâle", box), x, y, w, h);
+            var vg = UIKit.Shape(veil, "Voile", 0, 0, w, h, new Rect(0, 0, w, h));
+            FrPill(vg, 0, 0, w, h, 10, new Color(0.97f, 0.93f, 0.85f, 0.55f), Color.clear, 0);
+            vg.raycastTarget = false;
+            float sw = w * 0.78f, sh = Mathf.Min(h * 0.42f, 62);
+            var st = UIKit.Place(UIKit.Node("En voyage", box), x + (w - sw) / 2, y + (h - sh) / 2, sw, sh);
+            st.localEulerAngles = new Vector3(0, 0, 12);
+            var col = EraTheme.Hex("#B8281F");
+            var g = UIKit.Shape(st, "Cachet", 0, 0, sw, sh, new Rect(0, 0, sw, sh));
+            FrPill(g, 2, 2, sw - 4, sh - 4, 8, new Color(1, 1, 1, 0.75f), col, 4f);
+            FrPill(g, 9, 9, sw - 18, sh - 18, 5, Color.clear, col, 1.6f);
+            g.raycastTarget = false;
+            UIKit.LabelAt(st, "EN VOYAGE", Title, Mathf.RoundToInt(sh * 0.62f), col, 0, 0, sw, sh, TextAnchor.MiddleCenter).raycastTarget = false;
         }
     }
 }
