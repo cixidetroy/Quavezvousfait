@@ -801,10 +801,10 @@ namespace BureauCarbone
                 for (int i = 0; i < n; i++) IlBust(row[i], xs[i], row[i] == reading && litLayer != null ? litLayer : faces, row[i] == sel && !letterOpen);
             IlDesk(room);
             // 29 nov. (Sophie) : quand des trajets sont posés, la montre est le bouton « Embarquer les passagers » (IlBoardAllButton)
-            if (closed || !BoardWatch) Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
+            if (closed || (!BoardWatch && !Reglages.DispositionC)) Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
             IlCourFond(room);   // 30 nov. (soir, disposition C) : le sol pavé de la cour, sous les billets (et sous le casier qui sort)
             if (closed) { IlCasierView(); IlClosedSign(); }
-            else { IlSigns(sel); if (Reglages.DispositionC) IlEtageres(room); else IlShelfView(); IlBoardAllButton(); }   // (disposition C : les étagères à gauche)   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
+            else { IlSigns(sel); if (Reglages.DispositionC) { IlEtageres(room); IlMontreOust(room); } else { IlShelfView(); IlBoardAllButton(); } }   // (disposition C : la montre ouvre les renvoyés du jour)   // (disposition C : les étagères à gauche)   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
 
             if (n == 0)
             {

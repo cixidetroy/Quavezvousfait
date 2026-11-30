@@ -156,8 +156,11 @@ namespace BureauCarbone
             if (!s.Waiting.Contains(t)) return Result.No(null);
             s.Declined.Add(t.Cas.cle);   // 28 nov. (soir) : un refus choisi
             Futures.Declined(s);         // 30 nov. (soir) : le signal « oust » de S'abriter
+            bool hadOutcome = s.Outcomes.ContainsKey(t.Cas.cle), hadFate = t.Family && s.Fates.ContainsKey(t.Cas.fil);
             Close(s, t, Issue.Refuse);
             s.Refused++;
+            s.OustToday.Add(t);
+            oustUndo[t] = (hadOutcome, hadFate);
             return Result.Yes(t.Cas.Texte(Issue.Refuse) ?? t.Who + " s’en va.");
         }
 
@@ -168,10 +171,29 @@ namespace BureauCarbone
             s.Record(t, issue);
         }
 
+        // 30 nov. (soir, Sophie) : changer d'avis le jour même : le voyageur renvoyé revient dans la file, comme si de rien n'était
+        // (son refus, son issue, le compteur du signal « oust » de la semaine sont effacés). Seulement les renvoyés du jour.
+        static readonly Dictionary<Traveler, (bool outcome, bool fate)> oustUndo = new Dictionary<Traveler, (bool, bool)>();
+        public static Result Unrefuse(GameState s, Traveler t)
+        {
+            if (t == null || !s.OustToday.Contains(t) || s.Phase != Phase.Day) return Result.No(null);
+            s.OustToday.Remove(t);
+            s.Declined.Remove(t.Cas.cle);
+            oustUndo.TryGetValue(t, out var before);
+            oustUndo.Remove(t);
+            if (!before.outcome) s.Outcomes.Remove(t.Cas.cle);
+            if (t.Family && !before.fate) s.Fates.Remove(t.Cas.fil);
+            s.Refused = System.Math.Max(0, s.Refused - 1);
+            Futures.Undeclined(s);
+            if (!s.Waiting.Contains(t)) s.Waiting.Add(t);
+            return Result.Yes(t.Who + " revient au guichet.");
+        }
+
         // Le soir d'un jour ouvert. Le dernier jour, tous ceux qui attendent encore (guichet, file, banc) sont « refusés ».
         // Sinon le banc reste (−pertePrimeBanc par nuit, compté pendant la nuit) ; la file suit le réglage fileLeSoir.
         public static void Evening(GameState s)
         {
+            s.OustToday.Clear();   // (on ne change plus d'avis sur les renvoyés d'hier)
             // le réglage fileLeSoir vaut pour une époque à calendrier (1840) ; 1960 et 2020 gardent la règle du proto v2
             string queue = DayFlow.HasCalendar(s) ? s.P.fileLeSoir : "part";
             foreach (var t in s.Waiting.ToList())

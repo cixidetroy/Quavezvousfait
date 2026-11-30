@@ -281,6 +281,8 @@ namespace BureauCarbone
 
         // 28 nov. (soir) : les voyageurs refusés par choix (« Oust »), à part des refus faute de solution : un refus n'est pas un échec
         public readonly HashSet<string> Declined = new HashSet<string>();
+        // 30 nov. (soir, Sophie : « en cliquant sur la montre, voir les oust du jour pour changer d'avis ») : les renvoyés du jour
+        public readonly List<Traveler> OustToday = new List<Traveler>();
 
         public void Record(Traveler t, string outcome)
         {

@@ -91,6 +91,27 @@ namespace BureauCarbone.Tests
             CollectionAssert.Contains(c.SignalWeeks.Keys, "S’abriter", "un voyageur renvoyé par choix (« Oust »)");
         }
 
+        // 30 nov. (soir, Sophie : « changer d'avis sur les oust du jour ») : un renvoi annulé le jour même efface tout ; le soir, plus.
+        [Test]
+        public void OustCanBeUndoneTheSameDayOnly()
+        {
+            var c = New(Data(), "sinon");
+            var t = c.Waiting[0];
+            int refused = c.Refused;
+            Assert.IsTrue(WaitingRoom.Refuse(c, t).Ok);
+            CollectionAssert.Contains(c.SignalWeeks.Keys, "S’abriter");
+            Assert.IsTrue(WaitingRoom.Unrefuse(c, t).Ok);
+            Assert.IsTrue(c.Waiting.Contains(t), "il revient au guichet");
+            Assert.IsFalse(c.Declined.Contains(t.Cas.cle));
+            Assert.IsFalse(c.Outcomes.ContainsKey(t.Cas.cle), "son refus est effacé");
+            Assert.AreEqual(refused, c.Refused);
+            Assert.IsFalse(c.SignalWeeks.TryGetValue("S’abriter", out var w) && w.Contains(c.Week), "plus de renvoi cette semaine : S'abriter ne compte plus");
+            // renvoyé de nouveau, puis le soir passe : on ne peut plus changer d'avis
+            Assert.IsTrue(WaitingRoom.Refuse(c, t).Ok);
+            DayFlow.Evening(c);
+            Assert.IsFalse(WaitingRoom.Unrefuse(c, t).Ok);
+        }
+
         [Test]
         public void PreserverNeedsFiveSlowCleanTrips()
         {

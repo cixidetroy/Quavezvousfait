@@ -55,6 +55,16 @@ namespace BureauCarbone
             if (Count(s, "oust", s.Week) >= 1) Signal(s, "oust", s.Week);
         }
 
+        // Un renvoi annulé le jour même : le compteur de la semaine baisse ; à 0, la semaine ne compte plus pour S'abriter.
+        public static void Undeclined(GameState s)
+        {
+            if (!Active(s) || !s.WeekCounts.TryGetValue("oust", out var d) || !d.TryGetValue(s.Week, out var n) || n <= 0) return;
+            d[s.Week] = n - 1;
+            if (n - 1 > 0) return;
+            foreach (var f in s.Monde.futurs.Where(f => f.signal == "oust"))
+                if (s.SignalWeeks.TryGetValue(f.nom, out var weeks)) weeks.Remove(s.Week);
+        }
+
         // Les semaines de la partie (les semaines où il y a des jours ouverts).
         static IEnumerable<int> Weeks(GameState s) => Enumerable.Range(1, Math.Max(1, s.Turns)).Select(s.WeekOf).Distinct().OrderBy(w => w);
 

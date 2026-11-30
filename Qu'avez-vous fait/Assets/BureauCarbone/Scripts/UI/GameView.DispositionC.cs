@@ -328,6 +328,74 @@ namespace BureauCarbone
             hv.onClick = () => SignOust(tt);
         }
 
+        // ---- 30 nov. (soir, Sophie : « en cliquant sur la montre, on voit les oust du jour pour changer d'avis ; si on clique dessus,
+        // ça les remet dans la barre ») : disposition C, la montre ouvre les renvoyés du jour (leurs portraits) ; un clic sur l'un le
+        // remet au guichet (WaitingRoom.Unrefuse). Seulement ceux du jour.
+        bool montreOuverte;
+
+        void IlMontreOust(Transform room)
+        {
+            float bw = IlWatch.width, bh = IlWatch.height;
+            var btn = UIKit.Node("Montre des renvoyés", room);
+            btn.anchorMin = btn.anchorMax = new Vector2(0, 1);
+            btn.pivot = new Vector2(0.5f, 0.5f);
+            btn.sizeDelta = new Vector2(bw, bh);
+            btn.anchoredPosition = new Vector2(IlWatch.x + bw / 2, -(IlWatch.y + bh / 2));
+            Illu(btn, "interface/deco/montre", 0, 0, bw, bh, "Montre", false, 0.5f, 1f);
+            UIKit.Stretch(UIKit.Rect(btn, "Zone", Color.clear, true).rectTransform);
+            int n = s.OustToday.Count;
+            var hv = Hover.On(btn);
+            hv.scale = 1.08f;
+            if (n == 0)
+            {
+                montreOuverte = false;
+                hv.tip = Tip(btn, "Personne n’a été renvoyé aujourd’hui", bw / 2, -4, Ink, true).gameObject;
+                return;
+            }
+            // le nombre de renvoyés du jour, dans une pastille
+            const float pd = 26;
+            var pas = UIKit.Place(UIKit.Node("Renvoyés du jour", btn), bw - pd, 0, pd, pd);
+            var pg = UIKit.Shape(pas, "Rond", 0, 0, pd, pd, new Rect(0, 0, pd, pd));
+            pg.Disc(new Vector2(pd / 2, pd / 2), pd / 2 - 1, EraTheme.Hex("#C0281F"), Ink, 1.5f);
+            pg.raycastTarget = false;
+            UIKit.LabelAt(pas, n.ToString(), Title, 20, Cream, 0, 0, pd, pd, TextAnchor.MiddleCenter).raycastTarget = false;
+            hv.tip = Tip(btn, "Les renvoyés du jour : changer d’avis", bw / 2, -4, Ink, true).gameObject;
+            hv.onClick = () => { montreOuverte = !montreOuverte; RenderAll(); };
+            if (!montreOuverte) return;
+            // la rangée des portraits, au-dessus de la montre
+            const float d = 58, gap = 10, pad = 10;
+            float w = pad * 2 + n * d + (n - 1) * gap, h = d + 2 * pad;
+            var box = UIKit.Place(UIKit.Node("Liste des renvoyés", room), IlWatch.x, IlWatch.y - h - 10, w, h);
+            var g = UIKit.Shape(box, "Papier", 0, 0, w, h, new Rect(0, 0, w, h));
+            FrPill(g, 0, 0, w, h, 14, FrPaper, FrBrown, 2.2f);
+            g.raycastTarget = true;
+            for (int i = 0; i < n; i++)
+            {
+                var p = s.OustToday[i];
+                var dot = UIKit.Place(UIKit.Node("Renvoyé " + p.Who, box), pad + i * (d + gap), pad, d, d);
+                var ring = UIKit.Shape(dot, "Rond", 0, 0, d, d, new Rect(0, 0, d, d));
+                ring.Disc(new Vector2(d / 2, d / 2), d / 2, Color.white, EraTheme.Hex("#C0281F"), 3f);
+                ring.raycastTarget = true;
+                var face = Face(p);
+                if (face != null)
+                {
+                    float m = d - 8;
+                    var fm = UIKit.Place(UIKit.Node("Visage", dot), 4, 4, m, m);
+                    var mg = fm.gameObject.AddComponent<ShapeGraphic>();
+                    mg.viewBox = new Rect(0, 0, m, m);
+                    mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
+                    fm.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                    MelissaArt.FaceIn(fm, face, m);
+                    foreach (var gr in fm.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
+                }
+                var h2 = Hover.On(dot);
+                h2.scale = 1.12f;
+                h2.tip = Tip(dot, p.Who + " : le faire revenir", d / 2, -4, Ink, true).gameObject;
+                var pp = p;
+                h2.onClick = () => { if (Playing) Apply(WaitingRoom.Unrefuse(s, pp)); };
+            }
+        }
+
         // Le matin, un billet choisi porte une petite coche verte (en bas à droite du dessin).
         void ChoisiCoche(RectTransform ticket)
         {
