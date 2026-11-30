@@ -381,7 +381,8 @@ namespace BureauCarbone
         void TutoShow(int k)
         {
             TutoClear();
-            if (k == 14 && Ill && Reglages.DispositionC) RenderHand();   // (les billets de la cour, figés pour la bulle)
+            // (les billets de la cour, figés pour la bulle ; pas quand la liste « Qui monte ? » est ouverte : le redessin l'effacerait)
+            if (k == 14 && Ill && Reglages.DispositionC && hand != null && hand.Find("Qui monte") == null) RenderHand();
             var target = TutoTarget(k);
             if (k != 1 && !target.HasValue) { if (TutoMain(k)) tutoStep = TutoNext(k); else tutoSeen.Add(k); return; }   // introuvable : on saute
             tutoShown = k; tutoClicked = false;
