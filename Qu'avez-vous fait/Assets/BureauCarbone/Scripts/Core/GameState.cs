@@ -458,5 +458,9 @@ namespace BureauCarbone
     {
         public static int Taille = 4;          // RÉGLAGE : cartes dans la main (29 nov. : 4, avant 5)
         public static int SuieParHasard = 1;   // RÉGLAGE : nombre de Suie pour une carte tirée au hasard (1 Suie = 1 carte)
+        // RÉGLAGE (30 nov., Sophie) : un ticket parti ne revient qu'au premier matin de la semaine suivante (false : le lendemain de son arrivée)
+        public static bool RetourFinSemaine = true;
+        // RÉGLAGE (30 nov., Sophie : « toujours 1 ») : un ticket qui fume donne 1 Suie par trajet, quelle que soit sa fumée (false : sa fumée)
+        public static bool SuieUneParTrajet = true;
     }
 }

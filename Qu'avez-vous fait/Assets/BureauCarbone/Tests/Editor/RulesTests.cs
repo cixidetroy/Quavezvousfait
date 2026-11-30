@@ -488,7 +488,7 @@ namespace BureauCarbone.Tests
 
             Assert.AreEqual(Phase.Evening, s.Phase);
             Assert.AreEqual(money - 2 + 5, s.Money, "on paie le train (2 F), Paul arrive à l'heure (+5 F), le trajet vide ne coûte rien");
-            Assert.AreEqual(suieBefore + 2, s.SuieCount, "fumée 2 : deux Suie");
+            Assert.AreEqual(suieBefore + 1, s.SuieCount, "30 nov. (Sophie) : un trajet qui fume donne toujours 1 Suie");
             Assert.AreEqual(0, s.Trips.Count, "arrivé le soir même");
             Assert.AreEqual(0, s.Hand.Count, "la main part à la défausse");
             Assert.IsTrue(s.Discard.Contains(train));
@@ -560,8 +560,14 @@ namespace BureauCarbone.Tests
             var s = NewTest(data: d);
             RouteBuilder.Place(s, InHandOrGive(s, "train"), s.Era.Troncon("bru-anv-t"));
             RouteBuilder.Board(s, Waiting(s, "paul"), s.Routes[0]);
-            DayFlow.Evening(s);
-            Assert.AreEqual(4, s.SuieCount, "fumée 2 × 2 Suie par point");
+            bool avant = ReglageMain.SuieUneParTrajet;
+            try
+            {
+                ReglageMain.SuieUneParTrajet = false;   // 30 nov. : le réglage « toujours 1 » coupé, la fumée compte
+                DayFlow.Evening(s);
+                Assert.AreEqual(4, s.SuieCount, "fumée 2 × 2 Suie par point");
+            }
+            finally { ReglageMain.SuieUneParTrajet = avant; }
         }
 
         [Test]
@@ -1533,7 +1539,8 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(s.Composing);
         }
 
-        // Un ticket parti avec son véhicule revient le matin qui suit l'arrivée ; moins de cartes disponibles : main plus petite.
+        // Un ticket parti avec son véhicule revient le matin qui suit l'arrivée, et (30 nov., Sophie) pas avant le premier matin de la
+        // semaine suivante ; moins de cartes disponibles : main plus petite.
         [Test]
         public void TicketComesBackTheMorningAfterItsVehicleArrives()
         {
@@ -1553,14 +1560,17 @@ namespace BureauCarbone.Tests
             Assume.That(best != null && best.Arrival > s.Day, "une ville à plus d'un jour en diligence");
             s.Waiting.Add(far);
             Assert.IsTrue(RouteBuilder.PlaceFor(s, dil, far).Ok);
+            int start = s.Day, wk = s.WeekOf(s.OpenDays.IndexOf(start) + 1);
+            int nextWeek = s.OpenDays.Where((d, i) => s.WeekOf(i + 1) > wk).DefaultIfEmpty(-1).First();
+            int back = nextWeek < 0 ? best.Arrival + 1 : System.Math.Max(best.Arrival + 1, nextWeek);
             DayFlow.Evening(s);
-            Assert.AreEqual(best.Arrival + 1, s.BackDay(dil), "revient le matin qui suit l'arrivée");
+            Assert.AreEqual(back, s.BackDay(dil), "revient au premier matin de la semaine suivante (ou le lendemain de son arrivée, si c'est plus tard)");
             Assert.IsFalse(s.Hand.Contains(dil));
             Assert.AreEqual(0, s.Discard.Count);
             DayFlow.Night(s);
             if (s.Phase == Phase.Deck) DayFlow.Night(s);
-            Assert.AreEqual(s.Day < best.Arrival + 1, !s.Available.Contains(dil), "en route : pas disponible");
-            while (s.Day < best.Arrival + 1 && s.Phase != Phase.End) NextMorning(s);
+            Assert.AreEqual(s.Day < back, !s.Available.Contains(dil), "en route : pas disponible");
+            while (s.Day < back && s.Phase != Phase.End) NextMorning(s);
             if (s.Phase != Phase.End) Assert.IsTrue(s.Available.Contains(dil) || s.Hand.Contains(dil), "revenu");
 
             // moins de 5 cartes disponibles : la main est plus petite

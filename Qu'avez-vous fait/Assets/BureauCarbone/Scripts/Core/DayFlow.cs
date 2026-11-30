@@ -312,8 +312,18 @@ namespace BureauCarbone
 
         // Le jour où un ticket posé sur ce trajet redevient disponible : le matin qui suit l'arrivée de son véhicule au bout de
         // ses tronçons (proposé le 28 nov., accepté par Sophie).
-        static int BackDayOf(Route r, Card c) =>
-            Math.Max(r.StartDay, r.Legs.Where(l => l.Card == c).Select(l => l.Dep + l.Days - 1).DefaultIfEmpty(r.StartDay).Max()) + 1;
+        // Le matin où le ticket revient : le lendemain de l'arrivée de son véhicule ; 30 nov. (Sophie : « les transports ne reviennent
+        // qu'à la fin de la semaine ») : pas avant le premier matin de la semaine suivante (ReglageMain.RetourFinSemaine).
+        static int BackDayOf(GameState s, Route r, Card c)
+        {
+            int back = Math.Max(r.StartDay, r.Legs.Where(l => l.Card == c).Select(l => l.Dep + l.Days - 1).DefaultIfEmpty(r.StartDay).Max()) + 1;
+            if (!ReglageMain.RetourFinSemaine) return back;
+            int t = s.OpenDays.IndexOf(r.StartDay) + 1;
+            if (t <= 0) return back;
+            int w = s.WeekOf(t);
+            for (int j = t; j < s.OpenDays.Count; j++) if (s.WeekOf(j + 1) > w) return Math.Max(back, s.OpenDays[j]);
+            return back;   // la dernière semaine : l'époque finit avant
+        }
 
         // Le trombone (refonte de 1840) : garder une carte de la main pour le lendemain. Un nouveau clic l'enlève ; au-delà du
         // nombre permis, le trombone passe sur la nouvelle carte. Main choisie : plus de trombone.
@@ -535,8 +545,11 @@ namespace BureauCarbone
                 foreach (var l in r.Legs)
                 {
                     // main choisie : le ticket part avec son véhicule et revient le matin qui suit son arrivée
-                    if (s.Hand.Remove(l.Card)) { if (s.ChosenHand) s.Away[l.Card] = BackDayOf(r, l.Card); else s.Discard.Add(l.Card); }
-                    int suie = l.NoSmoke ? 0 : (smoked.Add(l.Card) ? l.Card.Smoke * s.P.suieParFumee : 0) + l.ExtraSmoke;
+                    if (s.Hand.Remove(l.Card)) { if (s.ChosenHand) s.Away[l.Card] = BackDayOf(s, r, l.Card); else s.Discard.Add(l.Card); }
+                    // 30 nov. (Sophie : « toujours 1 ») : un ticket qui fume donne 1 Suie par trajet, quelle que soit sa fumée (ReglageMain.SuieUneParTrajet)
+                    int fume = l.Card.Smoke * s.P.suieParFumee;
+                    if (ReglageMain.SuieUneParTrajet) fume = Math.Min(1, fume);
+                    int suie = l.NoSmoke ? 0 : (smoked.Add(l.Card) ? fume : 0) + l.ExtraSmoke;
                     if (suie > 0) s.WeekSmoked = true;
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
