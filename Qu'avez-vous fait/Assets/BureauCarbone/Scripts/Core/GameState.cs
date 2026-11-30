@@ -283,7 +283,9 @@ namespace BureauCarbone
         public readonly HashSet<string> Declined = new HashSet<string>();
         // 30 nov. (soir, Sophie : « en cliquant sur la montre, voir les oust du jour pour changer d'avis ») : les renvoyés du jour
         public readonly List<Traveler> OustToday = new List<Traveler>();
-        public int UnusedTonight;   // 30 nov. (soir) : les tickets payés ce matin qui ne sont pas partis (remboursés ce soir)
+        public int UnusedTonight;
+        // 30 nov. (soir) : le passage d'une époque à l'autre : chaque carte de l'ancien deck et ce qu'elle devient (null : elle s'efface)
+        public readonly List<(Card from, Card to)> Passage = new List<(Card, Card)>();   // 30 nov. (soir) : les tickets payés ce matin qui ne sont pas partis (remboursés ce soir)
 
         public void Record(Traveler t, string outcome)
         {

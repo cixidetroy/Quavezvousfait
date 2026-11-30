@@ -147,17 +147,18 @@ namespace BureauCarbone
                     {
                         var key = m?.Vers(c.T.cle, origin) ?? c.T.cle;
                         var t = era.transports.Find(x => x.cle == key);
-                        if (t == null) continue; // pas de correspondance dans ce monde
+                        if (t == null) { s.Passage.Add((c, null)); continue; } // pas de correspondance dans ce monde
                         n = s.MakeTransport(t);
                         // 28 nov. (soir) : l'amélioration suit son ticket ; « moins de fumée » sur un transport qui ne fume pas disparaît
                         n.Mods.AddRange(c.Mods.Where(md => md != Mod.Fumee || t.fumee > 0));
                         break;
                     }
                     case CardKind.Action: n = s.MakeAction(era.actions.Find(a => a.cle == c.A.cle) ?? c.A); break;
-                    case CardKind.Suie: continue;   // 30 nov. (Sophie) : la Suie repart à 0 au début de chaque époque
+                    case CardKind.Suie: s.Passage.Add((c, null)); continue;   // 30 nov. (Sophie) : la Suie repart à 0 au début de chaque époque
                     case CardKind.Prime: n = s.MakePrime(c.From); break;
                 }
                 s.Deck.Add(n);
+                s.Passage.Add((c, n));   // 30 nov. (soir) : pour l'écran du passage (affichage seulement)
             }
             Start(s);
             // 29 nov. (Sophie : « il faut bien garder son argent d'une époque sur l'autre ») : la caisse passe à l'époque suivante,

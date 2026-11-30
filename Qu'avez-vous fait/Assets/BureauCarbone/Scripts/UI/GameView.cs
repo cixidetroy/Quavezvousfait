@@ -365,11 +365,13 @@ namespace BureauCarbone
         public void ContinueEra()
         {
             if (s == null || !HasNextEra()) return;
+            string fromEra = s.Era.id, fromMonde = s.Era.id == "2020" ? s.Era.monde?.ToLowerInvariant() : WorldFolder();   // (les images de l'ancienne époque, pour l'écran du passage)
             s = DayFlow.NextEra(data, s);
             wEra = s.Era.id;
             wWorld = s.Era.monde;
             wOrigin = s.Era.origine;
             Begin();
+            ShowPassage(fromEra, s.Era.id, s.Passage, fromMonde);   // 30 nov. (soir) : l'ancien deck devient le nouveau (GameView.Passage.cs)
         }
 
         // Le monde où mène la fin de cette époque (1840 → Essor… ; 1960 → le monde de 2020 du futur décidé).
@@ -1746,7 +1748,7 @@ namespace BureauCarbone
         Art TicketArt(Card c)
         {
             if (c.Kind != CardKind.Transport) return null;
-            if (!string.IsNullOrEmpty(c.T.image) && s != null) return MelissaArt.Ticket(s.Era.id, c.T.image);
+            if (!string.IsNullOrEmpty(c.T.image) && s != null) return MelissaArt.Ticket(passageEra ?? s.Era.id, c.T.image);   // (passageEra : l'écran du passage dessine l'ancien deck)
             if (!TicketFiles.TryGetValue(c.Name, out var file)) return null;
             if (ticketArt == null) ticketArt = MelissaArt.All("ticket_vehicule");
             return ticketArt.TryGetValue(file, out var a) ? a : null;
