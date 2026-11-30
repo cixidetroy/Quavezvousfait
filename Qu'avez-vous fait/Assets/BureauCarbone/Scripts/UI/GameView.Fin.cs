@@ -37,6 +37,8 @@ namespace BureauCarbone
                     + " · refusés (ton choix) : " + s.Declined.Count + " · non réalisés : " + (s.Refused - s.Declined.Count) + (s.Lost > 0 ? " · repartis : " + s.Lost : "")
                     + " · Suie dans le deck : " + s.SuieCount + " · arbres restants : " + Mathf.Max(0, s.Era.arbres.Count - Mathf.RoundToInt(s.SuieCount * 1.6f)));
             }
+            // 30 nov. : à la fin de 2020 (plus d'époque après), l'écran de fin du jeu (GameView.FinDuJeu.cs)
+            if (!HasNextEra() && !string.IsNullOrEmpty(s.Era.epilogue)) { EndOfGame(); return; }
             var root = UIKit.Place(UIKit.Node("Fin de l’époque", overlay), 0, 0, SW, SH);
             root.localScale = Vector3.one * (W / SW);
             var wall = UIKit.Rect(root, "Mur", EraTheme.Hex("#F3E6CC"), true);

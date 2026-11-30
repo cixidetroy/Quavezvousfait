@@ -349,12 +349,13 @@ namespace BureauCarbone
         public const float ViewWindowPart = 0.69f;
         // 30 nov. (2020) : la bande de la vitrine dans la vue, du haut (x) au bas (y), en fraction de la hauteur. En 2020, chaque monde
         // a la sienne (VI, VE, PJ, MV, AH : le tiers du haut seulement) ; ailleurs, le haut de l'image jusqu'à ViewWindowPart.
-        public static Vector2 ViewBand
+        public static Vector2 ViewBand => BandFor(IlluEpoque, IlluMonde);
+
+        public static Vector2 BandFor(string epoque, string monde)
         {
-            get
             {
-                if (IlluEpoque != "2020") return new Vector2(0, ViewWindowPart);
-                switch (IlluMonde)
+                if (epoque != "2020") return new Vector2(0, ViewWindowPart);
+                switch (monde)
                 {
                     case "vi": return new Vector2(0.04f, 0.36f); case "ve": return new Vector2(0.02f, 0.31f); case "pj": return new Vector2(0.02f, 0.36f);
                     case "es": return new Vector2(0.09f, 0.67f); case "mm": return new Vector2(0.11f, 0.69f); case "em": return new Vector2(0.10f, 0.70f);
@@ -378,6 +379,43 @@ namespace BureauCarbone
             var px = t.GetPixels32();
             Object.Destroy(t);
             return px;
+        }
+
+        // 30 nov. (écran de fin du jeu) : une image par son chemin dans Resources (« Provisoire/1960-illustre/... »), telle quelle,
+        // sans la redirection d'époque de Illustre. Null si elle manque.
+        public static Art Raw(string resPath)
+        {
+            string key = "raw|" + resPath;
+            if (cache.TryGetValue(key, out var a)) return a;
+            int slash = resPath.LastIndexOf('/');
+            var tex = Load(resPath.Substring(0, Mathf.Max(0, slash)), resPath.Substring(slash + 1));
+            a = tex != null ? new Art { Tex = tex, Src = new Rect(0, 0, tex.width, tex.height), Provisoire = true } : null;
+            cache[key] = a;
+            return a;
+        }
+
+        // 30 nov. (fin du jeu) : un médaillon rond (taille × taille) pris dans la zone uv d'une image (origine en bas à gauche).
+        public static Art Disc(Art src, Rect uv, int size)
+        {
+            if (src == null || src.Tex == null) return null;
+            string key = "disque|" + src.Tex.GetInstanceID() + "|" + uv + "|" + size;
+            if (cache.TryGetValue(key, out var a)) return a;
+            var px = ReadRegion(src.Tex, size, size, uv.size, uv.position);
+            float c = (size - 1) / 2f, r = size / 2f - 1;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c));
+                    var p = px[y * size + x];
+                    p.a = (byte)(p.a * Mathf.Clamp01(r - d + 0.5f));
+                    px[y * size + x] = p;
+                }
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, true) { name = "Médaillon", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            a = new Art { Tex = tex, Src = new Rect(0, 0, size, size), Provisoire = true };
+            cache[key] = a;
+            return a;
         }
 
         static Texture2D Load(string folder, string name)
