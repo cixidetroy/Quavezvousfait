@@ -129,6 +129,11 @@ namespace BureauCarbone
         // RÉGLAGE : un seul petit fanion par jour d'échéance, sous le nom du jour, avec le nombre de voyageurs (false : un fanion par
         // voyageur, comme avant) ; sa taille, et sa taille quand c'est le jour du voyageur choisi ou survolé (rouge)
         public static bool FanionsParJour = true;
+        // RÉGLAGE (30 nov. soir, Gabriel) : à la place des fanions, le visage du voyageur sous son jour (plusieurs : un rond et leur
+        // nombre, la liste au survol) ; le diamètre, et celui du jour du voyageur choisi
+        public static bool VisagesSemainier = true;
+        public const float VisageJour = 28f;
+        public const float VisageJourChoisi = 36f;
         public const float FanionJourLarge = 26f;
         public const float FanionJourChoisi = 34f;
         // RÉGLAGE : le registre de 1840 illustré est la galerie des voyageurs arrivés (portrait, bulle « ? » à cliquer) ; false : l'ancien registre de comptes
@@ -198,6 +203,12 @@ namespace BureauCarbone
         // RÉGLAGE : un ticket tiré au hasard (Suie) est un peu grisé, jusqu'à cette opacité
         public const float TicketHasardOpacite = 0.8f;
 
+        // ---- le semainier sur 7 jours (30 nov., Gabriel) : samedi et dimanche, jours de repos, avec une croix dessous
+        // RÉGLAGE : la couleur de la case du samedi et du dimanche (le dernier chiffre : l'opacité)
+        public static readonly Color SemaineWeekendFond = new Color(0.36f, 0.48f, 0.66f, 0.30f);
+        // RÉGLAGE : la couleur de leur nom et de la croix dessous
+        public static readonly Color SemaineWeekendTexte = EraTheme.Hex("#3C5578");
+
         // ---- les fanions du semainier (29 nov.) : un par demande du jour, au-dessus de son jour limite
         // RÉGLAGE : la hauteur de la hampe (px de la scène 1600 x 900 ; 17 avant le 29 nov.)
         public const float FanionHaut = 52f;   // 29 nov. (captures) : 52, le drapeau passe au-dessus de « Semaine n »
@@ -233,5 +244,48 @@ namespace BureauCarbone
         public const float SonBruitage = 0.7f;
         // RÉGLAGE : un même son n'est pas rejoué à moins de tant de secondes (évite les rafales)
         public const float SonEcartMin = 0.06f;
+
+        // ---- le tiroir des billets (30 nov., Gabriel) : en 1840 illustré, les tickets se rangent contre le bord droit
+
+        // RÉGLAGE : false pour revenir à la colonne de tickets toujours ouverte
+        public static bool Tiroir = true;
+        // RÉGLAGE (30 nov., Gabriel) : la disposition « la cour » : le tiroir des billets au bord GAUCHE, la carte poussée à
+        // gauche (les tickets ouverts passent dessus), et à droite de la carte « la cour », un véhicule par trajet posé.
+        // false : la disposition d'avant (carte au milieu, tickets à droite).
+        public static bool Cour = true;
+        // RÉGLAGE : ce qu'on voit encore d'un ticket rangé, en pixels, au bord droit de l'écran
+        public const float TiroirLisiere = 46f;
+        // RÉGLAGE (30 nov. soir, Gabriel : « trop sensible ») : rangé, le tiroir ne s'ouvre que quand la souris est SUR la lisière
+        // des tickets ; à tant de pixels avant, ils se penchent seulement un peu vers elle
+        public const float TiroirApproche = 50f;
+        // RÉGLAGE (30 nov. soir, Gabriel) : le casier du matin se range contre le bord gauche comme les tickets (false : toujours ouvert)
+        public static bool CasierTiroir = true;
+        // RÉGLAGE (30 nov. soir, Gabriel) : rangé, le casier brille d'un halo doré qui palpite (force 0 à 1 ; 0 : pas de halo)
+        public const float CasierLueur = 1f;
+        // RÉGLAGE (30 nov. soir, Gabriel : « qu'il rentre dès que la souris n'est plus dessus ») : ouvert, le casier reste sorti tant
+        // que la souris est à moins de tant de pixels de son bord droit (0 : sur lui seulement), et rentre tant de secondes après
+        public const float CasierGarde = 0f;
+        public const float CasierAttente = 0.08f;
+        // RÉGLAGE : le matin, des cases « place libre » en pointillés dans la main (false : rien, 30 nov. soir, Gabriel)
+        public static bool PlacesLibres = false;
+        // RÉGLAGE : à l'approche de la souris, les tickets sortent jusqu'à cette part du chemin (avant de s'ouvrir pour de bon)
+        public const float TiroirPenche = 0.16f;
+        // RÉGLAGE : ouvert, il reste ouvert tant que la souris est à moins de tant de pixels des tickets
+        // (30 nov. soir, Gabriel : « plus facile à refermer » : 70 → 16, juste ce que le ticket survolé avance vers la carte)
+        public const float TiroirGarde = 16f;
+        // RÉGLAGE : la souris partie, il attend tant de secondes avant de rentrer (30 nov. soir : 0,45 → 0,08)
+        public const float TiroirAttente = 0.08f;
+        // RÉGLAGE (30 nov. soir, Gabriel : « la cour plus mince ») : la largeur du panneau de la cour, à droite de la carte
+        public const float CourLargeur = 380f;
+        // RÉGLAGE : l'écart entre deux tickets qui sortent (ou rentrent) l'un après l'autre, en secondes
+        public const float TiroirDecalage = 0.05f;
+        // RÉGLAGE : le ressort (plus raide : plus vif ; moins amorti : il dépasse et rebondit davantage)
+        public const float TiroirRaideur = 260f;
+        public const float TiroirAmorti = 17f;
+        // RÉGLAGE : l'inclinaison d'un ticket en mouvement, en degrés par pixel/seconde, et son maximum
+        public const float TiroirInclinaison = 0.012f;
+        public const float TiroirInclinaisonMax = 9f;
+        // RÉGLAGE : rangé, un ticket « respire » : il avance et recule de tant de pixels
+        public const float TiroirSouffle = 4f;
     }
 }

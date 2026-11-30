@@ -526,6 +526,8 @@ namespace BureauCarbone
             room = UIKit.Stretch(UIKit.Node("Salle d’attente", board));
             if (!Ill) UIKit.Place(UIKit.Rect(board, "Comptoir", Ink).rectTransform, 0, 894, 1120, 3);
             endTurn = UIKit.Stretch(UIKit.Node("Fin de journée", board));
+            // 30 nov. (Gabriel) : la cour, à droite de la carte (GameView.Cour.cs) ; sous le tiroir des billets
+            cour = Ill && Reglages.Cour ? UIKit.Stretch(UIKit.Node("La cour", board)) : null;
             hand = UIKit.Stretch(UIKit.Node("Main", board));
             letterLayer = UIKit.Stretch(UIKit.Node("Lettre", board));
             overlay = UIKit.Stretch(UIKit.Node("Soir", screen));
@@ -541,6 +543,7 @@ namespace BureauCarbone
             RenderMap();
             RenderRoom();
             RenderHand();
+            RenderCour();
             RenderCash();
             RenderEndTurn();
             RenderOverlay();
@@ -776,7 +779,7 @@ namespace BureauCarbone
             RenderRoom();
             RenderMap();
             RenderCash();
-            if (Ill) RenderHand();   // le voyageur choisi : ses tickets possibles
+            if (Ill) { RenderHand(); RenderCour(); }   // le voyageur choisi : ses tickets possibles, ses places dans la cour
             var env = Wide ? (reader != null && envelopes.TryGetValue(reader, out var e) ? e : null) : envelope;
             if (node != null) Sons.Jouer(Son.PapierGlisse);
             if (node != null) node.gameObject.AddComponent<FoldAway>().target = env != null ? env.transform.position : node.position;
@@ -1337,9 +1340,10 @@ namespace BureauCarbone
             {
                 if (hold.Pax != t) return;
                 MoveGhost(e);
-                Route hr = null;
-                if (map.ToSvg(e.position, out var q)) hr = MapView.NearestRoute(s, t, q, 40);
-                if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); }
+                // 30 nov. (soir, Gabriel) : lâché sur un véhicule de la cour, il y monte aussi (GameView.Cour.cs)
+                Route hr = Ill ? CourRouteUnder(e.position) : null;
+                if (hr == null && map.ToSvg(e.position, out var q)) hr = MapView.NearestRoute(s, t, q, 40);
+                if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); if (Ill) RenderCour(); }
             };
             // vers un trajet ; 29 nov. (soir, bloc 3) : ou, en 1840 illustré, sur la pancarte « Revenez demain » ou « Oust »
             p.End = e =>
@@ -1477,7 +1481,7 @@ namespace BureauCarbone
                 if (sel)
                 {
                     // soulevé (24 nov.) : il sort de 16 px vers la gauche, penche de −2° et prend une ombre douce, sans cadre
-                    rt.anchoredPosition += new Vector2(-16, 0);
+                    rt.anchoredPosition += new Vector2(Ill && HandLeft ? 16 : -16, 0);   // (30 nov. : vers la carte, de quel côté qu'elle soit)
                     var sh = rt.Find("Ombre")?.GetComponent<Graphic>();
                     if (sh != null) sh.color = new Color(0, 0, 0, 0.3f);
                 }
@@ -1488,7 +1492,7 @@ namespace BureauCarbone
                 if (s.Era.cartesGardees > 0 && c.Playable && s.Phase == Phase.Day) PaperClip(rt, c);
                 // survol : le ticket avance de 14 px vers la carte, grossit de 5 %, prend une ombre, passe devant les autres
                 var hv = Hover.On(rt);
-                hv.offset = new Vector2(-14, 0);
+                hv.offset = new Vector2(Ill && HandLeft ? 14 : -14, 0);
                 hv.scale = 1.05f;
                 hv.toFront = true;
                 hv.shadow = sel ? null : rt.Find("Ombre")?.GetComponent<Graphic>();
@@ -2148,6 +2152,7 @@ namespace BureauCarbone
             TickTripCard();
             TickVoidClick();
             TickLift();
+            TickTiroir();   // 30 nov. : le tiroir des billets (GameView.Tiroir.cs)
             if (!Playing || selCard == null || ghost != null || map == null) return;
             var m = UnityEngine.InputSystem.Mouse.current;
             if (m == null) return;

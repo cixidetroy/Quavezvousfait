@@ -15,19 +15,33 @@ namespace BureauCarbone
         bool Ill => s != null && Reglages.EstIllustre(s.Era);   // 30 nov. : 1840, et 1960 (Reglages.Ecran1960Illustre)
 
         // ---- les places de l'écran illustré (scène 1600 x 900), mesurées en % sur montage-1840-final-v2.png (28 nov. (écran final))
-        static readonly Rect IlMap = new Rect(328, 104, 947, 523);      // la carte : 20,5–79,7 % ; 11,5–69,7 %
-        static readonly Rect IlHand = new Rect(1291, 99, 293, 575);     // les tickets : 80,7–99 %, à partir de y 11 %
+        static readonly Rect IlMap0 = new Rect(328, 104, 947, 523);     // la carte : 20,5–79,7 % ; 11,5–69,7 %
+        static readonly Rect IlHand0 = new Rect(1291, 99, 293, 575);    // les tickets : 80,7–99 %, à partir de y 11 %
+        // 30 nov. (Gabriel, disposition « la cour », Reglages.Cour) : la carte poussée à gauche (le casier du matin, à gauche,
+        // passe dessus) ; les tickets choisis vont dans le tiroir du bord droit, qui s'ouvre par-dessus la cour ; entre la carte
+        // et la lisière des tickets rangés, la cour : les véhicules, pendant qu'on fait monter les voyageurs
+        static readonly Rect IlMapCour = new Rect(64, 104, 947, 523);
+        static readonly Rect IlCour = new Rect(1030, 99, Mathf.Min(Reglages.CourLargeur, 1600 - Reglages.TiroirLisiere - 12 - 1030), 572);
+        static Rect IlMap => Reglages.Cour ? IlMapCour : IlMap0;
+        static Rect IlHand => IlHand0;
+        // le tiroir des billets est-il au bord gauche ?
+        static bool HandLeft => IlHand.center.x < SW / 2;
         static readonly Rect IlPanel = new Rect(14, 404, 222, 224);     // (l'ancien panneau sous la fenêtre : plus affiché)
         static readonly Rect IlWindow40 = new Rect(29, 92, 286, 363);     // la fenêtre : 1,8–19,7 % ; 10,2–50,6 %
         // 30 nov. (Sophie, 1960 : « la fenêtre est trop basse, et les panneaux aussi ») : la vitrine juste sous le ruban (y 150 en
         // 1920 × 1080), x 25–370, à ses proportions ; les pancartes dessous, 15 px d'écart, même largeur, au-dessus de la bande orange
         static readonly Rect IlWindow60 = new Rect(21, 125, 288, 213);
         static Rect IlWindow => MelissaArt.Moderne ? IlWindow60 : IlWindow40;
-        static readonly Rect IlWall = new Rect(325, 635, 957, 175);     // le mur du hall : 20,3–80,1 % ; 70,6–90 %
+        static readonly Rect IlWall0 = new Rect(325, 635, 957, 175);    // le mur du hall : 20,3–80,1 % ; 70,6–90 %
+        // 30 nov. (soir, Gabriel : « le fond bugue depuis que la carte est à gauche ») : le mur du hall suit la carte (le haut crème
+        // du mur reste caché derrière elle au lieu de dépasser à sa droite)
+        static Rect IlWall => Reglages.Cour ? new Rect(IlMap.x - 3, IlWall0.y, IlMap.width + 6, IlWall0.height) : IlWall0;
         const float IlCounterTop = 783;                                 // le haut du comptoir, toute la largeur : y 87 %
         const float IlDeskLine = 842;                                   // la ligne où les objets sont posés : y 93,5 %
         static readonly Rect IlCounter = new Rect(325, 612, 957, 288);  // la zone des voyageurs (du haut des bustes au bas)
-        static readonly Rect IlTitle = new Rect(11, 4, 288, 95), IlYear = new Rect(179, 82, 132, 62);
+        static readonly Rect IlTitle = new Rect(11, 4, 288, 95), IlYear0 = new Rect(179, 82, 132, 62);
+        // 30 nov. (soir, disposition « la cour ») : sans le titre, le ruban de l'année monte dans le coin en haut à gauche
+        static Rect IlYear => Reglages.Cour ? new Rect(20, 24, 150, 66) : IlYear0;
         static readonly Rect IlWeeks = new Rect(363, 21, 863, 82);      // le semainier : 22,7–76,6 % ; 2,3–11,4 %
         static readonly Rect IlMoney = new Rect(1277, 21, 144, 41), IlSoot = new Rect(1435, 21, 144, 41);   // x 79,8 % et 89,7 %, l 9 %
         static readonly Rect IlBenchSign40 = new Rect(24, 535, 277, 0), IlOustSign40 = new Rect(43, 651, 239, 0); // h : selon l'image
@@ -124,7 +138,9 @@ namespace BureauCarbone
                 UIKit.LabelAt(board, "fond_bureau.png", Ui, 10, new Color(1, 1, 1, 0.5f), 6, SH - 16, 300, 14);
             }
             // la fenêtre : la vue derrière les vitres, puis le cadre
-            windowView = UIKit.Place(UIKit.Node("Vitres", board), IlWindow.x, IlWindow.y, IlWindow.width, IlWindow.height);
+            // 30 nov. (soir, Gabriel, disposition « la cour ») : la carte, poussée à gauche, couvre la fenêtre ; on ne la dessine
+            // plus (son bord dépassait au bord gauche de l'écran)
+            windowView = Reglages.Cour ? null : UIKit.Place(UIKit.Node("Vitres", board), IlWindow.x, IlWindow.y, IlWindow.width, IlWindow.height);
             IlWindowView();
             // le mur du hall, derrière les voyageurs : à ses proportions (pas étiré), calé en bas de sa place et sous la carte, pour
             // qu'on voie ses boiseries et pas seulement le haut crème
@@ -219,10 +235,11 @@ namespace BureauCarbone
             IlWindowView();
             WeekSnapshot();
             // le titre (son texte est dans l'image), et le ruban « 1840 » posé sur son coin bas-droit, au-dessus de la fenêtre
+            // 30 nov. (soir, Gabriel, disposition « la cour ») : plus de nom du jeu en haut à gauche ; le ruban de l'année prend sa place
             var titre = MelissaArt.Illustre("interface/titre");
-            Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");
+            if (!Reglages.Cour) Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");
             // 30 nov. : le cartouche de 1960 est vide : le titre s'y écrit
-            if (titre == null || MelissaArt.Moderne)
+            if (!Reglages.Cour && (titre == null || MelissaArt.Moderne))
             {
                 var title = UIKit.LabelAt(band, "Le Bureau\nCarbone", Title, 34, TitleInk, IlTitle.x + 10, IlTitle.y + 4, IlTitle.width - 20, IlTitle.height - 8, TextAnchor.MiddleCenter, FontStyle.Normal);
                 title.lineSpacing = 0.78f;
@@ -300,6 +317,9 @@ namespace BureauCarbone
         // (le deck). Sur le dessin (retouches du 28 nov.) : aujourd'hui entouré à l'encre foncée ; la date limite du voyageur choisi
         // (ou survolé) : un fanion rouge au-dessus du jour ; le jour d'arrivée du ticket survolé : une coche au crayon dessous ;
         // les jours passés barrés au crayon.
+        // 30 nov. (Gabriel) : 7 jours. Le dessin n'a que « Lun … Ven » : on recouvre sa rangée des jours et on la réécrit en
+        // 7 cases. Samedi et dimanche ont leur couleur (Reglages.SemaineWeekend…) et une croix dessous : on ne travaille pas.
+        // Les rails (les lignes du lundi) et la clé (le vendredi), découpés dans le dessin de 1840, passent sous leur jour.
         void Semainier(Rect r)
         {
             var root = UIKit.Place(UIKit.Node("Semainier", band), r.x, r.y, r.width, r.height);
@@ -309,7 +329,7 @@ namespace BureauCarbone
             var front = calFocus ?? (s.Phase != Phase.Day ? null : Wide && letterOpen ? Reading : hoverPax ?? WaitingRoom.Counter(s));
             int due = front != null ? front.Delai : -1;
             int stop = calFocus != null && calFocus.At != null ? calFocus.Ready : calFocus != null ? StopDay(calFocus) : -1;
-            string[] days = { "Lun", "Mar", "Mer", "Jeu", "Ven" };
+            string[] days = { "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim" };
             var marks = UIKit.Shape(root, "Marques", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
             var dayFoot = new Dictionary<int, Vector2>();
             var dayC = new Dictionary<int, Vector2>();   // 29 nov. (soir, bloc 5) : le centre de chaque jour (barres d'arrivée)
@@ -320,7 +340,16 @@ namespace BureauCarbone
                 float bx, bw, cy, ch;
                 if (art != null)
                 {
-                    bx = 0; bw = r.width; cy = r.height * JourY0; ch = r.height * (JourY1 - JourY0);
+                    // la rangée des jours de ce panneau, recouverte de la couleur du papier (1960 : et redivisée en 7 cases)
+                    var row = Rangee(w);
+                    bx = r.width * row.x; bw = r.width * (row.y - row.x); cy = r.height * row.z; ch = r.height * (row.w - row.z);
+                    var paperRow = UIKit.Rect(root, "Rangée des jours " + (w + 1), Sem60 ? Papier60 : Papier40);
+                    UIKit.Place(paperRow.rectTransform, bx, cy, bw, ch);
+                    if (Sem60)
+                    {
+                        var grid = UIKit.Shape(root, "Cases " + (w + 1), bx, cy, bw, ch, new Rect(0, 0, bw, ch));
+                        for (int k = 1; k < 7; k++) grid.Line(new Vector2(k * bw / 7, 0), new Vector2(k * bw / 7, ch), r.width * 5f / 1920, Vert60);
+                    }
                     // 30 nov. : la grille de 1960 est vide : « Semaine n » s'écrit dans la rangée du titre de chaque panneau
                     if (Sem60)
                     {
@@ -337,22 +366,49 @@ namespace BureauCarbone
                     paper.transform.SetSiblingIndex(marks.transform.GetSiblingIndex());
                     UIKit.LabelAt(root, "Semaine " + (w + 1), Title, 24, Brick, bx, 2, bw, 28, TextAnchor.MiddleCenter, FontStyle.Normal);
                 }
-                for (int j = 0; j < 5; j++)
+                for (int j = 0; j < 7; j++)
                 {
                     int d = 1 + 7 * w + j;
                     if (d > era.dates.Count) continue;
-                    float cw = art != null ? r.width * JourW : (bw - 12) / 5f;
-                    float x = art != null ? r.width * JourXAt(w, j) - cw / 2 : bx + 6 + j * cw;
-                    var c = new Vector2(x + cw / 2, cy + ch / 2);
-                    if (art != null && Sem60)   // 30 nov. : et le jour dans sa case (« Mar 8 »)
+                    bool weekend = j >= 5;
+                    float cw = art != null ? bw / 7f : (bw - 12) / 7f;
+                    float x = art != null ? bx + j * cw : bx + 6 + j * cw;
+                    // illustré : le nom du jour en haut de la case (lh), son symbole dessous
+                    float lh = art != null ? ch * 0.52f : ch;
+                    var c = new Vector2(x + cw / 2, cy + lh / 2);
+                    if (art != null)
                     {
+                        if (weekend)
+                        {
+                            var tint = UIKit.Rect(root, "Repos " + days[j] + " " + (w + 1), Reglages.SemaineWeekendFond);
+                            UIKit.Place(tint.rectTransform, x + 1, cy + 1, cw - 2, ch - 2);
+                        }
+                        // 1840 : « Lun » ; 1960 et 2020 : « Mar 8 »
                         var dp = era.Date(d).Split(' ');
-                        UIKit.LabelAt(root, days[j] + " " + (dp.Length >= 2 ? dp[1] : d.ToString()), Serif, 14, s.IsOpen(d) ? Ink : EraTheme.Hex("#8C8070"), x, cy, cw, ch, TextAnchor.MiddleCenter).raycastTarget = false;
+                        string name = Sem60 ? days[j] + " " + (dp.Length >= 2 ? dp[1] : d.ToString()) : days[j];
+                        var ink = weekend ? Reglages.SemaineWeekendTexte : !Sem60 || s.IsOpen(d) ? Ink : EraTheme.Hex("#8C8070");
+                        // aussi gros que la case le permet
+                        int size = Sem60 ? 15 : 18;
+                        while (size > 10 && UIKit.TextWidth(name, Serif, size) > cw - 3) size--;
+                        var lab = UIKit.LabelAt(root, name, Serif, size, ink, x, cy, cw, lh, TextAnchor.MiddleCenter);
+                        lab.raycastTarget = false;
+                        lab.horizontalOverflow = HorizontalWrapMode.Overflow;
+                        // dessous : les rails du lundi, la clé du vendredi, une croix le samedi et le dimanche
+                        var foot = new Rect(x, cy + lh, cw, ch - lh);
+                        if (j == 0) Symbole(root, RailsDessin, foot, "Rails du lundi");
+                        if (j == 4) Symbole(root, CleDessin, foot, "Clé du vendredi");
+                        if (weekend)
+                        {
+                            float k = Mathf.Min(cw, foot.height) * 0.26f;
+                            var fc = foot.center;
+                            marks.Line(fc + new Vector2(-k, -k), fc + new Vector2(k, k), 2f, Reglages.SemaineWeekendTexte);
+                            marks.Line(fc + new Vector2(k, -k), fc + new Vector2(-k, k), 2f, Reglages.SemaineWeekendTexte);
+                        }
                     }
                     bool open = s.IsOpen(d);
                     // retouches du 28 nov. : sur le dessin, aujourd'hui est un rond à l'encre foncée (plus de surlignage jaune)
                     if (d == s.Day && s.Phase != Phase.End && art != null)
-                        marks.Polyline(Oval(c, cw * 0.66f, ch * 0.86f, 0.08f), 2.2f, Ink, 0, 0, false);
+                        marks.Polyline(Oval(c, cw * 0.52f, lh * 0.62f, 0.08f), 2.2f, Ink, 0, 0, false);
                     else if (d == s.Day && s.Phase != Phase.End)
                     {
                         var hi = UIKit.Rect(root, "Aujourd’hui", art != null ? new Color(Today.r, Today.g, Today.b, 0.62f) : Today);
@@ -370,7 +426,7 @@ namespace BureauCarbone
                         if (j == 0) Rails(marks, new Vector2(x + 5, cy + 4));
                         if (j == 4) Key(marks, new Vector2(x + cw - 7, cy + 6));
                     }
-                    float hx = Mathf.Min(cw, ch) * 0.3f;
+                    float hx = Mathf.Min(cw, lh) * 0.3f;
                     if (d < s.Day)
                     {
                         marks.Line(c + new Vector2(-hx, -hx), c + new Vector2(hx, hx), 1.4f, Pencil);
@@ -388,7 +444,7 @@ namespace BureauCarbone
                         // une coche au crayon sous le jour (juste à côté si c'est aussi le jour du fanion)
                         dayFoot[d] = new Vector2(c.x, cy + 1);   // 29 nov. : les fanions se plantent après la boucle
                         dayC[d] = c; rowY = cy + ch; dayW = cw;
-                        if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.5f, ch * 0.55f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
+                        if (d == stop && d != due) marks.Polyline(Oval(c, cw * 0.42f, lh * 0.5f, 0.1f), 1.4f, EraTheme.Hex("#7A7A7A"), 0, 0, false);
                         if (d == calEstimate && Reglages.CocheSemainier) Coche(marks, new Vector2(c.x + (d == due ? cw * 0.55f : 0), cy + ch + 5));
                         continue;
                     }
@@ -438,24 +494,36 @@ namespace BureauCarbone
             }
         }
 
-        // Dans semainier.png (790 x 75), mesuré sur l'image : le centre de chaque mot « Lun … Ven » (px), sa largeur, et la
-        // hauteur de la ligne des jours. Le jeu ne réécrit pas les jours : il pose seulement ses marques sur les mots.
-        static readonly float[,] JourX40 = {
-            { 60.5f / 790, 103.5f / 790, 147f / 790, 179f / 790, 218f / 790 },
-            { 323.5f / 790, 362.5f / 790, 402f / 790, 434.5f / 790, 475.5f / 790 },
-            { 585f / 790, 625.5f / 790, 665f / 790, 698f / 790, 738f / 790 } };
-        const float JourW40 = 34f / 790, JourY040 = 38f / 75, JourY140 = 62f / 75;
-        // 30 nov. : semainier.png de 1960 (1920 × 214), une grille vide : trois panneaux, une rangée de titre, une rangée de 5 jours
-        static readonly float[,] JourX60 = {
-            { 85.5f / 1920, 206f / 1920, 324f / 1920, 442.5f / 1920, 564.5f / 1920 },
-            { 725f / 1920, 843.5f / 1920, 960f / 1920, 1076.5f / 1920, 1195.5f / 1920 },
-            { 1354f / 1920, 1475.5f / 1920, 1594f / 1920, 1711.5f / 1920, 1832.5f / 1920 } };
-        const float JourW60 = 116f / 1920, JourY060 = 84f / 214, JourY160 = 188f / 214, TitreY060 = 24f / 214, TitreY160 = 80f / 214;
+        // 30 nov. (Gabriel) : la rangée des jours de chaque panneau, mesurée sur les dessins, dans le cadre (x0, x1, y0, y1 en
+        // fractions de l'image). Le jeu la recouvre de la couleur du papier et y écrit les 7 jours.
+        // semainier.png de 1840 (790 × 75) : « Lun · … · Ven » entre les rails et la clé, sous le trait du titre.
+        static readonly Vector4[] Rangee40 = {
+            new Vector4(6f / 790, 258f / 790, 33f / 75, 68f / 75),
+            new Vector4(271f / 790, 520f / 790, 33f / 75, 68f / 75),
+            new Vector4(535f / 790, 782f / 790, 33f / 75, 68f / 75) };
+        // semainier.png de 1960 (1920 × 214), une grille vide : trois panneaux, une rangée de titre, une rangée de 5 cases
+        static readonly Vector4[] Rangee60 = {
+            new Vector4(26f / 1920, 626f / 1920, 85f / 214, 188f / 214),
+            new Vector4(667f / 1920, 1254f / 1920, 85f / 214, 188f / 214),
+            new Vector4(1295f / 1920, 1893f / 1920, 85f / 214, 188f / 214) };
+        const float TitreY060 = 24f / 214, TitreY160 = 80f / 214;
+        // les couleurs des dessins, prises sur l'image : le papier de 1840, le papier et le vert des traits de 1960
+        static readonly Color Papier40 = EraTheme.Hex("#FBE5B5"), Papier60 = EraTheme.Hex("#FEEDD3"), Vert60 = EraTheme.Hex("#3B7967");
         static bool Sem60 => MelissaArt.Moderne;
-        static float JourXAt(int w, int j) => Sem60 ? JourX60[w, j] : JourX40[w, j];
-        static float JourW => Sem60 ? JourW60 : JourW40;
-        static float JourY0 => Sem60 ? JourY060 : JourY040;
-        static float JourY1 => Sem60 ? JourY160 : JourY140;
+        static Vector4 Rangee(int w) => Sem60 ? Rangee60[w] : Rangee40[w];
+        // les rails et la clé dessinés sur semainier.png de 1840 (px, origine en haut à gauche), pour toutes les époques
+        static Art RailsDessin => MelissaArt.Piece("Provisoire/1840-illustre/interface/semainier", new RectInt(9, 33, 34, 30));
+        static Art CleDessin => MelissaArt.Piece("Provisoire/1840-illustre/interface/semainier", new RectInt(231, 34, 26, 29));
+
+        // Un symbole centré dans la zone, aussi grand qu'il y tient
+        void Symbole(RectTransform root, Art a, Rect zone, string name)
+        {
+            if (a == null) return;
+            float ratio = (float)a.Tex.width / a.Tex.height;
+            float h = zone.height * 1.1f, w = h * ratio;   // un peu plus haut que sa zone : il déborde à peine sur le cadre
+            if (w > zone.width * 0.8f) { w = zone.width * 0.8f; h = w / ratio; }
+            DrawAt(root, a, new Rect(zone.center.x - w / 2, zone.center.y - h / 2, w, h), name);
+        }
 
         // Un fanion, comme une épingle : la hampe part du haut du mot (foot) et monte, le drapeau en haut. Son propre nœud,
         // pour le survol (la fiche de ce voyageur se soulève et la carte montre sa ville).

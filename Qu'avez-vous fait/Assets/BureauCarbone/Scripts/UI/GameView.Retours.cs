@@ -125,6 +125,7 @@ namespace BureauCarbone
             lastHand.Clear();
             foreach (var c in s.Hand) lastHand.Add(c);
             foreach (var k in handTickets.Keys.ToList()) if (handTickets[k] == null) handTickets.Remove(k);
+            TiroirRails();   // 30 nov. : chaque ticket dans son rail, le tiroir des billets (GameView.Tiroir.cs)
         }
 
         // Une petite carte (la vignette du ticket) qui vole de « from » à « to » en arc ; à l'arrivée : landed.

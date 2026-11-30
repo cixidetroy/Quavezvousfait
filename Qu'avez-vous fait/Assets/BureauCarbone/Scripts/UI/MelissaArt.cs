@@ -394,6 +394,38 @@ namespace BureauCarbone
             return a;
         }
 
+        // 30 nov. (Gabriel) : un morceau d'une image de Resources (rectangle en pixels, origine en haut à gauche), son fond clair
+        // rendu transparent, recadré. Par ex. les rails et la clé dessinés sur le semainier de 1840, posés sous le lundi et le
+        // vendredi. Null si l'image manque.
+        public static Art Piece(string resPath, RectInt px)
+        {
+            string key = "piece|" + resPath + "|" + px;
+            if (cache.TryGetValue(key, out var a)) return a;
+            var src = Raw(resPath);
+            if (src != null)
+            {
+                int w = src.Tex.width, h = src.Tex.height;
+                int x0 = Mathf.Clamp(px.x, 0, w - 1), y0 = Mathf.Clamp(h - px.yMax, 0, h - 1);   // les lignes partent du bas
+                int cw = Mathf.Min(px.width, w - x0), ch = Mathf.Min(px.height, h - y0);
+                var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                Graphics.Blit(src.Tex, rt);
+                var prev = RenderTexture.active;
+                RenderTexture.active = rt;
+                var part = new Texture2D(cw, ch, TextureFormat.RGBA32, false);
+                part.ReadPixels(new Rect(x0, y0, cw, ch), 0, 0);
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rt);
+                var pixels = part.GetPixels32();
+                ClearBackground(pixels, cw, ch);
+                part.SetPixels32(pixels);
+                part.Apply(false);
+                a = Crop(part);
+                Object.Destroy(part);
+            }
+            cache[key] = a;
+            return a;
+        }
+
         // 30 nov. (fin du jeu) : un médaillon rond (taille × taille) pris dans la zone uv d'une image (origine en bas à gauche).
         public static Art Disc(Art src, Rect uv, int size)
         {

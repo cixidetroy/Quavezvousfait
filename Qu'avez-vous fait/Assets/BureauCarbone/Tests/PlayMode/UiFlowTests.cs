@@ -160,12 +160,13 @@ namespace BureauCarbone.Tests
             // chaque image a son dessin à l'écran, ou sa forme de remplacement si elle manque
             foreach (var (path, node) in new[] { ("interface/comptoir/comptoir", "Comptoir"), ("interface/titre", "Titre"),
                 ("interface/comptoir/mur_hall", "Mur du hall"), ("interface/deco/montre", "Montre") })
-                Assert.IsNotNull(v.FindByName(MelissaArt.Illustre(path) == null ? node + " (à venir)" : node), node + " : dessin ou remplacement");
+                if (node == "Titre" && Reglages.Cour) Assert.IsNull(v.FindByName("Titre"), "30 nov. (soir, la cour) : plus de nom du jeu en haut à gauche");
+                else Assert.IsNotNull(v.FindByName(MelissaArt.Illustre(path) == null ? node + " (à venir)" : node), node + " : dessin ou remplacement");
             // écran final (28 nov.) : plus de lettres le matin ; la pioche, le semainier, la fenêtre ; plus de défausse ni de caisse
             Assert.IsFalse(v.LetterOpen, "pas de lettre qui s'ouvre seule le matin");
             Assert.IsNotNull(v.FindByName("Semainier"), "le semainier");
             Assert.IsNotNull(v.FindByName("Pastille du nombre"), "la pioche et son nombre");
-            Assert.IsNotNull(v.FindByName("Vitres"), "la vue, dans la fenêtre");
+            if (!Reglages.Cour) Assert.IsNotNull(v.FindByName("Vitres"), "la vue, dans la fenêtre");   // (la cour : la carte couvre la fenêtre)
             Assert.IsTrue(v.FindByName("Fin de la journée") != null || v.FindByName("Ouvrir le guichet") != null, "le bouton du bout du comptoir (« Ouvrir le guichet » le matin, 30 nov.)");
             Assert.IsNull(v.FindByName("Défausse"), "la défausse n'est plus affichée");
             Shot("illustre-1-journee");
@@ -260,7 +261,8 @@ namespace BureauCarbone.Tests
             foreach (var t in s.Waiting)
                 Assert.IsNull(v.FindByName("Portrait de " + t.Who), "guichet fermé : pas de portraits");
             Assert.IsNotNull(v.FindByName("Bordereau de " + s.Waiting[0].Who), "les bordereaux sont sur le comptoir");
-            Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
+            if (Reglages.PlacesLibres) Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
+            else Assert.IsNull(v.FindByName("Place libre"), "30 nov. (soir) : plus de cases « place libre »");
 
             s.Money = 50;   // 30 nov. : les tickets se paient à l'ouverture du guichet ; la caisse doit pouvoir les payer
             // un clic sur une case : le ticket rejoint la main ; un clic sur lui le repose
@@ -382,6 +384,83 @@ namespace BureauCarbone.Tests
         static void Shots(string name) { Shot(name + "-1920", 1920, 1080); Shot(name + "-1280", 1280, 720); }
 
         // 29 nov. (lisibilité de l'écran de 1840) : le casier sans la ligne « au hasard · choisis » ; une fiche cliquée le
+        // 30 nov. (Gabriel) : le tiroir des billets. Rangé, il ne reste qu'une lisière de chaque ticket au bord droit ; forcé
+        // ouvert, les tickets sortent l'un après l'autre sur leur ressort. Captures : tiroir-1-range, tiroir-2-sort, tiroir-3-ouvert.
+        [UnityTest]
+        public IEnumerator TicketDrawerSlides()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            SkipMonday(v);
+            yield return null;
+            var s = v.State;
+            Assume.That(s.Era.Illustre && Reglages.Tiroir, "1840 illustré, tiroir des billets");
+            if (v.ComposingHand)
+            {
+                // le matin : le casier à gauche, la main (ouverte) à droite
+                foreach (var c in s.Available.Where(c => c.Kind == CardKind.Transport).Take(2).ToList()) v.PickTicket(c);
+                yield return null;
+                // 30 nov. (soir) : le casier rangé contre le bord gauche (on voit la carte), puis sorti
+                v.ForceCasier(false);
+                yield return null; yield return null;
+                Assert.IsFalse(v.CasierOuvert);
+                Shot("cour-0-matin");
+                v.ForceCasier(true);
+                yield return null; yield return null;
+                Assert.IsTrue(v.CasierOuvert);
+                Shot("cour-0-matin-casier");
+                v.ForceCasier(null);
+                DayFlow.FillHand(s); v.OpenCounterButton();
+            }
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            v.Refresh();
+            v.Instant = false;   // le ressort joue pour de vrai
+            v.ForceTiroir(false);
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.IsNotNull(v.FindByName("Rail 1"), "chaque ticket est dans son rail");
+            Assert.IsFalse(v.TiroirOuvert);
+            Shot("tiroir-1-range");
+            v.ForceTiroir(true);
+            yield return new WaitForSecondsRealtime(0.14f);
+            Shot("tiroir-2-sort");
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.IsTrue(v.TiroirOuvert);
+            Shot("tiroir-3-ouvert");
+            v.ForceTiroir(false);
+            // 30 nov. (disposition « la cour ») : un ticket posé vers la ville d'un voyageur ; son véhicule est dans la cour
+            if (Reglages.Cour)
+            {
+                v.Instant = true;
+                foreach (var t in s.Waiting.ToList())
+                {
+                    var e = s.Era.troncons.FirstOrDefault(x => x.Touche("bru") && x.Autre("bru") == t.Ville && s.Hand.Any(c => RouteBuilder.Check(s, c, x).Ok));
+                    if (e == null) continue;
+                    v.ClickCard(s.Hand.First(c => RouteBuilder.Check(s, c, e).Ok));
+                    v.ClickMapAt(MapView.City(s.Era, t.Ville));
+                    var route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Edge == e));
+                    if (route != null)
+                    {
+                        v.ClickPerson(t);
+                        for (int i = 0; v.LetterOpen && i < 5; i++) v.Escape();
+                        v.ClickSeat(route, null);   // 30 nov. (soir) : il monte : son visage dans sa place de la cour
+                    }
+                    break;
+                }
+                v.Refresh();
+                v.Instant = false;
+                yield return new WaitForSecondsRealtime(1.5f);
+                Assert.IsNotNull(v.FindByName("Panneau de la cour"), "la cour, à droite de la carte");
+                Shot("cour-1-vehicule");
+            }
+            v.ForceTiroir(null);
+        }
+
         // matin : l'étiquette « arrive … » sur les tickets, un fanion par demande (rouge pour la fiche choisie) ; un ticket
         // imposé par la Suie (grand nuage) à côté d'un ticket qui fume (petits nuages) ; un ticket amélioré (macaron et frais).
         // Captures : lisible-1-matin, lisible-2-fiche, lisible-3-suie-et-fumee, lisible-4-ameliore, lisible-5-mots (survol).
@@ -409,7 +488,7 @@ namespace BureauCarbone.Tests
             yield return null;
             int flags = s.Waiting.GroupBy(t => t.Delai).Sum(g => Math.Min(3, g.Count()));
             // (une date limite hors des jours affichés du semainier n'a pas de fanion : les cas sont tirés au hasard)
-            Assert.That(CountNamed(v, "Fanion "), Is.InRange(1, flags), "un fanion par demande (si son jour est affiché), dès le matin");
+            Assert.That(CountNamed(v, Reglages.VisagesSemainier ? "Visages du jour " : "Fanion "), Is.InRange(1, flags), "un fanion par demande (si son jour est affiché), dès le matin");
             Assert.AreEqual(0, CountNamed(v, "Arrivée pour le voyageur"), "pas d'étiquette sans fiche choisie");
             Shots("lisible-1-matin");
 
@@ -420,8 +499,8 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             // 29 nov. (soir) : un fanion par jour ; celui du jour de la fiche choisie est rouge (s'il est dans le semainier)
-            if (v.FindByName("Fanion du jour " + near.Delai) != null || v.FindByName("Fanion du jour " + near.Delai + " (choisi)") != null)
-                Assert.IsNotNull(v.FindByName("Fanion du jour " + near.Delai + " (choisi)"), "le fanion de la fiche choisie est rouge");
+            if (v.FindByName((Reglages.VisagesSemainier ? "Visages du jour " : "Fanion du jour ") + near.Delai) != null || v.FindByName((Reglages.VisagesSemainier ? "Visages du jour " : "Fanion du jour ") + near.Delai + " (choisi)") != null)
+                Assert.IsNotNull(v.FindByName((Reglages.VisagesSemainier ? "Visages du jour " : "Fanion du jour ") + near.Delai + " (choisi)"), "le fanion de la fiche choisie est rouge");
             Shots("lisible-2-fiche");
 
             // un ticket imposé par la Suie et un ticket qui fume, côte à côte ; un ticket amélioré

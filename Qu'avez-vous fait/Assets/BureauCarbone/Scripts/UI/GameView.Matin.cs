@@ -67,8 +67,10 @@ namespace BureauCarbone
         void IlCasierView()
         {
             var r = MelissaArt.Moderne ? IlCasier60 : IlCasier;
+            // (30 nov. soir, Gabriel : le casier reste à gauche, même dans la disposition « la cour » ; il passe sur la carte)
             var root = UIKit.Place(UIKit.Node("Casier à billets", room), r.x, r.y, r.width, r.height);
             UIKit.Stretch(UIKit.Rect(root, "Zone", Color.clear, true).rectTransform);
+            CasierTiroir(root, r);   // 30 nov. (soir, Gabriel) : il se range contre le bord gauche, comme les tickets (GameView.Tiroir.cs)
             var bg = UIKit.Shape(root, "Bois du casier", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
             RoundBox(bg, 2, 2, r.width - 4, r.height - 4, 8, CasierWood, 4);
             bg.raycastTarget = false;
@@ -250,7 +252,8 @@ namespace BureauCarbone
                 var back = e.Last(x => !s.AtRandom.Contains(x));
                 hv.onClick = () => { if (ChoosingNow) Apply(Sons.SiOk(DayFlow.PutBack(s, back), Son.TicketRepose)); };
             }
-            for (int j = 0; j < empties; j++)
+            // 30 nov. (soir, Gabriel) : plus de cases « place libre » en pointillés (Reglages.PlacesLibres)
+            for (int j = 0; j < empties && Reglages.PlacesLibres; j++)
             {
                 int i = entries.Count + j;
                 float y = HandY + i * (th2 + gap);
