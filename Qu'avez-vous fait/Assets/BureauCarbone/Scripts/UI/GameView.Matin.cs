@@ -66,6 +66,7 @@ namespace BureauCarbone
 
         void IlCasierView()
         {
+            if (Reglages.DispositionC) { IlCasierDroite(); return; }   // 30 nov. (soir) : le casier à droite (GameView.DispositionC.cs)
             var r = MelissaArt.Moderne ? IlCasier60 : IlCasier;
             // (30 nov. soir, Gabriel : le casier reste à gauche, même dans la disposition « la cour » ; il passe sur la carte)
             var root = UIKit.Place(UIKit.Node("Casier à billets", room), r.x, r.y, r.width, r.height);
@@ -269,7 +270,7 @@ namespace BureauCarbone
                 hv.onClick = () => { if (ChoosingNow) Apply(Sons.SiOk(DayFlow.PutBack(s, back), Son.TicketRepose)); };
             }
             // 30 nov. (soir, Gabriel) : plus de cases « place libre » en pointillés (Reglages.PlacesLibres)
-            for (int j = 0; j < empties && Reglages.PlacesLibres; j++)
+            for (int j = 0; j < empties && (Reglages.PlacesLibres || Reglages.DispositionC); j++)   // (disposition C : les places vides, en pointillé)
             {
                 int i = entries.Count + j;
                 float y = HandY + i * (th2 + gap);

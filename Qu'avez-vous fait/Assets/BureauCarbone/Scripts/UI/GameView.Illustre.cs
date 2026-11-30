@@ -20,7 +20,7 @@ namespace BureauCarbone
         // 30 nov. (soir, disposition C, Reglages.DispositionC) : fenêtre 21–235, carte 249–1196 (même taille), cour 1208–1590
         const float IlDecalageC = 79;   // de combien la carte (et le comptoir sous elle) glisse vers la gauche
         static Rect IlMap0 => Reglages.DispositionC ? new Rect(IlMapAvant.x - IlDecalageC, IlMapAvant.y, IlMapAvant.width, IlMapAvant.height) : IlMapAvant;
-        static Rect IlHand0 => Reglages.DispositionC ? new Rect(1208, 99, 382, 575) : IlHandAvant;
+        static Rect IlHand0 => Reglages.DispositionC ? new Rect(1208, 99, ilMatinC ? SW - ilLisiereC - 1208 : 382, 575) : IlHandAvant;
         // 30 nov. (Gabriel, disposition « la cour », Reglages.Cour) : la carte poussée à gauche (le casier du matin, à gauche,
         // passe dessus) ; les tickets choisis vont dans le tiroir du bord droit, qui s'ouvre par-dessus la cour ; entre la carte
         // et la lisière des tickets rangés, la cour : les véhicules, pendant qu'on fait monter les voyageurs

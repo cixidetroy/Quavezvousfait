@@ -539,6 +539,7 @@ namespace BureauCarbone
             if (s == null || map == null) return;
             // choisir sa main (28 nov.) : seul l'écran illustré a le casier ; ailleurs, la main se compose toute seule
             if (s.Composing && !Ill) DayFlow.AutoCompose(s);
+            ilMatinC = Ill && Reglages.DispositionC && Choosing;   // 30 nov. (soir) : le matin, la cour laisse le bord droit au casier
             RenderTop();
             RenderMap();
             RenderRoom();
@@ -639,7 +640,7 @@ namespace BureauCarbone
         {
             UIKit.Clear(top);
             if (s.Phase == Phase.End) return;
-            if (Ill) { IlDrawPile(); return; }
+            if (Ill) { if (!(Reglages.DispositionC && Choosing)) IlDrawPile(); return; }   // (disposition C : le matin, le casier passe là)
             UIKit.LabelAt(top, "Cartes : " + s.Hand.Count(c => !s.CardUsed(c)) + "        Pioche : " + s.Draw.Count + "        Défausse : " + s.Discard.Count,
                 Hand, 30, Ink, 0, 0, 450, 36, TextAnchor.MiddleLeft, FontStyle.Bold);
             var line = UIKit.Rect(top, "Trait", new Color(Ink.r, Ink.g, Ink.b, 0.35f));

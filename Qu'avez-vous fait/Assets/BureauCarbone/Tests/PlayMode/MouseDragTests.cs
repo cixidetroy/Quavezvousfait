@@ -25,6 +25,8 @@ namespace BureauCarbone.Tests
             currentTime += 1;
             Move(mouse.position, from);
             yield return null;
+            // 30 nov. (soir) : comme Click, la souris simulée perd parfois un déplacement : on s'assure qu'elle est au départ
+            for (int i = 0; i < 10 && (mouse.position.ReadValue() - from).sqrMagnitude >= 1; i++) { Move(mouse.position, from); yield return null; }
             Press(mouse.leftButton);
             yield return null;
             for (int i = 1; i <= 12; i++)
@@ -33,6 +35,8 @@ namespace BureauCarbone.Tests
                 yield return null;
             }
             yield return null;
+            // ... et à l'arrivée, avant de lâcher
+            for (int i = 0; i < 10 && (mouse.position.ReadValue() - to).sqrMagnitude >= 1; i++) { Move(mouse.position, to); yield return null; }
             if (shotName != null) UiFlowTests.Shot(shotName);
             Release(mouse.leftButton);
             yield return null;

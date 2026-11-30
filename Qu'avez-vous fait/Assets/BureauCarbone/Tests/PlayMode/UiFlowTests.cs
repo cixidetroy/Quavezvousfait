@@ -169,7 +169,8 @@ namespace BureauCarbone.Tests
             // écran final (28 nov.) : plus de lettres le matin ; la pioche, le semainier, la fenêtre ; plus de défausse ni de caisse
             Assert.IsFalse(v.LetterOpen, "pas de lettre qui s'ouvre seule le matin");
             Assert.IsNotNull(v.FindByName("Semainier"), "le semainier");
-            Assert.IsNotNull(v.FindByName("Pastille du nombre"), "la pioche et son nombre");
+            // (30 nov. soir, disposition C : le matin, le casier passe à la place de la pioche)
+            if (!(Reglages.DispositionC && v.ComposingHand)) Assert.IsNotNull(v.FindByName("Pastille du nombre"), "la pioche et son nombre");
             if (!Reglages.Cour) Assert.IsNotNull(v.FindByName("Vitres"), "la vue, dans la fenêtre");   // (la cour : la carte couvre la fenêtre)
             Assert.IsTrue(v.FindByName("Fin de la journée") != null || v.FindByName("Ouvrir le guichet") != null, "le bouton du bout du comptoir (« Ouvrir le guichet » le matin, 30 nov.)");
             Assert.IsNull(v.FindByName("Défausse"), "la défausse n'est plus affichée");
@@ -265,7 +266,7 @@ namespace BureauCarbone.Tests
             foreach (var t in s.Waiting)
                 Assert.IsNull(v.FindByName("Portrait de " + t.Who), "guichet fermé : pas de portraits");
             Assert.IsNotNull(v.FindByName("Bordereau de " + s.Waiting[0].Who), "les bordereaux sont sur le comptoir");
-            if (Reglages.PlacesLibres) Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
+            if (Reglages.PlacesLibres || Reglages.DispositionC) Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
             else Assert.IsNull(v.FindByName("Place libre"), "30 nov. (soir) : plus de cases « place libre »");
 
             s.Money = 50;   // 30 nov. : les tickets se paient à l'ouverture du guichet ; la caisse doit pouvoir les payer
