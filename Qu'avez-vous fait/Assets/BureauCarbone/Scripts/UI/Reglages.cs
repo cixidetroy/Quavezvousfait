@@ -132,7 +132,9 @@ namespace BureauCarbone
         public static bool SansAffiches1960 = true;
         // RÉGLAGE (30 nov.) : l'écran de fin d'époque illustré (false : l'ancien panneau blanc)
         public static bool FinIllustree = true;
-        public static bool EstIllustre(EpoqueData e) => e != null && ((e.id == "1840" && e.Illustre) || (e.id == "1960" && Ecran1960Illustre));
+        public static bool EstIllustre(EpoqueData e) => e != null && ((e.id == "1840" && e.Illustre) || (e.id == "1960" && Ecran1960Illustre) || (e.id == "2020" && Ecran2020Illustre));
+        // RÉGLAGE (30 nov.) : 2020 reprend l'écran illustré de 1960 (false : l'ancien écran)
+        public static bool Ecran2020Illustre = true;
 
         // ---- bloc 2 : prévisualiser les conséquences
 

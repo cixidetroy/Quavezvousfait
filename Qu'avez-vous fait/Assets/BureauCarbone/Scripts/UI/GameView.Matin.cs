@@ -31,8 +31,8 @@ namespace BureauCarbone
         static readonly Rect IlCasier60 = new Rect(18, 124, 292, 508);
         static readonly Color CasierWood40 = EraTheme.Hex("#7A5532"), CasierCell40 = EraTheme.Hex("#4E3520"), CasierGold = EraTheme.Hex("#F2C14E");
         // 30 nov. (Sophie : « change la couleur du casier ») : en 1960, vert canard (celui du cadre du titre et du carrelage)
-        static Color CasierWood => MelissaArt.IlluEpoque == "1960" ? EraTheme.Hex("#2E6B5E") : CasierWood40;
-        static Color CasierCell => MelissaArt.IlluEpoque == "1960" ? EraTheme.Hex("#21524A") : CasierCell40;
+        static Color CasierWood => MelissaArt.IlluEpoque == "2020" ? WorldPanel : MelissaArt.Moderne ? EraTheme.Hex("#2E6B5E") : CasierWood40;
+        static Color CasierCell => MelissaArt.IlluEpoque == "2020" ? Color.Lerp(WorldPanel, Color.black, 0.28f) : MelissaArt.Moderne ? EraTheme.Hex("#21524A") : CasierCell40;   // 2020 : la couleur du monde
 
         // Une case du casier : les cartes d'un même transport (ou d'une même action), avec les mêmes améliorations.
         class CasierRow
@@ -66,7 +66,7 @@ namespace BureauCarbone
 
         void IlCasierView()
         {
-            var r = MelissaArt.IlluEpoque == "1960" ? IlCasier60 : IlCasier;
+            var r = MelissaArt.Moderne ? IlCasier60 : IlCasier;
             var root = UIKit.Place(UIKit.Node("Casier à billets", room), r.x, r.y, r.width, r.height);
             UIKit.Stretch(UIKit.Rect(root, "Zone", Color.clear, true).rectTransform);
             var bg = UIKit.Shape(root, "Bois du casier", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
@@ -184,7 +184,7 @@ namespace BureauCarbone
         void IlClosedSign()
         {
             // 30 nov. (1960 : « un peu trop bas ») : juste sous la bande orange, au-dessus des bordereaux
-            float w = 430, h = 54, x = IlWall.center.x - w / 2, y = MelissaArt.IlluEpoque == "1960" ? 684 : IlWall.y + 70;
+            float w = 430, h = 54, x = IlWall.center.x - w / 2, y = MelissaArt.Moderne ? 684 : IlWall.y + 70;
             var sign = PlaceC(UIKit.Node("Guichet fermé", room), x, y, w, h);
             sign.localEulerAngles = new Vector3(0, 0, 2);
             var g = UIKit.Stretch(UIKit.Node("Écriteau", sign)).gameObject.AddComponent<ShapeGraphic>();
@@ -259,7 +259,7 @@ namespace BureauCarbone
                 g.viewBox = new Rect(0, 0, tw2, th2);
                 var pts = new[] { new Vector2(3, 3), new Vector2(tw2 - 3, 3), new Vector2(tw2 - 3, th2 - 3), new Vector2(3, th2 - 3) };
                 // 30 nov. (1960) : sur le mur crème, les pointillés et le mot à l'encre brune (en crème, ils ne se voyaient pas)
-                var slotInk = MelissaArt.IlluEpoque == "1960" ? EraTheme.Hex("#8A6A4A") : Cream;
+                var slotInk = MelissaArt.Moderne ? EraTheme.Hex("#8A6A4A") : Cream;
                 g.Polyline(pts, 3, slotInk, 10, 7, true);
                 g.raycastTarget = false;
                 UIKit.LabelAt(place, "place libre", Hand, 28, slotInk, 0, 0, tw2, th2, TextAnchor.MiddleCenter, FontStyle.Normal);

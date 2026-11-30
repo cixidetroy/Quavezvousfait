@@ -22,7 +22,7 @@ namespace BureauCarbone
         // 30 nov. (Sophie, 1960 : « la fenêtre est trop basse, et les panneaux aussi ») : la vitrine juste sous le ruban (y 150 en
         // 1920 × 1080), x 25–370, à ses proportions ; les pancartes dessous, 15 px d'écart, même largeur, au-dessus de la bande orange
         static readonly Rect IlWindow60 = new Rect(21, 125, 288, 213);
-        static Rect IlWindow => MelissaArt.IlluEpoque == "1960" ? IlWindow60 : IlWindow40;
+        static Rect IlWindow => MelissaArt.Moderne ? IlWindow60 : IlWindow40;
         static readonly Rect IlWall = new Rect(325, 635, 957, 175);     // le mur du hall : 20,3–80,1 % ; 70,6–90 %
         const float IlCounterTop = 783;                                 // le haut du comptoir, toute la largeur : y 87 %
         const float IlDeskLine = 842;                                   // la ligne où les objets sont posés : y 93,5 %
@@ -31,8 +31,8 @@ namespace BureauCarbone
         static readonly Rect IlWeeks = new Rect(363, 21, 863, 82);      // le semainier : 22,7–76,6 % ; 2,3–11,4 %
         static readonly Rect IlMoney = new Rect(1277, 21, 144, 41), IlSoot = new Rect(1435, 21, 144, 41);   // x 79,8 % et 89,7 %, l 9 %
         static readonly Rect IlBenchSign40 = new Rect(24, 535, 277, 0), IlOustSign40 = new Rect(43, 651, 239, 0); // h : selon l'image
-        static Rect IlBenchSign => MelissaArt.IlluEpoque == "1960" ? new Rect(21, 351, 288, 0) : IlBenchSign40;
-        static Rect IlOustSign => MelissaArt.IlluEpoque == "1960" ? new Rect(21, 464, 288, 0) : IlOustSign40;
+        static Rect IlBenchSign => MelissaArt.Moderne ? new Rect(21, 351, 288, 0) : IlBenchSign40;
+        static Rect IlOustSign => MelissaArt.Moderne ? new Rect(21, 464, 288, 0) : IlOustSign40;
         static readonly Rect IlDraw = new Rect(1357, 681, 192, 110);    // la pioche : x 84,8 %, y 75,7 %, l 12 %
         const float IlTicketGap = 5;                                    // 0,6 % entre deux tickets
         const float IlTicketFrame = 12;                                 // le cadre jaune dépasse de 12 px de chaque côté
@@ -95,6 +95,21 @@ namespace BureauCarbone
 
         // Le fond (interface/fond_bureau.png) et sa fenêtre en haut à gauche. Les vitres : un emplacement masqué où l'on glissera
         // la vue de l'extérieur, qui changera avec la Suie ; pour l'instant elles restent blanches.
+        // 30 nov. (2020) : la couleur du panneau de chaque monde (casier, places, trait autour de la carte)
+        static Color WorldPanel
+        {
+            get
+            {
+                switch (MelissaArt.IlluMonde)
+                {
+                    case "vi": return EraTheme.Hex("#1E2A5A"); case "ve": return EraTheme.Hex("#5B4A3A"); case "pj": return EraTheme.Hex("#3E6B3A");
+                    case "es": return EraTheme.Hex("#22305E"); case "mm": return EraTheme.Hex("#8A1F5C"); case "em": return EraTheme.Hex("#2B4A9B");
+                    case "mv": return EraTheme.Hex("#2F5D50"); case "ah": return EraTheme.Hex("#8A5A2B"); case "st": return EraTheme.Hex("#4A3A2E");
+                    default: return EraTheme.Hex("#2E6B5E");
+                }
+            }
+        }
+
         void IlBackground()
         {
             var fond = MelissaArt.Illustre("fond_bureau");
@@ -118,7 +133,12 @@ namespace BureauCarbone
             Illu(board, "interface/comptoir/mur_hall", IlWall.x, IlWall.yMax - wallH, IlWall.width, wallH, "Mur du hall", true);
             // le cadre de bois foncé de la carte (la carte se pose dedans)
             var fr = UIKit.Shape(board, "Cadre de la carte", IlMap.x - 8, IlMap.y - 8, IlMap.width + 16, IlMap.height + 16, new Rect(0, 0, IlMap.width + 16, IlMap.height + 16));
-            if (MelissaArt.IlluEpoque == "1960")
+            if (MelissaArt.IlluEpoque == "2020")
+            {
+                // 30 nov. (2020) : les cartes ont leur propre bord dessiné : un trait fin de la couleur du panneau du monde
+                fr.Box(5, 5, IlMap.width + 6, IlMap.height + 6, Color.clear, WorldPanel, 3f);
+            }
+            else if (MelissaArt.Moderne)
             {
                 // 30 nov. : en 1960, un cadre chromé (gris clair, trait noir, liseré blanc à l'intérieur) au lieu du bois de 1840
                 fr.Box(0, 0, IlMap.width + 16, IlMap.height + 16, EraTheme.Hex("#BEC6C8"), Ink, 2.5f);
@@ -142,7 +162,7 @@ namespace BureauCarbone
             UIKit.Clear(windowView);
             float w = IlWindow.width, h = IlWindow.height;
             var cadre = MelissaArt.Illustre("interface/fenetre/cadre");
-            bool white = MelissaArt.IlluEpoque == "1960";   // 30 nov. : la vitrine de 1960 a des vitres blanches opaques
+            bool white = MelissaArt.Moderne;   // 30 nov. : la vitrine de 1960 a des vitres blanches opaques
             var through = MelissaArt.Through(cadre, MelissaArt.Illustre("interface/vue/" + vue), white);
             if (white) cadre = MelissaArt.WithoutWhiteGlass(cadre);
             if (cadre != null)
@@ -202,7 +222,7 @@ namespace BureauCarbone
             var titre = MelissaArt.Illustre("interface/titre");
             Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");
             // 30 nov. : le cartouche de 1960 est vide : le titre s'y écrit
-            if (titre == null || MelissaArt.IlluEpoque == "1960")
+            if (titre == null || MelissaArt.Moderne)
             {
                 var title = UIKit.LabelAt(band, "Le Bureau\nCarbone", Title, 34, TitleInk, IlTitle.x + 10, IlTitle.y + 4, IlTitle.width - 20, IlTitle.height - 8, TextAnchor.MiddleCenter, FontStyle.Normal);
                 title.lineSpacing = 0.78f;
@@ -213,7 +233,8 @@ namespace BureauCarbone
             {
                 DrawAt(band, ruban, Fit(ruban, IlYear.x, IlYear.y, IlYear.width, IlYear.height), "Ruban de l’année");
                 // 30 nov. : le ruban de 1960 est vide : l'année s'y écrit
-                if (MelissaArt.IlluEpoque == "1960") UIKit.LabelAt(band, s.Era.id, Title, 40, Cream, IlYear.x, IlYear.y, IlYear.width, IlYear.height, TextAnchor.MiddleCenter, FontStyle.Normal).raycastTarget = false;
+                if (MelissaArt.Moderne) UIKit.LabelAt(band, s.Era.id, Title, 40, MelissaArt.IlluEpoque == "2020" ? Ink : Cream,   // 2020 : rubans clairs, l'année à l'encre
+                    IlYear.x, IlYear.y, IlYear.width, IlYear.height, TextAnchor.MiddleCenter, FontStyle.Normal).raycastTarget = false;
             }
             else
             {
@@ -429,7 +450,7 @@ namespace BureauCarbone
             { 725f / 1920, 843.5f / 1920, 960f / 1920, 1076.5f / 1920, 1195.5f / 1920 },
             { 1354f / 1920, 1475.5f / 1920, 1594f / 1920, 1711.5f / 1920, 1832.5f / 1920 } };
         const float JourW60 = 116f / 1920, JourY060 = 84f / 214, JourY160 = 188f / 214, TitreY060 = 24f / 214, TitreY160 = 80f / 214;
-        static bool Sem60 => MelissaArt.IlluEpoque == "1960";
+        static bool Sem60 => MelissaArt.Moderne;
         static float JourXAt(int w, int j) => Sem60 ? JourX60[w, j] : JourX40[w, j];
         static float JourW => Sem60 ? JourW60 : JourW40;
         static float JourY0 => Sem60 ? JourY060 : JourY040;
@@ -644,7 +665,7 @@ namespace BureauCarbone
             UIKit.Stretch(UIKit.Rect(rt, "Zone", Color.clear, true).rectTransform);
             if (art != null) UIKit.Stretch(MelissaArt.Image(rt, art, 0, 0, w, h, "Dessin").rectTransform);
             // 30 nov. : les pancartes de 1960 sont vides : le mot s'écrit à droite du dessin (la montre, la main)
-            if (art != null && MelissaArt.IlluEpoque == "1960")
+            if (art != null && MelissaArt.Moderne)
             {
                 // sur une seule ligne, centré dans la zone vide (à droite de la montre ou de la main), la police réduite s'il le faut
                 float zx = w * (text == "Oust" ? 0.26f : 0.18f), zw = w * 0.92f - zx;
@@ -728,7 +749,7 @@ namespace BureauCarbone
         {
             var slipArt = MelissaArt.Illustre("interface/comptoir/bordereau");
             float w = IlSlipW, h = slipArt != null ? w * slipArt.Src.height / slipArt.Src.width : w * 0.63f;
-            float y = SH - (MelissaArt.IlluEpoque == "1960" ? 12 : 4) - h;   // 30 nov. (1960) : le bordereau entier, à 14 px du bas (1920 × 1080)
+            float y = SH - (MelissaArt.Moderne ? 12 : 4) - h;   // 30 nov. (1960) : le bordereau entier, à 14 px du bas (1920 × 1080)
             slots[t] = new Rect(cx - w / 2, y, w, h);
             var box = PlaceC(UIKit.Node("Bordereau de " + t.Who, parent), cx - w / 2, y, w, h);
             box.localEulerAngles = new Vector3(0, 0, selected ? 0 : ((t.Uid * 7) % 5 - 2) * 1.2f);
@@ -760,7 +781,7 @@ namespace BureauCarbone
                 return l;
             }
             // 30 nov. : le nom tient dans son cadre, à gauche du tampon du prix : la police réduite, puis coupé avec « … »
-            float nameW = w - 2 * pad - (MelissaArt.IlluEpoque == "1960" ? 50 : 0);
+            float nameW = w - 2 * pad - (MelissaArt.Moderne ? 50 : 0);
             string who = t.Who;
             while (who.Length > 4 && UIKit.TextWidth(who, Serif, 11) > nameW) who = who.Substring(0, who.Length - 2).TrimEnd() + "…";
             Line(who, Serif, 18, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, h * 0.22f - rh, nameW, FontStyle.Normal, 11);
@@ -859,7 +880,7 @@ namespace BureauCarbone
             cupBody.sizeDelta = new Vector2(IlCup.width, IlCup.height);
             cupBody.anchoredPosition = Vector2.zero;
             // la tasse de Melissa (Melissa/tasse.png) ; sans elle, une tasse dessinée
-            var cupArt = (MelissaArt.IlluEpoque == "1960" ? MelissaArt.Illustre("interface/deco/tasse") : null) ?? MelissaArt.Get("tasse");   // 30 nov. : la tasse Pyrex en 1960
+            var cupArt = (MelissaArt.Moderne ? MelissaArt.Illustre("interface/deco/tasse") : null) ?? MelissaArt.Get("tasse");   // 30 nov. : la tasse Pyrex en 1960
             if (cupArt != null)
             {
                 var ci = MelissaArt.Image(cupBody, cupArt, 0, 0, IlCup.width, IlCup.height, "Dessin");

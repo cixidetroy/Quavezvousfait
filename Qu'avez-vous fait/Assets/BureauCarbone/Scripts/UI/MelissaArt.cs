@@ -103,8 +103,34 @@ namespace BureauCarbone
 
         public static void SetIllustre(string era, string monde)
         {
-            IlluEpoque = era == "1960" ? "1960" : "1840";
+            IlluEpoque = era == "1960" || era == "2020" ? era : "1840";
             IlluMonde = monde;
+        }
+
+        // 30 nov. (2020) : 2020 reprend la disposition de 1960 (Moderne) ; seules les images changent
+        public static bool Moderne => IlluEpoque == "1960" || IlluEpoque == "2020";
+
+        // 2020 : les noms propres à l'époque (le registre du monde à la place de la machine à écrire de 1960)
+        static string Remap2020(string path)
+        {
+            string m = IlluMonde ?? "ve";
+            switch (path)
+            {
+                case "carte/carte_1840": return "carte/carte_" + m;
+                case "interface/ruban_1840": return "interface/ruban_2020";
+                case "interface/vue/vue_1840_claire": return "interface/vue/vue_" + m + "_claire";
+                case "interface/vue/vue_1840_fumee": return "interface/vue/vue_" + m + "_fumee";
+                case "interface/deco/montre": return "interface/deco/horloge";
+                case "interface/deco/encrier": return "interface/deco/registre";
+                default: return path;
+            }
+        }
+
+        static Texture2D LoadPath(string root, string path)
+        {
+            int slash = path.LastIndexOf('/');
+            string dir = slash >= 0 ? "/" + path.Substring(0, slash) : "", name = path.Substring(slash + 1);
+            return Load(root + dir, name);
         }
 
         static string Remap(string path)
@@ -131,6 +157,15 @@ namespace BureauCarbone
             int slash = real.LastIndexOf('/');
             string dir = slash >= 0 ? "/" + real.Substring(0, slash) : "", name = real.Substring(slash + 1);
             Texture2D tex = IlluEpoque == "1960" ? Load("Provisoire/1960-illustre" + dir, name) : null;
+            // 30 nov. (2020) : le guichet du monde, puis les images communes de 2020 (cartes, vues), puis celles de 1960 en attendant
+            if (IlluEpoque == "2020")
+            {
+                string r20 = Remap2020(path);
+                if (!string.IsNullOrEmpty(IlluMonde)) tex = LoadPath("Provisoire/2020-illustre/" + IlluMonde, r20);
+                if (tex == null) tex = LoadPath("Provisoire/2020-illustre", r20);
+                if (tex == null && path == "interface/deco/encrier") tex = LoadPath("Provisoire/1960-illustre", "interface/deco/machine_a_ecrire");
+                if (tex == null && !r20.StartsWith("carte/carte_") && !r20.StartsWith("interface/vue/")) { string IlluSave = IlluEpoque; IlluEpoque = "1960"; tex = LoadPath("Provisoire/1960-illustre", Remap(path)); IlluEpoque = IlluSave; }
+            }
             if (tex == null)
             {
                 slash = path.LastIndexOf('/');
@@ -192,7 +227,7 @@ namespace BureauCarbone
         public static Art Through(Art frame, Art view, bool whiteGlass = false)
         {
             if (frame == null || view == null) return null;
-            string key = "vitres|" + frame.Tex.GetInstanceID() + "|" + view.Tex.GetInstanceID() + "|" + whiteGlass;
+            string key = "vitres|" + frame.Tex.GetInstanceID() + "|" + view.Tex.GetInstanceID() + "|" + whiteGlass + "|" + ViewBand;
             if (cache.TryGetValue(key, out var a)) return a;
             int w = frame.Tex.width, h = frame.Tex.height;
             var fp = ReadAll(frame.Tex, w, h);
@@ -222,11 +257,12 @@ namespace BureauCarbone
             if (maxX >= minX)
             {
                 int bw = maxX - minX + 1, bh = maxY - minY + 1;
-                float part = ViewWindowPart, ra = view.Tex.width / (view.Tex.height * part), ba = bw / (float)bh;
+                var band = ViewBand;
+                float part = band.y - band.x, ra = view.Tex.width / (view.Tex.height * part), ba = bw / (float)bh;
                 float su = 1, sv = part;
                 if (ra > ba) su = ba * part * view.Tex.height / view.Tex.width;   // vue plus large : rognée à gauche et à droite
                 else sv = view.Tex.width / (ba * view.Tex.height);                  // vue plus haute : rognée en haut et en bas
-                var vp = ReadRegion(view.Tex, bw, bh, new Vector2(su, sv), new Vector2((1 - su) / 2, 1 - part + (part - sv) / 2));
+                var vp = ReadRegion(view.Tex, bw, bh, new Vector2(su, sv), new Vector2((1 - su) / 2, 1 - band.y + (part - sv) / 2));
                 for (int i = 0; i < px.Length; i++)
                 {
                     if (outside[i] || !Glass(fp[i], whiteGlass)) continue;
@@ -311,6 +347,22 @@ namespace BureauCarbone
         // Les pixels d'une texture (lisible ou non), à la taille demandée (copie par le GPU).
         // Les vues (interface/vue/*) : la fenêtre occupe le haut de l'image (69 %), le mur crème est dessous.
         public const float ViewWindowPart = 0.69f;
+        // 30 nov. (2020) : la bande de la vitrine dans la vue, du haut (x) au bas (y), en fraction de la hauteur. En 2020, chaque monde
+        // a la sienne (VI, VE, PJ, MV, AH : le tiers du haut seulement) ; ailleurs, le haut de l'image jusqu'à ViewWindowPart.
+        public static Vector2 ViewBand
+        {
+            get
+            {
+                if (IlluEpoque != "2020") return new Vector2(0, ViewWindowPart);
+                switch (IlluMonde)
+                {
+                    case "vi": return new Vector2(0.04f, 0.36f); case "ve": return new Vector2(0.02f, 0.31f); case "pj": return new Vector2(0.02f, 0.36f);
+                    case "es": return new Vector2(0.09f, 0.67f); case "mm": return new Vector2(0.11f, 0.69f); case "em": return new Vector2(0.10f, 0.70f);
+                    case "mv": return new Vector2(0.07f, 0.38f); case "ah": return new Vector2(0.07f, 0.44f); case "st": return new Vector2(0.09f, 0.71f);
+                    default: return new Vector2(0, ViewWindowPart);
+                }
+            }
+        }
 
         static Color32[] ReadAll(Texture src, int w, int h, float topPart = 1f)
         {

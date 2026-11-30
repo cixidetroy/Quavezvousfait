@@ -1624,8 +1624,8 @@ namespace BureauCarbone
         static readonly Color BruRed = EraTheme.Hex("#B23A2E"), TokenCream = EraTheme.Hex("#F6EBD0");
 
         // Le terrain d'un tronçon, et le nom de sa bande (carte/trajets/<nom>.png) : l'eau vers Londres est la mer, l'autre le canal.
-        static string EdgeKind(TronconData e) => MelissaArt.IlluEpoque == "1960"
-            ? (e.type == "rail" ? "rail" : e.type == "sea" ? "mer" : e.type == "air" ? "air" : e.type == "tram" ? "tram" : "route")   // 30 nov. : les bandes de 1960
+        static string EdgeKind(TronconData e) => MelissaArt.Moderne
+            ? (e.type == "rail" ? "rail" : e.type == "sea" ? "mer" : e.type == "air" ? "air" : e.type == "tram" ? "tram" : e.type == "space" ? "espace" : e.type == "gallery" ? "galerie" : "route")   // 2020 : espace et galerie (sans bande : leur couleur)   // 30 nov. : les bandes de 1960
             : e.type == "rail" ? "rail" : e.type == "sea" ? "eau_canal" : "route";   // écran final : la mer prend la bande du canal
 
         // La bande de ce terrain, sur la carte (une par image, sous les trajets posés). Null tant que l'image n'existe pas.

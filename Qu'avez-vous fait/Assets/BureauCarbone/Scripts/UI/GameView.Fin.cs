@@ -44,13 +44,14 @@ namespace BureauCarbone
             var items = new List<RectTransform>();
 
             // la vue, comme à la fin de la semaine
-            const float part = MelissaArt.ViewWindowPart;
+            var band = MelissaArt.ViewBand;   // 30 nov. (2020) : la bande de la vitrine du monde
+            float part = band.y - band.x;
             float vw = 960, vh = vw / 1.5f * part, vx = (SW - vw) / 2, vy = 8;   // (assez petite pour que la feuille tienne en entier)
             var view = MelissaArt.Illustre("interface/vue/" + VueName());
             if (view != null)
             {
                 var img = MelissaArt.Image(root, view, vx, vy, vw, vh, "Vue");
-                img.uvRect = new Rect(0, 1 - part, 1, part);
+                img.uvRect = new Rect(0, 1 - band.y, 1, part);
             }
 
             // la feuille crème, un peu penchée, sans bordure noire

@@ -47,7 +47,8 @@ namespace BureauCarbone
             UIKit.Place(UIKit.Rect(root, "Mur", wall, true).rectTransform, -20, -20, SW + 40, SH + 40);
 
             // la vue : seulement sa fenêtre (le haut de l'image), en haut de l'écran ; le mur crème dessous
-            const float part = MelissaArt.ViewWindowPart;
+            var band = MelissaArt.ViewBand;   // 30 nov. (2020) : la bande de la vitrine du monde
+            float part = band.y - band.x;
             float vw = 1240, vh = vw / 1.5f * part, vx = (SW - vw) / 2, vy = 8;
             bool smoky = s.SuieCount >= Reglages.VueFumeeSeuil;
             var clear = MelissaArt.Illustre("interface/vue/vue_1840_claire");
@@ -56,7 +57,7 @@ namespace BureauCarbone
             RawImage View(Art a, string name)
             {
                 var img = MelissaArt.Image(root, a, vx, vy, vw, vh, name);
-                img.uvRect = new Rect(0, 1 - part, 1, part);
+                img.uvRect = new Rect(0, 1 - band.y, 1, part);
                 return img;
             }
             if (clear != null && (!smoky || crossing)) View(clear, "Vue claire");

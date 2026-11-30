@@ -474,7 +474,7 @@ namespace BureauCarbone
         void BuildBoard()
         {
             SetTheme(s.Era.id);
-            MelissaArt.SetIllustre(s.Era.id, WorldFolder());   // 30 nov. : les images de l'époque (et du monde) illustrée
+            MelissaArt.SetIllustre(s.Era.id, s.Era.id == "2020" ? s.Era.monde?.ToLowerInvariant() : WorldFolder());   // 30 nov. : les images de l'époque (et du monde) illustrée
             Sons.Musique(s.Era.id);   // 30 nov. : la musique de l'époque (1960 : la sienne)
             stageBg.color = th.Screen;
             Background();
@@ -712,7 +712,7 @@ namespace BureauCarbone
         static readonly Color CityMark = EraTheme.Hex("#A0C3CE"), CityRing = EraTheme.Hex("#3C7FC8"), DueRed = EraTheme.Hex("#A8322D");
         static readonly Color LetterPaper = EraTheme.Hex("#FAF0DC"), SlipPaper = EraTheme.Hex("#FAF7EF"), LetterInk = EraTheme.Hex("#5A3A14");
 
-        Font Serif => FontLib.Get(s != null && s.Era != null && s.Era.id == "1960" && Ill ? FontLib.SpecialElite : FontLib.IMFell);   // 30 nov. : machine à écrire en 1960
+        Font Serif => FontLib.Get(s != null && s.Era != null && (s.Era.id == "1960" || s.Era.id == "2020") && Ill ? FontLib.SpecialElite : FontLib.IMFell);   // 30 nov. : machine à écrire en 1960
 
         // ---- la lettre : elle s'ouvre seule la première fois qu'un voyageur arrive au guichet, sous un voile sépia ;
         // un clic sur la croix ou sur le voile la replie en enveloppe, posée sur le coin du bordereau ; l'enveloppe la rouvre.
