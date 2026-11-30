@@ -1452,6 +1452,13 @@ namespace BureauCarbone
         {
             UIKit.Clear(hand);
             if (s.Phase == Phase.End) return;
+            ticketCour = Ill && Reglages.DispositionC;   // 30 nov. (soir) : les billets de la main sont ceux de la cour
+            courSeats.Clear();
+            try { RenderHandInner(); } finally { ticketCour = false; }
+        }
+
+        void RenderHandInner()
+        {
             if (Choosing && Ill) { IlComposeHand(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.)
             // 24 nov. : un ticket posé quitte la main (il revient si on le retire du trajet)
             var shown = s.Hand.Where(x => !s.CardUsed(x)).ToList();

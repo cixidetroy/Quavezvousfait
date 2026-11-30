@@ -56,6 +56,10 @@ namespace BureauCarbone
         static bool ilMatinC;          // le matin, en disposition C (la cour laisse la place au casier)
         static float ilLisiereC = 120; // la largeur prise au bord droit par les talons rangés (pixels de la scène)
 
+        // la taille des billets du casier, et la lisière qu'ils prennent au bord droit
+        float CasierK(int n) => Mathf.Min(CasierKMax, (CasierBas - CasierHaut - CasierEcart * (n - 1)) / (Mathf.Max(1, n) * TicketH));
+        void CasierLisiere() { ilLisiereC = TicketW * CasierK(CasierRows().Count) * CasierTalon + 14; }
+
         void IlCasierDroite()
         {
             var rows = CasierRows();
@@ -110,6 +114,80 @@ namespace BureauCarbone
             var g = UIKit.Shape(c, "Rond", 0, 0, d, d, new Rect(0, 0, d, d));
             g.raycastTarget = false;
             FrCheck(g, new Vector2(d / 2, d / 2), d / 2 - 2);
+        }
+
+
+        // ---- Bloc 3 : la cour, les billets en grand. Les billets de la main sont dessinés en « billets de cour » (ticketCour) :
+        // le talon montre la vitesse en chevrons (sans chiffre) et un « + » en rond pointillé par place (le nombre disparaît) ;
+        // la pièce du prix reste en haut à droite ; la fumée, un nuage par point en bas à droite du dessin. Le matin, les « + »
+        // sont pâles et ne réagissent pas. Derrière, un sol pavé clair dans un cadre de bois.
+
+        bool ticketCour;   // pendant le rendu de la main en disposition C
+        // les « + » dessinés : le billet, le rang de la place, son nœud (le bloc 5 y fait monter les voyageurs)
+        readonly List<(Card card, int seat, RectTransform node)> courSeats = new List<(Card, int, RectTransform)>();
+
+        void TicketStatsCour(RectTransform rt, Card c, Rect info, Rect pic)
+        {
+            var talon = UIKit.Shape(rt, "Talon", info.x, info.y, info.width, info.height, new Rect(0, 0, info.width, info.height));
+            talon.raycastTarget = false;
+            float h1 = info.height * 0.32f;
+            bool speedUp = c.Mods.Contains(Mod.Vitesse) || c.DaySpeed > 0, seatsUp = c.Mods.Contains(Mod.Places) || c.DaySeats > 0;
+            SpeedRow(rt, talon, c.Speed, speedUp ? Reglages.Dore : TalonInk, info, new Rect(0, 4, info.width, h1 - 6));
+            talon.Line(new Vector2(info.width * 0.1f, h1), new Vector2(info.width * 0.9f, h1), 1.4f, new Color(0, 0, 0, 0.22f));
+            // les places : sur 1, 2 ou 3 colonnes
+            int n = Mathf.Max(0, c.Seats);
+            int cols = n <= 1 ? 1 : n <= 4 ? 2 : 3, rows = Mathf.Max(1, (n + cols - 1) / cols);
+            float areaY = h1 + 4, areaH = info.height - areaY - 4, areaW = info.width - 8;
+            float d = Mathf.Min(areaW / cols, areaH / rows) * 0.9f;
+            float x0 = 4 + (areaW - cols * (areaW / cols)) / 2;
+            bool pale = Choosing;
+            for (int i = 0; i < n; i++)
+            {
+                int cx = i % cols, cy = i / cols;
+                float px = info.x + x0 + cx * (areaW / cols) + (areaW / cols - d) / 2;
+                float py = info.y + areaY + cy * (areaH / rows) + (areaH / rows - d) / 2;
+                var node = UIKit.Place(UIKit.Node("Place " + (i + 1) + " de " + c.Name, rt), px, py, d, d);
+                var g = UIKit.Shape(node, "Rond", 0, 0, d, d, new Rect(0, 0, d, d));
+                g.raycastTarget = false;
+                var ink = seatsUp ? Reglages.Dore : TalonInk;
+                // un rond en pointillés (des petits arcs) et un « + » au milieu
+                const int dashes = 12;
+                for (int k = 0; k < dashes; k++)
+                {
+                    float a0 = k * Mathf.PI * 2 / dashes, a1 = a0 + Mathf.PI / dashes;
+                    var p0 = new Vector2(d / 2 + Mathf.Cos(a0) * (d / 2 - 2), d / 2 + Mathf.Sin(a0) * (d / 2 - 2));
+                    var p1 = new Vector2(d / 2 + Mathf.Cos(a1) * (d / 2 - 2), d / 2 + Mathf.Sin(a1) * (d / 2 - 2));
+                    g.Line(p0, p1, 2.2f, ink);
+                }
+                g.Line(new Vector2(d / 2, d * 0.28f), new Vector2(d / 2, d * 0.72f), 2.6f, ink);
+                g.Line(new Vector2(d * 0.28f, d / 2), new Vector2(d * 0.72f, d / 2), 2.6f, ink);
+                if (pale) Group(node.gameObject).alpha = 0.45f;
+                courSeats.Add((c, i, node));
+            }
+            SmokeClouds(rt, c.Smoke, pic);
+        }
+
+        // Le fond de la cour : un cadre de bois sombre, un sol pavé clair (des pavés arrondis en quinconce).
+        void IlCourFond(Transform room)
+        {
+            if (!(Ill && Reglages.DispositionC) || s == null || s.Phase == Phase.End) return;
+            if (ilMatinC) CasierLisiere();   // (le casier est dessiné après le sol : sa lisière d'abord)
+            var r = new Rect(IlHand.x - 10, IlHand.y - 8, IlHand.width + 20, IlHand.height + 16);
+            var node = UIKit.Place(UIKit.Node("Sol de la cour", room), r.x, r.y, r.width, r.height);
+            var g = UIKit.Shape(node, "Pavés", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
+            g.raycastTarget = false;
+            FrPill(g, 0, 0, r.width, r.height, 14, WoodDark, Ink, 2.5f);
+            FrPill(g, 8, 8, r.width - 16, r.height - 16, 10, EraTheme.Hex("#E4DACA"), EraTheme.Hex("#8A6A3A"), 1.5f);
+            var pave = EraTheme.Hex("#D3C7B3");
+            const float pw = 38, ph = 24, gap = 5;
+            int row = 0;
+            for (float y = 14; y + ph <= r.height - 12; y += ph + gap, row++)
+                for (float x = 12 + (row % 2 == 0 ? 0 : -pw / 2); x < r.width - 12; x += pw + gap)
+                {
+                    float x0 = Mathf.Max(12, x), x1 = Mathf.Min(r.width - 12, x + pw);
+                    if (x1 - x0 < 8) continue;
+                    FrPill(g, x0, y, x1 - x0, ph, 6, pave, Color.clear, 0);
+                }
         }
     }
 

@@ -795,6 +795,7 @@ namespace BureauCarbone
             IlDesk(room);
             // 29 nov. (Sophie) : quand des trajets sont posés, la montre est le bouton « Embarquer les passagers » (IlBoardAllButton)
             if (closed || !BoardWatch) Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
+            IlCourFond(room);   // 30 nov. (soir, disposition C) : le sol pavé de la cour, sous les billets (et sous le casier qui sort)
             if (closed) { IlCasierView(); IlClosedSign(); }
             else { IlSigns(sel); IlShelfView(); IlBoardAllButton(); }   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
             IlCarnetView(room);   // 30 nov. (soir, disposition C) : le carnet ouvre la feuille de route

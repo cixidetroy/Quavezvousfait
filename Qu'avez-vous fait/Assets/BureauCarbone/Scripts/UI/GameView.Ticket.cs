@@ -23,6 +23,7 @@ namespace BureauCarbone
         void TicketStats(RectTransform rt, Card c, Rect info, Rect pic, float w)
         {
             CostCoin(rt, c.Cost, c.Mods.Contains(Mod.Cout), w);
+            if (ticketCour) { TicketStatsCour(rt, c, info, pic); return; }   // 30 nov. (soir, disposition C) : les billets de la cour
             if (!Reglages.TalonCases) { TicketStatsOld(rt, c, info, pic, w); return; }
             var talon = UIKit.Shape(rt, "Talon", info.x, info.y, info.width, info.height, new Rect(0, 0, info.width, info.height));
             talon.raycastTarget = false;
