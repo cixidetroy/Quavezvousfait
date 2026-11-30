@@ -26,7 +26,7 @@ namespace BureauCarbone
         public const string B13 = "Le vendredi, la boutique : une carte spéciale, une amélioration de billet, ou le ramoneur pour effacer de la Suie.";
         // les mots des bulles et du menu
         public const string Suivant = "Suivant";
-        public const string Passer = "Passer le tutoriel";
+        public const string Passer = "Passer le tutoriel";   // (pour cette partie ; « Tutoriel : désactivé » dans le menu pause le coupe pour de bon)
         public const string Compris = "Compris";
         // le menu pause (Échap)
         public const string Pause = "Pause";
@@ -83,7 +83,7 @@ namespace BureauCarbone
 
         // pour les captures (tests) : la bulle montrée, et « passer à la suivante » ; Forcer : le tutoriel même en mode Instant
         public int TutoBubble => tutoShown;
-        public void TutoForceNext() { if (tutoShown <= 0) return; if (tutoShown <= 8) tutoStep = tutoShown == 4 && tutoAfterMorning ? 9 : tutoShown + 1; else tutoSeen.Add(tutoShown); if (tutoStep == 9) TutoEnabled = false; TutoClear(); }
+        public void TutoForceNext() { if (tutoShown <= 0) return; if (tutoShown <= 8) tutoStep = tutoShown == 4 && tutoAfterMorning ? 9 : tutoShown + 1; else tutoSeen.Add(tutoShown); TutoClear(); }
         public static bool TutoInTests;
         public void TutoRestartForTest() { TutoEnabled = true; TutoBegin(); }
 
@@ -92,7 +92,7 @@ namespace BureauCarbone
         void TutoStop(bool forever)
         {
             if (forever) TutoEnabled = false;
-            tutoStep = -1; tutoGame = forever ? null : tutoGame;
+            tutoStep = -1; tutoGame = null;   // plus aucune bulle dans cette partie
             TutoClear();
         }
 
@@ -119,7 +119,7 @@ namespace BureauCarbone
             // une bulle montrée : le geste est-il fait ?
             if (tutoShown > 0)
             {
-                if (TutoDone(tutoShown)) { if (tutoShown <= 8) tutoStep = tutoShown == 4 && tutoAfterMorning ? 9 : tutoShown + 1; else tutoSeen.Add(tutoShown); TutoClear(); if (tutoStep == 9 && !tutoMorningLater) { TutoEnabled = false; } }
+                if (TutoDone(tutoShown)) { if (tutoShown <= 8) tutoStep = tutoShown == 4 && tutoAfterMorning ? 9 : tutoShown + 1; else tutoSeen.Add(tutoShown); TutoClear(); /* 30 nov. (Sophie) : le tutoriel revient à chaque partie ; seul le menu pause le coupe */ }
                 else if (!TutoStillThere(tutoShown)) TutoClear();   // l'écran a changé : la bulle reviendra
                 return;
             }
@@ -305,7 +305,7 @@ namespace BureauCarbone
             skip.raycastTarget = true;
             float sw = UIKit.TextWidth(TutoTextes.Passer, Hand, 21);
             UIKit.Place(UIKit.Rect(letter, "Souligné", new Color(LetterInk.r, LetterInk.g, LetterInk.b, 0.6f)).rectTransform, 20, lh - 15, sw, 1.2f);
-            Pointer.On(skip.gameObject).Click = _ => TutoStop(true);
+            Pointer.On(skip.gameObject).Click = _ => TutoStop(false);   // cette partie seulement ; le menu pause le coupe pour de bon
             if (!gesture)
             {
                 string nx = k >= 9 ? TutoTextes.Compris : TutoTextes.Suivant;
