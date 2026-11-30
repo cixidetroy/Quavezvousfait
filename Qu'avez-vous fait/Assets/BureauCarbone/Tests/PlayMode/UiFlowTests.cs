@@ -119,8 +119,12 @@ namespace BureauCarbone.Tests
                 if (s.Composing) { DayFlow.AutoCompose(s); v.Refresh(); }
                 for (int f = 0; f < 5; f++) yield return null;
                 Assert.IsNotNull(v.FindByName("Semainier"), name + " : le semainier");
-                Assert.IsNotNull(v.FindByName("Vue"), name + " : la vue, dans la vitrine");
-                Assert.IsNotNull(v.FindByName("Cadre de la fenêtre"), name + " : la vitrine");
+                // 30 nov. (Gabriel, « la cour ») : la vitrine n'est plus à l'écran (Sophie : sa place est « à voir »)
+                if (!Reglages.Cour)
+                {
+                    Assert.IsNotNull(v.FindByName("Vue"), name + " : la vue, dans la vitrine");
+                    Assert.IsNotNull(v.FindByName("Cadre de la fenêtre"), name + " : la vitrine");
+                }
                 Assert.IsTrue(s.Waiting.Count == 0 || v.FindByName("Bordereau de " + s.Waiting[0].Who) != null, name + " : les bordereaux");
                 Shot("1960-" + name + "-2-guichet");
                 PlayDay(v, s);

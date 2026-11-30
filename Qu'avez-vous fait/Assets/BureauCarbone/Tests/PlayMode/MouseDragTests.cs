@@ -255,6 +255,7 @@ namespace BureauCarbone.Tests
             var v = ctl.View;
             v.Choose("1840", null);
             v.StartGame();
+            v.ForceTiroir(true);   // 30 nov. : le tiroir de Gabriel ouvert (la souris simulée ne s'approche pas peu à peu)
             UiFlowTests.SkipMonday(v);   // 28 nov. (soir) : le lundi des achats
             yield return null;
             var s = v.State;
@@ -291,6 +292,7 @@ namespace BureauCarbone.Tests
             for (int i = 0; i < 3; i++) yield return null;
 
             // 1. glisser le ticket : son véhicule part, lâché sur la ville du voyageur
+            for (float tw = Time.unscaledTime; Time.unscaledTime - tw < 1.5f;) yield return null;   // 30 nov. : les tickets sortent du tiroir
             yield return Drag(GameView.ScreenCenter(v.FindByName("Carte Cavalier")), v.MapToScreen(MapView.City(s.Era, t.Ville) + new Vector2(6, 4)), "glisser-vehicule");
             Assert.AreEqual(1, s.Routes.Count, "le trajet est posé");
             var dragged = s.Routes[0].Legs.Select(l => l.Edge.cle).ToList();
