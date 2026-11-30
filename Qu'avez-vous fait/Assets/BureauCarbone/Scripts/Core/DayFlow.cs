@@ -549,6 +549,9 @@ namespace BureauCarbone
                 // le billet est encaissé une seule fois, au premier départ (pas à la correspondance)
                 // 30 nov. (paiement le matin) : le billet n'est plus encaissé au départ, mais à l'arrivée ; les frais ont été payés le matin
                 int tickets = ReglageMain.PaiementLeMatin ? 0 : r.Pax.Where(p => !p.TicketPaid).Sum(p => p.Cas.billet);
+                // 30 nov. (soir) : ce que les billets rapporteront (encaissés maintenant, ou à l'arrivée) : pour le signal « international
+                // rentable » de Commercer, qui ne s'allumait plus jamais depuis le paiement le matin (tickets = 0)
+                int billetsDus = r.Pax.Where(p => !p.TicketPaid).Sum(p => p.Cas.billet);
                 if (!ReglageMain.PaiementLeMatin) foreach (var p in r.Pax) p.TicketPaid = true;
                 var cards = r.Legs.Select(l => l.Card).Where(c => c != null).Distinct().ToList();
                 int frais = ReglageMain.PaiementLeMatin ? cards.Where(c => !c.Prepaid).Sum(c => c.Cost) : r.Cost;
@@ -581,7 +584,7 @@ namespace BureauCarbone
                     if (suie > 0) s.Smoke[l.From] = (s.Smoke.TryGetValue(l.From, out var n) ? n : 0) + suie;
                     routeSuie += suie;
                 }
-                Futures.Departed(s, r, routeSuie, tickets);
+                Futures.Departed(s, r, routeSuie, billetsDus);
                 foreach (var p in r.Pax)
                 {
                     var legs = r.Legs.Take(RouteBuilder.Stop(r, p)).ToList();

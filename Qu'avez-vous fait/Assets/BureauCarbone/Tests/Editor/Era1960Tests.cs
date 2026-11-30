@@ -262,6 +262,27 @@ namespace BureauCarbone.Tests
             Assert.IsNotNull(x);
         }
 
+        // 30 nov. (soir) : avec le paiement le matin, le billet s'encaisse à l'arrivée ; le signal « international rentable »
+        // (Commercer) regardait les billets encaissés au départ (0) et ne s'allumait plus jamais.
+        [Test]
+        public void ProfitableInternationalTripSignalsCommercer()
+        {
+            var d = Data();
+            var c = New(d, "etranger");
+            c.Money = 100;
+            var edge = c.Era.troncons.First(e => e.Touche("bru") && e.lundi == 0 && e.lundiAchat == 0 && e.type != "air"
+                && c.Era.Ville(e.a == "bru" ? e.b : e.a)?.etranger == true && c.Era.transports.Any(t => t.type == e.type));
+            string city = edge.a == "bru" ? edge.b : edge.a;
+            var card = Give(c, c.Era.transports.Where(t => t.type == edge.type).OrderBy(t => t.cout).First().cle);
+            Assert.IsTrue(RouteBuilder.Place(c, card, edge).Ok);
+            // un billet qui rapporte plus que le trajet ne coûte (une copie du dossier, pour ne pas dépendre des prix du moment)
+            var cas = UnityEngine.JsonUtility.FromJson<CasData>(UnityEngine.JsonUtility.ToJson(c.Era.cas.First(k => k.ville == city)));
+            cas.billet = card.Cost + 5;
+            c.Routes[0].Pax.Add(new Traveler { Uid = c.NextUid(), Cas = cas, Delai = 99, Arrived = c.Day });
+            DayFlow.Evening(c);
+            CollectionAssert.Contains(c.SignalWeeks.Keys, "Commercer");
+        }
+
         [Test]
         public void LiegeCorridorHasOneSharedResolution()
         {
