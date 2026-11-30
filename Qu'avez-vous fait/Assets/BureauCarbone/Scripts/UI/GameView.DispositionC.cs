@@ -126,7 +126,8 @@ namespace BureauCarbone
         void IlCasierColonne()
         {
             if (!(Ill && Reglages.DispositionC && Choosing)) return;
-            var rows = CasierRows();
+            // (30 nov. soir, Sophie : « quand un trajet n'est plus dispo, il n'apparaît plus, plutôt qu'avec une coche »)
+            var rows = CasierRows().Where(r => r.Free > 0).ToList();
             int n = Mathf.Max(1, rows.Count);
             float k = CasierK(rows.Count);
             float tw = TicketW * k, th = TicketH * k, talon = tw * CasierTalon;
@@ -167,6 +168,29 @@ namespace BureauCarbone
                     if (!ChoosingNow) return;
                     pickFrom[card] = LocalOf(rail);
                     Apply(Sons.SiOk(DayFlow.TakeInHand(s, card), Son.TicketPrend));
+                };
+                // 1. (30 nov. soir, Sophie : « on peut cliquer dessus ou les glisser ») : glissé jusqu'à la cour, il y entre
+                var p = Pointer.On(rail.gameObject);
+                var railRt = rail;
+                p.Begin = e =>
+                {
+                    if (!ChoosingNow || ghost != null) return;
+                    hv.hold = true;
+                    dragSource = Dim(railRt.gameObject);
+                    ghost = Vignette(card);
+                    ghostOffset = Vector2.zero;
+                    MoveGhost(e);
+                };
+                p.Move = e => { if (ghost != null) MoveGhost(e); };
+                p.End = e =>
+                {
+                    if (ghost == null) return;
+                    hv.hold = false;
+                    var at = StageXY(e.position);
+                    EndDrag();
+                    var cour = new Rect(IlHand.x + ilGlisse - 20, IlHand.y - 20, IlHand.width + 40, IlHand.height + 80);
+                    if (ChoosingNow && cour.Contains(at)) { pickFrom[card] = LocalOf(railRt); Apply(Sons.SiOk(DayFlow.TakeInHand(s, card), Son.TicketPrend)); }
+                    else RenderAll();
                 };
             }
         }
@@ -359,7 +383,7 @@ namespace BureauCarbone
             pg.Disc(new Vector2(pd / 2, pd / 2), pd / 2 - 1, EraTheme.Hex("#C0281F"), Ink, 1.5f);
             pg.raycastTarget = false;
             UIKit.LabelAt(pas, n.ToString(), Title, 20, Cream, 0, 0, pd, pd, TextAnchor.MiddleCenter).raycastTarget = false;
-            hv.tip = Tip(btn, "Les renvoyés du jour : changer d’avis", bw / 2, -4, Ink, true).gameObject;
+            hv.tip = Tip(btn, "Revoir les personnes renvoyées", bw / 2, -4, Ink, true).gameObject;
             hv.onClick = () => { montreOuverte = !montreOuverte; RenderAll(); };
             if (!montreOuverte) return;
             // la rangée des portraits, au-dessus de la montre
@@ -456,7 +480,7 @@ namespace BureauCarbone
                 int cx = i % cols, cy = i / cols;
                 float px = info.x + x0 + cx * (areaW / cols) + (areaW / cols - d) / 2;
                 float py = info.y + areaY + cy * (areaH / rows) + (areaH / rows - d) / 2;
-                var node = UIKit.Place(UIKit.Node(SeatName(c, i), rt), px, py, d, d);
+                var node = PlaceC(UIKit.Node(SeatName(c, i), rt), px, py, d, d);   // (il grossit depuis son centre)
                 var g = UIKit.Shape(node, "Rond", 0, 0, d, d, new Rect(0, 0, d, d));
                 g.raycastTarget = false;
                 var ink = seatsUp ? Reglages.Dore : TalonInk;
@@ -591,7 +615,7 @@ namespace BureauCarbone
                 float d = node.rect.width;
                 UIKit.Stretch(UIKit.Rect(node, "Zone", Color.clear, true).rectTransform);
                 var hv = Hover.On(node);
-                hv.scale = 1.15f;
+                hv.scale = tutoShown == 14 ? 1f : 1.15f;   // (30 nov. soir : pendant la bulle du tutoriel, il ne bouge pas : le cadre jaune reste juste)
                 var rr = r;
                 if (seat < riders.Count)
                 {

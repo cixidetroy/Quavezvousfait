@@ -56,6 +56,36 @@ namespace BureauCarbone.Tests
 
         // 30 nov. (soir, disposition C, Sophie : « il faudrait pouvoir drag and drop dans les + ») : on glisse la fiche d'un
         // voyageur sur le billet posé dans la cour (sur ses « + ») : il monte dans ce véhicule.
+        // 30 nov. (soir, disposition C, Sophie : « on peut cliquer dessus ou les glisser ») : un billet du casier glissé jusqu'à la
+        // cour entre dans la main.
+        [UnityTest]
+        public IEnumerator DraggingACasierTicketIntoTheCourTakesIt()
+        {
+            Assume.That(Reglages.DispositionC, "la disposition C");
+            foreach (var c0 in Object.FindObjectsByType<GameController>(FindObjectsSortMode.None)) Object.Destroy(c0.gameObject);
+            foreach (var es in Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None)) Object.Destroy(es.gameObject);
+            yield return null;
+            var ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            UiFlowTests.SkipMonday(v);
+            var s = v.State;
+            Assume.That(v.ComposingHand, "le matin : on compose sa main");
+            for (int i = 0; i < 6; i++) yield return null;
+            var card = s.Available.First(c => c.Kind == CardKind.Transport);
+            var cell = v.FindByName("Case " + card.Name);
+            Assert.IsNotNull(cell, "la case du casier");
+            int before = s.Hand.Count;
+            var cour = v.FindByName("Sol de la cour");
+            Assert.IsNotNull(cour, "la cour");
+            yield return Drag(GameView.ScreenCenter(cell), GameView.ScreenCenter(cour), "glisser-billet-casier");
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.AreEqual(before + 1, s.Hand.Count, "glissé dans la cour : le billet entre dans la main");
+        }
+
         [UnityTest]
         public IEnumerator DraggingASlipOntoACourTicketBoards()
         {

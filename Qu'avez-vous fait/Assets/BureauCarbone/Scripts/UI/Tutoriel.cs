@@ -528,8 +528,8 @@ namespace BureauCarbone
             switch (k)
             {
                 case 3: return new Rect(IlMap.xMax + ilGlisse - w - 24, IlMap.y + 24, w, h);   // sur la carte (voilée, glissée le matin), loin du casier
-                case 5: return new Rect(SW - w - 24, SH - h - 24, w, h);            // en bas à droite (30 nov. soir, Sophie)
-                case 14: return new Rect(IlMap.x + 24, IlMap.y + 24, w, h);   // (30 nov. soir : plus par-dessus les personnages)
+                case 5: return new Rect(SW - w - 24, SH - h - 110, w, h);           // en bas à droite, un peu plus haut (30 nov. soir, Sophie)
+                case 14: return new Rect(SW - w - 24, SH - h - 110, w, h);   // (30 nov. soir, Sophie : au même endroit que la bulle 5)
             }
             return null;
         }
