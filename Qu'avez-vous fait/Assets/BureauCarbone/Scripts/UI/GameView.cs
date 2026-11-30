@@ -139,6 +139,7 @@ namespace BureauCarbone
         public void ShowTitle()
         {
             s = null;
+            Sons.Musique();   // 30 nov. : la valse revient à l'accueil
             SetTheme("1840");
             stageBg.color = TitleScreen.Paper;
             TitleScreen.Build(board, SW, () =>
@@ -439,6 +440,7 @@ namespace BureauCarbone
         {
             SetTheme(s.Era.id);
             MelissaArt.SetIllustre(s.Era.id, WorldFolder());   // 30 nov. : les images de l'époque (et du monde) illustrée
+            Sons.Musique(s.Era.id);   // 30 nov. : la musique de l'époque (1960 : la sienne)
             stageBg.color = th.Screen;
             Background();
             // la carte dessinée par Melissa est celle de 1840, repeinte aux couleurs de l'époque (terre papier, mer grise) ;

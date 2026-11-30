@@ -143,13 +143,16 @@ namespace BureauCarbone
             frameClic = -1;
         }
 
-        // La musique de fond : la valse, en boucle, dès l'écran titre.
-        public static void Musique()
+        // La musique de fond, en boucle : la valse dès l'écran titre et en 1840 ; 30 nov. (Sophie) : en 1960,
+        // « A Conversation with Saul » (musique_1960, copie de Assets/musiques). Elle change avec l'époque de la partie.
+        public static void Musique(string epoque = null)
         {
             if (!Actif) return;
             Prepare();
-            if (musique.isPlaying) return;
-            musique.clip = Clip("musique_valse");
+            string nom = epoque == "1960" && Clip("musique_1960") != null ? "musique_1960" : "musique_valse";
+            if (musique.isPlaying && musique.clip != null && musique.clip == Clip(nom)) return;
+            musique.Stop();
+            musique.clip = Clip(nom);
             if (musique.clip == null) return;
             musique.volume = Reglages.SonGeneral * Reglages.SonMusique;
             musique.mute = muet;
