@@ -15,8 +15,12 @@ namespace BureauCarbone
         bool Ill => s != null && Reglages.EstIllustre(s.Era);   // 30 nov. : 1840, et 1960 (Reglages.Ecran1960Illustre)
 
         // ---- les places de l'écran illustré (scène 1600 x 900), mesurées en % sur montage-1840-final-v2.png (28 nov. (écran final))
-        static readonly Rect IlMap0 = new Rect(328, 104, 947, 523);     // la carte : 20,5–79,7 % ; 11,5–69,7 %
-        static readonly Rect IlHand0 = new Rect(1291, 99, 293, 575);    // les tickets : 80,7–99 %, à partir de y 11 %
+        static readonly Rect IlMapAvant = new Rect(328, 104, 947, 523);     // la carte : 20,5–79,7 % ; 11,5–69,7 %
+        static readonly Rect IlHandAvant = new Rect(1291, 99, 293, 575);    // les tickets : 80,7–99 %, à partir de y 11 %
+        // 30 nov. (soir, disposition C, Reglages.DispositionC) : fenêtre 21–235, carte 249–1196 (même taille), cour 1208–1590
+        const float IlDecalageC = 79;   // de combien la carte (et le comptoir sous elle) glisse vers la gauche
+        static Rect IlMap0 => Reglages.DispositionC ? new Rect(IlMapAvant.x - IlDecalageC, IlMapAvant.y, IlMapAvant.width, IlMapAvant.height) : IlMapAvant;
+        static Rect IlHand0 => Reglages.DispositionC ? new Rect(1208, 99, 382, 575) : IlHandAvant;
         // 30 nov. (Gabriel, disposition « la cour », Reglages.Cour) : la carte poussée à gauche (le casier du matin, à gauche,
         // passe dessus) ; les tickets choisis vont dans le tiroir du bord droit, qui s'ouvre par-dessus la cour ; entre la carte
         // et la lisière des tickets rangés, la cour : les véhicules, pendant qu'on fait monter les voyageurs
@@ -27,27 +31,31 @@ namespace BureauCarbone
         // le tiroir des billets est-il au bord gauche ?
         static bool HandLeft => IlHand.center.x < SW / 2;
         static readonly Rect IlPanel = new Rect(14, 404, 222, 224);     // (l'ancien panneau sous la fenêtre : plus affiché)
-        static readonly Rect IlWindow40 = new Rect(29, 92, 286, 363);     // la fenêtre : 1,8–19,7 % ; 10,2–50,6 %
+        static readonly Rect IlWindowAvant40 = new Rect(29, 92, 286, 363);     // la fenêtre : 1,8–19,7 % ; 10,2–50,6 %
+        // disposition C : 214 px de large (la largeur de la maquette), à ses proportions
+        static Rect IlWindow40 => Reglages.DispositionC ? new Rect(21, 92, 214, 363 * 214f / 286) : IlWindowAvant40;
         // 30 nov. (Sophie, 1960 : « la fenêtre est trop basse, et les panneaux aussi ») : la vitrine juste sous le ruban (y 150 en
         // 1920 × 1080), x 25–370, à ses proportions ; les pancartes dessous, 15 px d'écart, même largeur, au-dessus de la bande orange
-        static readonly Rect IlWindow60 = new Rect(21, 125, 288, 213);
+        static Rect IlWindow60 => Reglages.DispositionC ? new Rect(21, 125, 214, 213 * 214f / 288) : new Rect(21, 125, 288, 213);
         static Rect IlWindow => MelissaArt.Moderne ? IlWindow60 : IlWindow40;
-        static readonly Rect IlWall0 = new Rect(325, 635, 957, 175);    // le mur du hall : 20,3–80,1 % ; 70,6–90 %
+        static Rect IlWall0 => new Rect(325 - (Reglages.DispositionC ? IlDecalageC : 0), 635, 957, 175);    // le mur du hall : 20,3–80,1 % ; 70,6–90 %
         // 30 nov. (soir, Gabriel : « le fond bugue depuis que la carte est à gauche ») : le mur du hall suit la carte (le haut crème
         // du mur reste caché derrière elle au lieu de dépasser à sa droite)
         static Rect IlWall => Reglages.Cour ? new Rect(IlMap.x - 3, IlWall0.y, IlMap.width + 6, IlWall0.height) : IlWall0;
         const float IlCounterTop = 783;                                 // le haut du comptoir, toute la largeur : y 87 %
         const float IlDeskLine = 842;                                   // la ligne où les objets sont posés : y 93,5 %
-        static readonly Rect IlCounter = new Rect(325, 612, 957, 288);  // la zone des voyageurs (du haut des bustes au bas)
+        static Rect IlCounter => new Rect(325 - (Reglages.DispositionC ? IlDecalageC : 0), 612, 957, 288);  // la zone des voyageurs (du haut des bustes au bas)
         static readonly Rect IlTitle = new Rect(11, 4, 288, 95), IlYear0 = new Rect(179, 82, 132, 62);
         // 30 nov. (soir, disposition « la cour ») : sans le titre, le ruban de l'année monte dans le coin en haut à gauche
         static Rect IlYear => Reglages.Cour ? new Rect(20, 24, 150, 66) : IlYear0;
         static readonly Rect IlWeeks = new Rect(363, 21, 863, 82);      // le semainier : 22,7–76,6 % ; 2,3–11,4 %
         static readonly Rect IlMoney = new Rect(1277, 21, 144, 41), IlSoot = new Rect(1435, 21, 144, 41);   // x 79,8 % et 89,7 %, l 9 %
-        static readonly Rect IlBenchSign40 = new Rect(24, 535, 277, 0), IlOustSign40 = new Rect(43, 651, 239, 0); // h : selon l'image
+        static readonly Rect IlBenchSign40 = new Rect(24, 535, 277, 0), IlOustSignAvant40 = new Rect(43, 651, 239, 0); // h : selon l'image
+        // disposition C : la pancarte tient sous la fenêtre plus étroite (elle ne mord pas sur la carte)
+        static Rect IlOustSign40 => Reglages.DispositionC ? new Rect(21, 651, 214, 0) : IlOustSignAvant40;
         static Rect IlBenchSign => MelissaArt.Moderne ? new Rect(21, 351, 288, 0) : IlBenchSign40;
         // 30 nov. : avec la cour, la carte va jusqu'au bord gauche ; en 1960 et 2020 la pancarte se posait dessus : elle descend comme en 1840
-        static Rect IlOustSign => MelissaArt.Moderne && !Reglages.Cour ? new Rect(21, 464, 288, 0) : IlOustSign40;
+        static Rect IlOustSign => MelissaArt.Moderne && !Reglages.Cour && !Reglages.DispositionC ? new Rect(21, 464, 288, 0) : IlOustSign40;
         static readonly Rect IlDraw = new Rect(1357, 681, 192, 110);    // la pioche : x 84,8 %, y 75,7 %, l 12 %
         const float IlTicketGap = 5;                                    // 0,6 % entre deux tickets
         const float IlTicketFrame = 12;                                 // le cadre jaune dépasse de 12 px de chaque côté
@@ -665,7 +673,8 @@ namespace BureauCarbone
         // ---- le comptoir (bloc 2 de l'écran final) : les voyageurs en buste devant le mur du hall, le bas caché par le comptoir ;
         // leurs bordereaux posés sur le comptoir, dessous. De gauche à droite sur le comptoir : la montre, l'encrier (le registre),
         // les bordereaux, la tasse et le bouton « Finir la journée ».
-        static readonly float[] IlPlaceX = { 482, 696, 912, 1126 };     // les 4 places : 30,1 / 43,5 / 57 / 70,4 %
+        static readonly float[] IlPlaceXAvant = { 482, 696, 912, 1126 };     // les 4 places : 30,1 / 43,5 / 57 / 70,4 %
+        static float[] IlPlaceX => Reglages.DispositionC ? IlPlaceXAvant.Select(x => x - IlDecalageC).ToArray() : IlPlaceXAvant;
         const float IlBustH = 198, IlBustW = 200;                       // bustes de 22 % de haut
         const float IlSlipW = 192;                                      // bordereaux de 12 % de large
         static readonly Rect IlWatch = new Rect(43, 747, 100, 95);      // la montre (décor), posée sur la ligne du comptoir
@@ -788,6 +797,7 @@ namespace BureauCarbone
             if (closed || !BoardWatch) Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
             if (closed) { IlCasierView(); IlClosedSign(); }
             else { IlSigns(sel); IlShelfView(); IlBoardAllButton(); }   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
+            IlCarnetView(room);   // 30 nov. (soir, disposition C) : le carnet ouvre la feuille de route
             if (n == 0)
             {
                 if (s.Phase == Phase.Day && !letterOpen && !closed)

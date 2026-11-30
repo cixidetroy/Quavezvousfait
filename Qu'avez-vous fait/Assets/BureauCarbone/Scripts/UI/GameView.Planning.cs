@@ -72,6 +72,8 @@ namespace BureauCarbone
             var zone = UIKit.Rect(root, "Zone de la feuille de route", Color.clear, true);
             UIKit.Stretch(zone.rectTransform);
             zone.transform.SetAsFirstSibling();
+            // 30 nov. (soir, disposition C) : la feuille de route s'ouvre par le carnet, et seulement par lui
+            if (Ill && Reglages.DispositionC) return;
             Pointer.On(zone.gameObject).Click = _ => OpenRoadSheet();
         }
 

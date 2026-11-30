@@ -255,19 +255,25 @@ namespace BureauCarbone
 
         // ---- le tiroir des billets (30 nov., Gabriel) : en 1840 illustré, les tickets se rangent contre le bord droit
 
-        // RÉGLAGE : false pour revenir à la colonne de tickets toujours ouverte
-        public static bool Tiroir = true;
+        // ---- 30 nov. (soir, Sophie, « le casier à droite, la cour en billets », disposition C) : la fenêtre revient à gauche (plus
+        // étroite, 214 px), la carte garde sa taille (947 × 523) et se pose juste à côté, la colonne des billets devient la cour
+        // (382 px) ; le casier du matin se range au bord droit. Les réglages de Gabriel (Tiroir, Cour, CasierTiroir) restent dans le
+        // code, éteints. RÉGLAGE : false, la disposition d'avant (carte au milieu, colonne de tickets à droite)
+        public static bool DispositionC = true;
+
+        // RÉGLAGE : false pour revenir à la colonne de tickets toujours ouverte (30 nov. soir : éteint par la disposition C)
+        public static bool Tiroir = false;
         // RÉGLAGE (30 nov., Gabriel) : la disposition « la cour » : le tiroir des billets au bord GAUCHE, la carte poussée à
         // gauche (les tickets ouverts passent dessus), et à droite de la carte « la cour », un véhicule par trajet posé.
         // false : la disposition d'avant (carte au milieu, tickets à droite).
-        public static bool Cour = true;
+        public static bool Cour = false;   // (30 nov. soir : éteint par la disposition C)
         // RÉGLAGE : ce qu'on voit encore d'un ticket rangé, en pixels, au bord droit de l'écran
         public const float TiroirLisiere = 46f;
         // RÉGLAGE (30 nov. soir, Gabriel : « trop sensible ») : rangé, le tiroir ne s'ouvre que quand la souris est SUR la lisière
         // des tickets ; à tant de pixels avant, ils se penchent seulement un peu vers elle
         public const float TiroirApproche = 50f;
         // RÉGLAGE (30 nov. soir, Gabriel) : le casier du matin se range contre le bord gauche comme les tickets (false : toujours ouvert)
-        public static bool CasierTiroir = true;
+        public static bool CasierTiroir = false;   // (30 nov. soir : éteint par la disposition C)
         // RÉGLAGE (30 nov. soir, Gabriel) : rangé, le casier brille d'un halo doré qui palpite (force 0 à 1 ; 0 : pas de halo)
         public const float CasierLueur = 1f;
         // RÉGLAGE (30 nov. soir, Gabriel : « qu'il rentre dès que la souris n'est plus dessus ») : ouvert, le casier reste sorti tant
