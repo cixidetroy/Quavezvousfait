@@ -12,6 +12,7 @@ namespace BureauCarbone
         public const string B1 = "Vous tenez l’agence de voyages Vandermeulen. Bientôt, les voyageurs vont se presser au guichet.";
         public const string B2 = "Ici, vous voyez qui va venir aujourd’hui. Cliquez sur une fiche pour lire sa lettre.";
         public const string B3 = "Choisissez les billets que vous mettrez en vente aujourd’hui : cliquez dessus.";
+        public const string B3Ouvrir = "Passez la souris sur le casier, au bord droit, pour l’ouvrir.";   // 30 nov. (soir, disposition C : le tiroir du casier)
         public const string B4 = "Quand votre choix est fait, ouvrez le guichet ici.";
         // (le geste réel du jeu : on choisit le voyageur, on soulève un billet, on clique sa ville ; il monte tout seul)
         // 30 nov. (Sophie : « le mode d'emploi est encore bizarre ») : les gestes de l'écran de Gabriel (tiroir des billets, cour)
@@ -84,7 +85,7 @@ namespace BureauCarbone
         int tutoWaiting = -1, tutoBench = -1, tutoLetters, tutoHand;
         Traveler tutoSel;
         bool tutoForcedCasier, tutoForcedMain;
-        bool tuto5Sel;   // bulle 5 : un ticket est pris (la lettre dit alors de cliquer une ville)
+        bool tuto5Sel, tuto3Open;   // bulle 5 : un ticket est pris (la lettre dit alors de cliquer une ville)
         // le casier et les tickets sont bien sortis (les tiroirs de Gabriel), pour que la bulle les entoure à leur place
         bool CasierSorti => !(Ill && Reglages.CasierTiroir) || (casierEtat.ouvert && Mathf.Abs(casierEtat.x) < 4);
         bool MainSortie => !TiroirActif || (tiroirOuvert && rails.All(r => Mathf.Abs(r.x) < 4));   // le tutoriel a sorti le casier ou les tickets (il les rend à la souris ensuite)   // le voyageur choisi quand la bulle a été dessinée (bulles 7 et 14 : le voile suit le voyageur cliqué)
@@ -144,6 +145,8 @@ namespace BureauCarbone
             }
             if (tutoLayer != null) tutoLayer.SetAsLastSibling();
             // 30 nov. (soir) : bulle 5, un ticket pris ou reposé : la lettre change (« cliquez sur une ville »)
+            // (disposition C) bulle 3 : le tiroir du casier s'ouvre ou se range : le trou du voile le suit
+            if (CasierTiroirC.Ouvert != tuto3Open) { tuto3Open = CasierTiroirC.Ouvert; if (tutoShown == 3) TutoClear(); }
             bool sel5 = selCard != null || armed != null;
             if (sel5 != tuto5Sel) { tuto5Sel = sel5; if (tutoShown == 5) TutoClear(); }
             // 30 nov. (les tiroirs de Gabriel) : le tutoriel sort lui-même le casier et les tickets qu'il montre
@@ -225,7 +228,7 @@ namespace BureauCarbone
             {
                 case 1: return null;
                 case 2: return TutoFind("Bordereau de ") ?? new Rect(IlCounter.x, SH - 200, IlCounter.width, 190);
-                case 3: return Ill && Reglages.DispositionC ? new Rect(SW - ilLisiereC, CasierHaut, ilLisiereC, CasierBas - CasierHaut) : TutoFind("Casier à billets");
+                case 3: return Ill && Reglages.DispositionC ? (CasierTiroirC.Ouvert ? ilCasierOuvert : ilCasierTalons) : TutoFind("Casier à billets");
                 case 4: return TutoFind("Ouvrir le guichet") ?? IlEndButton;
                 case 5: return Union(IlMap, IlHand, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 6: return IlWeeks;
@@ -243,7 +246,7 @@ namespace BureauCarbone
 
         string TutoText(int k) => k switch
         {
-            1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => TutoTextes.B3, 4 => TutoTextes.B4, 5 => tuto5Sel ? TutoTextes.B5Suite : TutoTextes.B5, 6 => TutoTextes.B6,
+            1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => Ill && Reglages.DispositionC && !CasierTiroirC.Ouvert ? TutoTextes.B3Ouvrir : TutoTextes.B3, 4 => TutoTextes.B4, 5 => tuto5Sel ? TutoTextes.B5Suite : TutoTextes.B5, 6 => TutoTextes.B6,
             7 => TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
         };
 

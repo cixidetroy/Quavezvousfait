@@ -60,21 +60,48 @@ namespace BureauCarbone
         float CasierK(int n) => Mathf.Min(CasierKMax, (CasierBas - CasierHaut - CasierEcart * (n - 1)) / (Mathf.Max(1, n) * TicketH));
         void CasierLisiere() { ilLisiereC = TicketW * CasierK(CasierRows().Count) * CasierTalon + 14; }
 
+        // 30 nov. (soir, Sophie : « qu'un hover ouvre tous les transports, comme un tiroir, avec un truc pour les enlever » ; ouvert
+        // par-dessus la cour) : le casier est un seul tiroir rangé au bord droit (on voit les talons) ; la souris sur les talons
+        // l'ouvre en entier ; un clic sur un billet l'envoie dans la cour ; l'onglet « ranger » le referme, et il se range seul quand
+        // la main est complète. Dessiné à la fin du rendu de la main, pour passer devant la cour.
+        static Rect ilCasierOuvert, ilCasierTalons;   // (pixels de la scène) le tiroir ouvert, et la bande des talons rangés
+
+        // Le texte sous la cour (le casier lui-même est dessiné avec la main : IlCasierTiroirC).
         void IlCasierDroite()
         {
+            int chosen = s.Hand.Count;
+            // (30 nov. soir, Sophie : « trop bas ») : juste sous le dernier billet ou la dernière place de la cour
+            int slots = Mathf.Max(1, s.HandTarget);
+            float kk = Mathf.Min(IlHand.width / TicketW, (HandBottom - HandY - IlTicketGap * (slots - 1)) / (slots * TicketH));
+            float under = HandY + slots * TicketH * kk + (slots - 1) * IlTicketGap + 6;
+            UIKit.LabelAt(room, "Choisis tes billets dans le casier → " + chosen + " / " + s.HandTarget, Title, 28, Ink,
+                IlHand.x, Mathf.Min(under, IlHand.yMax - 34), IlHand.width, 34, TextAnchor.MiddleCenter).raycastTarget = false;
+        }
+
+        void IlCasierTiroirC()
+        {
+            if (!(Ill && Reglages.DispositionC && Choosing)) return;
             var rows = CasierRows();
             int n = Mathf.Max(1, rows.Count);
-            float k = Mathf.Min(CasierKMax, (CasierBas - CasierHaut - CasierEcart * (n - 1)) / (n * TicketH));
+            float k = CasierK(rows.Count);
             float tw = TicketW * k, th = TicketH * k, talon = tw * CasierTalon;
+            float xOut = SW - tw - 12;
             ilLisiereC = talon + 14;
+            ilCasierOuvert = new Rect(xOut - 8, CasierHaut - 8, tw + 20, n * (th + CasierEcart) + 60);
+            ilCasierTalons = new Rect(SW - talon, CasierHaut, talon, n * (th + CasierEcart));
             bool full = s.Hand.Count >= s.HandTarget;
-            var col = UIKit.Stretch(UIKit.Node("Casier à billets", room));
+            var drawer = UIKit.Stretch(UIKit.Node("Casier à billets", hand));
+            // le fond du tiroir ouvert (bois), qui glisse avec les billets
+            var fond = UIKit.Shape(drawer, "Bois du tiroir", ilCasierOuvert.x, ilCasierOuvert.y, ilCasierOuvert.width, ilCasierOuvert.height,
+                new Rect(0, 0, ilCasierOuvert.width, ilCasierOuvert.height));
+            FrPill(fond, 0, 0, ilCasierOuvert.width, ilCasierOuvert.height, 12, WoodDark, Ink, 2.5f);
+            fond.raycastTarget = true;   // ouvert, il cache la cour (et ses clics)
             for (int i = 0; i < rows.Count; i++)
             {
                 var row = rows[i];
                 var c0 = row.Cards.FirstOrDefault(c => !s.Hand.Contains(c) && !s.IsAway(c)) ?? row.Cards[0];
-                float y = CasierHaut + i * (th + CasierEcart), xOut = SW - tw - 12;
-                var rail = UIKit.Place(UIKit.Node("Case " + c0.Name, col), xOut, y, tw, th);
+                float y = CasierHaut + i * (th + CasierEcart);
+                var rail = UIKit.Place(UIKit.Node("Case " + c0.Name, drawer), xOut, y, tw, th);
                 var tk = Ticket(rail, c0, tw / 2 - TicketW / 2, th / 2 - TicketH / 2, TicketW, TicketH, false, null);
                 tk.localScale = Vector3.one * k;
                 foreach (var gr in tk.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
@@ -89,25 +116,29 @@ namespace BureauCarbone
                 FrPill(bg, 1, 1, bw - 2, bh - 2, bh / 2 - 1, Cream, Ink, 1.6f);
                 bg.raycastTarget = false;
                 UIKit.LabelAt(badge, nb, Title, 24, Ink, 0, 0, bw, bh, TextAnchor.MiddleCenter).raycastTarget = false;
-                var gl = rail.gameObject.AddComponent<CasierGlisse>();
-                gl.Init(tw - talon, () => Instant, i, new Rect(SW - talon, y, talon, th), new Rect(xOut - 4, y - 4, SW - xOut + 4, th + 8), SourisScene);
                 if (!can) continue;
+                var hv = Hover.On(rail);
+                hv.scale = 1.03f;
                 var card = c0;
-                Pointer.On(rail.gameObject).Click = _ =>
+                hv.onClick = () =>
                 {
-                    if (!ChoosingNow) return;
+                    if (!ChoosingNow || !CasierTiroirC.Ouvert) return;
                     pickFrom[card] = LocalOf(rail);
                     Apply(Sons.SiOk(DayFlow.TakeInHand(s, card), Son.TicketPrend));
+                    if (s.Hand.Count >= s.HandTarget) CasierTiroirC.Ranger();   // la main complète : il se range
                 };
             }
-            // sous la cour : combien de billets choisis
-            int chosen = s.Hand.Count;
-            // (30 nov. soir, Sophie : « trop bas ») : juste sous le dernier billet ou la dernière place de la cour
-            int slots = Mathf.Max(1, s.HandTarget);
-            float kk = Mathf.Min(IlHand.width / TicketW, (HandBottom - HandY - IlTicketGap * (slots - 1)) / (slots * TicketH));
-            float under = HandY + slots * TicketH * kk + (slots - 1) * IlTicketGap + 6;
-            UIKit.LabelAt(room, "Choisis tes billets dans le casier → " + chosen + " / " + s.HandTarget, Title, 28, Ink,
-                IlHand.x, Mathf.Min(under, IlHand.yMax - 34), IlHand.width, 34, TextAnchor.MiddleCenter).raycastTarget = false;
+            // l'onglet « ranger », sous les billets
+            float ty = CasierHaut + rows.Count * (th + CasierEcart) + 6;
+            var tab = UIKit.Place(UIKit.Node("Ranger le casier", drawer), xOut + tw / 2 - 80, ty, 160, 42);
+            var tg = UIKit.Shape(tab, "Onglet", 0, 0, 160, 42, new Rect(0, 0, 160, 42));
+            FrPill(tg, 1, 1, 158, 40, 20, Cream, Ink, 2f);
+            UIKit.LabelAt(tab, "ranger ›", Title, 28, Ink, 0, 0, 160, 42, TextAnchor.MiddleCenter).raycastTarget = false;
+            var th2 = Hover.On(tab);
+            th2.scale = 1.06f;
+            th2.onClick = () => CasierTiroirC.Ranger();
+            var ct = drawer.gameObject.AddComponent<CasierTiroirC>();
+            ct.Init(tw - talon + 8, ilCasierTalons, () => Instant, SourisScene, tab.gameObject, fond);
         }
 
         // La coche d'une case vide (plus de billet libre de ce type), sur le talon.
@@ -466,41 +497,45 @@ namespace BureauCarbone
         }
     }
 
-    // Une case du casier à droite : rangée (décalée de « rangee » pixels vers la droite), elle sort quand la souris est dessus, sur
-    // le ressort du tiroir des billets. L'état survit aux rendus (par rang), pour qu'un billet choisi ne fasse pas tout rejouer.
-    // 30 nov. (soir, Sophie : « ils tremblent tout le temps ») : la souris est lue dans des zones FIXES (pas sur le billet qui
-    // bouge) : rangé, il sort quand la souris est sur son talon ; sorti, il ne rentre que quand elle quitte toute la place du billet.
-    public class CasierGlisse : MonoBehaviour
+    // Le tiroir du casier (disposition C) : un seul bloc qui glisse. Rangé, il ne montre que les talons ; la souris sur les talons
+    // l'ouvre ; « ranger » (ou la main complète) le referme, et il ne se rouvre qu'après que la souris a quitté les talons.
+    // L'état survit aux rendus (le casier est redessiné à chaque billet pris).
+    public class CasierTiroirC : MonoBehaviour
     {
-        static readonly Dictionary<int, Vector2> etats = new Dictionary<int, Vector2>();   // rang → (x, v)
-        public static int ForceSortie = -1;   // pour les captures des tests : ce rang est sorti, comme survolé
-        RectTransform rt;
-        Vector2 basePos;
-        float rangee, x, v;
-        bool dessus;
-        int rang;
-        Rect talon, place;                      // en pixels de la scène, depuis le haut à gauche
-        System.Func<bool> instant;
-        System.Func<Vector2?> souris;           // la souris en pixels de la scène (null : pas de souris)
+        static bool ouvert, attendSortie;
+        static float x = float.NaN, v;
+        public static bool? Force;              // pour les captures et le tutoriel : ouvert (true) ou rangé (false)
+        public static bool Ouvert => Force ?? ouvert;
+        public static void Ranger() { ouvert = false; attendSortie = true; }
+        public static void Reset() { ouvert = false; attendSortie = false; x = float.NaN; v = 0; }
 
-        public void Init(float rangee, System.Func<bool> instant, int rang, Rect talon, Rect place, System.Func<Vector2?> souris)
+        RectTransform rt;
+        float rangee;
+        Rect talons;
+        System.Func<bool> instant;
+        System.Func<Vector2?> souris;
+        GameObject onglet;
+        Graphic fond;
+
+        public void Init(float rangee, Rect talons, System.Func<bool> instant, System.Func<Vector2?> souris, GameObject onglet, Graphic fond)
         {
             rt = (RectTransform)transform;
-            basePos = rt.anchoredPosition;
-            this.rangee = rangee; this.instant = instant; this.rang = rang; this.talon = talon; this.place = place; this.souris = souris;
-            if (etats.TryGetValue(rang, out var e)) { x = e.x; v = e.y; } else { x = rangee; v = 0; }
-            var m = souris?.Invoke();
-            dessus = m.HasValue && (x < rangee * 0.5f ? place.Contains(m.Value) : talon.Contains(m.Value));
+            this.rangee = rangee; this.talons = talons; this.instant = instant; this.souris = souris; this.onglet = onglet; this.fond = fond;
+            if (float.IsNaN(x)) { x = Ouvert ? 0 : rangee; v = 0; }
             Pose();
         }
 
         void Update()
         {
             var m = souris?.Invoke();
-            bool avant = dessus;
-            dessus = m.HasValue && (dessus ? place.Contains(m.Value) : talon.Contains(m.Value));
-            if (dessus && !avant && !(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse);
-            float goal = dessus || rang == ForceSortie ? 0 : rangee;
+            bool surTalons = m.HasValue && talons.Contains(m.Value);
+            if (attendSortie && !surTalons) attendSortie = false;
+            if (!ouvert && !attendSortie && surTalons)
+            {
+                ouvert = true;
+                if (!(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse);
+            }
+            float goal = Ouvert ? 0 : rangee;
             if (instant?.Invoke() ?? false) { x = goal; v = 0; }
             else
             {
@@ -509,16 +544,16 @@ namespace BureauCarbone
                 v += a * dt;
                 x += v * dt;
             }
-            etats[rang] = new Vector2(x, v);
             Pose();
         }
 
         void Pose()
         {
             if (rt == null) return;
-            rt.anchoredPosition = basePos + new Vector2(x, 0);
-            rt.localEulerAngles = new Vector3(0, 0, Mathf.Clamp(-v * 0.01f, -2f, 2f));
-            if (dessus) rt.SetAsLastSibling();
+            rt.anchoredPosition = new Vector2(x, 0);
+            bool sorti = Ouvert || x < rangee * 0.5f;
+            if (onglet != null) onglet.SetActive(Ouvert);
+            if (fond != null) fond.raycastTarget = sorti;   // rangé, le bois (hors de l'écran) ne prend aucun clic
         }
     }
 }

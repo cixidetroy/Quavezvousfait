@@ -397,7 +397,7 @@ namespace BureauCarbone
         {
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
-            lettersRead.Clear(); counterOrder.Clear(); lastFront = null; letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
+            lettersRead.Clear(); counterOrder.Clear(); lastFront = null; CasierTiroirC.Reset(); letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
             weekSnap = -1; weekSeen = -1; smokeShown = -1; windowShown = null; crossK = -1;   // écran final de 1840
             carnetShown = false;
             BuildBoard();
@@ -1463,7 +1463,7 @@ namespace BureauCarbone
 
         void RenderHandInner()
         {
-            if (Choosing && Ill) { IlComposeHand(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.)
+            if (Choosing && Ill) { IlComposeHand(); IlCasierTiroirC(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.) ; (disposition C : le tiroir du casier, devant la cour)
             // 24 nov. : un ticket posé quitte la main (il revient si on le retire du trajet)
             var shown = s.Hand.Where(x => !s.CardUsed(x)).ToList();
             // 30 nov. (soir, disposition C, bloc 4) : un billet posé reste dans la cour (avec son tampon) ; ceux d'un même trajet

@@ -197,6 +197,7 @@ namespace BureauCarbone
             selPax = null; hoverPax = null;
             if (letterOpen) CloseLetter();
             Apply(Sons.SiOk(DayFlow.OpenCounter(s), Son.GuichetOuvre));
+            CasierTiroirC.Reset();   // (disposition C) le lendemain matin, le casier repart rangé
         }
 
         // Le guichet fermé : un écriteau sur le mur du hall, à la place des voyageurs.
