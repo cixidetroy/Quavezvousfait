@@ -717,8 +717,8 @@ namespace BureauCarbone.Tests
             Assert.AreEqual("sea 1 4 3 0", stats["voilier"]);
             Assert.AreEqual("road 3 3 4 0", stats["diligence"], "29 nov. (option b) : la calèche rouge");
             Assert.AreEqual("road 2 2 4 0", stats["malle"]);
-            Assert.AreEqual("sea 2 4 2 2", stats["vapeur"]);
-            Assert.AreEqual("rail 3 6 2 2", stats["train"]);
+            Assert.AreEqual("sea 2 4 2 1", stats["vapeur"], "30 nov. (Sophie) : une seule Suie");
+            Assert.AreEqual("rail 3 6 2 1", stats["train"], "30 nov. (Sophie) : une seule Suie");
             var mods = e.transports.ToDictionary(c => c.cle, c => c.ameliorationA + "/" + c.ameliorationB);
             Assert.AreEqual("vitesse/cout", mods["cavalier"]);
             Assert.AreEqual("vitesse/cout", mods["voilier"]);
