@@ -1,0 +1,606 @@
+{
+ "note": "1960 : villes et réseaux par monde (Sophie, 29 nov. 2026). Les clés de ville gardent la clé du rôle de 1840 (bru, lie, gan…) pour que les dossiers, les lignes achetées en 1840 et les variantes suivent sans rien renommer ; seuls le nom affiché et la position changent. 'rio' est une ville nouvelle. Positions = centre du pied du monument, en fraction de la carte (1672 × 941), approximatives : à affiner à l'écran. 'lundi' = semaine où la ligne s'ouvre (0 = dès le début ; 1 = offerte avec son véhicule en haut de la pioche ; 2 et 3 = payantes).",
+ "carte_image": {
+  "A": "Provisoire/1960-illustre/carte/carte_essor",
+  "B": "Provisoire/1960-illustre/carte/carte_ouverture",
+  "C": "Provisoire/1960-illustre/carte/carte_enracinement"
+ },
+ "mondes": {
+  "A": {
+   "nom": "Essor",
+   "villes": [
+    {
+     "cle": "bru",
+     "nom": "Bruxelles",
+     "x": 0.5353,
+     "y": 0.5154
+    },
+    {
+     "cle": "lie",
+     "nom": "Charleroi",
+     "x": 0.4964,
+     "y": 0.7333
+    },
+    {
+     "cle": "gan",
+     "nom": "Lille",
+     "x": 0.3529,
+     "y": 0.627
+    },
+    {
+     "cle": "par",
+     "nom": "Francfort",
+     "x": 0.9031,
+     "y": 0.7439
+    },
+    {
+     "cle": "anv",
+     "nom": "Rotterdam",
+     "x": 0.5054,
+     "y": 0.2285
+    },
+    {
+     "cle": "ost",
+     "nom": "Calais",
+     "x": 0.2183,
+     "y": 0.4729
+    },
+    {
+     "cle": "nam",
+     "nom": "Luxembourg",
+     "x": 0.6758,
+     "y": 0.882
+    },
+    {
+     "cle": "lil",
+     "nom": "Cologne",
+     "x": 0.7895,
+     "y": 0.4676
+    },
+    {
+     "cle": "lon",
+     "nom": "Londres",
+     "x": 0.1106,
+     "y": 0.3348
+    }
+   ],
+   "troncons": [
+    {
+     "a": "bru",
+     "b": "lie",
+     "type": "road",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "gan",
+     "type": "road",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "anv",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lil",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "nam",
+     "type": "road",
+     "longueur": 4,
+     "lundi": 0
+    },
+    {
+     "a": "gan",
+     "b": "ost",
+     "type": "road",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "lil",
+     "b": "par",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lie",
+     "type": "rail",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "gan",
+     "type": "rail",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "anv",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "gan",
+     "b": "ost",
+     "type": "rail",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "ost",
+     "b": "lon",
+     "type": "sea",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "anv",
+     "b": "lon",
+     "type": "sea",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "nam",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 1
+    },
+    {
+     "a": "bru",
+     "b": "lil",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 2
+    },
+    {
+     "a": "lil",
+     "b": "par",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 3
+    }
+   ]
+  },
+  "B": {
+   "nom": "Ouverture",
+   "villes": [
+    {
+     "cle": "bru",
+     "nom": "Bruxelles",
+     "x": 0.5263,
+     "y": 0.4888
+    },
+    {
+     "cle": "lie",
+     "nom": "Luxembourg",
+     "x": 0.6519,
+     "y": 0.5739
+    },
+    {
+     "cle": "gan",
+     "nom": "Genève",
+     "x": 0.5742,
+     "y": 0.712
+    },
+    {
+     "cle": "par",
+     "nom": "Paris",
+     "x": 0.4007,
+     "y": 0.6164
+    },
+    {
+     "cle": "anv",
+     "nom": "Amsterdam",
+     "x": 0.5562,
+     "y": 0.2816
+    },
+    {
+     "cle": "ost",
+     "nom": "Londres",
+     "x": 0.3678,
+     "y": 0.3401
+    },
+    {
+     "cle": "nam",
+     "nom": "Tokyo",
+     "x": 0.8911,
+     "y": 0.5313
+    },
+    {
+     "cle": "lil",
+     "nom": "Cologne",
+     "x": 0.6938,
+     "y": 0.3932
+    },
+    {
+     "cle": "lon",
+     "nom": "New York",
+     "x": 0.0897,
+     "y": 0.3985
+    },
+    {
+     "cle": "rio",
+     "nom": "Rio",
+     "x": 0.1465,
+     "y": 0.8395
+    }
+   ],
+   "troncons": [
+    {
+     "a": "bru",
+     "b": "anv",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lil",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lie",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "par",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "anv",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lil",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lie",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "gan",
+     "type": "rail",
+     "longueur": 4,
+     "lundi": 0
+    },
+    {
+     "a": "anv",
+     "b": "ost",
+     "type": "sea",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "ost",
+     "type": "air",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "gan",
+     "type": "air",
+     "longueur": 4,
+     "lundi": 0
+    },
+    {
+     "a": "ost",
+     "b": "lon",
+     "type": "air",
+     "longueur": 6,
+     "lundi": 0
+    },
+    {
+     "a": "par",
+     "b": "lon",
+     "type": "sea",
+     "longueur": 6,
+     "lundi": 0
+    },
+    {
+     "a": "par",
+     "b": "rio",
+     "type": "air",
+     "longueur": 9,
+     "lundi": 1
+    },
+    {
+     "a": "par",
+     "b": "rio",
+     "type": "sea",
+     "longueur": 8,
+     "lundi": 0
+    },
+    {
+     "a": "lil",
+     "b": "nam",
+     "type": "air",
+     "longueur": 9,
+     "lundi": 1
+    },
+    {
+     "a": "lil",
+     "b": "nam",
+     "type": "rail",
+     "longueur": 10,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "par",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 2
+    },
+    {
+     "a": "par",
+     "b": "gan",
+     "type": "rail",
+     "longueur": 4,
+     "lundi": 2
+    },
+    {
+     "a": "bru",
+     "b": "par",
+     "type": "air",
+     "longueur": 3,
+     "lundi": 3
+    }
+   ]
+  },
+  "C": {
+   "nom": "Enracinement",
+   "villes": [
+    {
+     "cle": "bru",
+     "nom": "Bruxelles",
+     "x": 0.4785,
+     "y": 0.5792
+    },
+    {
+     "cle": "lie",
+     "nom": "Louvain",
+     "x": 0.8373,
+     "y": 0.4357
+    },
+    {
+     "cle": "gan",
+     "nom": "Malines",
+     "x": 0.6878,
+     "y": 0.1966
+    },
+    {
+     "cle": "par",
+     "nom": "Nivelles",
+     "x": 0.4187,
+     "y": 0.9405
+    },
+    {
+     "cle": "anv",
+     "nom": "Vilvorde",
+     "x": 0.4456,
+     "y": 0.271
+    },
+    {
+     "cle": "ost",
+     "nom": "Ninove",
+     "x": 0.1256,
+     "y": 0.4835
+    },
+    {
+     "cle": "nam",
+     "nom": "Wavre",
+     "x": 0.8672,
+     "y": 0.7705
+    },
+    {
+     "cle": "lil",
+     "nom": "Hal",
+     "x": 0.2392,
+     "y": 0.7492
+    }
+   ],
+   "troncons": [
+    {
+     "a": "bru",
+     "b": "anv",
+     "type": "road",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "gan",
+     "type": "road",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lie",
+     "type": "road",
+     "longueur": 4,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "nam",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "nam",
+     "b": "lie",
+     "type": "road",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lil",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "lil",
+     "b": "par",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "ost",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "lil",
+     "b": "ost",
+     "type": "road",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "gan",
+     "b": "lie",
+     "type": "road",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "nam",
+     "b": "par",
+     "type": "road",
+     "longueur": 4,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "anv",
+     "type": "rail",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "anv",
+     "b": "gan",
+     "type": "rail",
+     "longueur": 1,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "lie",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "ost",
+     "type": "rail",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "anv",
+     "type": "tram",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "nam",
+     "b": "lie",
+     "type": "tram",
+     "longueur": 2,
+     "lundi": 0
+    },
+    {
+     "a": "bru",
+     "b": "nam",
+     "type": "rail",
+     "longueur": 2,
+     "lundi": 1
+    },
+    {
+     "a": "lil",
+     "b": "ost",
+     "type": "tram",
+     "longueur": 2,
+     "lundi": 2
+    },
+    {
+     "a": "bru",
+     "b": "lil",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 3
+    },
+    {
+     "a": "bru",
+     "b": "par",
+     "type": "rail",
+     "longueur": 3,
+     "lundi": 3
+    }
+   ]
+  }
+ },
+ "ouverture_destinations": {
+  "M06": "lon",
+  "M16": "lon",
+  "B1": "lon",
+  "B3": "nam",
+  "M19": "rio"
+ },
+ "ouverture_fenetres": {
+  "M06": 5,
+  "M16": 5,
+  "B1": 5,
+  "B3": 5,
+  "M19": 5
+ }
+}

@@ -659,7 +659,7 @@ namespace BureauCarbone.Tests
             var d = RealData();
             Assert.AreEqual(3, d.epoques.Count);
             Assert.AreEqual(21, d.Epoque("1840").troncons.Count, "18 + le canal Bruxelles–Anvers (refonte du 26 nov.) + 2 lignes du lundi à acheter (Gand–Ostende et Anvers–Ostende par l'eau, 28 nov. soir)");
-            Assert.AreEqual(18, d.Epoque("1960").troncons.Count, "1960 : la carte de base est celle de 1840");
+            Assert.AreEqual(d.Epoque("1840").troncons.Count, d.Epoque("1960").troncons.Count, "1960 : la carte de repli est celle de 1840 (chaque monde a son réseau, 30 nov.)");
             Assert.AreEqual(3, d.Epoque("1960").mondes.Count);
             Assert.AreEqual(21, d.Epoque("2020").troncons.Count, "2020 : carte de test, celle de 1960 avec ses lignes de rail du lundi");
             Assert.AreEqual(9, d.Epoque("2020").mondes.Count);

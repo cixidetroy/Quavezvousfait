@@ -73,9 +73,15 @@ namespace BureauCarbone
                 var possible = m.origines.Split('|');
                 e.origine = !string.IsNullOrEmpty(origin) && possible.Contains(origin) ? origin : possible[0];
             }
-            e.villes.AddRange(m.villes);
+            // 30 nov. : un monde à réseau propre remplace les villes et les tronçons de l'époque ; sinon ils s'ajoutent
+            if (m.reseauPropre && m.villes.Count > 0) e.villes = new List<VilleData>(m.villes); else e.villes.AddRange(m.villes);
             e.transports = e.transports.Where(t => m.cartes.Contains(t.cle)).ToList();
-            e.troncons.AddRange(m.troncons);
+            foreach (var own in m.transportsPropres)
+            {
+                int i = e.transports.FindIndex(t => t.cle == own.cle);
+                if (i >= 0) e.transports[i] = own;
+            }
+            if (m.reseauPropre && m.troncons.Count > 0) e.troncons = new List<TronconData>(m.troncons); else e.troncons.AddRange(m.troncons);
             var types = new HashSet<string>(e.transports.Select(t => t.type));
             e.troncons = e.troncons.Where(t => types.Contains(t.type)).ToList();
             e.cas = m.cas.Where(c => string.IsNullOrEmpty(c.origine) || c.origine.Split('|').Contains(e.origine)).ToList();

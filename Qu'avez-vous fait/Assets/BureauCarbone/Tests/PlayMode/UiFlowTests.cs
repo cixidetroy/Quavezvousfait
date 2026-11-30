@@ -113,15 +113,15 @@ namespace BureauCarbone.Tests
                 yield return null;
                 var s = v.State;
                 Assert.AreEqual(name, s.Monde.nom.ToLowerInvariant());
-                Assert.IsTrue(v.LetterOpen, "la lettre du premier voyageur s'ouvre");
-                Shot("1960-" + name + "-1-lettre");
-                v.Escape();
-                for (int f = 0; f < 60; f++) yield return null; // la lettre se replie dans l'enveloppe
-                Assert.IsNotNull(v.FindByName("Vitre"), name + " : la vitre");
-                Assert.IsNotNull(v.FindByName("Comptoir"), name + " : le comptoir");
-                Assert.IsNotNull(v.FindByName("Calendrier dessiné"), name + " : le calendrier");
-                Assert.IsNotNull(v.FindByName("Caisse dessinée"), name + " : la caisse");
-                Assert.IsNotNull(v.FindByName("Papier dessiné"), name + " : le bordereau");
+                // 30 nov. : 1960 a l'écran illustré de 1840 (règles et interface de 1840 à toutes les époques)
+                Assert.IsFalse(v.LetterOpen, "comme en 1840 : pas de lettre qui s'ouvre seule le matin");
+                Shot("1960-" + name + "-1-matin");
+                if (s.Composing) { DayFlow.AutoCompose(s); v.Refresh(); }
+                for (int f = 0; f < 5; f++) yield return null;
+                Assert.IsNotNull(v.FindByName("Semainier"), name + " : le semainier");
+                Assert.IsNotNull(v.FindByName("Vue"), name + " : la vue, dans la vitrine");
+                Assert.IsNotNull(v.FindByName("Cadre de la fenêtre"), name + " : la vitrine");
+                Assert.IsTrue(s.Waiting.Count == 0 || v.FindByName("Bordereau de " + s.Waiting[0].Who) != null, name + " : les bordereaux");
                 Shot("1960-" + name + "-2-guichet");
                 PlayDay(v, s);
                 yield return null;

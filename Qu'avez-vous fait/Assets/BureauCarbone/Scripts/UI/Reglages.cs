@@ -123,6 +123,10 @@ namespace BureauCarbone
         // RÉGLAGE (30 nov.) : le registre ouvert sur une double page (maquette ref_arrivees_soir) : tout seul chaque soir d'arrivées, et à l'encrier
         public static bool LivreArrivees = true;
 
+        // ---- 30 nov. : 1960 prend l'écran illustré de 1840 (images de Provisoire/1960-illustre/, une carte et un réseau par monde)
+        public static bool Ecran1960Illustre = true;
+        public static bool EstIllustre(EpoqueData e) => e != null && ((e.id == "1840" && e.Illustre) || (e.id == "1960" && Ecran1960Illustre));
+
         // ---- bloc 2 : prévisualiser les conséquences
 
         // RÉGLAGE : combien de temps reste une mise en garde (« descendra à Lille », « en retard ») avant de s'effacer

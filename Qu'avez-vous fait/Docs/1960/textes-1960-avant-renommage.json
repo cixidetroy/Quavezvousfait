@@ -1,0 +1,233 @@
+{
+    "A M01":  {
+                  "replique":  "J’apporte les dossiers d’un dispensaire qui ouvre à Gand. Dans ma famille, on conserve l’histoire d’un garçon malade en 1840. Je voudrais qu’on accueille mieux les malades d’aujourd’hui, au lieu de ne parler que des souvenirs.",
+                  "texteMauvaiseVille":  "Les documents sont livrés dans une autre ville ; à Gand, l’équipe commence avec des dossiers incomplets."
+              },
+    "A M02":  {
+                  "replique":  "Je suis aide à domicile. Trois personnes âgées m’attendent à Liège avant qu’on organise leurs visites de la semaine. On parle beaucoup de nouvelles machines ; elles ne montent pas les escaliers à ma place.",
+                  "texteMauvaiseVille":  "Lucie trouve des personnes à aider ailleurs, mais les trois familles de Liège restent sans organisation."
+              },
+    "A M03":  {
+                  "texteMauvaiseVille":  "La sœur attend en vain à Gand ; Odette doit expliquer comment elle s’est retrouvée ailleurs."
+              },
+    "A M04":  {
+                  "replique":  "Trois places pour Liège : mes deux contremaîtres et moi. Une nouvelle chaîne de montage pourrait sauver notre usine. Mais si nous revenons avec le contrat, une partie des ouvriers devra apprendre un autre métier, ou partir."
+              },
+    "A M05":  {
+                  "replique":  "Nous sommes quatre. Une entreprise de Gand nous promet une formation sur de nouvelles machines. Les anciennes équipes craignent pour leur poste. Nous aussi, nous avons des familles à nourrir."
+              },
+    "A M06":  {
+                  "replique":  "J’ai rendez-vous à Paris avec des prêteurs. Ce crédit maintiendrait des emplois en Belgique, mais je devrai leur promettre un rendement rapide. Je préférerais ne pas dire aux ouvriers ce qui se passe si les comptes tournent mal."
+              },
+    "A M07":  {
+                  "replique":  "Les ouvriers veulent négocier avant l’arrivée des nouvelles machines. J’emporte leurs demandes à Gand. Si je me présente trop tard, la direction dira qu’elle ne pouvait plus attendre ; si j’y vais, on m’accusera de céder."
+              },
+    "A M08":  {
+                  "replique":  "Nous travaillons dans les mines depuis 1955. Je porte à Liège le rapport des délégués sur la sécurité de notre puits ; Carlo vient signer pour un meilleur poste. Si l’inspection m’écoute, le puits fermera pour travaux, et Carlo perdra ce poste."
+              },
+    "A M10":  {
+                  "replique":  "À Paris, je dois présenter un moteur qui consomme moins pour aller plus vite. On me félicitera peut-être d’économiser le carburant. Je crains surtout qu’on s’en serve pour multiplier les trajets."
+              },
+    "A M11":  {
+                  "replique":  "J’ai vérifié les chiffres de M. Lambert. Mes corrections figurent dans un rapport, mais pas mon nom sur sa couverture. J’irai à Paris pour que le comité les lise ; je sais bien que cela ne garantit aucune reconnaissance."
+              },
+    "A M12":  {
+                  "replique":  "Nous portons à Lille une enquête sur une usine : les photos de Pierre, les témoignages que j’ai recueillis. Deux ouvriers ont accepté d’être nommés, trois ont peur de perdre leur place. La rédaction veut publier vite."
+              },
+    "A M16":  {
+                  "replique":  "Ma tante revient d’Amérique et ne passe qu’une soirée chez des cousins, à Anvers. Nous nous écrivons depuis des années. J’ai aussi des reproches à lui faire ; je voudrais les lui dire en face avant qu’elle reparte."
+              },
+    "A M17":  {
+                  "replique":  "Un cousin d’Anvers garde les lettres de notre famille. En 1840, une parente, Rosa Janssens, a quitté Bruxelles avec les siens. Pour l’Amérique, dit-on. D’autres disent qu’ils se sont arrêtés à Londres."
+              },
+    "A M18":  {
+                  "replique":  "Je travaille depuis deux ans en Belgique. Ma mère arrive aujourd’hui à Bruxelles pour s’installer près de moi ; il lui faut une place avec la mienne vers Liège. Je lui ai décrit un pays accueillant, mais je n’ai pas encore trouvé de vrai logement.",
+                  "texteOk":  "Angelo et Teresa rejoignent Liège ; ils sont réunis, mais l’appartement promis reste à trouver."
+              },
+    "A M19":  {
+                  "replique":  "Nous allons jouer à Paris : moi sur scène, Mathieu aux décors. On nous propose peut-être une tournée ensuite. S’il est engagé et pas moi, ou l’inverse, il faudra choisir entre le spectacle et notre vie commune.",
+                  "texteMauvaiseVille":  "La troupe improvise une représentation loin de Paris pour payer le retour."
+              },
+    "A M20":  {
+                  "replique":  "Nous avons économisé pour trois jours à Ostende. Les hôtels permettent à des gens comme nous de voir la mer, mais les grands immeubles changent le littoral. On voudrait seulement être ensemble sur la plage."
+              },
+    "A M22":  {
+                  "replique":  "Une nouvelle route doit traverser nos champs près de Liège. La même ligne d’autocars pourrait desservir les logements ouvriers, mais une partie des terres et des maisons serait prise. L’indemnité proposée ne nous permettrait pas de repartir ailleurs."
+              },
+    "A M24":  {
+                  "replique":  "Je dois faire statuer une commission de Liège sur la route et sa ligne d’autocars. Elle désenclaverait des logements et créerait du travail, mais son tracé touche les terres des Dumont. La coopérative qui doit l’exploiter est déjà endettée."
+              },
+    "A M25":  {
+                  "replique":  "Je dois conduire André à sa nouvelle affectation, à Liège. Sa mère vient avec nous : elle veut demander à l’officier qu’il reste à la ferme, son père est malade. Je l’écouterai, mais j’ai mes ordres."
+              },
+    "A M27":  {
+                  "replique":  "On veut restaurer une maison ancienne à Anvers et l’ouvrir aux visiteurs. Dans les archives, on cite toujours son propriétaire et ses enfants. Je transporte les lettres d’une domestique qui y a travaillé toute sa vie : elle mériterait au moins d’avoir son nom sur le panneau."
+              },
+    "A M28":  {
+                  "replique":  "Je rejoins des amis pour une chasse à Namur. Ce n’est pas urgent, j’en conviens. Mais je paie bien et je tiens à être arrivé avant eux. Le progrès n’a-t-il pas pour but de nous faire gagner du temps ?"
+              },
+    "A M29":  {
+                  "replique":  "Une école de Gand me propose une formation et, peut-être, un emploi ensuite. Je n’ai pas assez pour le trajet. Je ne vous demande pas de dire oui à tout le monde : seulement de regarder ce que je pourrais faire si je pouvais partir.",
+                  "texteMauvaiseVille":  "Rose arrive ailleurs sans argent pour poursuivre son voyage vers Gand."
+              },
+    "A A1":  {
+                 "replique":  "Mes relevés de fumée doivent arriver ce soir au conseil provincial de Namur. Les usines diront que je fais peur aux gens. Mais ces chiffres, je ne les ai pas inventés."
+             },
+    "A A2":  {
+                 "replique":  "Je présente à Paris les plans d’un lanceur européen. Il faudra de l’acier, des usines, beaucoup d’argent. Si on y arrive, nos enfants regarderont plus haut que les cheminées."
+             },
+    "A A3":  {
+                 "replique":  "Je vais proposer à Liège qu’on éteigne le vieux haut-fourneau de notre commune. Il nourrit deux cents familles et il noircit tout le reste. Je n’ai pas de plan pour après, seulement l’envie d’arrêter."
+             },
+    "B M01":  {
+                  "replique":  "J’apporte les dossiers d’un dispensaire qui ouvre à Gand. Dans ma famille, on conserve l’histoire d’un garçon malade en 1840. Je voudrais qu’on accueille mieux les malades d’aujourd’hui, au lieu de ne parler que des souvenirs.",
+                  "texteMauvaiseVille":  "Les documents sont livrés dans une autre ville ; à Gand, l’équipe commence avec des dossiers incomplets."
+              },
+    "B M02":  {
+                  "replique":  "Je suis aide à domicile. Trois personnes âgées m’attendent à Liège avant qu’on organise leurs visites de la semaine. On parle beaucoup de nouvelles machines ; elles ne montent pas les escaliers à ma place.",
+                  "texteMauvaiseVille":  "Lucie trouve des personnes à aider ailleurs, mais les trois familles de Liège restent sans organisation."
+              },
+    "B M03":  {
+                  "texteMauvaiseVille":  "La sœur attend en vain à Gand ; Odette doit expliquer comment elle s’est retrouvée ailleurs."
+              },
+    "B M05":  {
+                  "replique":  "Nous sommes quatre. Une entreprise de Lille nous promet une formation sur de nouvelles machines. Les anciennes équipes craignent pour leur poste. Nous aussi, nous avons des familles à nourrir."
+              },
+    "B M06":  {
+                  "replique":  "J’ai rendez-vous à Londres avec des prêteurs. Ce crédit maintiendrait des emplois en Belgique, mais je devrai leur promettre un rendement rapide. Je préférerais ne pas dire aux ouvriers ce qui se passe si les comptes tournent mal."
+              },
+    "B M07":  {
+                  "replique":  "Les ouvriers veulent négocier avant l’arrivée des nouvelles machines. J’emporte leurs demandes à Gand. Si je me présente trop tard, la direction dira qu’elle ne pouvait plus attendre ; si j’y vais, on m’accusera de céder."
+              },
+    "B M08":  {
+                  "replique":  "Nous travaillons dans les mines depuis 1955. Je porte à Liège le rapport des délégués sur la sécurité de notre puits ; Carlo vient signer pour un meilleur poste. Si l’inspection m’écoute, le puits fermera pour travaux, et Carlo perdra ce poste."
+              },
+    "B M12":  {
+                  "replique":  "Nous portons à Lille une enquête sur une usine : les photos de Pierre, les témoignages que j’ai recueillis. Deux ouvriers ont accepté d’être nommés, trois ont peur de perdre leur place. La rédaction veut publier vite."
+              },
+    "B M16":  {
+                  "replique":  "Ma tante revient d’Amérique et ne fait qu’une escale à Londres. Nous nous écrivons depuis des années. J’ai aussi des reproches à lui faire ; je voudrais les lui dire en face avant qu’elle reparte.",
+                  "contexte":  "Sa tante ne fait qu’une escale à Londres ; Mary doit traverser la Manche."
+              },
+    "B M17":  {
+                  "replique":  "Un cousin d’Anvers garde les lettres de notre famille. En 1840, une parente, Rosa Janssens, a quitté Bruxelles avec les siens. Pour l’Amérique, dit-on. D’autres disent qu’ils se sont arrêtés à Londres."
+              },
+    "B M18":  {
+                  "replique":  "Je travaille depuis deux ans en Belgique. Ma mère arrive aujourd’hui à Bruxelles pour s’installer près de moi ; il lui faut une place avec la mienne vers Liège. Je lui ai décrit un pays accueillant, mais je n’ai pas encore trouvé de vrai logement.",
+                  "texteOk":  "Angelo et Teresa rejoignent Liège ; ils sont réunis, mais l’appartement promis reste à trouver."
+              },
+    "B M19":  {
+                  "replique":  "Nous allons jouer à Londres : moi sur scène, Mathieu aux décors. On nous propose peut-être une tournée ensuite. S’il est engagé et pas moi, ou l’inverse, il faudra choisir entre le spectacle et notre vie commune.",
+                  "texteMauvaiseVille":  "La troupe improvise une représentation loin de Londres pour payer le retour."
+              },
+    "B M20":  {
+                  "replique":  "Nous avons économisé pour trois jours à Ostende. Les hôtels permettent à des gens comme nous de voir la mer, mais les grands immeubles changent le littoral. On voudrait seulement être ensemble sur la plage."
+              },
+    "B M21":  {
+                  "replique":  "J’ai trouvé une place d’apprenti sur un cargo, à Anvers. Mon père veut que je reprenne son atelier de réparation. Je ne sais pas si la mer me plaira ; je sais seulement que je voudrais le découvrir moi-même."
+              },
+    "B M22":  {
+                  "replique":  "Une nouvelle route doit traverser nos champs près de Liège. La même ligne d’autocars pourrait desservir les logements ouvriers, mais une partie des terres et des maisons serait prise. L’indemnité proposée ne nous permettrait pas de repartir ailleurs."
+              },
+    "B M24":  {
+                  "replique":  "Je dois faire statuer une commission de Liège sur la route et sa ligne d’autocars. Elle désenclaverait des logements et créerait du travail, mais son tracé touche les terres des Dumont. La coopérative qui doit l’exploiter est déjà endettée."
+              },
+    "B M25":  {
+                  "replique":  "Je dois conduire André à sa nouvelle affectation, à Liège. Sa mère vient avec nous : elle veut demander à l’officier qu’il reste à la ferme, son père est malade. Je l’écouterai, mais j’ai mes ordres."
+              },
+    "B M27":  {
+                  "replique":  "On veut restaurer une maison ancienne à Anvers et l’ouvrir aux visiteurs. Dans les archives, on cite toujours son propriétaire et ses enfants. Je transporte les lettres d’une domestique qui y a travaillé toute sa vie : elle mériterait au moins d’avoir son nom sur le panneau."
+              },
+    "B M29":  {
+                  "replique":  "Une école de Gand me propose une formation et, peut-être, un emploi ensuite. Je n’ai pas assez pour le trajet. Je ne vous demande pas de dire oui à tout le monde : seulement de regarder ce que je pourrais faire si je pouvais partir.",
+                  "texteMauvaiseVille":  "Rose arrive ailleurs sans argent pour poursuivre son voyage vers Gand."
+              },
+    "B B1":  {
+                 "replique":  "Une bourse m’attend ce soir à Londres, à l’observatoire. Le bateau arrive trop tard, l’avion coûte cher. Si je pars, je ne sais pas quand je reviendrai.",
+                 "texteOk":  "Anouk commence ses études à Londres et écrit à ses parents une fois par mois.",
+                 "texteMauvaiseVille":  "Anouk arrive ailleurs et passe la nuit à chercher comment rejoindre Londres."
+             },
+    "B B3":  {
+                 "replique":  "À Londres, des radioamateurs de dix pays se réunissent pour écouter les satellites. Je veux en être. Mon mari pense que c’est un passe-temps ; moi, je crois que c’est le début de quelque chose."
+             },
+    "C M01":  {
+                  "replique":  "J’apporte les dossiers d’un dispensaire qui ouvre à Gand. Dans ma famille, on conserve l’histoire d’un garçon malade en 1840. Je voudrais qu’on accueille mieux les malades d’aujourd’hui, au lieu de ne parler que des souvenirs.",
+                  "texteMauvaiseVille":  "Les documents sont livrés dans une autre ville ; à Gand, l’équipe commence avec des dossiers incomplets."
+              },
+    "C M02":  {
+                  "replique":  "Je suis aide à domicile. Trois personnes âgées m’attendent à Liège avant qu’on organise leurs visites de la semaine. On parle beaucoup de nouvelles machines ; elles ne montent pas les escaliers à ma place.",
+                  "texteMauvaiseVille":  "Lucie trouve des personnes à aider ailleurs, mais les trois familles de Liège restent sans organisation."
+              },
+    "C M03":  {
+                  "texteMauvaiseVille":  "La sœur attend en vain à Gand ; Odette doit expliquer comment elle s’est retrouvée ailleurs."
+              },
+    "C M04":  {
+                  "replique":  "Une place pour Liège : je viens seul défendre notre petit atelier. Une nouvelle chaîne de montage pourrait le sauver. Mais si je reviens avec le contrat, une partie des ouvriers devra apprendre un autre métier, ou partir."
+              },
+    "C M05":  {
+                  "replique":  "Nous sommes deux, Mariette et moi. Nous allons nous former dans un petit atelier de Gand. Les collègues déjà en poste ont peur pour leurs horaires."
+              },
+    "C M06":  {
+                  "replique":  "J’ai rendez-vous à Gand avec une coopérative qui cherche un prêt. Ce crédit maintiendrait des emplois en Belgique, mais je devrai leur promettre un rendement rapide. Je préférerais ne pas dire aux ouvriers ce qui se passe si les comptes tournent mal."
+              },
+    "C M07":  {
+                  "replique":  "Les ouvriers veulent négocier avant l’arrivée des nouvelles machines. J’emporte leurs demandes à Gand. Si je me présente trop tard, la direction dira qu’elle ne pouvait plus attendre ; si j’y vais, on m’accusera de céder."
+              },
+    "C M08":  {
+                  "replique":  "Nous travaillons dans les mines depuis 1955. Je porte à Liège le rapport des délégués sur la sécurité de notre puits ; Carlo vient signer pour un meilleur poste. Si l’inspection m’écoute, le puits fermera pour travaux, et Carlo perdra ce poste."
+              },
+    "C M10":  {
+                  "replique":  "À Liège, je dois présenter un moteur modeste pour les autocars des villages. On me félicitera peut-être d’économiser le carburant. Je crains surtout qu’on s’en serve pour multiplier les trajets."
+              },
+    "C M11":  {
+                  "replique":  "J’ai vérifié les chiffres de M. Lambert. Mes corrections figurent dans un rapport, mais pas mon nom sur sa couverture. J’irai à Paris pour que le comité les lise ; je sais bien que cela ne garantit aucune reconnaissance."
+              },
+    "C M12":  {
+                  "replique":  "Nous portons à Lille une enquête sur une usine : les photos de Pierre, les témoignages que j’ai recueillis. Deux ouvriers ont accepté d’être nommés, trois ont peur de perdre leur place. La rédaction veut publier vite."
+              },
+    "C M16":  {
+                  "replique":  "Ma tante revient d’Amérique et ne passe qu’une soirée chez des cousins, à Anvers. Nous nous écrivons depuis des années. J’ai aussi des reproches à lui faire ; je voudrais les lui dire en face avant qu’elle reparte."
+              },
+    "C M17":  {
+                  "replique":  "Un cousin d’Anvers garde les lettres de notre famille. En 1840, une parente, Rosa Janssens, a quitté Bruxelles avec les siens. Pour l’Amérique, dit-on. D’autres disent qu’ils se sont arrêtés à Londres."
+              },
+    "C M18":  {
+                  "replique":  "Je travaille depuis deux ans en Belgique. Ma mère arrive aujourd’hui à Bruxelles pour s’installer près de moi ; il lui faut une place avec la mienne vers Liège. Je lui ai décrit un pays accueillant, mais je n’ai pas encore trouvé de vrai logement.",
+                  "texteOk":  "Angelo et Teresa rejoignent Liège ; ils sont réunis, mais l’appartement promis reste à trouver."
+              },
+    "C M19":  {
+                  "replique":  "Nous allons jouer à Liège, dans un théâtre de quartier : moi sur scène, Mathieu aux décors. On nous propose peut-être une tournée ensuite. S’il est engagé et pas moi, ou l’inverse, il faudra choisir entre le spectacle et notre vie commune.",
+                  "texteMauvaiseVille":  "La troupe improvise une représentation loin de Liège pour payer le retour."
+              },
+    "C M20":  {
+                  "replique":  "Nous avons économisé pour trois jours à Ostende. Les hôtels permettent à des gens comme nous de voir la mer, mais les grands immeubles changent le littoral. On voudrait seulement être ensemble sur la plage."
+              },
+    "C M22":  {
+                  "replique":  "Une nouvelle route doit traverser nos champs près de Liège. La même ligne d’autocars pourrait desservir les logements ouvriers, mais une partie des terres et des maisons serait prise. L’indemnité proposée ne nous permettrait pas de repartir ailleurs."
+              },
+    "C M24":  {
+                  "replique":  "Je dois faire statuer une commission de Liège sur la route et sa ligne d’autocars. Elle désenclaverait des logements et créerait du travail, mais son tracé touche les terres des Dumont. La coopérative qui doit l’exploiter est déjà endettée."
+              },
+    "C M25":  {
+                  "replique":  "Je dois conduire André à sa nouvelle affectation, à Liège. Sa mère vient avec nous : elle veut demander à l’officier qu’il reste à la ferme, son père est malade. Je l’écouterai, mais j’ai mes ordres."
+              },
+    "C M27":  {
+                  "replique":  "On veut restaurer une maison ancienne à Anvers et l’ouvrir aux visiteurs. Dans les archives, on cite toujours son propriétaire et ses enfants. Je transporte les lettres d’une domestique qui y a travaillé toute sa vie : elle mériterait au moins d’avoir son nom sur le panneau."
+              },
+    "C M28":  {
+                  "replique":  "Je rejoins des amis pour une chasse à Namur. Ce n’est pas urgent, j’en conviens. Mais je paie bien et je tiens à être arrivé avant eux. Le progrès n’a-t-il pas pour but de nous faire gagner du temps ?"
+              },
+    "C M29":  {
+                  "replique":  "Une école de Gand me propose une formation et, peut-être, un emploi ensuite. Je n’ai pas assez pour le trajet. Je ne vous demande pas de dire oui à tout le monde : seulement de regarder ce que je pourrais faire si je pouvais partir.",
+                  "texteMauvaiseVille":  "Rose arrive ailleurs sans argent pour poursuivre son voyage vers Gand."
+              },
+    "C C1":  {
+                 "replique":  "Notre ligne de tram doit fermer. Nous sommes trois à aller le dire à Namur : sans elle, les vieux ne descendront plus au marché. On nous répond que l’autocar ferait pareil."
+             },
+    "C C2":  {
+                 "replique":  "Le chemin de fer a fermé la ligne qui passait chez nous. J’apporte à Gand cent jeunes arbres pour planter le talus. On me dit qu’un jour, il faudra peut-être remettre des rails."
+             },
+    "C C3":  {
+                 "replique":  "Je porte à Anvers les plans des abris de notre quartier. Les caves seraient reliées entre elles, en cas de guerre. Les gens trouvent ça rassurant. Moi, ça m’inquiète un peu qu’ils trouvent ça rassurant."
+             }
+}

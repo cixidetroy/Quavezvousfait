@@ -72,6 +72,8 @@ namespace BureauCarbone
                     if (Array.IndexOf(Types, t.type) < 0) w.Add(p + "tronçon " + t.cle + " : type inconnu « " + t.type + " ».");
                     if (t.longueur <= 0) w.Add(p + "tronçon " + t.cle + " : longueur nulle.");
                 }
+                // 30 nov. (1960, réseau par monde) : un dossier vers une ville absente de ce monde
+                foreach (var c in e.cas) if (!string.IsNullOrEmpty(c.ville) && e.Ville(c.ville) == null) w.Add(p + c.qui + " : va vers « " + c.ville + " », absente de ce monde.");
                 foreach (var c in e.transports)
                 {
                     if (Array.IndexOf(Types, c.type) < 0) w.Add(p + c.nom + " : type inconnu « " + c.type + " ».");
