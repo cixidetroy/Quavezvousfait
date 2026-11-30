@@ -2125,6 +2125,7 @@ namespace BureauCarbone
             TickTripCard();
             TickVoidClick();
             TickLift();
+            TickTiroir();   // 30 nov. : le tiroir des billets (GameView.Tiroir.cs)
             if (!Playing || selCard == null || ghost != null || map == null) return;
             var m = UnityEngine.InputSystem.Mouse.current;
             if (m == null) return;

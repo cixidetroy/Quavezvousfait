@@ -14,7 +14,8 @@ namespace BureauCarbone
         public float restAngle;          // inclinaison au repos (ticket soulevé : −2°)
         public float baseScale = 1f;     // taille au repos (tickets rétrécis quand la main est pleine)
         public bool toFront;
-        public GameObject tip;           // étiquette montrée au survol
+        public Transform front;          // 30 nov. (le tiroir des billets) : passe devant aussi, avec l'élément (son rail)
+        public GameObject tip;          // étiquette montrée au survol
         public Graphic shadow;           // ombre qui apparaît au survol
         public Action onClick;
         public Action onEnter, onExit;   // au survol (bordereaux du comptoir : la ville et la date limite du voyageur survolé)
@@ -48,7 +49,7 @@ namespace BureauCarbone
         public void OnPointerEnter(PointerEventData e)
         {
             over = true;
-            if (toFront) transform.SetAsLastSibling();
+            if (toFront) { transform.SetAsLastSibling(); if (front != null) front.SetAsLastSibling(); }
             // 30 nov. : ce qui grossit au survol (tickets, bordereaux, écriteaux, boutons) fait un petit bruit
             if (scale > 1.001f && !hold && Reglages.SonSurvol > 0 && Time.unscaledTime - born > 0.3f) Sons.Jouer(Son.Survol);
             onEnter?.Invoke();

@@ -229,5 +229,30 @@ namespace BureauCarbone
         public const float SonBruitage = 0.7f;
         // RÉGLAGE : un même son n'est pas rejoué à moins de tant de secondes (évite les rafales)
         public const float SonEcartMin = 0.06f;
+
+        // ---- le tiroir des billets (30 nov., Gabriel) : en 1840 illustré, les tickets se rangent contre le bord droit
+
+        // RÉGLAGE : false pour revenir à la colonne de tickets toujours ouverte
+        public static bool Tiroir = true;
+        // RÉGLAGE : ce qu'on voit encore d'un ticket rangé, en pixels, au bord droit de l'écran
+        public const float TiroirLisiere = 46f;
+        // RÉGLAGE : la souris commence à « tirer » les tickets à tant de pixels à gauche de la colonne
+        public const float TiroirApproche = 180f;
+        // RÉGLAGE : à l'approche de la souris, les tickets sortent jusqu'à cette part du chemin (avant de s'ouvrir pour de bon)
+        public const float TiroirPenche = 0.16f;
+        // RÉGLAGE : ouvert, il reste ouvert tant que la souris est à moins de tant de pixels de la colonne
+        public const float TiroirGarde = 70f;
+        // RÉGLAGE : la souris partie, il attend tant de secondes avant de rentrer
+        public const float TiroirAttente = 0.45f;
+        // RÉGLAGE : l'écart entre deux tickets qui sortent (ou rentrent) l'un après l'autre, en secondes
+        public const float TiroirDecalage = 0.05f;
+        // RÉGLAGE : le ressort (plus raide : plus vif ; moins amorti : il dépasse et rebondit davantage)
+        public const float TiroirRaideur = 260f;
+        public const float TiroirAmorti = 17f;
+        // RÉGLAGE : l'inclinaison d'un ticket en mouvement, en degrés par pixel/seconde, et son maximum
+        public const float TiroirInclinaison = 0.012f;
+        public const float TiroirInclinaisonMax = 9f;
+        // RÉGLAGE : rangé, un ticket « respire » : il avance et recule de tant de pixels
+        public const float TiroirSouffle = 4f;
     }
 }

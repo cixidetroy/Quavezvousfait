@@ -381,6 +381,41 @@ namespace BureauCarbone.Tests
         static void Shots(string name) { Shot(name + "-1920", 1920, 1080); Shot(name + "-1280", 1280, 720); }
 
         // 29 nov. (lisibilité de l'écran de 1840) : le casier sans la ligne « au hasard · choisis » ; une fiche cliquée le
+        // 30 nov. (Gabriel) : le tiroir des billets. Rangé, il ne reste qu'une lisière de chaque ticket au bord droit ; forcé
+        // ouvert, les tickets sortent l'un après l'autre sur leur ressort. Captures : tiroir-1-range, tiroir-2-sort, tiroir-3-ouvert.
+        [UnityTest]
+        public IEnumerator TicketDrawerSlides()
+        {
+            yield return null;
+            var ctl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+            if (ctl == null) ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            SkipMonday(v);
+            yield return null;
+            var s = v.State;
+            Assume.That(s.Era.Illustre && Reglages.Tiroir, "1840 illustré, tiroir des billets");
+            if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); }
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            v.Refresh();
+            v.Instant = false;   // le ressort joue pour de vrai
+            v.ForceTiroir(false);
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.IsNotNull(v.FindByName("Rail 1"), "chaque ticket est dans son rail");
+            Assert.IsFalse(v.TiroirOuvert);
+            Shot("tiroir-1-range");
+            v.ForceTiroir(true);
+            yield return new WaitForSecondsRealtime(0.14f);
+            Shot("tiroir-2-sort");
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.IsTrue(v.TiroirOuvert);
+            Shot("tiroir-3-ouvert");
+            v.ForceTiroir(null);
+        }
+
         // matin : l'étiquette « arrive … » sur les tickets, un fanion par demande (rouge pour la fiche choisie) ; un ticket
         // imposé par la Suie (grand nuage) à côté d'un ticket qui fume (petits nuages) ; un ticket amélioré (macaron et frais).
         // Captures : lisible-1-matin, lisible-2-fiche, lisible-3-suie-et-fumee, lisible-4-ameliore, lisible-5-mots (survol).
