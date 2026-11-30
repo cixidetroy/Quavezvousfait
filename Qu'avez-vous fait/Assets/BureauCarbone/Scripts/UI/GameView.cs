@@ -401,6 +401,7 @@ namespace BureauCarbone
             weekSnap = -1; weekSeen = -1; smokeShown = -1; windowShown = null; crossK = -1;   // écran final de 1840
             carnetShown = false;
             BuildBoard();
+            TutoBegin();   // 30 nov. : le tutoriel, en 1840 seulement
             Say(null); // pas de consigne à l'écran (23 nov.) : le tuto sera repensé, sans texte
             // 29 nov. : le rideau de fer se lève sur le premier jour, puis la date s'annonce
             if (Instant) Toast(Cap(s.Era.Date(s.Day)) + LinesNote(), s.NewLines.Count > 0 ? 3f : 1.1f);
@@ -2113,6 +2114,7 @@ namespace BureauCarbone
         // Deux clics : tant qu'un ticket est soulevé, l'aimant suit la souris sur la carte (appelé à chaque image).
         public void Tick()
         {
+            TutoTick();   // 30 nov. : le tutoriel de 1840 (Tutoriel.cs)
             // tant qu'un ticket est tenu, les ronds à la plume se dessinent et les pointillés avancent
             if (hold.Card != null && map != null && s != null) map.DrawTargets(s, th, hold, Time.unscaledTime);
             // 29 nov. (soir, bloc 3) : le fil rouge vers la ville du voyageur choisi (ou survolé), tant qu'on ne tient rien

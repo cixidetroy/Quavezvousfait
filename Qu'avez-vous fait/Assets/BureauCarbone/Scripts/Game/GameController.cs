@@ -68,7 +68,7 @@ namespace BureauCarbone
             var kb = Keyboard.current;
             if (kb == null || view == null) return;
             if (kb.f5Key.wasPressedThisFrame) view.Restart();
-            if (kb.escapeKey.wasPressedThisFrame) view.Escape();
+            if (kb.escapeKey.wasPressedThisFrame) view.EscapeKey();   // 30 nov. : rien à refermer : le menu pause
             if (kb.mKey.wasPressedThisFrame) Sons.Muet();   // 30 nov. : M coupe et remet le son
             // triche (30 nov., Sophie) : F8 mène au panneau de fin d'époque (un second F8 : l'époque suivante) ; Maj+F8 : l'époque d'avant ;
             // F9 : le monde suivant de l'époque (Maj+F9 : le précédent)
