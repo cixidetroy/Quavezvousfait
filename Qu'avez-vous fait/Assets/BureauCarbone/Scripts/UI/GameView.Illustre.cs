@@ -683,7 +683,8 @@ namespace BureauCarbone
         const float IlBustH = 198, IlBustW = 200;                       // bustes de 22 % de haut
         const float IlSlipW = 192;                                      // bordereaux de 12 % de large
         static readonly Rect IlWatch = new Rect(43, 747, 100, 95);      // la montre (décor), posée sur la ligne du comptoir
-        static readonly Rect IlInkwell = new Rect(239, 752, 134, 90);   // l'encrier = le registre
+        // l'encrier = le registre (30 nov. soir, disposition C : décalé comme les fiches ; en 1960 et 2020 il était trop à droite)
+        static Rect IlInkwell => new Rect(239 - (Reglages.DispositionC ? IlDecalageC : 0), 752, 134, 90);
         static readonly Rect IlCup = new Rect(1273, 738, 100, 104);     // la tasse
         static readonly Rect IlEndButton = new Rect(1392, 808, 197, 56); // « Finir la journée »
 

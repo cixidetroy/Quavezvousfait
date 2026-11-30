@@ -70,6 +70,7 @@ namespace BureauCarbone
         // Le texte sous la cour (le casier lui-même est dessiné avec la main : IlCasierTiroirC).
         void IlCasierDroite()
         {
+            return;   // 30 nov. (soir, Sophie : « choisis tes billets dans le casier : enlève »)
             int chosen = s.Hand.Count;
             // (30 nov. soir, Sophie : « trop bas ») : juste sous le dernier billet ou la dernière place de la cour
             int slots = Mathf.Max(1, s.HandTarget);
