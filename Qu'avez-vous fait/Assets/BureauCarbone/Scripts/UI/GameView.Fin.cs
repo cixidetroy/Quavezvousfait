@@ -45,7 +45,7 @@ namespace BureauCarbone
 
             // la vue, comme à la fin de la semaine
             const float part = MelissaArt.ViewWindowPart;
-            float vw = 1240, vh = vw / 1.5f * part, vx = (SW - vw) / 2, vy = 8;
+            float vw = 960, vh = vw / 1.5f * part, vx = (SW - vw) / 2, vy = 8;   // (assez petite pour que la feuille tienne en entier)
             var view = MelissaArt.Illustre("interface/vue/" + VueName());
             if (view != null)
             {
@@ -65,14 +65,14 @@ namespace BureauCarbone
             // la ligne du haut : la date, la caisse ; un trait dessous
             var head = UIKit.Place(UIKit.Node("En-tête", sheet), 0, 0, sw, 70);
             UIKit.LabelAt(head, Cap(s.Era.Date(s.Day)) + " · fin de l’époque", fell, 32, LetterInk, 40, 14, sw * 0.6f, 50, TextAnchor.MiddleLeft);
-            var cash = UIKit.LabelAt(head, "Caisse : ", fell, 32, LetterInk, sw - 360, 14, 200, 50, TextAnchor.MiddleRight);
+            var cash = UIKit.LabelAt(head, "Caisse : ", fell, 32, LetterInk, sw - 360, 8, 200, 52, TextAnchor.LowerRight);
             cash.raycastTarget = false;
-            UIKit.LabelAt(head, s.Money + " F", fell, 46, LetterInk, sw - 160, 6, 130, 60, TextAnchor.MiddleLeft);
+            UIKit.LabelAt(head, s.Money + " F", fell, 46, LetterInk, sw - 160, 8, 130, 56, TextAnchor.LowerLeft);
             UIKit.Place(UIKit.Rect(head, "Trait", LetterInk).rectTransform, 40, 66, sw - 80, 2);
             items.Add(head);
 
             // à gauche : le registre fermé (dessiné en attendant une image), un clic l'ouvre
-            float bh = Mathf.Min(sh - 150, 250), bw = bh * 0.78f, bx = 90, by = 96;
+            float bh = Mathf.Min(sh - 140, 300), bw = bh * 0.76f, bx = 90, by = 88;
             var book = UIKit.Place(UIKit.Node("Registre fermé", sheet), bx, by, bw, bh + 44);
             var cover = UIKit.Place(UIKit.Node("Couverture", book), 0, 0, bw, bh);
             cover.localEulerAngles = new Vector3(0, 0, 4);
@@ -87,7 +87,7 @@ namespace BureauCarbone
                 UIKit.Place(UIKit.Rect(cover, "Dos", EraTheme.Hex("#1A0F08")).rectTransform, 0, 0, 16, bh);
                 var frame = UIKit.Shape(cover, "Cadre", 30, 30, bw - 70, bh - 60, new Rect(0, 0, bw - 70, bh - 60));
                 frame.Box(1, 1, bw - 72, bh - 62, Color.clear, EraTheme.Hex("#C9B48A"), 2.5f);
-                UIKit.LabelAt(cover, "Registre", fell, 26, EraTheme.Hex("#C9B48A"), 30, bh / 2 - 22, bw - 70, 44, TextAnchor.MiddleCenter);
+                UIKit.LabelAt(cover, "Registre", fell, 22, EraTheme.Hex("#C9B48A"), 30, bh / 2 - 22, bw - 70, 44, TextAnchor.MiddleCenter);
             }
             UIKit.Stretch(UIKit.Rect(cover, "Zone", Color.clear, true).rectTransform);
             UIKit.LabelAt(book, "Le registre de " + s.Era.id, Hand, 30, LetterInk, -20, bh + 4, bw + 40, 40, TextAnchor.MiddleCenter);
@@ -98,7 +98,7 @@ namespace BureauCarbone
             items.Add(book);
 
             // à droite : le monde, le pourquoi, passer, rejouer
-            float rx = bx + bw + 120, rw = sw - rx - 60, ry = 100;
+            float rx = bx + bw + 100, rw = sw - rx - 60, ry = 84;
             var col = UIKit.Place(UIKit.Node("Vers", sheet), rx, ry, rw, sh - ry - 20);
             bool next = HasNextEra();
             string nextId = next ? data.epoques[data.epoques.FindIndex(e => e.id == s.Era.id) + 1].id : null;
