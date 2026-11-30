@@ -15,6 +15,21 @@ namespace BureauCarbone
     public partial class GameView
     {
         RectTransform cour;
+        // 30 nov. (soir, Gabriel) : les cartes des véhicules, pour y lâcher un voyageur glissé (Draggable, GameView.cs)
+        readonly Dictionary<Route, RectTransform> courCartes = new Dictionary<Route, RectTransform>();
+
+        // Le véhicule de la cour sous ce point de l'écran, ou null.
+        Route CourRouteUnder(Vector2 screen)
+        {
+            if (!CourVisible) return null;
+            foreach (var kv in courCartes)
+            {
+                if (kv.Value == null || !s.Routes.Contains(kv.Key)) continue;
+                var cam = kv.Value.GetComponentInParent<Canvas>()?.worldCamera;
+                if (RectTransformUtility.RectangleContainsScreenPoint(kv.Value, screen, cam)) return kv.Key;
+            }
+            return null;
+        }
 
         static readonly Color CourFond = EraTheme.Hex("#D9CBAE"), CourBord = EraTheme.Hex("#8C5E2E"), CourPointille = EraTheme.Hex("#A98458");
 
@@ -24,6 +39,7 @@ namespace BureauCarbone
         {
             if (cour == null) return;
             UIKit.Clear(cour);
+            courCartes.Clear();
             if (!CourVisible) return;
             var r0 = IlCour;
             var root = UIKit.Place(UIKit.Node("Panneau de la cour", cour), r0.x, r0.y, r0.width, r0.height);
@@ -68,6 +84,15 @@ namespace BureauCarbone
         void CourVehicle(RectTransform parent, Route r, float x, float y, float w, float h, bool joinable)
         {
             var box = UIKit.Place(UIKit.Node("Véhicule de la cour " + r.Id, parent), x, y, w, h);
+            courCartes[r] = box;
+            // un voyageur glissé au-dessus : un cadre doré (il montera si on le lâche)
+            bool vise = hold.Pax != null && hold.HoverRoute == r;
+            if (vise)
+            {
+                var halo = UIKit.Shape(box, "Cadre doré", -6, -6, w + 12, h + 12, new Rect(0, 0, w + 12, h + 12));
+                RoundBox(halo, 1, 1, w + 10, h + 10, 9, Reglages.Dore, 0);
+                halo.raycastTarget = false;
+            }
             var g = UIKit.Shape(box, "Emplacement", 0, 0, w, h, new Rect(0, 0, w, h));
             RoundBox(g, 1, 1, w - 2, h - 2, 6, LetterPaper, 2);
             g.raycastTarget = true;

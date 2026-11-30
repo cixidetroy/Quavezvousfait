@@ -1339,9 +1339,10 @@ namespace BureauCarbone
             {
                 if (hold.Pax != t) return;
                 MoveGhost(e);
-                Route hr = null;
-                if (map.ToSvg(e.position, out var q)) hr = MapView.NearestRoute(s, t, q, 40);
-                if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); }
+                // 30 nov. (soir, Gabriel) : lâché sur un véhicule de la cour, il y monte aussi (GameView.Cour.cs)
+                Route hr = Ill ? CourRouteUnder(e.position) : null;
+                if (hr == null && map.ToSvg(e.position, out var q)) hr = MapView.NearestRoute(s, t, q, 40);
+                if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); if (Ill) RenderCour(); }
             };
             // vers un trajet ; 29 nov. (soir, bloc 3) : ou, en 1840 illustré, sur la pancarte « Revenez demain » ou « Oust »
             p.End = e =>
