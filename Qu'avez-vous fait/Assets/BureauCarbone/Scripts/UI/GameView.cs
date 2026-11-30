@@ -409,6 +409,41 @@ namespace BureauCarbone
 
         public void Restart() => ShowWelcome();
 
+        // 30 nov. (Sophie) : F8 mène au panneau de fin d'époque (la transition) : la partie se termine tout de suite (les trajets en
+        // route arrivent, ceux qui attendent partent). Sur ce panneau, un second F8 : l'époque suivante, comme son bouton.
+        public void CheatToEnd()
+        {
+            if (s == null || hold.Anim >= 0) return;
+            if (s.Phase == Phase.End) { CheatEra(1); return; }
+            if (ghost != null) EndDrag();
+            CloseModal();
+            CloseTripCard();
+            if (letterOpen) CloseLetter();
+            HideShutter();
+            fading = false; nightFlow = false; boardFx = false;
+            DayFlow.Finish(s);
+            SaveBilan();
+            RenderAll();
+            Toast("Triche : fin de " + s.Era.id);
+        }
+
+        // 30 nov. (Sophie) : F9 (Maj+F9 pour revenir) : le monde suivant de l'époque (1960 : Essor, Ouverture, Enracinement ; 2020 : ses 9 mondes).
+        public void CheatWorld(int dir)
+        {
+            if (data.epoques.Count == 0) return;
+            var era = data.Epoque(s != null ? s.Era.id : wEra);
+            if (era == null || era.mondes.Count < 2) { Toast("Triche : cette époque n’a qu’un monde"); return; }
+            if (ghost != null) EndDrag();
+            int i = era.mondes.FindIndex(m => m.cle == (s != null ? s.Era.monde : wWorld));
+            var next = era.mondes[((Mathf.Max(0, i) + dir) % era.mondes.Count + era.mondes.Count) % era.mondes.Count];
+            wEra = era.id;
+            wWorld = next.cle;
+            if (era.decks.Count > 0 && (wDeck == null || era.decks.All(dk => dk.nom != wDeck))) wDeck = era.decks[0].nom;
+            foreach (var f in VariantFamilies(era)) if (!wVariants.ContainsKey(wEra + f)) wVariants[wEra + f] = rnd.Next(2) == 0 ? "ok" : "ko";
+            StartGame();
+            Toast("Triche : " + era.id + " · " + next.nom);
+        }
+
         // Triche (F8, Maj+F8 pour revenir) : passer à l'époque suivante sans repasser par l'accueil.
         // Le sort des familles dans l'époque jouée décide de leur variante dans la suivante ; le deck garde sa place dans la liste.
         public void CheatEra(int dir)

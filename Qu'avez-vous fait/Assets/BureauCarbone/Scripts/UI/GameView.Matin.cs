@@ -29,7 +29,10 @@ namespace BureauCarbone
         static readonly Rect IlCasier = new Rect(12, 150, 306, 630);   // devant la fenêtre et les pancartes, sous le ruban « 1840 »
         // 30 nov. (Sophie, 1960 : « le casier un peu trop grand et un peu trop bas ») : sous le ruban, au-dessus de la bande orange
         static readonly Rect IlCasier60 = new Rect(18, 124, 292, 508);
-        static readonly Color CasierWood = EraTheme.Hex("#7A5532"), CasierCell = EraTheme.Hex("#4E3520"), CasierGold = EraTheme.Hex("#F2C14E");
+        static readonly Color CasierWood40 = EraTheme.Hex("#7A5532"), CasierCell40 = EraTheme.Hex("#4E3520"), CasierGold = EraTheme.Hex("#F2C14E");
+        // 30 nov. (Sophie : « change la couleur du casier ») : en 1960, vert canard (celui du cadre du titre et du carrelage)
+        static Color CasierWood => MelissaArt.IlluEpoque == "1960" ? EraTheme.Hex("#2E6B5E") : CasierWood40;
+        static Color CasierCell => MelissaArt.IlluEpoque == "1960" ? EraTheme.Hex("#21524A") : CasierCell40;
 
         // Une case du casier : les cartes d'un même transport (ou d'une même action), avec les mêmes améliorations.
         class CasierRow
