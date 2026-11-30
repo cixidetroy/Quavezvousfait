@@ -18,7 +18,11 @@ namespace BureauCarbone
         static readonly Rect IlMap = new Rect(328, 104, 947, 523);      // la carte : 20,5–79,7 % ; 11,5–69,7 %
         static readonly Rect IlHand = new Rect(1291, 99, 293, 575);     // les tickets : 80,7–99 %, à partir de y 11 %
         static readonly Rect IlPanel = new Rect(14, 404, 222, 224);     // (l'ancien panneau sous la fenêtre : plus affiché)
-        static readonly Rect IlWindow = new Rect(29, 92, 286, 363);     // la fenêtre : 1,8–19,7 % ; 10,2–50,6 %
+        static readonly Rect IlWindow40 = new Rect(29, 92, 286, 363);     // la fenêtre : 1,8–19,7 % ; 10,2–50,6 %
+        // 30 nov. (Sophie, 1960 : « la fenêtre est trop basse, et les panneaux aussi ») : la vitrine juste sous le ruban (y 150 en
+        // 1920 × 1080), x 25–370, à ses proportions ; les pancartes dessous, 15 px d'écart, même largeur, au-dessus de la bande orange
+        static readonly Rect IlWindow60 = new Rect(21, 125, 288, 213);
+        static Rect IlWindow => MelissaArt.IlluEpoque == "1960" ? IlWindow60 : IlWindow40;
         static readonly Rect IlWall = new Rect(325, 635, 957, 175);     // le mur du hall : 20,3–80,1 % ; 70,6–90 %
         const float IlCounterTop = 783;                                 // le haut du comptoir, toute la largeur : y 87 %
         const float IlDeskLine = 842;                                   // la ligne où les objets sont posés : y 93,5 %
@@ -26,7 +30,9 @@ namespace BureauCarbone
         static readonly Rect IlTitle = new Rect(11, 4, 288, 95), IlYear = new Rect(179, 82, 132, 62);
         static readonly Rect IlWeeks = new Rect(363, 21, 863, 82);      // le semainier : 22,7–76,6 % ; 2,3–11,4 %
         static readonly Rect IlMoney = new Rect(1277, 21, 144, 41), IlSoot = new Rect(1435, 21, 144, 41);   // x 79,8 % et 89,7 %, l 9 %
-        static readonly Rect IlBenchSign = new Rect(24, 535, 277, 0), IlOustSign = new Rect(43, 651, 239, 0); // h : selon l'image
+        static readonly Rect IlBenchSign40 = new Rect(24, 535, 277, 0), IlOustSign40 = new Rect(43, 651, 239, 0); // h : selon l'image
+        static Rect IlBenchSign => MelissaArt.IlluEpoque == "1960" ? new Rect(21, 351, 288, 0) : IlBenchSign40;
+        static Rect IlOustSign => MelissaArt.IlluEpoque == "1960" ? new Rect(21, 464, 288, 0) : IlOustSign40;
         static readonly Rect IlDraw = new Rect(1357, 681, 192, 110);    // la pioche : x 84,8 %, y 75,7 %, l 12 %
         const float IlTicketGap = 5;                                    // 0,6 % entre deux tickets
         const float IlTicketFrame = 12;                                 // le cadre jaune dépasse de 12 px de chaque côté
@@ -109,8 +115,17 @@ namespace BureauCarbone
             Illu(board, "interface/comptoir/mur_hall", IlWall.x, IlWall.yMax - wallH, IlWall.width, wallH, "Mur du hall", true);
             // le cadre de bois foncé de la carte (la carte se pose dedans)
             var fr = UIKit.Shape(board, "Cadre de la carte", IlMap.x - 8, IlMap.y - 8, IlMap.width + 16, IlMap.height + 16, new Rect(0, 0, IlMap.width + 16, IlMap.height + 16));
-            fr.Box(0, 0, IlMap.width + 16, IlMap.height + 16, WoodDark, Ink, 2.5f);
-            fr.Box(5, 5, IlMap.width + 6, IlMap.height + 6, EraTheme.Hex("#5A3820"), Color.clear, 0);
+            if (MelissaArt.IlluEpoque == "1960")
+            {
+                // 30 nov. : en 1960, un cadre chromé (gris clair, trait noir, liseré blanc à l'intérieur) au lieu du bois de 1840
+                fr.Box(0, 0, IlMap.width + 16, IlMap.height + 16, EraTheme.Hex("#BEC6C8"), Ink, 2.5f);
+                fr.Box(6, 6, IlMap.width + 4, IlMap.height + 4, Color.white, Color.clear, 0);
+            }
+            else
+            {
+                fr.Box(0, 0, IlMap.width + 16, IlMap.height + 16, WoodDark, Ink, 2.5f);
+                fr.Box(5, 5, IlMap.width + 6, IlMap.height + 6, EraTheme.Hex("#5A3820"), Color.clear, 0);
+            }
         }
 
         // La vue (claire, ou enfumée à partir de Reglages.VueFumeeSeuil de Suie) derrière les vitres du cadre de la fenêtre.
@@ -628,10 +643,11 @@ namespace BureauCarbone
             // 30 nov. : les pancartes de 1960 sont vides : le mot s'écrit à droite du dessin (la montre, la main)
             if (art != null && MelissaArt.IlluEpoque == "1960")
             {
-                var word = UIKit.LabelAt(rt, text, Title, 40, Ink, w * 0.24f, h * 0.38f, w * 0.7f, h * 0.5f, TextAnchor.MiddleCenter, FontStyle.Normal);
+                // sur une seule ligne, centré dans la zone vide (à droite de la montre ou de la main), la police réduite s'il le faut
+                float zx = w * (text == "Oust" ? 0.26f : 0.18f), zw = w * 0.92f - zx;
+                int fs = Mathf.Max(14, Mathf.Min(40, Mathf.FloorToInt(40 * zw / Mathf.Max(1, UIKit.TextWidth(text, Title, 40)))));
+                var word = UIKit.LabelAt(rt, text, Title, fs, Ink, zx, h * 0.38f, zw, h * 0.5f, TextAnchor.MiddleCenter, FontStyle.Normal);
                 word.horizontalOverflow = HorizontalWrapMode.Overflow;
-                word.resizeTextForBestFit = true; word.resizeTextMinSize = 14; word.resizeTextMaxSize = 40;
-                word.horizontalOverflow = HorizontalWrapMode.Wrap;
                 word.raycastTarget = false;
             }
             else
@@ -709,7 +725,7 @@ namespace BureauCarbone
         {
             var slipArt = MelissaArt.Illustre("interface/comptoir/bordereau");
             float w = IlSlipW, h = slipArt != null ? w * slipArt.Src.height / slipArt.Src.width : w * 0.63f;
-            float y = SH - 4 - h;
+            float y = SH - (MelissaArt.IlluEpoque == "1960" ? 12 : 4) - h;   // 30 nov. (1960) : le bordereau entier, à 14 px du bas (1920 × 1080)
             slots[t] = new Rect(cx - w / 2, y, w, h);
             var box = PlaceC(UIKit.Node("Bordereau de " + t.Who, parent), cx - w / 2, y, w, h);
             box.localEulerAngles = new Vector3(0, 0, selected ? 0 : ((t.Uid * 7) % 5 - 2) * 1.2f);
@@ -740,7 +756,11 @@ namespace BureauCarbone
                 if (min > 0) l.fontSize = Mathf.Clamp(Mathf.FloorToInt(lw / (chars * 0.42f)), min, size);
                 return l;
             }
-            Line(t.Who, Serif, 18, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, h * 0.22f - rh, w - 2 * pad, FontStyle.Normal, 11);
+            // 30 nov. : le nom tient dans son cadre, à gauche du tampon du prix : la police réduite, puis coupé avec « … »
+            float nameW = w - 2 * pad - (MelissaArt.IlluEpoque == "1960" ? 50 : 0);
+            string who = t.Who;
+            while (who.Length > 4 && UIKit.TextWidth(who, Serif, 11) > nameW) who = who.Substring(0, who.Length - 2).TrimEnd() + "…";
+            Line(who, Serif, 18, t.Family ? EraTheme.Family(t.Cas.fil) : Ink, pad, h * 0.22f - rh, nameW, FontStyle.Normal, 11);
             Line("Pour", Serif, 13, grey, pad, row1 - rh, 40);
             Line(s.Era.NomVille(t.Ville), Hand, 30, CityRing, pad + 38, row1 - rh + 2, w - 2 * pad - 38 - 46, FontStyle.Normal, 16);
             Line("Avant", Serif, 13, grey, pad, row2 - rh, 40);
