@@ -186,6 +186,10 @@ namespace BureauCarbone
         // images dans Resources/Provisoire/1840-illustre/). Vide : "melissa".
         public string style1840;
         public bool Illustre => style1840 == "illustre";
+        // 30 nov. (1960) : les visages propres à l'époque (Resources/Provisoire/<dossierVisages>/<n>C.png) et leurs types ;
+        // vide : les 12 visages de Melissa (parametres.visages). Un visage fixé (un numéro) reste celui de Melissa.
+        public string dossierVisages;
+        public VisagesData visages;
 
         public VilleData Ville(string cle) => villes.Find(v => v.cle == cle);
         public MondeData Monde(string cle) => mondes.Find(m => m.cle == cle || m.id == cle || m.nom == cle);

@@ -205,6 +205,10 @@ $e60 = [ordered]@{
     prixRamoneur = $e40.prixRamoneur; comptoirEntier = $e40.comptoirEntier
     objets = @($e40.objets | ForEach-Object { Clone-Obj $_ }); ameliorations = @($e40.ameliorations | ForEach-Object { Clone-Obj $_ })
     speciales = @($e40.speciales | ForEach-Object { Clone-Obj $_ })
+    # 30 nov. : les 36 visages de 1960 (Provisoire/1960-illustre/perso/<n>C.png) et leurs types ; un visage fixé reste Melissa
+    dossierVisages = '1960-illustre/perso'
+    visages = [ordered]@{ f = @(1, 2, 3, 4, 5, 13, 14, 15, 25, 26, 27, 28, 29); m = @(6, 7, 8, 17, 19, 30, 31, 32); jeune_h = @(9, 18, 20, 33)
+        vieille = @(10, 21, 34); vieux = @(11, 22, 35); fille = @(16, 23); garcon = @(12, 24, 36); nombre = 36 }
 }
 $ids = @($d.epoques | ForEach-Object { $_.id })
 $d.epoques[[array]::IndexOf($ids, '1960')] = $e60

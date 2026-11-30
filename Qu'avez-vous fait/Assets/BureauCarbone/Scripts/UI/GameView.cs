@@ -1235,7 +1235,13 @@ namespace BureauCarbone
         // Les dessins des voyageurs (12 visages de Melissa) : choisi à l'arrivée selon le type du cas (femme, homme, fille,
         // garçon), jamais deux fois le même dans la salle et sur les trajets du jour (GameState.AssignFace).
         // 1840 illustré (28 nov.) : les portraits en couleur
-        Art Face(Traveler t) => MelissaArt.Get("perso/" + s.AssignFace(t) + (Ill ? "C" : th.Portraits));
+        // 30 nov. (1960) : un visage tiré parmi ceux de l'époque (Provisoire/1960-illustre/perso) ; un visage fixé reste celui de Melissa
+        Art Face(Traveler t)
+        {
+            int n = s.AssignFace(t);
+            bool own = Ill && !string.IsNullOrEmpty(s.Era.dossierVisages) && !int.TryParse(t.Cas.visage ?? "", out _);
+            return (own ? MelissaArt.Illustre("perso/" + n + "C") : null) ?? MelissaArt.Get("perso/" + n + (Ill ? "C" : th.Portraits));
+        }
 
         // ---- 1960 (26 nov.) : les visuels du monde joué (Essor, Ouverture, Enracinement), Melissa d'abord, sinon le provisoire
         // (Resources/Melissa/1960/<chemin>, puis Resources/Provisoire/1960/<chemin>). Hors de 1960 : null, l'écran garde ses dessins.
