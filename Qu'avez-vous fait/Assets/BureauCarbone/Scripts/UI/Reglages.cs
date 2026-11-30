@@ -245,6 +245,10 @@ namespace BureauCarbone
         public const float TiroirApproche = 50f;
         // RÉGLAGE (30 nov. soir, Gabriel) : le casier du matin se range contre le bord gauche comme les tickets (false : toujours ouvert)
         public static bool CasierTiroir = true;
+        // RÉGLAGE (30 nov. soir, Gabriel : « qu'il rentre dès que la souris n'est plus dessus ») : ouvert, le casier reste sorti tant
+        // que la souris est à moins de tant de pixels de son bord droit (0 : sur lui seulement), et rentre tant de secondes après
+        public const float CasierGarde = 0f;
+        public const float CasierAttente = 0.08f;
         // RÉGLAGE : le matin, des cases « place libre » en pointillés dans la main (false : rien, 30 nov. soir, Gabriel)
         public static bool PlacesLibres = false;
         // RÉGLAGE : à l'approche de la souris, les tickets sortent jusqu'à cette part du chemin (avant de s'ouvrir pour de bon)

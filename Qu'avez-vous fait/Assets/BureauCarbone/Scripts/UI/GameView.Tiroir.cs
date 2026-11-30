@@ -173,7 +173,7 @@ namespace BureauCarbone
 
     // 30 nov. (soir, Gabriel) : un panneau entier rangé contre le bord GAUCHE de l'écran, comme le tiroir des billets : il n'en
     // reste qu'une lisière qui respire ; la souris SUR la lisière le fait sortir, sur un ressort, en penchant selon sa vitesse ;
-    // la souris partie (au-delà du panneau et de Reglages.TiroirGarde), il rentre après Reglages.TiroirAttente.
+    // la souris partie du panneau (Reglages.CasierGarde), il rentre aussitôt (Reglages.CasierAttente).
     // Sert au casier du matin. L'état (Etat) est gardé par GameView : le panneau est redessiné à chaque billet choisi.
     public class TiroirPanneau : MonoBehaviour
     {
@@ -212,8 +212,9 @@ namespace BureauCarbone
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(zone, m.position.ReadValue(), null, out var local)) return false;
             var r = zone.rect;
             float mx = local.x - r.xMin, my = r.yMax - local.y;
-            if (my < place.y - (etat.ouvert ? 40 : 0) || my > place.yMax + (etat.ouvert ? 40 : 0)) return false;
-            return etat.ouvert ? mx <= place.xMax + Reglages.TiroirGarde : mx <= Reglages.TiroirLisiere;
+            // 30 nov. (soir, Gabriel : « il doit rentrer dès que la souris n'est plus dessus ») : ouvert, seulement sur le panneau lui-même
+            if (my < place.y || my > place.yMax) return false;
+            return etat.ouvert ? mx <= place.xMax + Reglages.CasierGarde : mx <= Reglages.TiroirLisiere;
         }
 
         void Update()
@@ -222,7 +223,7 @@ namespace BureauCarbone
             float now = Time.unscaledTime;
             bool veut = Veut();
             if (veut) etat.quitte = now;
-            bool ouvert = veut || (etat.ouvert && now - etat.quitte < Reglages.TiroirAttente && !(force?.Invoke()).HasValue);
+            bool ouvert = veut || (etat.ouvert && now - etat.quitte < Reglages.CasierAttente && !(force?.Invoke()).HasValue);
             if (ouvert && !etat.ouvert && !(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse);
             etat.ouvert = ouvert;
             float goal = ouvert ? 0 : Range;
