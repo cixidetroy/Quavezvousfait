@@ -42,7 +42,10 @@ namespace BureauCarbone
             railRts.Clear();
             if (!TiroirActif) return;
             var kids = new List<RectTransform>();
-            foreach (Transform t in hand) kids.Add((RectTransform)t);
+            // 30 nov. (soir, Gabriel : « chaque billet choisi rejoue l'arrivée de tous les tickets ») : les rails du rendu d'avant
+            // sont encore là (Destroy attend la fin de l'image) ; on les saute, sinon les tickets prenaient les rangs suivants,
+            // tout neufs, et ressortaient tous du bord
+            foreach (Transform t in hand) if (!t.name.StartsWith("Rail ")) kids.Add((RectTransform)t);
             for (int i = 0; i < kids.Count; i++)
             {
                 var kid = kids[i];
