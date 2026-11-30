@@ -56,7 +56,7 @@ namespace BureauCarbone.Tests
             var s = DayFlow.NewGame(Data(), "1840", "Le bureau", new Dictionary<string, string>(), 11);
             Assert.AreEqual(Phase.Day, s.Phase, "pas d'achats le premier lundi");
             Assert.AreEqual(2, s.Day, "le premier matin, mardi");
-            Assert.AreEqual(3, s.Money, "0 F au départ, 3 F le matin");
+            Assert.AreEqual(13, s.Money, "30 nov. (Sophie) : 10 F au départ, 3 F le matin");
             Assert.AreEqual(4, s.HandSize);
             Assert.AreEqual(6, s.Deck.Count, "6 tickets au départ");
             Assert.IsTrue(s.Waiting.All(t => t.Prime == 0), "plus de primes en 1840 (Sophie, 28 nov.)");
