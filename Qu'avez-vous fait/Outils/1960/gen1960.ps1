@@ -55,6 +55,53 @@ $e40.intro = $TX.intro1840
 foreach ($v in $e40.villes) { $v | Add-Member -NotePropertyName etranger -NotePropertyValue ($foreign -contains $v.cle) -Force }
 $d.version = $TX.version
 
+# ---------------------------------------------------------------- 30 nov. : une carte et un réseau par monde (Docs/1960/reseaux-1960.json)
+# Les clés de ville gardent le rôle de 1840 (bru, lie, gan...) : dossiers, variantes et lignes achetées en 1840 suivent ; seuls le nom
+# affiché et la position (fraction de la carte du monde) changent. Lignes du lundi : 1 = offerte (lundi), 2 et 3 = payantes (12 F, 18 F).
+$RES = [IO.File]::ReadAllText((Join-Path $Root 'Docs\1960\reseaux-1960.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
+$belges = @('Bruxelles','Charleroi','Louvain','Malines','Vilvorde','Ninove','Wavre','Hal','Nivelles')
+$nom1840 = [ordered]@{ lie='Liège'; gan='Gand'; par='Paris'; anv='Anvers'; ost='Ostende'; nam='Namur'; lil='Lille'; lon='Londres' }
+$prixLundi = @{ 2 = 12; 3 = 18 }
+$avant = [ordered]@{}
+function New-World-Net($w) {
+    $net = $RES.mondes.$w
+    $vs = @()
+    foreach ($v in $net.villes) {
+        $b = $e40.villes | Where-Object { $_.cle -eq $v.cle } | Select-Object -First 1
+        if ($b -eq $null) { $b = $e40.villes | Where-Object { $_.cle -eq 'lon' } | Select-Object -First 1 }
+        $c = Clone-Obj $b
+        $c.cle = $v.cle; $c.nom = $v.nom
+        $c | Add-Member -NotePropertyName xIllustre -NotePropertyValue ([double]$v.x) -Force
+        $c | Add-Member -NotePropertyName yIllustre -NotePropertyValue ([double]$v.y) -Force
+        $c | Add-Member -NotePropertyName monument -NotePropertyValue '' -Force
+        $c | Add-Member -NotePropertyName etranger -NotePropertyValue (-not ($belges -contains $v.nom)) -Force
+        $vs += $c
+    }
+    $ts = @()
+    foreach ($t in $net.troncons) {
+        $sfx = $suffix[$t.type]; $ka = $t.a; $kb = $t.b
+        if ($e40.troncons | Where-Object { $_.cle -eq "$kb-$ka-$sfx" }) { $ka = $t.b; $kb = $t.a }
+        $l = [int]$t.lundi; $lundi = 0; $achat = 0; $prix = 0
+        if ($l -eq 1) { $lundi = 1 } elseif ($l -ge 2) { $achat = $l; $prix = $prixLundi[$l] }
+        $ts += [ordered]@{ cle = "$ka-$kb-$sfx"; a = $ka; b = $kb; type = $t.type; longueur = [int]$t.longueur; decalage = 0; courbe = 0.0; points = @();
+            amelioration = $prix; lundi = $lundi; lundiAchat = $achat }
+    }
+    # deux tronçons entre les mêmes villes (route + rail...) : des courbes opposées, pour qu'ils restent distincts
+    $bends = @(0.14, -0.14, 0.27, -0.27)
+    foreach ($g in ($ts | Group-Object { (@($_.a, $_.b) | Sort-Object) -join '|' })) {
+        if ($g.Count -lt 2) { continue }
+        $i = 0; foreach ($t in $g.Group) { $t.courbe = $bends[[Math]::Min($i, 3)]; $i++ }
+    }
+    return @{ villes = $vs; troncons = $ts }
+}
+# Le nom des villes de 1840 remplacé par celui du monde, en un seul passage (Gand -> Lille et Lille -> Cologne en même temps).
+function Rename-Places($text, $map) {
+    if ([string]::IsNullOrEmpty($text)) { return $text }
+    $keys = @($map.Keys | Sort-Object { -$_.Length })
+    $pat = '(?<![\p{L}])(' + (($keys | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')(?![\p{L}])'
+    return [regex]::Replace($text, $pat, { param($mm) $map[$mm.Value] })
+}
+
 # ---------------------------------------------------------------- 1960
 function Clone-Obj($o) { return ($o | ConvertTo-Json -Depth 30 | ConvertFrom-Json) }
 $base = @()
@@ -84,9 +131,11 @@ $mondes = @()
 foreach ($w in @('A', 'B', 'C')) {
     $m = $src.mondes.$w
     $tw = $TX.mondes.$w
-    $tr = @()
-    foreach ($t in $m.troncons_base) { if ($t.terrain -eq 'tram') { $tr += New-Edge $t.a $t.b $t.terrain $t.longueur 0 } }
-    foreach ($l in $m.lignes_du_lundi) { foreach ($t in $l.troncons) { $tr += New-Edge $t.a $t.b $t.terrain $t.longueur $l.semaine } }
+    # 30 nov. : le réseau propre du monde (villes, positions, tronçons) remplace celui de l'époque
+    $net = New-World-Net $w
+    $tr = $net.troncons
+    $wnames = @{}; foreach ($v in $net.villes) { $wnames[$v.cle] = $v.nom }
+    $placeMap = @{}; foreach ($k in $nom1840.Keys) { if ($wnames.ContainsKey($k) -and $wnames[$k] -ne $nom1840[$k]) { $placeMap[$nom1840[$k]] = $wnames[$k] } }
     $corr = @(); $vers = @{}
     foreach ($p in $m.correspondance_1840.PSObject.Properties) { $corr += [ordered]@{ de = $key1840[$p.Name]; vers = $carKey[$p.Value] }; $vers[$key1840[$p.Name]] = $carKey[$p.Value] }
     $deck = [ordered]@{ nom = 'Le bureau'; description = ('Le deck de 1840 « Le bureau », passé en 1960 (' + $m.nom + ').'); provisoire = $false
@@ -98,6 +147,10 @@ foreach ($w in @('A', 'B', 'C')) {
         $ok = $w + $id
         $cid = $id; if ($id -match '^\d') { $cid = 'M' + $id }
         $city = $cityKey[$x.ville]
+        # Ouverture : les voyageurs lointains (New York, Tokyo, Rio) et leur délai
+        $fen = [int]$x.fenetre
+        if ($w -eq 'B' -and $RES.ouverture_destinations.$cid) { $city = $RES.ouverture_destinations.$cid }
+        if ($w -eq 'B' -and $RES.ouverture_fenetres.$cid) { $fen = [int]$RES.ouverture_fenetres.$cid }
         $nom = Get-Over $ok 'nom'; if (-not $nom) { $nom = $f.nom }
         $rep = Get-Over $ok 'replique'; if (-not $rep) { $rep = $f.replique }
         $mv = Get-Over $ok 'mv'; if (-not $mv) { $mv = $f.mv }
@@ -109,25 +162,53 @@ foreach ($w in @('A', 'B', 'C')) {
             cle = $cid; id = $cid; qui = $nom; metier = ''; fil = ''; variante = ''; requiert = ''
             ville = $city; arc = ''; jour = 1; apres = ''; semaine = 0; avecUrgence = $false
             semaineMin = $smin; premierJour = [bool]$x.jour_1; signature = $sig; contexte = (Get-Contexte $f $w)
-            places = [int]$x.places; fenetre = [int]$x.fenetre; delai = 0; prime = [int]$x.bonus; billet = [int]$x.billet; etranger = ($foreign -contains $city)
+            places = [int]$x.places; fenetre = $fen; delai = 0; prime = [int]$x.bonus; billet = [int]$x.billet; etranger = [bool](($net.villes | Where-Object { $_.cle -eq $city } | Select-Object -First 1).etranger)
             replique = $rep; texteOk = $f.ok; texteKo = $f.retard; texteRetard = $f.retard
             texteMauvaiseVille = $mv; texteRefus = $f.refus; texteBanc = $banc
             echo1960 = ''; provisoire = ''; visage = $visage[$id]
         }
+        # 30 nov. : le nom des villes de 1840 remplacé par celui du monde (provisoire : Sophie relira) ; les textes d'avant sont gardés
+        $map = @{} + $placeMap
+        if ($w -eq 'B') { $map['Londres'] = $wnames[$city]; if (@('lon','nam','rio') -notcontains $city) { $map['Londres'] = $wnames['lon'] } }
+        if ($w -eq 'C') { $map.Remove('Londres') }
+        $last = $cas[$cas.Count - 1]
+        $old = [ordered]@{}
+        foreach ($fld in @('replique', 'contexte', 'texteOk', 'texteKo', 'texteRetard', 'texteMauvaiseVille', 'texteRefus', 'texteBanc')) {
+            $before = [string]$last[$fld]
+            $after = Rename-Places $before $map
+            if ($after -ne $before) { $old[$fld] = $before; $last[$fld] = $after }
+        }
+        if ($old.Count -gt 0) { $avant["$w $cid"] = $old }
     }
     $futurs = @(); $fi = 0
     foreach ($f in $tw.futurs) { $c = Clone-Obj $f; $c | Add-Member -NotePropertyName vers -NotePropertyValue $vers2020[$w][$fi] -Force; $futurs += $c; $fi++ }
+    # Enracinement : le train de nuit s'y appelle « Train omnibus » (mêmes chiffres, son dessin)
+    $own = @()
+    if ($w -eq 'C') { $tn = Clone-Obj ($transports | Where-Object { $_.cle -eq 'trainnuit' } | Select-Object -First 1); $tn.nom = 'Train omnibus'; $tn.image = 'train_omnibus'; $own += $tn }
     $mondes += [ordered]@{ cle = $tw.cle; id = $w; nom = $m.nom; intro = $tw.intro; cartes = @($m.cartes | ForEach-Object { $carKey[$_] }); correspondances = $corr
-        troncons = $tr; deck = $deck; futurs = $futurs; cas = $cas }
+        reseauPropre = $true; villes = $net.villes; troncons = $tr; transportsPropres = $own; deck = $deck; futurs = $futurs; cas = $cas }
 }
+# les textes d'avant le renommage, pour la relecture de Sophie
+[IO.File]::WriteAllText((Join-Path $Root 'Docs\1960\textes-1960-avant-renommage.json'), ($avant | ConvertTo-Json -Depth 5), $utf8)
 $villes = @(); foreach ($v in $e40.villes) { $villes += (Clone-Obj $v) }
 $e60 = [ordered]@{
     id = '1960'; titre = 'Agence Vandermeulen · Bruxelles, 120 ans plus tard'; style = 'Ligne claire couleur'; intro = $TX.intro1960
-    dates = (Get-Dates ([datetime]'1960-03-07')); ouverts = $open; tirage = [ordered]@{ min = 2; max = 3 }
+    dates = (Get-Dates ([datetime]'1960-03-07')); ouverts = $open; tirage = (Clone-Obj $e40.tirage)
     villes = $villes; troncons = $base; transports = $transports; actions = @($e40.actions | ForEach-Object { Clone-Obj $_ }); decks = @()
     service = (Clone-Obj $e40.service); cas = @(); familles = @()
     terres = $e40.terres; frontieres = $e40.frontieres; etiquettes = $e40.etiquettes; arbres = $e40.arbres
     mondes = $mondes; arcs = @($TX.arcs)
+    # 30 nov. (Sophie : « toutes les règles de 1840, tout se fait pareil à toutes les époques »)
+    main = $e40.main; cartesGardees = $e40.cartesGardees; trajetsRestent = $e40.trajetsRestent; mainChoisie = $e40.mainChoisie
+    unTronconParTicket = $e40.unTronconParTicket; lundiVendredi = $e40.lundiVendredi; sansPrimes = $e40.sansPrimes
+    argentDepart = $e40.argentDepart; argentMatin = $e40.argentMatin; objetsLundi = $e40.objetsLundi   # (pas tailleDeck : les decks de 1960 viennent du passage)
+    prixRamoneur = $e40.prixRamoneur; comptoirEntier = $e40.comptoirEntier
+    objets = @($e40.objets | ForEach-Object { Clone-Obj $_ }); ameliorations = @($e40.ameliorations | ForEach-Object { Clone-Obj $_ })
+    speciales = @($e40.speciales | ForEach-Object { Clone-Obj $_ })
+    # 30 nov. : les 36 visages de 1960 (Provisoire/1960-illustre/perso/<n>C.png) et leurs types ; un visage fixé reste Melissa
+    dossierVisages = '1960-illustre/perso'
+    visages = [ordered]@{ f = @(1, 2, 3, 4, 5, 13, 14, 15, 25, 26, 27, 28, 29); m = @(6, 7, 8, 17, 19, 30, 31, 32); jeune_h = @(9, 18, 20, 33)
+        vieille = @(10, 21, 34); vieux = @(11, 22, 35); fille = @(16, 23); garcon = @(12, 24, 36); nombre = 36 }
 }
 $ids = @($d.epoques | ForEach-Object { $_.id })
 $d.epoques[[array]::IndexOf($ids, '1960')] = $e60

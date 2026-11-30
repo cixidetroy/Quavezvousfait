@@ -12,7 +12,7 @@ namespace BureauCarbone
     public partial class GameView
     {
         // le style illustré n'existe qu'en 1840
-        bool Ill => s != null && s.Era != null && s.Era.id == "1840" && s.Era.Illustre;
+        bool Ill => s != null && Reglages.EstIllustre(s.Era);   // 30 nov. : 1840, et 1960 (Reglages.Ecran1960Illustre)
 
         // ---- les places de l'écran illustré (scène 1600 x 900), mesurées en % sur montage-1840-final-v2.png (28 nov. (écran final))
         static readonly Rect IlMap = new Rect(328, 104, 947, 523);      // la carte : 20,5–79,7 % ; 11,5–69,7 %
@@ -124,12 +124,23 @@ namespace BureauCarbone
             UIKit.Clear(windowView);
             float w = IlWindow.width, h = IlWindow.height;
             var cadre = MelissaArt.Illustre("interface/fenetre/cadre");
-            var through = MelissaArt.Through(cadre, MelissaArt.Illustre("interface/vue/" + vue));
+            bool white = MelissaArt.IlluEpoque == "1960";   // 30 nov. : la vitrine de 1960 a des vitres blanches opaques
+            var through = MelissaArt.Through(cadre, MelissaArt.Illustre("interface/vue/" + vue), white);
+            if (white) cadre = MelissaArt.WithoutWhiteGlass(cadre);
             if (cadre != null)
             {
                 var r = Fit(cadre, 0, 0, w, h, 0.5f, 1f);
                 if (through != null) DrawAt(windowView, through, r, "Vue");
                 DrawAt(windowView, cadre, r, "Cadre de la fenêtre");
+                // 30 nov. (1960) : le nom de l'agence collé sur la bande verte de la vitrine, vu de l'intérieur (à l'envers)
+                if (white)
+                {
+                    var name = UIKit.LabelAt(windowView, "AGENCE VANDERMEULEN", Title, 26, Color.white, r.x, r.y + r.height * 0.025f, r.width, r.height * 0.1f, TextAnchor.MiddleCenter, FontStyle.Normal);
+                    name.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                    name.rectTransform.anchoredPosition += new Vector2(r.width / 2, -r.height * 0.05f);
+                    name.rectTransform.localScale = new Vector3(-1, 1, 1);
+                    name.raycastTarget = false;
+                }
             }
             else DrawnWindow(windowView, w, h);
         }
@@ -172,14 +183,20 @@ namespace BureauCarbone
             // le titre (son texte est dans l'image), et le ruban « 1840 » posé sur son coin bas-droit, au-dessus de la fenêtre
             var titre = MelissaArt.Illustre("interface/titre");
             Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");
-            if (titre == null)
+            // 30 nov. : le cartouche de 1960 est vide : le titre s'y écrit
+            if (titre == null || MelissaArt.IlluEpoque == "1960")
             {
                 var title = UIKit.LabelAt(band, "Le Bureau\nCarbone", Title, 34, TitleInk, IlTitle.x + 10, IlTitle.y + 4, IlTitle.width - 20, IlTitle.height - 8, TextAnchor.MiddleCenter, FontStyle.Normal);
                 title.lineSpacing = 0.78f;
                 title.resizeTextForBestFit = true; title.resizeTextMinSize = 16; title.resizeTextMaxSize = 34;
             }
             var ruban = MelissaArt.Illustre("interface/ruban_1840");
-            if (ruban != null) DrawAt(band, ruban, Fit(ruban, IlYear.x, IlYear.y, IlYear.width, IlYear.height), "Ruban de l’année");
+            if (ruban != null)
+            {
+                DrawAt(band, ruban, Fit(ruban, IlYear.x, IlYear.y, IlYear.width, IlYear.height), "Ruban de l’année");
+                // 30 nov. : le ruban de 1960 est vide : l'année s'y écrit
+                if (MelissaArt.IlluEpoque == "1960") UIKit.LabelAt(band, s.Era.id, Title, 40, Cream, IlYear.x, IlYear.y, IlYear.width, IlYear.height, TextAnchor.MiddleCenter, FontStyle.Normal).raycastTarget = false;
+            }
             else
             {
                 var rib = UIKit.Shape(band, "Ruban de l’année", IlYear.x, IlYear.y, IlYear.width, IlYear.height, new Rect(0, 0, IlYear.width, IlYear.height));
@@ -264,6 +281,12 @@ namespace BureauCarbone
                 if (art != null)
                 {
                     bx = 0; bw = r.width; cy = r.height * JourY0; ch = r.height * (JourY1 - JourY0);
+                    // 30 nov. : la grille de 1960 est vide : « Semaine n » s'écrit dans la rangée du titre de chaque panneau
+                    if (Sem60)
+                    {
+                        float px0 = r.width * (w == 0 ? 24f : w == 1 ? 665f : 1292f) / 1920, px1 = r.width * (w == 0 ? 627f : w == 1 ? 1256f : 1895f) / 1920;
+                        UIKit.LabelAt(root, "Semaine " + (w + 1), Title, 20, Brick, px0, r.height * TitreY060, px1 - px0, r.height * (TitreY160 - TitreY060), TextAnchor.MiddleCenter, FontStyle.Normal).raycastTarget = false;
+                    }
                 }
                 else
                 {
@@ -279,8 +302,13 @@ namespace BureauCarbone
                     int d = 1 + 7 * w + j;
                     if (d > era.dates.Count) continue;
                     float cw = art != null ? r.width * JourW : (bw - 12) / 5f;
-                    float x = art != null ? r.width * JourX[w, j] - cw / 2 : bx + 6 + j * cw;
+                    float x = art != null ? r.width * JourXAt(w, j) - cw / 2 : bx + 6 + j * cw;
                     var c = new Vector2(x + cw / 2, cy + ch / 2);
+                    if (art != null && Sem60)   // 30 nov. : et le jour dans sa case (« Mar 8 »)
+                    {
+                        var dp = era.Date(d).Split(' ');
+                        UIKit.LabelAt(root, days[j] + " " + (dp.Length >= 2 ? dp[1] : d.ToString()), Serif, 14, s.IsOpen(d) ? Ink : EraTheme.Hex("#8C8070"), x, cy, cw, ch, TextAnchor.MiddleCenter).raycastTarget = false;
+                    }
                     bool open = s.IsOpen(d);
                     // retouches du 28 nov. : sur le dessin, aujourd'hui est un rond à l'encre foncée (plus de surlignage jaune)
                     if (d == s.Day && s.Phase != Phase.End && art != null)
@@ -372,11 +400,22 @@ namespace BureauCarbone
 
         // Dans semainier.png (790 x 75), mesuré sur l'image : le centre de chaque mot « Lun … Ven » (px), sa largeur, et la
         // hauteur de la ligne des jours. Le jeu ne réécrit pas les jours : il pose seulement ses marques sur les mots.
-        static readonly float[,] JourX = {
+        static readonly float[,] JourX40 = {
             { 60.5f / 790, 103.5f / 790, 147f / 790, 179f / 790, 218f / 790 },
             { 323.5f / 790, 362.5f / 790, 402f / 790, 434.5f / 790, 475.5f / 790 },
             { 585f / 790, 625.5f / 790, 665f / 790, 698f / 790, 738f / 790 } };
-        const float JourW = 34f / 790, JourY0 = 38f / 75, JourY1 = 62f / 75;
+        const float JourW40 = 34f / 790, JourY040 = 38f / 75, JourY140 = 62f / 75;
+        // 30 nov. : semainier.png de 1960 (1920 × 214), une grille vide : trois panneaux, une rangée de titre, une rangée de 5 jours
+        static readonly float[,] JourX60 = {
+            { 85.5f / 1920, 206f / 1920, 324f / 1920, 442.5f / 1920, 564.5f / 1920 },
+            { 725f / 1920, 843.5f / 1920, 960f / 1920, 1076.5f / 1920, 1195.5f / 1920 },
+            { 1354f / 1920, 1475.5f / 1920, 1594f / 1920, 1711.5f / 1920, 1832.5f / 1920 } };
+        const float JourW60 = 116f / 1920, JourY060 = 84f / 214, JourY160 = 188f / 214, TitreY060 = 24f / 214, TitreY160 = 80f / 214;
+        static bool Sem60 => MelissaArt.IlluEpoque == "1960";
+        static float JourXAt(int w, int j) => Sem60 ? JourX60[w, j] : JourX40[w, j];
+        static float JourW => Sem60 ? JourW60 : JourW40;
+        static float JourY0 => Sem60 ? JourY060 : JourY040;
+        static float JourY1 => Sem60 ? JourY160 : JourY140;
 
         // Un fanion, comme une épingle : la hampe part du haut du mot (foot) et monte, le drapeau en haut. Son propre nœud,
         // pour le survol (la fiche de ce voyageur se soulève et la carte montre sa ville).
@@ -586,6 +625,15 @@ namespace BureauCarbone
             var rt = UIKit.Place(UIKit.Node(text, parent ?? room), r.x, r.y, w, h);
             UIKit.Stretch(UIKit.Rect(rt, "Zone", Color.clear, true).rectTransform);
             if (art != null) UIKit.Stretch(MelissaArt.Image(rt, art, 0, 0, w, h, "Dessin").rectTransform);
+            // 30 nov. : les pancartes de 1960 sont vides : le mot s'écrit à droite du dessin (la montre, la main)
+            if (art != null && MelissaArt.IlluEpoque == "1960")
+            {
+                var word = UIKit.LabelAt(rt, text, Title, 40, Ink, w * 0.24f, h * 0.38f, w * 0.7f, h * 0.5f, TextAnchor.MiddleCenter, FontStyle.Normal);
+                word.horizontalOverflow = HorizontalWrapMode.Overflow;
+                word.resizeTextForBestFit = true; word.resizeTextMinSize = 14; word.resizeTextMaxSize = 40;
+                word.horizontalOverflow = HorizontalWrapMode.Wrap;
+                word.raycastTarget = false;
+            }
             else
             {
                 UIKit.Stretch(UIKit.Rect(rt, "Bord", Ink).rectTransform);
@@ -784,7 +832,7 @@ namespace BureauCarbone
             cupBody.sizeDelta = new Vector2(IlCup.width, IlCup.height);
             cupBody.anchoredPosition = Vector2.zero;
             // la tasse de Melissa (Melissa/tasse.png) ; sans elle, une tasse dessinée
-            var cupArt = MelissaArt.Get("tasse");
+            var cupArt = (MelissaArt.IlluEpoque == "1960" ? MelissaArt.Illustre("interface/deco/tasse") : null) ?? MelissaArt.Get("tasse");   // 30 nov. : la tasse Pyrex en 1960
             if (cupArt != null)
             {
                 var ci = MelissaArt.Image(cupBody, cupArt, 0, 0, IlCup.width, IlCup.height, "Dessin");

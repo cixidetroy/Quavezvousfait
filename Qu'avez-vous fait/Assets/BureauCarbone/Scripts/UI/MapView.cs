@@ -242,7 +242,7 @@ namespace BureauCarbone
             if (e.points != null && e.points.Count >= 2) return e.points.Select(p => new Vector2(p.x, p.y)).ToList();
             Vector2 a = City(era, e.a), b = City(era, e.b), d = b - a;
             float len = Mathf.Max(0.001f, d.magnitude);
-            if (era.id == "1840" && era.Illustre) return Offset(Curve(e, a, b), e.decalage);
+            if (Reglages.EstIllustre(era)) return Offset(Curve(e, a, b), e.decalage);
             var n = new Vector2(-d.y / len, d.x / len) * e.decalage;
             return new List<Vector2> { a + n, b + n };
         }
@@ -1624,8 +1624,9 @@ namespace BureauCarbone
         static readonly Color BruRed = EraTheme.Hex("#B23A2E"), TokenCream = EraTheme.Hex("#F6EBD0");
 
         // Le terrain d'un tronçon, et le nom de sa bande (carte/trajets/<nom>.png) : l'eau vers Londres est la mer, l'autre le canal.
-        static string EdgeKind(TronconData e) =>
-            e.type == "rail" ? "rail" : e.type == "sea" ? "eau_canal" : "route";   // écran final : la mer prend la bande du canal
+        static string EdgeKind(TronconData e) => MelissaArt.IlluEpoque == "1960"
+            ? (e.type == "rail" ? "rail" : e.type == "sea" ? "mer" : e.type == "air" ? "air" : e.type == "tram" ? "tram" : "route")   // 30 nov. : les bandes de 1960
+            : e.type == "rail" ? "rail" : e.type == "sea" ? "eau_canal" : "route";   // écran final : la mer prend la bande du canal
 
         // La bande de ce terrain, sur la carte (une par image, sous les trajets posés). Null tant que l'image n'existe pas.
         StripGraphic MapStrip(string kind) => StripIn(edgeStrips, strips, kind, new Rect(0, 0, W, H));

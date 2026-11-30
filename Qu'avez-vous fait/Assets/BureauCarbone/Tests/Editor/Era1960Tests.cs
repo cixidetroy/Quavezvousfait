@@ -45,9 +45,12 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(a.Era.troncons.Any(e => e.type == "air" || e.type == "tram"), "Essor : ni air ni tram");
             Assert.IsFalse(b.Era.troncons.Any(e => e.type == "tram"), "Ouverture : pas de tram");
             Assert.IsFalse(c.Era.troncons.Any(e => e.type == "sea" || e.type == "air"), "Enracinement : ni mer ni air");
-            Assert.AreEqual(4, c.Era.troncons.Count(e => e.type == "tram" && e.lundi == 0), "4 tronçons de tram dès le départ");
+            // 30 nov. : un réseau par monde (Docs/1960/reseaux-1960.json) : Enracinement, 2 trams dès le départ, 1 à acheter en semaine 2
+            Assert.AreEqual(2, c.Era.troncons.Count(e => e.type == "tram" && e.lundi == 0 && e.lundiAchat == 0), "2 tronçons de tram dès le départ");
             Assert.IsTrue(c.Era.troncons.Where(e => e.type == "tram").All(e => e.longueur == 2));
-            Assert.AreEqual(3, a.Era.Troncon("bru-lie-t").longueur, "la ligne de Liège de 1840 est ouverte en 1960");
+            Assert.AreEqual(2, a.Era.Troncon("bru-lie-t").longueur, "Essor : Bruxelles–Charleroi par le rail (le rôle de Liège)");
+            Assert.AreEqual("Charleroi", a.Era.NomVille("lie"));
+            Assert.AreEqual(16, a.Era.troncons.Count, "Essor : 16 tronçons");
             Assert.IsTrue(a.EdgeOpen(a.Era.Troncon("bru-lie-t")));
             // tous les dossiers ont leurs textes, leur ville et leur visage
             foreach (var s in new[] { a, b, c })
@@ -63,34 +66,82 @@ namespace BureauCarbone.Tests
             Assert.AreEqual(2, v.places); Assert.AreEqual("Gisèle Verbruggen et Mariette", v.qui); StringAssert.Contains("Nous sommes deux", v.replique);
             Assert.AreEqual(4, b.Era.cas.First(k => k.id == "M05").places); Assert.AreEqual("lil", b.Era.cas.First(k => k.id == "M05").ville);
             Assert.AreEqual("lon", b.Era.cas.First(k => k.id == "M06").ville);
-            StringAssert.Contains("Londres", b.Era.cas.First(k => k.id == "M06").replique);
+            Assert.AreEqual("New York", b.Era.NomVille("lon"));
+            Assert.AreEqual(5, b.Era.cas.First(k => k.id == "M06").fenetre, "Ouverture : 5 jours pour New York");
+            Assert.AreEqual("Train omnibus", c.Era.transports.First(t => t.cle == "trainnuit").nom, "Enracinement : le train omnibus");
+        }
+
+        // 30 nov. (bloc 5) : dans chaque monde, chaque dossier peut arriver à temps avec la bonne carte. Règles du jeu : un ticket =
+        // un tronçon ; jours = longueur ÷ vitesse, arrondi au-dessus ; assez de places pour le groupe ; sans les lignes payantes
+        // (la ligne offerte de la semaine 1 comprise). Le plus court chemin en jours doit tenir dans la fenêtre du dossier.
+        static List<string> Impossible(EpoqueData e, bool noAir = false)
+        {
+            var bad = new List<string>();
+            foreach (var c in e.cas)
+            {
+                var edges = e.troncons.Where(t => t.lundiAchat == 0 && !(noAir && t.type == "air")).ToList();
+                int Days(TronconData t)
+                {
+                    var fit = e.transports.Where(x => x.type == t.type && x.places >= System.Math.Max(1, c.places)).ToList();
+                    if (fit.Count == 0) return 999;
+                    return (int)System.Math.Ceiling(System.Math.Max(1, t.longueur) / (double)fit.Max(x => x.vitesse));
+                }
+                var dist = new Dictionary<string, int> { ["bru"] = 0 };
+                var todo = new HashSet<string>(e.villes.Select(v => v.cle));
+                while (todo.Count > 0)
+                {
+                    string u = todo.Where(dist.ContainsKey).OrderBy(k => dist[k]).FirstOrDefault();
+                    if (u == null) break;
+                    todo.Remove(u);
+                    foreach (var t in edges.Where(t => t.Touche(u)))
+                    {
+                        string v = t.Autre(u); int nd = dist[u] + Days(t);
+                        if (!dist.ContainsKey(v) || nd < dist[v]) dist[v] = nd;
+                    }
+                }
+                if (!dist.TryGetValue(c.ville, out var dd) || dd > c.fenetre) bad.Add(c.id);
+            }
+            return bad;
+        }
+
+        [Test]
+        public void EveryDossierCanArriveInTimeInEachWorld()
+        {
+            var d = Data();
+            foreach (var w in new[] { "pollution", "etranger", "sinon" })
+            {
+                var s = New(d, w);
+                Assert.AreEqual(29, s.Era.cas.Count, s.Monde.nom);
+                CollectionAssert.IsEmpty(Impossible(s.Era), s.Monde.nom + " : 29/29 à temps, sans les lignes payantes");
+            }
+            var b = New(d, "etranger");
+            CollectionAssert.AreEquivalent(new[] { "M01", "M14", "M20" }, Impossible(b.Era, noAir: true), "Ouverture sans avion : seuls Genève le jour même et Londres");
         }
 
         [Test]
         public void MondayLinesOpenOneWeekAtATime()
         {
+            // 30 nov. (réseau par monde, Docs/1960/reseaux-1960.json) : la ligne de la semaine 1 est offerte et ouverte dès le premier
+            // jour ; celles des semaines 2 et 3 sont à acheter le lundi (12 F, 18 F) : pas achetées, elles n'existent pas.
             var d = Data();
             var s = New(d, "sinon");
             Assert.AreEqual(2, s.Day, "mardi 8 mars 1960");
             Assert.AreEqual("mardi 8 mars 1960", s.Era.Date(s.Day));
-            var namur = s.Era.Troncon("bru-nam-t"); var gandLille = s.Era.Troncon("gan-lil-m"); var lille = s.Era.Troncon("bru-lil-t");
-            Assert.IsTrue(s.EdgeOpen(namur), "semaine 1 : rail Bruxelles–Namur");
+            var wavre = s.Era.Troncon("bru-nam-t");
+            Assert.AreEqual("Wavre", s.Era.NomVille("nam"));
+            Assert.IsTrue(s.EdgeOpen(wavre), "semaine 1 : rail Bruxelles–Wavre, offert");
             CollectionAssert.Contains(s.NewLines, "bru-nam-t");
-            Assert.IsFalse(s.EdgeExists(gandLille), "le tram Gand–Lille n'existe pas encore");
-            Assert.IsFalse(RouteBuilder.Check(s, Give(s, "tram"), gandLille).Ok, "on ne pose rien sur une ligne pas encore ouverte");
-            while (s.Turn < 4) Step(s);
-            Assert.AreEqual(9, s.Day);
-            Assert.IsTrue(s.EdgeOpen(gandLille), "semaine 2 : tram Gand–Lille");
-            Assert.IsFalse(s.EdgeExists(lille));
-            CollectionAssert.AreEqual(new[] { "gan-lil-m" }, s.NewLines);
-            while (s.Turn < 7) Step(s);
-            Assert.IsTrue(s.EdgeOpen(lille) && s.EdgeOpen(s.Era.Troncon("lil-par-t")), "semaine 3 : rail Bruxelles–Lille–Paris");
-            Assert.AreEqual("Bruxelles–Lille et Lille–Paris (rail)", DayFlow.LinesName(s, s.NewLines.Select(k => s.Era.Troncon(k)).ToList()));
+            var tram = s.Era.troncons.First(e => e.type == "tram" && e.lundiAchat == 2);
+            Assert.AreEqual(12, tram.amelioration, "semaine 2 : le tram Hal–Ninove, 12 F");
+            Assert.IsFalse(s.EdgeExists(tram), "pas encore acheté : il n'existe pas");
+            Assert.IsFalse(RouteBuilder.Check(s, Give(s, "tram"), tram).Ok, "on ne pose rien sur une ligne pas encore achetée");
+            Assert.IsTrue(s.Era.troncons.Where(e => e.lundiAchat == 3).All(e => e.amelioration == 18), "semaine 3 : 18 F");
 
             var b = New(d, "etranger");
-            Assert.IsTrue(b.EdgeOpen(b.Era.Troncon("bru-lon-a")) && b.EdgeOpen(b.Era.Troncon("bru-par-a")), "Ouverture, semaine 1 : deux lignes d'avion");
-            Assert.AreEqual(5, b.Era.Troncon("bru-lon-a").longueur);
+            Assert.IsTrue(b.EdgeOpen(b.Era.Troncon("par-rio-a")) && b.EdgeOpen(b.Era.Troncon("lil-nam-a")), "Ouverture, semaine 1 : les avions de Rio et de Tokyo");
+            Assert.AreEqual(9, b.Era.Troncon("par-rio-a").longueur);
         }
+
 
         [Test]
         public void FirstDayCaseAndAppearanceRules()
@@ -103,7 +154,7 @@ namespace BureauCarbone.Tests
                     var s = New(d, w, seed);
                     string first = w == "pollution" ? "A1" : w == "etranger" ? "B1" : "C1";
                     Assert.IsTrue(s.Waiting.Any(t => t.Cas.id == first), seed + " " + w + " : " + first + " le premier jour");
-                    Assert.That(s.Waiting.Count, Is.InRange(2, 3), seed + " " + w + " : 2 ou 3 dossiers par jour");
+                    Assert.That(s.Waiting.Count, Is.InRange(s.Era.tirage.min, s.Era.tirage.max + 1), seed + " " + w + " : le tirage de 1840 (30 nov.)");
                     while (s.Phase != Phase.End) Step(s);
                     if (w == "etranger" && s.Presented.TryGetValue("M05", out var t5)) Assert.GreaterOrEqual(s.WeekOf(t5), 2, seed + " : Verbruggen pas avant la semaine 2");
                     if (w == "sinon" && s.Presented.TryGetValue("M11", out var t11)) Assert.GreaterOrEqual(s.WeekOf(t11), 3, seed + " : Wouters pas avant la semaine 3");
@@ -145,8 +196,9 @@ namespace BureauCarbone.Tests
             var names = s.Deck.Select(c => c.Name).OrderBy(n => n).ToArray();
             CollectionAssert.AreEqual(new[] { "Car-ferry", "Car-ferry", "Suie", "Train de nuit", "Train électrique", "Train électrique", "Télégraphe", "Voiture" }.OrderBy(n => n).ToArray(), names);
             Assert.AreEqual(4, s.Deck.First(c => c.Name == "Voiture").Speed, "le cavalier amélioré (+1 vitesse) devient une voiture améliorée");
-            Assert.AreEqual(s.P.argentDepart + s.P.argentMatin + p.Money, s.Money, "29 nov. : la caisse de 1840 passe en 1960");
-            Assert.AreEqual(s.Deck.Count, s.Hand.Count + s.Draw.Count + s.Discard.Count);
+            Assert.AreEqual(s.Era.argentDepart + s.MorningMoney + p.Money, s.Money, "29 nov. : la caisse de 1840 passe en 1960 (règles de 1840 depuis le 30 nov.)");
+            var placed = new HashSet<Card>(s.Hand.Concat(s.Available).Concat(s.Away.Keys).Concat(s.Draw).Concat(s.Discard));
+            Assert.IsTrue(s.Deck.Where(c => c.Kind != CardKind.Suie).All(placed.Contains), "chaque carte (sauf la Suie, tirée au hasard le matin : règles de 1840) est dans la main, le casier, la pioche ou la défausse : " + string.Join(", ", s.Deck.Where(c => !placed.Contains(c)).Select(c => c.Name)));
         }
 
         [Test]
@@ -193,7 +245,8 @@ namespace BureauCarbone.Tests
             c.Money = 100;
             // un tram avec deux dossiers, sans quitter la Belgique : Préserver et Se suffire
             var x = c.Waiting.First(t => t.Cas.id == "C1");
-            Assert.IsTrue(RouteBuilder.Place(c, Give(c, "tram"), c.Era.Troncon("bru-gan-m")).Ok);
+            var tramEdge = c.Era.troncons.First(e => e.type == "tram" && e.Touche("bru") && e.lundi == 0 && e.lundiAchat == 0);   // 30 nov. : Bruxelles–Vilvorde
+            Assert.IsTrue(RouteBuilder.Place(c, Give(c, "tram"), tramEdge).Ok);
             var r = c.Routes[0];
             var other = new Traveler { Uid = c.NextUid(), Cas = c.Era.cas.First(k => k.id == "M29"), Delai = 99, Arrived = c.Day };
             r.Pax.Add(other);

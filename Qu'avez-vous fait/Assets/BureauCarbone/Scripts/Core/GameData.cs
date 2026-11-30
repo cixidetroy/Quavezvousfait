@@ -186,6 +186,10 @@ namespace BureauCarbone
         // images dans Resources/Provisoire/1840-illustre/). Vide : "melissa".
         public string style1840;
         public bool Illustre => style1840 == "illustre";
+        // 30 nov. (1960) : les visages propres à l'époque (Resources/Provisoire/<dossierVisages>/<n>C.png) et leurs types ;
+        // vide : les 12 visages de Melissa (parametres.visages). Un visage fixé (un numéro) reste celui de Melissa.
+        public string dossierVisages;
+        public VisagesData visages;
 
         public VilleData Ville(string cle) => villes.Find(v => v.cle == cle);
         public MondeData Monde(string cle) => mondes.Find(m => m.cle == cle || m.id == cle || m.nom == cle);
@@ -248,6 +252,11 @@ namespace BureauCarbone
         public List<CorrespondanceData> correspondances = new List<CorrespondanceData>();
         public List<VilleData> villes = new List<VilleData>();         // 2020 : villes propres au monde (colonie lunaire, sortie…)
         public List<TronconData> troncons = new List<TronconData>();   // en plus de la carte de base (tram, lignes du lundi)
+        // 30 nov. (1960, une carte et un réseau par monde) : true → ses villes et ses tronçons REMPLACENT ceux de l'époque (les clés de
+        // ville gardent le rôle de 1840 : bru, lie, gan…) ; false → ils s'y ajoutent (2020 : colonie lunaire, sortie…)
+        public bool reseauPropre;
+        // 30 nov. : des cartes renommées dans ce monde (même clé, même chiffres : Enracinement, « Train omnibus »)
+        public List<TransportData> transportsPropres = new List<TransportData>();
         public DeckData deck;                                          // deck de départ, pour une partie qui commence dans ce monde
         public List<FuturData> futurs = new List<FuturData>();         // 1960 : les 4 futurs de 2020
         public List<CasData> cas = new List<CasData>();                // ses dossiers (1960 : 29 ; 2020 : de 23 à 25, origines comprises)

@@ -97,13 +97,46 @@ namespace BureauCarbone
         // 1840 illustré (28 nov.) : Resources/Provisoire/1840-illustre/<chemin>. Null tant que Sophie ne l'a pas encore généré :
         // l'écran dessine alors une forme de remplacement (GameView.Illu). Le fond, la carte, le comptoir et les bandes des
         // trajets remplissent leur fichier : pris tels quels. Les objets (posés sur un fond blanc) : fond rendu transparent, recadrés.
+        // 30 nov. (1960 illustré) : l'époque et le monde dont on prend les images. En 1960 : Provisoire/1960-illustre/ d'abord
+        // (mêmes chemins qu'en 1840, sauf quelques noms propres à l'époque, voir Remap), puis 1840-illustre pour ce qui manque.
+        public static string IlluEpoque = "1840", IlluMonde = null;
+
+        public static void SetIllustre(string era, string monde)
+        {
+            IlluEpoque = era == "1960" ? "1960" : "1840";
+            IlluMonde = monde;
+        }
+
+        static string Remap(string path)
+        {
+            if (IlluEpoque != "1960") return path;
+            string m = IlluMonde ?? "essor";
+            switch (path)
+            {
+                case "carte/carte_1840": return "carte/carte_" + m;
+                case "interface/ruban_1840": return "interface/ruban_1960";
+                case "interface/vue/vue_1840_claire": return "interface/vue/vue_" + m + "_claire";
+                case "interface/vue/vue_1840_fumee": return "interface/vue/vue_" + m + "_fumee";
+                case "interface/deco/montre": return "interface/deco/horloge";
+                case "interface/deco/encrier": return "interface/deco/machine_a_ecrire";
+                default: return path;
+            }
+        }
+
         public static Art Illustre(string path)
         {
-            string key = "illustre|" + path;
+            string key = "illustre|" + IlluEpoque + "|" + IlluMonde + "|" + path;
             if (cache.TryGetValue(key, out var a)) return a;
-            int slash = path.LastIndexOf('/');
-            string dir = slash >= 0 ? "/" + path.Substring(0, slash) : "", name = path.Substring(slash + 1);
-            var tex = Load("Provisoire/1840-illustre" + dir, name);
+            string real = Remap(path);
+            int slash = real.LastIndexOf('/');
+            string dir = slash >= 0 ? "/" + real.Substring(0, slash) : "", name = real.Substring(slash + 1);
+            Texture2D tex = IlluEpoque == "1960" ? Load("Provisoire/1960-illustre" + dir, name) : null;
+            if (tex == null)
+            {
+                slash = path.LastIndexOf('/');
+                dir = slash >= 0 ? "/" + path.Substring(0, slash) : ""; name = path.Substring(slash + 1);
+                tex = Load("Provisoire/1840-illustre" + dir, name);
+            }
             // pris tels quels : la carte (sauf les monuments, détourés et rognés, voir Art.Src), les vues, le fond, le mur du hall
             bool full = (path.StartsWith("carte/") && !path.StartsWith("carte/monuments/")) || path.StartsWith("interface/vue/")
                 || path == "fond_bureau" || path == "interface/fond_bureau" || path == "interface/comptoir/mur_hall" || path == "accueil/sous_main";
@@ -114,10 +147,30 @@ namespace BureauCarbone
 
         // 28 nov. (écran final de 1840) : la vue derrière les vitres de la fenêtre. Les vitres sont les zones transparentes du
         // cadre qui ne touchent pas son bord (l'extérieur de l'arche, lui, touche le bord) : la vue n'est gardée que là.
-        public static Art Through(Art frame, Art view)
+        // 30 nov. (1960) : la vitrine a des vitres blanches opaques : le blanc franc compte comme vitre (whiteGlass).
+        static bool Glass(Color32 c, bool whiteGlass) => c.a < 250 || (whiteGlass && c.r >= 244 && c.g >= 244 && c.b >= 244);
+
+        // 30 nov. (1960) : le cadre sans ses vitres blanches (rendues transparentes), pour voir la vue dessous.
+        public static Art WithoutWhiteGlass(Art frame)
+        {
+            if (frame == null) return null;
+            string key = "sansvitres|" + frame.Tex.GetInstanceID();
+            if (cache.TryGetValue(key, out var a)) return a;
+            int w = frame.Tex.width, h = frame.Tex.height;
+            var fp = ReadAll(frame.Tex, w, h);
+            for (int i = 0; i < fp.Length; i++) if (fp[i].a >= 250 && Glass(fp[i], true)) fp[i] = new Color32(0, 0, 0, 0);
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = "Cadre sans vitres", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            tex.SetPixels32(fp);
+            tex.Apply(true, true);
+            a = new Art { Tex = tex, Src = frame.Src, Provisoire = true };
+            cache[key] = a;
+            return a;
+        }
+
+        public static Art Through(Art frame, Art view, bool whiteGlass = false)
         {
             if (frame == null || view == null) return null;
-            string key = "vitres|" + frame.Tex.GetInstanceID() + "|" + view.Tex.GetInstanceID();
+            string key = "vitres|" + frame.Tex.GetInstanceID() + "|" + view.Tex.GetInstanceID() + "|" + whiteGlass;
             if (cache.TryGetValue(key, out var a)) return a;
             int w = frame.Tex.width, h = frame.Tex.height;
             var fp = ReadAll(frame.Tex, w, h);
@@ -139,7 +192,7 @@ namespace BureauCarbone
             int minX = w, minY = h, maxX = -1, maxY = -1;
             for (int i = 0; i < fp.Length; i++)
             {
-                if (outside[i] || fp[i].a >= 250) continue;
+                if (outside[i] || !Glass(fp[i], whiteGlass)) continue;
                 int x = i % w, y = i / w;
                 if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
             }
@@ -154,7 +207,7 @@ namespace BureauCarbone
                 var vp = ReadRegion(view.Tex, bw, bh, new Vector2(su, sv), new Vector2((1 - su) / 2, 1 - part + (part - sv) / 2));
                 for (int i = 0; i < px.Length; i++)
                 {
-                    if (outside[i] || fp[i].a >= 250) continue;
+                    if (outside[i] || !Glass(fp[i], whiteGlass)) continue;
                     int x = i % w, y = i / w;
                     px[i] = vp[(y - minY) * bw + (x - minX)];
                 }

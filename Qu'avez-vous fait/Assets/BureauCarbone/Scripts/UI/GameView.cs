@@ -438,6 +438,7 @@ namespace BureauCarbone
         void BuildBoard()
         {
             SetTheme(s.Era.id);
+            MelissaArt.SetIllustre(s.Era.id, WorldFolder());   // 30 nov. : les images de l'époque (et du monde) illustrée
             stageBg.color = th.Screen;
             Background();
             // la carte dessinée par Melissa est celle de 1840, repeinte aux couleurs de l'époque (terre papier, mer grise) ;
@@ -674,7 +675,7 @@ namespace BureauCarbone
         static readonly Color CityMark = EraTheme.Hex("#A0C3CE"), CityRing = EraTheme.Hex("#3C7FC8"), DueRed = EraTheme.Hex("#A8322D");
         static readonly Color LetterPaper = EraTheme.Hex("#FAF0DC"), SlipPaper = EraTheme.Hex("#FAF7EF"), LetterInk = EraTheme.Hex("#5A3A14");
 
-        Font Serif => FontLib.Get(FontLib.IMFell);
+        Font Serif => FontLib.Get(s != null && s.Era != null && s.Era.id == "1960" && Ill ? FontLib.SpecialElite : FontLib.IMFell);   // 30 nov. : machine à écrire en 1960
 
         // ---- la lettre : elle s'ouvre seule la première fois qu'un voyageur arrive au guichet, sous un voile sépia ;
         // un clic sur la croix ou sur le voile la replie en enveloppe, posée sur le coin du bordereau ; l'enveloppe la rouvre.
@@ -1236,7 +1237,13 @@ namespace BureauCarbone
         // Les dessins des voyageurs (12 visages de Melissa) : choisi à l'arrivée selon le type du cas (femme, homme, fille,
         // garçon), jamais deux fois le même dans la salle et sur les trajets du jour (GameState.AssignFace).
         // 1840 illustré (28 nov.) : les portraits en couleur
-        Art Face(Traveler t) => MelissaArt.Get("perso/" + s.AssignFace(t) + (Ill ? "C" : th.Portraits));
+        // 30 nov. (1960) : un visage tiré parmi ceux de l'époque (Provisoire/1960-illustre/perso) ; un visage fixé reste celui de Melissa
+        Art Face(Traveler t)
+        {
+            int n = s.AssignFace(t);
+            bool own = Ill && !string.IsNullOrEmpty(s.Era.dossierVisages) && !int.TryParse(t.Cas.visage ?? "", out _);
+            return (own ? MelissaArt.Illustre("perso/" + n + "C") : null) ?? MelissaArt.Get("perso/" + n + (Ill ? "C" : th.Portraits));
+        }
 
         // ---- 1960 (26 nov.) : les visuels du monde joué (Essor, Ouverture, Enracinement), Melissa d'abord, sinon le provisoire
         // (Resources/Melissa/1960/<chemin>, puis Resources/Provisoire/1960/<chemin>). Hors de 1960 : null, l'écran garde ses dessins.

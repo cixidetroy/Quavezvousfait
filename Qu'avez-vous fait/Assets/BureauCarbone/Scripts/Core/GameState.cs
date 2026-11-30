@@ -409,10 +409,12 @@ namespace BureauCarbone
         public int AssignFace(Traveler t)
         {
             if (t.Visage > 0) return t.Visage;
-            var v = P.visages ?? new VisagesData();
+            bool eraFaces = !string.IsNullOrEmpty(Era.dossierVisages) && Era.visages != null;   // 30 nov. : les visages de l'époque (1960)
+            var v = eraFaces ? Era.visages : (P.visages ?? new VisagesData());
             string type = t.Cas.visage ?? "";
             if (int.TryParse(type, out var fixedFace) && fixedFace >= 1) return t.Visage = fixedFace;
-            var reserved = new HashSet<int>(Era.cas.Select(c => int.TryParse(c.visage ?? "", out var f) ? f : 0).Where(f => f > 0));
+            // (un visage fixé est un dessin de Melissa : il ne réserve rien dans les visages propres à l'époque)
+            var reserved = eraFaces ? new HashSet<int>() : new HashSet<int>(Era.cas.Select(c => int.TryParse(c.visage ?? "", out var f) ? f : 0).Where(f => f > 0));
             var used = new HashSet<int>(Waiting.Concat(Transfers).Concat(Routes.SelectMany(r => r.Pax)).Where(o => o != t).Select(o => o.Visage));
             var all = Enumerable.Range(1, Math.Max(1, v.nombre)).ToList();
             var tries = new List<IEnumerable<int>>();
