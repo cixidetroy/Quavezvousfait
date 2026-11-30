@@ -132,6 +132,21 @@ namespace BureauCarbone
             TiroirPose();
         }
 
+        // ---- 30 nov. (soir, Gabriel) : le casier du matin, à gauche, se range comme les tickets (TiroirPanneau, plus bas),
+        // pour voir la carte pendant qu'on choisit ses billets. Son état survit aux rendus (le casier est redessiné à chaque choix).
+        readonly TiroirPanneau.Etat casierEtat = new TiroirPanneau.Etat();
+        bool? casierForce;   // pour les captures des tests
+
+        public void ForceCasier(bool? ouvert) { casierForce = ouvert; }
+        public bool CasierOuvert => casierEtat.ouvert;
+
+        void CasierTiroir(RectTransform root, Rect r)
+        {
+            if (!Reglages.CasierTiroir) return;
+            var t = root.gameObject.AddComponent<TiroirPanneau>();
+            t.Init(casierEtat, room, r, () => casierForce, () => Instant);
+        }
+
         // Place et penche chaque rail d'après son ressort (et la respiration des tickets rangés).
         void TiroirPose()
         {
@@ -150,6 +165,87 @@ namespace BureauCarbone
                 rt.anchoredPosition = new Vector2(rl.x - souffle, 0);
                 rt.localEulerAngles = new Vector3(0, 0, vitesse + balance);
             }
+        }
+    }
+
+    // 30 nov. (soir, Gabriel) : un panneau entier rangé contre le bord GAUCHE de l'écran, comme le tiroir des billets : il n'en
+    // reste qu'une lisière qui respire ; la souris SUR la lisière le fait sortir, sur un ressort, en penchant selon sa vitesse ;
+    // la souris partie (au-delà du panneau et de Reglages.TiroirGarde), il rentre après Reglages.TiroirAttente.
+    // Sert au casier du matin. L'état (Etat) est gardé par GameView : le panneau est redessiné à chaque billet choisi.
+    public class TiroirPanneau : MonoBehaviour
+    {
+        public class Etat { public float x = float.NaN, v; public bool ouvert; public float quitte = -10; }
+
+        Etat etat;
+        RectTransform zone;           // un calque de la taille de la scène (pour lire la souris en pixels de la scène)
+        Rect place;                   // la place du panneau ouvert, en pixels de la scène depuis le haut à gauche
+        System.Func<bool?> force;
+        System.Func<bool> instant;
+        Vector2 basePos;
+        float phase;
+
+        float Range => -(place.xMax - Reglages.TiroirLisiere);
+
+        public void Init(Etat e, RectTransform zone, Rect place, System.Func<bool?> force, System.Func<bool> instant)
+        {
+            etat = e; this.zone = zone; this.place = place; this.force = force; this.instant = instant;
+            var rt = (RectTransform)transform;
+            // il penche autour de son centre (pas de son coin en haut à gauche)
+            var size = rt.sizeDelta;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition += new Vector2(size.x / 2, -size.y / 2);
+            basePos = rt.anchoredPosition;
+            phase = Random.value * 6f;
+            if (float.IsNaN(etat.x)) { etat.x = Range; etat.v = 0; }
+            Pose();
+        }
+
+        bool Veut()
+        {
+            var f = force?.Invoke();
+            if (f.HasValue) return f.Value;
+            var m = UnityEngine.InputSystem.Mouse.current;
+            if (m == null || zone == null) return false;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(zone, m.position.ReadValue(), null, out var local)) return false;
+            var r = zone.rect;
+            float mx = local.x - r.xMin, my = r.yMax - local.y;
+            if (my < place.y - (etat.ouvert ? 40 : 0) || my > place.yMax + (etat.ouvert ? 40 : 0)) return false;
+            return etat.ouvert ? mx <= place.xMax + Reglages.TiroirGarde : mx <= Reglages.TiroirLisiere;
+        }
+
+        void Update()
+        {
+            if (etat == null) return;
+            float now = Time.unscaledTime;
+            bool veut = Veut();
+            if (veut) etat.quitte = now;
+            bool ouvert = veut || (etat.ouvert && now - etat.quitte < Reglages.TiroirAttente && !(force?.Invoke()).HasValue);
+            if (ouvert && !etat.ouvert && !(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse);
+            etat.ouvert = ouvert;
+            float goal = ouvert ? 0 : Range;
+            if (instant?.Invoke() ?? false) { etat.x = goal; etat.v = 0; }
+            else
+            {
+                float dt = Mathf.Min(Time.unscaledDeltaTime, 1 / 30f);
+                float a = Reglages.TiroirRaideur * (goal - etat.x) - Reglages.TiroirAmorti * etat.v;
+                etat.v += a * dt;
+                etat.x += etat.v * dt;
+            }
+            Pose();
+        }
+
+        void Pose()
+        {
+            var rt = (RectTransform)transform;
+            bool calme = instant?.Invoke() ?? false;
+            float repos = Mathf.Clamp01(etat.x / Range);
+            float now = Time.unscaledTime;
+            float souffle = calme ? 0 : Mathf.Sin(now * 1.6f + phase) * Reglages.TiroirSouffle * repos;
+            float balance = calme ? 0 : Mathf.Sin(now * 1.1f + phase) * 0.6f * repos;
+            // un grand panneau penche moins qu'un ticket
+            float vitesse = Mathf.Clamp(etat.v * Reglages.TiroirInclinaison * 0.4f, -4f, 4f);
+            rt.anchoredPosition = basePos + new Vector2(etat.x + souffle, 0);
+            rt.localEulerAngles = new Vector3(0, 0, vitesse + balance);
         }
     }
 }

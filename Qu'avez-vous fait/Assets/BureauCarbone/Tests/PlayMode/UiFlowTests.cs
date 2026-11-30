@@ -405,7 +405,16 @@ namespace BureauCarbone.Tests
                 // le matin : le casier à gauche, la main (ouverte) à droite
                 foreach (var c in s.Available.Where(c => c.Kind == CardKind.Transport).Take(2).ToList()) v.PickTicket(c);
                 yield return null;
+                // 30 nov. (soir) : le casier rangé contre le bord gauche (on voit la carte), puis sorti
+                v.ForceCasier(false);
+                yield return null; yield return null;
+                Assert.IsFalse(v.CasierOuvert);
                 Shot("cour-0-matin");
+                v.ForceCasier(true);
+                yield return null; yield return null;
+                Assert.IsTrue(v.CasierOuvert);
+                Shot("cour-0-matin-casier");
+                v.ForceCasier(null);
                 DayFlow.FillHand(s); v.OpenCounterButton();
             }
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();

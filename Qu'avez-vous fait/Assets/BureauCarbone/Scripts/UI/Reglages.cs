@@ -243,6 +243,8 @@ namespace BureauCarbone
         // RÉGLAGE (30 nov. soir, Gabriel : « trop sensible ») : rangé, le tiroir ne s'ouvre que quand la souris est SUR la lisière
         // des tickets ; à tant de pixels avant, ils se penchent seulement un peu vers elle
         public const float TiroirApproche = 50f;
+        // RÉGLAGE (30 nov. soir, Gabriel) : le casier du matin se range contre le bord gauche comme les tickets (false : toujours ouvert)
+        public static bool CasierTiroir = true;
         // RÉGLAGE : le matin, des cases « place libre » en pointillés dans la main (false : rien, 30 nov. soir, Gabriel)
         public static bool PlacesLibres = false;
         // RÉGLAGE : à l'approche de la souris, les tickets sortent jusqu'à cette part du chemin (avant de s'ouvrir pour de bon)
