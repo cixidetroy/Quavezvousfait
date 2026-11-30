@@ -96,6 +96,7 @@ namespace BureauCarbone
         void FanionsJour(RectTransform root, Dictionary<int, Vector2> dayC, float rowY)
         {
             if (s == null || s.Phase != Phase.Day || dayC.Count == 0) return;
+            if (Reglages.VisagesSemainier) { VisagesJour(root, dayC, rowY); return; }
             var red = calFocus ?? hoverPax ?? (letterOpen ? Reading : null) ?? Chosen;
             var inter = FontLib.Get(FontLib.Inter);
             foreach (var g in s.Waiting.Concat(red != null && !s.Waiting.Contains(red) ? new[] { red } : new Traveler[0]).GroupBy(t => t.Delai))
@@ -120,6 +121,97 @@ namespace BureauCarbone
                 var n = UIKit.LabelAt(node, g.Count().ToString(), inter, hot ? 15 : 12, Cream, 3, 1, fw * 0.62f, fh, TextAnchor.MiddleCenter, FontStyle.Bold);
                 n.raycastTarget = false;
             }
+        }
+
+        // 30 nov. (soir, Gabriel) : à la place des fanions, sous chaque jour d'échéance, le visage du voyageur qui doit arriver ce
+        // jour-là ; s'ils sont plusieurs, un rond avec leur nombre. Au survol, une étiquette les montre (visage et nom).
+        // Le jour du voyageur choisi ou survolé : cerclé de rouge et plus grand. (Reglages.VisagesSemainier : false, les fanions.)
+        void VisagesJour(RectTransform root, Dictionary<int, Vector2> dayC, float rowY)
+        {
+            var red = calFocus ?? hoverPax ?? (letterOpen ? Reading : null) ?? Chosen;
+            var inter = FontLib.Get(FontLib.Inter);
+            foreach (var g in s.Waiting.Concat(red != null && !s.Waiting.Contains(red) ? new[] { red } : new Traveler[0]).GroupBy(t => t.Delai))
+            {
+                // un samedi ou un dimanche, juste après le vendredi (comme les fanions)
+                if (!dayC.TryGetValue(g.Key, out var c))
+                {
+                    int prev = dayC.Keys.Where(k => k < g.Key && k >= g.Key - 2).DefaultIfEmpty(-1).Max();
+                    if (prev < 0) continue;
+                    c = dayC[prev] + new Vector2(18 + (g.Key - prev) * 14, 0);
+                }
+                var who = g.ToList();
+                bool hot = red != null && red.Delai == g.Key;
+                float d = hot ? Reglages.VisageJourChoisi : Reglages.VisageJour;
+                var node = UIKit.Place(UIKit.Node("Visages du jour " + g.Key + (hot ? " (choisi)" : ""), root), c.x - d / 2, rowY + 1, d, d);
+                Color ring = hot ? DueRed : Ink;
+                if (who.Count == 1) FaceDisc(node, who[0], d, ring, hot ? 3f : 2f);
+                else
+                {
+                    var gr = UIKit.Stretch(UIKit.Node("Rond", node)).gameObject.AddComponent<ShapeGraphic>();
+                    gr.viewBox = new Rect(0, 0, d, d);
+                    gr.Circle(new Vector2(d / 2, d / 2), d / 2 - 1, hot ? DueRed : Navy);
+                    gr.Ring(new Vector2(d / 2, d / 2), d / 2 - 1.5f, Ink, 2f);
+                    gr.raycastTarget = false;
+                    var n = UIKit.Stretch(UIKit.Label(node, who.Count.ToString(), inter, hot ? 17 : 14, Cream, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+                    n.GetComponent<Text>().raycastTarget = false;
+                }
+                // la zone du survol, et l'étiquette des voyageurs de ce jour
+                UIKit.Stretch(UIKit.Rect(node, "Zone", Color.clear, true).rectTransform);
+                var tip = VisagesTip(node, who, d);
+                node.gameObject.AddComponent<TipHover>().tip = tip;
+            }
+        }
+
+        // Un visage dans un rond (comme le médaillon tenu) ; sans dessin, l'initiale sur un rond d'encre.
+        void FaceDisc(RectTransform parent, Traveler t, float d, Color ring, float ringW)
+        {
+            var g = UIKit.Stretch(UIKit.Node("Rond", parent)).gameObject.AddComponent<ShapeGraphic>();
+            g.viewBox = new Rect(0, 0, d, d);
+            var c = new Vector2(d / 2, d / 2);
+            g.raycastTarget = false;
+            var face = Face(t);
+            if (face == null)
+            {
+                g.Circle(c, d / 2 - 1, Ink);
+                g.Ring(c, d / 2 - ringW / 2, ring, ringW);
+                var l = UIKit.Stretch(UIKit.Label(parent, t.Who.Substring(0, 1).ToUpperInvariant(), FontLib.Get(FontLib.Inter), Mathf.RoundToInt(d * 0.5f), Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+                l.GetComponent<Text>().raycastTarget = false;
+                return;
+            }
+            g.Circle(c, d / 2 - 1, Color.white);
+            float m = d - 2 * ringW - 1;
+            var mask = UIKit.Stretch(UIKit.Node("Masque", parent), ringW + 0.5f, ringW + 0.5f, ringW + 0.5f, ringW + 0.5f);
+            var mg = mask.gameObject.AddComponent<ShapeGraphic>();
+            mg.viewBox = new Rect(0, 0, m, m);
+            mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
+            mg.raycastTarget = false;
+            mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            MelissaArt.FaceIn(mask, face, m);
+            // l'anneau par-dessus le visage
+            var rg = UIKit.Stretch(UIKit.Node("Anneau", parent)).gameObject.AddComponent<ShapeGraphic>();
+            rg.viewBox = new Rect(0, 0, d, d);
+            rg.Ring(c, d / 2 - ringW / 2, ring, ringW);
+            rg.raycastTarget = false;
+        }
+
+        // L'étiquette du survol : une ligne par voyageur, son visage et son nom, sous le rond.
+        GameObject VisagesTip(RectTransform node, List<Traveler> who, float d)
+        {
+            const float row = 30, fd = 24, size = 20;
+            float tw = who.Max(t => UIKit.TextWidth(t.Who, Hand, (int)size, HandStyle));
+            float w = tw + fd + 30, h = who.Count * row + 10;
+            var box = UIKit.MakeBox(node, "Voyageurs du jour", d / 2 - w / 2, d + 6, w, h, EraTheme.Hex("#F6EFDF"), EraTheme.Hex("#7A5A3A"), 1.5f, 0, Ink);
+            for (int i = 0; i < who.Count; i++)
+            {
+                var face = UIKit.Place(UIKit.Node("Visage", box.Content), 8, 5 + i * row + (row - fd) / 2, fd, fd);
+                FaceDisc(face, who[i], fd, Ink, 1.5f);
+                var l = UIKit.LabelAt(box.Content, who[i].Who, Hand, (int)size, Ink, 8 + fd + 8, 5 + i * row, tw + 10, row, TextAnchor.MiddleLeft, HandStyle);
+                l.horizontalOverflow = HorizontalWrapMode.Overflow;
+            }
+            foreach (var gr in box.Root.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
+            Hover.AboveAll(box.Root.gameObject);
+            box.Root.gameObject.SetActive(false);
+            return box.Root.gameObject;
         }
 
         // ---------------------------------------------------------------- bloc 6 : la feuille de route

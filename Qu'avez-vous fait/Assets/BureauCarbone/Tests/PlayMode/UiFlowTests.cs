@@ -487,7 +487,7 @@ namespace BureauCarbone.Tests
             yield return null;
             int flags = s.Waiting.GroupBy(t => t.Delai).Sum(g => Math.Min(3, g.Count()));
             // (une date limite hors des jours affichés du semainier n'a pas de fanion : les cas sont tirés au hasard)
-            Assert.That(CountNamed(v, "Fanion "), Is.InRange(1, flags), "un fanion par demande (si son jour est affiché), dès le matin");
+            Assert.That(CountNamed(v, Reglages.VisagesSemainier ? "Visages du jour " : "Fanion "), Is.InRange(1, flags), "un fanion par demande (si son jour est affiché), dès le matin");
             Assert.AreEqual(0, CountNamed(v, "Arrivée pour le voyageur"), "pas d'étiquette sans fiche choisie");
             Shots("lisible-1-matin");
 
@@ -498,8 +498,8 @@ namespace BureauCarbone.Tests
             v.Refresh();
             yield return null;
             // 29 nov. (soir) : un fanion par jour ; celui du jour de la fiche choisie est rouge (s'il est dans le semainier)
-            if (v.FindByName("Fanion du jour " + near.Delai) != null || v.FindByName("Fanion du jour " + near.Delai + " (choisi)") != null)
-                Assert.IsNotNull(v.FindByName("Fanion du jour " + near.Delai + " (choisi)"), "le fanion de la fiche choisie est rouge");
+            if (v.FindByName((Reglages.VisagesSemainier ? "Visages du jour " : "Fanion du jour ") + near.Delai) != null || v.FindByName((Reglages.VisagesSemainier ? "Visages du jour " : "Fanion du jour ") + near.Delai + " (choisi)") != null)
+                Assert.IsNotNull(v.FindByName((Reglages.VisagesSemainier ? "Visages du jour " : "Fanion du jour ") + near.Delai + " (choisi)"), "le fanion de la fiche choisie est rouge");
             Shots("lisible-2-fiche");
 
             // un ticket imposé par la Suie et un ticket qui fume, côte à côte ; un ticket amélioré

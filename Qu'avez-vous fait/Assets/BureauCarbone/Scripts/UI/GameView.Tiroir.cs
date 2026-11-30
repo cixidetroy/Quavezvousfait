@@ -201,7 +201,32 @@ namespace BureauCarbone
             basePos = rt.anchoredPosition;
             phase = Random.value * 6f;
             if (float.IsNaN(etat.x)) { etat.x = Range; etat.v = 0; }
+            Lueur(size);
             Pose();
+        }
+
+        // 30 nov. (soir, Gabriel : « qu'il brille un peu, pour montrer quoi faire ») : un halo doré qui palpite autour du panneau
+        // tant qu'il est rangé ; il s'éteint quand le panneau sort. (Reglages.CasierLueur : 0, pas de halo.)
+        CanvasGroup lueur;
+        void Lueur(Vector2 size)
+        {
+            if (Reglages.CasierLueur <= 0) return;
+            const float m = 16;
+            var node = UIKit.Stretch(UIKit.Node("Lueur", transform), -m, -m, -m, -m);
+            node.SetAsFirstSibling();
+            var g = node.gameObject.AddComponent<ShapeGraphic>();
+            float W = size.x + 2 * m, H = size.y + 2 * m;
+            g.viewBox = new Rect(0, 0, W, H);
+            for (int i = 0; i < 4; i++)
+            {
+                float k = i * 4;
+                var c = Reglages.Dore;
+                g.Box(k, k, W - 2 * k, H - 2 * k, Color.clear, new Color(c.r, c.g, c.b, 0.18f + 0.22f * i), 4.5f);
+            }
+            g.raycastTarget = false;
+            lueur = node.gameObject.AddComponent<CanvasGroup>();
+            lueur.blocksRaycasts = false;
+            lueur.alpha = 0;
         }
 
         bool Veut()
@@ -251,6 +276,9 @@ namespace BureauCarbone
             float vitesse = Mathf.Clamp(etat.v * Reglages.TiroirInclinaison * 0.4f, -4f, 4f);
             rt.anchoredPosition = basePos + new Vector2(etat.x + souffle, 0);
             rt.localEulerAngles = new Vector3(0, 0, vitesse + balance);
+            // le halo palpite tant qu'il est rangé (en photo : à mi-force, sans palpiter)
+            if (lueur != null)
+                lueur.alpha = Reglages.CasierLueur * repos * (calme ? 0.8f : 0.55f + 0.45f * Mathf.Sin(now * 3.2f));
         }
     }
 }

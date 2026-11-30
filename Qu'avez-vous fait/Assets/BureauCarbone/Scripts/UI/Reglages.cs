@@ -119,6 +119,11 @@ namespace BureauCarbone
         // RÉGLAGE : un seul petit fanion par jour d'échéance, sous le nom du jour, avec le nombre de voyageurs (false : un fanion par
         // voyageur, comme avant) ; sa taille, et sa taille quand c'est le jour du voyageur choisi ou survolé (rouge)
         public static bool FanionsParJour = true;
+        // RÉGLAGE (30 nov. soir, Gabriel) : à la place des fanions, le visage du voyageur sous son jour (plusieurs : un rond et leur
+        // nombre, la liste au survol) ; le diamètre, et celui du jour du voyageur choisi
+        public static bool VisagesSemainier = true;
+        public const float VisageJour = 28f;
+        public const float VisageJourChoisi = 36f;
         public const float FanionJourLarge = 26f;
         public const float FanionJourChoisi = 34f;
         // RÉGLAGE : le registre de 1840 illustré est la galerie des voyageurs arrivés (portrait, bulle « ? » à cliquer) ; false : l'ancien registre de comptes
@@ -245,6 +250,8 @@ namespace BureauCarbone
         public const float TiroirApproche = 50f;
         // RÉGLAGE (30 nov. soir, Gabriel) : le casier du matin se range contre le bord gauche comme les tickets (false : toujours ouvert)
         public static bool CasierTiroir = true;
+        // RÉGLAGE (30 nov. soir, Gabriel) : rangé, le casier brille d'un halo doré qui palpite (force 0 à 1 ; 0 : pas de halo)
+        public const float CasierLueur = 1f;
         // RÉGLAGE (30 nov. soir, Gabriel : « qu'il rentre dès que la souris n'est plus dessus ») : ouvert, le casier reste sorti tant
         // que la souris est à moins de tant de pixels de son bord droit (0 : sur lui seulement), et rentre tant de secondes après
         public const float CasierGarde = 0f;
