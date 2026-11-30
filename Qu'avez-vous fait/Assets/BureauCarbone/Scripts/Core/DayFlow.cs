@@ -291,7 +291,7 @@ namespace BureauCarbone
                 foreach (var c in s.Hand.Where(c => c.Kind == CardKind.Transport && !c.Prepaid))
                 {
                     int p = Math.Min(c.Cost, left);
-                    c.Paid = p; left -= p; paid += p;
+                    c.Paid = p; c.PaidToday = true; left -= p; paid += p;
                 }
                 s.Cash(Caisse.Frais, -paid);
             }
@@ -553,7 +553,7 @@ namespace BureauCarbone
                 var cards = r.Legs.Select(l => l.Card).Where(c => c != null).Distinct().ToList();
                 int frais = ReglageMain.PaiementLeMatin ? cards.Where(c => !c.Prepaid).Sum(c => c.Cost) : r.Cost;
                 int routeFee = ReglageMain.PaiementLeMatin ? cards.Sum(c => c.Prepaid ? c.Paid : c.Cost) : r.Cost;   // ce que le trajet a vraiment coûté
-                foreach (var c in cards) c.Paid = 0;   // payé, et parti
+                foreach (var c in cards) { c.Paid = 0; c.PaidToday = false; }   // payé, et parti
                 // pour le carnet : les frais du trajet, partagés entre les passagers au prorata de leurs places
                 int seats = r.Pax.Sum(p => p.Places), left = routeFee;
                 for (int i = 0; i < r.Pax.Count; i++)
@@ -610,7 +610,7 @@ namespace BureauCarbone
                 if (ReglageMain.PaiementLeMatin)
                 {
                     int back = 0;
-                    foreach (var c in s.Hand.Where(c => c.Prepaid && !s.Routes.Any(r => r.Pax.Count > 0 && r.Legs.Any(l => l.Card == c))).ToList()) { back += c.Paid; c.Paid = 0; }
+                    foreach (var c in s.Hand.Where(c => c.Prepaid && !s.Routes.Any(r => r.Pax.Count > 0 && r.Legs.Any(l => l.Card == c))).ToList()) { back += c.Paid; c.Paid = 0; c.PaidToday = false; }
                     if (back > 0) { s.Cash(Caisse.Frais, back); s.Night.Add("Tickets restés au guichet : +" + back + " F remboursés."); }
                 }
                 // les tickets des trajets annulés quittent la main (le dernier soir, tout part à la défausse)

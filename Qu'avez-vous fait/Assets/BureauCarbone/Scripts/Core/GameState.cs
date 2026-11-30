@@ -29,7 +29,10 @@ namespace BureauCarbone
         public string Name => Kind == CardKind.Transport ? T.nom : Kind == CardKind.Action ? A.nom : Kind == CardKind.Suie ? "Suie" : "Prime";
         int ModCount(string m) => Mods.Count(x => x == m);
         public int Paid;       // 30 nov. : ce qui a été payé ce matin pour ses frais (remboursé le soir s'il n'est pas parti)
-        public bool Prepaid => Paid > 0;
+        // 30 nov. (soir, Sophie : « il les a payés, il avait zéro, il ne pouvait plus les placer ») : payé à l'ouverture du guichet,
+        // même pour 0 F (un ticket imposé par la Suie quand la caisse était vide) : il se pose sans plus regarder l'argent
+        public bool PaidToday;
+        public bool Prepaid => PaidToday;
         public int Cost => Kind == CardKind.Transport ? Math.Max(0, T.cout - ModCount(Mod.Cout)
                 - (IsSteam && Has(Objet.ContratCharbon) ? 1 : 0) - (IsTrain && Has(Objet.Exclusivite) ? 1 : 0) + (IsRoad && Has(Objet.Exclusivite) ? 1 : 0))
             : Kind == CardKind.Action ? A.cout : 0;

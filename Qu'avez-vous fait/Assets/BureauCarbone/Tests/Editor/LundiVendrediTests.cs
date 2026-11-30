@@ -119,6 +119,49 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.ObjectReady(Objet.Carnet), "le lendemain, il resservira");
         }
 
+        // 30 nov. (soir, Sophie : « il a choisi 4 tickets, il les a payés, il avait zéro, et il ne pouvait plus les placer »)
+        [Test]
+        public void TicketsPaidAtTheCounterCanBePlacedWithAnEmptyCash()
+        {
+            var s = Monday();
+            Boutique.OpenWeek(s);
+            s.Money = 100;
+            DayFlow.FillHand(s);
+            s.Money = s.HandCost;   // juste de quoi payer la main
+            Assert.IsTrue(DayFlow.OpenCounter(s).Ok);
+            Assert.AreEqual(0, s.Money, "la main payée, la caisse est vide");
+            var tickets = s.Hand.Where(c => c.Kind == CardKind.Transport).ToList();
+            Assert.That(tickets.Count, Is.GreaterThan(0));
+            foreach (var c in tickets) Assert.IsTrue(c.Prepaid, c.Name + " est payé");
+            int placed = 0;
+            foreach (var c in tickets)
+            {
+                var fit = RouteBuilder.CityFits(s, c).FirstOrDefault();
+                if (fit == null) continue;
+                Assert.IsTrue(RouteBuilder.PlaceFit(s, c, fit).Ok, c.Name + " se pose sans argent : il est payé");
+                placed++;
+            }
+            Assert.That(placed, Is.GreaterThan(0), "au moins un ticket posé");
+            Assert.That(s.FreeMoney, Is.GreaterThanOrEqualTo(0), "rien de plus à payer");
+        }
+
+        // Un ticket imposé par la Suie, la caisse vide : payé 0 F, il compte quand même comme payé.
+        [Test]
+        public void TicketPaidZeroBecauseCashWasEmptyStillCountsAsPaid()
+        {
+            var s = Monday();
+            Boutique.OpenWeek(s);
+            s.Money = 100;
+            DayFlow.FillHand(s);
+            var c = s.Hand.First(x => x.Kind == CardKind.Transport);
+            s.AtRandom.Add(c);   // imposé
+            foreach (var x in s.Hand.Where(x => x != c).ToList()) s.Hand.Remove(x);
+            s.Money = 0;
+            Assert.IsTrue(DayFlow.OpenCounter(s).Ok, "un ticket imposé s'ouvre même trop cher");
+            Assert.AreEqual(0, c.Paid);
+            Assert.IsTrue(c.Prepaid, "payé (0 F) à l'ouverture : il se pose");
+        }
+
         [Test]
         public void ExpressIsPlayedOnceThenLeavesTheDeck()
         {

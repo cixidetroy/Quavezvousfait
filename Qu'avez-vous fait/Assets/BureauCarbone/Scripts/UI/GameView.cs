@@ -1466,7 +1466,7 @@ namespace BureauCarbone
             {
                 var c = shown[i];
                 bool used = false, sel = selCard == c || armed == c;
-                bool poor = c.Playable && !used && s.FreeMoney < c.Cost;
+                bool poor = c.Playable && !used && !c.Prepaid && s.FreeMoney < c.Cost;   // 30 nov. (soir) : payé le matin, il n'est jamais « trop cher »
                 float cy = HandY + i * (th2 + gap) + th2 / 2;
                 // 27 nov. (le voyageur d'abord) : le ticket dit ce qu'il ferait pour le voyageur choisi ; la raison de « pas
                 // assez d'argent » passe alors dans son étiquette
