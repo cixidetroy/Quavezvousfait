@@ -3460,6 +3460,7 @@ namespace BureauCarbone
         void End()
         {
             if (endJingle != s) { endJingle = s; Sons.Jouer(Son.FinEpoque); }
+            if (Ill && Reglages.FinIllustree) { IlEnd(); return; }   // 30 nov. : l'écran de fin illustré (GameView.Fin.cs)
             var box = UIKit.MakeBox(overlay, "Fin", 872, 30, 394, 676, th.Panel, th.Ink, 3, 6, th.Ink);
             var c = box.Content;
             UIKit.Recit(c, "Fin de l’époque · " + s.Era.Date(s.Day), 16, 14, th);

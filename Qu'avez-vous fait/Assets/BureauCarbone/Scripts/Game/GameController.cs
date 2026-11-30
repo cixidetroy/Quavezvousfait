@@ -74,6 +74,7 @@ namespace BureauCarbone
             // F9 : le monde suivant de l'époque (Maj+F9 : le précédent)
             if (kb.f8Key.wasPressedThisFrame) { if (kb.shiftKey.isPressed) view.CheatEra(-1); else view.CheatToEnd(); }
             if (kb.f9Key.wasPressedThisFrame) view.CheatWorld(kb.shiftKey.isPressed ? -1 : 1);
+            if (kb.f7Key.wasPressedThisFrame) view.OpenBilan();   // 30 nov. : le bilan des tests (n'est plus un bouton de l'écran de fin)
         }
     }
 

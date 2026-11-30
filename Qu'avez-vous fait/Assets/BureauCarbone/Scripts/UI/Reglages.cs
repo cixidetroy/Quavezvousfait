@@ -130,6 +130,8 @@ namespace BureauCarbone
         public static bool BulleTampon = false;
         public static bool NomAgenceVitrine = false;
         public static bool SansAffiches1960 = true;
+        // RÉGLAGE (30 nov.) : l'écran de fin d'époque illustré (false : l'ancien panneau blanc)
+        public static bool FinIllustree = true;
         public static bool EstIllustre(EpoqueData e) => e != null && ((e.id == "1840" && e.Illustre) || (e.id == "1960" && Ecran1960Illustre));
 
         // ---- bloc 2 : prévisualiser les conséquences
