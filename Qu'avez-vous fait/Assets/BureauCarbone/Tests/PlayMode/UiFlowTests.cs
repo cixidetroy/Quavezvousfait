@@ -261,7 +261,8 @@ namespace BureauCarbone.Tests
             foreach (var t in s.Waiting)
                 Assert.IsNull(v.FindByName("Portrait de " + t.Who), "guichet fermé : pas de portraits");
             Assert.IsNotNull(v.FindByName("Bordereau de " + s.Waiting[0].Who), "les bordereaux sont sur le comptoir");
-            Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
+            if (Reglages.PlacesLibres) Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
+            else Assert.IsNull(v.FindByName("Place libre"), "30 nov. (soir) : plus de cases « place libre »");
 
             // un clic sur une case : le ticket rejoint la main ; un clic sur lui le repose
             var pick = s.Available.First(c => c.Kind == CardKind.Transport);

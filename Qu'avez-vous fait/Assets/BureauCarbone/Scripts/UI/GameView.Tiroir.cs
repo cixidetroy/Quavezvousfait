@@ -23,7 +23,8 @@ namespace BureauCarbone
         float tiroirDepuis = -10;     // quand il a changé d'avis (les rails suivent l'un après l'autre)
         float tiroirQuitte = -10;     // quand la souris a quitté la colonne
         float tiroirPenche;           // 0 à 1 : la souris approche, les tickets se penchent vers elle
-        bool? tiroirForce;            // pour les captures des tests : ouvert ou rangé, quoi que fasse la souris
+        float tiroirBas = SH;         // le bas du dernier ticket de la main (pixels de la scène, depuis le haut)
+        bool? tiroirForce;           // pour les captures des tests : ouvert ou rangé, quoi que fasse la souris
 
         bool TiroirActif => Ill && Reglages.Tiroir && hand != null && s != null && s.Phase != Phase.End;
 
@@ -52,6 +53,11 @@ namespace BureauCarbone
                 if (r.width > 0 && r.height > 0) rail.pivot = new Vector2((c.x - r.xMin) / r.width, (c.y - r.yMin) / r.height);
                 rail.anchoredPosition = Vector2.zero;
                 kid.SetParent(rail, false);
+                // le bas du dernier ticket (en pixels de la scène, depuis le haut) : rangé, le tiroir ne s'ouvre qu'au-dessus
+                var corners = new Vector3[4];
+                kid.GetWorldCorners(corners);
+                float bas = hand.rect.yMax - hand.InverseTransformPoint(corners[0]).y;
+                if (i == 0 || bas > tiroirBas) tiroirBas = bas;
                 // au survol, c'est le rail qui passe devant les autres (le ticket seul ne sortirait pas de son rail)
                 var hv = kid.GetComponent<Hover>();
                 if (hv != null) hv.front = rail;
@@ -73,12 +79,17 @@ namespace BureauCarbone
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(hand, m.position.ReadValue(), null, out var local)) return false;
             var r = hand.rect;
             float mx = local.x - r.xMin, my = r.yMax - local.y;   // en pixels de la scène, depuis le coin en haut à gauche
-            bool dansLaHauteur = my > IlHand.y - 40 && my < IlHand.yMax + 40;
+            // rangé : seulement à la hauteur des tickets ; ouvert : toute la colonne, avec un peu de marge
+            bool dansLaHauteur = tiroirOuvert ? my > IlHand.y - 40 && my < IlHand.yMax + 40 : my > IlHand.y && my < Mathf.Min(IlHand.yMax, tiroirBas);
             if (!dansLaHauteur) return false;
             // déjà ouvert : on le garde un peu plus loin (sinon il hésite au bord)
-            float garde = tiroirOuvert ? Reglages.TiroirGarde : 0;
-            // la distance de la souris à la colonne (0 ou moins : dessus), du côté du tiroir
-            float loin = HandLeft ? mx - (IlHand.xMax + garde) : (IlHand.x - garde) - mx;
+            // 30 nov. (soir, Gabriel : « trop sensible ») : rangé, il faut être sur la lisière visible des tickets ; ouvert, il reste
+            // ouvert tant que la souris est sur la colonne (ou à Reglages.TiroirGarde pixels)
+            float bord = tiroirOuvert
+                ? (HandLeft ? IlHand.xMax + Reglages.TiroirGarde : IlHand.x - Reglages.TiroirGarde)
+                : (HandLeft ? Reglages.TiroirLisiere : SW - Reglages.TiroirLisiere);
+            // la distance de la souris à ce bord (0 ou moins : dessus), du côté du tiroir
+            float loin = HandLeft ? mx - bord : bord - mx;
             if (loin <= 0) return true;
             // en approche : les tickets se penchent vers la souris
             penche = Mathf.Clamp01(1 - loin / Reglages.TiroirApproche);

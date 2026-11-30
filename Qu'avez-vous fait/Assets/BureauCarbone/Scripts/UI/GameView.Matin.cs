@@ -251,7 +251,8 @@ namespace BureauCarbone
                 var back = e.Last(x => !s.AtRandom.Contains(x));
                 hv.onClick = () => { if (ChoosingNow) Apply(Sons.SiOk(DayFlow.PutBack(s, back), Son.TicketRepose)); };
             }
-            for (int j = 0; j < empties; j++)
+            // 30 nov. (soir, Gabriel) : plus de cases « place libre » en pointillés (Reglages.PlacesLibres)
+            for (int j = 0; j < empties && Reglages.PlacesLibres; j++)
             {
                 int i = entries.Count + j;
                 float y = HandY + i * (th2 + gap);

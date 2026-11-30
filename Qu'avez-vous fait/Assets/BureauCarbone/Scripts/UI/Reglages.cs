@@ -240,8 +240,11 @@ namespace BureauCarbone
         public static bool Cour = true;
         // RÉGLAGE : ce qu'on voit encore d'un ticket rangé, en pixels, au bord droit de l'écran
         public const float TiroirLisiere = 46f;
-        // RÉGLAGE : la souris commence à « tirer » les tickets à tant de pixels à gauche de la colonne
-        public const float TiroirApproche = 180f;
+        // RÉGLAGE (30 nov. soir, Gabriel : « trop sensible ») : rangé, le tiroir ne s'ouvre que quand la souris est SUR la lisière
+        // des tickets ; à tant de pixels avant, ils se penchent seulement un peu vers elle
+        public const float TiroirApproche = 50f;
+        // RÉGLAGE : le matin, des cases « place libre » en pointillés dans la main (false : rien, 30 nov. soir, Gabriel)
+        public static bool PlacesLibres = false;
         // RÉGLAGE : à l'approche de la souris, les tickets sortent jusqu'à cette part du chemin (avant de s'ouvrir pour de bon)
         public const float TiroirPenche = 0.16f;
         // RÉGLAGE : ouvert, il reste ouvert tant que la souris est à moins de tant de pixels de la colonne
