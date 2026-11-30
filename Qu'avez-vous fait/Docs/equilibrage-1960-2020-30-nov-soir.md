@@ -81,3 +81,50 @@ Pour comparer, 1960 rapporte 70 à 106 F, et 1840 77 F.
 | B | Monde-Marché : un train dans le deck à la place d'un autocar | une voie propre ; vers 65 % |
 | C | Futurs de 2020 : vérifier que chaque futur a assez de dossiers-signatures | des mondes de 2020 moins déséquilibrés |
 | D | Argent de départ d'une partie commencée directement en 1960 ou 2020 (menu) : 10 F comme 1840 | seulement pour les tests et le menu ; la vraie partie n'est pas touchée |
+
+## Suite de l'analyse (même soir)
+
+### Un bug trouvé et corrigé : Commercer ne pouvait plus gagner
+
+Le futur **Commercer** (Ouverture → Monde-Marché) compte les semaines où part un « voyage international rentable » : billets + bonus > frais. Depuis le paiement au guichet, le billet est encaissé à l'arrivée et non plus au départ. Le jeu passait donc 0 F de billets à ce calcul, et le signal ne s'allumait jamais.
+
+C'est pour ça que Monde-Marché n'était **jamais** atteint (0 partie sur 1 000).
+
+C'est corrigé : le calcul prend les billets que le trajet rapportera. Un test le vérifie (`ProfitableInternationalTripSignalsCommercer`).
+
+Après la correction, Monde-Marché est atteint dans 4 parties sur 500 au lieu de 0. Cohabiter gagne toujours presque tout en Ouverture (voir plus bas).
+
+### Les propositions mesurées (200 à 300 parties de chaque monde seul)
+
+| Variante | À l'heure | Verdict |
+|---|---|---|
+| Sous terre tel quel | 96 % | – |
+| Sous terre, un jour de délai en moins | 92 % | ne suffit pas |
+| Sous terre, métro à 4 places | 95 % | ne suffit pas |
+| Sous terre, métro à 4 places et vitesse 2 | 93 % | ne suffit pas |
+| Monde-Marché tel quel | 53 % | – |
+| Monde-Marché, un jour de délai en plus | 54 % | rien |
+| Monde-Marché, un train à la place d'un autocar | 54 % | rien |
+
+Sous terre est facile à cause de son **réseau** : 10 galeries courtes autour de Bruxelles, et des demandes surtout vers Liège, Gand, Ostende et Anvers. Monde-Marché est dur à cause de son réseau aussi : 4 rails seulement, et 5 lignes aériennes qui fument. Les chiffres des tickets n'y changent presque rien. Pour bouger ces deux mondes, il faut toucher au réseau (`Docs/2020/reseaux_2020.json`) : c'est un choix de conception, je n'y ai pas touché.
+
+### Pourquoi les futurs de 2020 sont si inégaux
+
+Chaque futur se gagne par des **dossiers-signatures** livrés à temps (4 à 7 par futur, c'est équilibré) et par des **semaines de pratique** (un « signal »). Ce sont les signaux qui déséquilibrent :
+
+| Monde de 1960 | Futur qui gagne presque toujours | Son signal | Pourquoi il gagne |
+|---|---|---|---|
+| Ouverture | Cohabiter → Europe mosaïque | « partage » : un trajet avec 2 voyageurs ou plus | arrive presque chaque semaine, sans le vouloir |
+| Enracinement | Préserver → Musée vivant | « tram » : un trajet en tram | le tram est le ticket de base d'Enracinement |
+| Essor | Réparer → Pays-jardin | « propre-épure » : trajet propre + Suie retirée la même semaine | les robots propres le font naturellement |
+
+À l'inverse, **S'abriter** (→ Sous terre) n'a **aucun signal**, seulement ses dossiers : il ne peut presque jamais gagner.
+
+Propositions (non appliquées) :
+
+| # | Proposition |
+|---|---|
+| E | « partage » : 3 voyageurs ou plus dans le même véhicule (au lieu de 2) |
+| F | « tram » : 2 trajets en tram la même semaine (au lieu d'un) |
+| G | Donner un signal à S'abriter (une pratique de 1960 à choisir, comme « tram » pour Préserver) |
+| H | Ou bien : que les dossiers-signatures comptent double, pour que le choix des dossiers pèse plus que la routine |
