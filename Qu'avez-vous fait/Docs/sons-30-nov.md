@@ -9,7 +9,8 @@ Les fichiers copiés sont dans `Assets/BureauCarbone/Resources/Sons/`, renommés
 | Fichier | Origine | Quand |
 |---|---|---|
 | musique_valse.ogg | `Assets/musiques/Waltz.ogg` (1 min 45, copie) | en boucle, dès l'écran titre, et en 1840 |
-| musique_1960.mp3 | `Assets/musiques/A Conversation with Saul (Rough Demo.mp3` (copie, 30 nov.) | en boucle pendant une partie de 1960 ; la valse revient à l'accueil |
+| musique_1960.mp3 | `Assets/musiques/Kevin MacLeod - Parisian.mp3` (copie, 30 nov.) | en boucle pendant une partie de 1960 ; la valse revient à l'accueil |
+| musique_2020.mp3 | `Assets/musiques/A cup of tea.mp3` (copie, 30 nov.) | en boucle pendant une partie de 2020 |
 
 Les musiques d'Evan ne sont pas utilisées : elles ont été faites pour ses autres jeux (Gypt, Ma valise, Platon). La valse colle mieux à 1840.
 

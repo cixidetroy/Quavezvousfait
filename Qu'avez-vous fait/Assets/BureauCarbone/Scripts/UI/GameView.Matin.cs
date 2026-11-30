@@ -27,6 +27,8 @@ namespace BureauCarbone
         readonly Dictionary<Card, Vector2> pickFrom = new Dictionary<Card, Vector2>();
 
         static readonly Rect IlCasier = new Rect(12, 150, 306, 630);   // devant la fenêtre et les pancartes, sous le ruban « 1840 »
+        // 30 nov. (Sophie, 1960 : « le casier un peu trop grand et un peu trop bas ») : sous le ruban, au-dessus de la bande orange
+        static readonly Rect IlCasier60 = new Rect(18, 124, 292, 508);
         static readonly Color CasierWood = EraTheme.Hex("#7A5532"), CasierCell = EraTheme.Hex("#4E3520"), CasierGold = EraTheme.Hex("#F2C14E");
 
         // Une case du casier : les cartes d'un même transport (ou d'une même action), avec les mêmes améliorations.
@@ -61,7 +63,7 @@ namespace BureauCarbone
 
         void IlCasierView()
         {
-            var r = IlCasier;
+            var r = MelissaArt.IlluEpoque == "1960" ? IlCasier60 : IlCasier;
             var root = UIKit.Place(UIKit.Node("Casier à billets", room), r.x, r.y, r.width, r.height);
             UIKit.Stretch(UIKit.Rect(root, "Zone", Color.clear, true).rectTransform);
             var bg = UIKit.Shape(root, "Bois du casier", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
@@ -178,7 +180,8 @@ namespace BureauCarbone
         // Le guichet fermé : un écriteau sur le mur du hall, à la place des voyageurs.
         void IlClosedSign()
         {
-            float w = 430, h = 54, x = IlWall.center.x - w / 2, y = IlWall.y + 70;
+            // 30 nov. (1960 : « un peu trop bas ») : juste sous la bande orange, au-dessus des bordereaux
+            float w = 430, h = 54, x = IlWall.center.x - w / 2, y = MelissaArt.IlluEpoque == "1960" ? 684 : IlWall.y + 70;
             var sign = PlaceC(UIKit.Node("Guichet fermé", room), x, y, w, h);
             sign.localEulerAngles = new Vector3(0, 0, 2);
             var g = UIKit.Stretch(UIKit.Node("Écriteau", sign)).gameObject.AddComponent<ShapeGraphic>();

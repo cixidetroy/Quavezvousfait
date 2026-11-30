@@ -149,7 +149,8 @@ namespace BureauCarbone
         {
             if (!Actif) return;
             Prepare();
-            string nom = epoque == "1960" && Clip("musique_1960") != null ? "musique_1960" : "musique_valse";
+            // 30 nov. (Sophie) : 1960 « Parisian » (Kevin MacLeod), 2020 « A cup of tea »
+            string nom = epoque == "1960" && Clip("musique_1960") != null ? "musique_1960" : epoque == "2020" && Clip("musique_2020") != null ? "musique_2020" : "musique_valse";
             if (musique.isPlaying && musique.clip != null && musique.clip == Clip(nom)) return;
             musique.Stop();
             musique.clip = Clip(nom);
