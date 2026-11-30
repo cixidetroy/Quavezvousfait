@@ -14,9 +14,12 @@ namespace BureauCarbone
         public const string B3 = "Choisissez les billets que vous mettrez en vente aujourd’hui : cliquez dessus.";
         public const string B4 = "Quand votre choix est fait, ouvrez le guichet ici.";
         // (le geste réel du jeu : on choisit le voyageur, on soulève un billet, on clique sa ville ; il monte tout seul)
-        public const string B5 = "Cliquez sur la fiche d’un voyageur, puis sur un billet, puis sur sa ville sur la carte : le trajet est posé et il y monte.";
+        public const string B5 = "Cliquez sur un transport, puis sur un trajet pour le mettre sur la carte.";
+        public const string B14 = "Cliquez sur le voyageur pour le faire monter.";   // (30 nov. : la suite de la bulle 5, une fois le trajet posé)
         public const string B6 = "Cliquez sur le calendrier pour voir toute la semaine d’un coup d’œil.";
-        public const string B7 = "Vous pouvez aussi faire patienter un voyageur jusqu’à demain, ou le renvoyer : cliquez sur sa fiche, puis sur une pancarte.";
+        public const string B7 = "Vous pouvez aussi faire patienter un voyageur, ou le renvoyer : cliquez sur sa fiche, puis sur une pancarte.";
+        public const string B7Demain = "« Revenez demain » : le voyageur patiente jusqu’à demain.";
+        public const string B7Oust = "« Oust » : vous le renvoyez, il ne reviendra pas.";
         public const string B8 = "Quand tout vous convient, fermez l’agence ici.";
         // les bulles de première fois
         public const string B9 = "Ce billet fume : il salit votre agence. Chaque Suie vous imposera, le matin, un billet tiré au hasard.";
@@ -65,7 +68,8 @@ namespace BureauCarbone
         int tutoShown = -1;                  // la bulle dessinée
         RectTransform tutoLayer, tutoHalo;
         bool tutoClicked;                    // un clic (sur le voile) depuis que la bulle est montrée
-        int tutoWaiting = -1, tutoBench = -1, tutoLetters;
+        int tutoWaiting = -1, tutoBench = -1, tutoLetters, tutoHand;
+        Traveler tutoSel;   // le voyageur choisi quand la bulle a été dessinée (bulles 7 et 14 : le voile suit le voyageur cliqué)
         // le premier jour de 1840 commence guichet ouvert : les bulles du matin (2 à 4) attendent le lendemain matin
         bool tutoMorningLater, tutoAfterMorning;
 
@@ -83,9 +87,13 @@ namespace BureauCarbone
 
         // pour les captures (tests) : la bulle montrée, et « passer à la suivante » ; Forcer : le tutoriel même en mode Instant
         public int TutoBubble => tutoShown;
-        public void TutoForceNext() { if (tutoShown <= 0) return; if (tutoShown <= 8) tutoStep = tutoShown == 4 && tutoAfterMorning ? 9 : tutoShown + 1; else tutoSeen.Add(tutoShown); TutoClear(); }
+        public void TutoForceNext() { if (tutoShown <= 0) return; if (TutoMain(tutoShown)) tutoStep = TutoNext(tutoShown); else tutoSeen.Add(tutoShown); TutoClear(); }
         public static bool TutoInTests;
         public void TutoRestartForTest() { TutoEnabled = true; TutoBegin(); }
+
+        // l'ordre des bulles du premier jour : … 5 (poser un trajet), 14 (faire monter le voyageur), 6 …
+        static bool TutoMain(int k) => (k >= 1 && k <= 8) || k == 14;
+        int TutoNext(int k) => k == 4 && tutoAfterMorning ? 9 : k == 5 ? 14 : k == 14 ? 6 : k + 1;
 
         bool TutoLive => tutoGame != null && tutoGame == s && !Instant;
 
@@ -119,8 +127,9 @@ namespace BureauCarbone
             // une bulle montrée : le geste est-il fait ?
             if (tutoShown > 0)
             {
-                if (TutoDone(tutoShown)) { if (tutoShown <= 8) tutoStep = tutoShown == 4 && tutoAfterMorning ? 9 : tutoShown + 1; else tutoSeen.Add(tutoShown); TutoClear(); /* 30 nov. (Sophie) : le tutoriel revient à chaque partie ; seul le menu pause le coupe */ }
+                if (TutoDone(tutoShown)) { if (TutoMain(tutoShown)) tutoStep = TutoNext(tutoShown); else tutoSeen.Add(tutoShown); TutoClear(); /* 30 nov. (Sophie) : le tutoriel revient à chaque partie ; seul le menu pause le coupe */ }
                 else if (!TutoStillThere(tutoShown)) TutoClear();   // l'écran a changé : la bulle reviendra
+                else if ((tutoShown == 7 || tutoShown == 14) && selPax != tutoSel) TutoShow(tutoShown);   // un voyageur cliqué : le voile le suit
                 return;
             }
             if (shutter != null && shutter.gameObject.activeSelf) return;   // jamais sous le rideau de fer
@@ -130,7 +139,7 @@ namespace BureauCarbone
             if (tutoStep == 9 && tutoMorningLater && Choosing && TutoCalm) { tutoMorningLater = false; tutoAfterMorning = true; tutoStep = 2; }
             if (tutoStep == 7 && s.Phase == Phase.Day && !Choosing && TutoCalm && s.Waiting.Count(t => !t.OnBench) == 0) tutoStep = 8;   // personne à faire patienter
             int next = -1;
-            if (tutoStep >= 1 && tutoStep <= 8 && TutoReady(tutoStep)) next = tutoStep;
+            if (TutoMain(tutoStep) && TutoReady(tutoStep)) next = tutoStep;
             else foreach (int k in new[] { 12, 10, 9, 11, 13 }) if (!tutoSeen.Contains(k) && (tutoStep == 1 ? false : true) && TutoReady(k)) { next = k; break; }
             if (next > 0) TutoShow(next);
         }
@@ -142,7 +151,8 @@ namespace BureauCarbone
             {
                 case 1: return TutoCalm || s.Phase == Phase.Monday;
                 case 2: case 3: return Choosing && TutoCalm;
-                case 4: return Choosing && TutoCalm && s.Hand.Count > 0;
+                case 4: return Choosing && TutoCalm && s.Hand.Count >= s.HandTarget;   // 30 nov. (Sophie) : quand la main est pleine
+                case 14: return s.Phase == Phase.Day && !Choosing && TutoCalm && s.Routes.Count > 0;
                 case 5: case 6: case 7: case 8: return s.Phase == Phase.Day && !Choosing && TutoCalm;
                 case 9: return s.Phase == Phase.Day && TutoCalm && s.Routes.Any(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0));
                 case 10: return Choosing && TutoCalm && s.AtRandom.Count > 0 && tutoStep > 4;
@@ -155,7 +165,7 @@ namespace BureauCarbone
 
         bool TutoStillThere(int k)
         {
-            if (k == 1 || k == 2 || k == 6 || k == 7 || k >= 9) return true;   // (7 : la lettre ouverte, ses pancartes restent dans le trou du voile)
+            if (k == 1 || k == 2 || k == 6 || k == 7 || k >= 9) return true;   // (14 aussi : k >= 9)   // (7 : la lettre ouverte, ses pancartes restent dans le trou du voile)
             return TutoReady(k) || TutoDone(k);
         }
 
@@ -165,9 +175,10 @@ namespace BureauCarbone
             {
                 case 2: return letterOpen || lettersRead.Count > tutoLetters;   // une fiche cliquée : sa lettre s'ouvre
                 case 6: return modal != null;                                    // le calendrier cliqué : la feuille de route s'ouvre
-                case 3: return s.Hand.Count >= s.HandTarget || !Choosing;
+                case 3: return s.Hand.Count > tutoHand || !Choosing;   // 30 nov. (Sophie) : dès le premier billet choisi
                 case 4: return !Choosing;
-                case 5: return s.Routes.Any(r => r.Pax.Count > 0);
+                case 5: return s.Routes.Count > 0;                       // un trajet posé
+                case 14: return s.Routes.Any(r => r.Pax.Count > 0);      // un voyageur monté
                 case 7: return s.Waiting.Count != tutoWaiting || s.Bench.Count() != tutoBench;
                 case 8: return s.Phase != Phase.Day;
                 case 11: return tutoClicked || s.Phase != Phase.Evening;
@@ -190,6 +201,7 @@ namespace BureauCarbone
                 case 6: return IlWeeks;
                 case 7: { var sg = TutoFind("Revenez demain", "Oust"); var sl = TutoFind("Bordereau de "); return sg.HasValue && sl.HasValue ? Union(sg.Value, sl.Value) : sg; }   // les fiches aussi : on choisit d'abord le voyageur
                 case 8: return Union(IlCup, IlEndButton);
+                case 14: return Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 9: return IlSoot;
                 case 10: return IlHand;
                 case 11: return TutoFind("Éventail");
@@ -202,13 +214,34 @@ namespace BureauCarbone
         string TutoText(int k) => k switch
         {
             1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => TutoTextes.B3, 4 => TutoTextes.B4, 5 => TutoTextes.B5, 6 => TutoTextes.B6,
-            7 => TutoTextes.B7, 8 => TutoTextes.B8, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
+            7 => TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
         };
 
         // Bulle qui explique : un clic n'importe où passe (et le voile bloque tout) ; bulle qui demande un geste : le trou du voile
         // laisse agir sur l'élément montré, le reste est bloqué.
         // 30 nov. (Sophie : « l'action doit être obligatoire ») : toutes les bulles du premier jour sauf la 1 demandent leur geste
-        static bool TutoGesture(int k) => k >= 2 && k <= 8;
+        static bool TutoGesture(int k) => (k >= 2 && k <= 8) || k == 14;
+
+        // Les ouvertures du voile. Bulles 7 et 14 : un voyageur cliqué, seulement les pancartes (7) et les véhicules où il peut monter ;
+        // sinon les fiches, et les pancartes (7) ou les véhicules posés (14). Les autres : l'élément montré.
+        List<Rect> TutoHoles(int k, Rect? target)
+        {
+            var l = new List<Rect>();
+            if (k == 7 || k == 14)
+            {
+                if (k == 7) foreach (var nm in new[] { "Revenez demain", "Oust" }) { var r = TutoFind(nm); if (r.HasValue) l.Add(r.Value); }
+                foreach (var r in s.Routes)
+                {
+                    if (selPax != null) { var fit = RouteBuilder.CheckPax(s, selPax, r); if (fit == null || !fit.Ok || fit.WrongCity) continue; }
+                    else if (k == 7) continue;
+                    var v = TutoFind("Véhicule du trajet " + r.Id); if (v.HasValue) l.Add(v.Value);
+                }
+                if (selPax == null) { var sl = TutoFind("Bordereau de "); if (sl.HasValue) l.Add(sl.Value); }
+                if (l.Count > 0) return l;
+            }
+            if (target.HasValue) l.Add(target.Value);
+            return l;
+        }
 
         static Rect Union(params Rect[] rs)
         {
@@ -244,52 +277,79 @@ namespace BureauCarbone
         {
             TutoClear();
             var target = TutoTarget(k);
-            if (k != 1 && !target.HasValue) { if (k <= 8) tutoStep = k + 1; else tutoSeen.Add(k); return; }   // introuvable : on saute
+            if (k != 1 && !target.HasValue) { if (TutoMain(k)) tutoStep = TutoNext(k); else tutoSeen.Add(k); return; }   // introuvable : on saute
             tutoShown = k; tutoClicked = false;
-            tutoWaiting = s.Waiting.Count; tutoBench = s.Bench.Count(); tutoLetters = lettersRead.Count;
+            tutoWaiting = s.Waiting.Count; tutoBench = s.Bench.Count(); tutoLetters = lettersRead.Count; tutoHand = s.Hand.Count;
             tutoLayer = UIKit.Stretch(UIKit.Node("Tutoriel", stage));
             bool gesture = TutoGesture(k);
             var veilColor = new Color(42 / 255f, 29 / 255f, 16 / 255f, TutoVeil);
 
-            // le voile autour de l'élément montré (4 bandes), et pour une bulle qui explique, un capteur de clic sur l'élément
-            Rect hole = target.HasValue ? Pad(target.Value, 8) : new Rect(SW / 2, SH / 2, 0, 0);
+            // le voile autour des éléments montrés (une ou plusieurs ouvertures), et pour une bulle qui explique, un capteur de clic
+            // 30 nov. (Sophie) : un voyageur cliqué (bulles 7 et 14) : seules restent éclairées les pancartes et les véhicules où il peut monter
+            tutoSel = selPax;
+            var holes = TutoHoles(k, target).Select(r => Pad(r, 8)).Select(r => Rect.MinMaxRect(Mathf.Clamp(r.xMin, 0, SW), Mathf.Clamp(r.yMin, 0, SH), Mathf.Clamp(r.xMax, 0, SW), Mathf.Clamp(r.yMax, 0, SH))).Where(r => r.width > 1 && r.height > 1).ToList();
             void Band(float x, float y, float w, float h)
             {
-                if (w <= 0 || h <= 0) return;
+                if (w <= 0.5f || h <= 0.5f) return;
                 var b = UIKit.Shape(tutoLayer, "Voile", x, y, w, h, new Rect(0, 0, w, h));
                 b.Box(0, 0, w, h, veilColor, Color.clear, 0);
                 b.raycastTarget = true;
                 Pointer.On(b.gameObject).Click = _ => tutoClicked = true;
             }
-            hole = Rect.MinMaxRect(Mathf.Clamp(hole.xMin, 0, SW), Mathf.Clamp(hole.yMin, 0, SH), Mathf.Clamp(hole.xMax, 0, SW), Mathf.Clamp(hole.yMax, 0, SH));
-            Band(0, 0, SW, hole.yMin);
-            Band(0, hole.yMax, SW, SH - hole.yMax);
-            Band(0, hole.yMin, hole.xMin, hole.height);
-            Band(hole.xMax, hole.yMin, SW - hole.xMax, hole.height);
-            if (!gesture && target.HasValue)
+            // par bandes horizontales : entre deux bords d'ouvertures, on couvre tout sauf les ouvertures qui traversent la bande
+            var ys = new List<float> { 0, SH };
+            foreach (var r in holes) { ys.Add(r.yMin); ys.Add(r.yMax); }
+            ys = ys.Distinct().OrderBy(y => y).ToList();
+            for (int i = 0; i + 1 < ys.Count; i++)
             {
-                var catcher = UIKit.Rect(tutoLayer, "Capteur", Color.clear, true);
-                UIKit.Place(catcher.rectTransform, hole.x, hole.y, hole.width, hole.height);
-                Pointer.On(catcher.gameObject).Click = _ => tutoClicked = true;
+                float y0 = ys[i], y1 = ys[i + 1];
+                float x = 0;
+                foreach (var r in holes.Where(r => r.yMin <= y0 && r.yMax >= y1).OrderBy(r => r.xMin))
+                {
+                    if (r.xMin > x) Band(x, y0, r.xMin - x, y1 - y0);
+                    x = Mathf.Max(x, r.xMax);
+                }
+                Band(x, y0, SW - x, y1 - y0);
             }
-            // le halo doré qui pulse
-            if (target.HasValue)
+            if (!gesture)
+                foreach (var r in holes)
+                {
+                    var catcher = UIKit.Rect(tutoLayer, "Capteur", Color.clear, true);
+                    UIKit.Place(catcher.rectTransform, r.x, r.y, r.width, r.height);
+                    Pointer.On(catcher.gameObject).Click = _ => tutoClicked = true;
+                }
+            // le halo doré qui pulse, autour de chaque ouverture
+            if (holes.Count > 0)
             {
-                var h = UIKit.Shape(tutoLayer, "Halo", hole.x - 6, hole.y - 6, hole.width + 12, hole.height + 12, new Rect(0, 0, hole.width + 12, hole.height + 12));
-                h.Box(3, 3, hole.width + 6, hole.height + 6, Color.clear, EraTheme.Hex("#F2C14E"), 5);
-                h.raycastTarget = false;
-                h.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
-                tutoHalo = h.rectTransform;
+                var hl = UIKit.Stretch(UIKit.Node("Halo", tutoLayer));
+                hl.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
+                foreach (var r in holes)
+                {
+                    var h = UIKit.Shape(hl, "Halo", r.x - 6, r.y - 6, r.width + 12, r.height + 12, new Rect(0, 0, r.width + 12, r.height + 12));
+                    h.Box(3, 3, r.width + 6, r.height + 6, Color.clear, EraTheme.Hex("#F2C14E"), 5);
+                    h.raycastTarget = false;
+                }
+                tutoHalo = hl;
             }
-            // la flèche animée vers chaque pancarte (bulle 7)
+            Rect hole = holes.Count > 0 ? Union(holes.ToArray()) : new Rect(SW / 2, SH / 2, 0, 0);
+            // bulle 7 : une flèche animée et un petit mot à côté de chaque pancarte
             if (k == 7)
-                foreach (var nm in new[] { "Revenez demain", "Oust" })
+                foreach (var (nm, mot) in new[] { ("Revenez demain", TutoTextes.B7Demain), ("Oust", TutoTextes.B7Oust) })
                 {
                     var r = TutoFind(nm); if (!r.HasValue) continue;
                     var ar = UIKit.Shape(tutoLayer, "Flèche", r.Value.xMax + 18, r.Value.center.y - 18, 60, 36, new Rect(0, 0, 60, 36));
                     ar.Polygon(new[] { new Vector2(0, 18), new Vector2(22, 0), new Vector2(22, 10), new Vector2(60, 10), new Vector2(60, 26), new Vector2(22, 26), new Vector2(22, 36) }, EraTheme.Hex("#A84432"));
                     ar.raycastTarget = false;
                     ar.gameObject.AddComponent<TutoSway>();
+                    float nw = 300;
+                    var probe = UIKit.LabelAt(tutoLayer, mot, Hand, 24, LetterInk, 0, 0, nw - 28, 300, TextAnchor.UpperLeft);
+                    float nh = UIKit.FitHeight(probe, nw - 28) + 20;
+                    Object.Destroy(probe.gameObject);
+                    var note = UIKit.Place(UIKit.Node("Mot " + nm, tutoLayer), r.Value.xMax + 88, Mathf.Clamp(r.Value.center.y - nh / 2, 10, SH - nh - 10), nw, nh);
+                    note.localEulerAngles = new Vector3(0, 0, nm == "Oust" ? 1f : -1f);
+                    UIKit.Stretch(UIKit.Rect(note, "Ombre", new Color(0, 0, 0, 0.25f)).rectTransform, 3, 5, -3, -5);
+                    UIKit.Stretch(UIKit.Rect(note, "Papier", LetterPaper).rectTransform);
+                    UIKit.LabelAt(note, mot, Hand, 24, LetterInk, 14, 10, nw - 28, nh - 20, TextAnchor.MiddleLeft).raycastTarget = false;
                 }
 
             // la petite lettre, près de l'élément, sans le couvrir ni sortir de l'écran
@@ -297,7 +357,7 @@ namespace BureauCarbone
             var body = UIKit.LabelAt(tutoLayer, TutoText(k), Hand, 27, LetterInk, 0, 0, lw - 40, 400, TextAnchor.UpperLeft);
             float th = UIKit.FitHeight(body, lw - 40), lh = th + 84;
             Object.Destroy(body.gameObject);
-            Rect lr = TutoPlace(target, lw, lh);
+            Rect lr = TutoPlace(holes.Count > 0 ? hole : (Rect?)null, lw, lh);
             var letter = UIKit.Place(UIKit.Node("Lettre du tutoriel", tutoLayer), lr.x, lr.y, lw, lh);
             letter.localEulerAngles = new Vector3(0, 0, k % 2 == 0 ? 1.2f : -1.2f);
             UIKit.Stretch(UIKit.Rect(letter, "Ombre", new Color(0, 0, 0, 0.25f)).rectTransform, 4, 6, -4, -6);

@@ -1204,7 +1204,10 @@ namespace BureauCarbone
             {
                 var pts = EdgePts(s.Era, e);
                 float bw = Reglages.BandeEpaisseur;
-                targetG.Polyline(pts, bw * (1.3f + (Reglages.HaloLarge - 1.3f) * pulse), Fade(col, Reglages.HaloOpacite * (0.35f + 0.65f * pulse)));
+                // 30 nov. (Sophie : « un gros flou vert moche, il faut le rendre plus subtil ») : un trait fin et des pointillés qui avancent,
+                // comme le fil rouge du voyageur choisi (Reglages.CiblesSubtiles ; false : le halo large d'avant)
+                if (Reglages.CiblesSubtiles) { targetG.Polyline(pts, 5f, Fade(col, 0.22f + 0.12f * pulse)); MovingDashes(pts, now / 0.9f, Fade(col, 0.95f), targetG, 2.6f, 10, 7); }
+                else targetG.Polyline(pts, bw * (1.3f + (Reglages.HaloLarge - 1.3f) * pulse), Fade(col, Reglages.HaloOpacite * (0.35f + 0.65f * pulse)));
             }
             if (hk != null)
             {
