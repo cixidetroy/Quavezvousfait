@@ -14,8 +14,9 @@ namespace BureauCarbone
         public const string B3 = "Choisissez les billets que vous mettrez en vente aujourd’hui : cliquez dessus.";
         public const string B4 = "Quand votre choix est fait, ouvrez le guichet ici.";
         // (le geste réel du jeu : on choisit le voyageur, on soulève un billet, on clique sa ville ; il monte tout seul)
-        public const string B5 = "Cliquez sur un transport, puis sur un trajet pour le mettre sur la carte.";
-        public const string B14 = "Cliquez sur le voyageur pour le faire monter.";   // (30 nov. : la suite de la bulle 5, une fois le trajet posé)
+        // 30 nov. (Sophie : « le mode d'emploi est encore bizarre ») : les gestes de l'écran de Gabriel (tiroir des billets, cour)
+        public const string B5 = "Vos billets sont rangés au bord droit. Cliquez sur un billet, puis sur une ville de la carte : le véhicule part de Bruxelles.";
+        public const string B14 = "Le véhicule attend dans la cour. Cliquez sur la fiche d’un voyageur, puis sur une place dorée du véhicule pour le faire monter.";   // (30 nov. : la suite de la bulle 5, une fois le trajet posé)
         public const string B6 = "Cliquez sur le calendrier pour voir toute la semaine d’un coup d’œil.";
         // 30 nov. (Sophie) : plus de « Revenez demain » ; un client qu'on ne veut pas aider, et « Oust » obligatoire
         public const string B7 = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche, puis sur « Oust ».";
@@ -264,6 +265,7 @@ namespace BureauCarbone
                     var v = TutoFind("Véhicule du trajet " + r.Id); if (v.HasValue) l.Add(v.Value);
                 }
                 if (selPax == null) { var sl = TutoFind("Bordereau de "); if (sl.HasValue) l.Add(sl.Value); }
+                if (k == 14) { var cr = TutoFind("Panneau de la cour"); if (cr.HasValue) l.Add(cr.Value); }   // la cour : ses places dorées
                 if (l.Count > 0) return l;
             }
             if (target.HasValue) l.Add(target.Value);
