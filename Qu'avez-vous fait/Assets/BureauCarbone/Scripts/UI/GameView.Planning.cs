@@ -124,7 +124,8 @@ namespace BureauCarbone
 
         // ---------------------------------------------------------------- bloc 6 : la feuille de route
 
-        public void OpenRoadSheet()
+        // (30 nov. : la nouvelle feuille est dans GameView.FeuilleDeRoute.cs ; celle-ci reste derrière Reglages.FeuilleIllustree = false)
+        void OpenRoadSheetAncienne()
         {
             if (s == null || map == null) return;
             CloseTripCard();

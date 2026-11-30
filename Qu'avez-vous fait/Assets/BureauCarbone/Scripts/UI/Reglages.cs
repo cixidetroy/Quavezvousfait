@@ -105,6 +105,8 @@ namespace BureauCarbone
         public static bool BulleCasier = false;
         // RÉGLAGE (30 nov., Sophie) : la pancarte « Revenez demain » (false : plus de pancarte ; qui n'est pas parti revient le lendemain)
         public static bool PancarteDemain = false;
+        // RÉGLAGE (30 nov.) : la Feuille de route refaite d'après la maquette (false : l'ancienne)
+        public static bool FeuilleIllustree = true;
         // RÉGLAGE : la coche au crayon sous le jour d'arrivée du billet survolé, et les barres d'arrivée sous le semainier
         public static bool CocheSemainier = false;
         public static bool BarresSemainier = false;
