@@ -201,7 +201,8 @@ $e60 = [ordered]@{
     # 30 nov. (Sophie : « toutes les règles de 1840, tout se fait pareil à toutes les époques »)
     main = $e40.main; cartesGardees = $e40.cartesGardees; trajetsRestent = $e40.trajetsRestent; mainChoisie = $e40.mainChoisie
     unTronconParTicket = $e40.unTronconParTicket; lundiVendredi = $e40.lundiVendredi; sansPrimes = $e40.sansPrimes
-    argentDepart = $e40.argentDepart; argentMatin = $e40.argentMatin; objetsLundi = $e40.objetsLundi   # (pas tailleDeck : les decks de 1960 viennent du passage)
+    # 30 nov. : 0 F (et non l'argent de départ de 1840, 10 F depuis le 30 nov.) : la caisse de l'époque d'avant passe en entier
+    argentDepart = 0; argentMatin = $e40.argentMatin; objetsLundi = $e40.objetsLundi   # (pas tailleDeck : les decks de 1960 viennent du passage)
     prixRamoneur = $e40.prixRamoneur; comptoirEntier = $e40.comptoirEntier
     objets = @($e40.objets | ForEach-Object { Clone-Obj $_ }); ameliorations = @($e40.ameliorations | ForEach-Object { Clone-Obj $_ })
     speciales = @($e40.speciales | ForEach-Object { Clone-Obj $_ })

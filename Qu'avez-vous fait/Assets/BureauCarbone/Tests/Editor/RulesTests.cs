@@ -773,8 +773,8 @@ namespace BureauCarbone.Tests
             for (int day = 1; day <= 9; day++)
                 Assert.That(e.cas.Count(c => c.jour == day), Is.InRange(2, 4), "2 à 4 cas le jour ouvert " + day);
             Assert.AreEqual(0, d.parametres.primeRetard, "en retard : pas de bonus, le billet reste acquis");
-            Assert.AreEqual(4, d.parametres.seuilPollution);
-            Assert.AreEqual(3, d.parametres.seuilEtranger);
+            Assert.AreEqual(6, d.parametres.seuilPollution);   // 30 nov. : 4 → 6 (robots : Enracinement presque jamais atteint)
+            Assert.AreEqual(5, d.parametres.seuilEtranger);    // 30 nov. : 3 → 5
         }
 
         // Le billet est encaissé le soir au départ ; le bonus à l'arrivée si la personne est à l'heure.

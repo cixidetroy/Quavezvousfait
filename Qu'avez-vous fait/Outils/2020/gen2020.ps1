@@ -30,8 +30,9 @@ $AMELIO = @{
     bateau_a_vapeur = @('fumee', 'vitesse'); train_a_vapeur = @('fumee', 'vitesse'); velo_cargo = @('vitesse', 'places'); carriole = @('vitesse', 'places')
     metro = @('places', 'cout'); ascenseur = @('vitesse', 'places')
 }
-# Billet de test (les billets de 2020 ne sont pas fixés, sauf N10 et N21 : 0 F) : 2 F par place.
-$billetParPlace = 2
+# Billet (les billets de 2020 ne sont pas fixés un par un, sauf N10 et N21 : 0 F) : 3 F par place, comme 1960 (30 nov. : les robots
+# mesuraient 2020 deux fois moins payé que 1960 à 2 F ; à 3 F, 64 à 86 F de billets par partie, comme 1960)
+$billetParPlace = 3
 # Le véhicule posé en haut de la pioche le lundi de la semaine 1, avec la ligne de ce lundi (règle de ES étendue aux 9 mondes)
 $dessus = @{ VI = 'capsule_express'; VE = 'train'; PJ = 'train_hydrogene'; ES = 'navette_lunaire'; MM = 'avion_low_cost'; EM = 'train'; MV = 'train_a_vapeur'; AH = 'train'; ST = 'metro' }
 # Les lignes des lundis 2 et 3 : à acheter, au prix des lignes du lundi de 1960
@@ -288,7 +289,8 @@ $e20 = [ordered]@{
     # 30 nov. (Sophie : « toutes les règles de 1840, tout se fait pareil à toutes les époques » ; « un ticket un tronçon » en 2020)
     main = $e40.main; cartesGardees = $e40.cartesGardees; trajetsRestent = $e40.trajetsRestent; mainChoisie = $e40.mainChoisie
     unTronconParTicket = $e40.unTronconParTicket; lundiVendredi = $e40.lundiVendredi; sansPrimes = $e40.sansPrimes
-    argentDepart = $e40.argentDepart; argentMatin = $e40.argentMatin; objetsLundi = $e40.objetsLundi
+    # 30 nov. : 0 F (et non l'argent de départ de 1840, 10 F depuis le 30 nov.) : la caisse de l'époque d'avant passe en entier
+    argentDepart = 0; argentMatin = $e40.argentMatin; objetsLundi = $e40.objetsLundi
     prixRamoneur = $e40.prixRamoneur; comptoirEntier = $e40.comptoirEntier
     objets = @($e40.objets | ForEach-Object { Clone-Obj $_ }); ameliorations = @($e40.ameliorations | ForEach-Object { Clone-Obj $_ })
     speciales = @($e40.speciales | ForEach-Object { Clone-Obj $_ })
