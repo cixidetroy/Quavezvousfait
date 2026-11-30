@@ -25,7 +25,7 @@ namespace BureauCarbone
         // 30 nov. (Sophie) : plus de « Revenez demain » ; un client qu'on ne veut pas aider, et « Oust » obligatoire
         public const string B7 = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche, puis sur « Oust ».";
         public const string B7C = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche.";   // (disposition C)
-        public const string B7COust = "Cliquez sur son portrait barré : « Oust », on ne peut pas le servir.";
+        public const string B7COust = "Cliquez sur son portrait barré : « Oust », on ne veut pas le servir.";
         public const string B7Oust = "« Oust » : vous le renvoyez, il ne reviendra pas.";
         public const string B8 = "Quand tout vous convient, fermez l’agence ici.";
         public const string B8Reste = "Eux n’ont pas pu partir aujourd’hui : ils reviendront demain.";
@@ -461,7 +461,7 @@ namespace BureauCarbone
                     ar0.raycastTarget = false;
                 }
             }
-            if (k == 7)
+            if (k == 7 && !(Ill && Reglages.DispositionC))   // (30 nov. soir, Sophie : un seul texte pour « Oust »)
                 foreach (var (nm, mot) in new[] { (Reglages.DispositionC && tutoThief != null ? "Oust de " + tutoThief.Who : "Oust", TutoTextes.B7Oust) })
                 {
                     var r = TutoFind(nm); if (!r.HasValue) continue;

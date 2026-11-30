@@ -347,7 +347,7 @@ namespace BureauCarbone
             bar.raycastTarget = false;
             var hv = Hover.On(b);
             hv.scale = 1.1f;
-            hv.tip = Tip(b, "Oust, on ne peut pas vous servir.", d / 2, -6, Ink, true).gameObject;
+            hv.tip = Tip(b, "Oust, on ne veut pas vous servir.", d / 2, -6, Ink, true).gameObject;
             var tt = t;
             hv.onClick = () => SignOust(tt);
         }

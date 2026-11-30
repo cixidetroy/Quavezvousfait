@@ -1582,7 +1582,7 @@ namespace BureauCarbone
                 }
                 RegisterTicket(c, rt);   // bloc 4 : un ticket qui vient d'arriver glisse depuis la pioche
             }
-            if (n == 0) UIKit.LabelAt(hand, "Ta main est vide.", Hand, 30, th.Muted, HandX, HandY + 60, TicketW, 40);
+            if (n == 0 && !Ill) UIKit.LabelAt(hand, "Ta main est vide.", Hand, 30, th.Muted, HandX, HandY + 60, TicketW, 40);   // (30 nov. soir, Sophie : plus en 1840 illustré)
             EndHandRender();
         }
 
@@ -2841,7 +2841,8 @@ namespace BureauCarbone
             {
                 var back = UIKit.Place(UIKit.Node("Retour au choix du soir", overlay), 0, 0, SW, SH);
                 back.localScale = Vector3.one * (W / SW);
-                EveningChoiceView.LightButton(back, "Revenir au choix du billet", (SW - 420) / 2, 20, true, () => { eveningPeek = false; RenderOverlay(); }, 420, 30);
+                // (30 nov. soir, Sophie : « au même endroit que « voir le plateau », avec la même présentation »)
+                EveningChoiceView.LightButton(back, "Revenir au choix du billet", (SW - 420) / 2, 790, false, () => { eveningPeek = false; RenderOverlay(); }, 420, 30);
             }
             else if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0) EveningChoicePanel();
             else if (s.Phase == Phase.Evening && s.ShopOpen && hold.Anim < 0) Evening();   // le comptoir du soir (1960, 2020)

@@ -16,7 +16,7 @@ namespace BureauCarbone
         public bool toFront;
         public Transform front;          // 30 nov. (le tiroir des billets) : passe devant aussi, avec l'élément (son rail)
         public GameObject tip;          // étiquette montrée au survol
-        public float tipDelay;           // 30 nov. (soir) : l'étiquette n'apparaît qu'après tant de secondes de survol
+        public float tipDelay = 1f;      // 30 nov. (soir, Sophie : « les hover sont toujours après une seconde »)
         float overSince;
         public Graphic shadow;           // ombre qui apparaît au survol
         public Action onClick;
