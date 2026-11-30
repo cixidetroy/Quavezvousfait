@@ -17,7 +17,7 @@ namespace BureauCarbone
         // (le geste réel du jeu : on choisit le voyageur, on soulève un billet, on clique sa ville ; il monte tout seul)
         // 30 nov. (Sophie : « le mode d'emploi est encore bizarre ») : les gestes de l'écran de Gabriel (tiroir des billets, cour)
         // 30 nov. (soir, Sophie : « on a juste besoin de « cliquez sur un ticket » ») ; la suite s'affiche une fois le ticket pris
-        public const string B5 = "Cliquez sur un ticket.";
+        public const string B5 = "Glissez un véhicule sur la carte.";   // 30 nov. (soir, Sophie)
         public const string B5Suite = "Cliquez maintenant sur une ville de la carte.";
         // 30 nov. (soir, Sophie : « fais plutôt cliquer sur un + du trajet, avec une flèche »)
         public const string B14 = "Cliquez sur un + du véhicule pour choisir qui monte.";   // (30 nov. : la suite de la bulle 5, une fois le trajet posé)
@@ -86,7 +86,7 @@ namespace BureauCarbone
         int tutoWaiting = -1, tutoBench = -1, tutoLetters, tutoHand;
         Traveler tutoSel;
         bool tutoForcedCasier, tutoForcedMain;
-        bool tuto5Sel, tuto3Open;   // bulle 5 : un ticket est pris (la lettre dit alors de cliquer une ville)
+        bool tuto5Sel, tuto14Liste;   // bulle 5 : un ticket est pris (la lettre dit alors de cliquer une ville)
         // le casier et les tickets sont bien sortis (les tiroirs de Gabriel), pour que la bulle les entoure à leur place
         bool CasierSorti => !(Ill && Reglages.CasierTiroir) || (casierEtat.ouvert && Mathf.Abs(casierEtat.x) < 4);
         bool MainSortie => !TiroirActif || (tiroirOuvert && rails.All(r => Mathf.Abs(r.x) < 4));   // le tutoriel a sorti le casier ou les tickets (il les rend à la souris ensuite)   // le voyageur choisi quand la bulle a été dessinée (bulles 7 et 14 : le voile suit le voyageur cliqué)
@@ -174,6 +174,9 @@ namespace BureauCarbone
             if (tutoLayer != null) tutoLayer.SetAsLastSibling();
             TutoHaloFollow();
             // 30 nov. (soir) : bulle 5, un ticket pris ou reposé : la lettre change (« cliquez sur une ville »)
+            // bulle 14 : la liste « Qui monte ? » s'ouvre ou se ferme : le voile s'ouvre aussi sur elle
+            bool liste = tutoShown == 14 && hand != null && hand.Find("Qui monte") != null;
+            if (tutoShown == 14 && liste != tuto14Liste) { tuto14Liste = liste; TutoClear(); }
             bool sel5 = selCard != null || armed != null;
             if (sel5 != tuto5Sel) { tuto5Sel = sel5; if (tutoShown == 5) TutoClear(); }
             // 30 nov. (les tiroirs de Gabriel) : le tutoriel sort lui-même le casier et les tickets qu'il montre
@@ -213,7 +216,9 @@ namespace BureauCarbone
                 case 4: return Choosing && TutoCalm && s.Hand.Count >= s.HandTarget;   // 30 nov. (Sophie) : quand la main est pleine
                 case 14: return s.Phase == Phase.Day && !Choosing && TutoCalm && s.Routes.Count > 0 && MainSortie;
                 case 5: return s.Phase == Phase.Day && !Choosing && TutoCalm && MainSortie;
-                case 6: case 7: case 8: return s.Phase == Phase.Day && !Choosing && TutoCalm;
+                case 7: return s.Phase == Phase.Day && !Choosing && TutoCalm
+                    && (!(Ill && Reglages.DispositionC) || tutoThief == null || TutoFind("Oust de " + tutoThief.Who).HasValue);   // (le bouton « Oust » de sa fiche, posé une image après)
+                case 6: case 8: return s.Phase == Phase.Day && !Choosing && TutoCalm;
                 case 9: return s.Phase == Phase.Day && TutoCalm && s.Routes.Any(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0));
                 case 10: return Choosing && TutoCalm && s.AtRandom.Count > 0 && tutoStep > 4;
                 case 11: return s.Phase == Phase.Evening && TutoFind("Éventail").HasValue;
@@ -516,7 +521,7 @@ namespace BureauCarbone
             switch (k)
             {
                 case 3: return new Rect(IlMap.xMax + ilGlisse - w - 24, IlMap.y + 24, w, h);   // sur la carte (voilée, glissée le matin), loin du casier
-                case 5: return new Rect(24, SH - h - 24, w, h);                     // en bas à gauche, sur le comptoir
+                case 5: return new Rect(SW - w - 24, SH - h - 24, w, h);            // en bas à droite (30 nov. soir, Sophie)
                 case 14: return new Rect(IlMap.x + 24, IlMap.y + 24, w, h);   // (30 nov. soir : plus par-dessus les personnages)
             }
             return null;
@@ -530,8 +535,8 @@ namespace BureauCarbone
             var card = r.Legs[0].Card;
             var seats = courSeats.Where(x => x.card == card && x.node != null).ToList();
             foreach (var (c, i, node) in seats)
-                if (node.Find("Portrait") == null) return TutoFind("Place " + (i + 1) + " de " + card.Name);
-            return seats.Count > 0 ? TutoFind("Place 1 de " + card.Name) : null;
+                if (node.Find("Portrait") == null) return TutoFind(SeatName(card, i));
+            return seats.Count > 0 ? TutoFind(SeatName(card, 0)) : null;
         }
 
         static Rect TutoPlace(Rect? target, float w, float h)

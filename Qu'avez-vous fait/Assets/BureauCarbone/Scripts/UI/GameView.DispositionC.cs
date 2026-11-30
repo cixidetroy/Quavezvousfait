@@ -249,6 +249,9 @@ namespace BureauCarbone
         // les « + » dessinés : le billet, le rang de la place, son nœud (le bloc 5 y fait monter les voyageurs)
         readonly List<(Card card, int seat, RectTransform node)> courSeats = new List<(Card, int, RectTransform)>();
 
+        // le nom d'une place : unique (deux Cavaliers dans la main ont chacun les leurs)
+        public static string SeatName(Card c, int i) => "Place " + (i + 1) + " de " + c.Name + " #" + c.Uid;
+
         void TicketStatsCour(RectTransform rt, Card c, Rect info, Rect pic)
         {
             var talon = UIKit.Shape(rt, "Talon", info.x, info.y, info.width, info.height, new Rect(0, 0, info.width, info.height));
@@ -269,7 +272,7 @@ namespace BureauCarbone
                 int cx = i % cols, cy = i / cols;
                 float px = info.x + x0 + cx * (areaW / cols) + (areaW / cols - d) / 2;
                 float py = info.y + areaY + cy * (areaH / rows) + (areaH / rows - d) / 2;
-                var node = UIKit.Place(UIKit.Node("Place " + (i + 1) + " de " + c.Name, rt), px, py, d, d);
+                var node = UIKit.Place(UIKit.Node(SeatName(c, i), rt), px, py, d, d);
                 var g = UIKit.Shape(node, "Rond", 0, 0, d, d, new Rect(0, 0, d, d));
                 g.raycastTarget = false;
                 var ink = seatsUp ? Reglages.Dore : TalonInk;
@@ -325,8 +328,9 @@ namespace BureauCarbone
             var route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card == c));
             // 30 nov. (soir, Sophie : « essaie rectangle, que ça ressemble à un vrai tampon ») : un cachet rectangulaire penché
             float sw = route == null ? 150 : 190, sh = route == null ? 64 : 84;   // (« pose-moi » : plus petit, il tient dans le billet)
-            float cx = TicketW * 0.66f, cy = TicketH * 0.5f;
-            var node = UIKit.Place(UIKit.Node(route != null ? "Tampon de " + c.Name : "Pose-moi " + c.Name, rt), cx - sw / 2, cy - sh / 2, sw, sh);
+            float cx = TicketW * 0.66f, cy = TicketH * 0.56f;
+            // 30 nov. (soir, Sophie : « hors du ticket, il faut le descendre ») : il tourne autour de son centre
+            var node = PlaceC(UIKit.Node(route != null ? "Tampon de " + c.Name : "Pose-moi " + c.Name, rt), cx - sw / 2, cy - sh / 2, sw, sh);
             node.localEulerAngles = new Vector3(0, 0, 24);   // 30 nov. (soir, Sophie : « plutôt en diagonale »)
             var g = UIKit.Shape(node, "Tampon", 0, 0, sw, sh, new Rect(0, 0, sw, sh));
             g.raycastTarget = false;
@@ -377,18 +381,15 @@ namespace BureauCarbone
         readonly List<(Card card, RectTransform rt)> courTickets = new List<(Card, RectTransform)>();
         static readonly Color CourVert = EraTheme.Hex("#3F8F3A"), CourRouge = EraTheme.Hex("#B8281F");
 
+        const float AideDelai = 1f;   // RÉGLAGE : l'aide des « + » apparaît après tant de secondes de survol
         Route RouteOfCard(Card c) => s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card == c));
 
         // Appelé à la fin du rendu de la main (journée, disposition C) : chaque « + » devient une place libre ou un portrait.
         void CourSeatsFill()
         {
             if (!(Ill && Reglages.DispositionC) || s.Phase != Phase.Day || Choosing) return;
-            // bloc 6 : sous la cour, une consigne courte qui change selon l'étape
-            string consigne = s.Routes.Count == 0 ? "Pose d’abord un trajet : clique un billet, puis une ville"
-                : "Clique un + pour choisir qui monte, ou glisse une fiche sur un billet ou sur la carte";
-            var cl = UIKit.LabelAt(hand, consigne, Hand, 22, Ink, IlHand.x - 6, IlHand.yMax + 6, IlHand.width + 12, 56, TextAnchor.UpperCenter);
-            cl.raycastTarget = false;
-            cl.horizontalOverflow = HorizontalWrapMode.Wrap;
+            // (30 nov. soir, Sophie : « l'aide ne doit pas être fixe ; sur un survol de +, après une seconde ») : plus de consigne
+            // sous la cour ; l'aide est la bulle des « + » (Reglages : AideDelai)
             foreach (var (card, seat, node) in courSeats)
             {
                 if (node == null) continue;
@@ -396,7 +397,8 @@ namespace BureauCarbone
                 if (r == null)
                 {
                     var hz = Hover.On(node);
-                    hz.tip = Tip(node, "Pose d’abord ce billet sur la carte", node.rect.width / 2, -4, Ink, true).gameObject;
+                    hz.tip = Tip(node, "Glisse d’abord ce billet sur la carte", node.rect.width / 2, -4, Ink, true).gameObject;
+                    hz.tipDelay = AideDelai;
                     continue;
                 }
                 int li = r.Legs.FindIndex(l => l.Card == card);
@@ -433,13 +435,14 @@ namespace BureauCarbone
                     continue;
                 }
                 // une place libre
-                string tip = "Place libre";
+                string tip = "Clique pour choisir qui monte, ou glisse une fiche ici";
                 if (selPax != null)
                 {
                     var k = RouteBuilder.CheckPax(s, selPax, r);
                     tip = k.Ok ? selPax.Who + " monte ici" + (k.WrongCity ? " · pas jusqu’à sa ville" : "") : k.Why;
                 }
                 hv.tip = Tip(node, tip, d / 2, -4, Ink, true).gameObject;
+                hv.tipDelay = selPax != null ? 0 : AideDelai;
                 var at = node;
                 hv.onClick = () =>
                 {

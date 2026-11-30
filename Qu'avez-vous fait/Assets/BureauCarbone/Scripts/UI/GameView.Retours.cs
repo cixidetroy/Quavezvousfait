@@ -141,7 +141,8 @@ namespace BureauCarbone
                 if (ghost == null) yield break;
                 if (target == null) break;
                 float k = t * t * (3f - 2f * t);
-                ghost.anchoredPosition = Vector2.Lerp(from, target.Value, k) + new Vector2(0, Mathf.Sin(k * Mathf.PI) * 40);
+                // 30 nov. (soir, Sophie : « plutôt que sauter, un effet glisser ») : disposition C, en ligne droite
+                ghost.anchoredPosition = Vector2.Lerp(from, target.Value, k) + new Vector2(0, Reglages.DispositionC ? 0 : Mathf.Sin(k * Mathf.PI) * 40);
                 yield return null;
             }
             if (ghost != null) UnityEngine.Object.Destroy(ghost.gameObject);

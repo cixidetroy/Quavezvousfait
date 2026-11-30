@@ -1468,10 +1468,9 @@ namespace BureauCarbone
             if (Choosing && Ill) { IlComposeHand(); IlCasierColonne(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.) ; (disposition C : le tiroir du casier, devant la cour)
             // 24 nov. : un ticket posé quitte la main (il revient si on le retire du trajet)
             var shown = s.Hand.Where(x => !s.CardUsed(x)).ToList();
-            // 30 nov. (soir, disposition C, bloc 4) : un billet posé reste dans la cour (avec son tampon) ; ceux d'un même trajet
-            // se suivent, dans l'ordre des tronçons ; puis les billets pas encore posés
-            if (ticketCour) shown = s.Routes.SelectMany(r => r.Legs.Select(l => l.Card)).Where(c => c != null && s.Hand.Contains(c)).Distinct()
-                .Concat(s.Hand.Where(x => !s.CardUsed(x))).ToList();
+            // 30 nov. (soir, disposition C, bloc 4) : un billet posé reste dans la cour (avec son tampon), à sa place
+            // (30 nov. soir, Sophie : « il ne faut pas changer l'ordre des tickets sous prétexte qu'on en a placé un ») : l'ordre de la main
+            if (ticketCour) shown = s.Hand.ToList();
             int n = shown.Count;
             // 4 tickets tiennent en entier ; au-delà, ils rétrécissent pour rester empilés sans se chevaucher
             float gap = TicketStep - TicketH;
@@ -1530,6 +1529,17 @@ namespace BureauCarbone
                 {
                     hv.onEnter = () => PreviewOffer(card, offer);
                     hv.onExit = () => PreviewOffer(null, null);
+                }
+                // 30 nov. (soir, Sophie : « quand on survole un ticket qui a déjà une destination, la route doit faire son effet
+                // d'avancée ») : comme au survol de son véhicule
+                if (used)
+                {
+                    var rUsed = RouteOfCard(card);
+                    if (rUsed != null)
+                    {
+                        hv.onEnter = () => { if (s.Routes.Contains(rUsed)) OnHoverTrip(rUsed.Legs, rUsed.End, null); };
+                        hv.onExit = () => OnHoverTrip(null, null, null);
+                    }
                 }
                 if (c.Kind == CardKind.Transport && !used)
                 {

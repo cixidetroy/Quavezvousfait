@@ -92,7 +92,7 @@ namespace BureauCarbone.Tests
             var stamp = v.FindByName("Tampon de " + card.Name);
             Assert.IsNotNull(stamp, "le billet posé, dans la cour, avec son tampon");
             var ticket = (RectTransform)stamp.parent;
-            var seat = v.FindByName("Place 1 de " + card.Name);
+            var seat = v.FindByName(GameView.SeatName(card, 0));
             var slip = v.FindByName("Bordereau de " + t.Who);
             Assert.IsNotNull(slip, "la fiche du voyageur");
             yield return Drag(GameView.ScreenCenter(slip), GameView.ScreenCenter(seat ?? ticket), "glisser-fiche-sur-place");
