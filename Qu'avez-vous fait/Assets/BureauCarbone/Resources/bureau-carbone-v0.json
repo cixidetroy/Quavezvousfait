@@ -3457,14 +3457,26 @@
                                                               "dossiers":  "",
                                                               "phrase":  "fait partir des trajets rapides qui fument",
                                                               "inertie":  true,
+                                                              "seuilSignatures":  -1,
+                                                              "seuilSemaines":  -1,
+                                                              "mesure":  "suie",
+                                                              "mesureSens":  "\u003e=",
+                                                              "seuilMesure":  7,
+                                                              "moyenne":  4.3,
                                                               "vers":  "VI"
                                                           },
                                                           {
                                                               "nom":  "Démanteler",
-                                                              "signal":  "epure-polluant",
+                                                              "signal":  "peu-de-fumee",
                                                               "dossiers":  "",
                                                               "phrase":  "retiré du deck des véhicules qui fument",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  -1,
+                                                              "seuilSemaines":  3,
+                                                              "mesure":  "suie",
+                                                              "mesureSens":  "=",
+                                                              "seuilMesure":  0,
+                                                              "moyenne":  6.4,
                                                               "vers":  "VE"
                                                           },
                                                           {
@@ -3473,14 +3485,26 @@
                                                               "dossiers":  "",
                                                               "phrase":  "fait partir des trajets propres et retiré de la Suie du deck",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  5,
+                                                              "seuilSemaines":  1,
+                                                              "mesure":  "aLheure",
+                                                              "mesureSens":  "\u003e=",
+                                                              "seuilMesure":  0.62,
+                                                              "moyenne":  8,
                                                               "vers":  "PJ"
                                                           },
                                                           {
                                                               "nom":  "Conquérir",
-                                                              "signal":  "etranger",
+                                                              "signal":  "etranger-4",
                                                               "dossiers":  "",
                                                               "phrase":  "conduit des voyageurs jusqu’à l’étranger",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  2,
+                                                              "seuilSemaines":  2,
+                                                              "mesure":  "etranger",
+                                                              "mesureSens":  "\u003e=",
+                                                              "seuilMesure":  11,
+                                                              "moyenne":  3.3,
                                                               "vers":  "ES"
                                                           }
                                                       ],
@@ -5010,10 +5034,16 @@
                                            "futurs":  [
                                                           {
                                                               "nom":  "Commercer",
-                                                              "signal":  "international-rentable",
+                                                              "signal":  "international-rentable-3",
                                                               "dossiers":  "",
                                                               "phrase":  "fait des voyages internationaux qui rapportent",
                                                               "inertie":  true,
+                                                              "seuilSignatures":  3,
+                                                              "seuilSemaines":  2,
+                                                              "mesure":  "billets",
+                                                              "mesureSens":  "\u003e=",
+                                                              "seuilMesure":  87,
+                                                              "moyenne":  5.8,
                                                               "vers":  "MM"
                                                           },
                                                           {
@@ -5022,6 +5052,12 @@
                                                               "dossiers":  "",
                                                               "phrase":  "fait voyager ensemble des voyageurs qui ne se connaissaient pas",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  5,
+                                                              "seuilSemaines":  3,
+                                                              "mesure":  "renvoyes",
+                                                              "mesureSens":  "=",
+                                                              "seuilMesure":  0,
+                                                              "moyenne":  9.9,
                                                               "vers":  "EM"
                                                           },
                                                           {
@@ -5030,6 +5066,12 @@
                                                               "dossiers":  "",
                                                               "phrase":  "fait décoller des avions",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  3,
+                                                              "seuilSemaines":  3,
+                                                              "mesure":  "suie",
+                                                              "mesureSens":  "\u003e=",
+                                                              "seuilMesure":  12,
+                                                              "moyenne":  5,
                                                               "vers":  "ES"
                                                           },
                                                           {
@@ -5038,6 +5080,12 @@
                                                               "dossiers":  "M17|M19|M20|M27|B2",
                                                               "phrase":  "mené à bon port des projets de culture et de patrimoine",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  4,
+                                                              "seuilSemaines":  -1,
+                                                              "mesure":  "aLheure",
+                                                              "mesureSens":  "\u003e=",
+                                                              "seuilMesure":  0.5,
+                                                              "moyenne":  6.9,
                                                               "vers":  "MV"
                                                           }
                                                       ],
@@ -6571,14 +6619,26 @@
                                                               "dossiers":  "",
                                                               "phrase":  "fait voyager ensemble, sans quitter la Belgique, des voyageurs qui ne se connaissaient pas",
                                                               "inertie":  true,
+                                                              "seuilSignatures":  -1,
+                                                              "seuilSemaines":  -1,
+                                                              "mesure":  "frais",
+                                                              "mesureSens":  "\u003c=",
+                                                              "seuilMesure":  45,
+                                                              "moyenne":  11.8,
                                                               "vers":  "AH"
                                                           },
                                                           {
                                                               "nom":  "S’abriter",
-                                                              "signal":  "",
+                                                              "signal":  "oust",
                                                               "dossiers":  "",
                                                               "phrase":  "",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  -1,
+                                                              "seuilSemaines":  3,
+                                                              "mesure":  "billets",
+                                                              "mesureSens":  "\u003c=",
+                                                              "seuilMesure":  97,
+                                                              "moyenne":  10.4,
                                                               "vers":  "ST"
                                                           },
                                                           {
@@ -6587,14 +6647,26 @@
                                                               "dossiers":  "",
                                                               "phrase":  "fait partir des trajets propres et retiré de la Suie du deck",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  -1,
+                                                              "seuilSemaines":  1,
+                                                              "mesure":  "",
+                                                              "mesureSens":  "",
+                                                              "seuilMesure":  0,
+                                                              "moyenne":  6.2,
                                                               "vers":  "PJ"
                                                           },
                                                           {
                                                               "nom":  "Préserver",
-                                                              "signal":  "tram",
+                                                              "signal":  "lent-propre-5",
                                                               "dossiers":  "",
                                                               "phrase":  "fait rouler le tram vicinal",
                                                               "inertie":  false,
+                                                              "seuilSignatures":  -1,
+                                                              "seuilSemaines":  3,
+                                                              "mesure":  "aLheure",
+                                                              "mesureSens":  "\u003e=",
+                                                              "seuilMesure":  0.86,
+                                                              "moyenne":  12.6,
                                                               "vers":  "MV"
                                                           }
                                                       ],

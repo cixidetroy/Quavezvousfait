@@ -11,6 +11,11 @@ namespace BureauCarbone
         public int Semaines;     // semaines où le signal de pratique est vérifié
         public int Pratique => Math.Min(2, Semaines);
         public int Total => 2 * Signatures + Pratique;
+        // la méthode mixte (30 nov., soir) : les critères comptés, ceux atteints, et leur part
+        public int Criteres, Atteints;
+        public double Mesure;
+        public double Part => Criteres == 0 ? 0 : (double)Atteints / Criteres;
+        public double Relatif;   // départage : Total ÷ moyenne
     }
 
     public class FutureResult
@@ -33,6 +38,30 @@ namespace BureauCarbone
         static void Signal(GameState s, string signal, int week)
         {
             foreach (var f in s.Monde.futurs.Where(f => f.signal == signal)) Mark(s, f.nom, week);
+        }
+
+        // un compteur de la semaine (signaux comptés) : il augmente, et rend le nouveau nombre
+        static int Count(GameState s, string name, int week)
+        {
+            if (!s.WeekCounts.TryGetValue(name, out var d)) s.WeekCounts[name] = d = new Dictionary<int, int>();
+            d[week] = (d.TryGetValue(week, out var n) ? n : 0) + 1;
+            return d[week];
+        }
+
+        // Un voyageur renvoyé par choix (« Oust ») : S'abriter, au moins 1 dans la semaine.
+        public static void Declined(GameState s)
+        {
+            if (!Active(s)) return;
+            if (Count(s, "oust", s.Week) >= 1) Signal(s, "oust", s.Week);
+        }
+
+        // Les semaines de la partie (les semaines où il y a des jours ouverts).
+        static IEnumerable<int> Weeks(GameState s) => Enumerable.Range(1, Math.Max(1, s.Turns)).Select(s.WeekOf).Distinct().OrderBy(w => w);
+
+        // Démanteler : au plus 1 départ qui fume dans la semaine (0 compte) : vu à la fin de 1960, pour chaque semaine.
+        static void CheckFewSmoke(GameState s)
+        {
+            foreach (int w in Weeks(s)) if (s.WeekCount("fume", w) <= 1) Signal(s, "peu-de-fumee", w);
         }
 
         static void Mark(GameState s, string futur, int week)
@@ -69,6 +98,9 @@ namespace BureauCarbone
             int w = s.Week;
             if (suie == 0) { s.CleanTripWeeks.Add(w); CheckClean(s, w); }
             if (suie > 0 && r.Legs.Any(l => l.Card.Speed >= 3)) Signal(s, "rapide-suie", w);
+            // 30 nov. (soir) : les départs qui fument (Démanteler) ; les trajets lents et propres (Préserver : au moins 5)
+            if (suie > 0) Count(s, "fume", w);
+            if (suie == 0 && r.Legs.All(l => l.Card.Speed <= 2) && Count(s, "lent-propre", w) >= 5) Signal(s, "lent-propre-5", w);
             if (r.Legs.Any(l => l.Edge.type == "air")) Signal(s, "air", w);
             if (r.Legs.Any(l => l.Edge.type == "tram")) Signal(s, "tram", w);
             // tous les passagers montent au départ du trajet : à deux dossiers ou plus, ils partagent le premier véhicule
@@ -87,7 +119,11 @@ namespace BureauCarbone
                     int arrival = r.StartDay + r.Legs.Take(RouteBuilder.Stop(r, p)).Sum(l => l.Days) - 1;
                     if (arrival <= p.Delai) bonus += p.Prime;
                 }
-                if (tickets + bonus - r.Cost > 0) Signal(s, "international-rentable", w);
+                if (tickets + bonus - r.Cost > 0)
+                {
+                    Signal(s, "international-rentable", w);
+                    if (Count(s, "international-rentable", w) >= 3) Signal(s, "international-rentable-3", w);   // Commercer (30 nov., soir)
+                }
             }
         }
 
@@ -96,7 +132,11 @@ namespace BureauCarbone
         {
             if (!Active(s)) return;
             int w = s.Week;
-            if (Foreign(s, city)) Signal(s, "etranger", w);
+            if (Foreign(s, city))
+            {
+                Signal(s, "etranger", w);
+                if (Count(s, "etranger", w) >= 4) Signal(s, "etranger-4", w);   // Conquérir (30 nov., soir) : au moins 4 dans la semaine
+            }
             if (issue != Issue.ATemps) return;
             if (!string.IsNullOrEmpty(p.Cas.signature)) s.SignatureOrder.Add(p.Cas);
             foreach (var f in s.Monde.futurs.Where(f => f.signal == "dossiers" && !string.IsNullOrEmpty(f.dossiers)))
@@ -109,6 +149,7 @@ namespace BureauCarbone
         {
             if (!Active(s)) return null;
             var m = s.Monde;
+            if (m.futurs.Any(f => f.moyenne > 0)) return DecideMixte(s);   // 30 nov. (soir) : la méthode mixte
             var res = new FutureResult();
             foreach (var f in m.futurs)
                 res.Scores.Add(new FutureScore
@@ -134,6 +175,82 @@ namespace BureauCarbone
             }
             res.Raison = Reason(s, m.futurs.First(f => f.nom == res.Nom));
             return res;
+        }
+
+        // ---- 30 nov. (soir, Sophie, « le choix du futur de 2020 ») : la méthode mixte, comme les 9 critères de 1960.
+        // Pour chaque futur, jusqu'à 3 critères : (1) dossiers-signature à temps ≥ seuil ; (2) semaines de signal ≥ seuil ;
+        // (3) une mesure de la partie de 1960. Un critère atteint = 1 point ; le futur qui atteint la plus grande part de ses
+        // critères gagne. Égalité : le plus grand (total d'avant ÷ sa moyenne) ; puis l'inertie du monde. Seuils et moyennes : le JSON.
+        public static FutureResult DecideMixte(GameState s)
+        {
+            var m = s.Monde;
+            CheckFewSmoke(s);
+            var res = new FutureResult();
+            foreach (var f in m.futurs)
+            {
+                var sc = new FutureScore
+                {
+                    Nom = f.nom,
+                    Signatures = s.SignatureOrder.Count(c => c.signature == f.nom),
+                    Semaines = s.SignalWeeks.TryGetValue(f.nom, out var w) ? w.Count : 0
+                };
+                if (f.seuilSignatures >= 0) { sc.Criteres++; if (sc.Signatures >= f.seuilSignatures) sc.Atteints++; }
+                if (f.seuilSemaines >= 0) { sc.Criteres++; if (sc.Semaines >= f.seuilSemaines) sc.Atteints++; }
+                if (!string.IsNullOrEmpty(f.mesure))
+                {
+                    sc.Criteres++;
+                    sc.Mesure = Mesure(s, f.mesure);
+                    if (Compare(sc.Mesure, f.mesureSens, f.seuilMesure)) sc.Atteints++;
+                }
+                sc.Relatif = f.moyenne > 0 ? sc.Total / f.moyenne : sc.Total;
+                res.Scores.Add(sc);
+            }
+            const double eps = 1e-9;
+            double best = res.Scores.Max(x => x.Part);
+            var tied = res.Scores.Where(x => x.Part > best - eps).ToList();
+            if (tied.Count > 1)
+            {
+                double rel = tied.Max(x => x.Relatif);
+                var tied2 = tied.Where(x => x.Relatif > rel - eps).ToList();
+                if (tied2.Count == 1) { res.Departage = "égalité de critères : le plus au-dessus de sa moyenne"; tied = tied2; }
+                else
+                {
+                    var names = tied2.Select(x => x.Nom).ToList();
+                    var inert = m.futurs.FirstOrDefault(f => f.inertie && names.Contains(f.nom)) ?? m.futurs.First(f => names.Contains(f.nom));
+                    res.Departage = "égalité : l’inertie du monde";
+                    tied = tied2.Where(x => x.Nom == inert.nom).ToList();
+                }
+            }
+            res.Nom = tied[0].Nom;
+            res.Raison = Reason(s, m.futurs.First(f => f.nom == res.Nom));
+            return res;
+        }
+
+        // Les mesures de la partie de 1960 (celles du simulateur : à l'heure = arrivés à temps ÷ voyageurs présentés).
+        public static double Mesure(GameState s, string mesure)
+        {
+            switch (mesure)
+            {
+                case "suie": return s.SuieCount;
+                case "aLheure": return s.Presented.Count == 0 ? 0 : (double)s.Delivered / s.Presented.Count;
+                case "etranger": return s.ForeignServed;
+                case "billets": return s.Ledgered(Caisse.Billets);
+                case "frais": return -s.Ledgered(Caisse.Frais);
+                case "renvoyes": return s.Declined.Count;
+                default: return 0;
+            }
+        }
+
+        static bool Compare(double v, string sens, double seuil)
+        {
+            const double eps = 1e-6;
+            switch (sens)
+            {
+                case ">=": return v >= seuil - eps;
+                case "<=": return v <= seuil + eps;
+                case "=": return Math.Abs(v - seuil) < eps;
+                default: return false;
+            }
         }
 
         // « Vous avez mené à temps André Delcourt et Émile Halleux, et vous avez fait partir des trajets rapides qui fument (2 semaines). »

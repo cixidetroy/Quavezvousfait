@@ -285,9 +285,20 @@ namespace BureauCarbone
     // "international-rentable" (un trajet vers l'étranger qui rapporte plus qu'il ne coûte), "partage" (deux dossiers dans un même
     // véhicule), "partage-interieur" (pareil, sans quitter la Belgique), "air" (un trajet en avion parti), "tram" (un tram parti
     // avec des passagers), "dossiers" (un des dossiers listés arrivé à temps). Vide : pas de signal.
+    // 30 nov. (soir, Sophie, « le choix du futur de 2020 ») : 5 signaux comptés dans la semaine : "etranger-4" (au moins 4 arrivées
+    // à l'étranger), "peu-de-fumee" (au plus 1 départ qui fume ; 0 compte), "international-rentable-3" (au moins 3 voyages
+    // internationaux rentables), "oust" (au moins 1 voyageur renvoyé par choix), "lent-propre-5" (au moins 5 trajets lents et
+    // propres : tous les tickets à vitesse 2 ou moins, sans Suie). Et la méthode mixte (Futures.Decide) : jusqu'à 3 critères.
     [Serializable]
     public class FuturData
     {
+        // la méthode mixte : -1 (ou une mesure vide) : ce critère n'est pas compté pour ce futur
+        public int seuilSignatures = -1;   // 1. dossiers-signature arrivés à temps ≥ seuil
+        public int seuilSemaines = -1;     // 2. semaines où le signal est vérifié ≥ seuil (sur les 3 semaines)
+        public string mesure;              // 3. suie | aLheure | etranger | billets | frais | renvoyes (la partie de 1960)
+        public string mesureSens;          // ">=", "<=" ou "="
+        public float seuilMesure;
+        public float moyenne;              // départage : le total d'avant divisé par cette moyenne (0 : pas de méthode mixte)
         public string nom;
         public string signal;
         public string dossiers;    // pour "dossiers" : ids séparés par « | »

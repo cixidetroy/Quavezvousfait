@@ -263,6 +263,10 @@ namespace BureauCarbone
         public readonly List<CasData> SignatureOrder = new List<CasData>(); // dossiers-signature arrivés à temps, dans l'ordre
         public readonly HashSet<int> CleanTripWeeks = new HashSet<int>();   // semaines avec un trajet parti sans Suie
         public readonly HashSet<int> SuieOutWeeks = new HashSet<int>();     // semaines où une Suie a quitté le deck
+        // 30 nov. (soir) : des compteurs par semaine pour les signaux comptés (arrivées à l'étranger, départs qui fument, voyages
+        // internationaux rentables, voyageurs renvoyés, trajets lents et propres) : nom → semaine → nombre
+        public readonly Dictionary<string, Dictionary<int, int>> WeekCounts = new Dictionary<string, Dictionary<int, int>>();
+        public int WeekCount(string name, int week) => WeekCounts.TryGetValue(name, out var d) && d.TryGetValue(week, out var n) ? n : 0;
         public FutureResult Future;  // calculé à la fin de 1960
         public readonly Dictionary<string, string> ArcStates = new Dictionary<string, string>(); // arc → état (corridor : ACCORD_AMÉNAGÉ…)
         // Les archives des époques jouées avant celle-ci (pour les échos de 2020) : « 1840:D01 » → issue, « 1960:arc:corridor » → état.

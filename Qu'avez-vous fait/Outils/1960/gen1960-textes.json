@@ -5,22 +5,22 @@
   "mondes": {
     "A": { "cle": "pollution", "intro": "Mars 1960, Essor. Les villes grandissent, les usines tournent à plein, autocars et voitures remplissent les routes. On va plus vite et plus nombreux… et ça fume.",
       "futurs": [
-        { "nom": "Accélérer", "signal": "rapide-suie", "dossiers": "", "phrase": "fait partir des trajets rapides qui fument", "inertie": true },
-        { "nom": "Démanteler", "signal": "epure-polluant", "dossiers": "", "phrase": "retiré du deck des véhicules qui fument", "inertie": false },
-        { "nom": "Réparer", "signal": "propre-epure", "dossiers": "", "phrase": "fait partir des trajets propres et retiré de la Suie du deck", "inertie": false },
-        { "nom": "Conquérir", "signal": "etranger", "dossiers": "", "phrase": "conduit des voyageurs jusqu’à l’étranger", "inertie": false } ] },
+        { "nom": "Accélérer", "signal": "rapide-suie", "dossiers": "", "phrase": "fait partir des trajets rapides qui fument", "inertie": true, "seuilSignatures": -1, "seuilSemaines": -1, "mesure": "suie", "mesureSens": ">=", "seuilMesure": 7, "moyenne": 4.3 },
+        { "nom": "Démanteler", "signal": "peu-de-fumee", "dossiers": "", "phrase": "retiré du deck des véhicules qui fument", "inertie": false, "seuilSignatures": -1, "seuilSemaines": 3, "mesure": "suie", "mesureSens": "=", "seuilMesure": 0, "moyenne": 6.4 },
+        { "nom": "Réparer", "signal": "propre-epure", "dossiers": "", "phrase": "fait partir des trajets propres et retiré de la Suie du deck", "inertie": false, "seuilSignatures": 5, "seuilSemaines": 1, "mesure": "aLheure", "mesureSens": ">=", "seuilMesure": 0.62, "moyenne": 8 },
+        { "nom": "Conquérir", "signal": "etranger-4", "dossiers": "", "phrase": "conduit des voyageurs jusqu’à l’étranger", "inertie": false, "seuilSignatures": 2, "seuilSemaines": 2, "mesure": "etranger", "mesureSens": ">=", "seuilMesure": 11, "moyenne": 3.3 } ] },
     "B": { "cle": "etranger", "intro": "Mars 1960, Ouverture. L’avion à réaction relie Bruxelles à Londres et à Paris ; trains de nuit et car-ferries passent les frontières. Plus loin et plus vite, mais plus cher.",
       "futurs": [
-        { "nom": "Commercer", "signal": "international-rentable", "dossiers": "", "phrase": "fait des voyages internationaux qui rapportent", "inertie": true },
-        { "nom": "Cohabiter", "signal": "partage", "dossiers": "", "phrase": "fait voyager ensemble des voyageurs qui ne se connaissaient pas", "inertie": false },
-        { "nom": "Explorer", "signal": "air", "dossiers": "", "phrase": "fait décoller des avions", "inertie": false },
-        { "nom": "Exposer", "signal": "dossiers", "dossiers": "M17|M19|M20|M27|B2", "phrase": "mené à bon port des projets de culture et de patrimoine", "inertie": false } ] },
+        { "nom": "Commercer", "signal": "international-rentable-3", "dossiers": "", "phrase": "fait des voyages internationaux qui rapportent", "inertie": true, "seuilSignatures": 3, "seuilSemaines": 2, "mesure": "billets", "mesureSens": ">=", "seuilMesure": 87, "moyenne": 5.8 },
+        { "nom": "Cohabiter", "signal": "partage", "dossiers": "", "phrase": "fait voyager ensemble des voyageurs qui ne se connaissaient pas", "inertie": false, "seuilSignatures": 5, "seuilSemaines": 3, "mesure": "renvoyes", "mesureSens": "=", "seuilMesure": 0, "moyenne": 9.9 },
+        { "nom": "Explorer", "signal": "air", "dossiers": "", "phrase": "fait décoller des avions", "inertie": false, "seuilSignatures": 3, "seuilSemaines": 3, "mesure": "suie", "mesureSens": ">=", "seuilMesure": 12, "moyenne": 5 },
+        { "nom": "Exposer", "signal": "dossiers", "dossiers": "M17|M19|M20|M27|B2", "phrase": "mené à bon port des projets de culture et de patrimoine", "inertie": false, "seuilSignatures": 4, "seuilSemaines": -1, "mesure": "aLheure", "mesureSens": ">=", "seuilMesure": 0.5, "moyenne": 6.9 } ] },
     "C": { "cle": "sinon", "intro": "Mars 1960, Enracinement. Le tram vicinal relie encore les villages, le rail électrique ne fume pas. On reste près de chez soi ; les longues distances coûtent des détours.",
       "futurs": [
-        { "nom": "Se suffire", "signal": "partage-interieur", "dossiers": "", "phrase": "fait voyager ensemble, sans quitter la Belgique, des voyageurs qui ne se connaissaient pas", "inertie": true },
-        { "nom": "S’abriter", "signal": "", "dossiers": "", "phrase": "", "inertie": false },
-        { "nom": "Replanter", "signal": "propre-epure", "dossiers": "", "phrase": "fait partir des trajets propres et retiré de la Suie du deck", "inertie": false },
-        { "nom": "Préserver", "signal": "tram", "dossiers": "", "phrase": "fait rouler le tram vicinal", "inertie": false } ] }
+        { "nom": "Se suffire", "signal": "partage-interieur", "dossiers": "", "phrase": "fait voyager ensemble, sans quitter la Belgique, des voyageurs qui ne se connaissaient pas", "inertie": true, "seuilSignatures": -1, "seuilSemaines": -1, "mesure": "frais", "mesureSens": "<=", "seuilMesure": 45, "moyenne": 11.8 },
+        { "nom": "S’abriter", "signal": "oust", "dossiers": "", "phrase": "", "inertie": false, "seuilSignatures": -1, "seuilSemaines": 3, "mesure": "billets", "mesureSens": "<=", "seuilMesure": 97, "moyenne": 10.4 },
+        { "nom": "Replanter", "signal": "propre-epure", "dossiers": "", "phrase": "fait partir des trajets propres et retiré de la Suie du deck", "inertie": false, "seuilSignatures": -1, "seuilSemaines": 1, "mesure": "", "mesureSens": "", "seuilMesure": 0, "moyenne": 6.2 },
+        { "nom": "Préserver", "signal": "lent-propre-5", "dossiers": "", "phrase": "fait rouler le tram vicinal", "inertie": false, "seuilSignatures": -1, "seuilSemaines": 3, "mesure": "aLheure", "mesureSens": ">=", "seuilMesure": 0.86, "moyenne": 12.6 } ] }
   },
   "arcs": [ { "cle": "corridor", "nom": "Le corridor de Liège", "etats": [
     { "nom": "Accord aménagé", "aTemps": "M22|M23", "texte": "Tracé revu, compensation meilleure et prêt rééchelonné ; l’accès progresse, mais certaines terres sont perdues." },

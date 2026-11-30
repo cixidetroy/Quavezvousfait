@@ -9,7 +9,9 @@ namespace BureauCarbone
     public static class GameDataLoader
     {
         static readonly string[] Types = { "road", "rail", "sea", "air", "tram", "space", "gallery" };
-        static readonly string[] Signals = { "", "rapide-suie", "epure-polluant", "propre-epure", "etranger", "international-rentable", "partage", "partage-interieur", "air", "tram", "dossiers" };
+        static readonly string[] Signals = { "", "rapide-suie", "epure-polluant", "propre-epure", "etranger", "international-rentable", "partage", "partage-interieur", "air", "tram", "dossiers",
+            // 30 nov. (soir) : les signaux comptés dans la semaine (le choix du futur de 2020)
+            "etranger-4", "peu-de-fumee", "international-rentable-3", "oust", "lent-propre-5" };
         static readonly string[] Effects = { "draw", "peek", "clean", "plant", "calm", "delay", "express", "rappel", "vitesse", "groupe", "raccourci", "requisition", "rationne" };
 
         // vide = pas encore donnée (comptée comme commune)

@@ -155,6 +155,7 @@ namespace BureauCarbone
         {
             if (!s.Waiting.Contains(t)) return Result.No(null);
             s.Declined.Add(t.Cas.cle);   // 28 nov. (soir) : un refus choisi
+            Futures.Declined(s);         // 30 nov. (soir) : le signal « oust » de S'abriter
             Close(s, t, Issue.Refuse);
             s.Refused++;
             return Result.Yes(t.Cas.Texte(Issue.Refuse) ?? t.Who + " s’en va.");

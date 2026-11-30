@@ -202,40 +202,20 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.Deck.Where(c => c.Kind != CardKind.Suie).All(placed.Contains), "chaque carte (sauf la Suie, tirée au hasard le matin : règles de 1840) est dans la main, le casier, la pioche ou la défausse : " + string.Join(", ", s.Deck.Where(c => !placed.Contains(c)).Select(c => c.Name)));
         }
 
+        // 30 nov. (soir) : la méthode mixte (FuturesMixteTests pour le détail). Une partie d'Enracinement où l'on renvoie tout le
+        // monde (« Oust ») : S'abriter (3 semaines de renvoi, peu de billets) et Se suffire (peu de frais) atteignent tous leurs
+        // critères ; S'abriter est plus au-dessus de sa moyenne : il gagne.
         [Test]
-        public void FutureOf2020FromSignaturesThenPracticeThenInertia()
+        public void FutureOf2020ByTheMixedMethod()
         {
             var d = Data();
-            // sans rien : l'inertie du monde
             var c = New(d, "sinon");
-            while (c.Waiting.Count > 0) WaitingRoom.Refuse(c, c.Waiting[0]);
             while (c.Phase != Phase.End) { while (c.Waiting.Count > 0) WaitingRoom.Refuse(c, c.Waiting[0]); Step(c); }
-            Assert.AreEqual("Se suffire", c.World);
-            StringAssert.StartsWith("Aucun voyage", c.Future.Raison);
-
-            // Essor : Delcourt (Accélérer) et Lambotte (Réparer) à temps → 2 contre 2 ; le dernier arrivé départage
-            var a = New(d, "pollution");
-            Traveler T(GameState s, string id) => new Traveler { Cas = s.Era.cas.First(k => k.id == id), Prime = 1, Delai = 99 };
-            Futures.Arrived(a, T(a, "M04"), Issue.ATemps, "lie");
-            Futures.Arrived(a, T(a, "A1"), Issue.ATemps, "nam");
-            var f = Futures.Decide(a);
-            Assert.AreEqual("Réparer", f.Nom, "égalité : dernier dossier-signature arrivé à temps");
-            // un trajet rapide qui fume, une semaine : Accélérer passe devant
-            var route = new Route { StartDay = a.Day };
-            route.Legs.Add(new Leg { Edge = a.Era.Troncon("bru-lie-t"), From = "bru", To = "lie", Card = a.MakeTransport(a.Era.transports.First(t => t.cle == "voiture")), Days = 1 });
-            route.Pax.Add(T(a, "M02"));
-            Futures.Departed(a, route, 1, 4);
-            f = Futures.Decide(a);
-            Assert.AreEqual("Accélérer", f.Nom);
-            Assert.AreEqual(3, f.Scores.First(x => x.Nom == "Accélérer").Total);
-            StringAssert.Contains("André Delcourt", f.Raison);
-            StringAssert.Contains("trajets rapides qui fument (1 semaine)", f.Raison);
-            // la pratique ne compte que 2 points au plus
-            a.SignalWeeks["Conquérir"] = new HashSet<int> { 1, 2, 3 };
-            Assert.AreEqual(2, Futures.Decide(a).Scores.First(x => x.Nom == "Conquérir").Total);
-            // un dossier neutre ne compte pour rien
-            Futures.Arrived(a, T(a, "M15"), Issue.ATemps, "gan");
-            Assert.AreEqual(2, a.SignatureOrder.Count);
+            Assert.AreEqual("S’abriter", c.World);
+            StringAssert.StartsWith("Aucun voyage", c.Future.Raison, "S'abriter n'a pas encore de phrase");
+            var sc = c.Future.Scores.First(x => x.Nom == "S’abriter");
+            Assert.AreEqual(2, sc.Criteres); Assert.AreEqual(2, sc.Atteints);
+            Assert.AreEqual(3, sc.Semaines, "un renvoi chaque semaine");
         }
 
         [Test]
@@ -252,7 +232,8 @@ namespace BureauCarbone.Tests
             var other = new Traveler { Uid = c.NextUid(), Cas = c.Era.cas.First(k => k.id == "M29"), Delai = 99, Arrived = c.Day };
             r.Pax.Add(other);
             DayFlow.Evening(c);
-            CollectionAssert.Contains(c.SignalWeeks.Keys, "Préserver");
+            Assert.IsFalse(c.SignalWeeks.ContainsKey("Préserver"), "30 nov. (soir) : Préserver demande 5 trajets lents et propres dans la semaine");
+            Assert.AreEqual(1, c.WeekCount("lent-propre", 1), "le tram compte pour un trajet lent et propre");
             Assert.IsFalse(c.SignalWeeks.ContainsKey("Se suffire"), "un seul dossier dans le tram");
             Assert.IsTrue(c.CleanTripWeeks.Contains(1), "le tram ne fume pas");
             // une Suie retirée la même semaine : Replanter
@@ -280,7 +261,8 @@ namespace BureauCarbone.Tests
             cas.billet = card.Cost + 5;
             c.Routes[0].Pax.Add(new Traveler { Uid = c.NextUid(), Cas = cas, Delai = 99, Arrived = c.Day });
             DayFlow.Evening(c);
-            CollectionAssert.Contains(c.SignalWeeks.Keys, "Commercer");
+            Assert.AreEqual(1, c.WeekCount("international-rentable", 1), "le voyage rentable est compté");
+            Assert.IsFalse(c.SignalWeeks.ContainsKey("Commercer"), "30 nov. (soir) : Commercer en demande 3 dans la semaine");
         }
 
         [Test]
