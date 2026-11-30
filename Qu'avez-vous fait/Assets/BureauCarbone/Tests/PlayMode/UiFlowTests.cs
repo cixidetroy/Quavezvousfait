@@ -160,7 +160,8 @@ namespace BureauCarbone.Tests
             // chaque image a son dessin à l'écran, ou sa forme de remplacement si elle manque
             foreach (var (path, node) in new[] { ("interface/comptoir/comptoir", "Comptoir"), ("interface/titre", "Titre"),
                 ("interface/comptoir/mur_hall", "Mur du hall"), ("interface/deco/montre", "Montre") })
-                Assert.IsNotNull(v.FindByName(MelissaArt.Illustre(path) == null ? node + " (à venir)" : node), node + " : dessin ou remplacement");
+                if (node == "Titre" && Reglages.Cour) Assert.IsNull(v.FindByName("Titre"), "30 nov. (soir, la cour) : plus de nom du jeu en haut à gauche");
+                else Assert.IsNotNull(v.FindByName(MelissaArt.Illustre(path) == null ? node + " (à venir)" : node), node + " : dessin ou remplacement");
             // écran final (28 nov.) : plus de lettres le matin ; la pioche, le semainier, la fenêtre ; plus de défausse ni de caisse
             Assert.IsFalse(v.LetterOpen, "pas de lettre qui s'ouvre seule le matin");
             Assert.IsNotNull(v.FindByName("Semainier"), "le semainier");

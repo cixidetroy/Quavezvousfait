@@ -36,7 +36,9 @@ namespace BureauCarbone
         const float IlCounterTop = 783;                                 // le haut du comptoir, toute la largeur : y 87 %
         const float IlDeskLine = 842;                                   // la ligne où les objets sont posés : y 93,5 %
         static readonly Rect IlCounter = new Rect(325, 612, 957, 288);  // la zone des voyageurs (du haut des bustes au bas)
-        static readonly Rect IlTitle = new Rect(11, 4, 288, 95), IlYear = new Rect(179, 82, 132, 62);
+        static readonly Rect IlTitle = new Rect(11, 4, 288, 95), IlYear0 = new Rect(179, 82, 132, 62);
+        // 30 nov. (soir, disposition « la cour ») : sans le titre, le ruban de l'année monte dans le coin en haut à gauche
+        static Rect IlYear => Reglages.Cour ? new Rect(20, 24, 150, 66) : IlYear0;
         static readonly Rect IlWeeks = new Rect(363, 21, 863, 82);      // le semainier : 22,7–76,6 % ; 2,3–11,4 %
         static readonly Rect IlMoney = new Rect(1277, 21, 144, 41), IlSoot = new Rect(1435, 21, 144, 41);   // x 79,8 % et 89,7 %, l 9 %
         static readonly Rect IlBenchSign40 = new Rect(24, 535, 277, 0), IlOustSign40 = new Rect(43, 651, 239, 0); // h : selon l'image
@@ -228,10 +230,11 @@ namespace BureauCarbone
             IlWindowView();
             WeekSnapshot();
             // le titre (son texte est dans l'image), et le ruban « 1840 » posé sur son coin bas-droit, au-dessus de la fenêtre
+            // 30 nov. (soir, Gabriel, disposition « la cour ») : plus de nom du jeu en haut à gauche ; le ruban de l'année prend sa place
             var titre = MelissaArt.Illustre("interface/titre");
-            Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");
+            if (!Reglages.Cour) Illu(band, "interface/titre", IlTitle.x, IlTitle.y, IlTitle.width, IlTitle.height, "Titre");
             // 30 nov. : le cartouche de 1960 est vide : le titre s'y écrit
-            if (titre == null || MelissaArt.Moderne)
+            if (!Reglages.Cour && (titre == null || MelissaArt.Moderne))
             {
                 var title = UIKit.LabelAt(band, "Le Bureau\nCarbone", Title, 34, TitleInk, IlTitle.x + 10, IlTitle.y + 4, IlTitle.width - 20, IlTitle.height - 8, TextAnchor.MiddleCenter, FontStyle.Normal);
                 title.lineSpacing = 0.78f;
