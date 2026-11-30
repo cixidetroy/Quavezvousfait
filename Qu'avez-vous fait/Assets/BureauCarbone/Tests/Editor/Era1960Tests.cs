@@ -194,7 +194,8 @@ namespace BureauCarbone.Tests
             Assert.AreEqual("1960", s.Era.id);
             Assert.AreEqual("Ouverture", s.Monde.nom);
             var names = s.Deck.Select(c => c.Name).OrderBy(n => n).ToArray();
-            CollectionAssert.AreEqual(new[] { "Car-ferry", "Car-ferry", "Suie", "Train de nuit", "Train électrique", "Train électrique", "Télégraphe", "Voiture" }.OrderBy(n => n).ToArray(), names);
+            CollectionAssert.AreEqual(new[] { "Car-ferry", "Car-ferry", "Train de nuit", "Train électrique", "Train électrique", "Télégraphe", "Voiture" }.OrderBy(n => n).ToArray(), names);
+            Assert.AreEqual(0, s.SuieCount, "30 nov. (Sophie) : la Suie repart à 0 en 1960"); Assert.AreEqual(1, s.SuieFin["1840"], "la Suie de fin de 1840 est gardée pour l'écran de fin");
             Assert.AreEqual(4, s.Deck.First(c => c.Name == "Voiture").Speed, "le cavalier amélioré (+1 vitesse) devient une voiture améliorée");
             Assert.AreEqual(s.Era.argentDepart + s.MorningMoney + p.Money, s.Money, "29 nov. : la caisse de 1840 passe en 1960 (règles de 1840 depuis le 30 nov.)");
             var placed = new HashSet<Card>(s.Hand.Concat(s.Available).Concat(s.Away.Keys).Concat(s.Draw).Concat(s.Discard));

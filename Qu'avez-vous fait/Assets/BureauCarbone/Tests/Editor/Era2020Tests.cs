@@ -86,7 +86,8 @@ namespace BureauCarbone.Tests
                 CollectionAssert.AreEquivalent(expected, s.Deck.Where(c => c.Kind == CardKind.Transport).Select(c => c.T.cle).ToList(), kv.Key);
                 var first = s.Deck.First(c => c.Kind == CardKind.Transport && c.T.cle == kv.Value[0] && c.Mods.Count > 0);
                 CollectionAssert.AreEqual(new[] { Mod.Places }, first.Mods, kv.Key + " : l'amélioration passe");
-                Assert.AreEqual(1, s.SuieCount, kv.Key + " : la Suie passe");
+                Assert.AreEqual(0, s.SuieCount, kv.Key + " : 30 nov. : la Suie repart à 0");
+                Assert.AreEqual(1, s.SuieFin["1960"], kv.Key + " : la Suie de fin de 1960 est gardée pour l'écran de fin");
                 Assert.AreEqual(1, s.Deck.Count(c => c.Kind == CardKind.Prime), kv.Key + " : la Prime passe");
                 Assert.IsTrue(s.Deck.Any(c => c.Kind == CardKind.Action && c.A.cle == "telegraphe"), kv.Key + " : l'action passe");
                 if (!s.ChosenHand) Assert.AreEqual(s.Deck.Count, s.Hand.Count + s.Draw.Count + s.Discard.Count);   // main choisie : pas de pioche

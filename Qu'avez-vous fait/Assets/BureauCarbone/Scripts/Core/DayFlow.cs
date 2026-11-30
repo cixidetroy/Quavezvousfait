@@ -126,6 +126,9 @@ namespace BureauCarbone
             foreach (var h in prev.History) s.History[h.Key] = h.Value;
             foreach (var o in prev.Outcomes) s.History[prev.Era.id + ":" + (prev.Era.cas.Find(c => c.cle == o.Key)?.id ?? o.Key)] = o.Value;
             foreach (var a in prev.ArcStates) s.History[prev.Era.id + ":arc:" + a.Key] = a.Value;
+            // la Suie de fin de chaque époque jouée (pour les vitrines de l'écran de fin du jeu), avant qu'elle ne s'efface
+            foreach (var kv in prev.SuieFin) s.SuieFin[kv.Key] = kv.Value;
+            s.SuieFin[prev.Era.id] = prev.SuieCount;
             // les lignes ouvertes restent sur la carte
             foreach (var e in prev.Era.troncons.Where(x => !era.lignesRepartent && (x.amelioration > 0 || x.lundi > 0 || x.lundiAchat > 0) && prev.EdgeOpen(x)))
             {
@@ -151,7 +154,7 @@ namespace BureauCarbone
                         break;
                     }
                     case CardKind.Action: n = s.MakeAction(era.actions.Find(a => a.cle == c.A.cle) ?? c.A); break;
-                    case CardKind.Suie: n = s.MakeSuie(); break;
+                    case CardKind.Suie: continue;   // 30 nov. (Sophie) : la Suie repart à 0 au début de chaque époque
                     case CardKind.Prime: n = s.MakePrime(c.From); break;
                 }
                 s.Deck.Add(n);
@@ -547,8 +550,8 @@ namespace BureauCarbone
                     // main choisie : le ticket part avec son véhicule et revient le matin qui suit son arrivée
                     if (s.Hand.Remove(l.Card)) { if (s.ChosenHand) s.Away[l.Card] = BackDayOf(s, r, l.Card); else s.Discard.Add(l.Card); }
                     // 30 nov. (Sophie : « toujours 1 ») : un ticket qui fume donne 1 Suie par trajet, quelle que soit sa fumée (ReglageMain.SuieUneParTrajet)
-                    int fume = l.Card.Smoke * s.P.suieParFumee;
-                    if (ReglageMain.SuieUneParTrajet) fume = Math.Min(1, fume);
+                    // (le +1 des objets, chaudière et wagon, s'ajoute par-dessus : « +1 Suie à chaque départ »)
+                    int fume = (ReglageMain.SuieUneParTrajet ? Math.Min(1, l.Card.SmokeTicket) + l.Card.SmokeObjects : l.Card.Smoke) * s.P.suieParFumee;
                     int suie = l.NoSmoke ? 0 : (smoked.Add(l.Card) ? fume : 0) + l.ExtraSmoke;
                     if (suie > 0) s.WeekSmoked = true;
                     for (int k = 0; k < suie; k++) s.Gain(s.MakeSuie());

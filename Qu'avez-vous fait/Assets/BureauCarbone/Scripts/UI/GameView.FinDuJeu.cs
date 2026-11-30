@@ -59,10 +59,12 @@ namespace BureauCarbone
             // ---- les trois vitrines
             string w60 = World1960Folder(s.Origin), w20 = (s.Era.monde ?? "ve").ToLowerInvariant();
             string fum20 = s.SuieCount >= Reglages.VueFumeeSeuil ? "fumee" : "claire";
+            // 30 nov. : 1840 et 1960 selon leur Suie de fin (gardée au passage, avant qu'elle ne s'efface)
+            string Fum(string era) => s.SuieFin.TryGetValue(era, out var n) && n >= Reglages.VueFumeeSeuil ? "fumee" : "claire";
             var shows = new[]
             {
-                ("1840", "Provisoire/1840-illustre/interface/vue/vue_1840_claire", FdjBand("1840", null), "Bruxelles · l’agence Vandermeulen"),
-                ("1960", "Provisoire/1960-illustre/interface/vue/vue_" + w60 + "_claire", FdjBand("1960", w60),
+                ("1840", "Provisoire/1840-illustre/interface/vue/vue_1840_" + Fum("1840"), FdjBand("1840", null), "Bruxelles · l’agence Vandermeulen"),
+                ("1960", "Provisoire/1960-illustre/interface/vue/vue_" + w60 + "_" + Fum("1960"), FdjBand("1960", w60),
                     data.Epoque("1960")?.mondes.Find(m => m.id == s.Origin)?.nom ?? ""),
                 ("2020", "Provisoire/2020-illustre/interface/vue/vue_" + w20 + "_" + fum20, FdjBand("2020", w20), WorldName(s.Era.monde)),
             };

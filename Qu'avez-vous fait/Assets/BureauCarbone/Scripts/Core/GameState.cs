@@ -35,8 +35,10 @@ namespace BureauCarbone
             + (IsSail && Has(Objet.Boussole) ? 1 : 0) + (IsSteam && Has(Objet.Chaudiere) ? 1 : 0) : 0;
         public int Seats => Kind == CardKind.Transport ? T.places + ModCount(Mod.Places) + DaySeats
             + (IsRoad && Has(Objet.Harnais) ? 1 : 0) + (IsTrain && Has(Objet.Wagon) ? 2 : 0) : 0;
-        public int Smoke => Kind == CardKind.Transport ? Math.Max(0, T.fumee - ModCount(Mod.Fumee))
-            + (IsSteam && Has(Objet.Chaudiere) ? 1 : 0) + (IsTrain && Has(Objet.Wagon) ? 1 : 0) : 0;
+        public int Smoke => SmokeTicket + SmokeObjects;
+        // la fumée du ticket lui-même (moins ses améliorations), et celle qu'ajoutent les objets du bureau (chaudière, wagon)
+        public int SmokeTicket => Kind == CardKind.Transport ? Math.Max(0, T.fumee - ModCount(Mod.Fumee)) : 0;
+        public int SmokeObjects => Kind == CardKind.Transport ? (IsSteam && Has(Objet.Chaudiere) ? 1 : 0) + (IsTrain && Has(Objet.Wagon) ? 1 : 0) : 0;
         public bool Playable => Kind == CardKind.Transport || Kind == CardKind.Action;
 
         // Les 2 améliorations que propose la carte (vides pour une action ou une Suie).
@@ -261,6 +263,9 @@ namespace BureauCarbone
         // Les archives des époques jouées avant celle-ci (pour les échos de 2020) : « 1840:D01 » → issue, « 1960:arc:corridor » → état.
         // Seulement ce qui a réellement été enregistré : un dossier jamais venu n'y est pas.
         public readonly Dictionary<string, string> History = new Dictionary<string, string>();
+        // 30 nov. (Sophie : la Suie repart à 0 à chaque époque) : la Suie de fin de chaque époque jouée, gardée pour l'écran de fin
+        // du jeu (vitrines claires ou enfumées) ; la Suie elle-même ne passe plus d'une époque à l'autre
+        public readonly Dictionary<string, int> SuieFin = new Dictionary<string, int>();
         public string Origin => Era.origine;   // 2020 : A, B ou C
         // Semaine en cours (les jours fermés comptent pour la semaine du dernier jour ouvert ; le lundi, pour la semaine qui commence).
         public int Week => WeekOf(Math.Max(1, Turn));

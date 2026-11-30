@@ -931,7 +931,7 @@
                                                "ameliorationB":  "vitesse"
                                            },
                                            {
-                                               "reglage":  "deck modeste, 28 nov. (valeurs d\u0027avant P6)",
+                                               "reglage":  "deck modeste, 28 nov. (valeurs d\u0027avant P6) ; 30 nov. : fumée 2 → 1 (une seule Suie)",
                                                "cle":  "train",
                                                "nom":  "Train à vapeur",
                                                "type":  "rail",
@@ -939,6 +939,7 @@
                                                "places":  6,
                                                "cout":  2,
                                                "fumee":  1,
+                                               "reglage":  "30 nov. : fumée 2 → 1 (une seule Suie)",
                                                "comptoir":  5,
                                                "rarete":  "rare",
                                                "ameliorationA":  "fumee",

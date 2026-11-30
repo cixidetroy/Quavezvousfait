@@ -117,7 +117,15 @@ namespace BureauCarbone
                 y += 70;
                 var why = UIKit.LabelAt(col, EndReason(), fell, 24, LetterInk, 20, y, rw - 40, 90, TextAnchor.UpperCenter);
                 items.Add(why.rectTransform);
-                y += Mathf.Max(40, UIKit.FitHeight(why, rw - 40)) + 18;
+                y += Mathf.Max(40, UIKit.FitHeight(why, rw - 40)) + 8;
+                // 30 nov. : la Suie repart à 0 à l'époque suivante (« la Suie qui s'efface »)
+                if (s.SuieCount > 0)
+                {
+                    var gone = UIKit.LabelAt(col, "Les " + s.SuieCount + " Suie de " + s.Era.id + " s’effacent : " + nextId + " repart à zéro.", Hand, 26, LetterInk, 20, y, rw - 40, 34, TextAnchor.MiddleCenter);
+                    items.Add(gone.rectTransform);
+                    y += 34;
+                }
+                y += 10;
                 // « Passer à 1960 → » : une étiquette rouge brique au contour noir, un peu penchée
                 float gw = 300, gh = 62;
                 var go = UIKit.Place(UIKit.Node("Bouton Passer à " + nextId, col), (rw - gw) / 2, y, gw, gh);
