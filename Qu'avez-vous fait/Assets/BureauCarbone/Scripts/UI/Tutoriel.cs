@@ -16,7 +16,7 @@ namespace BureauCarbone
         // (le geste réel du jeu : on choisit le voyageur, on soulève un billet, on clique sa ville ; il monte tout seul)
         public const string B5 = "Cliquez sur la fiche d’un voyageur, puis sur un billet, puis sur sa ville sur la carte : le trajet est posé et il y monte.";
         public const string B6 = "Cliquez sur le calendrier pour voir toute la semaine d’un coup d’œil.";
-        public const string B7 = "Vous pouvez aussi faire patienter un voyageur jusqu’à demain, ou le renvoyer.";
+        public const string B7 = "Vous pouvez aussi faire patienter un voyageur jusqu’à demain, ou le renvoyer : cliquez sur sa fiche, puis sur une pancarte.";
         public const string B8 = "Quand tout vous convient, fermez l’agence ici.";
         // les bulles de première fois
         public const string B9 = "Ce billet fume : il salit votre agence. Chaque Suie vous imposera, le matin, un billet tiré au hasard.";
@@ -65,7 +65,7 @@ namespace BureauCarbone
         int tutoShown = -1;                  // la bulle dessinée
         RectTransform tutoLayer, tutoHalo;
         bool tutoClicked;                    // un clic (sur le voile) depuis que la bulle est montrée
-        int tutoWaiting = -1, tutoBench = -1;
+        int tutoWaiting = -1, tutoBench = -1, tutoLetters;
         // le premier jour de 1840 commence guichet ouvert : les bulles du matin (2 à 4) attendent le lendemain matin
         bool tutoMorningLater, tutoAfterMorning;
 
@@ -128,6 +128,7 @@ namespace BureauCarbone
 
             if (tutoStep >= 2 && tutoStep <= 4 && s.Phase == Phase.Day && !Choosing && TutoCalm) { tutoMorningLater = true; tutoStep = 5; }
             if (tutoStep == 9 && tutoMorningLater && Choosing && TutoCalm) { tutoMorningLater = false; tutoAfterMorning = true; tutoStep = 2; }
+            if (tutoStep == 7 && s.Phase == Phase.Day && !Choosing && TutoCalm && s.Waiting.Count(t => !t.OnBench) == 0) tutoStep = 8;   // personne à faire patienter
             int next = -1;
             if (tutoStep >= 1 && tutoStep <= 8 && TutoReady(tutoStep)) next = tutoStep;
             else foreach (int k in new[] { 12, 10, 9, 11, 13 }) if (!tutoSeen.Contains(k) && (tutoStep == 1 ? false : true) && TutoReady(k)) { next = k; break; }
@@ -154,7 +155,7 @@ namespace BureauCarbone
 
         bool TutoStillThere(int k)
         {
-            if (k == 1 || k == 2 || k == 6 || k >= 9) return true;
+            if (k == 1 || k == 2 || k == 6 || k == 7 || k >= 9) return true;   // (7 : la lettre ouverte, ses pancartes restent dans le trou du voile)
             return TutoReady(k) || TutoDone(k);
         }
 
@@ -162,10 +163,12 @@ namespace BureauCarbone
         {
             switch (k)
             {
+                case 2: return letterOpen || lettersRead.Count > tutoLetters;   // une fiche cliquée : sa lettre s'ouvre
+                case 6: return modal != null;                                    // le calendrier cliqué : la feuille de route s'ouvre
                 case 3: return s.Hand.Count >= s.HandTarget || !Choosing;
                 case 4: return !Choosing;
                 case 5: return s.Routes.Any(r => r.Pax.Count > 0);
-                case 7: return tutoClicked || s.Waiting.Count != tutoWaiting || s.Bench.Count() != tutoBench;
+                case 7: return s.Waiting.Count != tutoWaiting || s.Bench.Count() != tutoBench;
                 case 8: return s.Phase != Phase.Day;
                 case 11: return tutoClicked || s.Phase != Phase.Evening;
                 case 12: return tutoClicked || s.Phase != Phase.Monday;
@@ -185,7 +188,7 @@ namespace BureauCarbone
                 case 4: return TutoFind("Ouvrir le guichet") ?? IlEndButton;
                 case 5: return Union(IlMap, IlHand, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 6: return IlWeeks;
-                case 7: return TutoFind("Revenez demain", "Oust");
+                case 7: { var sg = TutoFind("Revenez demain", "Oust"); var sl = TutoFind("Bordereau de "); return sg.HasValue && sl.HasValue ? Union(sg.Value, sl.Value) : sg; }   // les fiches aussi : on choisit d'abord le voyageur
                 case 8: return Union(IlCup, IlEndButton);
                 case 9: return IlSoot;
                 case 10: return IlHand;
@@ -204,7 +207,8 @@ namespace BureauCarbone
 
         // Bulle qui explique : un clic n'importe où passe (et le voile bloque tout) ; bulle qui demande un geste : le trou du voile
         // laisse agir sur l'élément montré, le reste est bloqué.
-        static bool TutoGesture(int k) => k == 3 || k == 4 || k == 5 || k == 7 || k == 8;
+        // 30 nov. (Sophie : « l'action doit être obligatoire ») : toutes les bulles du premier jour sauf la 1 demandent leur geste
+        static bool TutoGesture(int k) => k >= 2 && k <= 8;
 
         static Rect Union(params Rect[] rs)
         {
@@ -242,7 +246,7 @@ namespace BureauCarbone
             var target = TutoTarget(k);
             if (k != 1 && !target.HasValue) { if (k <= 8) tutoStep = k + 1; else tutoSeen.Add(k); return; }   // introuvable : on saute
             tutoShown = k; tutoClicked = false;
-            tutoWaiting = s.Waiting.Count; tutoBench = s.Bench.Count();
+            tutoWaiting = s.Waiting.Count; tutoBench = s.Bench.Count(); tutoLetters = lettersRead.Count;
             tutoLayer = UIKit.Stretch(UIKit.Node("Tutoriel", stage));
             bool gesture = TutoGesture(k);
             var veilColor = new Color(42 / 255f, 29 / 255f, 16 / 255f, TutoVeil);

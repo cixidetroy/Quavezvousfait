@@ -674,7 +674,7 @@ namespace BureauCarbone
                 word.horizontalOverflow = HorizontalWrapMode.Overflow;
                 word.raycastTarget = false;
             }
-            else
+            else if (art == null)   // 30 nov. : la pancarte en carton seulement sans dessin (elle doublait le mot des pancartes de 1840)
             {
                 UIKit.Stretch(UIKit.Rect(rt, "Bord", Ink).rectTransform);
                 UIKit.Stretch(UIKit.Rect(rt, "Carton", Cardboard).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
