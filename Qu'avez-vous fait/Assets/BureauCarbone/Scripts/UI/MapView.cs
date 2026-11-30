@@ -281,6 +281,14 @@ namespace BureauCarbone
             return p;
         }
 
+        // Les relais d'un tronçon de longueur n : n − 1 points à intervalles égaux en longueur d'arc.
+        public static List<Vector2> Relais(List<Vector2> pts, int n)
+        {
+            var l = new List<Vector2>();
+            for (int k = 1; k < n; k++) l.Add(Along(pts, k / (float)n));
+            return l;
+        }
+
         public static Vector2 Along(List<Vector2> p, float f)
         {
             float tot = 0;
@@ -642,7 +650,9 @@ namespace BureauCarbone
             if (dest == null && (legs == null || legs.Count == 0)) return;
             // 29 nov. (Sophie) : sur la carte illustrée, plus de voile sur toute la carte ; seul le trajet s’éclaire
             if (!Illustre) litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.55f), Color.clear, 0);
+            ClearMoons();
             if (legs != null)
+            {
                 foreach (var l in legs)
                 {
                     var pts = EdgePts(s.Era, l.Edge);
@@ -650,6 +660,8 @@ namespace BureauCarbone
                     litG.Polyline(pts, 5, th.Ink);
                     litG.Polyline(pts, 3, th.Hi);
                 }
+                if (Reglages.Lunes) NightsOfLegs(legs);
+            }
             if (dest != null)
             {
                 var c = City(s.Era, dest);
@@ -668,15 +680,93 @@ namespace BureauCarbone
             if (!Illustre) litG.Box(0, 0, W, H, new Color(th.Land.r, th.Land.g, th.Land.b, 0.45f), Color.clear, 0);   // (29 nov. : pas sur la carte illustrée)
             var col = TypeColor(card.T.type);
             var pts = PathPts(f);
+            ClearMoons();
             litG.Polyline(pts, 12, Fade(col, 0.5f));
             litG.Polyline(pts, 3, col);
             litG.Polyline(pts, 2.2f, th.Ink, 6, 4);
+            // 30 nov. (les étapes) : le trajet découpé par jour, et une lune là où le voyageur dort
+            if (Reglages.Lunes && f.Path != null && f.Days > 0)
+            {
+                int len = f.Path.Sum(e => Mathf.Max(1, e.longueur));
+                NightsAlong(pts, len, f.Days, f.Dep, col);
+            }
             if (dest != null)
             {
                 var c = City(s.Era, dest);
                 litG.Circle(c, 19, new Color(FocusBlue.r, FocusBlue.g, FocusBlue.b, 0.25f));
                 litG.Ring(c, 19, FocusBlue, 4);
             }
+        }
+
+        // ---------------------------------------------------------------- 30 nov. : les nuits (« étapes par jour »)
+
+        RectTransform moons;
+        void ClearMoons()
+        {
+            if (moons == null) moons = UIKit.Stretch(UIKit.Node("Lunes", Inner));
+            moons.SetAsLastSibling();
+            UIKit.Clear(moons);
+        }
+
+        // Un bout de chemin, entre deux fractions de sa longueur.
+        static List<Vector2> SubPath(List<Vector2> p, float f0, float f1)
+        {
+            var l = new List<Vector2> { Along(p, f0) };
+            float tot = 0; for (int i = 1; i < p.Count; i++) tot += Vector2.Distance(p[i - 1], p[i]);
+            float acc = 0;
+            for (int i = 1; i < p.Count; i++)
+            {
+                acc += Vector2.Distance(p[i - 1], p[i]);
+                float fr = tot > 0 ? acc / tot : 1;
+                if (fr > f0 && fr < f1) l.Add(p[i]);
+            }
+            l.Add(Along(p, f1));
+            return l;
+        }
+
+        // Un chemin de « len » étapes fait en « days » jours à partir du soir « dep » : chaque jour sa teinte (foncée, claire), et une
+        // lune au bout de chaque journée sauf la dernière (le voyageur arrive le soir). Les étapes d'un jour : len ÷ days, arrondi au-dessus.
+        void NightsAlong(List<Vector2> pts, int len, int days, int dep, Color col)
+        {
+            int perDay = Mathf.CeilToInt(len / (float)Mathf.Max(1, days));
+            float prev = 0;
+            for (int d = 0; d < days; d++)
+            {
+                float f1 = d == days - 1 ? 1f : Mathf.Min(1f, (d + 1) * perDay / (float)len);
+                var tint = d % 2 == 0 ? Color.Lerp(col, Color.black, 0.25f) : Color.Lerp(col, Color.white, 0.35f);
+                if (f1 > prev) litG.Polyline(SubPath(pts, prev, f1), 5f, tint);
+                if (d < days - 1) Moon(Along(pts, f1), dep + d);
+                prev = f1;
+            }
+        }
+
+        // Les nuits d'un trajet posé, tronçon par tronçon (jours de chaque tronçon et jour de départ comme le jeu les calcule) ; entre
+        // deux tronçons, une lune à la ville pour chaque nuit qu'on y passe.
+        void NightsOfLegs(List<Leg> legs)
+        {
+            for (int i = 0; i < legs.Count; i++)
+            {
+                var l = legs[i];
+                var pts = EdgePts(s.Era, l.Edge);
+                if (l.From != l.Edge.a) pts.Reverse();
+                NightsAlong(pts, Mathf.Max(1, l.Edge.longueur), Mathf.Max(1, l.Days), l.Dep, TypeColor(l.Edge.type));
+                int arrive = l.Dep + Mathf.Max(1, l.Days) - 1;
+                if (i + 1 < legs.Count)
+                    for (int n = arrive, k = 0; n < legs[i + 1].Dep; n++, k++) Moon(pts[pts.Count - 1] + new Vector2(k * 16, 0), n);
+            }
+        }
+
+        // Une lune (picto_lune) et, au-dessus, le jour de la nuit en manuscrit (« mer. »).
+        void Moon(Vector2 p, int night)
+        {
+            const float r = Reglages.LuneTaille;
+            var art = MelissaArt.Illustre("interface/icones/picto_lune");
+            if (art != null) MelissaArt.Image(moons, art, p.x - r, p.y - r, 2 * r, 2 * r, "Lune");
+            else { var g = UIKit.Shape(moons, "Lune", p.x - r, p.y - r, 2 * r, 2 * r, new Rect(0, 0, 2 * r, 2 * r)); g.Disc(new Vector2(r, r), r - 1, new Color(0.98f, 0.94f, 0.86f), th.Ink, 1.4f); g.raycastTarget = false; }
+            string day = s.Era.Weekday(night);
+            if (!string.IsNullOrEmpty(day) && day.Length > 3) day = day.Substring(0, 3) + ".";
+            var t = UIKit.LabelAt(moons, day, FontLib.Get(FontLib.Caveat), 19, th.Ink, p.x - 34, p.y - r - 21, 68, 22, TextAnchor.MiddleCenter);
+            t.raycastTarget = false;
         }
 
         // Pendant qu'on glisse un passager ou un véhicule hors d'un trajet : ses tronçons pâlissent (sur le calque à part).
@@ -696,6 +786,16 @@ namespace BureauCarbone
             if (Illustre && Behind(e)) StyledEdge(backG, BackStrip, pts, EdgeKind(e), alpha * (locked ? 0.6f : 1f), width);
             else if (Illustre) StyledEdge(edgeG, MapStrip, pts, EdgeKind(e), alpha * (locked ? 0.6f : 1f), width);
             else DrawEdgeAsLegend(pts, e.type, alpha, locked, width);
+            // 30 nov. (Sophie : la vitesse en « étapes par jour ») : un relais à chaque frontière entre deux étapes (longueur − 1 relais),
+            // à intervalles égaux le long de la courbe ; pas de relais sur les villes
+            if (Reglages.Relais && e.longueur > 1)
+            {
+                var g = cityG;   // au-dessus de la bande illustrée du chemin, sous les villes
+                var ring = Color.Lerp(TypeColor(e.type), Color.black, 0.35f);
+                ring.a = alpha;
+                var paper = new Color(0.98f, 0.95f, 0.87f, alpha);
+                foreach (var p in Relais(pts, e.longueur)) g.Disc(p, Reglages.RelaisRayon, paper, ring, Reglages.RelaisTrait);
+            }
             if (locked && priceBadge)
             {
                 var mid = Along(pts, 0.5f);

@@ -45,7 +45,7 @@ namespace BureauCarbone
             float px = cell.x + cell.width * 0.27f - s / 2, py = cell.y + (cell.height - s) / 2;
             var faded = new Color(TalonInk.r, TalonInk.g, TalonInk.b, 0.35f);
             // 30 nov. : les pictogrammes de Sophie (interface/icones/picto_*.png) ; mes dessins seulement s'ils manquent
-            var picto = MelissaArt.Illustre("interface/icones/" + (kind == 0 ? "picto_places" : kind == 1 ? "picto_vitesse" : "picto_fumee"));
+            var picto = MelissaArt.Illustre("interface/icones/" + (kind == 0 ? "picto_places" : kind == 1 ? (Reglages.TalonEtapes ? "picto_etapes" : "picto_vitesse") : "picto_fumee"));
             if (picto != null)
             {
                 var img = DrawAt(rt, picto, Fit(picto, info.x + px, info.y + py, s, s), "Picto " + (kind == 0 ? "places" : kind == 1 ? "vitesse" : "fumée"));

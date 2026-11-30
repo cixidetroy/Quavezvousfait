@@ -107,6 +107,14 @@ namespace BureauCarbone
         public static bool PancarteDemain = false;
         // RÉGLAGE (30 nov.) : la Feuille de route refaite d'après la maquette (false : l'ancienne)
         public static bool FeuilleIllustree = true;
+        // RÉGLAGE (30 nov., les étapes) : les relais sur les tronçons (un petit rond creux entre deux étapes), leur taille et leur trait
+        public static bool Relais = true;
+        public const float RelaisRayon = 4.2f, RelaisTrait = 1.8f;
+        // RÉGLAGE : la case 2 du talon dit « étapes par jour » (picto_etapes ; false : l'ancien picto de vitesse)
+        public static bool TalonEtapes = true;
+        // RÉGLAGE : sur l'aperçu d'un trajet, une lune là où le voyageur dort (et les jours en deux teintes) ; la taille de la lune
+        public static bool Lunes = true;
+        public const float LuneTaille = 14f;
         // RÉGLAGE : la coche au crayon sous le jour d'arrivée du billet survolé, et les barres d'arrivée sous le semainier
         public static bool CocheSemainier = false;
         public static bool BarresSemainier = false;
