@@ -36,6 +36,7 @@ namespace BureauCarbone
         public const string B13 = "Le vendredi, la boutique : une carte spéciale, une amélioration de billet, ou le ramoneur pour effacer de la Suie.";
         // les mots des bulles et du menu
         public const string Suivant = "Suivant";
+        public const float AnimDuree = 0.28f;   // RÉGLAGE : la durée du fondu des bulles (la lettre se déroule un peu plus lentement)
         public const string Passer = "Passer le tutoriel";   // (pour cette partie ; « Tutoriel : désactivé » dans le menu pause le coupe pour de bon)
         public const string Compris = "Compris";
         // le menu pause (Échap)
@@ -322,6 +323,8 @@ namespace BureauCarbone
             tutoShown = k; tutoClicked = false;
             tutoWaiting = s.Waiting.Count; tutoBench = s.Bench.Count(); tutoLetters = lettersRead.Count; tutoHand = s.Hand.Count;
             tutoLayer = UIKit.Stretch(UIKit.Node("Tutoriel", stage));
+            // 30 nov. (Sophie : « une légère animation, déroulé, fondu ») : le voile et la bulle apparaissent en fondu
+            if (!Instant) tutoLayer.gameObject.AddComponent<TutoAppear>().Init(TutoTextes.AnimDuree, false);
             bool gesture = TutoGesture(k);
             var veilColor = new Color(42 / 255f, 29 / 255f, 16 / 255f, TutoVeil);
 
@@ -426,6 +429,7 @@ namespace BureauCarbone
             Rect lr = TutoPlace(holes.Count > 0 ? hole : (Rect?)null, lw, lh);
             var letter = UIKit.Place(UIKit.Node("Lettre du tutoriel", tutoLayer), lr.x, lr.y, lw, lh);
             letter.localEulerAngles = new Vector3(0, 0, k % 2 == 0 ? 1.2f : -1.2f);
+            if (!Instant) letter.gameObject.AddComponent<TutoAppear>().Init(TutoTextes.AnimDuree * 1.3f, true);   // la lettre se déroule (de haut en bas)
             UIKit.Stretch(UIKit.Rect(letter, "Ombre", new Color(0, 0, 0, 0.25f)).rectTransform, 4, 6, -4, -6);
             UIKit.Stretch(UIKit.Rect(letter, "Papier", LetterPaper, true).rectTransform);
             Pointer.On(letter.Find("Papier").gameObject).Click = _ => { if (!gesture) tutoClicked = true; };
@@ -533,6 +537,28 @@ namespace BureauCarbone
             var hv = Hover.On(t.rectTransform);
             hv.scale = 1.05f;
             hv.onClick = () => onClick();
+        }
+    }
+
+    // 30 nov. : l'apparition d'une bulle du tutoriel : un fondu ; pour la lettre, elle se déroule aussi (hauteur de 0 à 1, depuis le haut).
+    public class TutoAppear : MonoBehaviour
+    {
+        float dur, t; bool unroll; CanvasGroup cg; RectTransform rt; Vector2 pivot0, pos0;
+        public void Init(float d, bool unrollIt)
+        {
+            dur = Mathf.Max(0.01f, d); unroll = unrollIt;
+            cg = gameObject.GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+            cg.alpha = 0;
+            rt = (RectTransform)transform;
+            if (unroll) rt.localScale = new Vector3(1, 0.05f, 1);
+        }
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            float k = Mathf.Clamp01(t / dur), e = 1 - (1 - k) * (1 - k);
+            if (cg != null) cg.alpha = e;
+            if (unroll) rt.localScale = new Vector3(1, Mathf.Lerp(0.05f, 1f, e), 1);
+            if (k >= 1) Destroy(this);
         }
     }
 

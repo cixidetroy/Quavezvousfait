@@ -67,7 +67,10 @@ namespace BureauCarbone
             rows = rows.OrderBy(x => x.t.Uid).ToList();
 
             const float bw = 1500, bh = 870, pad = 34;   // RÉGLAGE
-            var panel = UIKit.Place(UIKit.Node("Feuille", modal), (SW - bw) / 2, (SH - bh) / 2, bw, bh);
+            // 30 nov. (Sophie : « beaucoup plus petite ») : la feuille réduite (Reglages.FeuilleEchelle), centrée
+            float fk = Reglages.FeuilleEchelle;
+            var panel = UIKit.Place(UIKit.Node("Feuille", modal), (SW - bw * fk) / 2, (SH - bh * fk) / 2, bw, bh);
+            panel.localScale = Vector3.one * fk;
             UIKit.Stretch(UIKit.Rect(panel, "Zone", Color.clear, true).rectTransform);
             var g = UIKit.Shape(panel, "Dessin", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
             g.raycastTarget = false;

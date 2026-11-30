@@ -107,6 +107,8 @@ namespace BureauCarbone
         public static bool PancarteDemain = false;
         // RÉGLAGE (30 nov.) : la Feuille de route refaite d'après la maquette (false : l'ancienne)
         public static bool FeuilleIllustree = true;
+        // RÉGLAGE (30 nov., Sophie : « beaucoup plus petite ») : la taille de la Feuille de route (1 : tout l'écran)
+        public const float FeuilleEchelle = 0.68f;
         // RÉGLAGE (30 nov., les étapes) : les relais sur les tronçons (un petit rond creux entre deux étapes), leur taille et leur trait
         public static bool Relais = true;
         public const float RelaisRayon = 4.2f, RelaisTrait = 1.8f;
@@ -115,7 +117,11 @@ namespace BureauCarbone
         // RÉGLAGE : sur l'aperçu d'un trajet, une lune là où le voyageur dort (et les jours en deux teintes) ; la taille de la lune
         public static bool Lunes = false;
         // RÉGLAGE (30 nov., Sophie) : les mots à côté des billets du casier (« ×2 libre », « sur 2 possédés ») ; false : le billet seul, et « /2 »
-        public static bool CasierMots = false;   // 30 nov. (Sophie : « les lunes, non, on ne fait pas ça »)
+        public static bool CasierMots = false;
+        // RÉGLAGE (30 nov., Sophie) : au survol d'un ticket, la légende de ses symboles en 1-2 mots (places, étapes par jour, fumée, prix)
+        public static bool LegendeBillet = true;
+        // RÉGLAGE (30 nov., Sophie) : la fenêtre du deck, une case par sorte de ticket avec sa quantité, sur papier crème (false : l'ancienne)
+        public static bool DeckParSorte = true;   // 30 nov. (Sophie : « les lunes, non, on ne fait pas ça »)
         public const float LuneTaille = 14f;
         // RÉGLAGE : la coche au crayon sous le jour d'arrivée du billet survolé, et les barres d'arrivée sous le semainier
         public static bool CocheSemainier = false;

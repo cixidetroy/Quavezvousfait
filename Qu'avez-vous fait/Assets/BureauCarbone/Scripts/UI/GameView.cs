@@ -1498,6 +1498,7 @@ namespace BureauCarbone
                 hv.shadow = sel ? null : rt.Find("Ombre")?.GetComponent<Graphic>();
                 if (sel) hv.restAngle = -2;
                 if (Ill && Reglages.BulleBillet) hv.tip = TicketTip(rt, c, k, s.AtRandom.Contains(c));   // 29 nov. (bloc 4) : le ticket en mots
+                else if (Ill && Reglages.LegendeBillet && c.Kind == CardKind.Transport) hv.tip = LegendTip(rt, true, k);   // 30 nov. : ce que disent les symboles
 
                 var p = Pointer.On(rt.gameObject);
                 var card = c;
@@ -2568,6 +2569,7 @@ namespace BureauCarbone
 
         void CardsWindow(string windowName, string title, List<Card> cards, string footer)
         {
+            if (Ill && Reglages.DeckParSorte) { DeckWindowIll(windowName, title, cards, footer); return; }   // 30 nov. (GameView.Legende.cs)
             CloseModal();
             int n = cards.Count;
             int cols = n <= 2 ? Mathf.Max(1, n) : Mathf.Min(n, 4);
