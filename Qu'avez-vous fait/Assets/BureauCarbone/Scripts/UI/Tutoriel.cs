@@ -549,7 +549,8 @@ namespace BureauCarbone
         public void Init(float d, bool unrollIt)
         {
             dur = Mathf.Max(0.01f, d); unroll = unrollIt;
-            cg = gameObject.GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+            cg = gameObject.GetComponent<CanvasGroup>();
+            if (cg == null) cg = gameObject.AddComponent<CanvasGroup>();   // (pas « ?? » : Unity renvoie un faux null)
             cg.alpha = 0;
             rt = (RectTransform)transform;
             if (unroll) rt.localScale = new Vector3(1, 0.05f, 1);

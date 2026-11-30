@@ -90,7 +90,7 @@ namespace BureauCarbone
                 bg.raycastTarget = false;
                 UIKit.LabelAt(badge, nb, Title, 24, Ink, 0, 0, bw, bh, TextAnchor.MiddleCenter).raycastTarget = false;
                 var gl = rail.gameObject.AddComponent<CasierGlisse>();
-                gl.Init(tw - talon, () => Instant, i);
+                gl.Init(tw - talon, () => Instant, i, new Rect(SW - talon, y, talon, th), new Rect(xOut - 4, y - 4, SW - xOut + 4, th + 8), SourisScene);
                 if (!can) continue;
                 var card = c0;
                 Pointer.On(rail.gameObject).Click = _ =>
@@ -107,6 +107,24 @@ namespace BureauCarbone
         }
 
         // La coche d'une case vide (plus de billet libre de ce type), sur le talon.
+        // Le matin, un billet choisi porte une petite coche verte (en bas à droite du dessin).
+        void ChoisiCoche(RectTransform ticket)
+        {
+            const float d = 58;
+            var n = UIKit.Place(UIKit.Node("Choisi", ticket), TicketW - d - 18, TicketH - d - 14, d, d);
+            var g = UIKit.Shape(n, "Coche", 0, 0, d, d, new Rect(0, 0, d, d));
+            g.raycastTarget = false;
+            FrCheck(g, new Vector2(d / 2, d / 2), d / 2 - 2);
+        }
+
+        // la souris en pixels de la scène (pour les zones fixes du casier)
+        Vector2? SourisScene()
+        {
+            var m = UnityEngine.InputSystem.Mouse.current;
+            if (m == null || stage == null) return null;
+            return StageXY(m.position.ReadValue());
+        }
+
         void CasierCoche(RectTransform rail, float talon, float th)
         {
             const float d = 40;
@@ -199,24 +217,21 @@ namespace BureauCarbone
         {
             if (s.Phase != Phase.Day || Choosing) return;
             var route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card == c));
-            const float d = 112;
+            // 30 nov. (soir, Sophie : « essaie rectangle, que ça ressemble à un vrai tampon ») : un cachet rectangulaire penché
+            const float sw = 190, sh = 84;
             float cx = TicketW * 0.66f, cy = TicketH * 0.5f;
-            var node = UIKit.Place(UIKit.Node(route != null ? "Tampon de " + c.Name : "Pose-moi " + c.Name, rt), cx - d / 2, cy - d / 2, d, d);
-            node.localEulerAngles = new Vector3(0, 0, -9);
-            var g = UIKit.Shape(node, "Tampon", 0, 0, d, d, new Rect(0, 0, d, d));
+            var node = UIKit.Place(UIKit.Node(route != null ? "Tampon de " + c.Name : "Pose-moi " + c.Name, rt), cx - sw / 2, cy - sh / 2, sw, sh);
+            node.localEulerAngles = new Vector3(0, 0, -8);
+            var g = UIKit.Shape(node, "Tampon", 0, 0, sw, sh, new Rect(0, 0, sw, sh));
             g.raycastTarget = false;
             if (route == null)
             {
-                var ink = new Color(0.36f, 0.27f, 0.2f, 0.75f);
-                const int dashes = 22;
-                for (int k = 0; k < dashes; k++)
-                {
-                    float a0 = k * Mathf.PI * 2 / dashes, a1 = a0 + Mathf.PI / dashes;
-                    g.Line(new Vector2(d / 2 + Mathf.Cos(a0) * (d / 2 - 3), d / 2 + Mathf.Sin(a0) * (d / 2 - 3)),
-                           new Vector2(d / 2 + Mathf.Cos(a1) * (d / 2 - 3), d / 2 + Mathf.Sin(a1) * (d / 2 - 3)), 3f, ink);
-                }
-                g.Disc(new Vector2(d / 2, d / 2), d / 2 - 7, new Color(1, 1, 1, 0.55f), Color.clear, 0);
-                var lab = UIKit.LabelAt(node, "pose-moi\nsur la carte", Title, 24, ink, 6, 0, d - 12, d, TextAnchor.MiddleCenter);
+                var ink = new Color(0.36f, 0.27f, 0.2f, 0.8f);
+                g.Box(3, 3, sw - 6, sh - 6, new Color(1, 1, 1, 0.55f), Color.clear, 0);
+                // un cadre en tirets
+                for (float x = 4; x < sw - 8; x += 14) { g.Line(new Vector2(x, 4), new Vector2(Mathf.Min(x + 8, sw - 4), 4), 3f, ink); g.Line(new Vector2(x, sh - 4), new Vector2(Mathf.Min(x + 8, sw - 4), sh - 4), 3f, ink); }
+                for (float y = 4; y < sh - 8; y += 14) { g.Line(new Vector2(4, y), new Vector2(4, Mathf.Min(y + 8, sh - 4)), 3f, ink); g.Line(new Vector2(sw - 4, y), new Vector2(sw - 4, Mathf.Min(y + 8, sh - 4)), 3f, ink); }
+                var lab = UIKit.LabelAt(node, "pose-moi\nsur la carte", Title, 28, ink, 8, 0, sw - 16, sh, TextAnchor.MiddleCenter);
                 lab.lineSpacing = 0.8f;
                 lab.raycastTarget = false;
                 return;   // le clic passe au billet (il le prend)
@@ -227,11 +242,12 @@ namespace BureauCarbone
             while (last + 1 < route.Legs.Count && route.Legs[last + 1].Card == c) last++;
             string city = s.Era.NomVille(route.Legs[last].To);
             var col = th.Route(route.Color);
-            g.Disc(new Vector2(d / 2, d / 2), d / 2 - 2, new Color(1, 1, 1, 0.82f), col, 4.5f);
-            g.Ring(new Vector2(d / 2, d / 2), d / 2 - 10, col, 2f);
-            UIKit.LabelAt(node, "POUR", Title, 22, col, 0, 16, d, 24, TextAnchor.MiddleCenter).raycastTarget = false;
-            var cl = UIKit.LabelAt(node, city, Title, city.Length > 8 ? 24 : 30, col, 8, 38, d - 16, 40, TextAnchor.MiddleCenter);
+            g.Box(2, 2, sw - 4, sh - 4, new Color(1, 1, 1, 0.8f), col, 5f);
+            g.Box(10, 10, sw - 20, sh - 20, Color.clear, col, 2f);
+            UIKit.LabelAt(node, "POUR", Title, 22, col, 0, 10, sw, 22, TextAnchor.MiddleCenter).raycastTarget = false;
+            var cl = UIKit.LabelAt(node, city.ToUpperInvariant(), Title, city.Length > 9 ? 26 : 34, col, 12, 30, sw - 24, 44, TextAnchor.MiddleCenter);
             cl.raycastTarget = false;
+            float d = sw;
             // le trait de la couleur du trajet, au bas du billet
             var bar = UIKit.Shape(rt, "Trait du trajet", 24, TicketH - 16, TicketW - 48, 8, new Rect(0, 0, TicketW - 48, 8));
             bar.Box(0, 0, TicketW - 48, 8, col, Color.clear, 0);
@@ -241,7 +257,7 @@ namespace BureauCarbone
             var hv = Hover.On(node);
             hv.scale = 1.08f;
             bool tail = last + 1 < route.Legs.Count;
-            hv.tip = Tip(node, tail ? "Reprendre ce billet (et ceux qui le suivent)" : "Reprendre ce billet", d / 2, -4, Ink, true).gameObject;
+            hv.tip = Tip(node, tail ? "Reprendre ce billet (et ceux qui le suivent)" : "Reprendre ce billet", sw / 2, -4, Ink, true).gameObject;
             var rr = route; int from = li;
             hv.onClick = () => { if (Playing && s.Routes.Contains(rr)) Apply(Sons.SiOk(RouteBuilder.Cut(s, rr, from), Son.Retirer)); };
         }
@@ -428,32 +444,38 @@ namespace BureauCarbone
 
     // Une case du casier à droite : rangée (décalée de « rangee » pixels vers la droite), elle sort quand la souris est dessus, sur
     // le ressort du tiroir des billets. L'état survit aux rendus (par rang), pour qu'un billet choisi ne fasse pas tout rejouer.
-    public class CasierGlisse : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    // 30 nov. (soir, Sophie : « ils tremblent tout le temps ») : la souris est lue dans des zones FIXES (pas sur le billet qui
+    // bouge) : rangé, il sort quand la souris est sur son talon ; sorti, il ne rentre que quand elle quitte toute la place du billet.
+    public class CasierGlisse : MonoBehaviour
     {
         static readonly Dictionary<int, Vector2> etats = new Dictionary<int, Vector2>();   // rang → (x, v)
+        public static int ForceSortie = -1;   // pour les captures des tests : ce rang est sorti, comme survolé
         RectTransform rt;
         Vector2 basePos;
         float rangee, x, v;
         bool dessus;
         int rang;
+        Rect talon, place;                      // en pixels de la scène, depuis le haut à gauche
         System.Func<bool> instant;
+        System.Func<Vector2?> souris;           // la souris en pixels de la scène (null : pas de souris)
 
-        public void Init(float rangee, System.Func<bool> instant, int rang)
+        public void Init(float rangee, System.Func<bool> instant, int rang, Rect talon, Rect place, System.Func<Vector2?> souris)
         {
             rt = (RectTransform)transform;
             basePos = rt.anchoredPosition;
-            this.rangee = rangee; this.instant = instant; this.rang = rang;
+            this.rangee = rangee; this.instant = instant; this.rang = rang; this.talon = talon; this.place = place; this.souris = souris;
             if (etats.TryGetValue(rang, out var e)) { x = e.x; v = e.y; } else { x = rangee; v = 0; }
+            var m = souris?.Invoke();
+            dessus = m.HasValue && (x < rangee * 0.5f ? place.Contains(m.Value) : talon.Contains(m.Value));
             Pose();
         }
 
-        public static int ForceSortie = -1;   // pour les captures des tests : ce rang est sorti, comme survolé
-
-        public void OnPointerEnter(PointerEventData e) { dessus = true; if (!(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse); }
-        public void OnPointerExit(PointerEventData e) { dessus = false; }
-
         void Update()
         {
+            var m = souris?.Invoke();
+            bool avant = dessus;
+            dessus = m.HasValue && (dessus ? place.Contains(m.Value) : talon.Contains(m.Value));
+            if (dessus && !avant && !(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse);
             float goal = dessus || rang == ForceSortie ? 0 : rangee;
             if (instant?.Invoke() ?? false) { x = goal; v = 0; }
             else
@@ -471,7 +493,7 @@ namespace BureauCarbone
         {
             if (rt == null) return;
             rt.anchoredPosition = basePos + new Vector2(x, 0);
-            rt.localEulerAngles = new Vector3(0, 0, Mathf.Clamp(-v * 0.02f, -3f, 3f));
+            rt.localEulerAngles = new Vector3(0, 0, Mathf.Clamp(-v * 0.01f, -2f, 2f));
             if (dessus) rt.SetAsLastSibling();
         }
     }

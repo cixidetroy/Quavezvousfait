@@ -54,6 +54,52 @@ namespace BureauCarbone.Tests
             yield return null;
         }
 
+        // 30 nov. (soir, disposition C, Sophie : « il faudrait pouvoir drag and drop dans les + ») : on glisse la fiche d'un
+        // voyageur sur le billet posé dans la cour (sur ses « + ») : il monte dans ce véhicule.
+        [UnityTest]
+        public IEnumerator DraggingASlipOntoACourTicketBoards()
+        {
+            Assume.That(Reglages.DispositionC, "la disposition C");
+            foreach (var c0 in Object.FindObjectsByType<GameController>(FindObjectsSortMode.None)) Object.Destroy(c0.gameObject);
+            foreach (var es in Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None)) Object.Destroy(es.gameObject);
+            yield return null;
+            var ctl = new GameObject("Bureau carbone").AddComponent<GameController>();
+            yield return null;
+            var v = ctl.View;
+            v.Instant = true;
+            v.Choose("1840", null);
+            v.StartGame();
+            UiFlowTests.SkipMonday(v);
+            var s = v.State;
+            s.Money = 100;
+            DayFlow.FillHand(s); v.OpenCounterButton();
+            for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
+            // un voyageur au guichet et un billet de la main qui va jusqu'à sa ville, avec assez de places
+            Traveler t = null; Card card = null; CardFit fit = null;
+            foreach (var p in s.Waiting)
+            {
+                foreach (var c in s.Hand.Where(c => c.Kind == CardKind.Transport && c.Seats >= p.Places))
+                {
+                    fit = RouteBuilder.CityFits(s, c).FirstOrDefault(f => f.Target == p.Ville);
+                    if (fit != null) { card = c; break; }
+                }
+                if (card != null) { t = p; break; }
+            }
+            Assume.That(card != null, "un billet qui va jusqu'à la ville d'un voyageur");
+            Assert.IsTrue(RouteBuilder.PlaceFit(s, card, fit).Ok);
+            v.Refresh();
+            for (int i = 0; i < 10; i++) yield return null;
+            var stamp = v.FindByName("Tampon de " + card.Name);
+            Assert.IsNotNull(stamp, "le billet posé, dans la cour, avec son tampon");
+            var ticket = (RectTransform)stamp.parent;
+            var seat = v.FindByName("Place 1 de " + card.Name);
+            var slip = v.FindByName("Bordereau de " + t.Who);
+            Assert.IsNotNull(slip, "la fiche du voyageur");
+            yield return Drag(GameView.ScreenCenter(slip), GameView.ScreenCenter(seat ?? ticket), "glisser-fiche-sur-place");
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.IsTrue(s.Routes.Any(r => r.Pax.Contains(t)), "lâchée sur une place du billet : le voyageur monte");
+        }
+
         [UnityTest]
         public IEnumerator DragCardTravelerAndBenchWithTheMouse()
         {

@@ -1347,7 +1347,7 @@ namespace BureauCarbone
                 bool overMap = map.ToSvg(e.position, out var q);
                 if (hr == null && overMap) hr = MapView.NearestRoute(s, t, q, 40);
                 DragHint(hr, overMap);
-                if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); if (Ill) RenderCour(); }
+                if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); if (Ill) RenderCour(); if (Ill && Reglages.DispositionC) RenderHand(); }
             };
             // vers un trajet ; 29 nov. (soir, bloc 3) : ou, en 1840 illustré, sur la pancarte « Revenez demain » ou « Oust »
             p.End = e =>
@@ -1482,6 +1482,8 @@ namespace BureauCarbone
             {
                 var c = shown[i];
                 bool used = ticketCour && s.CardUsed(c), sel = selCard == c || armed == c;
+                // 30 nov. (soir, disposition C) : une fiche tenue au-dessus d'un billet de la cour : ce billet s'allume
+                if (used && hold.Pax != null && hold.HoverRoute != null && hold.HoverRoute.Legs.Any(l => l.Card == c)) sel = true;
                 bool poor = c.Playable && !used && !c.Prepaid && s.FreeMoney < c.Cost;   // 30 nov. (soir) : payé le matin, il n'est jamais « trop cher »
                 float cy = HandY + i * (th2 + gap) + th2 / 2;
                 // 27 nov. (le voyageur d'abord) : le ticket dit ce qu'il ferait pour le voyageur choisi ; la raison de « pas

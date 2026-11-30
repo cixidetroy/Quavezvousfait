@@ -243,6 +243,7 @@ namespace BureauCarbone
                 // 29 nov. (bloc 3) : un ticket imposé par la Suie porte le grand nuage (plus d'étiquette « au hasard »)
                 if (rnd > 0) SuieStamp(rt);
                 if (chosen > 0) HandTag(rt, "− reposer", true);
+                if (chosen > 0 && Reglages.DispositionC) ChoisiCoche(rt);   // 30 nov. (soir, Sophie) : une petite coche « choisi »
                 if (e.Count > 1) CountBadge(rt, e.Count);
                 foreach (var x in e) RegisterTicket(x, rt);
                 var tipText = Reglages.BulleBillet ? TicketTip(rt, c, k, rnd > 0) : null;   // 29 nov. (soir) : plus de bulle
