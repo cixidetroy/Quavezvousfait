@@ -189,6 +189,241 @@ namespace BureauCarbone
                     FrPill(g, x0, y, x1 - x0, ph, 6, pave, Color.clear, 0);
                 }
         }
+
+        // ---- Bloc 4 : la journée. Un billet posé reste dans la cour et prend un tampon rouge rond « POUR Anvers » (la ville au bout
+        // de son tronçon), à la couleur de son trajet, avec un trait de cette couleur au bas du billet (le lien avec son tracé sur la
+        // carte). Un clic sur le tampon reprend le billet (et ceux qui le suivent dans le trajet : les passagers qui allaient plus loin
+        // reviennent au guichet). Pas encore posé : un tampon en pointillé « pose-moi sur la carte » (un clic prend le billet).
+
+        void CourStamp(RectTransform rt, Card c)
+        {
+            if (s.Phase != Phase.Day || Choosing) return;
+            var route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card == c));
+            const float d = 112;
+            float cx = TicketW * 0.66f, cy = TicketH * 0.5f;
+            var node = UIKit.Place(UIKit.Node(route != null ? "Tampon de " + c.Name : "Pose-moi " + c.Name, rt), cx - d / 2, cy - d / 2, d, d);
+            node.localEulerAngles = new Vector3(0, 0, -9);
+            var g = UIKit.Shape(node, "Tampon", 0, 0, d, d, new Rect(0, 0, d, d));
+            g.raycastTarget = false;
+            if (route == null)
+            {
+                var ink = new Color(0.36f, 0.27f, 0.2f, 0.75f);
+                const int dashes = 22;
+                for (int k = 0; k < dashes; k++)
+                {
+                    float a0 = k * Mathf.PI * 2 / dashes, a1 = a0 + Mathf.PI / dashes;
+                    g.Line(new Vector2(d / 2 + Mathf.Cos(a0) * (d / 2 - 3), d / 2 + Mathf.Sin(a0) * (d / 2 - 3)),
+                           new Vector2(d / 2 + Mathf.Cos(a1) * (d / 2 - 3), d / 2 + Mathf.Sin(a1) * (d / 2 - 3)), 3f, ink);
+                }
+                g.Disc(new Vector2(d / 2, d / 2), d / 2 - 7, new Color(1, 1, 1, 0.55f), Color.clear, 0);
+                var lab = UIKit.LabelAt(node, "pose-moi\nsur la carte", Title, 24, ink, 6, 0, d - 12, d, TextAnchor.MiddleCenter);
+                lab.lineSpacing = 0.8f;
+                lab.raycastTarget = false;
+                return;   // le clic passe au billet (il le prend)
+            }
+            int li = route.Legs.FindIndex(l => l.Card == c);
+            // un billet couvre parfois plusieurs tronçons à la suite : sa ville, c'est le bout du dernier
+            int last = li;
+            while (last + 1 < route.Legs.Count && route.Legs[last + 1].Card == c) last++;
+            string city = s.Era.NomVille(route.Legs[last].To);
+            var col = th.Route(route.Color);
+            g.Disc(new Vector2(d / 2, d / 2), d / 2 - 2, new Color(1, 1, 1, 0.82f), col, 4.5f);
+            g.Ring(new Vector2(d / 2, d / 2), d / 2 - 10, col, 2f);
+            UIKit.LabelAt(node, "POUR", Title, 22, col, 0, 16, d, 24, TextAnchor.MiddleCenter).raycastTarget = false;
+            var cl = UIKit.LabelAt(node, city, Title, city.Length > 8 ? 24 : 30, col, 8, 38, d - 16, 40, TextAnchor.MiddleCenter);
+            cl.raycastTarget = false;
+            // le trait de la couleur du trajet, au bas du billet
+            var bar = UIKit.Shape(rt, "Trait du trajet", 24, TicketH - 16, TicketW - 48, 8, new Rect(0, 0, TicketW - 48, 8));
+            bar.Box(0, 0, TicketW - 48, 8, col, Color.clear, 0);
+            bar.raycastTarget = false;
+            // un clic sur le tampon reprend le billet
+            UIKit.Stretch(UIKit.Rect(node, "Zone", Color.clear, true).rectTransform);
+            var hv = Hover.On(node);
+            hv.scale = 1.08f;
+            bool tail = last + 1 < route.Legs.Count;
+            hv.tip = Tip(node, tail ? "Reprendre ce billet (et ceux qui le suivent)" : "Reprendre ce billet", d / 2, -4, Ink, true).gameObject;
+            var rr = route; int from = li;
+            hv.onClick = () => { if (Playing && s.Routes.Contains(rr)) Apply(Sons.SiOk(RouteBuilder.Cut(s, rr, from), Son.Retirer)); };
+        }
+
+        // ---- Bloc 5 : faire monter les voyageurs. Les « + » du talon : une place libre (clic : le voyageur choisi monte ; sans
+        // voyageur choisi, la petite liste « Qui monte ? ») ; une place prise : le portrait du voyageur, au contour vert s'il arrive à
+        // sa ville, rouge si le véhicule ne va pas jusque-là (clic : il descend). On peut aussi glisser une fiche sur un billet de la
+        // cour, ou sur la carte (comme avant). Les règles de places restent celles du moteur (CheckPax, Board, Unboard).
+
+        readonly List<(Card card, RectTransform rt)> courTickets = new List<(Card, RectTransform)>();
+        static readonly Color CourVert = EraTheme.Hex("#3F8F3A"), CourRouge = EraTheme.Hex("#B8281F");
+
+        Route RouteOfCard(Card c) => s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card == c));
+
+        // Appelé à la fin du rendu de la main (journée, disposition C) : chaque « + » devient une place libre ou un portrait.
+        void CourSeatsFill()
+        {
+            if (!(Ill && Reglages.DispositionC) || s.Phase != Phase.Day || Choosing) return;
+            // bloc 6 : sous la cour, une consigne courte qui change selon l'étape
+            string consigne = s.Routes.Count == 0 ? "Pose d’abord un trajet : clique un billet, puis une ville"
+                : "Clique un + pour choisir qui monte, ou glisse une fiche sur un billet ou sur la carte";
+            var cl = UIKit.LabelAt(hand, consigne, Hand, 22, Ink, IlHand.x - 6, IlHand.yMax + 6, IlHand.width + 12, 56, TextAnchor.UpperCenter);
+            cl.raycastTarget = false;
+            cl.horizontalOverflow = HorizontalWrapMode.Wrap;
+            foreach (var (card, seat, node) in courSeats)
+            {
+                if (node == null) continue;
+                var r = RouteOfCard(card);
+                if (r == null)
+                {
+                    var hz = Hover.On(node);
+                    hz.tip = Tip(node, "Pose d’abord ce billet sur la carte", node.rect.width / 2, -4, Ink, true).gameObject;
+                    continue;
+                }
+                int li = r.Legs.FindIndex(l => l.Card == card);
+                // ceux qui roulent sur ce tronçon, autant de fois que leurs places (un groupe prend toutes les siennes)
+                var riders = r.Pax.Where(p => RouteBuilder.Stop(r, p) > li).SelectMany(p => Enumerable.Repeat(p, p.Places)).ToList();
+                float d = node.rect.width;
+                UIKit.Stretch(UIKit.Rect(node, "Zone", Color.clear, true).rectTransform);
+                var hv = Hover.On(node);
+                hv.scale = 1.15f;
+                var rr = r;
+                if (seat < riders.Count)
+                {
+                    var p = riders[seat];
+                    bool ok = RouteBuilder.Serves(r, p);
+                    var ring = UIKit.Shape(node, "Portrait", 0, 0, d, d, new Rect(0, 0, d, d));
+                    ring.Disc(new Vector2(d / 2, d / 2), d / 2, Color.white, ok ? CourVert : CourRouge, 3.5f);
+                    ring.raycastTarget = false;
+                    var face = Face(p);
+                    if (face != null)
+                    {
+                        float m = d - 7;
+                        var mask = UIKit.Stretch(UIKit.Node("Masque", node), 3.5f, 3.5f, 3.5f, 3.5f);
+                        var mg = mask.gameObject.AddComponent<ShapeGraphic>();
+                        mg.viewBox = new Rect(0, 0, m, m);
+                        mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
+                        mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                        MelissaArt.FaceIn(mask, face, m);
+                        foreach (var gr in mask.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
+                    }
+                    string why = ok ? p.Who + " · arrive à " + s.Era.NomVille(p.Ville) : p.Who + " · pas jusqu’à sa ville";
+                    hv.tip = Tip(node, why + " · cliquer pour descendre", d / 2, -4, ok ? CourVert : CourRouge, true).gameObject;
+                    var pp = p;
+                    hv.onClick = () => { if (Playing) Apply(Sons.SiOk(RouteBuilder.Unboard(s, rr, pp), Son.Retirer)); };
+                    continue;
+                }
+                // une place libre
+                string tip = "Place libre";
+                if (selPax != null)
+                {
+                    var k = RouteBuilder.CheckPax(s, selPax, r);
+                    tip = k.Ok ? selPax.Who + " monte ici" + (k.WrongCity ? " · pas jusqu’à sa ville" : "") : k.Why;
+                }
+                hv.tip = Tip(node, tip, d / 2, -4, Ink, true).gameObject;
+                var at = node;
+                hv.onClick = () =>
+                {
+                    if (!Playing) return;
+                    if (selPax != null && (s.Waiting.Contains(selPax) || s.Transfers.Contains(selPax))) { var t = selPax; selPax = null; Apply(BoardFront(t, rr)); }
+                    else QuiMonte(rr, at);
+                };
+            }
+        }
+
+        // La petite liste « Qui monte ? », à gauche du billet : les voyageurs du jour (portrait, nom, ville) ; ceux déjà dans un
+        // véhicule le disent ; ceux que ce véhicule n'amène pas jusqu'à leur ville sont en rouge. Un clic fait monter.
+        void QuiMonte(Route r, RectTransform from)
+        {
+            var people = CounterRow().Concat(s.Transfers).Concat(s.Routes.Where(x => x != r).SelectMany(x => x.Pax)).Distinct().ToList();
+            const float w = 340, rowH = 46, pad = 10;
+            float h = 44 + Mathf.Max(1, people.Count) * rowH + pad;
+            var c = new Vector3[4];
+            from.GetWorldCorners(c);
+            var local = (Vector2)hand.InverseTransformPoint(c[1]);
+            float top = Mathf.Clamp(hand.rect.yMax - local.y - 10, 100, SH - h - 20);
+            var root = UIKit.Stretch(UIKit.Node("Qui monte", hand));
+            // un clic ailleurs referme la liste
+            Pointer.On(UIKit.Rect(root, "Ailleurs", Color.clear, true).gameObject).Click = _ => RenderHand();
+            UIKit.Stretch(root.Find("Ailleurs") as RectTransform);
+            var box = UIKit.Place(UIKit.Node("Liste", root), IlHand.x - w - 12, top, w, h);
+            var g = UIKit.Shape(box, "Papier", 0, 0, w, h, new Rect(0, 0, w, h));
+            FrPill(g, 0, 0, w, h, 12, FrPaper, FrBrown, 2.2f);
+            var zone = UIKit.Rect(box, "Zone", Color.clear, true);
+            UIKit.Stretch(zone.rectTransform);
+            zone.transform.SetAsFirstSibling();
+            UIKit.LabelAt(box, "Qui monte ?", Title, 30, Ink, pad + 4, 4, w - 60, 38, TextAnchor.MiddleLeft).raycastTarget = false;
+            var x = UIKit.LabelAt(box, "×", Title, 34, Ink, w - 44, 2, 36, 38, TextAnchor.MiddleCenter);
+            Pointer.On(x.gameObject).Click = _ => RenderHand();
+            if (people.Count == 0) UIKit.LabelAt(box, "Personne au guichet.", Hand, 24, FrBrown, pad + 4, 44, w - 2 * pad, rowH, TextAnchor.MiddleLeft);
+            for (int i = 0; i < people.Count; i++)
+            {
+                var p = people[i];
+                float y = 44 + i * rowH;
+                var line = UIKit.Place(UIKit.Node("Choix " + p.Who, box), pad, y, w - 2 * pad, rowH - 4);
+                var lg = UIKit.Shape(line, "Fond", 0, 0, w - 2 * pad, rowH - 4, new Rect(0, 0, w - 2 * pad, rowH - 4));
+                lg.raycastTarget = false;
+                var face = Face(p);
+                float fd = rowH - 10;
+                if (face != null)
+                {
+                    var fm = UIKit.Place(UIKit.Node("Visage", line), 2, 3, fd, fd);
+                    var mg = fm.gameObject.AddComponent<ShapeGraphic>();
+                    mg.viewBox = new Rect(0, 0, fd, fd);
+                    mg.Circle(new Vector2(fd / 2, fd / 2), fd / 2, Color.white);
+                    fm.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                    MelissaArt.FaceIn(fm, face, fd);
+                    foreach (var gr in fm.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
+                }
+                var inRoute = s.Routes.FirstOrDefault(x2 => x2.Pax.Contains(p));
+                bool reaches = r.Cities().IndexOf(p.Ville) >= 1;
+                string note = inRoute != null ? " · déjà dans " + inRoute.Legs[0].Card.Name : "";
+                var lab = UIKit.LabelAt(line, p.Who + " → " + s.Era.NomVille(p.Ville) + note, Hand, 22, reaches ? Ink : CourRouge, fd + 10, 0, w - 2 * pad - fd - 12, rowH - 4, TextAnchor.MiddleLeft);
+                lab.raycastTarget = false;
+                lab.horizontalOverflow = HorizontalWrapMode.Wrap;
+                lab.resizeTextForBestFit = true; lab.resizeTextMinSize = 14; lab.resizeTextMaxSize = 22;
+                UIKit.Stretch(UIKit.Rect(line, "Zone", Color.clear, true).rectTransform);
+                var hv = Hover.On(line);
+                hv.scale = 1.02f;
+                hv.onEnter = () => lg.Box(0, 0, w - 2 * pad, rowH - 4, EraTheme.Hex("#F1E2C3"), Color.clear, 0);
+                hv.onExit = () => lg.Clear();
+                var pp = p; var ro = inRoute;
+                hv.onClick = () =>
+                {
+                    if (!Playing) return;
+                    if (ro != null) { var off = RouteBuilder.Unboard(s, ro, pp); if (!off.Ok) { Apply(off); return; } }
+                    Apply(BoardFront(pp, r));
+                };
+            }
+        }
+
+        // Pendant qu'on glisse une fiche : le billet de la cour sous la souris (posé), et son trajet.
+        Route CourTicketRouteUnder(Vector2 screen)
+        {
+            if (!(Ill && Reglages.DispositionC)) return null;
+            foreach (var (card, rt) in courTickets)
+            {
+                if (rt == null) continue;
+                var r = RouteOfCard(card);
+                if (r == null) continue;
+                var cam = rt.GetComponentInParent<Canvas>()?.worldCamera;
+                if (RectTransformUtility.RectangleContainsScreenPoint(rt, screen, cam)) return r;
+            }
+            return null;
+        }
+
+        // L'étiquette qui suit la fiche glissée : « lâche pour monter dans Diligence » ou « aucun véhicule n'y va ».
+        Text dragHint;
+        void DragHint(Route r, bool overMap)
+        {
+            if (!(Ill && Reglages.DispositionC) || ghost == null) return;
+            if (dragHint == null || dragHint.transform.parent != ghost)
+            {
+                dragHint = UIKit.LabelAt(ghost, "", Title, 26, Ink, 30, -10, 340, 34, TextAnchor.MiddleLeft);
+                dragHint.raycastTarget = false;
+                var o = dragHint.gameObject.AddComponent<Outline>();
+                o.effectColor = new Color(1, 0.97f, 0.9f, 0.95f);
+                o.effectDistance = new Vector2(2, -2);
+            }
+            dragHint.text = r != null ? "lâche pour monter dans " + r.Legs[0].Card.Name : overMap ? "aucun véhicule n’y va" : "";
+            dragHint.color = r != null ? CourVert : CourRouge;
+        }
     }
 
     // Une case du casier à droite : rangée (décalée de « rangee » pixels vers la droite), elle sort quand la souris est dessus, sur

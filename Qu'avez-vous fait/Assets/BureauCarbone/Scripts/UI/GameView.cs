@@ -1343,7 +1343,10 @@ namespace BureauCarbone
                 MoveGhost(e);
                 // 30 nov. (soir, Gabriel) : lâché sur un véhicule de la cour, il y monte aussi (GameView.Cour.cs)
                 Route hr = Ill ? CourRouteUnder(e.position) : null;
-                if (hr == null && map.ToSvg(e.position, out var q)) hr = MapView.NearestRoute(s, t, q, 40);
+                if (hr == null) hr = CourTicketRouteUnder(e.position);   // 30 nov. (soir, bloc 5) : lâché sur un billet de la cour
+                bool overMap = map.ToSvg(e.position, out var q);
+                if (hr == null && overMap) hr = MapView.NearestRoute(s, t, q, 40);
+                DragHint(hr, overMap);
                 if (hr != hold.HoverRoute) { hold.HoverRoute = hr; RenderMap(); if (Ill) RenderCour(); }
             };
             // vers un trajet ; 29 nov. (soir, bloc 3) : ou, en 1840 illustré, sur la pancarte « Revenez demain » ou « Oust »
@@ -1453,8 +1456,9 @@ namespace BureauCarbone
             UIKit.Clear(hand);
             if (s.Phase == Phase.End) return;
             ticketCour = Ill && Reglages.DispositionC;   // 30 nov. (soir) : les billets de la main sont ceux de la cour
-            courSeats.Clear();
+            courSeats.Clear(); courTickets.Clear();
             try { RenderHandInner(); } finally { ticketCour = false; }
+            CourSeatsFill();   // 30 nov. (soir, bloc 5) : les places du talon (GameView.DispositionC.cs)
         }
 
         void RenderHandInner()
@@ -1462,6 +1466,10 @@ namespace BureauCarbone
             if (Choosing && Ill) { IlComposeHand(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.)
             // 24 nov. : un ticket posé quitte la main (il revient si on le retire du trajet)
             var shown = s.Hand.Where(x => !s.CardUsed(x)).ToList();
+            // 30 nov. (soir, disposition C, bloc 4) : un billet posé reste dans la cour (avec son tampon) ; ceux d'un même trajet
+            // se suivent, dans l'ordre des tronçons ; puis les billets pas encore posés
+            if (ticketCour) shown = s.Routes.SelectMany(r => r.Legs.Select(l => l.Card)).Where(c => c != null && s.Hand.Contains(c)).Distinct()
+                .Concat(s.Hand.Where(x => !s.CardUsed(x))).ToList();
             int n = shown.Count;
             // 4 tickets tiennent en entier ; au-delà, ils rétrécissent pour rester empilés sans se chevaucher
             float gap = TicketStep - TicketH;
@@ -1473,15 +1481,16 @@ namespace BureauCarbone
             for (int i = 0; i < n; i++)
             {
                 var c = shown[i];
-                bool used = false, sel = selCard == c || armed == c;
+                bool used = ticketCour && s.CardUsed(c), sel = selCard == c || armed == c;
                 bool poor = c.Playable && !used && !c.Prepaid && s.FreeMoney < c.Cost;   // 30 nov. (soir) : payé le matin, il n'est jamais « trop cher »
                 float cy = HandY + i * (th2 + gap) + th2 / 2;
                 // 27 nov. (le voyageur d'abord) : le ticket dit ce qu'il ferait pour le voyageur choisi ; la raison de « pas
                 // assez d'argent » passe alors dans son étiquette
                 var offer = OfferOf(c);
-                var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, offer == null && (used || poor), offer != null ? null : used ? "sur un trajet" : poor ? "pas assez d’argent" : null);
+                var rt = Ticket(hand, c, cx - TicketW / 2, cy - TicketH / 2, TicketW, TicketH, offer == null && ((used && !ticketCour) || poor), offer != null ? null : used ? (ticketCour ? null : "sur un trajet") : poor ? "pas assez d’argent" : null);
                 rt.localScale = Vector3.one * k;
                 if (Ill) TicketFrame(rt, k, sel);   // 29 nov. (soir) : le ticket tenu a un cadre plus large et plus lumineux
+                if (ticketCour && c.Kind == CardKind.Transport) { CourStamp(rt, c); courTickets.Add((c, rt)); }   // 30 nov. (soir, bloc 4) : « POUR Anvers », ou « pose-moi »
                 // 29 nov. (bloc 5) : en 1840 illustré, « arrive mercredi » (vert) ou « … · en retard » (rouge), sinon rien
                 if (offer != null && Ill) ArrivalOnTicket(rt, c, offer);
                 else if (offer != null) TicketNote(rt, offer, selCard == null);
@@ -1512,7 +1521,7 @@ namespace BureauCarbone
                 var card = c;
                 // 29 nov. (Sophie : « trop restrictif ») : un clic soulève toujours le ticket, voyageur choisi ou non, et le joueur
                 // le pose où il veut ; l’étiquette « arrive … » et l’aperçu au survol disent seulement ce qu’il ferait pour ce voyageur
-                p.Click = _ => { if (UseArmedObject(card)) return; ClickCard(card); };
+                p.Click = _ => { if (used) return; if (UseArmedObject(card)) return; ClickCard(card); };   // (posé : c'est son tampon qui répond)
                 if (offer != null && offer.Ok)
                 {
                     hv.onEnter = () => PreviewOffer(card, offer);
