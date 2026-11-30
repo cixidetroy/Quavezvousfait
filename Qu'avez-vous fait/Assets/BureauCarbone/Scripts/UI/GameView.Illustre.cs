@@ -46,7 +46,8 @@ namespace BureauCarbone
         static readonly Rect IlMoney = new Rect(1277, 21, 144, 41), IlSoot = new Rect(1435, 21, 144, 41);   // x 79,8 % et 89,7 %, l 9 %
         static readonly Rect IlBenchSign40 = new Rect(24, 535, 277, 0), IlOustSign40 = new Rect(43, 651, 239, 0); // h : selon l'image
         static Rect IlBenchSign => MelissaArt.Moderne ? new Rect(21, 351, 288, 0) : IlBenchSign40;
-        static Rect IlOustSign => MelissaArt.Moderne ? new Rect(21, 464, 288, 0) : IlOustSign40;
+        // 30 nov. : avec la cour, la carte va jusqu'au bord gauche ; en 1960 et 2020 la pancarte se posait dessus : elle descend comme en 1840
+        static Rect IlOustSign => MelissaArt.Moderne && !Reglages.Cour ? new Rect(21, 464, 288, 0) : IlOustSign40;
         static readonly Rect IlDraw = new Rect(1357, 681, 192, 110);    // la pioche : x 84,8 %, y 75,7 %, l 12 %
         const float IlTicketGap = 5;                                    // 0,6 % entre deux tickets
         const float IlTicketFrame = 12;                                 // le cadre jaune dépasse de 12 px de chaque côté

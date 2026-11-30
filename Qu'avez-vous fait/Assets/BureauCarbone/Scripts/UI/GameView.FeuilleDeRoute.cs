@@ -263,11 +263,15 @@ namespace BureauCarbone
             float fy = bh - pad - foot + 26, fh = foot - 26;
             FrPill(g, pad, fy + 14, 760, fh - 28, 10, Color.clear, EraTheme.Hex("#B89A6A"), 1.6f);
             float lx = pad + 26, ly = fy + fh / 2;
-            foreach (var (name, col) in new[] { ("Route", FrRoute), ("Rail", FrRail), ("Eau", FrEau) })
+            // 30 nov. : les sortes de lignes de l'époque (1960 : l'air ; 2020 : l'espace, les galeries…), pas seulement route, rail, eau
+            var sortes = new[] { "road", "rail", "sea", "air", "tram", "space", "gallery" }.Where(t => s.Era.troncons.Any(e => e.type == t)).ToList();
+            float pas = sortes.Count <= 3 ? 130 : Mathf.Max(92, 390f / sortes.Count);
+            foreach (var t in sortes)
             {
-                FrPill(g, lx, ly - 10, 40, 20, 5, col, Ink, 1.2f);
-                UIKit.LabelAt(panel, name, fell, 22, Ink, lx + 48, ly - 16, 80, 32, TextAnchor.MiddleLeft).raycastTarget = false;
-                lx += 130;
+                string name = t == "sea" ? "Eau" : Cap(TypeNames.Nom(t));
+                FrPill(g, lx, ly - 10, sortes.Count <= 3 ? 40 : 26, 20, 5, FrTypeColor(t), Ink, 1.2f);
+                UIKit.LabelAt(panel, name, fell, sortes.Count <= 3 ? 22 : 18, Ink, lx + (sortes.Count <= 3 ? 48 : 32), ly - 16, pas - 30, 32, TextAnchor.MiddleLeft).raycastTarget = false;
+                lx += pas;
             }
             g.Polyline(new List<Vector2> { new Vector2(lx, ly - 16), new Vector2(lx, ly + 18) }, 2f, Navy, 4, 3);
             g.Polygon(new List<Vector2> { new Vector2(lx, ly - 18), new Vector2(lx + 18, ly - 11), new Vector2(lx, ly - 4) }, Navy);
