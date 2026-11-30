@@ -79,20 +79,24 @@ namespace BureauCarbone
                 e.horizontalOverflow = HorizontalWrapMode.Wrap;
                 return;
             }
-            const float gap = 12;
-            int rows = (routes.Count + 1) / 2;
-            float cw = (r0.width - 2 * pad - gap) / 2;
-            float ch = Mathf.Min(180, (r0.height - top - pad - gap * (rows - 1)) / rows);
-            for (int i = 0; i < routes.Count; i++)
+            // 30 nov. (soir, Gabriel : « moins de place, une seule colonne ») : les véhicules l'un sous l'autre, en cartes basses
+            const float gap = 8;
+            float cw = r0.width - 2 * pad, y = top;
+            foreach (var r in routes)
             {
-                float x = pad + (i % 2) * (cw + gap), y = top + (i / 2) * (ch + gap);
-                CourVehicle(root, routes[i], x, y, cw, ch, joinable != null && joinable.Contains(routes[i]));
+                if (y > r0.height - pad - 40) break;   // plus de place : les suivants restent sur la carte
+                y += CourVehicle(root, r, pad, y, cw, joinable != null && joinable.Contains(r)) + gap;
             }
         }
 
-        // Un véhicule de la cour : son emplacement en pointillés, la carte du véhicule dedans.
-        void CourVehicle(RectTransform parent, Route r, float x, float y, float w, float h, bool joinable)
+        // Un véhicule de la cour, en carte basse (30 nov. soir) : en haut, son nom et son chemin sur une ligne, son petit dessin à
+        // droite ; dessous, ses places à gauche et une ligne par passager à côté. Rend sa hauteur.
+        float CourVehicle(RectTransform parent, Route r, float x, float y, float w, bool joinable)
         {
+            const float pad = 10, top = 36, lineH = 18, seat = 30;
+            var pax = r.Pax.ToList();
+            int lines = Mathf.Clamp(pax.Count, 1, 3);
+            float h = top + Mathf.Max(seat, lines * lineH) + 8;
             var box = UIKit.Place(UIKit.Node("Véhicule de la cour " + r.Id, parent), x, y, w, h);
             courCartes[r] = box;
             // un voyageur glissé au-dessus : un cadre doré (il montera si on le lâche)
@@ -106,10 +110,10 @@ namespace BureauCarbone
             var g = UIKit.Shape(box, "Emplacement", 0, 0, w, h, new Rect(0, 0, w, h));
             RoundBox(g, 1, 1, w - 2, h - 2, 6, LetterPaper, 2);
             g.raycastTarget = true;
-            // un trait de la couleur du trajet en haut, pour le retrouver sur la carte
+            // un trait de la couleur du trajet à gauche, pour le retrouver sur la carte
             var col = th != null && th.RouteColors != null && th.RouteColors.Length > 0 ? th.Route(r.Color) : CourBord;
-            UIKit.Place(UIKit.Rect(box, "Couleur du trajet", col).rectTransform, 2, 2, w - 4, 6);
-            const float pad = 10;
+            UIKit.Place(UIKit.Rect(box, "Couleur du trajet", col).rectTransform, 2, 2, 6, h - 4);
+            float left = pad + 6;
             var font = FontLib.Get(FontLib.Inter);
             var cards = r.Legs.Select(l => l.Card).Where(c => c != null).Distinct().ToList();
             // le petit dessin du premier véhicule, en haut à droite
@@ -117,27 +121,29 @@ namespace BureauCarbone
             float artW = 0;
             if (art != null)
             {
-                const float ah = 36;
-                artW = Mathf.Min(70, ah * art.Src.width / art.Src.height);
-                var img = MelissaArt.Image(box, art, w - pad - artW, 12, artW, ah, "Dessin");
+                const float ah = 28;
+                artW = Mathf.Min(56, ah * art.Src.width / art.Src.height);
+                var img = MelissaArt.Image(box, art, w - pad - artW, 5, artW, ah, "Dessin");
                 img.raycastTarget = false;
             }
-            var name = UIKit.LabelAt(box, string.Join(" + ", cards.Select(c => c.Name)), Title, 26, LetterInk, pad, 8, w - 2 * pad - artW - 4, 32, TextAnchor.MiddleLeft);
-            Shrink(name, 16);
+            // le nom et le chemin, sur la même ligne
+            string title = string.Join(" + ", cards.Select(c => c.Name));
+            float nameW = Mathf.Min(UIKit.TextWidth(title, Title, 24, FontStyle.Normal) + 6, (w - left - pad - artW) * 0.5f);
+            var name = UIKit.LabelAt(box, title, Title, 24, LetterInk, left, 3, nameW, 30, TextAnchor.MiddleLeft);
+            Shrink(name, 14);
             string path = string.Join(" → ", r.Cities().Select(c => s.Era.NomVille(c)));
-            var pl = UIKit.LabelAt(box, path, Hand, 20, EraTheme.Hex("#1F5FA8"), pad, 38, w - 2 * pad, 24, TextAnchor.MiddleLeft, HandStyle);
+            var pl = UIKit.LabelAt(box, path, Hand, 20, EraTheme.Hex("#1F5FA8"), left + nameW + 8, 5, w - left - nameW - 8 - pad - artW - 4, 28, TextAnchor.MiddleLeft, HandStyle);
             Shrink(pl, 13);
 
             // les places du premier tronçon
-            const float seat = 30;
-            float sy = 66;
+            float sy = top;
             int cap = r.Legs[0].Seats;
             // une place par siège occupé (une famille en prend plusieurs)
             var seated = r.Pax.SelectMany(p => Enumerable.Repeat(p, Mathf.Max(1, p.Places))).ToList();
-            int maxSeats = Mathf.Max(1, Mathf.FloorToInt((w - 2 * pad - 34 + 6) / (seat + 6)));   // la place du « +n » à la fin
+            int maxSeats = Mathf.Min(6, Mathf.Max(1, cap));   // au-delà de 6 : « +n »
             for (int k = 0; k < cap && k < maxSeats; k++)
             {
-                var one = UIKit.Place(UIKit.Node("Place " + (k + 1), box), pad + k * (seat + 6), sy, seat, seat);
+                var one = UIKit.Place(UIKit.Node("Place " + (k + 1), box), left + k * (seat + 6), sy, seat, seat);
                 var sg = UIKit.Stretch(UIKit.Node("Rond", one)).gameObject.AddComponent<ShapeGraphic>();
                 sg.viewBox = new Rect(0, 0, seat, seat);
                 var c = new Vector2(seat / 2, seat / 2);
@@ -178,12 +184,13 @@ namespace BureauCarbone
                 var route = r;
                 Pointer.On(one.gameObject).Click = _ => { ClickSeat(route, null); };
             }
-            if (cap > maxSeats) UIKit.LabelAt(box, "+" + (cap - maxSeats), font, 14, Ink, pad + maxSeats * (seat + 6), sy, 34, seat, TextAnchor.MiddleLeft, FontStyle.Bold);
+            float seatsEnd = left + maxSeats * (seat + 6);
+            if (cap > maxSeats) { UIKit.LabelAt(box, "+" + (cap - maxSeats), font, 14, Ink, seatsEnd, sy, 30, seat, TextAnchor.MiddleLeft, FontStyle.Bold); seatsEnd += 30; }
 
-            // une ligne par passager (autant qu'il en tient)
-            float ly = sy + seat + 6;
-            int fit = Mathf.Max(0, Mathf.FloorToInt((h - ly - 6) / 20));
-            var pax = r.Pax.ToList();
+            // une ligne par passager, à droite des places (trois au plus)
+            float lx = seatsEnd + 6, lw = w - lx - pad;
+            float ly = sy + (Mathf.Max(seat, lines * lineH) - lines * lineH) / 2;
+            int fit = lines;
             for (int i = 0; i < pax.Count && i < fit; i++)
             {
                 var p = pax[i];
@@ -202,12 +209,12 @@ namespace BureauCarbone
                         ink = ok ? StatAmeliore : DueRed;
                     }
                 }
-                var l = UIKit.LabelAt(box, text, font, 14, ink, pad, ly, w - 2 * pad, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
+                var l = UIKit.LabelAt(box, text, font, 14, ink, lx, ly, lw, lineH, TextAnchor.MiddleLeft, FontStyle.Bold);
                 Shrink(l, 10);   // 30 nov. (soir, Gabriel) : un nom trop long rétrécit, sans déborder de la carte
-                ly += 20;
+                ly += lineH;
             }
-            if (pax.Count == 0 && fit > 0)
-                UIKit.LabelAt(box, "personne à bord", Hand, 18, new Color(Ink.r, Ink.g, Ink.b, 0.55f), pad, ly, w - 2 * pad, 20, TextAnchor.MiddleLeft, HandStyle);
+            if (pax.Count == 0)
+                UIKit.LabelAt(box, "personne à bord", Hand, 18, new Color(Ink.r, Ink.g, Ink.b, 0.55f), lx, sy, lw, seat, TextAnchor.MiddleLeft, HandStyle);
 
             // survol : il se soulève un peu ; clic : sa fiche s'ouvre sur la carte
             var hv = Hover.On(box);
@@ -215,6 +222,7 @@ namespace BureauCarbone
             hv.scale = 1.02f;
             var rr = r;
             hv.onClick = () => { if (Playing && s.Routes.Contains(rr)) OpenTripCard(rr); };
+            return h;
         }
     }
 }
