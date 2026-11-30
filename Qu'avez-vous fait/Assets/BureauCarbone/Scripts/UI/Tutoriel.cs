@@ -17,10 +17,17 @@ namespace BureauCarbone
         public const string B5 = "Cliquez sur un transport, puis sur un trajet pour le mettre sur la carte.";
         public const string B14 = "Cliquez sur le voyageur pour le faire monter.";   // (30 nov. : la suite de la bulle 5, une fois le trajet posé)
         public const string B6 = "Cliquez sur le calendrier pour voir toute la semaine d’un coup d’œil.";
-        public const string B7 = "Vous pouvez aussi faire patienter un voyageur, ou le renvoyer : cliquez sur sa fiche, puis sur une pancarte.";
-        public const string B7Demain = "« Revenez demain » : le voyageur patiente jusqu’à demain.";
+        // 30 nov. (Sophie) : plus de « Revenez demain » ; un client qu'on ne veut pas aider, et « Oust » obligatoire
+        public const string B7 = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche, puis sur « Oust ».";
         public const string B7Oust = "« Oust » : vous le renvoyez, il ne reviendra pas.";
         public const string B8 = "Quand tout vous convient, fermez l’agence ici.";
+        public const string B8Reste = "Eux n’ont pas pu partir aujourd’hui : ils reviendront demain.";
+        // le voleur du tutoriel (il n'existe que dans le tutoriel, le premier jour de 1840)
+        public const string VoleurNom = "Anatole Ferrand";
+        public const string VoleurVille = "lon";   // il veut fuir à Londres
+        public const string VoleurLettre = "Un billet pour Londres, tout de suite. Ne posez pas de questions : la vitrine du bijoutier de la place s’est ouverte toute seule, et j’ai les poches pleines. Je paierai bien.";
+        public const string VoleurRefus = "Il repart en vous maudissant. Une heure plus tard, les gendarmes passent demander s’il est venu.";
+        public const string VoleurParti = "Il a filé à Londres avec les bijoux. Le bijoutier ne vous le pardonnera pas.";
         // les bulles de première fois
         public const string B9 = "Ce billet fume : il salit votre agence. Chaque Suie vous imposera, le matin, un billet tiré au hasard.";
         public const string B10 = "Voici la Suie d’hier : ces billets vous sont imposés aujourd’hui.";
@@ -41,7 +48,7 @@ namespace BureauCarbone
         public const string Resume =
             "<b>Le matin</b> : regardez qui va venir, puis choisissez les billets que vous mettrez en vente. Ouvrez le guichet quand votre choix est fait.\n\n" +
             "<b>La journée</b> : cliquez sur la fiche d’un voyageur, puis sur un billet, puis sur sa ville sur la carte : le trajet est posé et il y monte. Le calendrier montre toute la semaine.\n\n" +
-            "<b>« Revenez demain »</b> fait patienter un voyageur, <b>« Oust »</b> le renvoie.\n\n" +
+            "Un voyageur qui n’est pas parti le soir revient le lendemain. <b>« Oust »</b> renvoie quelqu’un pour de bon.\n\n" +
             "<b>« Finir la journée »</b> ferme l’agence : la nuit, les voyageurs avancent et ceux qui arrivent vous paient.\n\n" +
             "<b>La Suie</b> : les billets qui fument salissent l’agence. Chaque Suie vous impose, le matin, un billet tiré au hasard.\n\n" +
             "<b>Le soir</b>, gardez un billet parmi trois, ou passez. <b>Le lundi</b>, achetez un objet ou une nouvelle ligne. <b>Le vendredi</b>, la boutique.";
@@ -81,7 +88,7 @@ namespace BureauCarbone
             // jamais pendant les tests en batch (sauf la sonde des captures, TutoInTests)
             bool on = (!Application.isBatchMode || TutoInTests) && !Instant && Ill && s != null && s.Era.id == "1840" && TutoEnabled;
             tutoGame = on ? s : null;
-            tutoMorningLater = false; tutoAfterMorning = false;
+            tutoMorningLater = false; tutoAfterMorning = false; tutoThief = null;
             tutoStep = on ? 1 : -1;
         }
 
@@ -89,6 +96,7 @@ namespace BureauCarbone
         public int TutoBubble => tutoShown;
         public void TutoForceNext() { if (tutoShown <= 0) return; if (TutoMain(tutoShown)) tutoStep = TutoNext(tutoShown); else tutoSeen.Add(tutoShown); TutoClear(); }
         public static bool TutoInTests;
+        public void TutoJumpForTest(int step) { tutoStep = step; TutoClear(); }
         public void TutoRestartForTest() { TutoEnabled = true; TutoBegin(); }
 
         // l'ordre des bulles du premier jour : … 5 (poser un trajet), 14 (faire monter le voyageur), 6 …
@@ -137,8 +145,8 @@ namespace BureauCarbone
 
             if (tutoStep >= 2 && tutoStep <= 4 && s.Phase == Phase.Day && !Choosing && TutoCalm) { tutoMorningLater = true; tutoStep = 5; }
             if (tutoStep == 9 && tutoMorningLater && Choosing && TutoCalm) { tutoMorningLater = false; tutoAfterMorning = true; tutoStep = 2; }
-            if (tutoStep == 7 && s.Phase == Phase.Day && !Choosing && TutoCalm && s.Waiting.Count(t => !t.OnBench) == 0) tutoStep = 8;   // personne à faire patienter
             int next = -1;
+            if (tutoStep == 7 && tutoThief == null && TutoReady(7)) { TutoAddThief(); RenderAll(); return; }   // sa fiche arrive, la bulle à l'image suivante
             if (TutoMain(tutoStep) && TutoReady(tutoStep)) next = tutoStep;
             else foreach (int k in new[] { 12, 10, 9, 11, 13 }) if (!tutoSeen.Contains(k) && (tutoStep == 1 ? false : true) && TutoReady(k)) { next = k; break; }
             if (next > 0) TutoShow(next);
@@ -179,7 +187,7 @@ namespace BureauCarbone
                 case 4: return !Choosing;
                 case 5: return s.Routes.Count > 0;                       // un trajet posé
                 case 14: return s.Routes.Any(r => r.Pax.Count > 0);      // un voyageur monté
-                case 7: return s.Waiting.Count != tutoWaiting || s.Bench.Count() != tutoBench;
+                case 7: return tutoThief != null && !s.Waiting.Contains(tutoThief);   // le voleur renvoyé (ou parti)
                 case 8: return s.Phase != Phase.Day;
                 case 11: return tutoClicked || s.Phase != Phase.Evening;
                 case 12: return tutoClicked || s.Phase != Phase.Monday;
@@ -199,7 +207,7 @@ namespace BureauCarbone
                 case 4: return TutoFind("Ouvrir le guichet") ?? IlEndButton;
                 case 5: return Union(IlMap, IlHand, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 6: return IlWeeks;
-                case 7: { var sg = TutoFind("Revenez demain", "Oust"); var sl = TutoFind("Bordereau de "); return sg.HasValue && sl.HasValue ? Union(sg.Value, sl.Value) : sg; }   // les fiches aussi : on choisit d'abord le voyageur
+                case 7: return TutoFind("Oust");
                 case 8: return Union(IlCup, IlEndButton);
                 case 14: return Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 9: return IlSoot;
@@ -229,7 +237,13 @@ namespace BureauCarbone
             var l = new List<Rect>();
             if (k == 7 || k == 14)
             {
-                if (k == 7) foreach (var nm in new[] { "Revenez demain", "Oust" }) { var r = TutoFind(nm); if (r.HasValue) l.Add(r.Value); }
+                if (k == 7)
+                {
+                    // seulement « Oust » et la fiche du voleur (sa fiche, tant qu'il n'est pas choisi)
+                    var o = TutoFind("Oust"); if (o.HasValue) l.Add(o.Value);
+                    if (tutoThief != null && selPax != tutoThief) { var f = TutoFind("Bordereau de " + tutoThief.Who); if (f.HasValue) l.Add(f.Value); }
+                    return l.Count > 0 ? l : (target.HasValue ? new List<Rect> { target.Value } : l);
+                }
                 foreach (var r in s.Routes)
                 {
                     if (selPax != null) { var fit = RouteBuilder.CheckPax(s, selPax, r); if (fit == null || !fit.Ok || fit.WrongCity) continue; }
@@ -241,6 +255,21 @@ namespace BureauCarbone
             }
             if (target.HasValue) l.Add(target.Value);
             return l;
+        }
+
+        // Le voleur du tutoriel : un client qu'on ne veut pas aider (bulle 7). Il n'existe que dans le tutoriel.
+        Traveler tutoThief;
+        void TutoAddThief()
+        {
+            var ville = s.Era.Ville(TutoTextes.VoleurVille) != null ? TutoTextes.VoleurVille : s.Era.villes.First(v => v.cle != "bru").cle;
+            var c = new CasData
+            {
+                cle = "tuto_voleur", id = "T0", qui = TutoTextes.VoleurNom, ville = ville, places = 1, fenetre = 2, prime = 0, billet = 0,
+                replique = TutoTextes.VoleurLettre, texteRefus = TutoTextes.VoleurRefus, texteOk = TutoTextes.VoleurParti, texteKo = TutoTextes.VoleurParti, visage = "m",
+            };
+            tutoThief = new Traveler { Uid = s.NextUid(), Cas = c, Prime = 0, Arrived = s.Day, Delai = c.Echeance(s.Day) };
+            s.Waiting.Add(tutoThief);
+            s.AssignFace(tutoThief);
         }
 
         static Rect Union(params Rect[] rs)
@@ -333,8 +362,33 @@ namespace BureauCarbone
             }
             Rect hole = holes.Count > 0 ? Union(holes.ToArray()) : new Rect(SW / 2, SH / 2, 0, 0);
             // bulle 7 : une flèche animée et un petit mot à côté de chaque pancarte
+            // bulle 8 : un petit mot au-dessus des voyageurs restés au guichet (ils reviendront demain)
+            if (k == 8)
+            {
+                Rect? rest = null;
+                foreach (var t in s.Waiting.Where(t => !t.OnBench && t.Delai >= s.NextOpenDay(s.Day)))
+                {
+                    var f = TutoFind("Bordereau de " + t.Who);
+                    if (f.HasValue) rest = rest.HasValue ? Union(rest.Value, f.Value) : f.Value;
+                }
+                if (rest.HasValue)
+                {
+                    float nw = 330;
+                    var probe = UIKit.LabelAt(tutoLayer, TutoTextes.B8Reste, Hand, 25, LetterInk, 0, 0, nw - 28, 300, TextAnchor.UpperLeft);
+                    float nh = UIKit.FitHeight(probe, nw - 28) + 20;
+                    Object.Destroy(probe.gameObject);
+                    var note = UIKit.Place(UIKit.Node("Mot des voyageurs restés", tutoLayer), Mathf.Clamp(rest.Value.center.x - nw / 2, 10, SW - nw - 10), Mathf.Max(10, rest.Value.yMin - nh - 120), nw, nh);
+                    note.localEulerAngles = new Vector3(0, 0, -1.5f);
+                    UIKit.Stretch(UIKit.Rect(note, "Ombre", new Color(0, 0, 0, 0.25f)).rectTransform, 3, 5, -3, -5);
+                    UIKit.Stretch(UIKit.Rect(note, "Papier", LetterPaper).rectTransform);
+                    UIKit.LabelAt(note, TutoTextes.B8Reste, Hand, 25, LetterInk, 14, 10, nw - 28, nh - 20, TextAnchor.MiddleLeft).raycastTarget = false;
+                    var ar0 = UIKit.Shape(tutoLayer, "Flèche", rest.Value.center.x - 18, Mathf.Max(10, rest.Value.yMin - 110), 36, 60, new Rect(0, 0, 36, 60));
+                    ar0.Polygon(new[] { new Vector2(18, 60), new Vector2(0, 38), new Vector2(10, 38), new Vector2(10, 0), new Vector2(26, 0), new Vector2(26, 38), new Vector2(36, 38) }, EraTheme.Hex("#A84432"));
+                    ar0.raycastTarget = false;
+                }
+            }
             if (k == 7)
-                foreach (var (nm, mot) in new[] { ("Revenez demain", TutoTextes.B7Demain), ("Oust", TutoTextes.B7Oust) })
+                foreach (var (nm, mot) in new[] { ("Oust", TutoTextes.B7Oust) })
                 {
                     var r = TutoFind(nm); if (!r.HasValue) continue;
                     var ar = UIKit.Shape(tutoLayer, "Flèche", r.Value.xMax + 18, r.Value.center.y - 18, 60, 36, new Rect(0, 0, 60, 36));

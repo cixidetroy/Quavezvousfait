@@ -618,6 +618,8 @@ namespace BureauCarbone
             var target = reading ? (Reading ?? sel) : sel;
             bool on = target != null && s.Phase == Phase.Day;
             var parent = reading ? litLayer : room;
+            // 30 nov. (Sophie : « on enlève le bouton revenez demain ») : qui n'est pas parti revient le lendemain (Reglages.PancarteDemain)
+            if (Reglages.PancarteDemain)
             IlSign("Revenez demain", "interface/panneaux/pancarte_demain", IlBenchSign, on && WaitingRoom.CanBench(s, target, out _),
                 () => SignBench(target), on ? BenchTip(target) : null, parent);
             IlSign("Oust", "interface/panneaux/pancarte_oust", IlOustSign, on,
