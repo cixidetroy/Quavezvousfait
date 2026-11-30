@@ -33,10 +33,12 @@ namespace BureauCarbone
         static readonly Rect IlPanel = new Rect(14, 404, 222, 224);     // (l'ancien panneau sous la fenêtre : plus affiché)
         static readonly Rect IlWindowAvant40 = new Rect(29, 92, 286, 363);     // la fenêtre : 1,8–19,7 % ; 10,2–50,6 %
         // disposition C : 214 px de large (la largeur de la maquette), à ses proportions
-        static Rect IlWindow40 => Reglages.DispositionC ? new Rect(21, 92, 214, 363 * 214f / 286) : IlWindowAvant40;
+        // (30 nov. soir, Sophie : « la fenêtre à gauche est trop petite ») : à sa taille d'origine, centrée sur la colonne de gauche ;
+        // les bords de son cadre passent sous le bord de l'écran et derrière le cadre de la carte
+        static Rect IlWindow40 => Reglages.DispositionC ? new Rect(128 - 143, 92, 286, 363) : IlWindowAvant40;
         // 30 nov. (Sophie, 1960 : « la fenêtre est trop basse, et les panneaux aussi ») : la vitrine juste sous le ruban (y 150 en
         // 1920 × 1080), x 25–370, à ses proportions ; les pancartes dessous, 15 px d'écart, même largeur, au-dessus de la bande orange
-        static Rect IlWindow60 => Reglages.DispositionC ? new Rect(21, 125, 214, 213 * 214f / 288) : new Rect(21, 125, 288, 213);
+        static Rect IlWindow60 => Reglages.DispositionC ? new Rect(128 - 144, 125, 288, 213) : new Rect(21, 125, 288, 213);
         static Rect IlWindow => MelissaArt.Moderne ? IlWindow60 : IlWindow40;
         static Rect IlWall0 => new Rect(325 - (Reglages.DispositionC ? IlDecalageC : 0), 635, 957, 175);    // le mur du hall : 20,3–80,1 % ; 70,6–90 %
         // 30 nov. (soir, Gabriel : « le fond bugue depuis que la carte est à gauche ») : le mur du hall suit la carte (le haut crème

@@ -355,8 +355,15 @@ namespace BureauCarbone.Tests
             // le véhicule roule jusqu'à sa place, le voyageur monte (animations en temps réel)
             for (float t1 = Time.unscaledTime; Time.unscaledTime - t1 < 2f || v.Busy;) yield return null;
             Assert.IsNotNull(v.FindByName("Véhicule du trajet " + s.Routes[0].Id), "le véhicule est sur son trajet");
-            // un clic sur le véhicule : il est déjà à bord, rien ne change
             yield return Click(GameView.ScreenCenter(v.FindByName("Véhicule du trajet " + s.Routes[0].Id)));
+            if (Reglages.DispositionC)
+            {
+                // 30 nov. (soir, Sophie : « un trajet sur la carte : cliquer pour l'enlever ») : sans voyageur choisi, le clic enlève
+                Assert.AreEqual(0, s.Routes.Count, "un clic sur le véhicule : le trajet est retiré");
+            }
+            else
+            {
+            // un clic sur le véhicule : il est déjà à bord, rien ne change
             Assert.IsTrue(s.Routes[0].Pax.Contains(t), "un clic sur le véhicule : le voyageur reste à bord");
             while (v.Busy) yield return null;
             Move(mouse.position, new Vector2(20, 20));   // la souris loin du véhicule (pas d'étiquette)
@@ -367,6 +374,7 @@ namespace BureauCarbone.Tests
             // 2. on retire le trajet (clic droit sur son véhicule : le ticket revient dans la main), puis un clic sur le ticket
             yield return RightClick(v.MapToScreen(VehicleSpot(s, s.Routes[0])));
             Assert.AreEqual(0, s.Routes.Count, "clic droit sur le véhicule : le trajet est retiré");
+            }
             Assert.IsTrue(s.Waiting.Contains(t), "le voyageur revient au comptoir");
             WaitingRoom.Call(s, t);
             v.ClickPerson(t); v.CloseTheLetter();   // 29 nov. (soir) : un voyageur n'est choisi qu'au clic
@@ -382,7 +390,8 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(s.Routes[0].Pax.Contains(t), "posé, et le voyageur choisi monté");
             yield return null;
             yield return Click(GameView.ScreenCenter(v.FindByName("Véhicule du trajet " + s.Routes[0].Id)));
-            Assert.IsTrue(s.Routes[0].Pax.Contains(t));
+            if (Reglages.DispositionC) Assert.AreEqual(0, s.Routes.Count, "30 nov. (soir) : le clic enlève le trajet");
+            else Assert.IsTrue(s.Routes[0].Pax.Contains(t));
             while (v.Busy) yield return null;
         }
 

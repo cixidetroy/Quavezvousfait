@@ -15,8 +15,11 @@ namespace BureauCarbone
         public const string B4 = "Quand votre choix est fait, ouvrez le guichet ici.";
         // (le geste réel du jeu : on choisit le voyageur, on soulève un billet, on clique sa ville ; il monte tout seul)
         // 30 nov. (Sophie : « le mode d'emploi est encore bizarre ») : les gestes de l'écran de Gabriel (tiroir des billets, cour)
-        public const string B5 = "Vos billets sont rangés au bord droit. Cliquez sur un billet, puis sur une ville de la carte : le véhicule part de Bruxelles.";
-        public const string B14 = "Le véhicule attend dans la cour. Cliquez sur la fiche d’un voyageur, puis sur une place dorée du véhicule pour le faire monter.";   // (30 nov. : la suite de la bulle 5, une fois le trajet posé)
+        // 30 nov. (soir, Sophie : « on a juste besoin de « cliquez sur un ticket » ») ; la suite s'affiche une fois le ticket pris
+        public const string B5 = "Cliquez sur un ticket.";
+        public const string B5Suite = "Cliquez maintenant sur une ville de la carte.";
+        // 30 nov. (soir, Sophie : « fais plutôt cliquer sur un + du trajet, avec une flèche »)
+        public const string B14 = "Cliquez sur un + du véhicule pour choisir qui monte.";   // (30 nov. : la suite de la bulle 5, une fois le trajet posé)
         public const string B6 = "Cliquez sur le calendrier pour voir toute la semaine d’un coup d’œil.";
         // 30 nov. (Sophie) : plus de « Revenez demain » ; un client qu'on ne veut pas aider, et « Oust » obligatoire
         public const string B7 = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche, puis sur « Oust ».";
@@ -81,6 +84,7 @@ namespace BureauCarbone
         int tutoWaiting = -1, tutoBench = -1, tutoLetters, tutoHand;
         Traveler tutoSel;
         bool tutoForcedCasier, tutoForcedMain;
+        bool tuto5Sel;   // bulle 5 : un ticket est pris (la lettre dit alors de cliquer une ville)
         // le casier et les tickets sont bien sortis (les tiroirs de Gabriel), pour que la bulle les entoure à leur place
         bool CasierSorti => !(Ill && Reglages.CasierTiroir) || (casierEtat.ouvert && Mathf.Abs(casierEtat.x) < 4);
         bool MainSortie => !TiroirActif || (tiroirOuvert && rails.All(r => Mathf.Abs(r.x) < 4));   // le tutoriel a sorti le casier ou les tickets (il les rend à la souris ensuite)   // le voyageur choisi quand la bulle a été dessinée (bulles 7 et 14 : le voile suit le voyageur cliqué)
@@ -108,7 +112,8 @@ namespace BureauCarbone
 
         // l'ordre des bulles du premier jour : … 5 (poser un trajet), 14 (faire monter le voyageur), 6 …
         static bool TutoMain(int k) => (k >= 1 && k <= 8) || k == 14;
-        int TutoNext(int k) => k == 4 && tutoAfterMorning ? 9 : k == 5 ? 14 : k == 14 ? 6 : k + 1;
+        // 30 nov. (soir, Sophie : « le « cliquer sur le calendrier » ne marche pas, enlève-le ») : après la 14, la 7 (plus de 6)
+        int TutoNext(int k) => k == 4 && tutoAfterMorning ? 9 : k == 5 ? 14 : k == 14 ? 7 : k + 1;
 
         bool TutoLive => tutoGame != null && tutoGame == s && !Instant;
 
@@ -138,6 +143,9 @@ namespace BureauCarbone
                 var cg = tutoHalo.GetComponent<CanvasGroup>(); if (cg != null) cg.alpha = a;
             }
             if (tutoLayer != null) tutoLayer.SetAsLastSibling();
+            // 30 nov. (soir) : bulle 5, un ticket pris ou reposé : la lettre change (« cliquez sur une ville »)
+            bool sel5 = selCard != null || armed != null;
+            if (sel5 != tuto5Sel) { tuto5Sel = sel5; if (tutoShown == 5) TutoClear(); }
             // 30 nov. (les tiroirs de Gabriel) : le tutoriel sort lui-même le casier et les tickets qu'il montre
             int k0 = tutoShown > 0 ? tutoShown : tutoStep;   // la bulle montrée, ou celle qui va venir
             bool wantCasier = (k0 == 3 || tutoShown == 10) && Choosing, wantMain = (k0 == 5 || k0 == 14 || tutoShown == 10) && s.Phase == Phase.Day;
@@ -217,13 +225,13 @@ namespace BureauCarbone
             {
                 case 1: return null;
                 case 2: return TutoFind("Bordereau de ") ?? new Rect(IlCounter.x, SH - 200, IlCounter.width, 190);
-                case 3: return TutoFind("Casier à billets");
+                case 3: return Ill && Reglages.DispositionC ? new Rect(SW - ilLisiereC, CasierHaut, ilLisiereC, CasierBas - CasierHaut) : TutoFind("Casier à billets");
                 case 4: return TutoFind("Ouvrir le guichet") ?? IlEndButton;
                 case 5: return Union(IlMap, IlHand, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 6: return IlWeeks;
                 case 7: return TutoFind("Oust");
                 case 8: return Union(IlCup, IlEndButton);
-                case 14: return Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
+                case 14: return (Ill && Reglages.DispositionC ? TutoFreeSeat() : null) ?? Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 9: { var sm = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0)); return (sm != null ? TutoFind("Véhicule du trajet " + sm.Id) : null) ?? IlSoot; }   // le véhicule qui fume (la Suie en haut n'apparaît qu'avec la première Suie)
                 case 10: return IlHand;
                 case 11: return TutoFind("Éventail");
@@ -235,7 +243,7 @@ namespace BureauCarbone
 
         string TutoText(int k) => k switch
         {
-            1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => TutoTextes.B3, 4 => TutoTextes.B4, 5 => TutoTextes.B5, 6 => TutoTextes.B6,
+            1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => TutoTextes.B3, 4 => TutoTextes.B4, 5 => tuto5Sel ? TutoTextes.B5Suite : TutoTextes.B5, 6 => TutoTextes.B6,
             7 => TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
         };
 
@@ -249,6 +257,13 @@ namespace BureauCarbone
         List<Rect> TutoHoles(int k, Rect? target)
         {
             var l = new List<Rect>();
+            // disposition C : la bulle 14 ouvre le « + » visé et, une fois ouverte, la liste « Qui monte ? »
+            if (k == 14 && Ill && Reglages.DispositionC && target.HasValue)
+            {
+                l.Add(target.Value);
+                var qm = TutoFind("Liste qui monte"); if (qm.HasValue) l.Add(qm.Value);
+                return l;
+            }
             if (k == 7 || k == 14)
             {
                 if (k == 7)
@@ -429,6 +444,16 @@ namespace BureauCarbone
             float th = UIKit.FitHeight(body, lw - 40), lh = th + 84;
             Object.Destroy(body.gameObject);
             Rect lr = TutoPlace(holes.Count > 0 ? hole : (Rect?)null, lw, lh);
+            var lc = TutoLetterC(k, target, lw, lh); if (lc.HasValue) lr = lc.Value;   // 30 nov. (soir) : à l'écart des billets
+            if (k == 14 && Ill && Reglages.DispositionC && target.HasValue)
+            {
+                // une flèche qui montre le « + » (elle avance et recule)
+                var t = target.Value;
+                var ar = UIKit.Shape(tutoLayer, "Flèche", t.xMin - 78, t.center.y - 18, 60, 36, new Rect(0, 0, 60, 36));
+                ar.Polygon(new[] { new Vector2(60, 18), new Vector2(38, 0), new Vector2(38, 10), new Vector2(0, 10), new Vector2(0, 26), new Vector2(38, 26), new Vector2(38, 36) }, EraTheme.Hex("#A84432"));
+                ar.raycastTarget = false;
+                ar.gameObject.AddComponent<TutoSway>();
+            }
             var letter = UIKit.Place(UIKit.Node("Lettre du tutoriel", tutoLayer), lr.x, lr.y, lw, lh);
             letter.localEulerAngles = new Vector3(0, 0, k % 2 == 0 ? 1.2f : -1.2f);
             if (!Instant) letter.gameObject.AddComponent<TutoAppear>().Init(TutoTextes.AnimDuree * 1.3f, true);   // la lettre se déroule (de haut en bas)
@@ -458,6 +483,31 @@ namespace BureauCarbone
         static Rect Pad(Rect r, float p) => new Rect(r.x - p, r.y - p, r.width + 2 * p, r.height + 2 * p);
 
         // La place de la lettre : à côté de l'élément (dessous, dessus, à droite, à gauche, selon la place), dans l'écran.
+        // 30 nov. (soir, disposition C) : où poser la lettre pour ne couvrir ni les billets ni ce qu'on doit cliquer
+        Rect? TutoLetterC(int k, Rect? target, float w, float h)
+        {
+            if (!(Ill && Reglages.DispositionC)) return null;
+            switch (k)
+            {
+                case 3: return new Rect(IlMap.xMax - w - 24, IlMap.y + 24, w, h);   // sur la carte (voilée), loin du casier
+                case 5: return new Rect(24, SH - h - 24, w, h);                     // en bas à gauche, sur le comptoir
+                case 14: return target.HasValue ? new Rect(target.Value.xMin - w - 96, Mathf.Clamp(target.Value.center.y - h / 2, 20, SH - h - 20), w, h) : (Rect?)null;
+            }
+            return null;
+        }
+
+        // Le premier « + » libre du premier trajet posé (bulle 14).
+        Rect? TutoFreeSeat()
+        {
+            var r = s.Routes.FirstOrDefault(x => x.Legs.Count > 0);
+            if (r == null) return null;
+            var card = r.Legs[0].Card;
+            var seats = courSeats.Where(x => x.card == card && x.node != null).ToList();
+            foreach (var (c, i, node) in seats)
+                if (node.Find("Portrait") == null) return TutoFind("Place " + (i + 1) + " de " + card.Name);
+            return seats.Count > 0 ? TutoFind("Place 1 de " + card.Name) : null;
+        }
+
         static Rect TutoPlace(Rect? target, float w, float h)
         {
             const float m = 18, g = 26;

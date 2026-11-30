@@ -199,6 +199,9 @@ namespace BureauCarbone
             // 28 nov. (soir) : une carte spéciale attend son trajet (Express, Billet de groupe, Raccourci, Réquisition, Charbon rationné)
             if (armed != null && Boutique.OnRoute(armed)) { var a = armed; armed = null; Apply(Boutique.PlayOnRoute(s, a, r)); return; }
             var t = Chosen;
+            // 30 nov. (soir, Sophie : « un trajet sur la carte : cliquer pour l'enlever ») : sans voyageur choisi, le clic enlève le
+            // trajet (ses billets reviennent dans la cour, ses passagers au guichet)
+            if (Ill && Reglages.DispositionC && t == null) { Apply(Sons.SiOk(RouteBuilder.Cut(s, r, 0), Son.Retirer)); return; }
             // 29 nov. (soir, bloc 4) : le voyageur choisi monte s'il peut, puis la fiche du véhicule s'ouvre (1840 illustré)
             if (Ill) { tripCard = r; tripCardFrame = Time.frameCount; MarkBoardable(r); }   // 29 nov. (soir) : qui peut y monter (bordereaux en doré)
             if (t == null) { if (Ill) RenderTripCard(); return; }

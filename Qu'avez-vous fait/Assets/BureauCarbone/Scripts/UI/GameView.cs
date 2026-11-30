@@ -1921,6 +1921,7 @@ namespace BureauCarbone
             hold.DragFrom = null;
             vehicleFrom = null;
             if (at.x >= HandX - 20 && at.y < HandBottom + 20) Apply(Sons.SiOk(RouteBuilder.Cut(s, r, r.Legs.Count - 1), Son.Retirer));
+            else if (Ill && Reglages.DispositionC && map.ToSvg(e.position, out var q)) MoveRoute(r, q);   // 30 nov. (soir) : le déplacer
             else RenderAll();
         }
 

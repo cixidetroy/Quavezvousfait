@@ -102,11 +102,34 @@ namespace BureauCarbone
             }
             // sous la cour : combien de billets choisis
             int chosen = s.Hand.Count;
-            UIKit.LabelAt(room, "Choisis tes billets dans le casier → " + chosen + " / " + s.HandTarget, Hand, 24, Ink,
-                IlHand.x, IlHand.yMax + 4, IlHand.width, 30, TextAnchor.MiddleCenter).raycastTarget = false;
+            // (30 nov. soir, Sophie : « trop bas ») : juste sous le dernier billet ou la dernière place de la cour
+            int slots = Mathf.Max(1, s.HandTarget);
+            float kk = Mathf.Min(IlHand.width / TicketW, (HandBottom - HandY - IlTicketGap * (slots - 1)) / (slots * TicketH));
+            float under = HandY + slots * TicketH * kk + (slots - 1) * IlTicketGap + 6;
+            UIKit.LabelAt(room, "Choisis tes billets dans le casier → " + chosen + " / " + s.HandTarget, Title, 28, Ink,
+                IlHand.x, Mathf.Min(under, IlHand.yMax - 34), IlHand.width, 34, TextAnchor.MiddleCenter).raycastTarget = false;
         }
 
         // La coche d'une case vide (plus de billet libre de ce type), sur le talon.
+        // 30 nov. (soir, Sophie : « un trajet sur la carte, il faudrait qu'on puisse le reprendre en drag and drop pour le déplacer ») :
+        // lâché près d'une ville, le trajet est repris et son premier billet repart vers cette ville (les passagers reviennent au
+        // guichet ; les autres billets du trajet reviennent dans la cour). Impossible : il reprend sa place.
+        void MoveRoute(Route r, Vector2 svg)
+        {
+            if (!Playing || !s.Routes.Contains(r) || r.Legs.Count == 0) { RenderAll(); return; }
+            var city = s.Era.villes.Where(v => v.cle != "bru").OrderBy(v => (MapView.City(s.Era, v.cle) - svg).sqrMagnitude).FirstOrDefault();
+            if (city == null || (MapView.City(s.Era, city.cle) - svg).magnitude > 60) { RenderAll(); return; }
+            var legs = r.Legs.Select(l => (l.Card, l.Edge)).ToList();
+            var card = legs[0].Card;
+            if (!RouteBuilder.Cut(s, r, 0).Ok) { RenderAll(); return; }
+            var fit = RouteBuilder.CityFits(s, card).FirstOrDefault(f => f.Target == city.cle);
+            if (fit != null && RouteBuilder.PlaceFit(s, card, fit).Ok) { Sons.Jouer(Son.Retirer); RenderAll(); return; }
+            // impossible : il reprend sa place, tronçon par tronçon
+            foreach (var (c, e) in legs) if (c != null && e != null) RouteBuilder.Place(s, c, e);
+            Say(card.Name + " ne peut pas aller jusqu’à " + city.nom + ".", true);
+            RenderAll();
+        }
+
         // Le matin, un billet choisi porte une petite coche verte (en bas à droite du dessin).
         void ChoisiCoche(RectTransform ticket)
         {
@@ -221,7 +244,7 @@ namespace BureauCarbone
             const float sw = 190, sh = 84;
             float cx = TicketW * 0.66f, cy = TicketH * 0.5f;
             var node = UIKit.Place(UIKit.Node(route != null ? "Tampon de " + c.Name : "Pose-moi " + c.Name, rt), cx - sw / 2, cy - sh / 2, sw, sh);
-            node.localEulerAngles = new Vector3(0, 0, -8);
+            node.localEulerAngles = new Vector3(0, 0, 24);   // 30 nov. (soir, Sophie : « plutôt en diagonale »)
             var g = UIKit.Shape(node, "Tampon", 0, 0, sw, sh, new Rect(0, 0, sw, sh));
             g.raycastTarget = false;
             if (route == null)
@@ -256,6 +279,7 @@ namespace BureauCarbone
             UIKit.Stretch(UIKit.Rect(node, "Zone", Color.clear, true).rectTransform);
             var hv = Hover.On(node);
             hv.scale = 1.08f;
+            hv.restAngle = 24;   // (le survol garde la diagonale)
             bool tail = last + 1 < route.Legs.Count;
             hv.tip = Tip(node, tail ? "Reprendre ce billet (et ceux qui le suivent)" : "Reprendre ce billet", sw / 2, -4, Ink, true).gameObject;
             var rr = route; int from = li;
@@ -358,7 +382,7 @@ namespace BureauCarbone
             // un clic ailleurs referme la liste
             Pointer.On(UIKit.Rect(root, "Ailleurs", Color.clear, true).gameObject).Click = _ => RenderHand();
             UIKit.Stretch(root.Find("Ailleurs") as RectTransform);
-            var box = UIKit.Place(UIKit.Node("Liste", root), IlHand.x - w - 12, top, w, h);
+            var box = UIKit.Place(UIKit.Node("Liste qui monte", root), IlHand.x - w - 12, top, w, h);
             var g = UIKit.Shape(box, "Papier", 0, 0, w, h, new Rect(0, 0, w, h));
             FrPill(g, 0, 0, w, h, 12, FrPaper, FrBrown, 2.2f);
             var zone = UIKit.Rect(box, "Zone", Color.clear, true);
