@@ -87,7 +87,7 @@ namespace BureauCarbone
 
             // pas de limite de date : un trajet parti va toujours jusqu'au bout, même après le dernier jour (GDD 1840 v6)
             int dep = route != null && !prepend ? NextDeparture(s, route) : StartDay(s, from);
-            if (s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
+            if (!card.Prepaid && s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
             if (route != null && !prepend)
             {
                 // ceux dont la ville n'est pas sur le trajet vont jusqu'au terminus : ils continuent sur le nouveau tronçon
@@ -152,7 +152,7 @@ namespace BureauCarbone
         // Un chemin depuis un point de départ → la pose complète (départ, jours, places, argent).
         static CardFit FromPath(GameState s, Card card, Anchor a, System.Collections.Generic.List<TronconData> path)
         {
-            if (s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
+            if (!card.Prepaid && s.FreeMoney < card.Cost) return new CardFit { Why = "Pas assez d’argent pour " + card.Name + " (" + card.Cost + " F)." };
             var edges = new System.Collections.Generic.List<TronconData>(path);
             var stops = new System.Collections.Generic.List<string> { a.From };
             foreach (var e in edges) stops.Add(e.Autre(stops[stops.Count - 1]));
@@ -277,7 +277,7 @@ namespace BureauCarbone
             string why = !all.ContainsKey(t.Ville) ? TypeNames.Pas(type) + " vers " + s.Era.NomVille(t.Ville)
                 : card.Seats < t.Places ? Places(card.Seats) + " : il en faut " + t.Places
                 : all[t.Ville].Count > Reachable(s, card) ? "trop lent : " + all[t.Ville].Count + " tronçons"
-                : s.FreeMoney < card.Cost ? "pas assez d’argent : " + card.Cost + " F"
+                : !card.Prepaid && s.FreeMoney < card.Cost ? "pas assez d’argent : " + card.Cost + " F"
                 : lastWhy ?? "pas de chemin libre";
             return new TicketOffer { Why = why };
         }

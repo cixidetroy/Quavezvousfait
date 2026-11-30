@@ -302,7 +302,7 @@ namespace BureauCarbone.Tests
             if (s.Phase == Phase.Deck) DayFlow.Night(s);
             Assert.AreEqual(Phase.End, s.Phase);
             Assert.AreEqual(Issue.ATemps, s.Outcomes[cas.cle], "arrivé vendredi, dans son délai");
-            Assert.AreEqual(before + cas.prime, s.Money, "le bonus est versé après la clôture");
+            Assert.AreEqual(before + cas.prime + cas.billet, s.Money, "le bonus et (30 nov.) le billet sont versés après la clôture, à l'arrivée");
             // l'épilogue de l'agence suit l'issue de Lina (refus : elle renonce)
             var lines = Epilogue.Lines(s);
             Assert.AreEqual("L’agence", lines[0].Titre);

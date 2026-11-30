@@ -258,6 +258,9 @@ namespace BureauCarbone
         {
             if (!s.Composing || c == null || !s.Available.Contains(c)) return Result.No(null);
             if (s.Hand.Count >= s.HandSize) return Result.No("Ta main est complète : repose un ticket pour en prendre un autre.");
+            // 30 nov. : on paie les tickets à l'ouverture du guichet : pas plus de tickets que la caisse ne peut payer
+            if (ReglageMain.PaiementLeMatin && c.Kind == CardKind.Transport && s.Money < s.HandCost + c.Cost)
+                return Result.No("Pas assez d’argent pour " + c.Name + " (" + c.Cost + " F) : la caisse paie les tickets à l’ouverture du guichet.");
             s.AddToHand(c);
             return Result.Yes(null);
         }
@@ -277,6 +280,21 @@ namespace BureauCarbone
         {
             if (!s.Composing) return Result.No(null);
             if (s.Hand.Count == 0) return Result.No("Choisis au moins un ticket.");
+            if (ReglageMain.PaiementLeMatin)
+            {
+                // 30 nov. : les frais de tous les tickets de la main, payés maintenant (les tickets imposés par la Suie aussi ; s'ils
+                // coûtent plus que la caisse, elle se vide sans passer sous 0)
+                int cost = s.HandCost;
+                if (cost > s.Money && s.Hand.Any(c => c.Kind == CardKind.Transport && !s.AtRandom.Contains(c)))
+                    return Result.No("Pas assez d’argent : ces tickets coûtent " + cost + " F. Repose-en un.");
+                int left = Math.Max(0, s.Money), paid = 0;
+                foreach (var c in s.Hand.Where(c => c.Kind == CardKind.Transport && !c.Prepaid))
+                {
+                    int p = Math.Min(c.Cost, left);
+                    c.Paid = p; left -= p; paid += p;
+                }
+                s.Cash(Caisse.Frais, -paid);
+            }
             s.Composing = false;
             return Result.Yes(null);
         }
@@ -529,19 +547,24 @@ namespace BureauCarbone
             {
                 if (r.Pax.Count == 0) { empty++; continue; }
                 // le billet est encaissé une seule fois, au premier départ (pas à la correspondance)
-                int tickets = r.Pax.Where(p => !p.TicketPaid).Sum(p => p.Cas.billet);
-                foreach (var p in r.Pax) p.TicketPaid = true;
+                // 30 nov. (paiement le matin) : le billet n'est plus encaissé au départ, mais à l'arrivée ; les frais ont été payés le matin
+                int tickets = ReglageMain.PaiementLeMatin ? 0 : r.Pax.Where(p => !p.TicketPaid).Sum(p => p.Cas.billet);
+                if (!ReglageMain.PaiementLeMatin) foreach (var p in r.Pax) p.TicketPaid = true;
+                var cards = r.Legs.Select(l => l.Card).Where(c => c != null).Distinct().ToList();
+                int frais = ReglageMain.PaiementLeMatin ? cards.Where(c => !c.Prepaid).Sum(c => c.Cost) : r.Cost;
+                int routeFee = ReglageMain.PaiementLeMatin ? cards.Sum(c => c.Prepaid ? c.Paid : c.Cost) : r.Cost;   // ce que le trajet a vraiment coûté
+                foreach (var c in cards) c.Paid = 0;   // payé, et parti
                 // pour le carnet : les frais du trajet, partagés entre les passagers au prorata de leurs places
-                int seats = r.Pax.Sum(p => p.Places), left = r.Cost;
+                int seats = r.Pax.Sum(p => p.Places), left = routeFee;
                 for (int i = 0; i < r.Pax.Count; i++)
                 {
-                    int share = i == r.Pax.Count - 1 ? left : r.Cost * r.Pax[i].Places / Math.Max(1, seats);
+                    int share = i == r.Pax.Count - 1 ? left : routeFee * r.Pax[i].Places / Math.Max(1, seats);
                     r.Pax[i].Fee += share;
                     left -= share;
                 }
                 s.Cash(Caisse.Billets, tickets);
-                s.Cash(Caisse.Frais, -r.Cost);
-                if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + r.Cost + " F.");
+                s.Cash(Caisse.Frais, -frais);
+                if (tickets > 0) s.Night.Add("Billets encaissés : +" + tickets + " F · cartes du trajet : −" + frais + " F.");
                 s.ForeignServed += r.Pax.Count(p => p.Cas.etranger && RouteBuilder.Serves(r, p));
                 var smoked = new HashSet<Card>(); // un ticket fume une fois, même sur plusieurs tronçons (24 nov.)
                 int routeSuie = 0;
@@ -583,6 +606,13 @@ namespace BureauCarbone
             if (stay) s.Routes.RemoveAll(r => r.Pax.Count > 0);
             else
             {
+                // 30 nov. (paiement le matin) : les tickets payés ce matin qui ne sont pas partis sont remboursés
+                if (ReglageMain.PaiementLeMatin)
+                {
+                    int back = 0;
+                    foreach (var c in s.Hand.Where(c => c.Prepaid && !s.Routes.Any(r => r.Pax.Count > 0 && r.Legs.Any(l => l.Card == c))).ToList()) { back += c.Paid; c.Paid = 0; }
+                    if (back > 0) { s.Cash(Caisse.Frais, back); s.Night.Add("Tickets restés au guichet : +" + back + " F remboursés."); }
+                }
                 // les tickets des trajets annulés quittent la main (le dernier soir, tout part à la défausse)
                 foreach (var c in s.Routes.SelectMany(r => r.Legs).Select(l => l.Card).Distinct().ToList())
                     if (s.Hand.Remove(c) && !s.ChosenHand) s.Discard.Add(c);
@@ -609,6 +639,8 @@ namespace BureauCarbone
                 string issue = tr.WrongCity ? Issue.MauvaiseVille : tr.ArrivalDay <= p.Delai ? Issue.ATemps : Issue.EnRetard;
                 int pay = issue == Issue.ATemps ? p.Prime : issue == Issue.EnRetard ? s.P.primeRetard : 0;
                 s.Cash(Caisse.Bonus, pay);
+                // 30 nov. (Sophie : « on gagne de l'argent quand la personne arrive ») : le billet, à l'arrivée
+                if (ReglageMain.PaiementLeMatin && !p.TicketPaid) { p.TicketPaid = true; s.Cash(Caisse.Billets, p.Cas.billet); }
                 if (issue == Issue.ATemps) s.Delivered++; else if (issue == Issue.EnRetard) s.Late++; else s.Astray++;
                 s.Settle(p, issue);
                 s.Record(p, issue);

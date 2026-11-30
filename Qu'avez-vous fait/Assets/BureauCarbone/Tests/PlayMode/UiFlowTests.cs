@@ -262,6 +262,7 @@ namespace BureauCarbone.Tests
             Assert.IsNotNull(v.FindByName("Bordereau de " + s.Waiting[0].Who), "les bordereaux sont sur le comptoir");
             Assert.IsNotNull(v.FindByName("Place libre"), "les places à choisir, en pointillé");
 
+            s.Money = 50;   // 30 nov. : les tickets se paient à l'ouverture du guichet ; la caisse doit pouvoir les payer
             // un clic sur une case : le ticket rejoint la main ; un clic sur lui le repose
             var pick = s.Available.First(c => c.Kind == CardKind.Transport);
             v.PickTicket(pick);

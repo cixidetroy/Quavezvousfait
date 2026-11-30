@@ -28,6 +28,8 @@ namespace BureauCarbone
 
         public string Name => Kind == CardKind.Transport ? T.nom : Kind == CardKind.Action ? A.nom : Kind == CardKind.Suie ? "Suie" : "Prime";
         int ModCount(string m) => Mods.Count(x => x == m);
+        public int Paid;       // 30 nov. : ce qui a été payé ce matin pour ses frais (remboursé le soir s'il n'est pas parti)
+        public bool Prepaid => Paid > 0;
         public int Cost => Kind == CardKind.Transport ? Math.Max(0, T.cout - ModCount(Mod.Cout)
                 - (IsSteam && Has(Objet.ContratCharbon) ? 1 : 0) - (IsTrain && Has(Objet.Exclusivite) ? 1 : 0) + (IsRoad && Has(Objet.Exclusivite) ? 1 : 0))
             : Kind == CardKind.Action ? A.cout : 0;
@@ -335,7 +337,9 @@ namespace BureauCarbone
         // La main complète : 5 cartes, ou moins s'il n'y a pas assez de cartes disponibles.
         public int HandTarget => Math.Min(HandSize, Hand.Count + Available.Count());
 
-        public int PlannedCost => Routes.Sum(r => r.Cost);
+        public int PlannedCost => ReglageMain.PaiementLeMatin ? Routes.SelectMany(r => r.Legs).Select(l => l.Card).Where(c => c != null && !c.Prepaid).Distinct().Sum(c => c.Cost) : Routes.Sum(r => r.Cost);
+        // 30 nov. : ce que coûtent les tickets de la main pas encore payés (paiement le matin)
+        public int HandCost => Hand.Where(c => c.Kind == CardKind.Transport && !c.Prepaid).Sum(c => c.Cost);
         public int FreeMoney => Money - PlannedCost;
         public int SuieCount => Deck.Count(c => c.Kind == CardKind.Suie);
         public IEnumerable<Traveler> Bench => Waiting.Where(t => t.OnBench);
@@ -467,5 +471,9 @@ namespace BureauCarbone
         public static bool RetourFinSemaine = true;
         // RÉGLAGE (30 nov., Sophie : « toujours 1 ») : un ticket qui fume donne 1 Suie par trajet, quelle que soit sa fumée (false : sa fumée)
         public static bool SuieUneParTrajet = true;
+        // RÉGLAGE (30 nov., Sophie : « on paie avant le début de la journée, quitte à être remboursé ; on gagne de l'argent quand
+        // la personne arrive ») : les frais des tickets choisis se paient à l'ouverture du guichet, ceux qui ne sont pas partis sont
+        // remboursés le soir ; le billet de chaque voyageur est encaissé à son arrivée (false : frais et billet au départ)
+        public static bool PaiementLeMatin = true;
     }
 }

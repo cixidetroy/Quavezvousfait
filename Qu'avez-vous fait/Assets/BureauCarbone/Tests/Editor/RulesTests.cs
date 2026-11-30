@@ -1057,9 +1057,9 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("bru-lil-r")).Ok);
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "cavalier"), s.Era.Troncon("lil-par-r")).Ok);
             Assert.IsTrue(RouteBuilder.Board(s, emile, s.Routes[0]).Ok);
-            int money = s.Money;
+            int money = s.Money; int fees = s.Routes.SelectMany(r => r.Legs).Select(l => l.Card).Distinct().Where(c => !c.Prepaid).Sum(c => c.Cost);   // 30 nov. : frais pas encore payés le matin
             DayFlow.Evening(s);
-            Assert.AreEqual(money + 8 - 4, s.Money, "billet 8 F encaissé au départ, deux cavaliers −4 F");
+            Assert.AreEqual(money - fees, s.Money, "30 nov. : le billet est payé à l'arrivée ; les deux cavaliers (si pas payés le matin)");
             Assert.AreEqual(7, s.Trips.Single().ArrivalDay, "dimanche : à l'heure tout juste (cavalier vitesse 2)");
             DayFlow.Night(s); // → vendredi
             Assert.AreEqual(1, s.Trips.Count, "encore en route le vendredi");
@@ -1067,7 +1067,7 @@ namespace BureauCarbone.Tests
             DayFlow.Night(s); // → lundi (les achats, 28 nov. soir)
             DayFlow.Night(s); // → mardi
             Assert.AreEqual(Issue.ATemps, s.Outcomes["D08"]);
-            Assert.AreEqual(money + 14 + s.MorningMoney, s.Money, "bonus 14 F gagné pendant la pause");
+            Assert.AreEqual(money + 14 + 8 + s.MorningMoney, s.Money, "bonus 14 F et billet 8 F gagnés à l'arrivée, pendant la pause");
             Assert.IsTrue(s.Night.Any(l => l.StartsWith(emile.Who + " : à l’heure")));
         }
 
@@ -1140,9 +1140,9 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(b.Ok);
             StringAssert.Contains("CORRESPONDANCE", b.Message);
             Assert.IsFalse(RouteBuilder.Board(s, marie, r).Ok, "le cavalier n'a qu'une place");
-            int money = s.Money;
+            int money = s.Money; int fees = s.Routes.SelectMany(r => r.Legs).Select(l => l.Card).Distinct().Where(c => !c.Prepaid).Sum(c => c.Cost);   // 30 nov. : frais pas encore payés le matin
             DayFlow.Evening(s);
-            Assert.AreEqual(money + 2 - 2, s.Money, "billet 2 F, cavalier −2 F, pas de bonus");
+            Assert.AreEqual(money - fees, s.Money, "30 nov. : le billet est payé à l'arrivée ; le cavalier (s'il n'est pas payé le matin)");
             Assert.IsFalse(s.Outcomes.ContainsKey("D02"), "pas encore d'issue : elle attend à Anvers");
             CollectionAssert.Contains(s.Transfers, agathe);
             Assert.AreEqual("anv", agathe.At);
@@ -1178,9 +1178,9 @@ namespace BureauCarbone.Tests
             CollectionAssert.DoesNotContain(s.Transfers, agathe);
             if (marie != null) Assert.IsFalse(RouteBuilder.CheckPax(s, marie, r).Ok, "on ne monte pas à Anvers depuis la salle de Bruxelles");
 
-            int money = s.Money;
+            int money = s.Money; int fees = s.Routes.SelectMany(r => r.Legs).Select(l => l.Card).Distinct().Where(c => !c.Prepaid).Sum(c => c.Cost);   // 30 nov. : frais pas encore payés le matin
             DayFlow.Evening(s);
-            Assert.AreEqual(money - 2 + 5, s.Money, "pas de second billet, cavalier −2 F, bonus +5 F");
+            Assert.AreEqual(money - fees + 5 + agathe.Cas.billet, s.Money, "30 nov. : le billet (une seule fois) et le bonus à l'arrivée ; le cavalier");
             Assert.AreEqual(Issue.ATemps, s.Outcomes["D02"]);
         }
 
