@@ -170,6 +170,11 @@ namespace BureauCarbone
                     pickFrom[card] = LocalOf(rail);
                     Apply(Sons.SiOk(DayFlow.TakeInHand(s, card), Son.TicketPrend));
                 };
+                // (30 nov. soir, Sophie : « en laissant cliqué, on devrait voir s'animer les transports de ce type ») : tenu, ses trajets
+                // possibles s'animent sur la carte (comme un ticket tenu dans la journée)
+                var appui = rail.gameObject.AddComponent<Appui>();
+                appui.down = () => { if (!ChoosingNow) return; selCard = card; hold.LiftTime = Time.unscaledTime; RenderMap(); };   // (la carte suit selCard)
+                appui.up = () => { if (selCard == card && ghost == null) { selCard = null; RenderMap(); } };
                 // 1. (30 nov. soir, Sophie : « on peut cliquer dessus ou les glisser ») : glissé jusqu'à la cour, il y entre
                 var p = Pointer.On(rail.gameObject);
                 var railRt = rail;
@@ -189,6 +194,7 @@ namespace BureauCarbone
                     hv.hold = false;
                     var at = StageXY(e.position);
                     EndDrag();
+                    if (selCard == card) { selCard = null; RenderMap(); }
                     var cour = new Rect(IlHand.x + ilGlisse - 20, IlHand.y - 20, IlHand.width + 40, IlHand.height + 80);
                     if (ChoosingNow && cour.Contains(at)) { pickFrom[card] = LocalOf(railRt); Apply(Sons.SiOk(DayFlow.TakeInHand(s, card), Son.TicketPrend)); }
                     else RenderAll();
@@ -752,4 +758,11 @@ namespace BureauCarbone
         }
     }
 
+    // Un appui maintenu (souris enfoncée, puis relâchée) sur un élément.
+    public class Appui : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    {
+        public System.Action down, up;
+        public void OnPointerDown(PointerEventData e) { down?.Invoke(); }
+        public void OnPointerUp(PointerEventData e) { up?.Invoke(); }
+    }
 }

@@ -3334,7 +3334,15 @@ namespace BureauCarbone
         void RenderRegistre()
         {
             CloseModal();
-            if (Ill && Reglages.LivreArrivees) { OpenArrivalBook(s.Carnet.Where(e => e.Shown).OrderBy(e => e.Day).ToList(), false); return; }   // 30 nov. : le livre, toutes les arrivées
+            if (Ill && Reglages.LivreArrivees)   // 30 nov. : le livre, toutes les arrivées
+            {
+                // (30 nov. soir, Sophie : « sur la page de transition, on ne peut pas ouvrir le registre ») : à la fin de l'époque,
+                // toutes les arrivées ; vide (aucune arrivée, ou F8 en début d'époque) : un mot au lieu de rien
+                var all = s.Carnet.Where(e => e.Shown || s.Phase == Phase.End).OrderBy(e => e.Day).ToList();
+                if (all.Count == 0) { Toast("Le registre est vide : personne n’est encore arrivé.", 2f); return; }
+                OpenArrivalBook(all, false);
+                return;
+            }
             if (Ill && Reglages.RegistrePortraits) { RenderRegistrePortraits(); return; }   // 29 nov. (soir) : la galerie des voyageurs arrivés
             // 1960 : le registre ouvert dessiné du monde ; ses pages ont des marges (pad plus grand), le jeu écrit dessus
             var regArt = Desk("registre_ouvert");

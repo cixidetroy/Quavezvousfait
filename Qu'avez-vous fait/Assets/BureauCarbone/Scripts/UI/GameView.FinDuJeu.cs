@@ -273,26 +273,42 @@ namespace BureauCarbone
             var veil = UIKit.Rect(credits, "Voile", new Color(0, 0, 0, 0.35f), true);
             UIKit.Stretch(veil.rectTransform);
             Pointer.On(veil.gameObject).Click = _ => CloseCredits();
-            float w = 820, h = 640;
+            // (30 nov. soir, Sophie : « un bouton fermer ; les crédits mieux présentés et un peu plus petits »)
+            float w = 640, h = 600;
             var p = UIKit.Place(UIKit.Node("Feuille des crédits", credits), (SW - w) / 2, (SH - h) / 2, w, h);
-            p.localEulerAngles = new Vector3(0, 0, -0.8f);
+            p.localEulerAngles = new Vector3(0, 0, -0.6f);
             UIKit.Stretch(UIKit.Rect(p, "Filet", EraTheme.Hex("#D9C9A6"), true).rectTransform);
             UIKit.Stretch(UIKit.Rect(p, "Papier", LetterPaper).rectTransform, 2, 2, 2, 2);
-            UIKit.LabelAt(p, "Crédits", fell, 38, FdjBrick, 0, 18, w, 46, TextAnchor.MiddleCenter);
-            var body = UIKit.LabelAt(p, CreditsTexte, fell, 20, LetterInk, 30, 70, w - 60, h - 84, TextAnchor.UpperCenter);
-            body.resizeTextForBestFit = true; body.resizeTextMinSize = 14; body.resizeTextMaxSize = 20;
+            UIKit.LabelAt(p, "Crédits", fell, 34, FdjBrick, 0, 16, w, 42, TextAnchor.MiddleCenter);
+            // la croix, en haut à droite
+            var x = UIKit.LabelAt(p, "×", fell, 34, LetterInk, w - 50, 10, 40, 40, TextAnchor.MiddleCenter);
+            Pointer.On(x.gameObject).Click = _ => CloseCredits();
+            var body = UIKit.LabelAt(p, CreditsTexte, fell, 17, LetterInk, 36, 66, w - 72, h - 150, TextAnchor.UpperCenter);
+            body.supportRichText = true;
+            body.lineSpacing = 1.05f;
+            body.resizeTextForBestFit = true; body.resizeTextMinSize = 12; body.resizeTextMaxSize = 17;
+            // « Fermer »
+            float bw = 150, bh = 44;
+            var b = UIKit.Place(UIKit.Node("Bouton Fermer", p), (w - bw) / 2, h - bh - 22, bw, bh);
+            var bg = UIKit.Shape(b, "Fond", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
+            FrPill(bg, 1, 1, bw - 2, bh - 2, 10, FdjBrick, Ink, 2f);
+            bg.raycastTarget = true;
+            UIKit.LabelAt(b, "Fermer", Title, 28, Cream, 0, 0, bw, bh, TextAnchor.MiddleCenter).raycastTarget = false;
+            var hv = Hover.On(b);
+            hv.scale = 1.06f;
+            hv.onClick = CloseCredits;
         }
 
         // 30 nov. (soir) : le texte de Sophie, le même pour la fin du jeu et l'écran titre (Gabriel ajouté)
         const string CreditsTexte =
-                "Game design et histoires : Sophie Pagès\n" +
-                "Dessins : Melissa (1840) and Chat GPT (1960 and 2020, waiting to be replaced soon)\n" +
-                "Programmation : Sophie Pagès with Claude AI, Gabriel Sousa\n\n" +
-                "Musique :\n" +
-                "« Waltz » de Peter Eastman\nhttps://opengameart.org/content/waltz\nLicence : Creative Commons Attribution 3.0 (CC BY 3.0)\n\n" +
-                "« Parisian » de Kevin MacLeod (incompetech.com)\nLicence : Creative Commons Attribution 4.0 (CC BY 4.0)\n\n" +
-                "« A cup of tea » de TAD\nhttps://opengameart.org/content/lofi-compilation\nLicence : CC0 (domaine public)\n\n" +
-                "Fait pour la Indie Game Jam, sur le thème « Voyage ».";
+                "<b>Game design et histoires</b>\nSophie Pagès\n\n" +
+                "<b>Dessins</b>\nMelissa (1840)\nChat GPT (1960 et 2020, en attendant d’être remplacés)\n\n" +
+                "<b>Programmation</b>\nSophie Pagès, avec Claude AI\nGabriel Sousa\n\n" +
+                "<b>Musique</b>\n" +
+                "« Waltz », Peter Eastman · opengameart.org/content/waltz · CC BY 3.0\n" +
+                "« Parisian », Kevin MacLeod (incompetech.com) · CC BY 4.0\n" +
+                "« A cup of tea », TAD · opengameart.org/content/lofi-compilation · CC0\n\n" +
+                "<i>Fait pour la Indie Game Jam, sur le thème « Voyage ».</i>";
 
         void CloseCredits()
         {
