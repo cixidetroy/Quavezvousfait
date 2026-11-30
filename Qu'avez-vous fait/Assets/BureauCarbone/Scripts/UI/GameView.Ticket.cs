@@ -249,7 +249,9 @@ namespace BureauCarbone
             foreach (var line in text.Split('\n')) tw = Mathf.Max(tw, UIKit.TextWidth(line, Hand, size, HandStyle));
             int nl = text.Split('\n').Length;
             float w = tw + 28, h = nl * 26 + 12, inv = 1f / Mathf.Max(0.05f, k);
-            var box = UIKit.MakeBox(ticket, "Mots du ticket", -w * inv - 10, TicketH / 2 - h * inv / 2, w, h,
+            // 30 nov. (disposition « la cour ») : un ticket de la main, au bord gauche, a ses mots à sa droite (côté carte)
+            bool right = Ill && HandLeft && hand != null && ticket.IsChildOf(hand);
+            var box = UIKit.MakeBox(ticket, "Mots du ticket", right ? TicketW + 10 : -w * inv - 10,TicketH / 2 - h * inv / 2, w, h,
                 EraTheme.Hex("#F6EFDF"), EraTheme.Hex("#7A5A3A"), 1.5f, 0, Ink);
             box.Root.localScale = Vector3.one * inv;
             var t = UIKit.Label(box.Content, text, Hand, size, Ink, TextAnchor.MiddleLeft, HandStyle);

@@ -15,8 +15,17 @@ namespace BureauCarbone
         bool Ill => s != null && Reglages.EstIllustre(s.Era);   // 30 nov. : 1840, et 1960 (Reglages.Ecran1960Illustre)
 
         // ---- les places de l'écran illustré (scène 1600 x 900), mesurées en % sur montage-1840-final-v2.png (28 nov. (écran final))
-        static readonly Rect IlMap = new Rect(328, 104, 947, 523);      // la carte : 20,5–79,7 % ; 11,5–69,7 %
-        static readonly Rect IlHand = new Rect(1291, 99, 293, 575);     // les tickets : 80,7–99 %, à partir de y 11 %
+        static readonly Rect IlMap0 = new Rect(328, 104, 947, 523);     // la carte : 20,5–79,7 % ; 11,5–69,7 %
+        static readonly Rect IlHand0 = new Rect(1291, 99, 293, 575);    // les tickets : 80,7–99 %, à partir de y 11 %
+        // 30 nov. (Gabriel, disposition « la cour », Reglages.Cour) : la carte poussée à gauche, juste après la lisière des
+        // tickets rangés ; le tiroir des billets s'ouvre par-dessus ; à droite de la carte, la cour jusqu'au bord
+        static readonly Rect IlMapCour = new Rect(64, 104, 947, 523);
+        static readonly Rect IlHandCour = new Rect(14, 99, 293, 575);
+        static readonly Rect IlCour = new Rect(1036, 99, 548, 572);
+        static Rect IlMap => Reglages.Cour ? IlMapCour : IlMap0;
+        static Rect IlHand => Reglages.Cour ? IlHandCour : IlHand0;
+        // le tiroir des billets est-il au bord gauche ?
+        static bool HandLeft => IlHand.center.x < SW / 2;
         static readonly Rect IlPanel = new Rect(14, 404, 222, 224);     // (l'ancien panneau sous la fenêtre : plus affiché)
         static readonly Rect IlWindow40 = new Rect(29, 92, 286, 363);     // la fenêtre : 1,8–19,7 % ; 10,2–50,6 %
         // 30 nov. (Sophie, 1960 : « la fenêtre est trop basse, et les panneaux aussi ») : la vitrine juste sous le ruban (y 150 en

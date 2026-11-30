@@ -234,6 +234,10 @@ namespace BureauCarbone
 
         // RÉGLAGE : false pour revenir à la colonne de tickets toujours ouverte
         public static bool Tiroir = true;
+        // RÉGLAGE (30 nov., Gabriel) : la disposition « la cour » : le tiroir des billets au bord GAUCHE, la carte poussée à
+        // gauche (les tickets ouverts passent dessus), et à droite de la carte « la cour », un véhicule par trajet posé.
+        // false : la disposition d'avant (carte au milieu, tickets à droite).
+        public static bool Cour = true;
         // RÉGLAGE : ce qu'on voit encore d'un ticket rangé, en pixels, au bord droit de l'écran
         public const float TiroirLisiere = 46f;
         // RÉGLAGE : la souris commence à « tirer » les tickets à tant de pixels à gauche de la colonne

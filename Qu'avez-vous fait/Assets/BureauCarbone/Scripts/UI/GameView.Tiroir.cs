@@ -11,6 +11,7 @@ namespace BureauCarbone
     // soulevé ou armé, et le matin pendant qu'on compose sa main.
     // Chaque ticket est posé dans son « rail », un calque de la taille de l'écran : c'est le rail qui glisse et penche, le
     // ticket garde son survol (Hover) à lui. (Reglages.Tiroir : false pour revenir à la colonne toujours ouverte.)
+    // 30 nov. (soir, disposition « la cour », Reglages.Cour) : le tiroir passe au bord GAUCHE et s'ouvre par-dessus la carte.
     public partial class GameView
     {
         // le ressort de chaque rail, par rang dans la main (gardé d'un rendu à l'autre : un nouveau rendu ne remet rien à zéro)
@@ -29,8 +30,9 @@ namespace BureauCarbone
         public void ForceTiroir(bool? ouvert) { tiroirForce = ouvert; }
         public bool TiroirOuvert => tiroirOuvert;
 
-        // De combien un rail rangé glisse vers la droite : il ne reste que Reglages.TiroirLisiere pixels de ticket à l'écran.
-        float TiroirRange => SW - IlHand.x - Reglages.TiroirLisiere;
+        // De combien un rail rangé glisse vers son bord : il ne reste que Reglages.TiroirLisiere pixels de ticket à l'écran.
+        // (30 nov., disposition « la cour » : le tiroir est au bord gauche, il glisse vers la gauche, d'où le signe)
+        float TiroirRange => HandLeft ? -(IlHand.xMax - Reglages.TiroirLisiere) : SW - IlHand.x - Reglages.TiroirLisiere;
 
         // Appelé à la fin de chaque rendu de la main : chaque enfant de la main passe dans son rail.
         void TiroirRails()
@@ -73,10 +75,12 @@ namespace BureauCarbone
             bool dansLaHauteur = my > IlHand.y - 40 && my < IlHand.yMax + 40;
             if (!dansLaHauteur) return false;
             // déjà ouvert : on le garde un peu plus loin (sinon il hésite au bord)
-            float bord = IlHand.x - (tiroirOuvert ? Reglages.TiroirGarde : 0);
-            if (mx >= bord) return true;
+            float garde = tiroirOuvert ? Reglages.TiroirGarde : 0;
+            // la distance de la souris à la colonne (0 ou moins : dessus), du côté du tiroir
+            float loin = HandLeft ? mx - (IlHand.xMax + garde) : (IlHand.x - garde) - mx;
+            if (loin <= 0) return true;
             // en approche : les tickets se penchent vers la souris
-            penche = Mathf.Clamp01(1 - (bord - mx) / Reglages.TiroirApproche);
+            penche = Mathf.Clamp01(1 - loin / Reglages.TiroirApproche);
             penche *= penche;
             return false;
         }
@@ -126,8 +130,8 @@ namespace BureauCarbone
                 if (rt == null) continue;
                 var rl = rails[i];
                 // rangé (ou presque), le ticket respire : il avance et recule d'un souffle, et se balance un peu
-                float repos = Mathf.Clamp01(rl.x / Mathf.Max(1, range));
-                float souffle = Instant ? 0 : Mathf.Sin(now * 1.6f + rl.phase) * Reglages.TiroirSouffle * repos;
+                float repos = Mathf.Abs(range) < 1 ? 0 : Mathf.Clamp01(rl.x / range);
+                float souffle = Instant ? 0 : Mathf.Sin(now * 1.6f + rl.phase) * Reglages.TiroirSouffle * repos * Mathf.Sign(range);
                 float balance = Instant ? 0 : Mathf.Sin(now * 1.1f + rl.phase * 0.7f) * 1.2f * repos;
                 // en mouvement, il penche selon sa vitesse : le haut traîne derrière
                 float vitesse = Mathf.Clamp(rl.v * Reglages.TiroirInclinaison, -Reglages.TiroirInclinaisonMax, Reglages.TiroirInclinaisonMax);

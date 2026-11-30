@@ -413,6 +413,27 @@ namespace BureauCarbone.Tests
             yield return new WaitForSecondsRealtime(1.5f);
             Assert.IsTrue(v.TiroirOuvert);
             Shot("tiroir-3-ouvert");
+            v.ForceTiroir(false);
+            // 30 nov. (disposition « la cour ») : un ticket posé vers la ville d'un voyageur ; son véhicule est dans la cour
+            if (Reglages.Cour)
+            {
+                v.Instant = true;
+                foreach (var t in s.Waiting.ToList())
+                {
+                    var e = s.Era.troncons.FirstOrDefault(x => x.Touche("bru") && x.Autre("bru") == t.Ville && s.Hand.Any(c => RouteBuilder.Check(s, c, x).Ok));
+                    if (e == null) continue;
+                    v.ClickCard(s.Hand.First(c => RouteBuilder.Check(s, c, e).Ok));
+                    v.ClickMapAt(MapView.City(s.Era, t.Ville));
+                    var route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Edge == e));
+                    if (route != null) { v.ClickPerson(t); for (int i = 0; v.LetterOpen && i < 5; i++) v.Escape(); }
+                    break;
+                }
+                v.Refresh();
+                v.Instant = false;
+                yield return new WaitForSecondsRealtime(1.5f);
+                Assert.IsNotNull(v.FindByName("Panneau de la cour"), "la cour, à droite de la carte");
+                Shot("cour-1-vehicule");
+            }
             v.ForceTiroir(null);
         }
 
