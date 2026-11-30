@@ -188,6 +188,12 @@ namespace BureauCarbone
         // RÉGLAGE : un ticket tiré au hasard (Suie) est un peu grisé, jusqu'à cette opacité
         public const float TicketHasardOpacite = 0.8f;
 
+        // ---- le semainier sur 7 jours (30 nov., Gabriel) : samedi et dimanche, jours de repos, avec une croix dessous
+        // RÉGLAGE : la couleur de la case du samedi et du dimanche (le dernier chiffre : l'opacité)
+        public static readonly Color SemaineWeekendFond = new Color(0.36f, 0.48f, 0.66f, 0.30f);
+        // RÉGLAGE : la couleur de leur nom et de la croix dessous
+        public static readonly Color SemaineWeekendTexte = EraTheme.Hex("#3C5578");
+
         // ---- les fanions du semainier (29 nov.) : un par demande du jour, au-dessus de son jour limite
         // RÉGLAGE : la hauteur de la hampe (px de la scène 1600 x 900 ; 17 avant le 29 nov.)
         public const float FanionHaut = 52f;   // 29 nov. (captures) : 52, le drapeau passe au-dessus de « Semaine n »
