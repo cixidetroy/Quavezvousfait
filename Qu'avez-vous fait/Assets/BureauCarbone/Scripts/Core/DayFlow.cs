@@ -613,7 +613,8 @@ namespace BureauCarbone
                 if (ReglageMain.PaiementLeMatin)
                 {
                     int back = 0;
-                    foreach (var c in s.Hand.Where(c => c.Prepaid && !s.Routes.Any(r => r.Pax.Count > 0 && r.Legs.Any(l => l.Card == c))).ToList()) { back += c.Paid; c.Paid = 0; c.PaidToday = false; }
+                    s.UnusedTonight = 0;
+                    foreach (var c in s.Hand.Where(c => c.Prepaid && !s.Routes.Any(r => r.Pax.Count > 0 && r.Legs.Any(l => l.Card == c))).ToList()) { back += c.Paid; c.Paid = 0; c.PaidToday = false; s.UnusedTonight++; }
                     if (back > 0) { s.Cash(Caisse.Frais, back); s.Night.Add("Tickets restés au guichet : +" + back + " F remboursés."); }
                 }
                 // les tickets des trajets annulés quittent la main (le dernier soir, tout part à la défausse)

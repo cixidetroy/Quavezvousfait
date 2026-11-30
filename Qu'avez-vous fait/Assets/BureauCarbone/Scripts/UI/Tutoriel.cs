@@ -40,6 +40,7 @@ namespace BureauCarbone
         public const string B10 = "Voici la Suie d’hier : ces billets vous sont imposés aujourd’hui.";
         public const string B11 = "Chaque soir, gardez un de ces billets pour votre agence, ou passez.";
         public const string B12 = "Le lundi, vous pouvez acheter un objet pour le bureau, ou ouvrir une nouvelle ligne.";
+        public const string B15 = "Les tickets que vous n’avez pas utilisés aujourd’hui vous sont remboursés et retournent au casier.";   // 30 nov. (soir, Sophie)
         public const string B13 = "Le vendredi, la boutique : une carte spéciale, une amélioration de billet, ou le ramoneur pour effacer de la Suie.";
         // les mots des bulles et du menu
         public const string Suivant = "Suivant";
@@ -208,7 +209,7 @@ namespace BureauCarbone
             int next = -1;
             if (tutoStep == 7 && tutoThief == null && TutoReady(7)) { TutoAddThief(); RenderAll(); return; }   // sa fiche arrive, la bulle à l'image suivante
             if (TutoMain(tutoStep) && TutoReady(tutoStep)) next = tutoStep;
-            else foreach (int k in new[] { 12, 10, 9, 11, 13 }) if (!tutoSeen.Contains(k) && (tutoStep == 1 ? false : true) && TutoReady(k)) { next = k; break; }
+            else foreach (int k in new[] { 12, 10, 9, 15, 11, 13 }) if (!tutoSeen.Contains(k) && (tutoStep == 1 ? false : true) && TutoReady(k)) { next = k; break; }
             if (next > 0) TutoShow(next);
         }
 
@@ -229,6 +230,7 @@ namespace BureauCarbone
                 case 9: return s.Phase == Phase.Day && TutoCalm && s.Routes.Any(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0));
                 case 10: return Choosing && TutoCalm && s.AtRandom.Count > 0 && tutoStep > 4;
                 case 11: return s.Phase == Phase.Evening && TutoFind("Éventail").HasValue;
+                case 15: return s.Phase == Phase.Evening && s.UnusedTonight > 0 && TutoCalmLettre;   // (le premier soir où un ticket n'a pas servi)
                 case 12: return s.Phase == Phase.Monday && TutoFind("Proposition ", "Objet ").HasValue && tutoStep != 1;
                 case 13: return s.Phase == Phase.Deck && TutoTarget(13).HasValue;   // les propositions du vendredi : sur la page de fin de semaine (« Fiche »), ou l'écran du vendredi
             }
@@ -274,6 +276,7 @@ namespace BureauCarbone
                 case 7: return Reglages.DispositionC && tutoThief != null ? (letterOpen ? TutoFind("Oust de " + tutoThief.Who) : TutoFind("Bordereau de " + tutoThief.Who)) : TutoFind("Oust");
                 case 8: return Union(IlCup, IlEndButton);
                 case 14: return (Ill && Reglages.DispositionC ? TutoFreeSeat() : null) ?? Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
+                case 15: return IlMoney;   // la caisse : le remboursement
                 case 9: { var sm = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0)); return (sm != null ? TutoFind("Véhicule du trajet " + sm.Id) : null) ?? IlSoot; }   // le véhicule qui fume (la Suie en haut n'apparaît qu'avec la première Suie)
                 case 10: return IlHand;
                 case 11: return TutoFind("Éventail");
@@ -286,7 +289,7 @@ namespace BureauCarbone
         string TutoText(int k) => k switch
         {
             1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => TutoTextes.B3, 4 => TutoTextes.B4, 5 => tuto5Sel ? TutoTextes.B5Suite : TutoTextes.B5, 6 => TutoTextes.B6,
-            7 => Reglages.DispositionC ? (letterOpen ? TutoTextes.B7COust : TutoTextes.B7C) : TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
+            7 => Reglages.DispositionC ? (letterOpen ? TutoTextes.B7COust : TutoTextes.B7C) : TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, 15 => TutoTextes.B15, _ => TutoTextes.B13,
         };
 
         // Bulle qui explique : un clic n'importe où passe (et le voile bloque tout) ; bulle qui demande un geste : le trou du voile
@@ -378,6 +381,7 @@ namespace BureauCarbone
         void TutoShow(int k)
         {
             TutoClear();
+            if (k == 14 && Ill && Reglages.DispositionC) RenderHand();   // (les billets de la cour, figés pour la bulle)
             var target = TutoTarget(k);
             if (k != 1 && !target.HasValue) { if (TutoMain(k)) tutoStep = TutoNext(k); else tutoSeen.Add(k); return; }   // introuvable : on saute
             tutoShown = k; tutoClicked = false;

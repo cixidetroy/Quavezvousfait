@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -74,11 +75,14 @@ namespace BureauCarbone.Tests
 
             // le tampon : les crédits, puis « Fermer »
             yield return Click(Ref(root, 1411, 755));   // le tampon « CRÉDITS »
-            Assert.IsNotNull(v.FindByName("Fenêtre des crédits"), "le tampon ouvre les crédits");
+            // 30 nov. (soir) : la même feuille qu'à la fin du jeu, avec le texte de Sophie ; un clic à côté la referme
+            var sheet = v.FindByName("Feuille des crédits");
+            Assert.IsNotNull(sheet, "le tampon ouvre les crédits");
+            Assert.IsTrue(sheet.GetComponentsInChildren<UnityEngine.UI.Text>().Any(t => t.text.Contains("Gabriel Sousa")), "les crédits de Sophie");
             UiFlowTests.Shot("accueil-2-credits");
             yield return null; // la capture change le canevas jusqu'à l'image suivante
-            yield return Click(GameView.ScreenCenter(v.FindByName("Bouton Fermer")));
-            Assert.IsNull(v.FindByName("Fenêtre des crédits"), "« Fermer » referme les crédits");
+            yield return Click(Ref(root, 60, 60));
+            Assert.IsNull(v.FindByName("Feuille des crédits"), "un clic à côté referme les crédits");
 
             // survol de la pancarte : elle monte et se redresse ; clic : la partie de 1840
             Move(mouse.position, Ref(root, 1540, 609));

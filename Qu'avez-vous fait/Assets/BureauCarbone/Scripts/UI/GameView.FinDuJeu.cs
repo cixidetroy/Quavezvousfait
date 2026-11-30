@@ -279,19 +279,20 @@ namespace BureauCarbone
             UIKit.Stretch(UIKit.Rect(p, "Filet", EraTheme.Hex("#D9C9A6"), true).rectTransform);
             UIKit.Stretch(UIKit.Rect(p, "Papier", LetterPaper).rectTransform, 2, 2, 2, 2);
             UIKit.LabelAt(p, "Crédits", fell, 38, FdjBrick, 0, 18, w, 46, TextAnchor.MiddleCenter);
-            // 30 nov. : le texte de Sophie
-            const string text =
+            var body = UIKit.LabelAt(p, CreditsTexte, fell, 20, LetterInk, 30, 70, w - 60, h - 84, TextAnchor.UpperCenter);
+            body.resizeTextForBestFit = true; body.resizeTextMinSize = 14; body.resizeTextMaxSize = 20;
+        }
+
+        // 30 nov. (soir) : le texte de Sophie, le même pour la fin du jeu et l'écran titre (Gabriel ajouté)
+        const string CreditsTexte =
                 "Game design et histoires : Sophie Pagès\n" +
                 "Dessins : Melissa (1840) and Chat GPT (1960 and 2020, waiting to be replaced soon)\n" +
-                "Programmation : Sophie Pagès with Claude AI\n\n" +
+                "Programmation : Sophie Pagès with Claude AI, Gabriel Sousa\n\n" +
                 "Musique :\n" +
                 "« Waltz » de Peter Eastman\nhttps://opengameart.org/content/waltz\nLicence : Creative Commons Attribution 3.0 (CC BY 3.0)\n\n" +
                 "« Parisian » de Kevin MacLeod (incompetech.com)\nLicence : Creative Commons Attribution 4.0 (CC BY 4.0)\n\n" +
                 "« A cup of tea » de TAD\nhttps://opengameart.org/content/lofi-compilation\nLicence : CC0 (domaine public)\n\n" +
                 "Fait pour la Indie Game Jam, sur le thème « Voyage ».";
-            var body = UIKit.LabelAt(p, text, fell, 20, LetterInk, 30, 70, w - 60, h - 84, TextAnchor.UpperCenter);
-            body.resizeTextForBestFit = true; body.resizeTextMinSize = 14; body.resizeTextMaxSize = 20;
-        }
 
         void CloseCredits()
         {

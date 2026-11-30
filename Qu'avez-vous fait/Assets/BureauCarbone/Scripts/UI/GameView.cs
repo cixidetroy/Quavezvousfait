@@ -155,6 +155,8 @@ namespace BureauCarbone
         // Le panneau des crédits : texte « credits » du fichier de données (à écrire), et un bouton pour fermer.
         void ShowCredits()
         {
+            // 30 nov. (soir, Sophie : « il faut mettre les crédits dans la page crédits ») : la même feuille qu'à la fin du jeu
+            if (modalLayer != null) { CloseModal(); OpenCredits(modalLayer); return; }
             CloseModal();
             const float bw = 760, bh = 520;
             modal = UIKit.Stretch(UIKit.Node("Fenêtre des crédits", modalLayer));
@@ -1519,6 +1521,8 @@ namespace BureauCarbone
                 hv.toFront = true;
                 hv.shadow = sel ? null : rt.Find("Ombre")?.GetComponent<Graphic>();
                 if (sel) hv.restAngle = -2;
+                // 30 nov. (soir, Sophie : « le carré lumineux se décale ») : pendant la bulle 14, les billets de la cour ne bougent plus
+                if (ticketCour && TutoLive && tutoStep == 14) { hv.scale = 1f; hv.offset = Vector2.zero; }
                 if (Ill && Reglages.BulleBillet) hv.tip = TicketTip(rt, c, k, s.AtRandom.Contains(c));   // 29 nov. (bloc 4) : le ticket en mots
                 else if (Ill && Reglages.LegendeBillet && c.Kind == CardKind.Transport) hv.tip = LegendTip(rt, true, k);   // 30 nov. : ce que disent les symboles
 

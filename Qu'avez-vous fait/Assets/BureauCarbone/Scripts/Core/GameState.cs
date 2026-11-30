@@ -283,6 +283,7 @@ namespace BureauCarbone
         public readonly HashSet<string> Declined = new HashSet<string>();
         // 30 nov. (soir, Sophie : « en cliquant sur la montre, voir les oust du jour pour changer d'avis ») : les renvoyés du jour
         public readonly List<Traveler> OustToday = new List<Traveler>();
+        public int UnusedTonight;   // 30 nov. (soir) : les tickets payés ce matin qui ne sont pas partis (remboursés ce soir)
 
         public void Record(Traveler t, string outcome)
         {
