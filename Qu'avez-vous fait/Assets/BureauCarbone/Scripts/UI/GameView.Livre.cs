@@ -19,11 +19,13 @@ namespace BureauCarbone
         List<LogEntry> bookEntries;
         int bookSpread;
         bool bookEvening, bookSkip;
+        LogEntry bookStory;   // 30 nov. (Sophie) : la bulle cliquée : la fin de l'histoire de ce voyageur
         const float RefW = 1536, RefH = 1024;
         static readonly Color BookGreen = EraTheme.Hex("#2F5233"), BookBrown = EraTheme.Hex("#5A3A1C");
 
         void OpenArrivalBook(List<LogEntry> entries, bool evening)
         {
+            bookStory = null;
             bookEntries = entries;
             bookSpread = 0;
             bookEvening = evening;
@@ -111,6 +113,19 @@ namespace BureauCarbone
             ch.scale = 1.08f;
             ch.onClick = CloseArrivalBook;
 
+            // la fin de l'histoire, dans une grande bulle au-dessus de la fiche du voyageur
+            int si = bookStory != null ? page.IndexOf(bookStory) : -1;
+            if (si >= 0 && !string.IsNullOrEmpty(bookStory.Text))
+            {
+                float dx = si == 0 ? 0 : 685, bx = (150 + dx) * k, bw2 = 560 * k;
+                var probe = UIKit.Label(book, bookStory.Text, Hand, Mathf.RoundToInt(34 * k), LetterInk);
+                float bh2 = Mathf.Max(120 * k, UIKit.FitHeight(probe, bw2 - 70 * k) + 70 * k);
+                Object.Destroy(probe.gameObject);
+                var big = Bubble(book, bx, 230 * k, bw2, bh2, null, 0, true);
+                var txt = UIKit.LabelAt(big, bookStory.Text, Hand, Mathf.RoundToInt(34 * k), LetterInk, 35 * k, 25 * k, bw2 - 70 * k, bh2 - 40 * k, TextAnchor.MiddleCenter);
+                txt.raycastTarget = false;
+                Pointer.On(big.gameObject).Click = _ => { bookStory = null; bookSkip = true; RenderArrivalBook(); };
+            }
             ctl.StartCoroutine(RevealFiches(fiches));
         }
 
@@ -134,6 +149,13 @@ namespace BureauCarbone
             var ville = s.Era.villes.FirstOrDefault(v => v.cle == e.City);
             var mon = ville != null && !string.IsNullOrEmpty(ville.monument) ? MelissaArt.Illustre("carte/monuments/" + ville.monument) : null;
             if (mon != null) DrawAt(fiche, mon, Fit(mon, bub.x + bub.width * 0.17f, bub.y + bub.height * 0.13f, bub.width * 0.7f, bub.height * 0.62f), "Lieu d'arrivée").raycastTarget = false;
+            // un clic sur la bulle : la fin de son histoire (un autre clic la referme)
+            var bubZone = UIKit.Place(UIKit.Rect(fiche, "Bulle (clic)", Color.clear, true).rectTransform, bub.x, bub.y, bub.width, bub.height);
+            var entry = e;
+            Pointer.On(bubZone.gameObject).Click = _ => { bookStory = bookStory == entry ? null : entry; bookSkip = true; RenderArrivalBook(); };
+            var bh = bubZone.gameObject.AddComponent<TitleHover>();
+            bh.enter = () => bubZone.localScale = Vector3.one * 1.04f;
+            bh.exit = () => bubZone.localScale = Vector3.one;
             // le nom et sa fioriture
             var name = UIKit.LabelAt(fiche, e.P.Who, Title, Mathf.RoundToInt(e.P.Who.Length > 22 ? 44 * k : 58 * k), BookBrown, f.x + 10 * k, 540 * k, f.width - 20 * k, 70 * k, TextAnchor.MiddleCenter);
             name.horizontalOverflow = HorizontalWrapMode.Overflow;

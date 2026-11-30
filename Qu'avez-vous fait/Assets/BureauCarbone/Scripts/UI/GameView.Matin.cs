@@ -252,9 +252,11 @@ namespace BureauCarbone
                 var g = UIKit.Stretch(UIKit.Node("Pointillés", place)).gameObject.AddComponent<ShapeGraphic>();
                 g.viewBox = new Rect(0, 0, tw2, th2);
                 var pts = new[] { new Vector2(3, 3), new Vector2(tw2 - 3, 3), new Vector2(tw2 - 3, th2 - 3), new Vector2(3, th2 - 3) };
-                g.Polyline(pts, 3, Cream, 10, 7, true);
+                // 30 nov. (1960) : sur le mur crème, les pointillés et le mot à l'encre brune (en crème, ils ne se voyaient pas)
+                var slotInk = MelissaArt.IlluEpoque == "1960" ? EraTheme.Hex("#8A6A4A") : Cream;
+                g.Polyline(pts, 3, slotInk, 10, 7, true);
                 g.raycastTarget = false;
-                UIKit.LabelAt(place, "place libre", Hand, 28, Cream, 0, 0, tw2, th2, TextAnchor.MiddleCenter, FontStyle.Normal);
+                UIKit.LabelAt(place, "place libre", Hand, 28, slotInk, 0, 0, tw2, th2, TextAnchor.MiddleCenter, FontStyle.Normal);
             }
         }
 

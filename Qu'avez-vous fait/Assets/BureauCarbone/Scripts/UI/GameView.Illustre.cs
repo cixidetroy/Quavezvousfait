@@ -98,6 +98,9 @@ namespace BureauCarbone
         void IlBackground()
         {
             var fond = MelissaArt.Illustre("fond_bureau");
+            // 30 nov. (Sophie : « enlever les tableaux derrière les gens ») : en 1960, les trois affiches du carrelage sont recouvertes de
+            // carreaux pris dans la même rangée (motif de 68 px, mesuré sur fond_bureau.png en 1920 × 1080)
+            if (fond != null && MelissaArt.IlluEpoque == "1960" && Reglages.SansAffiches1960) fond = MelissaArt.TilesOver(fond, 550, 1450, 815, 1016, 68, 136);
             if (fond != null) DrawAt(board, fond, new Rect(0, 0, SW, SH), "Fond du bureau");
             else
             {
@@ -148,7 +151,7 @@ namespace BureauCarbone
                 if (through != null) DrawAt(windowView, through, r, "Vue");
                 DrawAt(windowView, cadre, r, "Cadre de la fenêtre");
                 // 30 nov. (1960) : le nom de l'agence collé sur la bande verte de la vitrine, vu de l'intérieur (à l'envers)
-                if (white)
+                if (white && Reglages.NomAgenceVitrine)   // 30 nov. (Sophie : « très moche ») : éteint
                 {
                     var name = UIKit.LabelAt(windowView, "AGENCE VANDERMEULEN", Title, 26, Color.white, r.x, r.y + r.height * 0.025f, r.width, r.height * 0.1f, TextAnchor.MiddleCenter, FontStyle.Normal);
                     name.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -784,8 +787,12 @@ namespace BureauCarbone
             UIKit.LabelAt(stamp, t.Cas.billet + " F", Hand, 22, DueRed, 0, t.Prime > 0 ? 4 : 9, sz, 24, TextAnchor.MiddleCenter, FontStyle.Normal);
             if (t.Prime > 0) UIKit.LabelAt(stamp, "+" + t.Prime, Hand, 16, DueRed, 0, 24, sz, 16, TextAnchor.MiddleCenter, FontStyle.Normal);
             UIKit.Stretch(UIKit.Rect(stamp, "Zone", Color.clear, true).rectTransform);
-            var stampTip = Tip(box, StampText(t), stamp.anchoredPosition.x, -stamp.anchoredPosition.y - 28, Ink, true);
-            stamp.gameObject.AddComponent<TipHover>().tip = stampTip.gameObject;
+            // 30 nov. (Sophie) : plus de bulle « billet 3 F · pas de bonus » au survol du tampon (Reglages.BulleTampon)
+            if (Reglages.BulleTampon)
+            {
+                var stampTip = Tip(box, StampText(t), stamp.anchoredPosition.x, -stamp.anchoredPosition.y - 28, Ink, true);
+                stamp.gameObject.AddComponent<TipHover>().tip = stampTip.gameObject;
+            }
 
             // l'enveloppe, bien visible dans le coin bas-droit : fermée tant que la lettre n'a jamais été lue, pâlie ensuite
             const float ew = 46, eh = 36;

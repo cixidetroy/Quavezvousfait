@@ -167,6 +167,28 @@ namespace BureauCarbone
             return a;
         }
 
+        // 30 nov. (1960) : recouvre le rectangle [x0, x1] × [y0, y1] de l'image (pixels, y vers le bas) avec le motif de carreaux pris à
+        // partir de la colonne srcX (période period) : chaque pixel prend celui de la même ligne, à la même place dans le motif.
+        public static Art TilesOver(Art a, int x0, int x1, int y0, int y1, int period, int srcX)
+        {
+            if (a == null) return null;
+            string key = "carreaux|" + a.Tex.GetInstanceID() + "|" + x0 + "|" + x1 + "|" + y0 + "|" + y1;
+            if (cache.TryGetValue(key, out var done)) return done;
+            int w = a.Tex.width, h = a.Tex.height;
+            var px = ReadAll(a.Tex, w, h);
+            for (int y = Mathf.Max(0, y0); y <= Mathf.Min(h - 1, y1); y++)
+            {
+                int row = (h - 1 - y) * w;   // la texture part du bas
+                for (int x = Mathf.Max(0, x0); x <= Mathf.Min(w - 1, x1); x++) px[row + x] = px[row + srcX + (x % period)];
+            }
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = a.Tex.name + " (sans affiches)", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            done = new Art { Tex = tex, Src = a.Src, Provisoire = true };
+            cache[key] = done;
+            return done;
+        }
+
         public static Art Through(Art frame, Art view, bool whiteGlass = false)
         {
             if (frame == null || view == null) return null;
