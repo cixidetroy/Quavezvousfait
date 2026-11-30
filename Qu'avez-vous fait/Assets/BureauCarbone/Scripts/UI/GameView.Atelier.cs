@@ -70,6 +70,7 @@ namespace BureauCarbone
             if (upgradeShown != w.ToUpgrade && !Instant)
             {
                 upgradeShown = w.ToUpgrade;
+                Sons.Jouer(Son.Amelioration);
                 t.gameObject.AddComponent<Jolt>();
             }
             float bx = x0 + TicketW * k + 30;

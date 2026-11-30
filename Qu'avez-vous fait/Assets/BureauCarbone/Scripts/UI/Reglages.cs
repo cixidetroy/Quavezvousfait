@@ -174,5 +174,33 @@ namespace BureauCarbone
         public const float FanionLarge = 24f;
         // RÉGLAGE : l'écart entre deux fanions du même jour (côte à côte, 3 au plus)
         public const float FanionEcart = 13f;
+
+        // ---- les sons (30 nov.) : volumes de 0 (muet) à 1 ; les fichiers sont dans Resources/Sons (voir Sons.cs)
+        // RÉGLAGE : le volume de tout (musique et bruitages)
+        public const float SonGeneral = 1f;
+        // RÉGLAGE : la valse en fond
+        public const float SonMusique = 0.35f;
+        // RÉGLAGE : le petit clic des boutons et des écriteaux
+        public const float SonClic = 0.5f;
+        // RÉGLAGE : le survol des tickets, des écriteaux et des boutons (0 : pas de son au survol)
+        public const float SonSurvol = 0.25f;
+        // RÉGLAGE : le refus (le petit papier qui dit pourquoi)
+        public const float SonErreur = 0.6f;
+        // RÉGLAGE : les tampons (arrivées, « Refusé », billet du soir)
+        public const float SonTampon = 0.7f;
+        // RÉGLAGE : les pièces qui tombent dans la caisse
+        public const float SonPiece = 0.55f;
+        // RÉGLAGE : le crayon (la croix sur le jour fini, les fiches du registre)
+        public const float SonCrayon = 0.6f;
+        // RÉGLAGE : le rideau de fer qui tombe ou se lève
+        public const float SonRideau = 0.7f;
+        // RÉGLAGE : le tic-tac de l'horloge pendant que les véhicules avancent la nuit
+        public const float SonHorloge = 0.4f;
+        // RÉGLAGE : les jingles de fin de semaine et de fin d'époque
+        public const float SonJingle = 0.7f;
+        // RÉGLAGE : tous les autres bruitages (lettre, ticket, véhicule, registre…)
+        public const float SonBruitage = 0.7f;
+        // RÉGLAGE : un même son n'est pas rejoué à moins de tant de secondes (évite les rafales)
+        public const float SonEcartMin = 0.06f;
     }
 }

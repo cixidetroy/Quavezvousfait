@@ -165,7 +165,7 @@ namespace BureauCarbone
             {
                 if (!Playing || !s.Routes.Contains(rr)) return;
                 CloseTripCard();
-                Apply(RouteBuilder.Cut(s, rr, rr.Legs.Count - 1));
+                Apply(Sons.SiOk(RouteBuilder.Cut(s, rr, rr.Legs.Count - 1), Son.Retirer));
             };
         }
     }

@@ -99,6 +99,7 @@ namespace BureauCarbone
         IEnumerator ShutterDown(string caption = null)
         {
             fading = true;
+            Sons.Jouer(Son.Rideau);
             ShowShutter(ShutterOpen, null);
             shutterHit.raycastTarget = true;
             for (float t = 0; t < 1f;)
@@ -130,6 +131,7 @@ namespace BureauCarbone
         // Le rideau baissé se lève : un petit à-coup, puis il monte dans le coffre. Les clics passent dessous.
         IEnumerator ShutterUp()
         {
+            Sons.Jouer(Son.Rideau);
             ShowShutter(0, shutterCap != null ? shutterCap.text : null);
             shutterHit.raycastTarget = false;
             fading = false;

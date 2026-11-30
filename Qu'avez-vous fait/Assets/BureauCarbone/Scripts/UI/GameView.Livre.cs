@@ -28,6 +28,7 @@ namespace BureauCarbone
             bookSpread = 0;
             bookEvening = evening;
             bookSkip = !evening || Instant;
+            Sons.Jouer(Son.Registre);
             RenderArrivalBook();
         }
 
@@ -99,7 +100,7 @@ namespace BureauCarbone
             UIKit.Stretch(UIKit.Rect(arrowNode, "Zone", Color.clear, true).rectTransform);
             var ah = Hover.On(arrowNode);
             ah.scale = 1.06f;
-            ah.onClick = () => { if (more) { bookSpread++; bookSkip = !bookEvening; RenderArrivalBook(); } else CloseArrivalBook(); };
+            ah.onClick = () => { if (more) { Sons.Jouer(Son.Page); bookSpread++; bookSkip = !bookEvening; RenderArrivalBook(); } else CloseArrivalBook(); };
             // la croix
             var cross = R(1431, 31, 1506, 106);
             var crossNode = UIKit.Place(UIKit.Node("Fermer le registre", book), cross.x, cross.y, cross.width, cross.height);
@@ -222,6 +223,7 @@ namespace BureauCarbone
                 if (cg == null) yield break;
                 cg.alpha = 1;
                 for (float t = 0; t < 0.3f && !bookSkip; t += Time.unscaledDeltaTime) yield return null;
+                if (!bookSkip) Sons.Jouer(Son.Tampon);
                 for (float t = 0; t < 1f && !bookSkip; t += Time.unscaledDeltaTime / 0.28f)
                 {
                     if (stamp == null) yield break;

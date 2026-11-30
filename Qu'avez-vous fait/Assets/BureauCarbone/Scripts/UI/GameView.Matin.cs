@@ -18,8 +18,8 @@ namespace BureauCarbone
 
         // pour les tests : le matin de composition, un clic sur une case du casier, le bouton « Ouvrir le guichet »
         public bool ComposingHand => Choosing;
-        public void PickTicket(Card c) { if (ChoosingNow) Apply(DayFlow.TakeInHand(s, c)); }
-        public void PutTicketBack(Card c) { if (ChoosingNow) Apply(DayFlow.PutBack(s, c)); }
+        public void PickTicket(Card c) { if (ChoosingNow) Apply(Sons.SiOk(DayFlow.TakeInHand(s, c), Son.TicketPrend)); }
+        public void PutTicketBack(Card c) { if (ChoosingNow) Apply(Sons.SiOk(DayFlow.PutBack(s, c), Son.TicketRepose)); }
         public void OpenCounterButton() => OpenTheCounter();
         public void CloseTheLetter() { if (letterOpen) CloseLetter(); }
 
@@ -163,7 +163,7 @@ namespace BureauCarbone
             {
                 if (!ChoosingNow) return;
                 pickFrom[card] = LocalOf(cell) + new Vector2(-w / 2 + 5 + tw / 2, 0);
-                Apply(DayFlow.TakeInHand(s, card));
+                Apply(Sons.SiOk(DayFlow.TakeInHand(s, card), Son.TicketPrend));
             };
         }
 
@@ -172,7 +172,7 @@ namespace BureauCarbone
             if (!ChoosingNow) return;
             selPax = null; hoverPax = null;
             if (letterOpen) CloseLetter();
-            Apply(DayFlow.OpenCounter(s));
+            Apply(Sons.SiOk(DayFlow.OpenCounter(s), Son.GuichetOuvre));
         }
 
         // Le guichet fermé : un écriteau sur le mur du hall, à la place des voyageurs.
@@ -242,7 +242,7 @@ namespace BureauCarbone
                 hv.offset = new Vector2(-10, 0);
                 hv.scale = 1.04f;
                 var back = e.Last(x => !s.AtRandom.Contains(x));
-                hv.onClick = () => { if (ChoosingNow) Apply(DayFlow.PutBack(s, back)); };
+                hv.onClick = () => { if (ChoosingNow) Apply(Sons.SiOk(DayFlow.PutBack(s, back), Son.TicketRepose)); };
             }
             for (int j = 0; j < empties; j++)
             {

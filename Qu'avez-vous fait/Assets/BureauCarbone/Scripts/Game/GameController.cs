@@ -26,6 +26,7 @@ namespace BureauCarbone
             }
             view = new GameView(this, data);
             view.ShowTitle();
+            Sons.Musique();   // 30 nov. : la valse, dès l'écran titre
         }
 
         GameData Load(out string error)
@@ -68,6 +69,7 @@ namespace BureauCarbone
             if (kb == null || view == null) return;
             if (kb.f5Key.wasPressedThisFrame) view.Restart();
             if (kb.escapeKey.wasPressedThisFrame) view.Escape();
+            if (kb.mKey.wasPressedThisFrame) Sons.Muet();   // 30 nov. : M coupe et remet le son
             if (kb.f8Key.wasPressedThisFrame) view.CheatEra(kb.shiftKey.isPressed ? -1 : 1); // triche : époque suivante / précédente
         }
     }

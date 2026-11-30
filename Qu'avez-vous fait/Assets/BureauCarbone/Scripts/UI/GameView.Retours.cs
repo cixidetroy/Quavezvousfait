@@ -29,6 +29,7 @@ namespace BureauCarbone
             var why = nopePending;
             nopePending = null;
             if (string.IsNullOrEmpty(why) || Instant || dragLayer == null) return;
+            Sons.Jouer(Son.Erreur);
             var m = UnityEngine.InputSystem.Mouse.current;
             Vector2 screen = m != null ? m.position.ReadValue() : new Vector2(Screen.width / 2f, Screen.height / 2f);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(dragLayer, screen, null, out var local);
@@ -74,7 +75,7 @@ namespace BureauCarbone
             if (r == null || !s.Routes.Contains(r)) return;
             if (before.HasValue) { gainRoute = r; gainDelta = RouteProfit(r) - before.Value; }
             int cap = r.Legs[0].Card.Seats;
-            if (cap >= Reglages.CompletPlacesMin && RouteBuilder.Seats(r, 0) >= cap) fullRoute = r;
+            if (cap >= Reglages.CompletPlacesMin && RouteBuilder.Seats(r, 0) >= cap) { fullRoute = r; Sons.Jouer(Son.Complet, 0.15f); }
         }
 
         void AfterApplyFx()

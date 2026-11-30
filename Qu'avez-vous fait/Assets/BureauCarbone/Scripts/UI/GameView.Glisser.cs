@@ -82,6 +82,7 @@ namespace BureauCarbone
         IEnumerator RollFx(RectTransform g, Route r)
         {
             rolling = true; skipRoll = false;
+            Sons.Jouer(Son.VehiculeRoule);
             var leg = r.Legs[0];
             var pts = MapView.LegPts(s.Era, leg);
             // jusqu'à sa place : là où MapView.Convoy le dessine (Reglages.VehiculePlace du premier tronçon)
@@ -123,7 +124,7 @@ namespace BureauCarbone
                 var r = map.VehicleAt(screen);
                 if (r != null && s.Routes.Contains(r) && r.Legs.Count > 0)
                 {
-                    Apply(RouteBuilder.Cut(s, r, r.Legs.Count - 1));
+                    Apply(Sons.SiOk(RouteBuilder.Cut(s, r, r.Legs.Count - 1), Son.Retirer));
                     return;
                 }
             }

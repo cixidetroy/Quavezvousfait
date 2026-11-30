@@ -458,8 +458,8 @@ namespace BureauCarbone
             map.Suitcase = Decor("objets/valise");
             if (Ill) IlMapPlaces(); else map.FitCitiesToDrawing(s.Era);
             map.Clicked = OnMapClick;
-            map.Cut = (r, i) => { if (Playing) Apply(RouteBuilder.Cut(s, r, i)); };
-            map.Unboard = (r, t) => { if (Playing) Apply(RouteBuilder.Unboard(s, r, t)); };
+            map.Cut = (r, i) => { if (Playing) Apply(Sons.SiOk(RouteBuilder.Cut(s, r, i), Son.Retirer)); };
+            map.Unboard = (r, t) => { if (Playing) Apply(Sons.SiOk(RouteBuilder.Unboard(s, r, t), Son.Retirer)); };
             map.FaceOf = Face;
             map.SeatClick = ClickSeat;
             map.ArtOf = TicketArt;
@@ -738,6 +738,7 @@ namespace BureauCarbone
             RenderCash();
             if (Ill) RenderHand();   // le voyageur choisi : ses tickets possibles
             var env = Wide ? (reader != null && envelopes.TryGetValue(reader, out var e) ? e : null) : envelope;
+            if (node != null) Sons.Jouer(Son.PapierGlisse);
             if (node != null) node.gameObject.AddComponent<FoldAway>().target = env != null ? env.transform.position : node.position;
         }
 
@@ -749,6 +750,7 @@ namespace BureauCarbone
             if (Wide) reopened = t;
             if (Ill) lettersRead.Add(t);
             letterOpen = true;
+            Sons.Jouer(Son.Page);
             RenderRoom();
             RenderMap();
         }
@@ -1309,7 +1311,7 @@ namespace BureauCarbone
         {
             // le matin, guichet fermé (28 nov.) : un clic sur le bordereau ouvre seulement sa lettre
             // 29 nov. (soir, Sophie) : la lettre ne s'ouvre qu'au premier clic ; ensuite, seule l'enveloppe la rouvre
-            if (Ill && ChoosingNow && s.Waiting.Contains(t)) { selPax = t; boardable = null; if (!lettersRead.Contains(t)) { reopened = t; lettersRead.Add(t); letterOpen = true; } hoverPax = null; RenderAll(); return; }
+            if (Ill && ChoosingNow && s.Waiting.Contains(t)) { selPax = t; boardable = null; bool first = !lettersRead.Contains(t); if (first) { reopened = t; lettersRead.Add(t); letterOpen = true; } Sons.Jouer(first ? Son.Page : Son.VoyageurChoisi); hoverPax = null; RenderAll(); return; }
             if (!Playing) return;
             selCard = null; hold.Card = null;
             if (armed != null) { var a = armed; armed = null; Apply(DayFlow.PlayAction(s, a, t)); return; }
@@ -1327,7 +1329,9 @@ namespace BureauCarbone
             // comptoir entier (refonte de 1840) : un clic choisit le voyageur, il le reste jusqu'au choix d'un autre
             selPax = Wide ? (s.Waiting.Contains(t) ? t : null) : selPax == t ? null : t;
             // 1840 illustré (écran final) : un clic sur le bordereau choisit le voyageur et ouvre sa lettre
-            if (Ill && selPax == t && s.Phase == Phase.Day && !lettersRead.Contains(t)) { reopened = t; lettersRead.Add(t); letterOpen = true; }
+            bool opens = Ill && selPax == t && s.Phase == Phase.Day && !lettersRead.Contains(t);
+            if (opens) { reopened = t; lettersRead.Add(t); letterOpen = true; }
+            Sons.Jouer(opens ? Son.Page : Son.VoyageurChoisi);
             boardable = null;
             hoverPax = null;
             // pas de consigne à l'écran (23 nov.)
@@ -1339,7 +1343,7 @@ namespace BureauCarbone
         public void ClickSeat(Route r, Traveler seated)
         {
             if (!Playing) return;
-            if (seated != null) { Apply(RouteBuilder.Unboard(s, r, seated)); return; }
+            if (seated != null) { Apply(Sons.SiOk(RouteBuilder.Unboard(s, r, seated), Son.Retirer)); return; }
             // un trajet de correspondance ne prend que ceux qui attendent dans sa ville de départ
             var t = !r.FromBrussels ? RouteBuilder.WaitingAt(s, r.Start).FirstOrDefault() : selPax ?? WaitingRoom.Counter(s);
             if (t == null && !r.FromBrussels) { Say("Personne n’attend de correspondance à " + s.Era.NomVille(r.Start) + ".", true); RenderMsg(); return; }
@@ -1550,6 +1554,7 @@ namespace BureauCarbone
             var spot = PileRt;
             if (spot == null) spot = FindByName("Tache de suie");
             if (spot == null) { pendingSoot.Clear(); yield break; }
+            Sons.Jouer(Son.Suie);
             Vector2 to = dragLayer.InverseTransformPoint(spot.TransformPoint(spot.rect.center));
             var count = spot.Find("Nombre")?.GetComponent<Text>();
             int shownCount = s.Discard.Count - pendingSoot.Sum(p => p.n);
@@ -1768,11 +1773,11 @@ namespace BureauCarbone
             hold.DragFrom = null;
             if (BenchZone.Contains(at))
             {
-                var back = RouteBuilder.Unboard(s, r, t);
+                var back = Sons.SiOk(RouteBuilder.Unboard(s, r, t), Son.Retirer);
                 if (back.Ok) WaitingRoom.ToBench(s, t);
                 Apply(back);
             }
-            else if (CounterZone.Contains(at)) Apply(RouteBuilder.Unboard(s, r, t));
+            else if (CounterZone.Contains(at)) Apply(Sons.SiOk(RouteBuilder.Unboard(s, r, t), Son.Retirer));
             else RenderAll();
         }
 
@@ -1821,7 +1826,7 @@ namespace BureauCarbone
             EndDrag();
             hold.DragFrom = null;
             vehicleFrom = null;
-            if (at.x >= HandX - 20 && at.y < HandBottom + 20) Apply(RouteBuilder.Cut(s, r, r.Legs.Count - 1));
+            if (at.x >= HandX - 20 && at.y < HandBottom + 20) Apply(Sons.SiOk(RouteBuilder.Cut(s, r, r.Legs.Count - 1), Son.Retirer));
             else RenderAll();
         }
 
@@ -2031,6 +2036,7 @@ namespace BureauCarbone
             var r = RouteBuilder.PlaceFit(s, card, t.Fit);
             if (r.Ok) foreach (var e in t.Fit.Path) InkTap(e);
             if (r.Ok) MoneyFloat(-card.Cost);   // 29 nov. (soir) : on voit l'argent baisser
+            if (r.Ok) Sons.Jouer(Son.TicketPose);
             if (r.Ok && chosen != null && s.Waiting.Contains(chosen))
             {
                 var last = t.Fit.Path.Count > 0 ? t.Fit.Path[t.Fit.Path.Count - 1] : null;
@@ -2051,6 +2057,7 @@ namespace BureauCarbone
             var front = WaitingRoom.Counter(s);
             int? gain0 = GainBefore(r);
             var res = RouteBuilder.Board(s, t, r);
+            if (res.Ok) Sons.Jouer(Son.Monter, 0.08f);   // après le bruit du ticket posé, quand le voyageur choisi monte tout seul
             if (res.Ok) NoteBoarded(r, gain0);
             if (res.Ok) pendingWarn = t;
             if (res.Ok && t == front) pendingBoard = t;
@@ -2124,6 +2131,7 @@ namespace BureauCarbone
                     if (s.CardUsed(c)) { Say("Ce ticket est déjà sur un trajet. Clique son étiquette sur la carte pour le retirer.", true); break; }
                     // un clic soulève le ticket ; un nouveau clic le repose
                     selCard = selCard == c ? null : c;
+                    Sons.Jouer(selCard != null ? Son.TicketPrend : Son.TicketRepose);
                     hold.Card = selCard;
                     hold.LiftTime = Time.unscaledTime;
                     hooked = null; hold.Hooked = null; hold.HoverCity = null; hold.HoverEdge = null;
@@ -2636,6 +2644,7 @@ namespace BureauCarbone
             TakeNightSnap();
             DayFlow.Evening(s);
             FlyToDiscard(handBefore);   // bloc 4 : la main glisse jusqu'à la défausse
+            if (handBefore.Count > 0) Sons.Jouer(Son.CartesDefausse);
             Say(null);
             // la règle est appliquée tout de suite ; puis la nuit sur la carte, sans fenêtre (23 nov.)
             ctl.StartCoroutine(NightFlow());
@@ -3186,6 +3195,7 @@ namespace BureauCarbone
         {
             if (s == null) return;
             foreach (var e in s.Carnet) if (e.Shown) e.Read = true;
+            Sons.Jouer(Son.Registre);
             registreSpread = -1;
             RenderRegistre();
             if (endTurn != null && s.Phase != Phase.End) RenderEndTurn();
@@ -3401,8 +3411,11 @@ namespace BureauCarbone
         }
 
         // La fin de l'époque, dans la colonne des tickets (vide à ce moment-là).
+        GameState endJingle;   // 30 nov. : le jingle de la fin, une fois par partie
+
         void End()
         {
+            if (endJingle != s) { endJingle = s; Sons.Jouer(Son.FinEpoque); }
             var box = UIKit.MakeBox(overlay, "Fin", 872, 30, 394, 676, th.Panel, th.Ink, 3, 6, th.Ink);
             var c = box.Content;
             UIKit.Recit(c, "Fin de l’époque · " + s.Era.Date(s.Day), 16, 14, th);

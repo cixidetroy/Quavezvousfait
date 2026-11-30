@@ -15,6 +15,7 @@ namespace BureauCarbone
         // ce que la semaine a déjà au matin de son premier jour (pour ne compter que la semaine)
         int weekSnap = -1, snapMoney, snapSuie, snapOnTime, snapLate, snapFailed;
         int weekSeen = -1;   // le jour (vendredi) dont l'écran de fin de semaine a été fermé
+        int weekJingle = -1;   // 30 nov. : le jour dont le jingle de fin de semaine a sonné
         int smokeShown = -1; // le jour où le fondu vers la vue enfumée a déjà été joué
 
         int CountIssue(string issue) => s.Carnet.Count(e => e.Issue == issue);
@@ -38,6 +39,7 @@ namespace BureauCarbone
 
         void WeekScreen()
         {
+            if (weekJingle != s.Day) { weekJingle = s.Day; Sons.Jouer(Son.FinSemaine); }   // 30 nov. : une fois par semaine
             // la scène de 1600 x 900, à l'échelle de l'écran (comme l'atelier)
             var root = UIKit.Place(UIKit.Node("Fin de la semaine", overlay), 0, 0, SW, SH);
             root.localScale = Vector3.one * (W / SW);

@@ -82,7 +82,7 @@ namespace BureauCarbone
                 fc.group = group;
                 fc.tilt = Tilts[i];
                 fc.basePos = slot.anchoredPosition;
-                fc.click = () => { Select(card); group.Restack(); };
+                fc.click = () => { Select(card); group.Restack(); Sons.Jouer(selected == card ? Son.TicketPrend : Son.TicketRepose); };
                 fcs[card] = fc;
                 group.Add(fc);
             }
@@ -240,7 +240,7 @@ namespace BureauCarbone
         public bool Over { get; private set; }
         float k = -1;
 
-        public void OnPointerEnter(PointerEventData e) { Over = true; group?.Restack(); }
+        public void OnPointerEnter(PointerEventData e) { Over = true; group?.Restack(); Sons.Jouer(Son.Survol); }
         public void OnPointerExit(PointerEventData e) { Over = false; group?.Restack(); }
         public void OnPointerClick(PointerEventData e) => click?.Invoke();
 

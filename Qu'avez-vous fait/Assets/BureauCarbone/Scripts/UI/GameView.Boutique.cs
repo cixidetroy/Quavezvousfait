@@ -118,7 +118,7 @@ namespace BureauCarbone
             UIKit.LabelAt(b, label, Title, 34, Cream, 0, 0, w - 80, 56, TextAnchor.MiddleCenter);
             var hv = Hover.On(b);
             hv.scale = can ? 1.04f : 1f;
-            if (can) hv.onClick = () => Apply(Boutique.Buy(s, p));
+            if (can) hv.onClick = () => Apply(Sons.SiOk(Boutique.Buy(s, p), Son.Piece));
             else if (!p.Sold)
             {
                 b.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
@@ -183,7 +183,7 @@ namespace BureauCarbone
                 hv.baseScale = k;
                 t.localScale = Vector3.one * k;
                 hv.scale = 1.08f;
-                hv.onClick = () => Apply(Boutique.Improve(s, c));
+                hv.onClick = () => Apply(Sons.SiOk(Boutique.Improve(s, c), Son.Amelioration));
             }
         }
 

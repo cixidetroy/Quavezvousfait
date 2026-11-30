@@ -85,6 +85,7 @@ namespace BureauCarbone
             hold.Anim = 0;
             skipStep = false;
             float t0 = Time.time, dur = days <= 1 ? 1.1f : 0.9f + 0.45f * days;
+            Sons.Horloge(days > 0);
             while (days > 0)
             {
                 hold.Anim = Skipping ? days : Mathf.Clamp01((Time.time - t0) / dur) * days;
@@ -92,6 +93,7 @@ namespace BureauCarbone
                 if (hold.Anim >= days) break;
                 yield return null;
             }
+            Sons.Horloge(false);
         }
 
         // ---------------------------------------------------------------- les tampons
@@ -175,6 +177,7 @@ namespace BureauCarbone
                     {
                         UnityEngine.Object.Destroy(f.rt.gameObject);
                         shown += f.amount;
+                        Sons.Jouer(Son.Piece);
                         if (cashFigure != null) { cashFigure.text = cashFormat(shown); if (cashFigure.GetComponent<Jolt>() == null) cashFigure.gameObject.AddComponent<Jolt>(); }
                     }
                 }
@@ -204,6 +207,7 @@ namespace BureauCarbone
         IEnumerator CrossFx()
         {
             if (Instant) yield break;
+            Sons.Jouer(Son.Crayon);
             skipStep = false;
             for (float t = 0; t < 1; )
             {

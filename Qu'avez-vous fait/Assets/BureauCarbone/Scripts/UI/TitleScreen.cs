@@ -218,9 +218,9 @@ namespace BureauCarbone
     public class TitleHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         public Action enter, exit, click;
-        public void OnPointerEnter(PointerEventData e) => enter?.Invoke();
+        public void OnPointerEnter(PointerEventData e) { if (enter != null) Sons.Jouer(Son.Survol); enter?.Invoke(); }   // 30 nov. : les sons
         public void OnPointerExit(PointerEventData e) => exit?.Invoke();
-        public void OnPointerClick(PointerEventData e) => click?.Invoke();
+        public void OnPointerClick(PointerEventData e) { if (click != null) Sons.Clic(); click?.Invoke(); }
     }
 
     // La pancarte de l'accueil : au survol, elle monte de 10 px et se redresse en 0,2 s ; elle revient de même.

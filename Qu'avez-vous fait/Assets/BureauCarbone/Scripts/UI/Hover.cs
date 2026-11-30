@@ -22,6 +22,7 @@ namespace BureauCarbone
         public float lift;               // 27 nov. : soulevé de tant de pixels (bordereau qui peut monter dans le trajet survolé)
         bool over;
         float k, lk;
+        float born;   // 30 nov. : un élément tout juste redessiné sous la souris ne fait pas le bruit du survol
 
         // Une étiquette de survol passe devant tout le reste de l'écran (tickets, autres personnages).
         public static void AboveAll(GameObject tip)
@@ -37,6 +38,7 @@ namespace BureauCarbone
             h.target = rt;
             h.basePos = rt.anchoredPosition;
             h.baseScale = rt.localScale.x;
+            h.born = Time.unscaledTime;
             return h;
         }
 
@@ -44,6 +46,8 @@ namespace BureauCarbone
         {
             over = true;
             if (toFront) transform.SetAsLastSibling();
+            // 30 nov. : ce qui grossit au survol (tickets, bordereaux, écriteaux, boutons) fait un petit bruit
+            if (scale > 1.001f && !hold && Reglages.SonSurvol > 0 && Time.unscaledTime - born > 0.3f) Sons.Jouer(Son.Survol);
             onEnter?.Invoke();
         }
 
@@ -51,7 +55,9 @@ namespace BureauCarbone
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (!e.dragging) onClick?.Invoke();
+            if (e.dragging || onClick == null) return;
+            Sons.Clic();   // le petit clic, si l'action ne joue pas déjà son propre son
+            onClick();
         }
 
         void Update()
@@ -292,6 +298,7 @@ namespace BureauCarbone
     {
         public float delay, hold = 1.4f;
         float t;
+        bool landed;
         Vector3 s0;
         CanvasGroup cg;
 
@@ -309,6 +316,7 @@ namespace BureauCarbone
             float u = t - delay;
             if (u < 0) return;
             float k = Mathf.Clamp01(u / 0.18f);
+            if (k >= 1 && !landed) { landed = true; Sons.Jouer(Son.Tampon); }   // 30 nov. : le bruit du tampon qui s'abat
             transform.localScale = s0 * Mathf.Lerp(1.6f, 1f, k * k);
             cg.alpha = u < 0.18f + hold ? Mathf.Clamp01(k * 2) : Mathf.Clamp01(1 - (u - 0.18f - hold) / 0.3f);
             if (u > 0.18f + hold + 0.3f) Destroy(gameObject);

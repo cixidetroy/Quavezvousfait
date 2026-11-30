@@ -93,7 +93,7 @@ namespace BureauCarbone
         {
             var t = UIKit.LabelAt(page, glyph, Title, 52, LetterInk, x, y, 50, 46, TextAnchor.MiddleCenter);
             t.raycastTarget = true;
-            Pointer.On(t.gameObject).Click = _ => { regPage += dir; regOpen = null; RenderRegistrePortraits(); };
+            Pointer.On(t.gameObject).Click = _ => { Sons.Jouer(Son.Page); regPage += dir; regOpen = null; RenderRegistrePortraits(); };
         }
 
         // Une bulle de bande dessinée (fond crème, contour à l'encre, petite queue en bas à gauche), avec un texte au milieu.
