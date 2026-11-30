@@ -32,7 +32,10 @@ namespace BureauCarbone
         // 1920 × 1080), x 25–370, à ses proportions ; les pancartes dessous, 15 px d'écart, même largeur, au-dessus de la bande orange
         static readonly Rect IlWindow60 = new Rect(21, 125, 288, 213);
         static Rect IlWindow => MelissaArt.Moderne ? IlWindow60 : IlWindow40;
-        static readonly Rect IlWall = new Rect(325, 635, 957, 175);     // le mur du hall : 20,3–80,1 % ; 70,6–90 %
+        static readonly Rect IlWall0 = new Rect(325, 635, 957, 175);    // le mur du hall : 20,3–80,1 % ; 70,6–90 %
+        // 30 nov. (soir, Gabriel : « le fond bugue depuis que la carte est à gauche ») : le mur du hall suit la carte (le haut crème
+        // du mur reste caché derrière elle au lieu de dépasser à sa droite)
+        static Rect IlWall => Reglages.Cour ? new Rect(IlMap.x - 3, IlWall0.y, IlMap.width + 6, IlWall0.height) : IlWall0;
         const float IlCounterTop = 783;                                 // le haut du comptoir, toute la largeur : y 87 %
         const float IlDeskLine = 842;                                   // la ligne où les objets sont posés : y 93,5 %
         static readonly Rect IlCounter = new Rect(325, 612, 957, 288);  // la zone des voyageurs (du haut des bustes au bas)
@@ -135,7 +138,9 @@ namespace BureauCarbone
                 UIKit.LabelAt(board, "fond_bureau.png", Ui, 10, new Color(1, 1, 1, 0.5f), 6, SH - 16, 300, 14);
             }
             // la fenêtre : la vue derrière les vitres, puis le cadre
-            windowView = UIKit.Place(UIKit.Node("Vitres", board), IlWindow.x, IlWindow.y, IlWindow.width, IlWindow.height);
+            // 30 nov. (soir, Gabriel, disposition « la cour ») : la carte, poussée à gauche, couvre la fenêtre ; on ne la dessine
+            // plus (son bord dépassait au bord gauche de l'écran)
+            windowView = Reglages.Cour ? null : UIKit.Place(UIKit.Node("Vitres", board), IlWindow.x, IlWindow.y, IlWindow.width, IlWindow.height);
             IlWindowView();
             // le mur du hall, derrière les voyageurs : à ses proportions (pas étiré), calé en bas de sa place et sous la carte, pour
             // qu'on voie ses boiseries et pas seulement le haut crème

@@ -166,7 +166,7 @@ namespace BureauCarbone.Tests
             Assert.IsFalse(v.LetterOpen, "pas de lettre qui s'ouvre seule le matin");
             Assert.IsNotNull(v.FindByName("Semainier"), "le semainier");
             Assert.IsNotNull(v.FindByName("Pastille du nombre"), "la pioche et son nombre");
-            Assert.IsNotNull(v.FindByName("Vitres"), "la vue, dans la fenêtre");
+            if (!Reglages.Cour) Assert.IsNotNull(v.FindByName("Vitres"), "la vue, dans la fenêtre");   // (la cour : la carte couvre la fenêtre)
             Assert.IsTrue(v.FindByName("Fin de la journée") != null || v.FindByName("Ouvrir le guichet") != null, "le bouton du bout du comptoir (« Ouvrir le guichet » le matin, 30 nov.)");
             Assert.IsNull(v.FindByName("Défausse"), "la défausse n'est plus affichée");
             Shot("illustre-1-journee");
