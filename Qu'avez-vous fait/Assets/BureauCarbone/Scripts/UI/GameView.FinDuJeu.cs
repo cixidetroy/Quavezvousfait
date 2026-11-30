@@ -271,14 +271,24 @@ namespace BureauCarbone
             var veil = UIKit.Rect(credits, "Voile", new Color(0, 0, 0, 0.35f), true);
             UIKit.Stretch(veil.rectTransform);
             Pointer.On(veil.gameObject).Click = _ => CloseCredits();
-            float w = 560, h = 300;
+            float w = 820, h = 640;
             var p = UIKit.Place(UIKit.Node("Feuille des crédits", credits), (SW - w) / 2, (SH - h) / 2, w, h);
             p.localEulerAngles = new Vector3(0, 0, -0.8f);
             UIKit.Stretch(UIKit.Rect(p, "Filet", EraTheme.Hex("#D9C9A6"), true).rectTransform);
             UIKit.Stretch(UIKit.Rect(p, "Papier", LetterPaper).rectTransform, 2, 2, 2, 2);
             UIKit.LabelAt(p, "Crédits", fell, 38, FdjBrick, 0, 18, w, 46, TextAnchor.MiddleCenter);
-            UIKit.LabelAt(p, "Game design et histoires : Sophie\nDessins : Melissa\nProgrammation : [à compléter]\nMusique : [à compléter]\nPolices : Caveat, IM Fell English",
-                fell, 23, LetterInk, 30, 74, w - 60, h - 90, TextAnchor.UpperCenter);
+            // 30 nov. : le texte de Sophie
+            const string text =
+                "Game design et histoires : Sophie Pagès\n" +
+                "Dessins : Melissa (1840) and Chat GPT (1960 and 2020, waiting to be replaced soon)\n" +
+                "Programmation : Sophie Pagès with Claude AI\n\n" +
+                "Musique :\n" +
+                "« Waltz » de Peter Eastman\nhttps://opengameart.org/content/waltz\nLicence : Creative Commons Attribution 3.0 (CC BY 3.0)\n\n" +
+                "« Parisian » de Kevin MacLeod (incompetech.com)\nLicence : Creative Commons Attribution 4.0 (CC BY 4.0)\n\n" +
+                "« A cup of tea » de TAD\nhttps://opengameart.org/content/lofi-compilation\nLicence : CC0 (domaine public)\n\n" +
+                "Fait pour la Indie Game Jam, sur le thème « Voyage ».";
+            var body = UIKit.LabelAt(p, text, fell, 20, LetterInk, 30, 70, w - 60, h - 84, TextAnchor.UpperCenter);
+            body.resizeTextForBestFit = true; body.resizeTextMinSize = 14; body.resizeTextMaxSize = 20;
         }
 
         void CloseCredits()
