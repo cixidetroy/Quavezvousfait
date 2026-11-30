@@ -189,6 +189,8 @@ namespace BureauCarbone
         // 30 nov. (1960) : les visages propres à l'époque (Resources/Provisoire/<dossierVisages>/<n>C.png) et leurs types ;
         // vide : les 12 visages de Melissa (parametres.visages). Un visage fixé (un numéro) reste celui de Melissa.
         public string dossierVisages;
+        // 30 nov. (2020) : le réseau repart de zéro ; les lignes ouvertes à l'époque d'avant ne passent pas
+        public bool lignesRepartent;
         public VisagesData visages;
 
         public VilleData Ville(string cle) => villes.Find(v => v.cle == cle);
@@ -263,6 +265,8 @@ namespace BureauCarbone
         public string origines;    // 2020 : les origines possibles, séparées par « | » (PJ : A|C) ; la première sert sans 1960
         // 2020, ES : la carte posée en haut de la pioche le lundi de la semaine 1 (la navette lunaire), en plus du deck
         public string carteDessus;
+        // 30 nov. (2020) : les arcs de ce monde, s'ils changent de nom (« Le corridor de la Fonderie ») ; vide : ceux de l'époque
+        public List<ArcData> arcs = new List<ArcData>();
 
         public string Vers(string cle, string origine = null) =>
             correspondances.Find(c => c.de == cle && (string.IsNullOrEmpty(c.origine) || c.origine == origine))?.vers;
@@ -469,6 +473,8 @@ namespace BureauCarbone
         public string provisoire;  // ce qui reste à décider pour ce cas
         // Visage : "f", "m", "fille", "garcon", un numéro de dessin ("7") pour l'imposer, ou vide (n'importe lequel).
         public string visage;
+        // 30 nov. (2020) : un portrait fixé, dans le dossier illustré de l'époque (Lina : « perso/lina ») ; vide : tiré au hasard
+        public string portrait;
 
         public bool EstFamille => !string.IsNullOrEmpty(fil);
 

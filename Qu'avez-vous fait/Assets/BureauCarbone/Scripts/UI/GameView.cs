@@ -1278,6 +1278,8 @@ namespace BureauCarbone
         Art Face(Traveler t)
         {
             int n = s.AssignFace(t);
+            // 30 nov. (2020) : un portrait fixé (Lina)
+            if (Ill && !string.IsNullOrEmpty(t.Cas.portrait)) { var p = MelissaArt.Illustre(t.Cas.portrait); if (p != null) return p; }
             bool own = Ill && !string.IsNullOrEmpty(s.Era.dossierVisages) && !int.TryParse(t.Cas.visage ?? "", out _);
             return (own ? MelissaArt.Illustre("perso/" + n + "C") : null) ?? MelissaArt.Get("perso/" + n + (Ill ? "C" : th.Portraits));
         }

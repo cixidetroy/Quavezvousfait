@@ -43,21 +43,21 @@ namespace BureauCarbone.Tests
             ["B"] = new[] { "voiture", "carferry", "avion", "trainnuit", "trainelec" },
             ["C"] = new[] { "autocar", "velo", "trainelec", "tram", "trainnuit" },
         };
-        // Docs/2020/decisions-2020-transports.md : chaque carte de 1960 (dans l'ordre de Cards1960) et ce qu'elle devient.
+        // Docs/2020/transports-2020.json (passage_deck_1960_2020, 30 nov.) : chaque carte de 1960 (dans l'ordre de Cards1960) et ce qu'elle devient.
         static readonly Dictionary<string, string[]> Passage = new Dictionary<string, string[]>
         {
-            ["A VI"] = new[] { "autocar", "trottinette", "trottinette", "autocar", "capsule_express" },
-            ["A VE"] = new[] { "autocar", "vieille_voiture", "velo", "autocar", "draisine" },
-            ["A PJ"] = new[] { "autocar", "velo", "velo", "voilier_cargo", "train_hydrogene" },
-            ["A ES"] = new[] { "autocar", "monorail", "velo", "navette_lunaire", "train" },
+            ["A VI"] = new[] { "autocar", "capsule_express", "trottinette", "autocar", "capsule_express" },
+            ["A VE"] = new[] { "autocar", "vieille_voiture", "velo", "train", "draisine" },
+            ["A PJ"] = new[] { "autocar", "train_hydrogene", "velo", "voilier_cargo", "train_hydrogene" },
+            ["A ES"] = new[] { "autocar", "monorail", "velo", "train", "train" },
             ["B MM"] = new[] { "jet_prive", "autocar", "avion_low_cost", "autocar", "train" },
             ["B EM"] = new[] { "tram_transfrontalier", "autocar", "train_de_nuit_europeen", "train_de_nuit_europeen", "train" },
-            ["B ES"] = new[] { "monorail", "navette_lunaire", "navette_lunaire", "train", "train" },
-            ["B MV"] = new[] { "autocar", "bateau_a_vapeur", "autocar", "train_a_vapeur", "train" },
-            ["C AH"] = new[] { "autocar", "velo_cargo", "train", "carriole", "train" },
-            ["C ST"] = new[] { "autocar", "velo", "metro", "ascenseur", "train" },
+            ["B ES"] = new[] { "monorail", "train", "monorail", "train", "train" },
+            ["B MV"] = new[] { "autocar", "bateau_a_vapeur", "train_a_vapeur", "train_a_vapeur", "train" },
+            ["C AH"] = new[] { "autocar", "velo_cargo", "train", "carriole", "carriole" },
+            ["C ST"] = new[] { "autocar", "velo", "metro", "ascenseur", "ascenseur" },
             ["C PJ"] = new[] { "autocar", "velo", "train_hydrogene", "train", "train" },
-            ["C MV"] = new[] { "autocar", "velo", "train", "train_a_vapeur", "train" },
+            ["C MV"] = new[] { "autocar", "velo", "train", "train_a_vapeur", "train_a_vapeur" },
         };
 
         // Les 12 cas origine × monde : chaque carte de fin 1960 devient sa carte de 2020 ; améliorations, Suie, Primes, actions passent.
@@ -82,14 +82,14 @@ namespace BureauCarbone.Tests
                 Assert.AreEqual(world, s.Era.monde, kv.Key);
                 Assert.AreEqual(origin, s.Origin, kv.Key + " : l'origine est mémorisée");
                 var expected = kv.Value.ToList();
-                if (world == "ES") expected.Add("navette_lunaire"); // posée en haut de la pioche le lundi de la semaine 1
+                expected.Add(s.Era.MondeJoue.carteDessus); // 30 nov. : le véhicule de la ligne de la semaine 1, en haut de la pioche
                 CollectionAssert.AreEquivalent(expected, s.Deck.Where(c => c.Kind == CardKind.Transport).Select(c => c.T.cle).ToList(), kv.Key);
                 var first = s.Deck.First(c => c.Kind == CardKind.Transport && c.T.cle == kv.Value[0] && c.Mods.Count > 0);
                 CollectionAssert.AreEqual(new[] { Mod.Places }, first.Mods, kv.Key + " : l'amélioration passe");
                 Assert.AreEqual(1, s.SuieCount, kv.Key + " : la Suie passe");
                 Assert.AreEqual(1, s.Deck.Count(c => c.Kind == CardKind.Prime), kv.Key + " : la Prime passe");
                 Assert.IsTrue(s.Deck.Any(c => c.Kind == CardKind.Action && c.A.cle == "telegraphe"), kv.Key + " : l'action passe");
-                Assert.AreEqual(s.Deck.Count, s.Hand.Count + s.Draw.Count + s.Discard.Count);
+                if (!s.ChosenHand) Assert.AreEqual(s.Deck.Count, s.Hand.Count + s.Draw.Count + s.Discard.Count);   // main choisie : pas de pioche
             }
         }
 
@@ -104,10 +104,59 @@ namespace BureauCarbone.Tests
                 var moon = s.Era.troncons.First(e => e.type == "space");
                 Assert.IsTrue(s.EdgeOpen(moon), "la ligne lunaire est ouverte dès le premier jour");
                 CollectionAssert.Contains(s.NewLines, moon.cle);
-                Assert.IsTrue(s.Hand.Any(c => c.Kind == CardKind.Transport && c.T.cle == "navette_lunaire"), "la navette est dans la première main");
+                Assert.IsTrue(s.Deck.Any(c => c.Kind == CardKind.Transport && c.T.cle == "navette_lunaire"), "une navette en plus (main choisie : tout le deck est disponible ; la carte rare tirée peut en être une autre)");
                 Assert.AreEqual("lun", s.Era.cas.First(c => c.id == "ES01").ville);
             }
             Assert.IsFalse(New(d, "VI").Era.troncons.Any(e => e.type == "space"), "pas d'espace hors de l'Ère spatiale");
+        }
+
+        // 30 nov. (bloc 5, et Sophie : « un ticket un tronçon » en 2020) : dans chaque monde et depuis chaque origine, chaque dossier
+        // peut arriver à temps avec la bonne carte. Jours = somme, tronçon par tronçon, de longueur ÷ vitesse arrondi au-dessus ;
+        // assez de places pour le groupe ; sans les lignes à acheter (celle de la semaine 1, offerte, comprise).
+        static List<string> Impossible2020(EpoqueData e)
+        {
+            var bad = new List<string>();
+            var edges = e.troncons.Where(t => t.lundiAchat == 0).ToList();
+            foreach (var c in e.cas)
+            {
+                int Days(TronconData t)
+                {
+                    var fit = e.transports.Where(x => x.type == t.type && x.places >= System.Math.Max(1, c.places)).ToList();
+                    if (fit.Count == 0) return 999;
+                    return (int)System.Math.Ceiling(System.Math.Max(1, t.longueur) / (double)fit.Max(x => x.vitesse));
+                }
+                var dist = new Dictionary<string, int> { ["bru"] = 0 };
+                var todo = new HashSet<string>(e.villes.Select(v => v.cle));
+                while (todo.Count > 0)
+                {
+                    string u = todo.Where(dist.ContainsKey).OrderBy(k => dist[k]).FirstOrDefault();
+                    if (u == null) break;
+                    todo.Remove(u);
+                    foreach (var t in edges.Where(t => t.Touche(u)))
+                    {
+                        string v = t.Autre(u); int nd = dist[u] + Days(t);
+                        if (!dist.ContainsKey(v) || nd < dist[v]) dist[v] = nd;
+                    }
+                }
+                if (!dist.TryGetValue(c.ville, out var dd) || dd > c.fenetre) bad.Add(c.id + " (" + c.ville + ", " + (dist.ContainsKey(c.ville) ? dd + " j" : "injoignable") + " pour " + c.fenetre + ")");
+            }
+            return bad;
+        }
+
+        [Test]
+        public void EveryDossierCanArriveInTimeInEachWorld()
+        {
+            var d = Data();
+            var report = new List<string>();
+            foreach (var m in d.Epoque("2020").mondes)
+                foreach (var o in m.origines.Split('|'))
+                {
+                    var s = New(d, m.cle, o);
+                    Assert.IsTrue(s.Era.unTronconParTicket, "2020 : un ticket, un tronçon");
+                    var bad = Impossible2020(s.Era);
+                    if (bad.Count > 0) report.Add(m.cle + " depuis " + o + " : " + string.Join(", ", bad));
+                }
+            Assert.IsEmpty(report, string.Join("\n", report));
         }
 
         [Test]
@@ -138,10 +187,10 @@ namespace BureauCarbone.Tests
             var n04 = ah.Era.cas.First(c => c.id == "N04");
             Assert.AreEqual(1, n04.places); Assert.AreEqual(3, n04.fenetre); StringAssert.StartsWith("Je vais", n04.replique);
             var n21 = ah.Era.cas.First(c => c.id == "N21");
-            Assert.AreEqual("lie", n21.ville); Assert.AreEqual(3, n21.fenetre); StringAssert.Contains("dans deux jours à Liège", n21.replique);
+            Assert.AreEqual("lie", n21.ville); Assert.AreEqual(3, n21.fenetre); StringAssert.Contains("dans deux jours à la Forge", n21.replique);   // 30 nov. : les textes avec les lieux du monde
             var mm = New(d, "MM");
             Assert.AreEqual("par", mm.Era.cas.First(c => c.id == "N12").ville);
-            StringAssert.Contains("à Paris", mm.Era.cas.First(c => c.id == "N12").replique);
+            StringAssert.Contains("à la Défense", mm.Era.cas.First(c => c.id == "N12").replique);
             Assert.AreEqual(3, New(d, "PJ").Era.cas.First(c => c.id == "N16").fenetre, "N16 en PJ : fenêtre 3");
             // phrase de mémoire selon l'origine
             StringAssert.Contains("industrie", New(d, "PJ", "A").Era.cas.First(c => c.id == "PJ02").contexte);
@@ -257,7 +306,8 @@ namespace BureauCarbone.Tests
             var lines = Epilogue.Lines(s);
             Assert.AreEqual("L’agence", lines[0].Titre);
             StringAssert.StartsWith("Lina renonce", lines[0].Texte);
-            Assert.AreEqual("Le corridor de Liège", lines[1].Titre);
+            Assert.AreEqual(s.Era.arcs[0].nom, lines[1].Titre);
+            StringAssert.StartsWith("Le corridor", lines[1].Titre, "30 nov. : l'arc porte le nom du lieu du monde");
             Assert.That(lines.Count, Is.InRange(4, 5), "Lina, le corridor, 2 ou 3 conséquences");
         }
 

@@ -92,6 +92,7 @@ namespace BureauCarbone
             }
             if (m.deck != null && m.deck.cartes.Count > 0) e.decks = new List<DeckData> { m.deck };
             if (!string.IsNullOrEmpty(m.intro)) e.intro = m.intro;
+            if (m.arcs != null && m.arcs.Count > 0) e.arcs = new List<ArcData>(m.arcs);
             return e;
         }
 
@@ -126,7 +127,7 @@ namespace BureauCarbone
             foreach (var o in prev.Outcomes) s.History[prev.Era.id + ":" + (prev.Era.cas.Find(c => c.cle == o.Key)?.id ?? o.Key)] = o.Value;
             foreach (var a in prev.ArcStates) s.History[prev.Era.id + ":arc:" + a.Key] = a.Value;
             // les lignes ouvertes restent sur la carte
-            foreach (var e in prev.Era.troncons.Where(x => (x.amelioration > 0 || x.lundi > 0 || x.lundiAchat > 0) && prev.EdgeOpen(x)))
+            foreach (var e in prev.Era.troncons.Where(x => !era.lignesRepartent && (x.amelioration > 0 || x.lundi > 0 || x.lundiAchat > 0) && prev.EdgeOpen(x)))
             {
                 var same = era.Troncon(e.cle);
                 if (same != null) { s.Upgrades.Add(e.cle); continue; }

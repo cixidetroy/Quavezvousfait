@@ -1,0 +1,589 @@
+{
+ "_note": "Positions des lieux sur les cartes de 2020 (Provisoire/2020-illustre/carte/carte_<monde>.png), en pixels depuis le coin en haut à gauche, images de 1672 x 941. Mesurées le 30 nov. 2026 au centre du monument. role = ville de la V4.1 que le lieu remplace. Étiquettes : dans les mondes aux villes réelles (VE, ES, EM, MV, MM), le nom affiché contient toujours la ville, car les textes des dossiers la nomment.",
+ "mondes": {
+  "vi": {
+   "carte": "carte/carte_vi.png",
+   "lieux": [
+    {
+     "id": "plage_dome",
+     "nom": "Plage-Dôme",
+     "role": "Ostende",
+     "x": 209,
+     "y": 146
+    },
+    {
+     "id": "vieux_port",
+     "nom": "Le Vieux-Port",
+     "role": "Anvers",
+     "x": 878,
+     "y": 132
+    },
+    {
+     "id": "cite_hosp",
+     "nom": "La Cité hospitalière",
+     "role": "Gand",
+     "x": 446,
+     "y": 327
+    },
+    {
+     "id": "centre",
+     "nom": "Le Centre",
+     "role": "Bruxelles",
+     "x": 836,
+     "y": 446
+    },
+    {
+     "id": "tour_medias",
+     "nom": "La Tour des médias",
+     "role": "Lille",
+     "x": 230,
+     "y": 557
+    },
+    {
+     "id": "fonderie",
+     "nom": "La Fonderie",
+     "role": "Liège",
+     "x": 1421,
+     "y": 460
+    },
+    {
+     "id": "city",
+     "nom": "La City",
+     "role": "Paris",
+     "x": 599,
+     "y": 738
+    },
+    {
+     "id": "faubourgs",
+     "nom": "Les Faubourgs",
+     "role": "Namur",
+     "x": 1184,
+     "y": 759
+    }
+   ]
+  },
+  "ve": {
+   "carte": "carte/carte_ve.png",
+   "lieux": [
+    {
+     "id": "ostende",
+     "nom": "Ostende",
+     "role": "Ostende",
+     "x": 188,
+     "y": 188
+    },
+    {
+     "id": "gand",
+     "nom": "Gand",
+     "role": "Gand",
+     "x": 550,
+     "y": 265
+    },
+    {
+     "id": "anvers",
+     "nom": "Anvers",
+     "role": "Anvers",
+     "x": 843,
+     "y": 139
+    },
+    {
+     "id": "bruxelles",
+     "nom": "Bruxelles",
+     "role": "Bruxelles",
+     "x": 864,
+     "y": 446
+    },
+    {
+     "id": "lille",
+     "nom": "Lille",
+     "role": "Lille",
+     "x": 279,
+     "y": 516
+    },
+    {
+     "id": "namur",
+     "nom": "Namur",
+     "role": "Namur",
+     "x": 1038,
+     "y": 655
+    },
+    {
+     "id": "liege",
+     "nom": "Liège",
+     "role": "Liège",
+     "x": 1463,
+     "y": 418
+    },
+    {
+     "id": "paris",
+     "nom": "Paris",
+     "role": "Paris",
+     "x": 327,
+     "y": 780
+    }
+   ]
+  },
+  "pj": {
+   "carte": "carte/carte_pj.png",
+   "lieux": [
+    {
+     "id": "dunes",
+     "nom": "Les Dunes",
+     "role": "Ostende",
+     "x": 167,
+     "y": 167
+    },
+    {
+     "id": "grands_arbres",
+     "nom": "Les Grands Arbres",
+     "role": "Gand",
+     "x": 418,
+     "y": 279
+    },
+    {
+     "id": "verger",
+     "nom": "Le Verger",
+     "role": "Anvers",
+     "x": 850,
+     "y": 118
+    },
+    {
+     "id": "bxl_jardin",
+     "nom": "Bruxelles-Jardin",
+     "role": "Bruxelles",
+     "x": 815,
+     "y": 446
+    },
+    {
+     "id": "val_de_meuse",
+     "nom": "Val-de-Meuse",
+     "role": "Liège",
+     "x": 1338,
+     "y": 376
+    },
+    {
+     "id": "coteaux",
+     "nom": "Les Coteaux",
+     "role": "Namur",
+     "x": 1059,
+     "y": 669
+    },
+    {
+     "id": "jardins_sud",
+     "nom": "Les Jardins du Sud",
+     "role": "Lille",
+     "x": 237,
+     "y": 557
+    },
+    {
+     "id": "pepiniere",
+     "nom": "La Pépinière",
+     "role": "Paris",
+     "x": 460,
+     "y": 808
+    }
+   ]
+  },
+  "es": {
+   "carte": "carte/carte_es.png",
+   "lieux": [
+    {
+     "id": "londres",
+     "nom": "Londres",
+     "role": "Londres",
+     "x": 181,
+     "y": 195
+    },
+    {
+     "id": "ostende",
+     "nom": "Ostende · port spatial",
+     "role": "Ostende",
+     "x": 404,
+     "y": 320
+    },
+    {
+     "id": "gand",
+     "nom": "Gand",
+     "role": "Gand",
+     "x": 620,
+     "y": 404
+    },
+    {
+     "id": "anvers",
+     "nom": "Anvers",
+     "role": "Anvers",
+     "x": 927,
+     "y": 209
+    },
+    {
+     "id": "bruxelles",
+     "nom": "Bruxelles",
+     "role": "Bruxelles",
+     "x": 836,
+     "y": 502
+    },
+    {
+     "id": "lille",
+     "nom": "Lille",
+     "role": "Lille",
+     "x": 376,
+     "y": 571
+    },
+    {
+     "id": "liege",
+     "nom": "Liège · centre de mission",
+     "role": "Liège",
+     "x": 1212,
+     "y": 543
+    },
+    {
+     "id": "namur",
+     "nom": "Namur",
+     "role": "Namur",
+     "x": 947,
+     "y": 759
+    },
+    {
+     "id": "paris",
+     "nom": "Paris",
+     "role": "Paris",
+     "x": 432,
+     "y": 794
+    },
+    {
+     "id": "lune",
+     "nom": "Colonie lunaire",
+     "role": "Colonie lunaire",
+     "x": 1393,
+     "y": 300
+    }
+   ]
+  },
+  "mm": {
+   "carte": "carte/carte_mm.png",
+   "lieux": [
+    {
+     "id": "londres",
+     "nom": "Londres",
+     "role": "Londres",
+     "x": 139,
+     "y": 188
+    },
+    {
+     "id": "ostende",
+     "nom": "Ostende Riviera",
+     "role": "Ostende",
+     "x": 446,
+     "y": 181
+    },
+    {
+     "id": "anvers",
+     "nom": "Anvers Port franc",
+     "role": "Anvers",
+     "x": 947,
+     "y": 146
+    },
+    {
+     "id": "gand",
+     "nom": "Gand",
+     "role": "Gand",
+     "x": 564,
+     "y": 341
+    },
+    {
+     "id": "bruxelles",
+     "nom": "Bruxelles",
+     "role": "Bruxelles",
+     "x": 899,
+     "y": 418
+    },
+    {
+     "id": "euralille",
+     "nom": "Lille · Euralille",
+     "role": "Lille",
+     "x": 411,
+     "y": 516
+    },
+    {
+     "id": "liege_cargo",
+     "nom": "Liège Cargo",
+     "role": "Liège",
+     "x": 1393,
+     "y": 439
+    },
+    {
+     "id": "namur_outlet",
+     "nom": "Namur Outlet",
+     "role": "Namur",
+     "x": 1080,
+     "y": 669
+    },
+    {
+     "id": "defense",
+     "nom": "Paris · la Défense",
+     "role": "Paris",
+     "x": 543,
+     "y": 780
+    }
+   ]
+  },
+  "em": {
+   "carte": "carte/carte_em.png",
+   "lieux": [
+    {
+     "id": "londres",
+     "nom": "Londres",
+     "role": "Londres",
+     "x": 153,
+     "y": 139
+    },
+    {
+     "id": "ostende",
+     "nom": "Ostende · port franc",
+     "role": "Ostende",
+     "x": 251,
+     "y": 362
+    },
+    {
+     "id": "gand",
+     "nom": "Gand · comté de Flandre",
+     "role": "Gand",
+     "x": 536,
+     "y": 348
+    },
+    {
+     "id": "anvers",
+     "nom": "Anvers · marquisat",
+     "role": "Anvers",
+     "x": 864,
+     "y": 167
+    },
+    {
+     "id": "bruxelles",
+     "nom": "Ville libre de Bruxelles",
+     "role": "Bruxelles",
+     "x": 850,
+     "y": 474
+    },
+    {
+     "id": "liege",
+     "nom": "Liège · principauté",
+     "role": "Liège",
+     "x": 1372,
+     "y": 474
+    },
+    {
+     "id": "lille",
+     "nom": "Lille",
+     "role": "Lille",
+     "x": 300,
+     "y": 599
+    },
+    {
+     "id": "paris",
+     "nom": "Paris",
+     "role": "Paris",
+     "x": 509,
+     "y": 808
+    },
+    {
+     "id": "namur",
+     "nom": "Namur · comté",
+     "role": "Namur",
+     "x": 1059,
+     "y": 752
+    }
+   ]
+  },
+  "mv": {
+   "carte": "carte/carte_mv.png",
+   "lieux": [
+    {
+     "id": "londres",
+     "nom": "Londres",
+     "role": "Londres",
+     "x": 195,
+     "y": 132
+    },
+    {
+     "id": "ostende",
+     "nom": "Ostende · plage d’époque",
+     "role": "Ostende",
+     "x": 251,
+     "y": 300
+    },
+    {
+     "id": "gand",
+     "nom": "Gand · rue-musée",
+     "role": "Gand",
+     "x": 509,
+     "y": 320
+    },
+    {
+     "id": "anvers",
+     "nom": "Anvers",
+     "role": "Anvers",
+     "x": 927,
+     "y": 167
+    },
+    {
+     "id": "bruxelles",
+     "nom": "Bruxelles",
+     "role": "Bruxelles",
+     "x": 899,
+     "y": 488
+    },
+    {
+     "id": "lille",
+     "nom": "Lille",
+     "role": "Lille",
+     "x": 279,
+     "y": 502
+    },
+    {
+     "id": "liege",
+     "nom": "Liège · cité minière",
+     "role": "Liège",
+     "x": 1463,
+     "y": 495
+    },
+    {
+     "id": "namur",
+     "nom": "Namur · citadelle",
+     "role": "Namur",
+     "x": 961,
+     "y": 738
+    },
+    {
+     "id": "paris",
+     "nom": "Paris",
+     "role": "Paris",
+     "x": 502,
+     "y": 780
+    }
+   ]
+  },
+  "ah": {
+   "carte": "carte/carte_ah.png",
+   "lieux": [
+    {
+     "id": "cote",
+     "nom": "La Côte",
+     "role": "Ostende",
+     "x": 132,
+     "y": 104
+    },
+    {
+     "id": "tilleuls",
+     "nom": "Les Tilleuls",
+     "role": "Gand",
+     "x": 460,
+     "y": 293
+    },
+    {
+     "id": "moulin",
+     "nom": "Le Moulin",
+     "role": "Anvers",
+     "x": 906,
+     "y": 146
+    },
+    {
+     "id": "bourg",
+     "nom": "Le Bourg",
+     "role": "Bruxelles",
+     "x": 801,
+     "y": 502
+    },
+    {
+     "id": "forge",
+     "nom": "La Forge",
+     "role": "Liège",
+     "x": 1324,
+     "y": 334
+    },
+    {
+     "id": "marche",
+     "nom": "Le Marché",
+     "role": "Lille",
+     "x": 369,
+     "y": 683
+    },
+    {
+     "id": "cooperative",
+     "nom": "La Coopérative",
+     "role": "Namur",
+     "x": 1156,
+     "y": 697
+    },
+    {
+     "id": "grande_ville",
+     "nom": "La Grande Ville",
+     "role": "Paris",
+     "x": 1519,
+     "y": 822
+    }
+   ]
+  },
+  "st": {
+   "carte": "carte/carte_st.png",
+   "lieux": [
+    {
+     "id": "port_haut",
+     "nom": "Le Port d'en haut",
+     "role": "Ostende + sortie extérieure (ST01)",
+     "x": 1390,
+     "y": 110
+    },
+    {
+     "id": "place",
+     "nom": "La Place",
+     "role": "Bruxelles",
+     "x": 745,
+     "y": 290
+    },
+    {
+     "id": "niveau_admin",
+     "nom": "Le Niveau administratif",
+     "role": "Liège",
+     "x": 255,
+     "y": 420
+    },
+    {
+     "id": "niveau_soins",
+     "nom": "Le Niveau des soins",
+     "role": "Gand",
+     "x": 1310,
+     "y": 390
+    },
+    {
+     "id": "logements",
+     "nom": "Les Logements",
+     "role": "Lille",
+     "x": 785,
+     "y": 545
+    },
+    {
+     "id": "galeries",
+     "nom": "Les Galeries anciennes",
+     "role": "Anvers",
+     "x": 240,
+     "y": 680
+    },
+    {
+     "id": "puits",
+     "nom": "Le Puits",
+     "role": "Namur",
+     "x": 1370,
+     "y": 640
+    },
+    {
+     "id": "profondeurs",
+     "nom": "Les Profondeurs",
+     "role": "Paris",
+     "x": 800,
+     "y": 830
+    }
+   ]
+  }
+ }
+}
