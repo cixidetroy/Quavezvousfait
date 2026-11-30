@@ -68,8 +68,10 @@ namespace BureauCarbone
         public const float PulsePeriode = 1.6f;
         public const float HaloLarge = 2.4f;
         public const float HaloOpacite = 0.35f;
-        // RÉGLAGE (30 nov.) : un ticket soulevé, les tronçons possibles en trait fin et pointillés qui avancent (false : le halo large)
-        public static bool CiblesSubtiles = true;
+        // RÉGLAGE (30 nov.) : un ticket soulevé, les tronçons possibles : 0 le halo large d'avant ; 1 un trait fin et des pointillés
+        // qui avancent ; 2 un halo étroit et pâle, la carte assombrie autour (CiblesVoile : la part d'ombre)
+        public static int CiblesStyle = 2;
+        public static float CiblesVoile = 0.35f;
         // RÉGLAGE : le ticket tenu : son cadre jaune s'élargit de tant et s'éclaircit de tant (0 : pareil qu'au repos)
         public const float TicketTenuCadre = 1.7f;
         public const float TicketTenuLumiere = 0.45f;

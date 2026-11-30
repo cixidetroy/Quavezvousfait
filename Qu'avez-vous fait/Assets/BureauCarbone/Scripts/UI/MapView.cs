@@ -1200,13 +1200,16 @@ namespace BureauCarbone
             var hk = h.Hooked;
             // 29 nov. (soir, bloc 1) : les tronçons possibles pulsent dans la couleur de leur terrain, avec un halo large et lent
             float pulse = 0.5f + 0.5f * Mathf.Sin(now * Mathf.PI * 2 / Reglages.PulsePeriode);
+            // 30 nov. (Sophie : « le halo, en plus discret, en obscurcissant le reste du plateau ») : style 2, la carte assombrie dessous
+            if (Reglages.CiblesStyle == 2) targetG.Box(-4, -4, W + 8, H + 8, new Color(0.10f, 0.07f, 0.04f, Reglages.CiblesVoile), Color.clear, 0);
             foreach (var e in h.Targets.SelectMany(x => x.Fit.Path).Where(e => s.EdgeOpen(e)).Distinct())
             {
                 var pts = EdgePts(s.Era, e);
                 float bw = Reglages.BandeEpaisseur;
                 // 30 nov. (Sophie : « un gros flou vert moche, il faut le rendre plus subtil ») : un trait fin et des pointillés qui avancent,
                 // comme le fil rouge du voyageur choisi (Reglages.CiblesSubtiles ; false : le halo large d'avant)
-                if (Reglages.CiblesSubtiles) { targetG.Polyline(pts, 5f, Fade(col, 0.22f + 0.12f * pulse)); MovingDashes(pts, now / 0.9f, Fade(col, 0.95f), targetG, 2.6f, 10, 7); }
+                if (Reglages.CiblesStyle == 1) { targetG.Polyline(pts, 5f, Fade(col, 0.22f + 0.12f * pulse)); MovingDashes(pts, now / 0.9f, Fade(col, 0.95f), targetG, 2.6f, 10, 7); }
+                else if (Reglages.CiblesStyle == 2) { targetG.Polyline(pts, bw * (1.1f + 0.35f * pulse), Fade(col, 0.16f + 0.10f * pulse)); targetG.Polyline(pts, 3.2f, Fade(col, 0.85f)); }   // halo étroit et pâle, le tronçon net dessus
                 else targetG.Polyline(pts, bw * (1.3f + (Reglages.HaloLarge - 1.3f) * pulse), Fade(col, Reglages.HaloOpacite * (0.35f + 0.65f * pulse)));
             }
             if (hk != null)
