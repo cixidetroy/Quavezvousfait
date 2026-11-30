@@ -67,8 +67,10 @@ namespace BureauCarbone
                 : "Aucun véhicule de la cour ne peut emmener " + chosen.Who + ".";
             if (hint != "")
             {
-                var h = UIKit.LabelAt(root, hint, Hand, 20, LetterInk, 140, 10, r0.width - 140 - pad, 32, TextAnchor.MiddleRight, HandStyle);
+                // (30 nov. soir, cour plus mince : sur deux lignes, et plus petit s'il le faut)
+                var h = UIKit.LabelAt(root, hint, Hand, 18, LetterInk, 120, 4, r0.width - 120 - pad, 44, TextAnchor.MiddleRight, HandStyle);
                 h.horizontalOverflow = HorizontalWrapMode.Wrap;
+                h.resizeTextForBestFit = true; h.resizeTextMinSize = 12; h.resizeTextMaxSize = 18;
             }
             float top = 52;
             var routes = s.Routes.Where(x => x.Legs.Count > 0).ToList();
@@ -96,7 +98,10 @@ namespace BureauCarbone
             const float pad = 10, top = 36, lineH = 18, seat = 30;
             var pax = r.Pax.ToList();
             int lines = Mathf.Clamp(pax.Count, 1, 3);
-            float h = top + Mathf.Max(seat, lines * lineH) + 8;
+            // les passagers à côté des places s'il reste assez de largeur, sinon dessous (beaucoup de places, cour étroite)
+            int shownSeats = Mathf.Min(6, Mathf.Max(1, r.Legs[0].Seats)) + (r.Legs[0].Seats > 6 ? 1 : 0);
+            bool below = w - (pad + 6 + shownSeats * (seat + 6)) - pad < 170;
+            float h = below ? top + seat + 4 + lines * lineH + 6 : top + Mathf.Max(seat, lines * lineH) + 8;
             var box = UIKit.Place(UIKit.Node("Véhicule de la cour " + r.Id, parent), x, y, w, h);
             courCartes[r] = box;
             // un voyageur glissé au-dessus : un cadre doré (il montera si on le lâche)
@@ -188,8 +193,8 @@ namespace BureauCarbone
             if (cap > maxSeats) { UIKit.LabelAt(box, "+" + (cap - maxSeats), font, 14, Ink, seatsEnd, sy, 30, seat, TextAnchor.MiddleLeft, FontStyle.Bold); seatsEnd += 30; }
 
             // une ligne par passager, à droite des places (trois au plus)
-            float lx = seatsEnd + 6, lw = w - lx - pad;
-            float ly = sy + (Mathf.Max(seat, lines * lineH) - lines * lineH) / 2;
+            float lx = below ? left : seatsEnd + 6, lw = w - lx - pad;
+            float ly = below ? sy + seat + 4 : sy + (Mathf.Max(seat, lines * lineH) - lines * lineH) / 2;
             int fit = lines;
             for (int i = 0; i < pax.Count && i < fit; i++)
             {
@@ -214,7 +219,7 @@ namespace BureauCarbone
                 ly += lineH;
             }
             if (pax.Count == 0)
-                UIKit.LabelAt(box, "personne à bord", Hand, 18, new Color(Ink.r, Ink.g, Ink.b, 0.55f), lx, sy, lw, seat, TextAnchor.MiddleLeft, HandStyle);
+                UIKit.LabelAt(box, "personne à bord", Hand, 18, new Color(Ink.r, Ink.g, Ink.b, 0.55f), lx, below ? sy + seat + 4 : sy, lw, below ? lineH : seat, TextAnchor.MiddleLeft, HandStyle);
 
             // survol : il se soulève un peu ; clic : sa fiche s'ouvre sur la carte
             var hv = Hover.On(box);

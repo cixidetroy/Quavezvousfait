@@ -83,7 +83,8 @@ namespace BureauCarbone
             var r = hand.rect;
             float mx = local.x - r.xMin, my = r.yMax - local.y;   // en pixels de la scène, depuis le coin en haut à gauche
             // rangé : seulement à la hauteur des tickets ; ouvert : toute la colonne, avec un peu de marge
-            bool dansLaHauteur = tiroirOuvert ? my > IlHand.y - 40 && my < IlHand.yMax + 40 : my > IlHand.y && my < Mathf.Min(IlHand.yMax, tiroirBas);
+            // 30 nov. (soir, Gabriel : « plus facile à refermer ») : ouvert aussi, seulement à la hauteur des tickets (+ TiroirGarde)
+            bool dansLaHauteur = tiroirOuvert ? my > IlHand.y - Reglages.TiroirGarde && my < Mathf.Min(IlHand.yMax, tiroirBas) + Reglages.TiroirGarde : my > IlHand.y && my < Mathf.Min(IlHand.yMax, tiroirBas);
             if (!dansLaHauteur) return false;
             // déjà ouvert : on le garde un peu plus loin (sinon il hésite au bord)
             // 30 nov. (soir, Gabriel : « trop sensible ») : rangé, il faut être sur la lisière visible des tickets ; ouvert, il reste

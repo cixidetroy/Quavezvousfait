@@ -21,7 +21,7 @@ namespace BureauCarbone
         // passe dessus) ; les tickets choisis vont dans le tiroir du bord droit, qui s'ouvre par-dessus la cour ; entre la carte
         // et la lisière des tickets rangés, la cour : les véhicules, pendant qu'on fait monter les voyageurs
         static readonly Rect IlMapCour = new Rect(64, 104, 947, 523);
-        static readonly Rect IlCour = new Rect(1030, 99, 1600 - Reglages.TiroirLisiere - 12 - 1030, 572);
+        static readonly Rect IlCour = new Rect(1030, 99, Mathf.Min(Reglages.CourLargeur, 1600 - Reglages.TiroirLisiere - 12 - 1030), 572);
         static Rect IlMap => Reglages.Cour ? IlMapCour : IlMap0;
         static Rect IlHand => IlHand0;
         // le tiroir des billets est-il au bord gauche ?

@@ -253,10 +253,13 @@ namespace BureauCarbone
         public static bool PlacesLibres = false;
         // RÉGLAGE : à l'approche de la souris, les tickets sortent jusqu'à cette part du chemin (avant de s'ouvrir pour de bon)
         public const float TiroirPenche = 0.16f;
-        // RÉGLAGE : ouvert, il reste ouvert tant que la souris est à moins de tant de pixels de la colonne
-        public const float TiroirGarde = 70f;
-        // RÉGLAGE : la souris partie, il attend tant de secondes avant de rentrer
-        public const float TiroirAttente = 0.45f;
+        // RÉGLAGE : ouvert, il reste ouvert tant que la souris est à moins de tant de pixels des tickets
+        // (30 nov. soir, Gabriel : « plus facile à refermer » : 70 → 16, juste ce que le ticket survolé avance vers la carte)
+        public const float TiroirGarde = 16f;
+        // RÉGLAGE : la souris partie, il attend tant de secondes avant de rentrer (30 nov. soir : 0,45 → 0,08)
+        public const float TiroirAttente = 0.08f;
+        // RÉGLAGE (30 nov. soir, Gabriel : « la cour plus mince ») : la largeur du panneau de la cour, à droite de la carte
+        public const float CourLargeur = 380f;
         // RÉGLAGE : l'écart entre deux tickets qui sortent (ou rentrent) l'un après l'autre, en secondes
         public const float TiroirDecalage = 0.05f;
         // RÉGLAGE : le ressort (plus raide : plus vif ; moins amorti : il dépasse et rebondit davantage)
