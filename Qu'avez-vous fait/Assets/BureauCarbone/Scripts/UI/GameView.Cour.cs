@@ -18,6 +18,16 @@ namespace BureauCarbone
         // 30 nov. (soir, Gabriel) : les cartes des véhicules, pour y lâcher un voyageur glissé (Draggable, GameView.cs)
         readonly Dictionary<Route, RectTransform> courCartes = new Dictionary<Route, RectTransform>();
 
+        // Un texte d'une ligne qui rétrécit (jusqu'à min) pour tenir dans sa case, au lieu d'en déborder.
+        static void Shrink(Text t, int min)
+        {
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = Mathf.Min(min, t.fontSize);
+            t.resizeTextMaxSize = t.fontSize;
+        }
+
         // Le véhicule de la cour sous ce point de l'écran, ou null.
         Route CourRouteUnder(Vector2 screen)
         {
@@ -113,27 +123,48 @@ namespace BureauCarbone
                 img.raycastTarget = false;
             }
             var name = UIKit.LabelAt(box, string.Join(" + ", cards.Select(c => c.Name)), Title, 26, LetterInk, pad, 8, w - 2 * pad - artW - 4, 32, TextAnchor.MiddleLeft);
-            name.horizontalOverflow = HorizontalWrapMode.Overflow;
+            Shrink(name, 16);
             string path = string.Join(" → ", r.Cities().Select(c => s.Era.NomVille(c)));
             var pl = UIKit.LabelAt(box, path, Hand, 20, EraTheme.Hex("#1F5FA8"), pad, 38, w - 2 * pad, 24, TextAnchor.MiddleLeft, HandStyle);
-            pl.horizontalOverflow = HorizontalWrapMode.Overflow;
+            Shrink(pl, 13);
 
             // les places du premier tronçon
-            const float seat = 26;
+            const float seat = 30;
             float sy = 66;
             int cap = r.Legs[0].Seats;
-            var initials = r.Pax.SelectMany(p => Enumerable.Repeat(p.Who.Substring(0, 1).ToUpperInvariant(), Mathf.Max(1, p.Places))).ToList();
-            for (int k = 0; k < cap && k < 8; k++)
+            // une place par siège occupé (une famille en prend plusieurs)
+            var seated = r.Pax.SelectMany(p => Enumerable.Repeat(p, Mathf.Max(1, p.Places))).ToList();
+            int maxSeats = Mathf.Max(1, Mathf.FloorToInt((w - 2 * pad - 34 + 6) / (seat + 6)));   // la place du « +n » à la fin
+            for (int k = 0; k < cap && k < maxSeats; k++)
             {
                 var one = UIKit.Place(UIKit.Node("Place " + (k + 1), box), pad + k * (seat + 6), sy, seat, seat);
                 var sg = UIKit.Stretch(UIKit.Node("Rond", one)).gameObject.AddComponent<ShapeGraphic>();
                 sg.viewBox = new Rect(0, 0, seat, seat);
                 var c = new Vector2(seat / 2, seat / 2);
-                if (k < initials.Count)
+                if (k < seated.Count)
                 {
-                    sg.Circle(c, seat / 2 - 1, Ink);
+                    // 30 nov. (soir, Gabriel) : le visage du passager dans sa place (comme le médaillon tenu), sinon son initiale
+                    var who = seated[k];
+                    sg.Circle(c, seat / 2 - 1, Color.white);
+                    sg.Ring(c, seat / 2 - 1.5f, Ink, 2.5f);
                     sg.raycastTarget = false;
-                    UIKit.Stretch(UIKit.Label(one, initials[k], font, 14, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+                    var face = Face(who);
+                    if (face != null)
+                    {
+                        float m = seat - 5;
+                        var mask = UIKit.Stretch(UIKit.Node("Masque", one), 2.5f, 2.5f, 2.5f, 2.5f);
+                        var mg = mask.gameObject.AddComponent<ShapeGraphic>();
+                        mg.viewBox = new Rect(0, 0, m, m);
+                        mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
+                        mg.raycastTarget = false;
+                        mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                        MelissaArt.FaceIn(mask, face, m);
+                    }
+                    else
+                    {
+                        sg.Circle(c, seat / 2 - 1, Ink);
+                        UIKit.Stretch(UIKit.Label(one, who.Who.Substring(0, 1).ToUpperInvariant(), font, 15, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold).rectTransform);
+                    }
                     continue;
                 }
                 var ring = new List<Vector2>();
@@ -147,7 +178,7 @@ namespace BureauCarbone
                 var route = r;
                 Pointer.On(one.gameObject).Click = _ => { ClickSeat(route, null); };
             }
-            if (cap > 8) UIKit.LabelAt(box, "+" + (cap - 8), font, 14, Ink, pad + 8 * (seat + 6), sy, 40, seat, TextAnchor.MiddleLeft, FontStyle.Bold);
+            if (cap > maxSeats) UIKit.LabelAt(box, "+" + (cap - maxSeats), font, 14, Ink, pad + maxSeats * (seat + 6), sy, 34, seat, TextAnchor.MiddleLeft, FontStyle.Bold);
 
             // une ligne par passager (autant qu'il en tient)
             float ly = sy + seat + 6;
@@ -172,7 +203,7 @@ namespace BureauCarbone
                     }
                 }
                 var l = UIKit.LabelAt(box, text, font, 14, ink, pad, ly, w - 2 * pad, 20, TextAnchor.MiddleLeft, FontStyle.Bold);
-                l.horizontalOverflow = HorizontalWrapMode.Overflow;
+                Shrink(l, 10);   // 30 nov. (soir, Gabriel) : un nom trop long rétrécit, sans déborder de la carte
                 ly += 20;
             }
             if (pax.Count == 0 && fit > 0)

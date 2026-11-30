@@ -443,7 +443,12 @@ namespace BureauCarbone.Tests
                     v.ClickCard(s.Hand.First(c => RouteBuilder.Check(s, c, e).Ok));
                     v.ClickMapAt(MapView.City(s.Era, t.Ville));
                     var route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Edge == e));
-                    if (route != null) { v.ClickPerson(t); for (int i = 0; v.LetterOpen && i < 5; i++) v.Escape(); }
+                    if (route != null)
+                    {
+                        v.ClickPerson(t);
+                        for (int i = 0; v.LetterOpen && i < 5; i++) v.Escape();
+                        v.ClickSeat(route, null);   // 30 nov. (soir) : il monte : son visage dans sa place de la cour
+                    }
                     break;
                 }
                 v.Refresh();
