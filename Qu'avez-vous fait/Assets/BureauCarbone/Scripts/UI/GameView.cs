@@ -397,7 +397,7 @@ namespace BureauCarbone
         {
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
-            lettersRead.Clear(); counterOrder.Clear(); lastFront = null; CasierTiroirC.Reset(); letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
+            lettersRead.Clear(); counterOrder.Clear(); lastFront = null; letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
             weekSnap = -1; weekSeen = -1; smokeShown = -1; windowShown = null; crossK = -1;   // écran final de 1840
             carnetShown = false;
             BuildBoard();
@@ -489,6 +489,7 @@ namespace BureauCarbone
             // 1840 illustré (28 nov.) : carte_1840.png, sans villes ni noms (le jeu pose les jetons) ; en attendant, un aplat
             if (Ill) drawing = MelissaArt.Illustre("carte/carte_1840") ?? FlatArt(PlaceholderColor("carte/"));
             map = new MapView(board, MapX, MapY, MapW, MapH, drawing, drawing != null ? MelissaArt.Get("legende") : null, Ill);
+            Glisser(map.Root);   // (disposition C : le matin, la carte glisse à gauche)
             map.CitiesInArt = worldMap == null && !Ill;
             // 1840 illustré (28 nov.) : vehicules/<nom du transport>.png
             // écran final : sans image du véhicule, le véhicule détouré dans l'illustration du ticket
@@ -529,6 +530,7 @@ namespace BureauCarbone
             // 30 nov. (Gabriel) : la cour, à droite de la carte (GameView.Cour.cs) ; sous le tiroir des billets
             cour = Ill && Reglages.Cour ? UIKit.Stretch(UIKit.Node("La cour", board)) : null;
             hand = UIKit.Stretch(UIKit.Node("Main", board));
+            Glisser(hand);   // (disposition C : la cour glisse avec la carte)
             letterLayer = UIKit.Stretch(UIKit.Node("Lettre", board));
             overlay = UIKit.Stretch(UIKit.Node("Soir", screen));
             RenderAll();
@@ -1463,7 +1465,7 @@ namespace BureauCarbone
 
         void RenderHandInner()
         {
-            if (Choosing && Ill) { IlComposeHand(); IlCasierTiroirC(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.) ; (disposition C : le tiroir du casier, devant la cour)
+            if (Choosing && Ill) { IlComposeHand(); IlCasierColonne(); EndHandRender(); return; }   // le matin : la main se compose (28 nov.) ; (disposition C : le tiroir du casier, devant la cour)
             // 24 nov. : un ticket posé quitte la main (il revient si on le retire du trajet)
             var shown = s.Hand.Where(x => !s.CardUsed(x)).ToList();
             // 30 nov. (soir, disposition C, bloc 4) : un billet posé reste dans la cour (avec son tampon) ; ceux d'un même trajet
@@ -2162,6 +2164,7 @@ namespace BureauCarbone
         // Deux clics : tant qu'un ticket est soulevé, l'aimant suit la souris sur la carte (appelé à chaque image).
         public void Tick()
         {
+            TickGlisse();   // 30 nov. (soir, disposition C) : la glissière du matin
             TutoTick();   // 30 nov. : le tutoriel de 1840 (Tutoriel.cs)
             // tant qu'un ticket est tenu, les ronds à la plume se dessinent et les pointillés avancent
             if (hold.Card != null && map != null && s != null) map.DrawTargets(s, th, hold, Time.unscaledTime);

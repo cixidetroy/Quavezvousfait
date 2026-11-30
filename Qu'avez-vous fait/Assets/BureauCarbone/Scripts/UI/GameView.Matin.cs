@@ -197,7 +197,6 @@ namespace BureauCarbone
             selPax = null; hoverPax = null;
             if (letterOpen) CloseLetter();
             Apply(Sons.SiOk(DayFlow.OpenCounter(s), Son.GuichetOuvre));
-            CasierTiroirC.Reset();   // (disposition C) le lendemain matin, le casier repart rangé
         }
 
         // Le guichet fermé : un écriteau sur le mur du hall, à la place des voyageurs.
@@ -206,6 +205,7 @@ namespace BureauCarbone
             // 30 nov. (1960 : « un peu trop bas ») : juste sous la bande orange, au-dessus des bordereaux
             float w = 430, h = 54, x = IlWall.center.x - w / 2, y = MelissaArt.Moderne ? 684 : IlWall.y + 70;
             var sign = PlaceC(UIKit.Node("Guichet fermé", room), x, y, w, h);
+            Glisser(sign);   // (disposition C : il suit le mur du hall)
             sign.localEulerAngles = new Vector3(0, 0, 2);
             var g = UIKit.Stretch(UIKit.Node("Écriteau", sign)).gameObject.AddComponent<ShapeGraphic>();
             g.viewBox = new Rect(0, 0, w, h);

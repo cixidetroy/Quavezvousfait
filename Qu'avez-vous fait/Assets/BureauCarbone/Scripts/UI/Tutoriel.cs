@@ -24,6 +24,7 @@ namespace BureauCarbone
         public const string B6 = "Cliquez sur le calendrier pour voir toute la semaine d’un coup d’œil.";
         // 30 nov. (Sophie) : plus de « Revenez demain » ; un client qu'on ne veut pas aider, et « Oust » obligatoire
         public const string B7 = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche, puis sur « Oust ».";
+        public const string B7C = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur « Oust », sur sa fiche.";   // (disposition C)
         public const string B7Oust = "« Oust » : vous le renvoyez, il ne reviendra pas.";
         public const string B8 = "Quand tout vous convient, fermez l’agence ici.";
         public const string B8Reste = "Eux n’ont pas pu partir aujourd’hui : ils reviendront demain.";
@@ -125,6 +126,33 @@ namespace BureauCarbone
             TutoClear();
         }
 
+        // 30 nov. (soir, Sophie : « quand ça zoome, il faut que le cadre jaune suive ») : les cadres du halo, redessinés quand
+        // l'élément visé bouge (survol, soulèvement)
+        List<Rect> tutoHaloRects = new List<Rect>();
+        void TutoHaloDraw(List<Rect> holes)
+        {
+            if (tutoHalo == null) return;
+            foreach (Transform c in tutoHalo) Object.Destroy(c.gameObject);
+            tutoHaloRects = new List<Rect>(holes);
+            foreach (var r in holes)
+            {
+                var h = UIKit.Shape(tutoHalo, "Halo", r.x - 6, r.y - 6, r.width + 12, r.height + 12, new Rect(0, 0, r.width + 12, r.height + 12));
+                h.Box(3, 3, r.width + 6, r.height + 6, Color.clear, EraTheme.Hex("#F2C14E"), 5);
+                h.raycastTarget = false;
+            }
+        }
+
+        void TutoHaloFollow()
+        {
+            if (tutoHalo == null || tutoShown <= 0 || Time.frameCount % 3 != 0) return;
+            var now = TutoHoles(tutoShown, TutoTarget(tutoShown));
+            if (now.Count != tutoHaloRects.Count) return;   // (la bulle va changer : elle se redessinera)
+            for (int i = 0; i < now.Count; i++)
+                if (Mathf.Abs(now[i].x - tutoHaloRects[i].x) > 1 || Mathf.Abs(now[i].y - tutoHaloRects[i].y) > 1
+                    || Mathf.Abs(now[i].width - tutoHaloRects[i].width) > 1 || Mathf.Abs(now[i].height - tutoHaloRects[i].height) > 1)
+                { TutoHaloDraw(now); return; }
+        }
+
         void TutoClear()
         {
             if (tutoLayer != null) Object.Destroy(tutoLayer.gameObject);
@@ -144,9 +172,8 @@ namespace BureauCarbone
                 var cg = tutoHalo.GetComponent<CanvasGroup>(); if (cg != null) cg.alpha = a;
             }
             if (tutoLayer != null) tutoLayer.SetAsLastSibling();
+            TutoHaloFollow();
             // 30 nov. (soir) : bulle 5, un ticket pris ou reposé : la lettre change (« cliquez sur une ville »)
-            // (disposition C) bulle 3 : le tiroir du casier s'ouvre ou se range : le trou du voile le suit
-            if (CasierTiroirC.Ouvert != tuto3Open) { tuto3Open = CasierTiroirC.Ouvert; if (tutoShown == 3) TutoClear(); }
             bool sel5 = selCard != null || armed != null;
             if (sel5 != tuto5Sel) { tuto5Sel = sel5; if (tutoShown == 5) TutoClear(); }
             // 30 nov. (les tiroirs de Gabriel) : le tutoriel sort lui-même le casier et les tickets qu'il montre
@@ -228,11 +255,11 @@ namespace BureauCarbone
             {
                 case 1: return null;
                 case 2: return TutoFind("Bordereau de ") ?? new Rect(IlCounter.x, SH - 200, IlCounter.width, 190);
-                case 3: return Ill && Reglages.DispositionC ? (CasierTiroirC.Ouvert ? ilCasierOuvert : ilCasierTalons) : TutoFind("Casier à billets");
+                case 3: return Ill && Reglages.DispositionC ? ilCasierOuvert : TutoFind("Casier à billets");
                 case 4: return TutoFind("Ouvrir le guichet") ?? IlEndButton;
                 case 5: return Union(IlMap, IlHand, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 6: return IlWeeks;
-                case 7: return TutoFind("Oust");
+                case 7: return Reglages.DispositionC && tutoThief != null ? TutoFind("Oust de " + tutoThief.Who) : TutoFind("Oust");
                 case 8: return Union(IlCup, IlEndButton);
                 case 14: return (Ill && Reglages.DispositionC ? TutoFreeSeat() : null) ?? Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 9: { var sm = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0)); return (sm != null ? TutoFind("Véhicule du trajet " + sm.Id) : null) ?? IlSoot; }   // le véhicule qui fume (la Suie en haut n'apparaît qu'avec la première Suie)
@@ -246,8 +273,8 @@ namespace BureauCarbone
 
         string TutoText(int k) => k switch
         {
-            1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => Ill && Reglages.DispositionC && !CasierTiroirC.Ouvert ? TutoTextes.B3Ouvrir : TutoTextes.B3, 4 => TutoTextes.B4, 5 => tuto5Sel ? TutoTextes.B5Suite : TutoTextes.B5, 6 => TutoTextes.B6,
-            7 => TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
+            1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => TutoTextes.B3, 4 => TutoTextes.B4, 5 => tuto5Sel ? TutoTextes.B5Suite : TutoTextes.B5, 6 => TutoTextes.B6,
+            7 => Reglages.DispositionC ? TutoTextes.B7C : TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
         };
 
         // Bulle qui explique : un clic n'importe où passe (et le voile bloque tout) ; bulle qui demande un geste : le trou du voile
@@ -272,6 +299,7 @@ namespace BureauCarbone
                 if (k == 7)
                 {
                     // seulement « Oust » et la fiche du voleur (sa fiche, tant qu'il n'est pas choisi)
+                    if (Reglages.DispositionC && tutoThief != null) { var ob = TutoFind("Oust de " + tutoThief.Who); if (ob.HasValue) l.Add(ob.Value); return l; }   // (disposition C : le bouton sur sa fiche)
                     var o = TutoFind("Oust"); if (o.HasValue) l.Add(o.Value);
                     if (tutoThief != null && selPax != tutoThief) { var f = TutoFind("Bordereau de " + tutoThief.Who); if (f.HasValue) l.Add(f.Value); }
                     return l.Count > 0 ? l : (target.HasValue ? new List<Rect> { target.Value } : l);
@@ -387,13 +415,8 @@ namespace BureauCarbone
             {
                 var hl = UIKit.Stretch(UIKit.Node("Halo", tutoLayer));
                 hl.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
-                foreach (var r in holes)
-                {
-                    var h = UIKit.Shape(hl, "Halo", r.x - 6, r.y - 6, r.width + 12, r.height + 12, new Rect(0, 0, r.width + 12, r.height + 12));
-                    h.Box(3, 3, r.width + 6, r.height + 6, Color.clear, EraTheme.Hex("#F2C14E"), 5);
-                    h.raycastTarget = false;
-                }
                 tutoHalo = hl;
+                TutoHaloDraw(holes);
             }
             Rect hole = holes.Count > 0 ? Union(holes.ToArray()) : new Rect(SW / 2, SH / 2, 0, 0);
             // bulle 7 : une flèche animée et un petit mot à côté de chaque pancarte
@@ -423,7 +446,7 @@ namespace BureauCarbone
                 }
             }
             if (k == 7)
-                foreach (var (nm, mot) in new[] { ("Oust", TutoTextes.B7Oust) })
+                foreach (var (nm, mot) in new[] { (Reglages.DispositionC && tutoThief != null ? "Oust de " + tutoThief.Who : "Oust", TutoTextes.B7Oust) })
                 {
                     var r = TutoFind(nm); if (!r.HasValue) continue;
                     var ar = UIKit.Shape(tutoLayer, "Flèche", r.Value.xMax + 18, r.Value.center.y - 18, 60, 36, new Rect(0, 0, 60, 36));
@@ -492,9 +515,9 @@ namespace BureauCarbone
             if (!(Ill && Reglages.DispositionC)) return null;
             switch (k)
             {
-                case 3: return new Rect(IlMap.xMax - w - 24, IlMap.y + 24, w, h);   // sur la carte (voilée), loin du casier
+                case 3: return new Rect(IlMap.xMax + ilGlisse - w - 24, IlMap.y + 24, w, h);   // sur la carte (voilée, glissée le matin), loin du casier
                 case 5: return new Rect(24, SH - h - 24, w, h);                     // en bas à gauche, sur le comptoir
-                case 14: return target.HasValue ? new Rect(target.Value.xMin - w - 96, Mathf.Clamp(target.Value.center.y - h / 2, 20, SH - h - 20), w, h) : (Rect?)null;
+                case 14: return new Rect(IlMap.x + 24, IlMap.y + 24, w, h);   // (30 nov. soir : plus par-dessus les personnages)
             }
             return null;
         }

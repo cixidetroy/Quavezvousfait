@@ -20,7 +20,7 @@ namespace BureauCarbone
         // 30 nov. (soir, disposition C, Reglages.DispositionC) : fenêtre 21–235, carte 249–1196 (même taille), cour 1208–1590
         const float IlDecalageC = 79;   // de combien la carte (et le comptoir sous elle) glisse vers la gauche
         static Rect IlMap0 => Reglages.DispositionC ? new Rect(IlMapAvant.x - IlDecalageC, IlMapAvant.y, IlMapAvant.width, IlMapAvant.height) : IlMapAvant;
-        static Rect IlHand0 => Reglages.DispositionC ? new Rect(1208, 99, ilMatinC ? SW - ilLisiereC - 1208 : 382, 575) : IlHandAvant;
+        static Rect IlHand0 => Reglages.DispositionC ? new Rect(1208, 99, ilMatinC ? ilCourMatinW : 382, 575) : IlHandAvant;
         // 30 nov. (Gabriel, disposition « la cour », Reglages.Cour) : la carte poussée à gauche (le casier du matin, à gauche,
         // passe dessus) ; les tickets choisis vont dans le tiroir du bord droit, qui s'ouvre par-dessus la cour ; entre la carte
         // et la lisière des tickets rangés, la cour : les véhicules, pendant qu'on fait monter les voyageurs
@@ -137,6 +137,7 @@ namespace BureauCarbone
 
         void IlBackground()
         {
+            glisseurs.Clear(); ilGlisse = GlisseCible;   // (disposition C : la glissière du matin repart de sa place)
             var fond = MelissaArt.Illustre("fond_bureau");
             // 30 nov. (Sophie : « enlever les tableaux derrière les gens ») : en 1960, les trois affiches du carrelage sont recouvertes de
             // carreaux pris dans la même rangée (motif de 68 px, mesuré sur fond_bureau.png en 1920 × 1080)
@@ -152,14 +153,16 @@ namespace BureauCarbone
             // 30 nov. (soir, Gabriel, disposition « la cour ») : la carte, poussée à gauche, couvre la fenêtre ; on ne la dessine
             // plus (son bord dépassait au bord gauche de l'écran)
             windowView = Reglages.Cour ? null : UIKit.Place(UIKit.Node("Vitres", board), IlWindow.x, IlWindow.y, IlWindow.width, IlWindow.height);
+            Glisser(windowView);
             IlWindowView();
             // le mur du hall, derrière les voyageurs : à ses proportions (pas étiré), calé en bas de sa place et sous la carte, pour
             // qu'on voie ses boiseries et pas seulement le haut crème
             var wall = MelissaArt.Illustre("interface/comptoir/mur_hall");
             float wallH = wall != null ? IlWall.width * wall.Src.height / wall.Src.width : IlWall.height;
-            Illu(board, "interface/comptoir/mur_hall", IlWall.x, IlWall.yMax - wallH, IlWall.width, wallH, "Mur du hall", true);
+            Glisser(Illu(board, "interface/comptoir/mur_hall", IlWall.x, IlWall.yMax - wallH, IlWall.width, wallH, "Mur du hall", true));
             // le cadre de bois foncé de la carte (la carte se pose dedans)
             var fr = UIKit.Shape(board, "Cadre de la carte", IlMap.x - 8, IlMap.y - 8, IlMap.width + 16, IlMap.height + 16, new Rect(0, 0, IlMap.width + 16, IlMap.height + 16));
+            Glisser(fr.rectTransform);
             if (MelissaArt.IlluEpoque == "2020")
             {
                 // 30 nov. (2020) : les cartes ont leur propre bord dessiné : un trait fin de la couleur du panneau du monde
@@ -705,6 +708,8 @@ namespace BureauCarbone
             if (Reglages.PancarteDemain)
             IlSign("Revenez demain", "interface/panneaux/pancarte_demain", IlBenchSign, on && WaitingRoom.CanBench(s, target, out _),
                 () => SignBench(target), on ? BenchTip(target) : null, parent);
+            // 30 nov. (soir, Sophie : « le bouton oust, tu l'enlèves et tu le mets sur le ticket de la personne ») : disposition C
+            if (!Reglages.DispositionC)
             IlSign("Oust", "interface/panneaux/pancarte_oust", IlOustSign, on,
                 () => SignOust(target), on ? OustTip(target) : null, parent);
         }
@@ -848,6 +853,7 @@ namespace BureauCarbone
             if (selected || (boardable != null && boardable.Contains(t))) UIKit.Stretch(UIKit.Rect(box, "Liseré", Reglages.Dore).rectTransform, -4, -4, -4, -4);   // (ou : peut monter dans le véhicule cliqué)
             UIKit.Stretch(UIKit.Rect(box, "Zone", Color.clear, true).rectTransform);
             if (slipArt != null) UIKit.Stretch(MelissaArt.Image(box, slipArt, 0, 0, w, h, "Bordereau dessiné").rectTransform);
+            if (Reglages.DispositionC && s.Phase == Phase.Day && !Choosing) ctl.StartCoroutine(OustLater(box, t, w));   // par-dessus le reste de la fiche
             else
             {
                 UIKit.Stretch(UIKit.Rect(box, "Bord", Ink).rectTransform);

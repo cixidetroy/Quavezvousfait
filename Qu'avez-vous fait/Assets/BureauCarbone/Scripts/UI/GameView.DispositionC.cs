@@ -58,13 +58,14 @@ namespace BureauCarbone
 
         // la taille des billets du casier, et la lisière qu'ils prennent au bord droit
         float CasierK(int n) => Mathf.Min(CasierKMax, (CasierBas - CasierHaut - CasierEcart * (n - 1)) / (Mathf.Max(1, n) * TicketH));
-        void CasierLisiere() { ilLisiereC = TicketW * CasierK(CasierRows().Count) * CasierTalon + 14; }
+        void CasierLisiere()
+        {
+            float tw = TicketW * CasierK(CasierRows().Count);
+            ilLisiereC = tw * CasierTalon + 14;
+            // la cour du matin : de la carte glissée jusqu'au casier
+            ilCourMatinW = (SW - 12 - tw - 14) - (1208 - GlisseMatin);
+        }
 
-        // 30 nov. (soir, Sophie : « qu'un hover ouvre tous les transports, comme un tiroir, avec un truc pour les enlever » ; ouvert
-        // par-dessus la cour) : le casier est un seul tiroir rangé au bord droit (on voit les talons) ; la souris sur les talons
-        // l'ouvre en entier ; un clic sur un billet l'envoie dans la cour ; l'onglet « ranger » le referme, et il se range seul quand
-        // la main est complète. Dessiné à la fin du rendu de la main, pour passer devant la cour.
-        static Rect ilCasierOuvert, ilCasierTalons;   // (pixels de la scène) le tiroir ouvert, et la bande des talons rangés
 
         // Le texte sous la cour (le casier lui-même est dessiné avec la main : IlCasierTiroirC).
         void IlCasierDroite()
@@ -74,41 +75,81 @@ namespace BureauCarbone
             int slots = Mathf.Max(1, s.HandTarget);
             float kk = Mathf.Min(IlHand.width / TicketW, (HandBottom - HandY - IlTicketGap * (slots - 1)) / (slots * TicketH));
             float under = HandY + slots * TicketH * kk + (slots - 1) * IlTicketGap + 6;
-            UIKit.LabelAt(room, "Choisis tes billets dans le casier → " + chosen + " / " + s.HandTarget, Title, 28, Ink,
-                IlHand.x, Mathf.Min(under, IlHand.yMax - 34), IlHand.width, 34, TextAnchor.MiddleCenter).raycastTarget = false;
+            var lab = UIKit.LabelAt(room, "Choisis tes billets dans le casier → " + chosen + " / " + s.HandTarget, Title, 28, Ink,
+                IlHand.x, Mathf.Min(under, IlHand.yMax - 34), IlHand.width, 34, TextAnchor.MiddleCenter);
+            lab.raycastTarget = false;
+            Glisser(lab.rectTransform);
         }
 
-        void IlCasierTiroirC()
+        // ---- 30 nov. (soir, Sophie : « avant la journée, on pourrait tout décaler vers la gauche pour enlever la fenêtre, puis
+        // redécaler à droite quand c'est la journée, avec un glissé horizontal tranquille ») : la glissière. Le matin, la carte, la
+        // fenêtre, le mur du hall et la cour glissent de GlisseMatin pixels vers la gauche (la fenêtre sort de l'écran) ; le casier,
+        // en entier, prend la place libérée au bord droit. Le guichet ouvert, tout revient.
+        const float GlisseMatin = 228;              // RÉGLAGE : de combien tout glisse (la fenêtre et sa marge)
+        const float GlisseVitesse = 7f;            // RÉGLAGE : la douceur du glissé (plus grand : plus vif)
+        static float ilGlisse;                      // le décalage du moment (0 la journée, −GlisseMatin le matin)
+        readonly List<(RectTransform rt, Vector2 basePos)> glisseurs = new List<(RectTransform, Vector2)>();
+        float GlisseCible => Ill && Reglages.DispositionC && s != null && s.Phase != Phase.End && Choosing ? -GlisseMatin : 0;
+
+        // Un élément qui suit la glissière (sa place « de la journée » est celle où il a été posé).
+        void Glisser(RectTransform rt)
+        {
+            if (rt == null || !(Ill && Reglages.DispositionC)) return;
+            glisseurs.Add((rt, rt.anchoredPosition));
+            rt.anchoredPosition += new Vector2(ilGlisse, 0);
+        }
+
+        void TickGlisse()
+        {
+            float goal = GlisseCible;
+            if (Mathf.Abs(ilGlisse - goal) < 0.01f) { if (ilGlisse != goal) { ilGlisse = goal; PoseGlisse(); } return; }
+            if (Instant) ilGlisse = goal;
+            else
+            {
+                ilGlisse = Mathf.Lerp(ilGlisse, goal, 1 - Mathf.Exp(-GlisseVitesse * Mathf.Min(Time.unscaledDeltaTime, 1 / 30f)));
+                if (Mathf.Abs(ilGlisse - goal) < 0.5f) ilGlisse = goal;
+            }
+            PoseGlisse();
+        }
+
+        void PoseGlisse()
+        {
+            glisseurs.RemoveAll(g => g.rt == null);
+            foreach (var (rt, p) in glisseurs) rt.anchoredPosition = p + new Vector2(ilGlisse, 0);
+        }
+
+        // Le matin : le casier en entier au bord droit, une case par type de billet ; un clic envoie le billet dans la cour.
+        // (Il est dessiné dans la main, qui glisse : sa place compense la glissière, pour rester au bord droit de l'écran.)
+        static Rect ilCasierOuvert;   // (pixels de la scène) la colonne du casier
+        static float ilCourMatinW = 300;
+
+        void IlCasierColonne()
         {
             if (!(Ill && Reglages.DispositionC && Choosing)) return;
             var rows = CasierRows();
             int n = Mathf.Max(1, rows.Count);
             float k = CasierK(rows.Count);
             float tw = TicketW * k, th = TicketH * k, talon = tw * CasierTalon;
-            float xOut = SW - tw - 12;
-            ilLisiereC = talon + 14;
-            ilCasierOuvert = new Rect(xOut - 8, CasierHaut - 8, tw + 20, n * (th + CasierEcart) + 60);
-            ilCasierTalons = new Rect(SW - talon, CasierHaut, talon, n * (th + CasierEcart));
+            float xScreen = SW - tw - 12, comp = -GlisseCible;   // dans la main glissée, la place à l'écran
+            ilCasierOuvert = new Rect(xScreen - 8, CasierHaut - 8, tw + 16, n * (th + CasierEcart) + 8);
             bool full = s.Hand.Count >= s.HandTarget;
-            var drawer = UIKit.Stretch(UIKit.Node("Casier à billets", hand));
-            // le fond du tiroir ouvert (bois), qui glisse avec les billets
-            var fond = UIKit.Shape(drawer, "Bois du tiroir", ilCasierOuvert.x, ilCasierOuvert.y, ilCasierOuvert.width, ilCasierOuvert.height,
+            var col = UIKit.Stretch(UIKit.Node("Casier à billets", hand));
+            var fond = UIKit.Shape(col, "Bois du casier", ilCasierOuvert.x + comp, ilCasierOuvert.y, ilCasierOuvert.width, ilCasierOuvert.height,
                 new Rect(0, 0, ilCasierOuvert.width, ilCasierOuvert.height));
             FrPill(fond, 0, 0, ilCasierOuvert.width, ilCasierOuvert.height, 12, WoodDark, Ink, 2.5f);
-            fond.raycastTarget = true;   // ouvert, il cache la cour (et ses clics)
+            fond.raycastTarget = false;
             for (int i = 0; i < rows.Count; i++)
             {
                 var row = rows[i];
                 var c0 = row.Cards.FirstOrDefault(c => !s.Hand.Contains(c) && !s.IsAway(c)) ?? row.Cards[0];
                 float y = CasierHaut + i * (th + CasierEcart);
-                var rail = UIKit.Place(UIKit.Node("Case " + c0.Name, drawer), xOut, y, tw, th);
+                var rail = UIKit.Place(UIKit.Node("Case " + c0.Name, col), xScreen + comp, y, tw, th);
                 var tk = Ticket(rail, c0, tw / 2 - TicketW / 2, th / 2 - TicketH / 2, TicketW, TicketH, false, null);
                 tk.localScale = Vector3.one * k;
                 foreach (var gr in tk.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
                 UIKit.Stretch(UIKit.Rect(rail, "Zone", Color.clear, true).rectTransform);
                 bool can = !full && row.Free > 0;
                 if (row.Free == 0) { DimTicket(tk, 0.45f); CasierCoche(rail, talon, th); }
-                // « libres / possédés », sur le talon, en haut à gauche
                 string nb = row.Free + " / " + row.Own;
                 float bw = UIKit.TextWidth(nb, Title, 24) + 16, bh = 28;
                 var badge = UIKit.Place(UIKit.Node("Libres sur possédés", rail), 6, 4, bw, bh);
@@ -118,27 +159,16 @@ namespace BureauCarbone
                 UIKit.LabelAt(badge, nb, Title, 24, Ink, 0, 0, bw, bh, TextAnchor.MiddleCenter).raycastTarget = false;
                 if (!can) continue;
                 var hv = Hover.On(rail);
-                hv.scale = 1.03f;
+                hv.scale = 1.04f;
+                hv.offset = new Vector2(-8, 0);
                 var card = c0;
                 hv.onClick = () =>
                 {
-                    if (!ChoosingNow || !CasierTiroirC.Ouvert) return;
+                    if (!ChoosingNow) return;
                     pickFrom[card] = LocalOf(rail);
                     Apply(Sons.SiOk(DayFlow.TakeInHand(s, card), Son.TicketPrend));
-                    if (s.Hand.Count >= s.HandTarget) CasierTiroirC.Ranger();   // la main complète : il se range
                 };
             }
-            // l'onglet « ranger », sous les billets
-            float ty = CasierHaut + rows.Count * (th + CasierEcart) + 6;
-            var tab = UIKit.Place(UIKit.Node("Ranger le casier", drawer), xOut + tw / 2 - 80, ty, 160, 42);
-            var tg = UIKit.Shape(tab, "Onglet", 0, 0, 160, 42, new Rect(0, 0, 160, 42));
-            FrPill(tg, 1, 1, 158, 40, 20, Cream, Ink, 2f);
-            UIKit.LabelAt(tab, "ranger ›", Title, 28, Ink, 0, 0, 160, 42, TextAnchor.MiddleCenter).raycastTarget = false;
-            var th2 = Hover.On(tab);
-            th2.scale = 1.06f;
-            th2.onClick = () => CasierTiroirC.Ranger();
-            var ct = drawer.gameObject.AddComponent<CasierTiroirC>();
-            ct.Init(tw - talon + 8, ilCasierTalons, () => Instant, SourisScene, tab.gameObject, fond);
         }
 
         // La coche d'une case vide (plus de billet libre de ce type), sur le talon.
@@ -159,6 +189,27 @@ namespace BureauCarbone
             foreach (var (c, e) in legs) if (c != null && e != null) RouteBuilder.Place(s, c, e);
             Say(card.Name + " ne peut pas aller jusqu’à " + city.nom + ".", true);
             RenderAll();
+        }
+
+        // 30 nov. (soir) : le bouton « Oust » sur la fiche d'un voyageur, en haut à droite (à cheval sur le bord). Posé à la fin de
+        // l'image, pour passer devant tout ce que la fiche dessine ensuite.
+        System.Collections.IEnumerator OustLater(RectTransform slip, Traveler t, float w)
+        {
+            yield return null;
+            if (slip == null) yield break;
+            const float bw = 74, bh = 32;
+            var b = UIKit.Place(UIKit.Node("Oust de " + t.Who, slip), w - bw + 6, -bh / 2, bw, bh);
+            b.localEulerAngles = new Vector3(0, 0, 4);
+            var g = UIKit.Shape(b, "Fond", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
+            FrPill(g, 1, 1, bw - 2, bh - 2, 8, EraTheme.Hex("#B8281F"), Ink, 2f);
+            g.raycastTarget = true;
+            UIKit.LabelAt(b, "Oust", Title, 26, Cream, 0, 0, bw, bh, TextAnchor.MiddleCenter).raycastTarget = false;
+            var hv = Hover.On(b);
+            hv.scale = 1.1f;
+            hv.restAngle = 4;
+            hv.tip = Tip(b, OustTip(t) ?? "Renvoyer ce voyageur", bw / 2, -4, Ink, true).gameObject;
+            var tt = t;
+            hv.onClick = () => SignOust(tt);
         }
 
         // Le matin, un billet choisi porte une petite coche verte (en bas à droite du dessin).
@@ -246,6 +297,7 @@ namespace BureauCarbone
             if (ilMatinC) CasierLisiere();   // (le casier est dessiné après le sol : sa lisière d'abord)
             var r = new Rect(IlHand.x - 10, IlHand.y - 8, IlHand.width + 20, IlHand.height + 16);
             var node = UIKit.Place(UIKit.Node("Sol de la cour", room), r.x, r.y, r.width, r.height);
+            Glisser(node);
             var g = UIKit.Shape(node, "Pavés", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
             g.raycastTarget = false;
             FrPill(g, 0, 0, r.width, r.height, 14, WoodDark, Ink, 2.5f);
@@ -272,7 +324,7 @@ namespace BureauCarbone
             if (s.Phase != Phase.Day || Choosing) return;
             var route = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card == c));
             // 30 nov. (soir, Sophie : « essaie rectangle, que ça ressemble à un vrai tampon ») : un cachet rectangulaire penché
-            const float sw = 190, sh = 84;
+            float sw = route == null ? 150 : 190, sh = route == null ? 64 : 84;   // (« pose-moi » : plus petit, il tient dans le billet)
             float cx = TicketW * 0.66f, cy = TicketH * 0.5f;
             var node = UIKit.Place(UIKit.Node(route != null ? "Tampon de " + c.Name : "Pose-moi " + c.Name, rt), cx - sw / 2, cy - sh / 2, sw, sh);
             node.localEulerAngles = new Vector3(0, 0, 24);   // 30 nov. (soir, Sophie : « plutôt en diagonale »)
@@ -403,57 +455,48 @@ namespace BureauCarbone
         void QuiMonte(Route r, RectTransform from)
         {
             var people = CounterRow().Concat(s.Transfers).Concat(s.Routes.Where(x => x != r).SelectMany(x => x.Pax)).Distinct().ToList();
-            const float w = 340, rowH = 46, pad = 10;
-            float h = 44 + Mathf.Max(1, people.Count) * rowH + pad;
+            // 30 nov. (soir, Sophie : « juste les ronds avec les persos, pas leur vie ») : une rangée de portraits
+            const float d = 58, gap = 10, pad = 12;
+            int n = Mathf.Max(1, people.Count), cols = Mathf.Min(n, 5), rows = (n + cols - 1) / cols;
+            float w = pad * 2 + cols * d + (cols - 1) * gap, h = pad * 2 + rows * d + (rows - 1) * gap;
             var c = new Vector3[4];
             from.GetWorldCorners(c);
             var local = (Vector2)hand.InverseTransformPoint(c[1]);
             float top = Mathf.Clamp(hand.rect.yMax - local.y - 10, 100, SH - h - 20);
             var root = UIKit.Stretch(UIKit.Node("Qui monte", hand));
-            // un clic ailleurs referme la liste
             Pointer.On(UIKit.Rect(root, "Ailleurs", Color.clear, true).gameObject).Click = _ => RenderHand();
             UIKit.Stretch(root.Find("Ailleurs") as RectTransform);
             var box = UIKit.Place(UIKit.Node("Liste qui monte", root), IlHand.x - w - 12, top, w, h);
             var g = UIKit.Shape(box, "Papier", 0, 0, w, h, new Rect(0, 0, w, h));
-            FrPill(g, 0, 0, w, h, 12, FrPaper, FrBrown, 2.2f);
+            FrPill(g, 0, 0, w, h, 14, FrPaper, FrBrown, 2.2f);
             var zone = UIKit.Rect(box, "Zone", Color.clear, true);
             UIKit.Stretch(zone.rectTransform);
             zone.transform.SetAsFirstSibling();
-            UIKit.LabelAt(box, "Qui monte ?", Title, 30, Ink, pad + 4, 4, w - 60, 38, TextAnchor.MiddleLeft).raycastTarget = false;
-            var x = UIKit.LabelAt(box, "×", Title, 34, Ink, w - 44, 2, 36, 38, TextAnchor.MiddleCenter);
-            Pointer.On(x.gameObject).Click = _ => RenderHand();
-            if (people.Count == 0) UIKit.LabelAt(box, "Personne au guichet.", Hand, 24, FrBrown, pad + 4, 44, w - 2 * pad, rowH, TextAnchor.MiddleLeft);
+            if (people.Count == 0) UIKit.LabelAt(box, "Personne", Hand, 22, FrBrown, 0, 0, w, h, TextAnchor.MiddleCenter);
             for (int i = 0; i < people.Count; i++)
             {
                 var p = people[i];
-                float y = 44 + i * rowH;
-                var line = UIKit.Place(UIKit.Node("Choix " + p.Who, box), pad, y, w - 2 * pad, rowH - 4);
-                var lg = UIKit.Shape(line, "Fond", 0, 0, w - 2 * pad, rowH - 4, new Rect(0, 0, w - 2 * pad, rowH - 4));
-                lg.raycastTarget = false;
+                float x = pad + (i % cols) * (d + gap), y = pad + (i / cols) * (d + gap);
+                var dot = UIKit.Place(UIKit.Node("Choix " + p.Who, box), x, y, d, d);
+                bool reaches = r.Cities().IndexOf(p.Ville) >= 1;
+                var ring = UIKit.Shape(dot, "Rond", 0, 0, d, d, new Rect(0, 0, d, d));
+                ring.Disc(new Vector2(d / 2, d / 2), d / 2, Color.white, reaches ? CourVert : CourRouge, 3.5f);
+                ring.raycastTarget = true;
                 var face = Face(p);
-                float fd = rowH - 10;
                 if (face != null)
                 {
-                    var fm = UIKit.Place(UIKit.Node("Visage", line), 2, 3, fd, fd);
+                    float m = d - 8;
+                    var fm = UIKit.Place(UIKit.Node("Visage", dot), 4, 4, m, m);
                     var mg = fm.gameObject.AddComponent<ShapeGraphic>();
-                    mg.viewBox = new Rect(0, 0, fd, fd);
-                    mg.Circle(new Vector2(fd / 2, fd / 2), fd / 2, Color.white);
+                    mg.viewBox = new Rect(0, 0, m, m);
+                    mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
                     fm.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-                    MelissaArt.FaceIn(fm, face, fd);
+                    MelissaArt.FaceIn(fm, face, m);
                     foreach (var gr in fm.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
                 }
                 var inRoute = s.Routes.FirstOrDefault(x2 => x2.Pax.Contains(p));
-                bool reaches = r.Cities().IndexOf(p.Ville) >= 1;
-                string note = inRoute != null ? " · déjà dans " + inRoute.Legs[0].Card.Name : "";
-                var lab = UIKit.LabelAt(line, p.Who + " → " + s.Era.NomVille(p.Ville) + note, Hand, 22, reaches ? Ink : CourRouge, fd + 10, 0, w - 2 * pad - fd - 12, rowH - 4, TextAnchor.MiddleLeft);
-                lab.raycastTarget = false;
-                lab.horizontalOverflow = HorizontalWrapMode.Wrap;
-                lab.resizeTextForBestFit = true; lab.resizeTextMinSize = 14; lab.resizeTextMaxSize = 22;
-                UIKit.Stretch(UIKit.Rect(line, "Zone", Color.clear, true).rectTransform);
-                var hv = Hover.On(line);
-                hv.scale = 1.02f;
-                hv.onEnter = () => lg.Box(0, 0, w - 2 * pad, rowH - 4, EraTheme.Hex("#F1E2C3"), Color.clear, 0);
-                hv.onExit = () => lg.Clear();
+                var hv = Hover.On(dot);
+                hv.scale = 1.12f;
                 var pp = p; var ro = inRoute;
                 hv.onClick = () =>
                 {
@@ -497,63 +540,4 @@ namespace BureauCarbone
         }
     }
 
-    // Le tiroir du casier (disposition C) : un seul bloc qui glisse. Rangé, il ne montre que les talons ; la souris sur les talons
-    // l'ouvre ; « ranger » (ou la main complète) le referme, et il ne se rouvre qu'après que la souris a quitté les talons.
-    // L'état survit aux rendus (le casier est redessiné à chaque billet pris).
-    public class CasierTiroirC : MonoBehaviour
-    {
-        static bool ouvert, attendSortie;
-        static float x = float.NaN, v;
-        public static bool? Force;              // pour les captures et le tutoriel : ouvert (true) ou rangé (false)
-        public static bool Ouvert => Force ?? ouvert;
-        public static void Ranger() { ouvert = false; attendSortie = true; }
-        public static void Reset() { ouvert = false; attendSortie = false; x = float.NaN; v = 0; }
-
-        RectTransform rt;
-        float rangee;
-        Rect talons;
-        System.Func<bool> instant;
-        System.Func<Vector2?> souris;
-        GameObject onglet;
-        Graphic fond;
-
-        public void Init(float rangee, Rect talons, System.Func<bool> instant, System.Func<Vector2?> souris, GameObject onglet, Graphic fond)
-        {
-            rt = (RectTransform)transform;
-            this.rangee = rangee; this.talons = talons; this.instant = instant; this.souris = souris; this.onglet = onglet; this.fond = fond;
-            if (float.IsNaN(x)) { x = Ouvert ? 0 : rangee; v = 0; }
-            Pose();
-        }
-
-        void Update()
-        {
-            var m = souris?.Invoke();
-            bool surTalons = m.HasValue && talons.Contains(m.Value);
-            if (attendSortie && !surTalons) attendSortie = false;
-            if (!ouvert && !attendSortie && surTalons)
-            {
-                ouvert = true;
-                if (!(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse);
-            }
-            float goal = Ouvert ? 0 : rangee;
-            if (instant?.Invoke() ?? false) { x = goal; v = 0; }
-            else
-            {
-                float dt = Mathf.Min(Time.unscaledDeltaTime, 1 / 30f);
-                float a = Reglages.TiroirRaideur * (goal - x) - Reglages.TiroirAmorti * v;
-                v += a * dt;
-                x += v * dt;
-            }
-            Pose();
-        }
-
-        void Pose()
-        {
-            if (rt == null) return;
-            rt.anchoredPosition = new Vector2(x, 0);
-            bool sorti = Ouvert || x < rangee * 0.5f;
-            if (onglet != null) onglet.SetActive(Ouvert);
-            if (fond != null) fond.raycastTarget = sorti;   // rangé, le bois (hors de l'écran) ne prend aucun clic
-        }
-    }
 }
