@@ -11,7 +11,8 @@ namespace BureauCarbone
     // soulevé ou armé, et le matin pendant qu'on compose sa main.
     // Chaque ticket est posé dans son « rail », un calque de la taille de l'écran : c'est le rail qui glisse et penche, le
     // ticket garde son survol (Hover) à lui. (Reglages.Tiroir : false pour revenir à la colonne toujours ouverte.)
-    // 30 nov. (soir, disposition « la cour », Reglages.Cour) : le tiroir passe au bord GAUCHE et s'ouvre par-dessus la carte.
+    // 30 nov. (soir, disposition « la cour », Reglages.Cour) : le tiroir reste au bord droit et s'ouvre par-dessus la cour ; le
+    // code sait aussi le mettre au bord gauche (HandLeft), si la colonne IlHand y passe un jour.
     public partial class GameView
     {
         // le ressort de chaque rail, par rang dans la main (gardé d'un rendu à l'autre : un nouveau rendu ne remet rien à zéro)
@@ -109,7 +110,7 @@ namespace BureauCarbone
                 var rl = rails[i];
                 // de haut en bas à l'ouverture, de bas en haut au rangement
                 int rang = ouvert ? i : n - 1 - i;
-                if (now - tiroirDepuis >= rang * Reglages.TiroirDecalage)
+                if (Instant || now - tiroirDepuis >= rang * Reglages.TiroirDecalage)
                     rl.goal = ouvert ? 0 : range * (1 - Reglages.TiroirPenche * tiroirPenche);
                 if (Instant) { rl.x = rl.goal; rl.v = 0; continue; }
                 // le ressort : il dépasse un peu sa place, revient, se pose

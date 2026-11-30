@@ -399,7 +399,14 @@ namespace BureauCarbone.Tests
             yield return null;
             var s = v.State;
             Assume.That(s.Era.Illustre && Reglages.Tiroir, "1840 illustré, tiroir des billets");
-            if (v.ComposingHand) { DayFlow.FillHand(s); v.OpenCounterButton(); }
+            if (v.ComposingHand)
+            {
+                // le matin : le casier à gauche, la main (ouverte) à droite
+                foreach (var c in s.Available.Where(c => c.Kind == CardKind.Transport).Take(2).ToList()) v.PickTicket(c);
+                yield return null;
+                Shot("cour-0-matin");
+                DayFlow.FillHand(s); v.OpenCounterButton();
+            }
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
             v.Refresh();
             v.Instant = false;   // le ressort joue pour de vrai

@@ -67,8 +67,7 @@ namespace BureauCarbone
         void IlCasierView()
         {
             var r = MelissaArt.Moderne ? IlCasier60 : IlCasier;
-            // 30 nov. (Gabriel, disposition « la cour ») : la carte occupe la gauche ; le casier se range à la place de la cour
-            if (Reglages.Cour) r = new Rect(IlCour.x + 8, IlCour.y + 6, r.width, Mathf.Min(r.height, IlCour.height - 6));
+            // (30 nov. soir, Gabriel : le casier reste à gauche, même dans la disposition « la cour » ; il passe sur la carte)
             var root = UIKit.Place(UIKit.Node("Casier à billets", room), r.x, r.y, r.width, r.height);
             UIKit.Stretch(UIKit.Rect(root, "Zone", Color.clear, true).rectTransform);
             var bg = UIKit.Shape(root, "Bois du casier", 0, 0, r.width, r.height, new Rect(0, 0, r.width, r.height));
