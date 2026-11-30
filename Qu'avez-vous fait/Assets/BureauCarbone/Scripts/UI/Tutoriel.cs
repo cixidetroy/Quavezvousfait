@@ -45,6 +45,7 @@ namespace BureauCarbone
         public const string Revoir = "Revoir le tutoriel";
         public const string RevoirFait = "Le tutoriel reviendra à la prochaine partie de 1840.";
         public const string CommentJouer = "Comment jouer";
+        public const string Quitter = "Quitter le jeu";
         public const string Resume =
             "<b>Le matin</b> : regardez qui va venir, puis choisissez les billets que vous mettrez en vente. Ouvrez le guichet quand votre choix est fait.\n\n" +
             "<b>La journée</b> : cliquez sur la fiche d’un voyageur, puis sur un billet, puis sur sa ville sur la carte : le trajet est posé et il y monte. Le calendrier montre toute la semaine.\n\n" +
@@ -479,7 +480,9 @@ namespace BureauCarbone
             UIKit.Stretch(veil.rectTransform);
             Pointer.On(veil.gameObject).Click = _ => CloseModal();
             var fell = FontLib.Get(FontLib.IMFell);
-            float w = howTo ? 820 : 460, h = howTo ? 700 : 380;
+            // 30 nov. (Gabriel) : « Quitter le jeu » en bas du menu (pas en WebGL : une page ne se quitte pas)
+            bool quit = Application.platform != RuntimePlatform.WebGLPlayer;
+            float w = howTo ? 820 : 460, h = howTo ? 700 : quit ? 432 : 380;
             var p = UIKit.Place(UIKit.Node("Feuille", modal), (SW - w) / 2, (SH - h) / 2, w, h);
             p.localEulerAngles = new Vector3(0, 0, -0.6f);
             UIKit.Stretch(UIKit.Rect(p, "Ombre", new Color(0, 0, 0, 0.25f)).rectTransform, 4, 6, -4, -6);
@@ -498,7 +501,18 @@ namespace BureauCarbone
             TutoLink(p, TutoTextes.Reprendre, 0, y, CloseModal, w); y += 52;
             TutoLink(p, TutoEnabled ? TutoTextes.TutoOn : TutoTextes.TutoOff, 0, y, () => { TutoEnabled = !TutoEnabled; if (!TutoEnabled) TutoStop(false); OpenPause(); }, w); y += 52;
             TutoLink(p, TutoTextes.Revoir, 0, y, () => { TutoEnabled = true; OpenPause(); Toast(TutoTextes.RevoirFait); }, w); y += 52;
-            TutoLink(p, TutoTextes.CommentJouer, 0, y, () => OpenPause(true), w);
+            TutoLink(p, TutoTextes.CommentJouer, 0, y, () => OpenPause(true), w); y += 52;
+            if (quit) TutoLink(p, TutoTextes.Quitter, 0, y, QuitGame, w);
+        }
+
+        // Quitter : le jeu se ferme ; dans l'éditeur, le mode Play s'arrête.
+        static void QuitGame()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         void TutoLink(Transform parent, string text, float x, float y, System.Action onClick, float w = 0)
