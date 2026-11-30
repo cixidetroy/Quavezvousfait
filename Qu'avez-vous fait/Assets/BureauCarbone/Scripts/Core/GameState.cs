@@ -345,7 +345,15 @@ namespace BureauCarbone
         public IEnumerable<Traveler> Bench => Waiting.Where(t => t.OnBench);
         public bool CardUsed(Card c) => Routes.Any(r => r.Legs.Any(l => l.Card == c));
 
-        public Card MakeTransport(TransportData t) => new Card { Uid = NextUid(), Kind = CardKind.Transport, T = t, Owner = this };
+        // 30 nov. (Sophie : « quand on améliore un ticket, on améliore tous ceux du même type ») : l'amélioration de chaque type de
+        // ticket, appliquée aussi aux tickets de ce type gagnés ensuite (ReglageMain.AmeliorationParType)
+        public readonly Dictionary<string, string> TypeMods = new Dictionary<string, string>();
+        public Card MakeTransport(TransportData t)
+        {
+            var c = new Card { Uid = NextUid(), Kind = CardKind.Transport, T = t, Owner = this };
+            if (ReglageMain.AmeliorationParType && t != null && TypeMods.TryGetValue(t.cle, out var m)) c.Mods.Add(m);
+            return c;
+        }
         public Card MakeAction(ActionData a) => new Card { Uid = NextUid(), Kind = CardKind.Action, A = a, Owner = this };
         public Card MakeSuie() => new Card { Uid = NextUid(), Kind = CardKind.Suie };
         public Card MakePrime(string from) => new Card { Uid = NextUid(), Kind = CardKind.Prime, From = from };
@@ -475,5 +483,7 @@ namespace BureauCarbone
         // la personne arrive ») : les frais des tickets choisis se paient à l'ouverture du guichet, ceux qui ne sont pas partis sont
         // remboursés le soir ; le billet de chaque voyageur est encaissé à son arrivée (false : frais et billet au départ)
         public static bool PaiementLeMatin = true;
+        // RÉGLAGE (30 nov., Sophie) : une amélioration vaut pour tous les tickets du même type, ceux du deck et ceux gagnés ensuite
+        public static bool AmeliorationParType = true;
     }
 }

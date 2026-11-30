@@ -701,7 +701,7 @@ namespace BureauCarbone
             counter = room;
             var reading = letterOpen ? Reading : null;
             // tous les voyageurs du jour sont au comptoir : leur lettre s'ouvre d'un clic sur leur bordereau
-            var row = s.Waiting.Where(t => !t.OnBench).OrderBy(t => t.Uid).ToList();
+            var row = CounterRow();
             // 29 nov. (soir) : le bordereau mis en valeur est celui du voyageur cliqué (plus celui du guichet, en permanence)
             var sel = Reglages.ChoixAuClic ? Chosen : WaitingRoom.Counter(s);
             int n = row.Count;

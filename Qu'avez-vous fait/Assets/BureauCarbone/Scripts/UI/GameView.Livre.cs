@@ -169,6 +169,14 @@ namespace BureauCarbone
             stamp.localEulerAngles = new Vector3(0, 0, -4);
             if (e.Issue == Issue.ATemps && Img(stamp, "tampon_heure", new Rect(0, 0, st.width, st.height))) { }
             else LateStamp(stamp, st.width, st.height, e.Issue == Issue.ATemps);
+            // 30 nov. (Sophie : « indiquer en symbole ce que rapporte d'arriver à l'heure ou en retard ») : les pièces et ce qu'il a rapporté
+            int gain = e.Billet + e.Bonus;
+            var gr = R(610, 655, 750, 755);
+            var coins = MelissaArt.Illustre("interface/icones/pieces");
+            if (coins != null) DrawAt(fiche, coins, Fit(coins, gr.x, gr.y, gr.width * 0.45f, gr.height), "Pièces").raycastTarget = false;
+            var gl = UIKit.LabelAt(fiche, (gain > 0 ? "+" : "") + gain + " F", Title, Mathf.RoundToInt(44 * k), gain > 0 ? EraTheme.Hex("#2E7D32") : BookBrown, gr.x + gr.width * 0.45f, gr.y, gr.width * 0.6f, gr.height, TextAnchor.MiddleLeft);
+            gl.horizontalOverflow = HorizontalWrapMode.Overflow;
+            gl.raycastTarget = false;
             return (fiche, stamp);
         }
 

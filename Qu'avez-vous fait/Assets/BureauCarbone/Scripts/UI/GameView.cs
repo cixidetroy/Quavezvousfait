@@ -397,7 +397,7 @@ namespace BureauCarbone
         {
             selCard = null; selPax = null;
             bilan = null; bilanPath = null;
-            lettersRead.Clear(); lastFront = null; letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
+            lettersRead.Clear(); counterOrder.Clear(); lastFront = null; letterOpen = false; reopened = null; hoverPax = null; suieSeen.Clear(); pendingSoot.Clear();
             weekSnap = -1; weekSeen = -1; smokeShown = -1; windowShown = null; crossK = -1;   // écran final de 1840
             carnetShown = false;
             BuildBoard();
@@ -506,6 +506,7 @@ namespace BureauCarbone
             map.PaxDrag = OnPaxDrag;
             map.VehicleDrag = OnVehicleDrag;
             map.VehicleClick = ClickVehicle;
+            map.ConvoyClick = OpenConvoyCard;
             map.DemandClick = ClickPerson;   // 29 nov. (soir, bloc 2) : le médaillon d'une demande, comme son bordereau
             map.TripTip = TripTip;
             map.RouteGain = RouteProfit;
@@ -1350,8 +1351,30 @@ namespace BureauCarbone
                 if (r != null) Apply(BoardFront(t, r));
                 else if (sign == "Revenez demain") SignBench(t);
                 else if (sign == "Oust") SignOust(t);
+                else if (Ill && s.Waiting.Contains(t) && StageXY(e.position).y > IlCounter.y - 80) ReorderCounter(t, StageXY(e.position).x);   // 30 nov. : lâché sur le comptoir
                 else RenderAll();
             };
+        }
+
+        // 30 nov. (Sophie : « pouvoir réorganiser les personnages de la file, à droite et à gauche ») : l'ordre des voyageurs au
+        // comptoir. On glisse un bordereau ou un buste et on le lâche à une autre place du comptoir. Affichage seulement.
+        readonly List<int> counterOrder = new List<int>();
+        List<Traveler> CounterRow() => s.Waiting.Where(t => !t.OnBench).OrderBy(t => { int i = counterOrder.IndexOf(t.Uid); return i < 0 ? 100000 + t.Uid : i; }).ToList();
+
+        void ReorderCounter(Traveler t, float x)
+        {
+            var row = CounterRow();
+            int n = row.Count;
+            if (n < 2 || !row.Contains(t)) { RenderAll(); return; }
+            var xs = Enumerable.Range(0, n).Select(i => n <= IlPlaceX.Length ? IlPlaceX[i] : Mathf.Lerp(IlPlaceX[0], IlPlaceX[IlPlaceX.Length - 1], i / (float)(n - 1))).ToList();
+            int to = 0;
+            for (int i = 1; i < n; i++) if (Mathf.Abs(xs[i] - x) < Mathf.Abs(xs[to] - x)) to = i;
+            row.Remove(t);
+            row.Insert(Mathf.Clamp(to, 0, row.Count), t);
+            counterOrder.Clear();
+            counterOrder.AddRange(row.Select(r => r.Uid));
+            Sons.Jouer(Son.PapierGlisse);
+            RenderAll();
         }
 
         public void ClickPerson(Traveler t)

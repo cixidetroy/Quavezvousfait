@@ -71,6 +71,7 @@ namespace BureauCarbone
         // glisser un médaillon hors de son trajet, ou le véhicule d'un trajet vers la main (retirer son dernier ticket)
         public Action<Route, Traveler, PointerEventData, int> PaxDrag;   // 0 début, 1 déplacement, 2 fin
         public Action<Route, PointerEventData, int> VehicleDrag;
+        public Action<List<Trip>> ConvoyClick;   // 30 nov. (Sophie) : clic sur un véhicule déjà en route : qui est dedans
         public Action<Route> VehicleClick;   // 27 nov. : clic sur le véhicule d'un trajet posé (faire monter le voyageur choisi)
         public Action<Traveler> DemandClick;   // 29 nov. (soir, bloc 2) : clic sur le médaillon d'une demande (comme sur son bordereau)
 
@@ -638,7 +639,7 @@ namespace BureauCarbone
                 int li = main.LegAt(el, out float prog);
                 var pos = Along(LegPts(era, main.Legs[li]), Mathf.Max(0.12f, prog));
                 bool lit = anyLit && main.Legs.Any(l => h.LitLegs.Contains(l));
-                Convoy(main.Legs, trips.Select(tr => tr.P), pos, main.Legs[li], th.Route(main.Color), anyLit && !lit, null, 0, 0);
+                Convoy(main.Legs, trips.Select(tr => tr.P), pos, main.Legs[li], th.Route(main.Color), anyLit && !lit, null, 0, 0, trips);
             }
         }
         // Le survol d'un trajet (24 nov.) : le reste de la carte pâlit, ses tronçons s'éclairent, sa destination prend le cercle bleu.
@@ -894,7 +895,7 @@ namespace BureauCarbone
         // Le convoi d'un trajet (24 nov.) : un petit véhicule du type du ticket, posé sur le tronçon où il en est, et les
         // médaillons de ses passagers accrochés à côté, en petit groupe, sans toucher le tracé. Pour un trajet du jour
         // (planned), les places libres sont de petits ronds vides (clic : faire monter la personne du guichet).
-        void Convoy(List<Leg> legs, IEnumerable<Traveler> pax, Vector2 pos, Leg cur, Color col, bool dim, Route planned, int used, int seats)
+        void Convoy(List<Leg> legs, IEnumerable<Traveler> pax, Vector2 pos, Leg cur, Color col, bool dim, Route planned, int used, int seats, List<Trip> convoy = null)
         {
             string dest = legs[legs.Count - 1].To;
             var veh = VehicleNode(planned != null ? "Véhicule du trajet " + planned.Id : "Véhicule en route", cur.Card, pos, col);
@@ -934,6 +935,11 @@ namespace BureauCarbone
                 p.Begin = e => VehicleDrag?.Invoke(planned, e, 0);
                 p.Move = e => VehicleDrag?.Invoke(planned, e, 1);
                 p.End = e => VehicleDrag?.Invoke(planned, e, 2);
+            }
+            if (planned == null && convoy != null)
+            {
+                UIKit.Stretch(UIKit.Rect(veh, "Zone du convoi", Color.clear, true).rectTransform);
+                Pointer.On(veh.gameObject).Click = _ => ConvoyClick?.Invoke(convoy);
             }
             if (dim) veh.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
             // 28 nov. : pendant qu'il roule jusqu'à sa place (GameView.RollFx), le véhicule posé reste caché

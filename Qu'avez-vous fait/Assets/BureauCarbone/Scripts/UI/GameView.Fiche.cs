@@ -168,5 +168,39 @@ namespace BureauCarbone
                 Apply(Sons.SiOk(RouteBuilder.Cut(s, rr, rr.Legs.Count - 1), Son.Retirer));
             };
         }
+
+        // 30 nov. (Sophie : « si on clique sur un transport sur la carte, voir les personnes dedans ») : un véhicule déjà en route
+        // (parti un soir d'avant) : une petite fiche avec ses passagers, leur ville et leur arrivée. Un clic ailleurs la referme.
+        void OpenConvoyCard(List<Trip> trips)
+        {
+            if (s == null || trips == null || trips.Count == 0) return;
+            CloseTripCard();
+            CloseModal();
+            modal = UIKit.Stretch(UIKit.Node("Fiche du véhicule en route", modalLayer));
+            var veil = UIKit.Rect(modal, "Voile", new Color(0, 0, 0, 0.15f), true);
+            UIKit.Stretch(veil.rectTransform);
+            Pointer.On(veil.gameObject).Click = _ => CloseModal();
+            var fell = FontLib.Get(FontLib.IMFell);
+            var cards = trips.SelectMany(tr => tr.Legs.Select(l => l.Card)).Where(c => c != null).Distinct().Select(c => c.Name).ToList();
+            float w = 620, lineH = 36, h = 96 + trips.Count * lineH;
+            var p = UIKit.Place(UIKit.Node("Fiche", modal), (SW - w) / 2, (SH - h) / 2 - 60, w, h);
+            UIKit.Stretch(UIKit.Rect(p, "Ombre", new Color(0, 0, 0, 0.25f)).rectTransform, 4, 6, -4, -6);
+            UIKit.Stretch(UIKit.Rect(p, "Bord", Ink, true).rectTransform);
+            UIKit.Stretch(UIKit.Rect(p, "Papier", LetterPaper).rectTransform, 2.5f, 2.5f, 2.5f, 2.5f);
+            UIKit.LabelAt(p, "En route · " + string.Join(" + ", cards), Hand, 34, Ink, 20, 10, w - 40, 44, TextAnchor.MiddleLeft).raycastTarget = false;
+            float y = 60;
+            foreach (var tr in trips.OrderBy(x => x.ArrivalDay))
+            {
+                var t = tr.P;
+                string state = tr.Transfer ? "attendra sa correspondance à " + s.Era.NomVille(tr.Dest)
+                    : tr.WrongCity ? "descend à " + s.Era.NomVille(tr.Dest) + " (pas sa ville)"
+                    : tr.ArrivalDay <= t.Delai ? "à l’heure" : "en retard";
+                var line = UIKit.LabelAt(p, t.Who + " → " + s.Era.NomVille(t.Ville) + " · arrive " + ShortDayG(tr.ArrivalDay) + " soir · " + state,
+                    fell, 22, tr.WrongCity || (!tr.Transfer && tr.ArrivalDay > t.Delai) ? DueRed : Ink, 24, y, w - 48, lineH, TextAnchor.MiddleLeft);
+                line.raycastTarget = false;
+                line.resizeTextForBestFit = true; line.resizeTextMinSize = 14; line.resizeTextMaxSize = 22;
+                y += lineH;
+            }
+        }
     }
 }

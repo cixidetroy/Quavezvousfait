@@ -113,6 +113,18 @@ namespace BureauCarbone
         }
 
         // Les tickets qui peuvent recevoir cette amélioration : une seule par ticket ; Combustion : trains et vapeurs.
+        // L'amélioration sur ce ticket, et (30 nov.) sur tous les tickets du même type pas encore améliorés ; elle vaudra aussi pour
+        // ceux de ce type gagnés plus tard. Le nombre de tickets améliorés.
+        static int Apply(GameState s, AmeliorationData u, Card c)
+        {
+            if (!ReglageMain.AmeliorationParType) { c.Mods.Add(u.mod); return 1; }
+            var same = Upgradable(s, u).Where(x => x.T.cle == c.T.cle).ToList();
+            if (!same.Contains(c)) same.Add(c);
+            foreach (var x in same) x.Mods.Add(u.mod);
+            s.TypeMods[c.T.cle] = u.mod;
+            return same.Count;
+        }
+
         public static IEnumerable<Card> Upgradable(GameState s, AmeliorationData u) =>
             s.Deck.Where(c => c.Kind == CardKind.Transport && c.Mods.Count == 0 && (!u.trainsEtVapeurs || c.IsSteam));
 
@@ -155,9 +167,9 @@ namespace BureauCarbone
         {
             var u = s.PendingUpgrade;
             if (u == null || c == null || !Upgradable(s, u).Contains(c)) return Result.No(null);
-            c.Mods.Add(u.mod);
+            int n = Apply(s, u, c);
             s.PendingUpgrade = null;
-            return Result.Yes(c.Name + " : " + u.nom + ".");
+            return Result.Yes((n > 1 ? "Tous les tickets " + c.Name + " (" + n + ")" : c.Name) + " : " + u.nom + ".");
         }
 
         // En partant sans choisir : le premier ticket possible (rien n'est perdu).
@@ -165,7 +177,7 @@ namespace BureauCarbone
         {
             if (s.PendingUpgrade == null) return;
             var c = Upgradable(s, s.PendingUpgrade).FirstOrDefault();
-            if (c != null) c.Mods.Add(s.PendingUpgrade.mod);
+            if (c != null) Apply(s, s.PendingUpgrade, c);
             s.PendingUpgrade = null;
         }
 

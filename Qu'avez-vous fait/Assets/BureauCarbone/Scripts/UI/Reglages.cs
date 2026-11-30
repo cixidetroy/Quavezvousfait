@@ -113,7 +113,7 @@ namespace BureauCarbone
         // RÉGLAGE : la case 2 du talon dit « étapes par jour » (picto_etapes ; false : l'ancien picto de vitesse)
         public static bool TalonEtapes = true;
         // RÉGLAGE : sur l'aperçu d'un trajet, une lune là où le voyageur dort (et les jours en deux teintes) ; la taille de la lune
-        public static bool Lunes = true;
+        public static bool Lunes = false;   // 30 nov. (Sophie : « les lunes, non, on ne fait pas ça »)
         public const float LuneTaille = 14f;
         // RÉGLAGE : la coche au crayon sous le jour d'arrivée du billet survolé, et les barres d'arrivée sous le semainier
         public static bool CocheSemainier = false;
