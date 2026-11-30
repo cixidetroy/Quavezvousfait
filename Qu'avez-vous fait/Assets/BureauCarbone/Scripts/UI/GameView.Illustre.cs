@@ -256,7 +256,8 @@ namespace BureauCarbone
             int tickets = s.Phase == Phase.Day ? s.Routes.Where(r => r.Pax.Count > 0).Sum(r => { RouteBuilder.Profit(s, r, out var b, out var bo, out var f); return b + bo; }) : 0;
             cashFigure = Pastille(IlMoney, "interface/icones/pieces", shown + " F", tickets > 0 ? "billets ce soir : +" + tickets + " F" : null);
             cashFormat = n => n + " F";
-            Pastille(IlSoot, "interface/icones/suie", "Suie : " + s.SuieCount, null);
+            // 30 nov. (Sophie) : la Suie en haut seulement quand on en a
+            if (s.SuieCount > 0) Pastille(IlSoot, "interface/icones/suie", "Suie : " + s.SuieCount, null);
         }
 
         Text Pastille(Rect r, string icon, string text, string sub)
@@ -588,6 +589,8 @@ namespace BureauCarbone
             var hv = top.GetComponent<Hover>();   // la pioche reste d'un rendu à l'autre : un seul survol
             if (hv == null) hv = Hover.On(top);
             hv.tip = Tip(top, s.ChosenHand ? "Disponibles : " + pile + " · en route : " + s.Deck.Count(s.IsAway) : "Pioche : " + s.Draw.Count + " · défausse : " + s.Discard.Count, w / 2, -4, Ink, true).gameObject;
+            hv.onClick = OpenDeck;   // 30 nov. (Sophie) : un clic sur la pile montre le deck en entier
+            hv.scale = 1.04f;
         }
 
         // ---- le comptoir (bloc 2 de l'écran final) : les voyageurs en buste devant le mur du hall, le bas caché par le comptoir ;
@@ -939,6 +942,8 @@ namespace BureauCarbone
                 if (s.Hand.Count == 0) { Group(zone.gameObject).alpha = 0.45f; hb.onClick = null; }
                 hb.tip = Tip(zone, s.Hand.Count == 0 ? "Choisis au moins un ticket" : "Ouvrir avec " + s.Hand.Count + (s.Hand.Count > 1 ? " tickets" : " ticket"), IlEndButton.width / 2, -4, Ink, true).gameObject;
             }
+            // 30 nov. (Sophie) : la tasse et le bouton s'allument ensemble ; une seule bulle (celle du bouton)
+            hc.partner = hb; hb.partner = hc; hc.tip = null;
         }
 
         // La carte illustrée : les villes sur leurs places rondes ; tant que carte_1840.png manque, son nom sur l'aplat.

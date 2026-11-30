@@ -21,6 +21,9 @@ namespace BureauCarbone
         public bool hold;                // pendant un glisser, le survol ne touche plus à la position
         public float lift;               // 27 nov. : soulevé de tant de pixels (bordereau qui peut monter dans le trajet survolé)
         bool over;
+        // 30 nov. (Sophie : la tasse et « Finir la journée » s'allument ensemble, comme un seul bouton) : survoler l'un allume l'autre
+        public Hover partner;
+        bool Over => over || (partner != null && partner.over);
         float k, lk;
         float born;   // 30 nov. : un élément tout juste redessiné sous la souris ne fait pas le bruit du survol
 
@@ -63,13 +66,13 @@ namespace BureauCarbone
         void Update()
         {
             if (target == null) return;
-            k = Mathf.MoveTowards(k, over && !hold ? 1f : 0f, Time.unscaledDeltaTime / 0.18f);
+            k = Mathf.MoveTowards(k, Over && !hold ? 1f : 0f, Time.unscaledDeltaTime / 0.18f);
             float s = k * k * (3f - 2f * k);
             lk = Mathf.MoveTowards(lk, lift, Time.unscaledDeltaTime * 120f);
             if (!hold) target.anchoredPosition = basePos + offset * s + new Vector2(0, lk);
             target.localScale = Vector3.one * baseScale * Mathf.Lerp(1f, scale, s);
             target.localEulerAngles = new Vector3(0, 0, restAngle + angle * s);
-            if (tip != null) tip.SetActive(over && !hold);
+            if (tip != null) tip.SetActive(Over && !hold);
             if (shadow != null) shadow.color = new Color(0, 0, 0, 0.25f * s);
         }
     }

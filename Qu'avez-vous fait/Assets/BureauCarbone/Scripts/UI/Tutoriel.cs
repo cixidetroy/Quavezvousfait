@@ -210,7 +210,7 @@ namespace BureauCarbone
                 case 7: return TutoFind("Oust");
                 case 8: return Union(IlCup, IlEndButton);
                 case 14: return Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
-                case 9: return IlSoot;
+                case 9: { var sm = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0)); return (sm != null ? TutoFind("Véhicule du trajet " + sm.Id) : null) ?? IlSoot; }   // le véhicule qui fume (la Suie en haut n'apparaît qu'avec la première Suie)
                 case 10: return IlHand;
                 case 11: return TutoFind("Éventail");
                 case 12: return TutoFind("Proposition ", "Objet ");

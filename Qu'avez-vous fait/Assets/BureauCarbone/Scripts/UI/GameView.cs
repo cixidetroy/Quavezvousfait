@@ -2639,6 +2639,7 @@ namespace BureauCarbone
             eveningShot.Apply(false);
         }
 
+        bool eveningPeek;   // 30 nov. : le choix du soir mis de côté pour regarder le plateau
         void EveningChoicePanel()
         {
             UIKit.Clear(toastLayer); // la date du matin ne doit pas cacher le titre du soir
@@ -2650,6 +2651,7 @@ namespace BureauCarbone
                 c => { Apply(DayFlow.ChooseEvening(s, c)); FlyPickToDiscard(c); },
                 () => Apply(DayFlow.ChooseEvening(s, null)),
                 OpenDeck);
+            EveningChoiceView.LightButton(root, "Voir le plateau", (SW - 260) / 2, 790, false, () => { eveningPeek = true; RenderOverlay(); }, 260, 30);
             // 28 nov. (soir) : le courrier de la veille, les fiches des voyageurs du lendemain
             if (s.Tomorrow != null && s.Tomorrow.Count > 0)
             {
@@ -2674,7 +2676,7 @@ namespace BureauCarbone
         public void OpenDeck()
         {
             if (s == null || hold.Anim >= 0) return;
-            CardsWindow("Fenêtre du deck", "Ton deck", s.Deck.ToList(), "Toutes tes cartes : pioche, main et défausse.");
+            CardsWindow("Fenêtre du deck", "Ton deck", s.Deck.ToList(), s.ChosenHand ? "Tous tes billets : disponibles, dans la main et en route." : "Toutes tes cartes : pioche, main et défausse.");
         }
 
         void CloseModal()
@@ -2764,7 +2766,15 @@ namespace BureauCarbone
         void RenderOverlay()
         {
             UIKit.Clear(overlay);
-            if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0) EveningChoicePanel();
+            if (s.Phase != Phase.Evening) eveningPeek = false;
+            // 30 nov. (Sophie) : pendant le choix du soir, on peut revenir voir le plateau, puis revenir au choix
+            if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0 && eveningPeek)
+            {
+                var back = UIKit.Place(UIKit.Node("Retour au choix du soir", overlay), 0, 0, SW, SH);
+                back.localScale = Vector3.one * (W / SW);
+                EveningChoiceView.LightButton(back, "Revenir au choix du billet", (SW - 420) / 2, 20, true, () => { eveningPeek = false; RenderOverlay(); }, 420, 30);
+            }
+            else if (s.Phase == Phase.Evening && showChoice && s.EveningPicks.Count > 0) EveningChoicePanel();
             else if (s.Phase == Phase.Evening && s.ShopOpen && hold.Anim < 0) Evening();   // le comptoir du soir (1960, 2020)
             else if (s.Phase == Phase.Monday && !nightFlow && !weekOpening) ShopScreen();   // 28 nov. (soir) : le lundi des achats
             else if (s.Phase == Phase.Deck && hold.Anim < 0 && !nightFlow) { if (WeekScreenDue) WeekScreen(); else if (ShopDue) ShopScreen(); else if (s.Atelier != null) WorkshopScreen(); else Evening(); }
