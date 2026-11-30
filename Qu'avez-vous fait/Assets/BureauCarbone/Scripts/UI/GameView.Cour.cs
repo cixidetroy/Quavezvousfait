@@ -43,7 +43,8 @@ namespace BureauCarbone
 
         static readonly Color CourFond = EraTheme.Hex("#D9CBAE"), CourBord = EraTheme.Hex("#8C5E2E"), CourPointille = EraTheme.Hex("#A98458");
 
-        bool CourVisible => Ill && Reglages.Cour && cour != null && s != null && s.Phase == Phase.Day && !Choosing;
+        // 30 nov. (Sophie : « le fond à droite n'est pas joli ») : la cour est aussi là le matin (vide), le panneau encadré de bois
+        bool CourVisible => Ill && Reglages.Cour && cour != null && s != null && s.Phase == Phase.Day;
 
         void RenderCour()
         {
@@ -55,10 +56,15 @@ namespace BureauCarbone
             var root = UIKit.Place(UIKit.Node("Panneau de la cour", cour), r0.x, r0.y, r0.width, r0.height);
             // le panneau : un papier beige, bord brun, un peu arrondi
             var bg = UIKit.Shape(root, "Fond", 0, 0, r0.width, r0.height, new Rect(0, 0, r0.width, r0.height));
-            RoundBox(bg, 2, 2, r0.width - 4, r0.height - 4, 8, CourFond, 3);
+            if (Reglages.CourCadre)
+            {
+                FrPill(bg, 0, 0, r0.width, r0.height, 14, WoodDark, Ink, 2.5f);
+                FrPill(bg, 9, 9, r0.width - 18, r0.height - 18, 10, FrPaper, EraTheme.Hex("#8A6A3A"), 1.6f);
+            }
+            else RoundBox(bg, 2, 2, r0.width - 4, r0.height - 4, 8, CourFond, 3);
             bg.raycastTarget = false;
             const float pad = 14;
-            var t = UIKit.LabelAt(root, "La cour", Title, 34, LetterInk, pad, 4, 200, 42, TextAnchor.MiddleLeft);
+            var t = UIKit.LabelAt(root, "La cour", Title, 34, LetterInk, pad + (Reglages.CourCadre ? 6 : 0), Reglages.CourCadre ? 10 : 4, 200, 42, TextAnchor.MiddleLeft);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             var chosen = Chosen;
             var joinable = chosen != null ? JoinableRoutes() : null;
@@ -76,7 +82,7 @@ namespace BureauCarbone
             var routes = s.Routes.Where(x => x.Legs.Count > 0).ToList();
             if (routes.Count == 0)
             {
-                var e = UIKit.LabelAt(root, "Personne dans la cour.\nGlisse un ticket sur la carte pour sortir un véhicule.", Hand, 24,
+                var e = UIKit.LabelAt(root, Choosing ? "Les véhicules du jour viendront ici." : "Personne dans la cour.\nGlisse un ticket sur la carte pour sortir un véhicule.", Hand, 24,
                     new Color(LetterInk.r, LetterInk.g, LetterInk.b, 0.7f), pad, top + 20, r0.width - 2 * pad, 80, TextAnchor.UpperCenter, HandStyle);
                 e.horizontalOverflow = HorizontalWrapMode.Wrap;
                 return;

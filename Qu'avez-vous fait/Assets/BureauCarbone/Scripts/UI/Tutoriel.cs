@@ -77,7 +77,11 @@ namespace BureauCarbone
         RectTransform tutoLayer, tutoHalo;
         bool tutoClicked;                    // un clic (sur le voile) depuis que la bulle est montrée
         int tutoWaiting = -1, tutoBench = -1, tutoLetters, tutoHand;
-        Traveler tutoSel;   // le voyageur choisi quand la bulle a été dessinée (bulles 7 et 14 : le voile suit le voyageur cliqué)
+        Traveler tutoSel;
+        bool tutoForcedCasier, tutoForcedMain;
+        // le casier et les tickets sont bien sortis (les tiroirs de Gabriel), pour que la bulle les entoure à leur place
+        bool CasierSorti => !(Ill && Reglages.CasierTiroir) || (casierEtat.ouvert && Mathf.Abs(casierEtat.x) < 4);
+        bool MainSortie => !TiroirActif || (tiroirOuvert && rails.All(r => Mathf.Abs(r.x) < 4));   // le tutoriel a sorti le casier ou les tickets (il les rend à la souris ensuite)   // le voyageur choisi quand la bulle a été dessinée (bulles 7 et 14 : le voile suit le voyageur cliqué)
         // le premier jour de 1840 commence guichet ouvert : les bulles du matin (2 à 4) attendent le lendemain matin
         bool tutoMorningLater, tutoAfterMorning;
 
@@ -132,6 +136,11 @@ namespace BureauCarbone
                 var cg = tutoHalo.GetComponent<CanvasGroup>(); if (cg != null) cg.alpha = a;
             }
             if (tutoLayer != null) tutoLayer.SetAsLastSibling();
+            // 30 nov. (les tiroirs de Gabriel) : le tutoriel sort lui-même le casier et les tickets qu'il montre
+            int k0 = tutoShown > 0 ? tutoShown : tutoStep;   // la bulle montrée, ou celle qui va venir
+            bool wantCasier = (k0 == 3 || tutoShown == 10) && Choosing, wantMain = (k0 == 5 || k0 == 14 || tutoShown == 10) && s.Phase == Phase.Day;
+            if (wantCasier) { casierForce = true; tutoForcedCasier = true; } else if (tutoForcedCasier) { casierForce = null; tutoForcedCasier = false; }
+            if (wantMain) { tiroirForce = true; tutoForcedMain = true; } else if (tutoForcedMain) { tiroirForce = null; tutoForcedMain = false; }
 
             // une bulle montrée : le geste est-il fait ?
             if (tutoShown > 0)
@@ -159,10 +168,12 @@ namespace BureauCarbone
             switch (k)
             {
                 case 1: return TutoCalm || s.Phase == Phase.Monday;
-                case 2: case 3: return Choosing && TutoCalm;
+                case 2: return Choosing && TutoCalm;
+                case 3: return Choosing && TutoCalm && CasierSorti;
                 case 4: return Choosing && TutoCalm && s.Hand.Count >= s.HandTarget;   // 30 nov. (Sophie) : quand la main est pleine
-                case 14: return s.Phase == Phase.Day && !Choosing && TutoCalm && s.Routes.Count > 0;
-                case 5: case 6: case 7: case 8: return s.Phase == Phase.Day && !Choosing && TutoCalm;
+                case 14: return s.Phase == Phase.Day && !Choosing && TutoCalm && s.Routes.Count > 0 && MainSortie;
+                case 5: return s.Phase == Phase.Day && !Choosing && TutoCalm && MainSortie;
+                case 6: case 7: case 8: return s.Phase == Phase.Day && !Choosing && TutoCalm;
                 case 9: return s.Phase == Phase.Day && TutoCalm && s.Routes.Any(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0));
                 case 10: return Choosing && TutoCalm && s.AtRandom.Count > 0 && tutoStep > 4;
                 case 11: return s.Phase == Phase.Evening && TutoFind("Éventail").HasValue;

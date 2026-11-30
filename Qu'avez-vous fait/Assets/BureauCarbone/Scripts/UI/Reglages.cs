@@ -113,7 +113,9 @@ namespace BureauCarbone
         // RÉGLAGE : la case 2 du talon dit « étapes par jour » (picto_etapes ; false : l'ancien picto de vitesse)
         public static bool TalonEtapes = true;
         // RÉGLAGE : sur l'aperçu d'un trajet, une lune là où le voyageur dort (et les jours en deux teintes) ; la taille de la lune
-        public static bool Lunes = false;   // 30 nov. (Sophie : « les lunes, non, on ne fait pas ça »)
+        public static bool Lunes = false;
+        // RÉGLAGE (30 nov., Sophie) : les mots à côté des billets du casier (« ×2 libre », « sur 2 possédés ») ; false : le billet seul, et « /2 »
+        public static bool CasierMots = false;   // 30 nov. (Sophie : « les lunes, non, on ne fait pas ça »)
         public const float LuneTaille = 14f;
         // RÉGLAGE : la coche au crayon sous le jour d'arrivée du billet survolé, et les barres d'arrivée sous le semainier
         public static bool CocheSemainier = false;
@@ -277,6 +279,8 @@ namespace BureauCarbone
         public const float TiroirAttente = 0.08f;
         // RÉGLAGE (30 nov. soir, Gabriel : « la cour plus mince ») : la largeur du panneau de la cour, à droite de la carte
         public const float CourLargeur = 380f;
+        // RÉGLAGE (30 nov., Sophie : « le fond à droite n'est pas joli ») : la cour dans un cadre de bois sombre, sur papier crème (false : l'ancien panneau beige)
+        public static bool CourCadre = true;
         // RÉGLAGE : l'écart entre deux tickets qui sortent (ou rentrent) l'un après l'autre, en secondes
         public const float TiroirDecalage = 0.05f;
         // RÉGLAGE : le ressort (plus raide : plus vif ; moins amorti : il dépasse et rebondit davantage)

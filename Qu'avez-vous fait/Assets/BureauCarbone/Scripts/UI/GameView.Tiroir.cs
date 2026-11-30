@@ -178,7 +178,8 @@ namespace BureauCarbone
     // Sert au casier du matin. L'état (Etat) est gardé par GameView : le panneau est redessiné à chaque billet choisi.
     public class TiroirPanneau : MonoBehaviour
     {
-        public class Etat { public float x = float.NaN, v; public bool ouvert; public float quitte = -10; }
+        // epingle (30 nov., Sophie : « le laisser ouvert quand on clique dessus ») : un clic sur le panneau le garde sorti ; un clic ailleurs le libère
+        public class Etat { public float x = float.NaN, v; public bool ouvert, epingle; public float quitte = -10; }
 
         Etat etat;
         RectTransform zone;           // un calque de la taille de la scène (pour lire la souris en pixels de la scène)
@@ -247,7 +248,17 @@ namespace BureauCarbone
         {
             if (etat == null) return;
             float now = Time.unscaledTime;
-            bool veut = Veut();
+            // un clic : sur le panneau (ou sa lisière), il reste sorti ; ailleurs, il retrouve son comportement (il rentre)
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && zone != null
+                && RectTransformUtility.ScreenPointToLocalPointInRectangle(zone, mouse.position.ReadValue(), null, out var lp))
+            {
+                var zr = zone.rect;
+                float cx = lp.x - zr.xMin, cy = zr.yMax - lp.y;
+                bool dessus = cy >= place.y && cy <= place.yMax && cx <= (etat.ouvert ? place.xMax : Reglages.TiroirLisiere);
+                etat.epingle = dessus;
+            }
+            bool veut = Veut() || (etat.epingle && !(force?.Invoke()).HasValue);
             if (veut) etat.quitte = now;
             bool ouvert = veut || (etat.ouvert && now - etat.quitte < Reglages.CasierAttente && !(force?.Invoke()).HasValue);
             if (ouvert && !etat.ouvert && !(instant?.Invoke() ?? false)) Sons.Jouer(Son.PapierGlisse);

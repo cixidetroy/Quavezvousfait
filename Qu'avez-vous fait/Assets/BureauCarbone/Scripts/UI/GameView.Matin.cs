@@ -128,14 +128,28 @@ namespace BureauCarbone
 
             // l'image du ticket (une seule par transport), réduite
             var c0 = row.Cards.FirstOrDefault(c => !s.Hand.Contains(c) && !s.IsAway(c)) ?? row.Cards[0];
-            float k = Mathf.Min((h - 8) / TicketH, 150f / TicketW), tw = TicketW * k, th = TicketH * k;
-            var tk = Ticket(cell, c0, 5 + tw / 2 - TicketW / 2, h / 2 - TicketH / 2, TicketW, TicketH, false, null);
+            // 30 nov. (Sophie : « enlève les mots, ne laisse que les billets ; un /2 en bas à droite pour dire combien il y en a »)
+            bool mots = Reglages.CasierMots;
+            float k = Mathf.Min((h - 8) / TicketH, (mots ? 150f : w - 12) / TicketW), tw = TicketW * k, th = TicketH * k;
+            float tx0 = mots ? 5 : (w - tw) / 2;
+            var tk = Ticket(cell, c0, tx0 + tw / 2 - TicketW / 2, h / 2 - TicketH / 2, TicketW, TicketH, false, null);
             tk.localScale = Vector3.one * k;   // le ticket se réduit autour de son centre
             foreach (var gr in tk.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
 
             // « ×2 libre » en gros ; en petit : possédés, au hasard, en route, en main
+            if (!mots)
+            {
+                // le nombre de billets de ce type encore libres, en bas à droite du billet
+                string nb = "/" + row.Free;
+                float bw = UIKit.TextWidth(nb, Title, 24) + 14, bh = 28;
+                var badge = UIKit.Place(UIKit.Node("Combien " + row.Cards[0].Name, cell), tx0 + tw - bw + 6, h / 2 + th / 2 - bh + 6, bw, bh);
+                var bg2 = UIKit.Shape(badge, "Fond", 0, 0, bw, bh, new Rect(0, 0, bw, bh));
+                RoundBox(bg2, 1, 1, bw - 2, bh - 2, bh / 2 - 1, Cream, 2);
+                bg2.raycastTarget = false;
+                UIKit.LabelAt(badge, nb, Title, 24, Ink, 0, 0, bw, bh, TextAnchor.MiddleCenter, FontStyle.Normal).raycastTarget = false;
+            }
             float tx = 5 + tw + 8, tww = w - tx - 4;
-            UIKit.LabelAt(cell, "×" + row.Free + " libre", Title, h >= 60 ? 26 : 22, Cream, tx, 2, tww, h * 0.48f, TextAnchor.LowerLeft, FontStyle.Normal);
+            if (mots) UIKit.LabelAt(cell, "×" + row.Free + " libre", Title, h >= 60 ? 26 : 22, Cream, tx, 2, tww, h * 0.48f, TextAnchor.LowerLeft, FontStyle.Normal);
             var parts = new List<string>();
             if (row.Random > 0) parts.Add(row.Random + " hasard");
             if (row.Away > 0) parts.Add(row.Away + " en route");
@@ -143,11 +157,12 @@ namespace BureauCarbone
             var info = UIKit.LabelAt(cell, "sur " + row.Own + " possédé" + (row.Own > 1 ? "s" : "") + (parts.Count > 0 ? "\n" + string.Join(" · ", parts) : ""),
                 Hand, h >= 60 ? 16 : 14, CasierGold, tx, h * 0.48f, tww, h * 0.52f, TextAnchor.UpperLeft, FontStyle.Normal);
             info.lineSpacing = 0.85f;
+            if (!mots) info.gameObject.SetActive(false);
             info.horizontalOverflow = HorizontalWrapMode.Overflow;
 
             // 29 nov. (bloc 5) : une demande choisie : l'étiquette d'arrivée du ticket libre, à la place du détail au crayon
             var pax = LabelPax;
-            if (pax != null && row.Free > 0)
+            if (mots && pax != null && row.Free > 0)
             {
                 int before = cell.childCount;
                 ArrivalNote(cell, tk, c0, pax, null, tx, h * 0.5f, tww - 4, Mathf.Min(32, h * 0.44f), 22);
