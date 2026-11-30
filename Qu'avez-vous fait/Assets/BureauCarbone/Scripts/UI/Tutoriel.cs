@@ -52,7 +52,7 @@ namespace BureauCarbone
         public static bool TutoEnabled
         {
             get => PlayerPrefs.GetInt(TutoPref, 1) == 1;
-            set { PlayerPrefs.SetInt(TutoPref, value ? 1 : 0); PlayerPrefs.Save(); }
+            set { if (Application.isBatchMode) return; PlayerPrefs.SetInt(TutoPref, value ? 1 : 0); PlayerPrefs.Save(); }   // les tests ne touchent pas au réglage de Sophie
         }
 
         const float TutoVeil = 0.55f;        // RÉGLAGE : le voile sépia (0,5 à 0,6)
@@ -74,7 +74,8 @@ namespace BureauCarbone
         {
             TutoClear();
             tutoSeen.Clear();
-            bool on = !Instant && Ill && s != null && s.Era.id == "1840" && TutoEnabled;
+            // jamais pendant les tests en batch (sauf la sonde des captures, TutoInTests)
+            bool on = (!Application.isBatchMode || TutoInTests) && !Instant && Ill && s != null && s.Era.id == "1840" && TutoEnabled;
             tutoGame = on ? s : null;
             tutoMorningLater = false; tutoAfterMorning = false;
             tutoStep = on ? 1 : -1;
@@ -83,6 +84,7 @@ namespace BureauCarbone
         // pour les captures (tests) : la bulle montrée, et « passer à la suivante » ; Forcer : le tutoriel même en mode Instant
         public int TutoBubble => tutoShown;
         public void TutoForceNext() { if (tutoShown <= 0) return; if (tutoShown <= 8) tutoStep = tutoShown == 4 && tutoAfterMorning ? 9 : tutoShown + 1; else tutoSeen.Add(tutoShown); if (tutoStep == 9) TutoEnabled = false; TutoClear(); }
+        public static bool TutoInTests;
         public void TutoRestartForTest() { TutoEnabled = true; TutoBegin(); }
 
         bool TutoLive => tutoGame != null && tutoGame == s && !Instant;

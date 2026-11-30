@@ -158,8 +158,8 @@ namespace BureauCarbone
 
             bool can = canTake && row.Free > 0;
             var hv = Hover.On(cell);
-            if (tip != null) hv.tip = Tip(cell, tip, w / 2, -4, Ink, true).gameObject;
-            else if (Ill) hv.tip = CasierTip(cell, c0, w);   // 29 nov. (bloc 4) : le ticket en mots
+            // 30 nov. (Sophie : « enlever le hover sur les tickets ») : plus de bulle au survol (Reglages.BulleCasier)
+            if (Reglages.BulleCasier) { if (tip != null) hv.tip = Tip(cell, tip, w / 2, -4, Ink, true).gameObject; else if (Ill) hv.tip = CasierTip(cell, c0, w); }   // 29 nov. (bloc 4) : le ticket en mots
             if (!can) { Group(cell.gameObject).alpha = 0.45f; return; }
             hv.scale = 1.03f;
             hv.offset = new Vector2(4, 0);

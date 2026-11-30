@@ -97,6 +97,8 @@ namespace BureauCarbone
         public static bool EtiquetteCible = false;
         // RÉGLAGE : la bulle au survol d'un billet (main et casier)
         public static bool BulleBillet = false;
+        // RÉGLAGE (30 nov., Sophie : « enlever le hover sur les tickets ») : la bulle au survol d'une case du casier (false : aucune)
+        public static bool BulleCasier = false;
         // RÉGLAGE : la coche au crayon sous le jour d'arrivée du billet survolé, et les barres d'arrivée sous le semainier
         public static bool CocheSemainier = false;
         public static bool BarresSemainier = false;
