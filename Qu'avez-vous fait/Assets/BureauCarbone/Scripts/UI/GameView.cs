@@ -840,6 +840,7 @@ namespace BureauCarbone
                 if (th2 <= maxText) break;
             }
             float h = paperArt != null ? Mathf.Max(w / aspect, top + 22 + 26 + 16 + th2 + 40) : 22 + 26 + 16 + th2 + 30;
+            if (Ill && Reglages.DispositionC && !Choosing && s.Waiting.Contains(t)) h += 84;   // 30 nov. (soir) : la place du rond « Oust », sous le texte
 
             var holder = UIKit.Stretch(UIKit.Node("Lettre", letterLayer));
             var root = UIKit.Node("Lettre de " + t.Who, holder);
@@ -867,6 +868,7 @@ namespace BureauCarbone
             text.transform.SetParent(root, false);
             UIKit.Place(text.rectTransform, pad, top + 22 + 26 + 16, w - 2 * pad, th2);
 
+            OustSurLettre(root, t, w, h);   // 30 nov. (soir, disposition C) : « Oust », le portrait barré, en bas à droite
             var cross = UIKit.Place(UIKit.Node("Fermer la lettre", root), w - 52, top + 14, 36, 36);
             UIKit.Stretch(UIKit.Rect(cross, "Zone", Color.clear, true).rectTransform);
             UIKit.Stretch(UIKit.Label(cross, "×", Ui, 30, LetterInk, TextAnchor.MiddleCenter).rectTransform);

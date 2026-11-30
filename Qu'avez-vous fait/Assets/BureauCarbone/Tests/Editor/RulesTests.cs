@@ -1227,7 +1227,7 @@ namespace BureauCarbone.Tests
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "diligence"), s.Era.Troncon("bru-gan-r")).Ok);
             var b = RouteBuilder.Board(s, fileuses, s.Routes[0]);
             Assert.IsFalse(b.Ok, "3 places : personne ne part");
-            StringAssert.Contains("le groupe part entier", b.Message);
+            StringAssert.Contains("Il faut 6 places", b.Message);   // 30 nov. (soir) : « Il faut 6 places, Diligence n'en a que 3. »
             Assert.IsTrue(RouteBuilder.Place(s, InHandOrGive(s, "train"), s.Era.Troncon("bru-gan-t")).Ok);
             Assert.IsTrue(RouteBuilder.Board(s, fileuses, s.Routes[1]).Ok, "le train a 6 places");
         }

@@ -24,7 +24,8 @@ namespace BureauCarbone
         public const string B6 = "Cliquez sur le calendrier pour voir toute la semaine d’un coup d’œil.";
         // 30 nov. (Sophie) : plus de « Revenez demain » ; un client qu'on ne veut pas aider, et « Oust » obligatoire
         public const string B7 = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche, puis sur « Oust ».";
-        public const string B7C = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur « Oust », sur sa fiche.";   // (disposition C)
+        public const string B7C = "Cet homme vient de voler chez le bijoutier : vous ne voulez pas l’aider. Cliquez sur sa fiche.";   // (disposition C)
+        public const string B7COust = "Cliquez sur son portrait barré : « Oust », on ne peut pas le servir.";
         public const string B7Oust = "« Oust » : vous le renvoyez, il ne reviendra pas.";
         public const string B8 = "Quand tout vous convient, fermez l’agence ici.";
         public const string B8Reste = "Eux n’ont pas pu partir aujourd’hui : ils reviendront demain.";
@@ -86,7 +87,7 @@ namespace BureauCarbone
         int tutoWaiting = -1, tutoBench = -1, tutoLetters, tutoHand;
         Traveler tutoSel;
         bool tutoForcedCasier, tutoForcedMain;
-        bool tuto5Sel, tuto14Liste;   // bulle 5 : un ticket est pris (la lettre dit alors de cliquer une ville)
+        bool tuto5Sel, tuto14Liste, tuto7Lettre;   // bulle 5 : un ticket est pris (la lettre dit alors de cliquer une ville)
         // le casier et les tickets sont bien sortis (les tiroirs de Gabriel), pour que la bulle les entoure à leur place
         bool CasierSorti => !(Ill && Reglages.CasierTiroir) || (casierEtat.ouvert && Mathf.Abs(casierEtat.x) < 4);
         bool MainSortie => !TiroirActif || (tiroirOuvert && rails.All(r => Mathf.Abs(r.x) < 4));   // le tutoriel a sorti le casier ou les tickets (il les rend à la souris ensuite)   // le voyageur choisi quand la bulle a été dessinée (bulles 7 et 14 : le voile suit le voyageur cliqué)
@@ -162,6 +163,9 @@ namespace BureauCarbone
         // L'écran est calme : pas de lettre, de fenêtre, de fondu, de nuit, de rideau.
         bool TutoCalm => s != null && (shutter == null || !shutter.gameObject.activeSelf) && !letterOpen && modal == null && !fading && !nightFlow && !boardFx && hold.Anim < 0 && tripCard == null && !bilanOpen;
 
+        // Pareil, mais une lettre ouverte est permise (bulle 7, disposition C).
+        bool TutoCalmLettre => s != null && (shutter == null || !shutter.gameObject.activeSelf) && modal == null && !fading && !nightFlow && !boardFx && hold.Anim < 0 && tripCard == null && !bilanOpen;
+
         // Chaque image : quelle bulle montrer, et a-t-on fait le geste ?
         void TutoTick()
         {
@@ -177,6 +181,8 @@ namespace BureauCarbone
             // bulle 14 : la liste « Qui monte ? » s'ouvre ou se ferme : le voile s'ouvre aussi sur elle
             bool liste = tutoShown == 14 && hand != null && hand.Find("Qui monte") != null;
             if (tutoShown == 14 && liste != tuto14Liste) { tuto14Liste = liste; TutoClear(); }
+            // (disposition C) bulle 7 : la lettre du voleur s'ouvre ou se ferme : la bulle change
+            if (tutoShown == 7 && Reglages.DispositionC && letterOpen != tuto7Lettre) { tuto7Lettre = letterOpen; TutoClear(); }
             bool sel5 = selCard != null || armed != null;
             if (sel5 != tuto5Sel) { tuto5Sel = sel5; if (tutoShown == 5) TutoClear(); }
             // 30 nov. (les tiroirs de Gabriel) : le tutoriel sort lui-même le casier et les tickets qu'il montre
@@ -194,7 +200,8 @@ namespace BureauCarbone
                 return;
             }
             if (shutter != null && shutter.gameObject.activeSelf) return;   // jamais sous le rideau de fer
-            if (!TutoCalm && !(s.Phase == Phase.Monday || s.Phase == Phase.Evening || s.Phase == Phase.Deck)) return;
+            bool lettreVoleur = tutoStep == 7 && Ill && Reglages.DispositionC && TutoCalmLettre;   // (disposition C : « Oust » est sur la lettre)
+            if (!TutoCalm && !lettreVoleur && !(s.Phase == Phase.Monday || s.Phase == Phase.Evening || s.Phase == Phase.Deck)) return;
 
             if (tutoStep >= 2 && tutoStep <= 4 && s.Phase == Phase.Day && !Choosing && TutoCalm) { tutoMorningLater = true; tutoStep = 5; }
             if (tutoStep == 9 && tutoMorningLater && Choosing && TutoCalm) { tutoMorningLater = false; tutoAfterMorning = true; tutoStep = 2; }
@@ -216,8 +223,8 @@ namespace BureauCarbone
                 case 4: return Choosing && TutoCalm && s.Hand.Count >= s.HandTarget;   // 30 nov. (Sophie) : quand la main est pleine
                 case 14: return s.Phase == Phase.Day && !Choosing && TutoCalm && s.Routes.Count > 0 && MainSortie;
                 case 5: return s.Phase == Phase.Day && !Choosing && TutoCalm && MainSortie;
-                case 7: return s.Phase == Phase.Day && !Choosing && TutoCalm
-                    && (!(Ill && Reglages.DispositionC) || tutoThief == null || TutoFind("Oust de " + tutoThief.Who).HasValue);   // (le bouton « Oust » de sa fiche, posé une image après)
+                // (disposition C) la bulle 7 se montre aussi lettre ouverte : « Oust » est sur la lettre du voyageur
+                case 7: return s.Phase == Phase.Day && !Choosing && (Ill && Reglages.DispositionC ? TutoCalmLettre : TutoCalm);
                 case 6: case 8: return s.Phase == Phase.Day && !Choosing && TutoCalm;
                 case 9: return s.Phase == Phase.Day && TutoCalm && s.Routes.Any(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0));
                 case 10: return Choosing && TutoCalm && s.AtRandom.Count > 0 && tutoStep > 4;
@@ -264,7 +271,7 @@ namespace BureauCarbone
                 case 4: return TutoFind("Ouvrir le guichet") ?? IlEndButton;
                 case 5: return Union(IlMap, IlHand, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 6: return IlWeeks;
-                case 7: return Reglages.DispositionC && tutoThief != null ? TutoFind("Oust de " + tutoThief.Who) : TutoFind("Oust");
+                case 7: return Reglages.DispositionC && tutoThief != null ? (letterOpen ? TutoFind("Oust de " + tutoThief.Who) : TutoFind("Bordereau de " + tutoThief.Who)) : TutoFind("Oust");
                 case 8: return Union(IlCup, IlEndButton);
                 case 14: return (Ill && Reglages.DispositionC ? TutoFreeSeat() : null) ?? Union(IlMap, new Rect(IlCounter.x, IlCounter.y, IlCounter.width, SH - IlCounter.y));
                 case 9: { var sm = s.Routes.FirstOrDefault(r => r.Legs.Any(l => l.Card != null && l.Card.Smoke > 0)); return (sm != null ? TutoFind("Véhicule du trajet " + sm.Id) : null) ?? IlSoot; }   // le véhicule qui fume (la Suie en haut n'apparaît qu'avec la première Suie)
@@ -279,7 +286,7 @@ namespace BureauCarbone
         string TutoText(int k) => k switch
         {
             1 => TutoTextes.B1, 2 => TutoTextes.B2, 3 => TutoTextes.B3, 4 => TutoTextes.B4, 5 => tuto5Sel ? TutoTextes.B5Suite : TutoTextes.B5, 6 => TutoTextes.B6,
-            7 => Reglages.DispositionC ? TutoTextes.B7C : TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
+            7 => Reglages.DispositionC ? (letterOpen ? TutoTextes.B7COust : TutoTextes.B7C) : TutoTextes.B7, 8 => TutoTextes.B8, 14 => TutoTextes.B14, 9 => TutoTextes.B9, 10 => TutoTextes.B10, 11 => TutoTextes.B11, 12 => TutoTextes.B12, _ => TutoTextes.B13,
         };
 
         // Bulle qui explique : un clic n'importe où passe (et le voile bloque tout) ; bulle qui demande un geste : le trou du voile
@@ -304,7 +311,7 @@ namespace BureauCarbone
                 if (k == 7)
                 {
                     // seulement « Oust » et la fiche du voleur (sa fiche, tant qu'il n'est pas choisi)
-                    if (Reglages.DispositionC && tutoThief != null) { var ob = TutoFind("Oust de " + tutoThief.Who); if (ob.HasValue) l.Add(ob.Value); return l; }   // (disposition C : le bouton sur sa fiche)
+                    if (Reglages.DispositionC && tutoThief != null) { if (target.HasValue) l.Add(target.Value); return l; }   // (disposition C : sa fiche, puis « Oust » sur sa lettre)
                     var o = TutoFind("Oust"); if (o.HasValue) l.Add(o.Value);
                     if (tutoThief != null && selPax != tutoThief) { var f = TutoFind("Bordereau de " + tutoThief.Who); if (f.HasValue) l.Add(f.Value); }
                     return l.Count > 0 ? l : (target.HasValue ? new List<Rect> { target.Value } : l);

@@ -804,8 +804,8 @@ namespace BureauCarbone
             if (closed || !BoardWatch) Illu(room, "interface/deco/montre", IlWatch.x, IlWatch.y, IlWatch.width, IlWatch.height, "Montre", false, 0.5f, 1f);
             IlCourFond(room);   // 30 nov. (soir, disposition C) : le sol pavé de la cour, sous les billets (et sous le casier qui sort)
             if (closed) { IlCasierView(); IlClosedSign(); }
-            else { IlSigns(sel); IlShelfView(); IlBoardAllButton(); }   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
-            IlCarnetView(room);   // 30 nov. (soir, disposition C) : le carnet ouvre la feuille de route
+            else { IlSigns(sel); if (Reglages.DispositionC) IlEtageres(room); else IlShelfView(); IlBoardAllButton(); }   // (disposition C : les étagères à gauche)   // 28 nov. (soir) : les objets achetés le lundi, sur l'étagère
+
             if (n == 0)
             {
                 if (s.Phase == Phase.Day && !letterOpen && !closed)
@@ -853,7 +853,7 @@ namespace BureauCarbone
             if (selected || (boardable != null && boardable.Contains(t))) UIKit.Stretch(UIKit.Rect(box, "Liseré", Reglages.Dore).rectTransform, -4, -4, -4, -4);   // (ou : peut monter dans le véhicule cliqué)
             UIKit.Stretch(UIKit.Rect(box, "Zone", Color.clear, true).rectTransform);
             if (slipArt != null) UIKit.Stretch(MelissaArt.Image(box, slipArt, 0, 0, w, h, "Bordereau dessiné").rectTransform);
-            if (Reglages.DispositionC && s.Phase == Phase.Day && !Choosing) ctl.StartCoroutine(OustLater(box, t, w));   // par-dessus le reste de la fiche
+
             else
             {
                 UIKit.Stretch(UIKit.Rect(box, "Bord", Ink).rectTransform);

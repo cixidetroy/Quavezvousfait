@@ -212,6 +212,122 @@ namespace BureauCarbone
             hv.onClick = () => SignOust(tt);
         }
 
+        // ---- 30 nov. (soir, Sophie : « la feuille de route prend trop de place. mets 2 étagères à gauche (le comptoir en plus
+        // petit), sur lesquelles tu mets les objets : le carnet et les objets gagnés en début de journée ») : sous la fenêtre, deux
+        // planches ; sur la première, le carnet ; puis les objets achetés (4 par planche). Elles glissent avec la fenêtre.
+        static readonly float[] IlEtagereY = { 560, 704 };   // RÉGLAGE : le haut des deux planches
+        const float IlEtagereX = 12, IlEtagereW = 222, IlEtagereH = 26, IlEtagereObjet = 46;
+
+        void IlEtageres(Transform room)
+        {
+            if (!(Ill && Reglages.DispositionC) || s == null || s.Phase != Phase.Day || Choosing) return;
+            foreach (float y in IlEtagereY)
+                Glisser(Illu(room, "interface/comptoir/comptoir", IlEtagereX, y, IlEtagereW, IlEtagereH, "Étagère", true));
+            // ce qui se pose dessus : le carnet, puis les objets
+            var items = new List<string> { null };   // null : le carnet
+            items.AddRange(s.Objects);
+            const int parPlanche = 4;
+            float step = IlEtagereW / parPlanche;
+            for (int i = 0; i < items.Count && i < parPlanche * IlEtagereY.Length; i++)
+            {
+                float y = IlEtagereY[i / parPlanche], x = IlEtagereX + (i % parPlanche) * step;
+                if (items[i] == null) { IlCarnetSur(room, x + 4, y); continue; }
+                IlObjetSur(room, items[i], x + (step - IlEtagereObjet) / 2, y - IlEtagereObjet + 4);
+            }
+        }
+
+        // Le carnet, debout sur la planche (un petit registre fermé).
+        void IlCarnetSur(Transform room, float x, float yPlanche)
+        {
+            const float w = 48, h = 60;
+            var node = UIKit.Place(UIKit.Node("Carnet", room), x, yPlanche - h + 4, w, h);
+            Glisser(node);
+            UIKit.Stretch(UIKit.Rect(node, "Zone", Color.clear, true).rectTransform);
+            var g = UIKit.Shape(node, "Dessin", 0, 0, w, h, new Rect(0, 0, w, h));
+            g.raycastTarget = false;
+            FrPill(g, 4, 2, w - 6, h - 4, 4, EraTheme.Hex("#F3E6C8"), EraTheme.Hex("#8A6A3A"), 1.2f);
+            FrPill(g, 1, 1, w - 8, h - 4, 4, EraTheme.Hex("#3E2A1A"), Ink, 1.6f);
+            g.Box(2, 2, 7, h - 6, EraTheme.Hex("#2A1C10"), Color.clear, 0);
+            FrPill(g, 12, 10, w - 24, 22, 3, EraTheme.Hex("#F6EBD2"), EraTheme.Hex("#8A6A3A"), 1f);
+            var lab = UIKit.LabelAt(node, "Route", Title, 15, Ink, 12, 10, w - 24, 22, TextAnchor.MiddleCenter);
+            lab.raycastTarget = false;
+            var hv = Hover.On(node);
+            hv.scale = 1.1f;
+            hv.offset = new Vector2(0, 4);
+            hv.onClick = OpenRoadSheet;
+            hv.tip = Tip(node, "La feuille de route", w / 2, -4, Ink, true).gameObject;
+        }
+
+        // Un objet acheté, posé sur la planche (comme sur l'ancienne étagère : un clic l'arme, ou dit ce qu'il fait).
+        void IlObjetSur(Transform room, string key, float x, float y)
+        {
+            var o = Boutique.Info(s, key);
+            if (o == null) return;
+            float d = IlEtagereObjet;
+            var rt = UIKit.Place(UIKit.Node("Objet " + o.nom, room), x, y, d, d);
+            Glisser(rt);
+            UIKit.Stretch(UIKit.Rect(rt, "Zone", Color.clear, true).rectTransform);
+            var a = MelissaArt.Illustre("objets/" + o.fichier);
+            if (a != null) DrawAt(rt, a, Fit(a, 0, 0, d, d, 0.5f, 1f), "Dessin");
+            else
+            {
+                UIKit.Stretch(UIKit.Rect(rt, "Bord", Ink).rectTransform);
+                UIKit.Stretch(UIKit.Rect(rt, "Étiquette", EraTheme.Hex("#EDE1C4")).rectTransform, 1.5f, 1.5f, 1.5f, 1.5f);
+                var t = UIKit.LabelAt(rt, o.nom, Hand, 14, Ink, 2, 0, d - 4, d, TextAnchor.MiddleCenter, HandStyle);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 8; t.resizeTextMaxSize = 14;
+            }
+            bool used = o.parJour && !s.ObjectReady(key);
+            if (armedObject == key)
+            {
+                var ring = UIKit.Shape(rt, "Choisi", -4, -4, d + 8, d + 8, new Rect(0, 0, d + 8, d + 8));
+                ring.Box(1.5f, 1.5f, d + 5, d + 5, Color.clear, Reglages.CadreVehicule, 3);
+                ring.raycastTarget = false;
+            }
+            var hv = Hover.On(rt);
+            hv.scale = 1.12f;
+            hv.offset = new Vector2(0, 4);
+            hv.toFront = true;
+            hv.tip = Tip(rt, o.nom + (used ? " (déjà servi aujourd’hui)" : ""), d / 2, -6, Ink, true).gameObject;
+            if (used) rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.4f;
+            else if (o.parJour && key != Objet.Piece) hv.onClick = () => ArmObject(key);
+            else hv.onClick = () => { Say(o.nom + " : " + o.texte); RenderMsg(); };
+        }
+
+        // ---- 30 nov. (soir, Sophie : « sur la carte d'explication du perso, en bas à droite, l'image dans le rond du perso, barrée
+        // comme un sens interdit, avec un hover : Oust, on ne peut pas vous servir ») : sur la lettre du voyageur
+        void OustSurLettre(RectTransform letter, Traveler t, float w, float h)
+        {
+            if (!(Ill && Reglages.DispositionC) || t == null || Choosing || !s.Waiting.Contains(t)) return;   // (le matin, guichet fermé : pas de renvoi)
+            const float d = 84;
+            var b = UIKit.Place(UIKit.Node("Oust de " + t.Who, letter), w - d - 26, h - d - 22, d, d);
+            var g = UIKit.Shape(b, "Rond", 0, 0, d, d, new Rect(0, 0, d, d));
+            g.Disc(new Vector2(d / 2, d / 2), d / 2, Color.white, Color.clear, 0);
+            g.raycastTarget = true;
+            var face = Face(t);
+            if (face != null)
+            {
+                float m = d - 10;
+                var fm = UIKit.Place(UIKit.Node("Visage", b), 5, 5, m, m);
+                var mg = fm.gameObject.AddComponent<ShapeGraphic>();
+                mg.viewBox = new Rect(0, 0, m, m);
+                mg.Circle(new Vector2(m / 2, m / 2), m / 2, Color.white);
+                fm.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                MelissaArt.FaceIn(fm, face, m);
+                foreach (var gr in fm.GetComponentsInChildren<Graphic>()) gr.raycastTarget = false;
+            }
+            // le sens interdit : un anneau rouge et une barre en travers
+            var bar = UIKit.Shape(b, "Interdit", 0, 0, d, d, new Rect(0, 0, d, d));
+            bar.Ring(new Vector2(d / 2, d / 2), d / 2 - 4, EraTheme.Hex("#C0281F"), 7);
+            float r = d / 2 - 8, c = Mathf.Cos(Mathf.PI / 4) * r;
+            bar.Line(new Vector2(d / 2 - c, d / 2 - c), new Vector2(d / 2 + c, d / 2 + c), 7, EraTheme.Hex("#C0281F"));
+            bar.raycastTarget = false;
+            var hv = Hover.On(b);
+            hv.scale = 1.1f;
+            hv.tip = Tip(b, "Oust, on ne peut pas vous servir.", d / 2, -6, Ink, true).gameObject;
+            var tt = t;
+            hv.onClick = () => SignOust(tt);
+        }
+
         // Le matin, un billet choisi porte une petite coche verte (en bas à droite du dessin).
         void ChoisiCoche(RectTransform ticket)
         {

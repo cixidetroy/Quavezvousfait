@@ -521,7 +521,14 @@ namespace BureauCarbone
             {
                 int cap = r.Legs[i].Seats;
                 if (Seats(r, i) + t.Places > cap)
-                    return new PaxFit { Why = r.Legs[i].Card.Name + " est plein (" + Places(cap) + ")" + (t.Places > 1 ? " : il en faut " + t.Places + ", le groupe part entier." : ".") };
+                {
+                    // 30 nov. (soir, Sophie : « pas « … est plein », plutôt « il faut 3 places, Cavalier n'en a qu'une » »)
+                    int free = Math.Max(0, cap - Seats(r, i));
+                    string reste = free == 0 ? "n’en a plus de libre"
+                        : free == cap ? (free == 1 ? "n’en a qu’une" : "n’en a que " + free)
+                        : (free == 1 ? "n’en a plus qu’une" : "n’en a plus que " + free);
+                    return new PaxFit { Why = "Il faut " + Places(t.Places) + ", " + r.Legs[i].Card.Name + " " + reste + "." };
+                }
             }
             int a = ArrivalAt(s, r, idx);
             bool wrong = !Serves(r, t);

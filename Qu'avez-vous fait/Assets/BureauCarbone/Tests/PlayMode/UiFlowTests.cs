@@ -642,7 +642,7 @@ namespace BureauCarbone.Tests
             DayFlow.FillHand(s); v.OpenCounterButton();
             for (int i = 0; v.LetterOpen && i < 30; i++) v.Escape();
             for (int i = 0; i < 30; i++) yield return null;
-            Assert.IsNotNull(v.FindByName("Étagère des objets"), "les objets sont posés sur le bureau");
+            Assert.IsNotNull(v.FindByName("Étagère des objets") ?? v.FindByName("Étagère"), "les objets sont posés sur le bureau (disposition C : sur les étagères de gauche)");
             Shot("lundi-3-bureau-trois-objets");
         }
 
